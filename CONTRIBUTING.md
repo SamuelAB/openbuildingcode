@@ -1,0 +1,17 @@
+# Reporting a building code bug
+
+Anyone can report one: designers, contractors, inspectors, owners.
+
+**Easiest:** open a GitHub issue with the "Building code bug" form.
+
+**Directly:** add an entry to `data/issues.json` and open a pull request. Fields:
+
+- `id`: jurisdiction code + number, e.g. `ON-004`
+- `jurisdiction`: `CA`, `BC`, `AB`, `SK`, `MB`, `ON`, `QC`, `NB`, `NS`, `PE`, `NL`, `YT`, `NT`, `NU`
+- `level`: `national`, `provincial`, `territorial`, `municipal`
+- `category`: one of the categories in `docs/AUDIT-FRAMEWORK.md`
+- `severity`: `high`, `medium`, `low`
+- `status`: `verified` (official source linked), `reported` (stakeholder claim), `needs-verification`
+- `title`, `summary`, `evidence` (label + URL), `proposed_fix`
+
+Rules: cite article numbers and link official sources; don't paste large passages of code text (copyright); keep advocacy numbers marked `reported`.

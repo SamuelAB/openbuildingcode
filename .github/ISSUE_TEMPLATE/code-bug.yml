@@ -1,0 +1,39 @@
+name: Building code bug
+description: Report something in a Canadian building code that is contradictory, outdated, inaccessible, or absurd in practice.
+labels: ["bug-report"]
+body:
+  - type: dropdown
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction
+      options: [National, British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Quebec, New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador, Yukon, Northwest Territories, Nunavut]
+    validations: {required: true}
+  - type: input
+    id: municipality
+    attributes:
+      label: Municipality (if local)
+  - type: input
+    id: article
+    attributes:
+      label: Code, edition and article number
+      placeholder: "e.g. Quebec Construction Code Ch. I (NBC 2020 mod. QC), 3.2.5.12"
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [access, format, fragmentation, lag, layering, transition, ambiguity, process, stale-info, contradiction, absurd-outcome, other]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: The rule, the situation, and why the outcome makes no sense.
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to official sources, news, rulings, permit decisions.
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix
