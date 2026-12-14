@@ -31,6 +31,7 @@
     partial: ['Covers what the province leaves out', 'The city regulates buildings that the provincial code does not cover.'],
     local: ['Has its own local rules', 'This city has rules of its own on top of, or in place of, the provincial code.']
   };
+  const HOT = new Set(['own-code', 'adds-standard', 'local']); // rare enough to show on the map of the whole country
   const FALLBACK = { VAN: [49.26, -123.11], TOR: [43.65, -79.38], MTL: [45.5, -73.57], WHI: [60.72, -135.05], STJ: [47.56, -52.71] };
   const cities = dir.places.filter(p => p.kind === 'city');
   let munis = (muniDoc?.places || []).filter(m => region[m.prov] && isFinite(m.lat) && isFinite(m.lon)).map(m => ({ ...m, rules: RULES[m.rules] ? m.rules : 'provincial' }));
@@ -41,7 +42,8 @@
   for (const c of cities) { // cities that have a card but are not in the municipal file yet
     if (!munis.some(m => m.dir === c.code) && FALLBACK[c.code]) munis.push({ id: c.code, dir: c.code, name: c.name, prov: c.parent, lat: FALLBACK[c.code][0], lon: FALLBACK[c.code][1], pop: 1e6, rules: 'local' });
   }
-  munis.forEach(m => { [m.x, m.y] = project(m.lon, m.lat); m.key = m.dir || 'm-' + m.id; });
+  const fromFile = new Set(muniDoc?.places?.map(m => m.id));
+  munis.forEach(m => { [m.x, m.y] = project(m.lon, m.lat); m.key = String(m.id); m.town = fromFile.has(m.id); });
   const muniByKey = Object.fromEntries(munis.map(m => [m.key, m]));
   const special = m => m.rules !== 'provincial';
 
@@ -64,8 +66,9 @@
     <div class="map-chips" role="group" aria-label="Provinces and territories">${map.regions.map(r => `<button type="button" data-code="${r.code}" title="${esc(r.name)}">${r.code}</button>`).join('')}</div>
     <div class="map-legend" aria-hidden="true">
       <span><i class="sw y2025"></i>2025 code</span><span><i class="sw y2020"></i>2020 code</span><span><i class="sw y2015"></i>2015 code</span>
-      <span><i class="dot special"></i>city with its own rules</span>${munis.some(m => !special(m)) ? '<span><i class="dot"></i>provincial code applies</span>' : ''}
+      ${Object.keys(RULES).filter(k => k !== 'local' && munis.some(m => m.rules === k)).map(k => `<span><i class="dot r-${k}"></i>${esc(RULES[k][0].toLowerCase())}</span>`).join('') || '<span><i class="dot r-own-code"></i>city with its own rules</span>'}
     </div>
+    <p class="map-credit">Shapes: Natural Earth.${fromFile.size ? ' Places: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).' : ''}</p>
     </div>`;
   const $ = s => box.querySelector(s);
   const svg = $('#map-svg'), pins = $('#map-pins'), tip = $('#map-tip'), info = $('#map-info'), back = $('#map-back');
@@ -90,17 +93,17 @@
 
   // ---------- pins ----------
   function drawPins(code, target) {
-    const list = code ? munis.filter(m => m.prov === code) : munis.filter(special);
+    const list = code ? munis.filter(m => m.prov === code) : munis.filter(m => HOT.has(m.rules) || m.dir);
     const zf = target[2] / (svg.clientWidth || W), named = new Map(); // label the most important places first, and skip a label that would sit on another
-    for (const m of [...list].sort((a, b) => (b.key === activeMuni) - (a.key === activeMuni) || special(b) - special(a) || (b.pop || 0) - (a.pop || 0))) {
-      if (named.size >= 30 || m.x < target[0] || m.x > target[0] + target[2] || m.y < target[1] || m.y > target[1] + target[3]) continue;
+    for (const m of [...list].sort((a, b) => (b.key === activeMuni) - (a.key === activeMuni) || HOT.has(b.rules) - HOT.has(a.rules) || (b.pop || 0) - (a.pop || 0))) {
+      if (named.size >= 16 || m.x < target[0] || m.x > target[0] + target[2] || m.y < target[1] || m.y > target[1] + target[3]) continue;
       const left = m.x > target[0] + target[2] * .8;
-      if (![...named.keys()].some(o => Math.abs(o.y - m.y) < 15 * zf && Math.abs(o.x - m.x) < 110 * zf)) named.set(m, left);
+      if (![...named.keys()].some(o => Math.abs(o.y - m.y) < 24 * zf && Math.abs(o.x - m.x) < 150 * zf)) named.set(m, left);
     }
-    pins.innerHTML = list.sort((a, b) => special(a) - special(b)).map((m, i) => {
-      const s = special(m), r = s ? 6 : Math.max(2.5, Math.min(5, Math.log10((m.pop || 500) / 500) * 1.6 + 2.5));
-      return `<g class="pin${s ? ' special' : ''}${m.key === activeMuni ? ' on' : ''}" data-key="${esc(m.key)}" data-x="${m.x.toFixed(1)}" data-y="${m.y.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(m.name)}: ${esc(RULES[m.rules][0])}">
-        <g class="pin-in" style="--i:${Math.min(i, 40)}">${s ? `<circle class="ring" r="${r}"/>` : ''}<circle class="pt" r="${r}"/>${named.has(m) ? `<text x="${named.get(m) ? -r - 4 : r + 4}" y="4"${named.get(m) ? ' text-anchor="end"' : ''}>${esc(m.name)}</text>` : ''}</g></g>`;
+    pins.innerHTML = list.sort((a, b) => (a.key === activeMuni) - (b.key === activeMuni) || named.has(a) - named.has(b) || HOT.has(a.rules) - HOT.has(b.rules)).map((m, i) => {
+      const s = special(m), hot = HOT.has(m.rules), r = Math.max(hot ? 6 : 3, Math.min(6, Math.log10((m.pop || 1000) / 1000) * 1.5 + 3));
+      return `<g class="pin r-${m.rules}${m.key === activeMuni ? ' on' : ''}" data-key="${esc(m.key)}" data-x="${m.x.toFixed(1)}" data-y="${m.y.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(m.name)}: ${esc(RULES[m.rules][0])}">
+        <g class="pin-in" style="--i:${Math.min(i, 40)}">${hot ? `<circle class="ring" r="${r}"/>` : ''}<circle class="pt" r="${r}"/>${named.has(m) ? `<text x="${named.get(m) ? -r - 4 : r + 4}" y="4"${named.get(m) ? ' text-anchor="end"' : ''}>${esc(m.name)}</text>` : ''}</g></g>`;
     }).join('');
     setVB(vb);
   }
@@ -109,12 +112,15 @@
   function describe(code, m) {
     if (m) {
       const [label, text] = RULES[m.rules];
-      info.innerHTML = `<div class="box ${special(m) ? 'key' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
-        <p>${esc(m.note || text)}</p>${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
-        <p class="fine">${m.dir ? 'The full steps for this city are just below.' : `The ${esc(region[m.prov].name)} code is shown just below.`}</p></div>`;
+      info.innerHTML = `<div class="box ${HOT.has(m.rules) ? 'key' : special(m) ? 'info' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
+        <p>${esc(m.note || text)}</p>${m.approx ? '<p class="fine">Location on the map is approximate.</p>' : ''}${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
+        <p class="fine">Where to read the code and who to ask are just below.</p></div>`;
     } else if (code) {
-      const here = munis.filter(x => x.prov === code), sp = here.filter(special);
-      info.innerHTML = `<p class="map-sum"><b>${esc(region[code].name)}.</b> ${here.length > sp.length ? `${here.length} places on the map. ` : ''}${sp.length ? `${sp.length === 1 ? 'One has rules of its own' : sp.length + ' have rules of their own'}: ${sp.slice(0, 12).map(x => `<button type="button" class="linkish" data-key="${esc(x.key)}">${esc(x.name)}</button>`).join(', ')}${sp.length > 12 ? ' and more on the map' : ''}. Everywhere else, the ${region[code].name === 'Yukon' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial'} code applies.` : `The same code applies everywhere in ${esc(region[code].name)} as far as we know.`}</p>`;
+      const here = munis.filter(x => x.prov === code), kind = code === 'YT' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial';
+      const groups = Object.keys(RULES).filter(k => k !== 'provincial').map(k => [k, here.filter(x => x.rules === k)]).filter(g => g[1].length);
+      const names = l => l.sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, 6).map(x => `<button type="button" class="linkish" data-key="${esc(x.key)}">${esc(x.name)}</button>`).join(', ') + (l.length > 6 ? ` and ${l.length - 6} more` : '');
+      info.innerHTML = `<p class="map-sum"><b>${esc(region[code].name)}.</b> ${here.length > 5 ? `${here.length} places on the map. ` : ''}${groups.length ? `Local rules to know about:` : `As far as we know, the same ${kind} code applies everywhere here.`}</p>` +
+        (groups.length ? `<ul class="map-groups">${groups.map(([k, l]) => `<li><i class="dot r-${k}"></i><b>${esc(RULES[k][0])}</b> (${l.length}): ${names(l)}</li>`).join('')}</ul>${here.length > groups.reduce((n, g) => n + g[1].length, 0) ? `<p class="fine">Everywhere else, the ${kind} code applies as written.</p>` : ''}` : '');
     } else info.innerHTML = '<p class="map-sum">Click a province or territory, or type the name of your town.</p>';
   }
 
@@ -122,22 +128,31 @@
   function view(code, muniKey) { // update the picture only
     const m = muniByKey[muniKey]; code = m ? m.prov : (region[code] ? code : '');
     current = code; activeMuni = m ? m.key : '';
+    const qi = box.querySelector('#map-q'); if (qi && document.activeElement !== qi) qi.value = m ? m.name : '';
     box.classList.toggle('zoomed', !!code); back.hidden = !code;
     svg.querySelectorAll('.reg,.rlab').forEach(p => p.classList.toggle('on', p.dataset.code === code));
     box.querySelectorAll('.map-chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.code === code));
     let target = code ? fit(region[code].bbox) : [0, 0, W, H];
-    if (m && target[2] > 110) target = fit([m.x - 55, m.y - 42, m.x + 55, m.y + 42], 0); // closer look around the chosen town
+    if (m && target[2] > 110) target = fit([m.x - 30, m.y - 23, m.x + 30, m.y + 23], 0); // closer look around the chosen town
     drawPins(code, target); zoomTo(target); describe(code, m);
   }
   function pick(code, muniKey) { // update the picture and the code card below
     view(code, muniKey);
     const m = muniByKey[muniKey], val = m ? (m.dir || m.prov) : (region[code] ? code : '');
-    const apply = () => { if (!sel || sel.value === val || ![...sel.options].some(o => o.value === val)) return !!sel && sel.value === val; sel.value = val; sel.dispatchEvent(new Event('change')); return true; };
+    if (m && m.town) { location.hash = '#town/' + encodeURIComponent(m.id); return; } // find.js renders the town card and its province
+    const stale = location.hash.startsWith('#town/'); // a town card is showing: the picker must fire even if its value is unchanged
+    const apply = () => { if (!sel || (sel.value === val && !stale) || ![...sel.options].some(o => o.value === val)) return !!sel && sel.value === val; sel.value = val; sel.dispatchEvent(new Event('change')); return true; };
     if (sel && !apply() && val) { let n = 0; const t = setInterval(() => { if (apply() || ++n > 40) clearInterval(t); }, 100); }
   }
-  const fromPicker = () => { const v = sel ? sel.value : ''; if (muniByKey[v]) { if (activeMuni !== v) view('', v); } else if ((region[v] ? v : '') !== current || (activeMuni && muniByKey[activeMuni].dir)) view(v, ''); };
-  if (sel) sel.addEventListener('change', fromPicker);
-  addEventListener('hashchange', () => setTimeout(fromPicker, 0));
+  const byDir = Object.fromEntries(munis.filter(m => m.dir).map(m => [m.dir, m]));
+  function sync(v) { // follow the page: a "#town/id" link, a city code such as VAN, a province code, or nothing
+    const town = v.startsWith('town/') ? muniByKey[v.slice(5)] : byDir[v] || null;
+    if (town) { if (activeMuni !== town.key) view('', town.key); }
+    else if ((region[v] ? v : '') !== current || activeMuni) view(v, '');
+  }
+  const hashNow = () => decodeURIComponent(location.hash.slice(1));
+  if (sel) sel.addEventListener('change', () => sync(sel.value));
+  addEventListener('hashchange', () => sync(hashNow()));
 
   // ---------- events ----------
   const act = el => { const p = el.closest('.pin,[data-key]'); if (p && p.dataset.key) return pick('', p.dataset.key); const r = el.closest('[data-code]'); if (r) pick(r.dataset.code === current && !activeMuni && el.closest('.map-chips') ? '' : r.dataset.code, ''); };
@@ -161,7 +176,7 @@
     const s = fold(q.value.trim());
     const res = !s ? [] : index.filter(x => x.t.includes(s)).sort((a, b) => (b.t.startsWith(s) - a.t.startsWith(s)) || (!!b.code - !!a.code) || (b.pop || 0) - (a.pop || 0)).slice(0, 8);
     hits.hidden = !s;
-    hits.innerHTML = res.map((x, i) => `<li><button type="button" ${x.code ? `data-rcode="${x.code}"` : `data-rkey="${esc(x.key)}"`}${i ? '' : ' class="first"'}><b>${esc(x.label)}</b> <span>${esc(x.sub)}${x.sp ? ' · own rules' : ''}</span></button></li>`).join('') ||
+    hits.innerHTML = res.map((x, i) => `<li><button type="button" ${x.code ? `data-rcode="${x.code}"` : `data-rkey="${esc(x.key)}"`}${i ? '' : ' class="first"'}><b>${esc(x.label)}</b> <span>${esc(x.sub)}</span></button></li>`).join('') ||
       (s ? `<li class="none">Not on the map yet. The provincial code most likely applies: pick your province. <a href="report.html">Tell us</a> if your town has its own rules.</li>` : '');
   }
   const choose = b => { if (!b) return; hits.hidden = true; q.value = b.querySelector('b').textContent; pick(b.dataset.rcode || '', b.dataset.rkey || ''); };
@@ -171,8 +186,7 @@
   document.addEventListener('click', e => { if (!e.target.closest('.map-search')) hits.hidden = true; });
 
   // ---------- start ----------
-  const h = location.hash.slice(1);
-  if (muniByKey[h]) view('', h); else view(region[h] ? h : '', '');
+  view('', ''); sync(hashNow());
   box.classList.add('ready');
   addEventListener('resize', () => setVB(vb));
 })();

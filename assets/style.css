@@ -158,6 +158,10 @@ section#provincial,section#municipal{border-top:1px solid var(--line);margin-top
 .case{margin:28px 0 8px;padding:4px 24px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)}
 .case-h{font-size:1.2rem;margin-top:18px}
 .case h4{font:600 1rem var(--f-display);margin:22px 0 8px}
+.picker input{font:inherit;font-size:1.05rem;padding:10px 14px;min-width:min(100%,20rem);background:var(--surface);color:var(--ink);border:1.5px solid var(--accent);border-radius:var(--r)}
+.picker .or{color:var(--muted)}
+.town h2 .pill{font:600 .8rem var(--f-body);vertical-align:middle;margin-left:6px}
+
 
 /* Menu icons (same pattern as openbep.com) */
 .ni{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -273,18 +277,20 @@ form.report button{font:inherit;cursor:pointer}
 .mapbox.zoomed #map-svg .rlab{opacity:0}
 #map-svg .pin{cursor:pointer;outline:none}
 #map-svg .pin .pt{fill:var(--muted);stroke:var(--surface);stroke-width:1.2}
-#map-svg .pin.special .pt{fill:var(--bad)}
-#map-svg .pin .ring{fill:none;stroke:var(--bad);stroke-width:1.5}
+#map-svg .pin.r-own-code .pt,#map-svg .pin.r-local .pt{fill:var(--bad)}#map-svg .pin.r-adds-standard .pt{fill:var(--good)}#map-svg .pin.r-bylaw .pt{fill:var(--warn)}#map-svg .pin.r-partial .pt{fill:var(--accent)}
+#map-svg .pin .ring{fill:none;stroke:var(--bad);stroke-width:1.5}#map-svg .pin.r-adds-standard .ring{stroke:var(--good)}
 #map-svg .pin text{font:600 13px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
-#map-svg .pin:hover .pt,#map-svg .pin:focus-visible .pt,#map-svg .pin.on .pt{fill:var(--accent);stroke:var(--ink)}
-#map-svg .pin.on text{fill:var(--accent)}
+#map-svg .pin:hover .pt,#map-svg .pin:focus-visible .pt{stroke:var(--ink);stroke-width:2}
+#map-svg .pin.on .pt{fill:var(--ink)!important;stroke:var(--surface);stroke-width:2;transform:scale(1.7)}
+#map-svg .pin.on text{font-size:15px;font-weight:700;transform:translateX(5px)}
 #map-tip{position:absolute;pointer-events:none;z-index:4;max-width:190px;background:var(--ink);color:var(--bg);font-size:.82rem;line-height:1.35;padding:6px 10px;border-radius:var(--r)}
 #map-tip b{display:block}
 .map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);margin:14px 0 0}
 .map-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
 .map-legend .sw.y2025{background:var(--good-soft);border-color:var(--good)}.map-legend .sw.y2020{background:var(--accent-soft);border-color:var(--accent)}.map-legend .sw.y2015{background:var(--bad-soft);border-color:var(--bad)}
 .map-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:6px}
-.map-legend .dot.special{background:var(--bad)}
+.map-legend .dot.r-own-code,.map-groups .dot.r-own-code,.map-groups .dot.r-local{background:var(--bad)}.map-legend .dot.r-adds-standard,.map-groups .dot.r-adds-standard{background:var(--good)}.map-legend .dot.r-bylaw,.map-groups .dot.r-bylaw{background:var(--warn)}.map-legend .dot.r-partial,.map-groups .dot.r-partial{background:var(--accent)}
+.map-credit{font-size:.78rem;color:var(--muted);margin:10px 0 0}
 .map-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .map-chips button{font:600 .85rem var(--f-mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .map-chips button:hover{border-color:var(--accent)}
@@ -292,6 +298,7 @@ form.report button{font:inherit;cursor:pointer}
 @media (prefers-color-scheme: dark){.map-chips button[aria-pressed=true]{color:#0B1020}}
 .map-sum{margin:14px 0 0}
 .map-card{margin:14px 0 0}
+.map-card.info .lbl{color:var(--accent)}
 .map-card h3{margin:2px 0 6px}
 .map-card ul{margin:6px 0;padding-left:1.2rem}
 .linkish{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
@@ -303,3 +310,4 @@ form.report button{font:inherit;cursor:pointer}
   #map-svg .pin .ring{animation:pin-ring 2.2s ease-out infinite}
   @keyframes pin-ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
 }
+.map-groups{margin:8px 0;padding:0;list-style:none;font-size:.95rem}.map-groups li{margin:6px 0}.map-groups .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
