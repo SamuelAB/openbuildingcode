@@ -239,3 +239,60 @@ form.report button{font:inherit;cursor:pointer}
 .examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:0;list-style:none}
 .examples li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;font-size:.92rem}
 .examples .art{margin-bottom:6px}
+
+/* Find your code: interactive map (assets/map.js) */
+.mapbox{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px 24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+@media (max-width:860px){.mapbox{grid-template-columns:1fr}.map-side{order:-1}}
+.mapbox [hidden]{display:none!important}
+.mapbox.ready~.picker{display:none} /* the map replaces the plain picker, which stays as the fallback if the map cannot load */
+.map-q-lbl{display:block;font:600 1.15rem var(--f-display);margin:4px 0 8px}
+.map-search{position:relative}
+.map-search input{width:100%;font:inherit;font-size:1.05rem;padding:10px 14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--accent);border-radius:999px}
+#map-hits{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+#map-hits button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:4px;padding:7px 10px;cursor:pointer}
+#map-hits button:hover,#map-hits button:focus-visible,#map-hits button.first{background:var(--accent-soft)}
+#map-hits span{color:var(--muted);font-size:.9rem}
+#map-hits .none{padding:8px 10px;color:var(--muted);font-size:.92rem}
+.map-stage{position:relative;background:var(--bg);border-radius:10px;overflow:hidden}
+#map-back{position:absolute;left:10px;top:10px;z-index:3;padding:6px 14px;cursor:pointer;font:inherit;font-weight:600;font-size:.92rem}
+#map-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#map-svg .reg{fill:var(--sunk);stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;outline:none;transition:fill .25s,opacity .35s}
+#map-svg .reg.y2025{fill:var(--good-soft);stroke:var(--good)}#map-svg .reg.y2020{fill:var(--accent-soft);stroke:var(--accent)}#map-svg .reg.y2015{fill:var(--bad-soft);stroke:var(--bad)}
+#map-svg .reg:hover,#map-svg .reg:focus-visible{fill:var(--accent);stroke:var(--ink)}
+.mapbox.zoomed #map-svg .reg:not(.on){opacity:.3}
+.mapbox.zoomed #map-svg .reg.on{stroke-width:2;cursor:default}
+.mapbox.zoomed #map-svg .reg.on.y2020{fill:var(--accent-soft)}.mapbox.zoomed #map-svg .reg.on.y2025{fill:var(--good-soft)}.mapbox.zoomed #map-svg .reg.on.y2015{fill:var(--bad-soft)}
+#map-svg .rlab{font:700 21px var(--f-display);fill:var(--ink);text-anchor:middle;pointer-events:none;transition:opacity .3s}
+.mapbox.zoomed #map-svg .rlab{opacity:0}
+#map-svg .pin{cursor:pointer;outline:none}
+#map-svg .pin .pt{fill:var(--muted);stroke:var(--surface);stroke-width:1.2}
+#map-svg .pin.special .pt{fill:var(--bad)}
+#map-svg .pin .ring{fill:none;stroke:var(--bad);stroke-width:1.5}
+#map-svg .pin text{font:600 13px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+#map-svg .pin:hover .pt,#map-svg .pin:focus-visible .pt,#map-svg .pin.on .pt{fill:var(--accent);stroke:var(--ink)}
+#map-svg .pin.on text{fill:var(--accent)}
+#map-tip{position:absolute;pointer-events:none;z-index:4;max-width:190px;background:var(--ink);color:var(--bg);font-size:.82rem;line-height:1.35;padding:6px 10px;border-radius:var(--r)}
+#map-tip b{display:block}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);margin:14px 0 0}
+.map-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+.map-legend .sw.y2025{background:var(--good-soft);border-color:var(--good)}.map-legend .sw.y2020{background:var(--accent-soft);border-color:var(--accent)}.map-legend .sw.y2015{background:var(--bad-soft);border-color:var(--bad)}
+.map-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:6px}
+.map-legend .dot.special{background:var(--bad)}
+.map-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.map-chips button{font:600 .85rem var(--f-mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.map-chips button:hover{border-color:var(--accent)}
+.map-chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.map-chips button[aria-pressed=true]{color:#0B1020}}
+.map-sum{margin:14px 0 0}
+.map-card{margin:14px 0 0}
+.map-card h3{margin:2px 0 6px}
+.map-card ul{margin:6px 0;padding-left:1.2rem}
+.linkish{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion: no-preference){
+  #map-svg .reg{animation:map-in .5s ease-out calc(var(--i) * 45ms) backwards}
+  @keyframes map-in{from{opacity:0;transform:translateY(10px)}}
+  #map-svg .pin-in{animation:pin-in .4s cubic-bezier(.3,1.5,.6,1) calc(var(--i) * 12ms) backwards}
+  @keyframes pin-in{from{opacity:0;transform:scale(0)}}
+  #map-svg .pin .ring{animation:pin-ring 2.2s ease-out infinite}
+  @keyframes pin-ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+}
