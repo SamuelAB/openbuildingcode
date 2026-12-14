@@ -311,3 +311,37 @@ form.report button{font:inherit;cursor:pointer}
   @keyframes pin-ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
 }
 .map-groups{margin:8px 0;padding:0;list-style:none;font-size:.95rem}.map-groups li{margin:6px 0}.map-groups .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+/* Home page: same building, two routes */
+.hero.solo{display:block;max-width:50rem}
+.routes h2{margin-top:28px}
+.route{position:relative;margin:14px 0 22px;padding:14px 16px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.route.bad{border-left:5px solid var(--bad)}.route.good{border-left:5px solid var(--good)}
+.route-h{margin:0 0 12px;font-size:1.02rem}
+.route-h .status{margin:0 8px 0 0;font-size:.85rem;padding:3px 12px}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.stops{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.route.good .stops{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stops::before{content:"";position:absolute;left:3%;right:3%;top:46px;height:14px;z-index:0}
+.route.bad .stops::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14'%3E%3Cpath d='M0 7q11-10 22 0t22 0' fill='none' stroke='%23B8400E' stroke-width='2.5' stroke-dasharray='5 4'/%3E%3C/svg%3E") repeat-x}
+.route.good .stops::before{top:51px;height:4px;background:var(--good);border-radius:2px}
+.stop{position:relative;z-index:1;font-size:.86rem;line-height:1.35}
+.stop>a{display:block;color:inherit;text-decoration:none}
+.stop>a:hover b,.stop>a:focus-visible b{text-decoration:underline;color:var(--accent)}
+.stop b{display:block;margin:7px 0 2px;font:600 .95rem/1.25 var(--f-display)}
+.stop span{color:var(--muted)}
+.stop .art{background:var(--bg)}
+.route.bad .stop:not(.end) .art{border-color:var(--bad)}
+.route.good .stop:not(.end) .art{border-color:var(--good)}
+.runner{display:none}
+@media (max-width:860px){.stops,.route.good .stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stops::before{display:none}}
+@media (min-width:861px) and (prefers-reduced-motion: no-preference){
+  .runner{display:block;position:absolute;z-index:3;top:calc(14px + 1.02rem*1.6 + 12px + 39px);left:16px;right:16px;height:0;pointer-events:none}
+  .runner::after{content:"";position:absolute;left:0;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--ink)}
+  .route.bad .runner::after{background:var(--bad);animation:run-bad 16s ease-in-out infinite}
+  .route.good .runner::after{background:var(--good);animation:run-good 16s ease-in-out infinite}
+  /* today: stop at every obstacle, and get sent back once */
+  @keyframes run-bad{0%,4%{left:7%}12%,20%{left:25%}28%,36%{left:42%}44%,50%{left:59%}56%,62%{left:42%}70%,76%{left:59%}84%,90%{left:76%}97%,100%{left:93%}}
+  /* fixed: straight through, then wait at the finish while the other one is still stuck */
+  @keyframes run-good{0%,4%{left:8%}22%,100%{left:92%}}
+}

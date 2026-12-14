@@ -23,7 +23,7 @@
   </div>
 </header>
 <main class="wrap">
-  <section class="hero">
+  <section class="hero solo">
     <div>
       <h1>Canada's building code has bugs.</h1>
       <p class="lede">An open audit of the national, provincial and municipal codes, treated like software: every contradiction, lag, paywall and local patch is logged as a bug, with evidence and a proposed fix.</p>
@@ -35,29 +35,34 @@
       </div>
       <p class="fine">Independent and open. Every finding links to its source, and anyone can <a href="report.html">report a bug</a>.</p>
     </div>
-    <svg class="scene" viewBox="0 0 640 340" role="img" aria-labelledby="sceneT">
-      <title id="sceneT">Drawing: a four-storey building on a grid, with red tags pinned to it like bug reports: Ontario's 586 amendments, 377 Quebec articles that differ, paywalled CSA standards, and Yukon applying 2014 rules to a 2020 code. A green tag marks the national code as free.</title>
-      <defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20" fill="none"/></pattern></defs>
-      <rect width="640" height="340" fill="url(#gp)"/>
-      <g><line class="level" x1="20" y1="250" x2="150" y2="250"/><text class="lvtxt" x="20" y="246">2ND-FLR</text>
-        <line class="level" x1="20" y1="200" x2="150" y2="200"/><text class="lvtxt" x="20" y="196">3RD-FLR</text>
-        <line class="level" x1="20" y1="150" x2="150" y2="150"/><text class="lvtxt" x="20" y="146">4TH-FLR</text>
-        <line class="level" x1="20" y1="100" x2="150" y2="100"/><text class="lvtxt" x="20" y="96">ROOF</text></g>
-      <rect class="fillb" x="150" y="100" width="250" height="200"/>
-      <path class="ln" d="M150 250H400M150 200H400M150 150H400"/>
-      <g class="glass">
-        <rect x="166" y="112" width="34" height="26"/><rect x="216" y="112" width="34" height="26"/><rect x="300" y="112" width="34" height="26"/><rect x="350" y="112" width="34" height="26"/>
-        <rect x="166" y="162" width="34" height="26"/><rect x="216" y="162" width="34" height="26"/><rect x="300" y="162" width="34" height="26"/><rect x="350" y="162" width="34" height="26"/>
-        <rect x="166" y="212" width="34" height="26"/><rect x="216" y="212" width="34" height="26"/><rect x="300" y="212" width="34" height="26"/><rect x="350" y="212" width="34" height="26"/>
-        <rect x="166" y="262" width="34" height="26"/><rect x="258" y="258" width="34" height="42"/><rect x="350" y="262" width="34" height="26"/></g>
-      <path class="ln" d="M262 100V300M288 100V250"/>
-      <line class="ground" x1="10" y1="300" x2="630" y2="300"/>
-      <g class="bug"><line x1="275" y1="125" x2="430" y2="40"/><circle cx="275" cy="125" r="3.5"/><rect x="430" y="28" width="170" height="24" rx="4"/><text x="440" y="44">ON: 586 amendments, by email</text></g>
-      <g class="bug"><line x1="384" y1="175" x2="430" y2="100"/><circle cx="384" cy="175" r="3.5"/><rect x="430" y="88" width="170" height="24" rx="4"/><text x="440" y="104">QC: 377 articles differ</text></g>
-      <g class="bug"><line x1="300" y1="250" x2="430" y2="160"/><circle cx="300" cy="250" r="3.5"/><rect x="430" y="148" width="170" height="24" rx="4"/><text x="440" y="164">CSA standards: paywalled</text></g>
-      <g class="bug"><line x1="384" y1="275" x2="430" y2="220"/><circle cx="384" cy="275" r="3.5"/><rect x="430" y="208" width="170" height="24" rx="4"/><text x="440" y="224">YT: 2014 rules on 2020 code</text></g>
-      <g class="bug ok"><line x1="183" y1="100" x2="183" y2="60"/><circle cx="183" cy="100" r="3.5"/><rect x="110" y="36" width="146" height="24" rx="4"/><text x="120" y="52">NBC: free since 2019</text></g>
-    </svg>
+  </section>
+
+  <section class="routes" aria-labelledby="routes-h">
+    <h2 id="routes-h">Same building, two routes to a permit</h2>
+    <div class="route bad">
+      <p class="route-h"><span class="status bad">Today</span> An obstacle course. Which rules apply, where are they, and who decides?</p>
+      <ol class="stops">
+      <li class="stop end"><div data-art="H-start"></div><b>Your project</b><span>The same small apartment building, anywhere in Canada.</span></li>
+      <li class="stop"><a href="#CA-004"><div data-art="CA-004"></div><b>1. Which code?</b><span>13 jurisdictions run 4 different editions.</span></a></li>
+      <li class="stop"><a href="#CA-001"><div data-art="CA-001"></div><b>2. Pay to read the law</b><span>The standards the code makes mandatory are sold, not published.</span></a></li>
+      <li class="stop"><a href="#ON-004"><div data-art="ON-004"></div><b>3. Ask by email</b><span>Ontario's 586 changes to the national code are not posted online.</span></a></li>
+      <li class="stop"><a href="#CA-015"><div data-art="CA-015"></div><b>4. Ask again next door</b><span>Each official reads the same clause in their own way.</span></a></li>
+      <li class="stop end"><div data-art="H-bad"></div><b>Permit, eventually</b><span>After delays and costs nobody could tell you in advance.</span></li>
+      </ol>
+      <i class="runner" aria-hidden="true"></i>
+    </div>
+    <div class="route good">
+      <p class="route-h"><span class="status done">With the fixes</span> A straight line. One code, open to everyone, with short local changes.</p>
+      <ol class="stops">
+      <li class="stop end"><div data-art="H-start"></div><b>Your project</b><span>The same building.</span></li>
+      <li class="stop"><a href="changes.html#F1"><div data-art="F1"></div><b>1. One free source</b><span>Every rule that binds you is online and free, standards included.</span></a></li>
+      <li class="stop"><a href="changes.html#F3"><div data-art="F3"></div><b>2. Short local changes</b><span>Each province lists what it changes, and why.</span></a></li>
+      <li class="stop"><a href="changes.html#F9"><div data-art="F9"></div><b>3. One answer</b><span>Interpretations are published once and reused everywhere.</span></a></li>
+      <li class="stop end"><div data-art="H-good"></div><b>Permit</b><span>Same rules, same answer, in every town.</span></li>
+      </ol>
+      <i class="runner" aria-hidden="true"></i>
+    </div>
+    <p class="actions"><a class="btn primary" href="changes.html">See what needs to change</a></p>
   </section>
 
   <section id="stats" class="stats"></section>

@@ -255,6 +255,14 @@
     [0, 1, 2, 3, 4, 5, 6, 7].map(i => G('pop', R(84, 78 - i * 7, 52, 8, i % 2 ? 'ws' : 'bs', 1.5), { d: i * .3, t: 6 })).join('') +
     T(110, 18, '586 amendments', 'tb') + T(110, 100, 'about 820 pages', 'tm')];
 
+  // ---------- home page: the two routes ----------
+  S['H-start'] = ['A small apartment building, ready to be designed.',
+    bldg(50, 30, 60, 62, 3) + [0, 1, 2].map(r => [0, 1, 2].map(c => R(57 + c * 17, 36 + r * 20.7, 11, 9, 'as', 0)).join('')).join('') + ground(92) + G('bob', P('M80 6v14M74 14l6 6l6-6', 'a'), { t: 1.8 })];
+  S['H-bad'] = ['A permit that arrives late, after questions nobody could answer in advance.',
+    doc(44, 14, '', 50, 66) + T(67, 30, 'PERMIT', 'tm') + G('blink', T(67, 62, '?', 'huge tb')) + C(116, 68, 17, 'f') + G('spin', L(116, 68, 116, 56, 'b'), { t: 4 }) + L(116, 68, 124, 72, 's') + T(80, 100, 'months later', 'tb')];
+  S['H-good'] = ['A permit issued on the first pass.',
+    doc(52, 12, '', 56, 72, 'gs') + T(78, 28, 'PERMIT', 'tg') + G('pop', check(78, 56, 15), { t: 4 }) + T(80, 100, 'first time', 'tg')];
+
   // ---------- fixes ----------
   S['F1'] = ['Every rule that binds a builder is free to read online, including the standards.',
     ['NBC', 'CSA', 'ON'].map((t, i) => doc(16 + i * 46, 26, t, 32, 42) + G('pop', check(46 + i * 46, 28), { d: i * .5, t: 5 })).join('') + tag(80, 88, 'free to read, all of it', 'gf')];
