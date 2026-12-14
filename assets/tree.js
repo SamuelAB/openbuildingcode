@@ -63,7 +63,8 @@
   $('#tree-cards').innerHTML = ORDER.map(c => {
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
-      ...gs.map(g => `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: g.status })}</ul></li>`),
+      ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${{ free: 'free', strings: 'with strings', missing: 'not found', paid: 'paid' }[k]}`).join(', ');
+        return `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: ch.length >= g.n ? worst(ch) : g.status, why: ch.length ? `Checked ${ch.length} of ${g.n}, largest first: ${tally}.` : '' })}</ul>${ch.length ? `<details class="checked"><summary>See the ${ch.length} checked by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
       ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
     return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>
       ${j.nbc ? `<p class="muted">Building code in force: ${esc(j.nbc)}</p>` : ''}<ul class="docs">${p.docs.map(row).join('')}${inherited}</ul>
