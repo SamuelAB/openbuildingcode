@@ -114,7 +114,7 @@
         <p class="fine">${m.dir ? 'The full steps for this city are just below.' : `The ${esc(region[m.prov].name)} code is shown just below.`}</p></div>`;
     } else if (code) {
       const here = munis.filter(x => x.prov === code), sp = here.filter(special);
-      info.innerHTML = `<p class="map-sum"><b>${esc(region[code].name)}.</b> ${here.length > sp.length ? `${here.length} places on the map. ` : ''}${sp.length ? `${sp.length === 1 ? 'One has' : sp.length + ' have'} rules of their own: ${sp.slice(0, 12).map(x => `<button type="button" class="linkish" data-key="${esc(x.key)}">${esc(x.name)}</button>`).join(', ')}${sp.length > 12 ? ' and more on the map' : ''}. Everywhere else, the ${region[code].name === 'Yukon' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial'} code applies.` : `The same code applies everywhere in ${esc(region[code].name)} as far as we know.`}</p>`;
+      info.innerHTML = `<p class="map-sum"><b>${esc(region[code].name)}.</b> ${here.length > sp.length ? `${here.length} places on the map. ` : ''}${sp.length ? `${sp.length === 1 ? 'One has rules of its own' : sp.length + ' have rules of their own'}: ${sp.slice(0, 12).map(x => `<button type="button" class="linkish" data-key="${esc(x.key)}">${esc(x.name)}</button>`).join(', ')}${sp.length > 12 ? ' and more on the map' : ''}. Everywhere else, the ${region[code].name === 'Yukon' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial'} code applies.` : `The same code applies everywhere in ${esc(region[code].name)} as far as we know.`}</p>`;
     } else info.innerHTML = '<p class="map-sum">Click a province or territory, or type the name of your town.</p>';
   }
 
