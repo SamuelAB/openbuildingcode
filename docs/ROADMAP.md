@@ -6,6 +6,7 @@ Static site on GitHub Pages, driven by `data/issues.json` and `data/jurisdiction
 ## Phase 2: Structured code corpus
 - Convert the free NRC PDFs (NBC/NFC/NPC/NECB 2020 and 2025) and provincial codes into structured JSON: one record per article, with ID, parent, text hash, defined terms, cross-references, referenced standards, and edition.
 - **Blocker to clear first:** NRC permission for a structured derivative (Crown copyright). Until then, store article IDs, structure and references, and link to the official text.
+- **Started:** [Clear Code](CLEAR-CODE.md), a plain-language, machine-readable rewrite of NBC Part 9 stairs, guards and escape windows, each rule citing its source article. See it on the [Clear Code page](../code.html).
 - Output: edition-to-edition and national-to-provincial diffs, which feed new audit bugs automatically.
 
 ## Phase 3: Building analysis tool (Revit and beyond)

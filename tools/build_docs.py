@@ -3,9 +3,9 @@
 Run: pip install markdown && python3 tools/build_docs.py"""
 import pathlib, re, markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'CONTRIBUTING.md', 'tools/README.md']
+PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'docs/CLEAR-CODE.md', 'CONTRIBUTING.md', 'tools/README.md']
 # Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
-ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
+ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'docs/CLEAR-CODE.md': 'roadmap', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
 ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. Bug categories', 'cats')]}
 CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>
@@ -20,6 +20,7 @@ TPL = """<!DOCTYPE html>
       <a href="{up}index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
       <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Code diffs</a>
       <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="{up}code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-code"/></svg>Clear Code</a>
       <a href="{up}docs/AUDIT-FRAMEWORK.html"{cur_method}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-method"/></svg>Method</a>
       <a href="{up}docs/ROADMAP.html"{cur_roadmap}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
       <a class="cta" href="{up}report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-flag"/></svg>Report a bug</a>
