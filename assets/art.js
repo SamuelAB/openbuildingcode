@@ -255,6 +255,52 @@
     [0, 1, 2, 3, 4, 5, 6, 7].map(i => G('pop', R(84, 78 - i * 7, 52, 8, i % 2 ? 'ws' : 'bs', 1.5), { d: i * .3, t: 6 })).join('') +
     T(110, 18, '586 amendments', 'tb') + T(110, 100, 'about 820 pages', 'tm')];
 
+  // ---------- ambiguity found in appeal decisions (Dec 2026) ----------
+  S['CA-024'] = ['How much window is allowed near the property line takes three linked articles to work out.',
+    L(112, 10, 112, 98, 'b dash') + T(126, 20, 'lot line', 'tb sm') + house(30, 98, 60) + ground() +
+    G('pulse', R(70, 70, 10, 12, 'as', 1), { t: 3 }) + G('blink', R(80, 58, 8, 8, 'bs', 1), { t: 3 }) +
+    arrow(92, 88, 110, 88, 'm') + arrow(110, 88, 92, 88, 'm') + T(101, 84, '1.5 m', 'sm tm') + G('pop', T(140, 60, '?', 'huge tb'), { t: 4 })];
+
+  S['CA-025'] = ['A driveway cut into a slope: does it count when measuring how many storeys the house has?',
+    P('M8 60L60 60L60 98L84 98L84 60L152 40', 's') + bldg(48, 20, 48, 78, 3) + R(62, 80, 20, 18, 'ws', 0) +
+    G('blink', L(8, 60, 152, 60, 'a dash'), { t: 3 }) + G('blink', L(8, 98, 152, 98, 'b dash'), { t: 3, d: 1.5 }) +
+    T(130, 56, 'grade?', 'ta sm') + T(130, 94, 'or here?', 'tb sm')];
+
+  S['CA-026'] = ['The same seven-bedroom house is one suite or seven, depending on the leases.',
+    R(30, 24, 100, 64, 'f', 0) + [0, 1, 2, 3].map(i => L(30 + i * 25, 24, 30 + i * 25, 88, 'm')).join('') + L(30, 56, 130, 56, 'm') +
+    G('pop', doc(4, 30, '', 20, 26), { t: 5 }) + T(14, 70, '1 lease', 'tm sm') +
+    G('pop', [0, 1, 2].map(i => doc(136, 14 + i * 26, '', 16, 20)).join(''), { t: 5, d: 1 }) + T(144, 100, '7 leases', 'tm sm') + T(80, 104, 'one plan, two answers', 'tb sm')];
+
+  S['CA-027'] = ['A gym in an apartment building: a minor use, or a second class of building? No number decides.',
+    bldg(40, 16, 80, 82, 4) + ground() + G('pulse', R(44, 78, 30, 18, 'ws', 0), { t: 3 }) + T(59, 90, 'gym', 'tw2 sm') +
+    G('pop', tag(80, 8, 'minor or major?', 'bf'), { t: 4 })];
+
+  S['CA-028'] = ['Appeal decisions settle one project each, and the same question comes back the next year.',
+    [0, 1, 2].map(i => G('pop', doc(14 + i * 22, 22 + i * 6, '', 22, 30), { d: i * .5, t: 6 })).join('') + T(46, 82, 'decisions', 'tm sm') +
+    doc(112, 22, 'Code', 32, 44) + G('blink', arrow(84, 44, 108, 44, 'b dash'), { t: 2.5 }) + cross(96, 60, 6) + T(128, 82, 'unchanged', 'tb sm')];
+
+  S['CA-029'] = ['Greenhouse gas levels added to the code without a published benefit.',
+    house(20, 98, 44) + ground() + ['A', 'B', 'C', 'D', 'E', 'F'].map((t, i) => G('pop', R(80 + i * 12, 70 - i * 8, 10, 28 + i * 8, i > 3 ? 'bs' : 'ws', 1), { d: i * .3, t: 6 }) + T(85 + i * 12, 104, t, 'sm tm')).join('') +
+    T(112, 18, 'benefit: ?', 'tb')];
+
+  S['ON-006'] = ['Ontario\'s list of code dispute rulings says the data is not available.',
+    win(24, 18, 112, 70, 'Open data') + T(80, 52, 'not available', 'tb') + T(80, 70, 'since 2017', 'tm sm') + G('blink', C(80, 38, 4, 'bf'), { t: 2 })];
+
+  S['BC-003'] = ['Small buildings were asked to follow the large-building rules to get a faster permit.',
+    bldg(14, 50, 40, 48, 2) + ground() + T(34, 42, 'small', 'tm') + arrow(60, 74, 96, 74, 'b dash') + T(78, 66, 'faster?', 'tb sm') +
+    doc(104, 30, 'Large', 40, 50, 'bs') + G('pop', cross(140, 32, 6), { t: 4 })];
+
+  S['BC-004'] = ['The earthquake rules were adopted first and costed ten months later.',
+    L(10, 70, 150, 70, 's') + L(36, 64, 36, 76) + T(36, 88, 'adopted', 'tm sm') + L(120, 64, 120, 76) + T(120, 88, 'cost study', 'tb sm') +
+    G('go', C(36, 70, 4, 'af'), { x: 84, t: 3 }) + G('shake', bldg(62, 20, 34, 38, 3), { t: 2 }) + T(78, 104, '10 months', 'tm')];
+
+  S['BC-005'] = ['In a walk-up with no elevator, which homes must be adaptable is unclear.',
+    bldg(40, 22, 80, 76, 3) + ground() + stairs(46, 76) + [0, 1, 2].map(i => G('pop', T(104, 40 + i * 25, '?', 'big tb'), { d: i * .5, t: 5 })).join('') + T(80, 14, 'which units?', 'tm sm')];
+
+  S['AB-003'] = ['Two and a half years to decide whether storage racks are part of the building.',
+    R(20, 30, 120, 68, 'f', 0) + ground() + [0, 1, 2].map(i => R(34 + i * 34, 44, 24, 54, 's', 0) + L(34 + i * 34, 62, 58 + i * 34, 62) + L(34 + i * 34, 80, 58 + i * 34, 80)).join('') +
+    G('shake', C(46, 54, 5, 'ws'), { t: 2 }) + G('pop', tag(80, 18, '2.5 years', 'bf'), { t: 4 })];
+
   // ---------- home page: the two routes ----------
   S['H-start'] = ['A small apartment building, ready to be designed.',
     bldg(50, 30, 60, 62, 3) + [0, 1, 2].map(r => [0, 1, 2].map(c => R(57 + c * 17, 36 + r * 20.7, 11, 9, 'as', 0)).join('')).join('') + ground(92) + G('bob', P('M80 6v14M74 14l6 6l6-6', 'a'), { t: 1.8 })];
