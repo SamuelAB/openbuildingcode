@@ -30,13 +30,17 @@
       .filter(i => !q || (i.title + ' ' + i.summary + ' ' + i.proposed_fix).toLowerCase().includes(q))
       .sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.id.localeCompare(b.id));
     $('#list').innerHTML = list.map(i => `
-      <article class="issue ${i.severity}" id="${i.id}">
+      <article class="issue with-art ${i.severity}" id="${i.id}">
+        <div class="art-slot">${window.BCArt ? BCArt.svg(i.id) : ''}</div>
+        <div>
         <div class="meta"><span>${i.id}</span><span class="pill">${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill">${i.category}</span><span class="pill ${i.severity}">${i.severity}</span><span class="pill">${i.status}</span></div>
         <h3>${esc(i.title)}</h3>
         <p>${esc(i.summary)}</p>
         <ul>${i.evidence.map(e => `<li><a href="${esc(e.url)}" rel="noopener">${esc(e.label)}</a></li>`).join('')}</ul>
         <div class="fix"><b>Proposed fix:</b> ${esc(i.proposed_fix)}</div>
+        </div>
       </article>`).join('') || '<p class="muted">No bugs match these filters.</p>';
+    if (window.BCArt) BCArt.watch($('#list'));
   }
   ['#f-jur', '#f-cat', '#f-sev', '#f-status'].forEach(s => $(s).addEventListener('change', render));
   $('#f-q').addEventListener('input', render);

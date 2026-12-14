@@ -1,8 +1,10 @@
 (async function () {
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [dir, jurDoc, issDoc, src] = await Promise.all([
-    get('data/codes-directory.json'), get('data/jurisdictions.json'), get('data/issues.json'), get('tools/sources.json')
+  const [dir, jurDoc, issDoc, src, muni] = await Promise.all([
+    get('data/codes-directory.json'), get('data/jurisdictions.json'), get('data/issues.json'), get('tools/sources.json'), get('data/municipalities.json')
   ]);
+  const towns = muni?.places || [];
+  const townById = Object.fromEntries(towns.map(t => [t.id, t]));
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const places = dir.places;
@@ -41,6 +43,38 @@
       ${b.length ? `<p class="closes">Known bugs here ${b.map(i => `<a href="index.html#${i.id}" title="${esc(i.title)}">${i.id}</a>`).join('')}</p>` : ''}
     </article>`;
   }
+  const RULE = { 'provincial': ['Provincial code applies', 'good'], 'own-code': ['Own building code', 'bad'], 'bylaw': ['Code adopted by local by-law', 'warn'], 'adds-standard': ['Adds a local standard', 'warn'], 'partial': ['Local by-law for some buildings', 'warn'] };
+  function townCard(t) {
+    const prov = byCode[t.prov];
+    let [label, tone] = RULE[t.rules] || [t.rules, 'good'];
+    if (t.rules === 'provincial' && prov.kind === 'territory') label = 'Territorial code applies';
+    const note = t.note || `${prov.name}'s ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code applies here as is. Your permit comes from the municipality or, outside towns, from the ${prov.kind === 'territory' ? 'territory' : 'province'}.`;
+    return `<article class="box info place town" id="card-town">
+      <p class="lbl">${esc(prov.name)}${t.pop ? ` · about ${t.pop.toLocaleString('en-CA')} people` : ''}</p>
+      <h2>${esc(t.name)} <span class="pill ${tone === 'bad' ? 'high' : tone === 'warn' ? 'medium' : 'low'}">${esc(label)}</span></h2>
+      <p class="lede">${esc(note)}</p>
+      <p class="fine">Confirm with the local permit office before you design. Below: the ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code that applies.</p>
+    </article>`;
+  }
+  function showTown(id) {
+    const t = townById[id]; if (!t) return false;
+    let html = townCard(t);
+    if (t.dir && byCode[t.dir]) html += card(byCode[t.dir], true);
+    html += card(byCode[t.prov], true);
+    $('#result').innerHTML = html;
+    $('#place').value = t.dir || t.prov;
+    $('#town').value = t.name;
+    return true;
+  }
+  window.BCFind = { showTown, towns };
+  const dl = $('#towns');
+  if (dl) dl.innerHTML = towns.map(t => `<option value="${esc(t.name)}, ${t.prov}"></option>`).join('');
+  const townInput = $('#town');
+  if (townInput) townInput.addEventListener('change', e => {
+    const v = e.target.value.trim().toLowerCase();
+    const t = towns.find(t => `${t.name}, ${t.prov}`.toLowerCase() === v) || towns.find(t => t.name.toLowerCase() === v.replace(/,.*$/, ''));
+    if (t) { history.replaceState(null, '', '#town/' + t.id); showTown(t.id); }
+  });
   function show(code) {
     const p = byCode[code];
     if (!p) { $('#result').innerHTML = ''; return; }
@@ -50,11 +84,11 @@
     $('#result').innerHTML = html;
   }
   $('#place').addEventListener('change', e => { history.replaceState(null, '', e.target.value ? '#' + e.target.value : location.pathname); show(e.target.value); });
-  const fromHash = () => { const c = location.hash.slice(1); if (byCode[c]) { $('#place').value = c; show(c); } };
+  const fromHash = () => { const c = decodeURIComponent(location.hash.slice(1)); if (c.startsWith('town/')) { showTown(c.slice(5)); return; } if (byCode[c]) { $('#place').value = c; if ($('#town')) $('#town').value = ''; show(c); } };
   addEventListener('hashchange', fromHash); fromHash();
 
   // full table
-  $('#all-note').textContent = `Editions in force as of ${jurDoc.as_of}, from the CBHCC adoption tracker.`;
+  $('#all-note').textContent = `Editions in force as of ${jurDoc.as_of}, from the CBHCC adoption tracker. ${towns.length.toLocaleString('en-CA')} cities, towns and communities are searchable above.`;
   const order = groups.flatMap(([k]) => places.filter(p => p.kind === k));
   $('#all-table tbody').innerHTML = order.map(p => `<tr>
       <td><a href="#${p.code}">${esc(p.name)}</a>${p.parent ? ` <span class="muted">${esc(byCode[p.parent].name)}</span>` : ''}</td>

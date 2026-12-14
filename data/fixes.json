@@ -12,16 +12,30 @@
         "CA-001",
         "CA-002",
         "ON-004"
-      ]
+      ],
+      "level": "national"
     },
     {
       "id": "F2",
       "title": "Publish codes as open structured data",
       "problem": "Free means a PDF. There is no machine-readable edition, no permanent link per article and no change log, so every checking tool has to re-type the code by hand.",
-      "fix": "NRC and the provinces publish each code as structured data (XML or JSON) with a permanent URL per article, an open licence and a machine-readable change log between editions. This is the precondition for automated checking in Revit or IFC.",
+      "fix": "The National Research Council and the provinces publish each code as structured data (XML or JSON) with a permanent URL per article, an open licence and a machine-readable change log between editions. This is the precondition for automated checking in Revit or Industry Foundation Classes.",
       "closes": [
         "CA-003",
         "CA-016"
+      ],
+      "level": "national"
+    },
+    {
+      "id": "F13",
+      "level": "provincial",
+      "title": "Publish every provincial change in full, free and online",
+      "problem": "Ontario's 586 amendments to the national code are handed out only by email, marked for non-commercial use, and earlier versions are not offered at all. Other provinces post their changes as regulations anyone can read.",
+      "fix": "Every province and territory posts its amendments, current and past, on its official laws site under the same open terms as its regulations. Ontario's Legislation Act s. 62(4) already requires incorporated documents to be readily available.",
+      "closes": [
+        "ON-004",
+        "ON-005",
+        "ON-001"
       ]
     },
     {
@@ -41,13 +55,14 @@
         "PE-001",
         "YT-002",
         "SK-002"
-      ]
+      ],
+      "level": "provincial"
     },
     {
       "id": "F4",
       "title": "Fixed adoption windows",
       "problem": "A five-year code takes close to a decade to reach the job site. Nunavut is still on 2015, and small territories adopt late or not at all.",
-      "fix": "Binding adoption within 18 to 24 months of national publication under the CFTA reconciliation agreement, with small jurisdictions adopting automatically unless they opt out.",
+      "fix": "Binding adoption within 18 to 24 months of national publication under the Canadian Free Trade Agreement reconciliation agreement, with small jurisdictions adopting automatically unless they opt out.",
       "closes": [
         "CA-005",
         "NU-001",
@@ -55,7 +70,8 @@
         "YT-001",
         "NL-001",
         "ON-002"
-      ]
+      ],
+      "level": "provincial"
     },
     {
       "id": "F5",
@@ -66,7 +82,8 @@
         "CA-005",
         "QC-001",
         "AB-001"
-      ]
+      ],
+      "level": "national"
     },
     {
       "id": "F6",
@@ -77,7 +94,8 @@
         "CA-006",
         "CA-013",
         "QC-004"
-      ]
+      ],
+      "level": "national"
     },
     {
       "id": "F7",
@@ -88,7 +106,8 @@
         "QC-001",
         "SK-001",
         "NS-001"
-      ]
+      ],
+      "level": "provincial"
     },
     {
       "id": "F8",
@@ -101,7 +120,8 @@
         "ON-003",
         "QC-002",
         "QC-003"
-      ]
+      ],
+      "level": "municipal"
     },
     {
       "id": "F9",
@@ -112,7 +132,8 @@
         "CA-007",
         "CA-015",
         "CA-009"
-      ]
+      ],
+      "level": "national"
     },
     {
       "id": "F10",
@@ -121,7 +142,8 @@
       "fix": "A published process for owners and municipalities to flag absurd outcomes, with a deadline for a ruling, publication of the result, and a feed into the next amendment.",
       "closes": [
         "QC-005"
-      ]
+      ],
+      "level": "provincial"
     },
     {
       "id": "F11",
@@ -131,17 +153,49 @@
       "closes": [
         "CA-011",
         "CA-012"
-      ]
+      ],
+      "level": "national"
     },
     {
       "id": "F12",
       "title": "One national code for existing buildings",
       "problem": "Every province writes its own rules for renovating and converting existing buildings, and the simple-house structural rules have so many limits that ordinary houses end up needing engineers.",
-      "fix": "A national existing-buildings code that provinces adopt like the NBC, and wider prescriptive rules for common houses and conversions.",
+      "fix": "A national existing-buildings code that provinces adopt like the National Building Code, and wider prescriptive rules for common houses and conversions.",
       "closes": [
         "CA-017",
         "CA-014"
+      ],
+      "level": "national"
+    },
+    {
+      "id": "F14",
+      "level": "municipal",
+      "title": "Every town states the code it enforces, in one public list",
+      "problem": "In Newfoundland and Labrador, St. John's and the towns adopt the code through their own by-laws. In Quebec, fire codes and rules for small homes are set town by town. There is no single place that says which code applies at a given address.",
+      "fix": "Each permit office publishes, in a standard format, the code editions, local by-laws and energy tier it enforces, feeding one national open dataset. Our Find your code page is a first prototype of that list.",
+      "closes": [
+        "NL-001",
+        "QC-003",
+        "QC-002",
+        "BC-001"
       ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "national",
+      "title": "National",
+      "intro": "Fixes for the national model codes and the bodies that write them (National Research Council and the Canadian Board for Harmonized Construction Codes). These come first: every province builds on this text."
+    },
+    {
+      "id": "provincial",
+      "title": "Provinces and territories",
+      "intro": "Fixes for how each province and territory adopts, changes and publishes the national code."
+    },
+    {
+      "id": "municipal",
+      "title": "Cities and regions",
+      "intro": "Fixes for the local layer: city codes, by-laws and standards added on top of the provincial code."
     }
   ]
 }
