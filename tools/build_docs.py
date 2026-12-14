@@ -3,7 +3,7 @@
 Run: pip install markdown && python3 tools/build_docs.py"""
 import pathlib, re, markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'CONTRIBUTING.md', 'tools/README.md']
+PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'docs/CLEAR-CODE.md', 'CONTRIBUTING.md', 'tools/README.md']
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Building Code Bug Tracker</title><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
@@ -15,6 +15,7 @@ TPL = """<!DOCTYPE html>
       <a href="{up}index.html#issues">Bugs</a>
       <a href="{up}diff.html">Code diffs</a>
       <a href="{up}changes.html">What needs to change</a>
+      <a href="{up}code.html">Clear Code</a>
       <a href="{up}docs/AUDIT-FRAMEWORK.html">Method</a>
       <a href="{up}docs/ROADMAP.html">Roadmap</a>
       <a href="{up}CONTRIBUTING.html">Report a bug</a>
