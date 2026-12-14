@@ -58,7 +58,7 @@
 
   const am = await Promise.all(amend.map(a => fetch(`data/amendments/${a.code}.json`).then(r => r.json())));
   am.sort((a, b) => a.count - b.count);
-  $('#amend tbody').innerHTML = am.map(a => `<tr><td><a href="#amend-${a.code}" data-code="${a.code}" class="am">${esc(a.name)}</a></td><td><a href="${esc(a.source_url)}">${esc(a.regulation)}</a></td><td>${a.count}</td><td>${a.notes.map(esc).join('<br>')}</td></tr>`).join('');
+  $('#amend tbody').innerHTML = am.map(a => `<tr><td><a href="#amend-${a.code}" data-code="${a.code}" class="am">${window.BCFlag ? BCFlag(a.code, 1) : ''}${esc(a.name)}</a></td><td><a href="${esc(a.source_url)}">${esc(a.regulation)}</a></td><td>${a.count}</td><td>${a.notes.map(esc).join('<br>')}</td></tr>`).join('');
   document.querySelectorAll('a.am').forEach(el => el.addEventListener('click', e => {
     const a = am.find(x => x.code === el.dataset.code);
     $('#amend-detail').innerHTML = `<h3>${esc(a.name)}: ${a.count} amendments</h3><div class="table-wrap"><table><thead><tr><th>Code</th><th>Div</th><th>Provision</th><th>Title</th><th>Action</th></tr></thead><tbody>` +

@@ -33,7 +33,7 @@
       <article class="issue with-art ${i.severity}" id="${i.id}">
         <div class="art-slot">${window.BCArt ? BCArt.svg(i.id) : ''}</div>
         <div>
-        <div class="meta"><span>${i.id}</span><span class="pill">${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill">${i.category}</span><span class="pill ${i.severity}">${i.severity}</span><span class="pill">${i.status}</span></div>
+        <div class="meta"><span>${i.id}</span><span class="pill place">${window.BCFlag ? BCFlag(i.jurisdiction, 1) : ''}${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill">${i.category}</span><span class="pill ${i.severity}">${i.severity}</span><span class="pill">${i.status}</span></div>
         <h3>${esc(i.title)}</h3>
         <p>${esc(i.summary)}</p>
         <ul>${i.evidence.map(e => `<li><a href="${esc(e.url)}" rel="noopener">${esc(e.label)}</a></li>`).join('')}</ul>
@@ -54,7 +54,7 @@
   $('#map-note').innerHTML = `As of ${esc(jurDoc.as_of)}. Source: <a href="${esc(jurDoc.source)}">CBHCC adoption tracker</a>.`;
   $('#jur-table tbody').innerHTML = jurs.map(j => {
     const n = issues.filter(i => i.jurisdiction === j.code).length;
-    return `<tr><td><a href="${esc(j.link)}" rel="noopener">${esc(j.name)}</a></td><td>${esc(j.model)}</td><td>${esc(j.nbc)}</td><td>${esc(j.nfc)}</td><td>${esc(j.npc)}</td><td>${esc(j.necb)}</td>
+    return `<tr><td>${window.BCFlag ? BCFlag(j.code, 1) : ''}<a href="${esc(j.link)}" rel="noopener">${esc(j.name)}</a></td><td>${esc(j.model)}</td><td>${esc(j.nbc)}</td><td>${esc(j.nfc)}</td><td>${esc(j.npc)}</td><td>${esc(j.necb)}</td>
       <td><a href="#jur-${j.code}" onclick="document.querySelector('#f-jur').value='${j.code}';document.querySelector('#f-jur').dispatchEvent(new Event('change'));document.querySelector('#issues').scrollIntoView()">${n}</a></td></tr>`;
   }).join('');
 })();

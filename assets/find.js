@@ -36,7 +36,7 @@
     steps.push(`<li><b>Ask</b><ul>${links([p.ask])}</ul></li>`);
     return `<article class="box ${also ? '' : 'info'} place" id="card-${p.code}">
       ${also ? `<p class="lbl">Also applies: ${esc(p.name)}</p>` : ''}
-      <h2>${esc(p.name)}</h2>
+      <h2>${window.BCFlag ? BCFlag(p.parent || p.code, 1) : ''}${esc(p.name)}</h2>
       <p class="lede">${esc(p.plain)}</p>
       ${editions(p.code)}
       <ol class="steps">${steps.join('')}</ol>
@@ -51,7 +51,7 @@
     const note = t.note || `${prov.name}'s ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code applies here as is. Your permit comes from the municipality or, outside towns, from the ${prov.kind === 'territory' ? 'territory' : 'province'}.`;
     return `<article class="box info place town" id="card-town">
       <p class="lbl">${esc(prov.name)}${t.pop ? ` · about ${t.pop.toLocaleString('en-CA')} people` : ''}</p>
-      <h2>${esc(t.name)} <span class="pill ${tone === 'bad' ? 'high' : tone === 'warn' ? 'medium' : 'low'}">${esc(label)}</span></h2>
+      <h2>${window.BCFlag ? BCFlag(t.prov, 1) : ''}${esc(t.name)} <span class="pill ${tone === 'bad' ? 'high' : tone === 'warn' ? 'medium' : 'low'}">${esc(label)}</span></h2>
       <p class="lede">${esc(note)}</p>
       <p class="fine">Confirm with the local permit office before you design. Below: the ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code that applies.</p>
     </article>`;
