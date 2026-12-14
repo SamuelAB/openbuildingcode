@@ -46,7 +46,7 @@
     if (!p) { $('#result').innerHTML = ''; return; }
     let html = card(p);
     if (p.parent) html += card(byCode[p.parent], true);
-    else if (p.cities) html += `<p class="fine">Building in ${p.cities.map(c => `<a href="#${c}">${esc(byCode[c].name)}</a>`).join(', ')}? ${p.cities.length > 1 ? "Those cities add" : "That city adds"} ${p.cities.length > 1 ? "" : ""}</p>`;
+    else if (p.cities) html += `<p class="fine">Building in ${p.cities.map(c => `<a href="#${c}">${esc(byCode[c].name)}</a>`).join(', ')}? ${p.cities.length > 1 ? "Those cities add their" : "That city adds its"} own rules.</p>`;
     $('#result').innerHTML = html;
   }
   $('#place').addEventListener('change', e => { history.replaceState(null, '', e.target.value ? '#' + e.target.value : location.pathname); show(e.target.value); });
