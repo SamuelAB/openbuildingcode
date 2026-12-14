@@ -3,11 +3,12 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sources = await fetch('tools/sources.json').then(r => r.json());
   const done = sources.jurisdictions.filter(j => j.status === 'done');
+  const amend = sources.jurisdictions.filter(j => j.status === 'done-amendments');
   const cache = {};
   const PART_NAMES = {'A-1':'Div A Part 1 Compliance','A-2':'Div A Part 2 Objectives','A-3':'Div A Part 3 Functional statements','B-1':'Div B Part 1 General','B-2':'Div B Part 2 Farm buildings','B-3':'Div B Part 3 Fire protection, occupant safety, accessibility','B-4':'Div B Part 4 Structural design','B-5':'Div B Part 5 Environmental separation','B-6':'Div B Part 6 HVAC','B-7':'Div B Part 7 Plumbing','B-8':'Div B Part 8 Construction site safety','B-9':'Div B Part 9 Housing and small buildings','B-10':'Div B Part 10 (provincial)','B-11':'Div B Part 11 (provincial)','C-1':'Div C Part 1 General','C-2':'Div C Part 2 Administrative'};
 
   for (const j of done) $('#j').insertAdjacentHTML('beforeend', `<option value="${j.code}">${esc(j.label)}</option>`);
-  $('#todo').innerHTML = sources.jurisdictions.filter(j => j.status !== 'done').map(j => `<li><b>${j.code}</b> ${esc(j.label)}: <span class="muted">${esc(j.status)}</span></li>`).join('');
+  $('#todo').innerHTML = sources.jurisdictions.filter(j => !j.status.startsWith('done')).map(j => `<li><b>${j.code}</b> ${esc(j.label)}: <span class="muted">${esc(j.status)}</span></li>`).join('');
 
   async function load(code) {
     if (!cache[code]) cache[code] = await fetch(`data/diffs/${code}.json`).then(r => r.json());
@@ -54,4 +55,13 @@
   ['#k', '#p'].forEach(s => $(s).addEventListener('change', () => render(false)));
   $('#q').addEventListener('input', () => render(false));
   render(true);
+
+  const am = await Promise.all(amend.map(a => fetch(`data/amendments/${a.code}.json`).then(r => r.json())));
+  am.sort((a, b) => a.count - b.count);
+  $('#amend tbody').innerHTML = am.map(a => `<tr><td><a href="#amend-${a.code}" data-code="${a.code}" class="am">${esc(a.name)}</a></td><td><a href="${esc(a.source_url)}">${esc(a.regulation)}</a></td><td>${a.count}</td><td>${a.notes.map(esc).join('<br>')}</td></tr>`).join('');
+  document.querySelectorAll('a.am').forEach(el => el.addEventListener('click', e => {
+    const a = am.find(x => x.code === el.dataset.code);
+    $('#amend-detail').innerHTML = `<h3>${esc(a.name)}: ${a.count} amendments</h3><div class="table-wrap"><table><thead><tr><th>Code</th><th>Div</th><th>Provision</th><th>Title</th><th>Action</th></tr></thead><tbody>` +
+      a.items.map(i => `<tr><td>${esc(i.code)}</td><td>${esc(i.div)}</td><td>${esc(i.ref)}</td><td>${esc(i.title)}</td><td>${esc(i.action)}</td></tr>`).join('') + '</tbody></table></div>';
+  }));
 })();
