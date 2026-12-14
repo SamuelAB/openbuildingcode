@@ -1,67 +1,135 @@
 (async function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sources = await fetch('tools/sources.json').then(r => r.json());
-  const done = sources.jurisdictions.filter(j => j.status === 'done');
-  const amend = sources.jurisdictions.filter(j => j.status === 'done-amendments');
-  const cache = {};
-  const PART_NAMES = {'A-1':'Div A Part 1 Compliance','A-2':'Div A Part 2 Objectives','A-3':'Div A Part 3 Functional statements','B-1':'Div B Part 1 General','B-2':'Div B Part 2 Farm buildings','B-3':'Div B Part 3 Fire protection, occupant safety, accessibility','B-4':'Div B Part 4 Structural design','B-5':'Div B Part 5 Environmental separation','B-6':'Div B Part 6 HVAC','B-7':'Div B Part 7 Plumbing','B-8':'Div B Part 8 Construction site safety','B-9':'Div B Part 9 Housing and small buildings','B-10':'Div B Part 10 (provincial)','B-11':'Div B Part 11 (provincial)','C-1':'Div C Part 1 General','C-2':'Div C Part 2 Administrative'};
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [ov, map] = await Promise.all([get('data/diffs/overview.json'), get('data/map-canada.json')]);
+  const rows = ov.rows;
+  const shape = Object.fromEntries((map?.regions || []).map(r => [r.code, r]));
+  const PART = {'A-1':'Division A, Part 1: Compliance','A-2':'Division A, Part 2: Objectives','A-3':'Division A, Part 3: Functional statements','B-1':'Division B, Part 1: General','B-2':'Division B, Part 2: Farm buildings','B-3':'Division B, Part 3: Fire protection, occupant safety and accessibility','B-4':'Division B, Part 4: Structural design','B-5':'Division B, Part 5: Environmental separation','B-6':'Division B, Part 6: Heating, ventilating and air-conditioning','B-7':'Division B, Part 7: Plumbing','B-8':'Division B, Part 8: Safety during construction','B-9':'Division B, Part 9: Houses and small buildings','B-10':'Division B, Part 10 (provincial)','B-11':'Division B, Part 11 (provincial)','C-1':'Division C, Part 1: General','C-2':'Division C, Part 2: Administration','C-3':'Division C, Part 3 (provincial)'};
+  const ACTION = {replaced: 'replaced', repealed: 'removed', revoked: 'removed', added: 'added', modified: 'changed', amended: 'changed', 'tier selected': 'tier chosen'};
+  const max = Math.max(...rows.map(r => r.pct || 0));
+  const tone = p => p == null ? 'none' : p >= 15 ? 'far' : p >= 1 ? 'mid' : 'near';
+  const pctText = r => r.pct == null ? 'not measured yet' : r.touched === 0 ? 'no text changes' : r.pct < 0.5 ? `${r.touched} provision${r.touched === 1 ? '' : 's'} changed` : `${r.minimum ? 'at least ' : ''}${r.pct}%`;
 
-  for (const j of done) $('#j').insertAdjacentHTML('beforeend', `<option value="${j.code}">${esc(j.label)}</option>`);
-  $('#todo').innerHTML = sources.jurisdictions.filter(j => !j.status.startsWith('done')).map(j => `<li><b>${j.code}</b> ${esc(j.label)}: <span class="muted">${esc(j.status)}</span></li>`).join('');
-
-  async function load(code) {
-    if (!cache[code]) cache[code] = await fetch(`data/diffs/${code}.json`).then(r => r.json());
-    return cache[code];
+  function silhouette(code) {
+    const s = shape[code === 'VAN' ? 'BC' : code];
+    if (!s) return '<svg class="sil" viewBox="0 0 10 10"></svg>';
+    const [x0, y0, x1, y1] = s.bbox, w = x1 - x0, h = y1 - y0, pad = Math.max(w, h) * 0.06;
+    const dot = code === 'VAN' ? `<circle cx="${x0 + w * 0.32}" cy="${y1 - h * 0.08}" r="${Math.max(w, h) * 0.05}" class="dot"/>` : '';
+    return `<svg class="sil" viewBox="${x0 - pad} ${y0 - pad} ${w + 2 * pad} ${h + 2 * pad}" aria-hidden="true"><path d="${s.d}"/>${dot}</svg>`;
   }
-  const fromHash = () => { const m = location.hash.match(/^#(\w+)/); if (m && done.some(j => j.code === m[1])) $('#j').value = m[1]; };
-  fromHash();
 
-  async function render(resetPart) {
-    const d = await load($('#j').value);
-    location.hash = d.code;
-    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Method: ${esc(d.method)}.`;
+  // macro: ranked bars
+  $('#macro-note').textContent = ov.note;
+  $('#bars').innerHTML = rows.map(r => `
+    <button class="bar ${tone(r.pct)}" data-code="${r.code}">
+      <span class="bar-name">${window.BCFlag ? BCFlag(r.code, 1) : ''}${esc(r.name)}</span>
+      <span class="bar-track"><span class="bar-fill" style="--w:${r.pct == null ? 0 : Math.max(0.6, 100 * r.pct / max)}%"></span></span>
+      <span class="bar-val">${pctText(r)}</span>
+    </button>`).join('');
+
+  // tiles
+  $('#tiles').innerHTML = rows.map(r => `
+    <button class="tile ${tone(r.pct)}" role="tab" data-code="${r.code}" aria-selected="false">
+      ${silhouette(r.code)}
+      <span class="tile-name">${window.BCFlag ? BCFlag(r.code, 1) : ''}${esc(r.name)}</span>
+      <span class="tile-val">${pctText(r)}</span>
+      <span class="tile-model">${esc(ov.models[r.model])}</span>
+    </button>`).join('');
+  document.querySelectorAll('[data-code]').forEach(b => b.addEventListener('click', () => { select(b.dataset.code); $('#micro').scrollIntoView({ behavior: 'smooth' }); }));
+
+  // micro
+  const cache = {};
+  const load = async (kind, code) => cache[kind + code] ??= await get(`data/${kind}/${code}.json`);
+  async function select(code) {
+    const r = rows.find(x => x.code === code) || rows[0];
+    history.replaceState(null, '', '#' + r.code);
+    document.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-selected', String(t.dataset.code === r.code)));
+    $('#micro-h').innerHTML = `${window.BCFlag ? BCFlag(r.code, 1) : ''}${esc(r.name)}: ${esc(r.label)}`;
+    if (r.detail === 'diff') return renderDiff(await load('diffs', r.code));
+    if (r.detail === 'amendments') return renderAmend(r, await load('amendments', r.code));
+    $('#src').textContent = '';
+    $('#stats').innerHTML = '';
+    $('#detail').innerHTML = `<div class="box info"><p>We have not compared this code yet: ${esc(r.todo || "")}.</p><p>In force: ${esc(r.in_force || 'see Find your code')}. <a href="find.html#${r.code}">Where to read it</a>.</p></div>`;
+  }
+  const stat = list => list.map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
+
+  function renderDiff(d) {
+    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.`;
     const t = d.totals;
-    $('#stats').innerHTML = [['Identical articles', t.identical], ['Changed', t.changed], ['Substantive changes', t.substantive], ['Added', t.added], ['Removed', t.removed]]
-      .map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
-    $('#parts tbody').innerHTML = Object.entries(d.parts).map(([p, v]) =>
-      `<tr><td>${esc(PART_NAMES[p] || p)}</td><td>${v.changed}</td><td>${v.substantive}</td><td>${v.added}</td><td>${v.removed}</td></tr>`).join('');
-    if (resetPart) {
-      $('#p').innerHTML = '<option value="">All</option>' + Object.keys(d.parts).map(p => `<option value="${p}">${esc(PART_NAMES[p] || p)}</option>`).join('');
-    }
-    const kind = $('#k').value, part = $('#p').value, q = $('#q').value.toLowerCase();
-    const inPart = a => !part || `${a.div}-${a.art.split('.')[0]}` === part;
-    const match = a => !q || (a.art + ' ' + a.title).toLowerCase().includes(q);
-    let html = '';
-    if (kind === 'added' || kind === 'removed') {
-      const items = d[kind].filter(inPart).filter(match);
-      html = `<div class="table-wrap"><table><thead><tr><th>Article</th><th>Title</th></tr></thead><tbody>` +
-        items.map(a => `<tr><td>${a.div} ${a.art}</td><td>${esc(a.title)}</td></tr>`).join('') + '</tbody></table></div>';
-      $('#list-h').textContent = `Articles ${kind} (${items.length})`;
-    } else {
-      const items = d.changed.filter(c => kind === 'all' || c.class === 'substantive').filter(inPart).filter(match)
-        .sort((a, b) => b.changed_words - a.changed_words);
+    $('#stats').innerHTML = stat([['Articles identical', t.identical], ['Articles changed', t.changed], ['Substantive changes', t.substantive], ['Articles added', t.added], ['Articles removed', t.removed]]);
+    const maxp = Math.max(...Object.values(d.parts).map(v => v.changed + v.added + v.removed));
+    $('#detail').innerHTML = `
+      <h3>By Part</h3>
+      <div class="parts">${Object.entries(d.parts).map(([p, v]) => `
+        <button class="part" data-part="${p}"><span class="part-name">${esc(PART[p] || p)}</span>
+          <span class="part-bar"><span class="seg ch" style="--w:${100 * v.changed / maxp}%"></span><span class="seg ad" style="--w:${100 * v.added / maxp}%"></span><span class="seg rm" style="--w:${100 * v.removed / maxp}%"></span></span>
+          <span class="part-val">${v.changed} changed · ${v.added} added · ${v.removed} removed</span></button>`).join('')}</div>
+      <p class="legend"><span class="seg ch"></span> changed <span class="seg ad"></span> added <span class="seg rm"></span> removed</p>
+      <h3 id="list-h">Articles</h3>
+      <div class="filters">
+        <div class="seg-btns" id="k">${[['substantive', 'Substantive changes'], ['all', 'All changes'], ['added', 'Added'], ['removed', 'Removed']].map(([v, l], i) => `<button data-k="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+        <select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(d.parts).map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select>
+        <input id="q" type="search" placeholder="Search article titles…">
+      </div>
+      <div id="list"></div>`;
+    let kind = 'substantive';
+    const list = () => {
+      const part = $('#p').value, q = $('#q').value.toLowerCase();
+      const inPart = a => !part || `${a.div}-${a.art.split('.')[0]}` === part;
+      const match = a => !q || (a.art + ' ' + a.title).toLowerCase().includes(q);
+      if (kind === 'added' || kind === 'removed') {
+        const items = d[kind].filter(inPart).filter(match);
+        $('#list-h').textContent = `Articles ${kind} (${items.length})`;
+        $('#list').innerHTML = items.length ? `<div class="table-wrap"><table><thead><tr><th>Article</th><th>Title</th></tr></thead><tbody>${items.map(a => `<tr><td>Division ${a.div}, ${a.art}</td><td>${esc(a.title)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nothing matches.</p>';
+        return;
+      }
+      const items = d.changed.filter(c => kind === 'all' || c.class === 'substantive').filter(inPart).filter(match).sort((a, b) => b.changed_words - a.changed_words);
       $('#list-h').textContent = `Changed articles (${items.length}), largest first`;
-      html = items.map(c => `
+      $('#list').innerHTML = items.map(c => `
         <article class="issue ${c.class === 'substantive' ? 'medium' : 'low'}">
-          <div class="meta"><span>Div ${c.div} ${c.art}</span><span class="pill">${c.class}</span><span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
+          <div class="meta"><span>Division ${c.div}, ${c.art}</span><span class="pill">${c.class}</span><span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
           <h3>${esc(c.title)}</h3>
           <ul>${c.ops.map(o => `<li><span class="muted">${o.op}</span> ${o.from ? `<del>${esc(o.from)}</del>` : ''} ${o.to ? `<ins>${esc(o.to)}</ins>` : ''}</li>`).join('')}</ul>
-        </article>`).join('');
-    }
-    $('#list').innerHTML = html || '<p class="muted">Nothing matches.</p>';
+        </article>`).join('') || '<p class="muted">Nothing matches.</p>';
+    };
+    document.querySelectorAll('#k button').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; document.querySelectorAll('#k button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); list(); }));
+    document.querySelectorAll('.part').forEach(b => b.addEventListener('click', () => { $('#p').value = b.dataset.part; list(); $('#list-h').scrollIntoView({ behavior: 'smooth' }); }));
+    $('#p').addEventListener('change', list); $('#q').addEventListener('input', list);
+    list();
   }
-  $('#j').addEventListener('change', () => render(true));
-  ['#k', '#p'].forEach(s => $(s).addEventListener('change', () => render(false)));
-  $('#q').addEventListener('input', () => render(false));
-  render(true);
 
-  const am = await Promise.all(amend.map(a => fetch(`data/amendments/${a.code}.json`).then(r => r.json())));
-  am.sort((a, b) => a.count - b.count);
-  $('#amend tbody').innerHTML = am.map(a => `<tr><td><a href="#amend-${a.code}" data-code="${a.code}" class="am">${window.BCFlag ? BCFlag(a.code, 1) : ''}${esc(a.name)}</a></td><td><a href="${esc(a.source_url)}">${esc(a.regulation)}</a></td><td>${a.count}</td><td>${a.notes.map(esc).join('<br>')}</td></tr>`).join('');
-  document.querySelectorAll('a.am').forEach(el => el.addEventListener('click', e => {
-    const a = am.find(x => x.code === el.dataset.code);
-    $('#amend-detail').innerHTML = `<h3>${esc(a.name)}: ${a.count} amendments</h3><div class="table-wrap"><table><thead><tr><th>Code</th><th>Div</th><th>Provision</th><th>Title</th><th>Action</th></tr></thead><tbody>` +
-      a.items.map(i => `<tr><td>${esc(i.code)}</td><td>${esc(i.div)}</td><td>${esc(i.ref)}</td><td>${esc(i.title)}</td><td>${esc(i.action)}</td></tr>`).join('') + '</tbody></table></div>';
-  }));
+  function renderAmend(r, a) {
+    $('#src').innerHTML = `Source: <a href="${esc(a.source_url)}">${esc(a.regulation)}</a>. ${esc(a.method || '')}.`;
+    $('#stats').innerHTML = stat([['Amendments', a.count], ['Provisions named', r.touched], ['Share of the national code', pctText(r)]]);
+    const items = Array.isArray(a.items) ? a.items : [];
+    const partOf = i => { const m = i.ref.match(/(\d+)\./); return m ? `${i.div}-${m[1]}` : `${i.div}-?`; };
+    const byPart = {};
+    items.forEach(i => { const p = partOf(i); byPart[p] = (byPart[p] || 0) + 1; });
+    const maxp = Math.max(1, ...Object.values(byPart));
+    const notes = Array.isArray(a.notes) ? a.notes : [];
+    $('#detail').innerHTML = `
+      ${notes.length ? `<div class="box info"><p class="lbl">Highlights</p><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+      ${r.code === 'ON' ? `<p class="fine">Ontario's Amendment Document is supplied for non-commercial use, so we list provision numbers only. <a href="changes.html#ontario">Why it should be public</a>.</p>` : ''}
+      ${items.length ? `<h3>By Part</h3><div class="parts">${Object.entries(byPart).sort().map(([p, n]) => `
+        <button class="part" data-part="${p}"><span class="part-name">${esc(PART[p] || p)}</span><span class="part-bar"><span class="seg ch" style="--w:${100 * n / maxp}%"></span></span><span class="part-val">${n} amendment${n === 1 ? '' : 's'}</span></button>`).join('')}</div>
+      <h3 id="list-h">Amendments</h3>
+      <div class="filters"><select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(byPart).sort().map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select><input id="q" type="search" placeholder="Search provisions…"></div>
+      <div id="list"></div>` : '<p class="muted">This jurisdiction adopts the national code without changes to its text.</p>'}`;
+    if (!items.length) return;
+    const list = () => {
+      const p = $('#p').value, q = $('#q').value.toLowerCase();
+      const f = items.filter(i => (!p || partOf(i) === p) && (!q || (i.ref + ' ' + i.title).toLowerCase().includes(q)));
+      $('#list-h').textContent = `Amendments (${f.length})`;
+      $('#list').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Division</th><th>Provision</th><th>Subject</th><th>What happens</th></tr></thead><tbody>${f.map(i => `<tr><td>${esc(i.div)}</td><td>${esc(i.ref)}</td><td>${esc(i.title)}</td><td>${esc(ACTION[i.action] || i.action)}</td></tr>`).join('')}</tbody></table></div>`;
+    };
+    document.querySelectorAll('.part').forEach(b => b.addEventListener('click', () => { $('#p').value = b.dataset.part; list(); $('#list-h').scrollIntoView({ behavior: 'smooth' }); }));
+    $('#p').addEventListener('change', list); $('#q').addEventListener('input', list);
+    list();
+  }
+
+  const fromHash = () => { const c = location.hash.slice(1); select(rows.some(r => r.code === c) ? c : 'ON'); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+  if (window.BCArt && BCArt.watch) BCArt.watch(document.querySelector('#tiles'));
 })();
