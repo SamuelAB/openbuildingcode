@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your building code | Building Code Bug Tracker</title>
+<meta name="description" content="Every building code in Canada in one place: national, provincial, territorial and city codes, with the official link and what applies where you build.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="find.html" aria-current="page">Find your code</a>
+      <a href="index.html#issues">Bugs</a>
+      <a href="diff.html">Code diffs</a>
+      <a href="changes.html">What needs to change</a>
+      <a href="docs/AUDIT-FRAMEWORK.html">Method</a>
+      <a href="docs/ROADMAP.html">Roadmap</a>
+      <a href="CONTRIBUTING.html">Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Find your building code</h1>
+  <p class="lede">Every building code in Canada in one place. Pick where you are building to see which code applies, where to read it for free, and who to ask.</p>
+  <div class="picker">
+    <label for="place">Where are you building?</label>
+    <select id="place"></select>
+  </div>
+  <div id="result"></div>
+
+  <section id="all">
+    <h2>All codes at a glance</h2>
+    <p class="muted" id="all-note"></p>
+    <div class="table-wrap"><table id="all-table">
+      <thead><tr><th>Where</th><th>Building code in force</th><th>Read it</th><th>Local changes</th><th>Who to ask</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+  <p class="fine">We link only to official government sources. Always confirm the code in force with your permit office before you design or build. Missing a city with its own rules? <a href="CONTRIBUTING.html">Tell us</a>.</p>
+</main>
+<footer class="wrap">
+  <p>Not legal advice. Data: <a href="data/codes-directory.json">codes-directory.json</a>, <a href="data/jurisdictions.json">jurisdictions.json</a>.</p>
+</footer>
+<script src="assets/find.js"></script>
+</body>
+</html>
