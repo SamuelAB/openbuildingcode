@@ -6,9 +6,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'CONTRIBUTING.md', 'tools/README.md']
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Building Code Bug Tracker</title><link rel="stylesheet" href="{up}assets/style.css"></head>
-<body><header><nav><a href="{up}index.html">Bugs</a> <a href="{up}diff.html">Code diffs</a> <a href="{up}docs/AUDIT-FRAMEWORK.html">Method</a> <a href="{up}docs/REFORM-PROPOSALS.html">Proposed fixes</a> <a href="{up}docs/ROADMAP.html">Roadmap</a> <a href="{up}CONTRIBUTING.html">Report a bug</a></nav></header>
-<main class="doc">{body}</main></body></html>
+<title>{title} | Building Code Bug Tracker</title><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{up}index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="{up}index.html#issues">Bugs</a>
+      <a href="{up}diff.html">Code diffs</a>
+      <a href="{up}changes.html">What needs to change</a>
+      <a href="{up}docs/AUDIT-FRAMEWORK.html">Method</a>
+      <a href="{up}docs/ROADMAP.html">Roadmap</a>
+      <a href="{up}CONTRIBUTING.html">Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">{body}</main>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+</body></html>
 """
 for rel in PAGES:
     src = ROOT / rel

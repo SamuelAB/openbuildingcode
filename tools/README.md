@@ -18,4 +18,4 @@ How it works
 - `diffcodes.py` matches articles by number and title (catches renumbering), normalises text (objective tags, note references, edition names such as NBC(AE)) and runs a word-level diff.
 - Each changed article is classed `editorial` (3 words or fewer), `minor` (15 or fewer) or `substantive`.
 
-Limits: tables and figures are extracted imperfectly from PDF, so some "changes" inside tables are layout noise. Treat results as leads to verify against the official text, not as legal findings. Accuracy will jump once codes are published as structured data (see docs/REFORM-PROPOSALS.md, fix 2).
+Limits: tables and figures are extracted imperfectly from PDF, so some "changes" inside tables are layout noise. Treat results as leads to verify against the official text, not as legal findings. Accuracy will jump once codes are published as structured data (see [What needs to change](../changes.html#F2), fix 2).

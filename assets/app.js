@@ -31,7 +31,7 @@
       .sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.id.localeCompare(b.id));
     $('#list').innerHTML = list.map(i => `
       <article class="issue ${i.severity}" id="${i.id}">
-        <div class="meta"><span>${i.id}</span><span class="pill">${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill">${i.category}</span><span class="pill">${i.severity}</span><span class="pill">${i.status}</span></div>
+        <div class="meta"><span>${i.id}</span><span class="pill">${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill">${i.category}</span><span class="pill ${i.severity}">${i.severity}</span><span class="pill">${i.status}</span></div>
         <h3>${esc(i.title)}</h3>
         <p>${esc(i.summary)}</p>
         <ul>${i.evidence.map(e => `<li><a href="${esc(e.url)}" rel="noopener">${esc(e.label)}</a></li>`).join('')}</ul>
@@ -43,6 +43,8 @@
   const hashJur = location.hash.match(/^#jur-(\w+)/);
   if (hashJur) $('#f-jur').value = hashJur[1];
   render();
+  const hashId = location.hash.match(/^#([A-Z]{2}-\d{3})$/);
+  if (hashId) { const el = document.getElementById(hashId[1]); if (el) el.scrollIntoView(); }
 
   // table
   $('#map-note').innerHTML = `As of ${esc(jurDoc.as_of)}. Source: <a href="${esc(jurDoc.source)}">CBHCC adoption tracker</a>.`;

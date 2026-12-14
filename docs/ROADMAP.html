@@ -1,8 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roadmap: from audit to automated code checking | Building Code Bug Tracker</title><link rel="stylesheet" href="../assets/style.css"></head>
-<body><header><nav><a href="../index.html">Bugs</a> <a href="../diff.html">Code diffs</a> <a href="../docs/AUDIT-FRAMEWORK.html">Method</a> <a href="../docs/REFORM-PROPOSALS.html">Proposed fixes</a> <a href="../docs/ROADMAP.html">Roadmap</a> <a href="../CONTRIBUTING.html">Report a bug</a></nav></header>
-<main class="doc"><h1>Roadmap: from audit to automated code checking</h1>
+<title>Roadmap: from audit to automated code checking | Building Code Bug Tracker</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="../index.html#issues">Bugs</a>
+      <a href="../diff.html">Code diffs</a>
+      <a href="../changes.html">What needs to change</a>
+      <a href="../docs/AUDIT-FRAMEWORK.html">Method</a>
+      <a href="../docs/ROADMAP.html">Roadmap</a>
+      <a href="../CONTRIBUTING.html">Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc"><h1>Roadmap: from audit to automated code checking</h1>
 <h2>Phase 1: Audit site (now)</h2>
 <p>Static site on GitHub Pages, driven by <code>data/issues.json</code> and <code>data/jurisdictions.json</code>. Contributions by pull request or GitHub issue form.</p>
 <h2>Phase 2: Structured code corpus</h2>
@@ -26,4 +39,6 @@
 2. <strong>Rule author (human-reviewed):</strong> an LLM drafts the Phase 3 rule code from the article text; an engineer reviews and tests it before it ships. Research (e.g. arXiv 2506.20551) shows LLMs can generate Revit checking scripts, but reliability is far too low for unsupervised compliance decisions.</p>
 <p>The AI never issues a pass/fail itself; deterministic, tested rules do. The tool is positioned as a pre-check that cuts review time, not a substitute for a professional or the authority having jurisdiction.</p>
 <h2>Phase 5: Static analysis of the code itself</h2>
-<p>With the corpus structured, run automated "linters" over the law: dead references, references to withdrawn standards, undefined terms, numeric limits that conflict across articles, provisions no building can trigger. Each hit becomes an audit bug.</p></main></body></html>
+<p>With the corpus structured, run automated "linters" over the law: dead references, references to withdrawn standards, undefined terms, numeric limits that conflict across articles, provisions no building can trigger. Each hit becomes an audit bug.</p></main>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+</body></html>

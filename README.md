@@ -5,7 +5,7 @@ An open audit of Canada's building code system, treated like software: contradic
 - **Site:** `index.html` (static, GitHub Pages ready; no build step)
 - **Data:** `data/issues.json` (the bugs), `data/jurisdictions.json` (which code edition each province/territory enforces)
 - **Method:** [docs/AUDIT-FRAMEWORK.md](docs/AUDIT-FRAMEWORK.md)
-- **Fixes:** [docs/REFORM-PROPOSALS.md](docs/REFORM-PROPOSALS.md)
+- **Fixes:** [changes.html](changes.html), data in [data/fixes.json](data/fixes.json)
 - **Roadmap (structured code corpus, Revit/IFC checker, AI analyzer):** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
 

@@ -1,8 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code diff pipeline | Building Code Bug Tracker</title><link rel="stylesheet" href="../assets/style.css"></head>
-<body><header><nav><a href="../index.html">Bugs</a> <a href="../diff.html">Code diffs</a> <a href="../docs/AUDIT-FRAMEWORK.html">Method</a> <a href="../docs/REFORM-PROPOSALS.html">Proposed fixes</a> <a href="../docs/ROADMAP.html">Roadmap</a> <a href="../CONTRIBUTING.html">Report a bug</a></nav></header>
-<main class="doc"><h1>Code diff pipeline</h1>
+<title>Code diff pipeline | Building Code Bug Tracker</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="../index.html#issues">Bugs</a>
+      <a href="../diff.html">Code diffs</a>
+      <a href="../changes.html">What needs to change</a>
+      <a href="../docs/AUDIT-FRAMEWORK.html">Method</a>
+      <a href="../docs/ROADMAP.html">Roadmap</a>
+      <a href="../CONTRIBUTING.html">Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc"><h1>Code diff pipeline</h1>
 <p>Compares a provincial or territorial building code to the national model code, article by article.</p>
 <pre><code># 1. download the PDFs listed in sources.json (NRC Publications Archive serves them free)
 curl -L -o nbc2020_en.pdf &quot;&lt;base url&gt;&quot;;  curl -L -o qc.pdf &quot;&lt;jurisdiction url&gt;&quot;
@@ -17,4 +30,6 @@ python3 tools/publish_diff.py qc_raw.json data/diffs/QC.json QC Quebec &quot;NBC
 - <code>parse.py</code> splits the PDF text into articles keyed by Division and number (e.g. <code>B 9.8.8.1.</code>). Page headers, running titles, notes and the index are filtered out.
 - <code>diffcodes.py</code> matches articles by number and title (catches renumbering), normalises text (objective tags, note references, edition names such as NBC(AE)) and runs a word-level diff.
 - Each changed article is classed <code>editorial</code> (3 words or fewer), <code>minor</code> (15 or fewer) or <code>substantive</code>.</p>
-<p>Limits: tables and figures are extracted imperfectly from PDF, so some "changes" inside tables are layout noise. Treat results as leads to verify against the official text, not as legal findings. Accuracy will jump once codes are published as structured data (see docs/REFORM-PROPOSALS.md, fix 2).</p></main></body></html>
+<p>Limits: tables and figures are extracted imperfectly from PDF, so some "changes" inside tables are layout noise. Treat results as leads to verify against the official text, not as legal findings. Accuracy will jump once codes are published as structured data (see <a href="../changes.html#F2">What needs to change</a>, fix 2).</p></main>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+</body></html>
