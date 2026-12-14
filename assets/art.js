@@ -405,4 +405,4 @@
 })();
 
 // Small flag for a jurisdiction code: 'CA' or a province or territory code. Pictures are in assets/flags (Wikimedia Commons, public domain).
-window.BCFlag = (code, name) => { const c = String(code || '').toLowerCase(); return /^(ca|ab|bc|mb|nb|nl|ns|nt|nu|on|pe|qc|sk|yt)$/.test(c) ? `<img class="flag" src="assets/flags/${c}.png" alt="${name ? '' : c === 'ca' ? 'Canada' : ''}" loading="lazy">` : ''; };
+window.BCFlag = (code, name) => { const c = String(code || '').toLowerCase(), w = { ab: 96, bc: 80, ca: 96, mb: 96, nb: 77, nl: 96, ns: 96, nt: 96, nu: 86, on: 96, pe: 72, qc: 72, sk: 96, yt: 96 }[c]; return w ? `<img class="flag" src="assets/flags/${c}.png" alt="${name ? '' : c === 'ca' ? 'Canada' : ''}" width="${w}" height="48">` : ''; };

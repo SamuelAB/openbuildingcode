@@ -108,7 +108,7 @@
   $('#all-note').textContent = `Editions in force as of ${jurDoc.as_of}, from the CBHCC adoption tracker. ${towns.length.toLocaleString('en-CA')} cities, towns and communities are searchable above.`;
   const order = groups.flatMap(([k]) => places.filter(p => p.kind === k));
   $('#all-table tbody').innerHTML = order.map(p => `<tr>
-      <td><a href="#${p.code}">${esc(p.name)}</a>${p.parent ? ` <span class="muted">${esc(byCode[p.parent].name)}</span>` : ''}</td>
+      <td><span class="flagged">${window.BCFlag ? BCFlag(p.parent || p.code, 1) : ''}<a href="#${p.code}">${esc(p.name)}</a></span>${p.parent ? ` <span class="muted">${esc(byCode[p.parent].name)}</span>` : ''}</td>
       <td>${esc(jur[p.code]?.nbc || (p.kind === 'city' ? 'See the local rules' : ''))}</td>
       <td>${p.read.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join('<br>')}</td>
       <td>${p.changes.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join('<br>') || '<span class="muted">None</span>'}</td>
