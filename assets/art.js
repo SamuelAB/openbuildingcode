@@ -309,6 +309,12 @@
     doc(92, 18, '', 46, 44, 'gs') + T(115, 36, 'Existing', 'tg') + T(115, 46, 'buildings', 'tg') + G('pop', check(138, 20), { t: 4 }) +
     ['BC', 'ON', 'QC', 'NS'].map((t, i) => R(86 + i * 16, 76, 14, 12, 'gs', 2) + T(93 + i * 16, 85, t, 'sm')).join('') + T(118, 102, 'same rules', 'tm')];
 
+  S['F13'] = ['Every province posts its amendments, current and past, free on its official laws site.',
+    win(18, 10, 124, 70, 'official laws site') + ['2024', '2025', '2026'].map((t, i) => G('pop', doc(30 + i * 36, 28, t, 28, 36, 'gs'), { d: i * .5, t: 6 })).join('') + G('pulse', check(140, 14)) + tag(80, 94, 'every version, free', 'gf')];
+
+  S['F14'] = ['Every town publishes which code it enforces, feeding one national public list.',
+    R(22, 10, 116, 78, 'f', 4) + T(80, 23, 'Which code, where') + ['St. John\'s', 'Granby', 'Whistler', 'Iqaluit'].map((t, i) => G('pop', C(32, 34 + i * 14, 2.5, 'bf') + T(40, 37 + i * 14, t, '', 'start') + R(100, 29 + i * 14, 30, 10, i === 3 ? 'bs' : 'as', 5) + T(115, 36.5 + i * 14, ['2025', '2020', '2020', '2015'][i], 'sm'), { d: i * .45, t: 6 })).join('') + T(80, 102, 'one open list for every address', 'tm')];
+
   // ---------- page drawings (viewBox 640 x 170) ----------
   const W = {};
   const big = (x, y, s, inner) => `<g class="sc" transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
