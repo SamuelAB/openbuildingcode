@@ -17,6 +17,7 @@ TPL = """<!DOCTYPE html>
     <a class="brand" href="{up}index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
     <nav class="top-links" aria-label="Site pages">
       <a href="{up}find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-find"/></svg>Find your code</a>
+      <a href="{up}tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-tree"/></svg>Code tree</a>
       <a href="{up}index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
       <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Code diffs</a>
       <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
