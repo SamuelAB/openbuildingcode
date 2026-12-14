@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Code: the national building code, rewritten | Building Code Bug Tracker</title>
+<meta name="description" content="A shorter, plain-language, machine-readable rewrite of the National Building Code of Canada, starting with stairs, handrails, guards and bedroom escape windows. Every rule cites its source article.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/code.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="index.html#issues">Bugs</a>
+      <a href="diff.html">Code diffs</a>
+      <a href="changes.html">What needs to change</a>
+      <a href="code.html" aria-current="page">Clear Code</a>
+      <a href="docs/AUDIT-FRAMEWORK.html">Method</a>
+      <a href="docs/ROADMAP.html">Roadmap</a>
+      <a href="CONTRIBUTING.html">Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p><span class="tag">Pilot · draft</span></p>
+      <h1>Clear Code</h1>
+      <p class="lede">The National Building Code, rewritten to be shorter and clearer, and published as data a computer can check. We start with Part 9 stairs, handrails, guards and bedroom escape windows.</p>
+      <p>Every rule is one or two plain sentences, cites the exact NBC 2020 article it comes from, and is tagged with the facts it depends on. Where the original is unclear, we log a bug instead of guessing.</p>
+      <div class="actions">
+        <a class="btn primary" href="#check">Check a stair</a>
+        <a class="btn ghost" href="#rules">Read the rules</a>
+      </div>
+    </div>
+    <svg class="scene stairfig" viewBox="0 0 640 360" role="img" aria-labelledby="stT">
+      <title id="stT">Drawing: a stair in section with its key limits labelled. Each step rises 125 to 200 mm and runs 255 to 355 mm in a home. Headroom is at least 1 950 mm, the handrail is 865 to 1 070 mm high, and the guard along the landing is at least 900 mm high inside a home.</title>
+      <defs><pattern id="gp2" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20" fill="none"/></pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" class="arw"/></marker></defs>
+      <rect width="640" height="360" fill="url(#gp2)"/>
+      <line class="ground" x1="20" y1="320" x2="620" y2="320"/>
+      <path class="ceil" d="M20 60H330V96H20z"/>
+      <path class="steps" d="M90 320V290H140V260H190V230H240V200H290V170H340V140H390V110H560V320"/>
+      <path class="slab" d="M390 110H560V124H404L90 320"/>
+      <line class="nosing" x1="90" y1="290" x2="390" y2="110"/>
+      <g class="rail"><line x1="96" y1="236" x2="396" y2="56"/><line x1="140" y1="260" x2="140" y2="210"/><line x1="240" y1="200" x2="240" y2="150"/><line x1="340" y1="140" x2="340" y2="90"/></g>
+      <g class="guard"><line x1="390" y1="58" x2="560" y2="58"/><path d="M410 110V58M430 110V58M450 110V58M470 110V58M490 110V58M510 110V58M530 110V58M550 110V58"/></g>
+      <g class="dim d1"><line x1="200" y1="230" x2="200" y2="260" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="150" y="250">rise</text><text class="v" x="118" y="276">125–200</text></g>
+      <g class="dim d2"><line x1="190" y1="222" x2="240" y2="222" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="196" y="214">run</text><text class="v" x="185" y="202">255–355</text></g>
+      <g class="dim d3"><line x1="290" y1="96" x2="290" y2="140" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="296" y="112">headroom</text><text class="v" x="296" y="126">≥ 1 950</text></g>
+      <g class="dim d4"><line x1="70" y1="230" x2="70" y2="278" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="24" y="222">handrail</text><text class="v" x="24" y="208">865–1 070</text></g>
+      <g class="dim d5"><line x1="580" y1="58" x2="580" y2="110" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="586" y="80">guard</text><text class="v" x="586" y="94">≥ 900</text></g>
+      <g class="dim d6"><line x1="600" y1="110" x2="600" y2="320" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="548" y="230">drop</text><text class="v" x="532" y="244">&gt; 600 →</text><text class="v" x="532" y="256">guard</text></g>
+      <g class="ok-tag"><rect x="420" y="160" width="112" height="26" rx="13"/><text x="476" y="177" text-anchor="middle">✓ 9.8.4.1.(1)</text></g>
+    </svg>
+  </section>
+
+  <section id="code-stats" class="stats" aria-live="polite"></section>
+  <div class="squeeze" id="squeeze" aria-hidden="true"><div class="bar orig"><span>NBC 2020 text</span></div><div class="bar clear"><span>Clear Code</span></div></div>
+
+  <ul class="toc">
+    <li><a href="#check">Check a stair</a></li>
+    <li><a href="#rules">The rules</a></li>
+    <li><a href="#format">How the data works</a></li>
+    <li><a href="#bugs">Bugs found while rewriting</a></li>
+    <li><a href="#licence">Copyright and limits</a></li>
+  </ul>
+
+  <section id="check">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 4l2 2 4-4" fill="none" stroke="var(--good)" stroke-width="2" stroke-linecap="round"/></svg>Check a stair</h2>
+    <p>Pick a situation, change the numbers, and see which rules apply and whether they pass. This is the same logic a Revit or IFC checker would run on a model.</p>
+    <div class="presets" id="presets"></div>
+    <form id="facts" class="factform" onsubmit="return false"></form>
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+
+  <section id="rules">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>The rules</h2>
+    <div class="filters"><label>Search <input id="rq" type="search" placeholder="guard, 860, bedroom…"></label></div>
+    <div id="rule-list"></div>
+  </section>
+
+  <section id="format">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-3 0-2 4-2 6s-2 2-2 2 2 0 2 2-1 6 2 6M16 4c3 0 2 4 2 6s2 2 2 2-2 0-2 2 1 6-2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>How the data works</h2>
+    <p>Each rule is a small JSON record. People read <code>plain</code>; software reads <code>when</code> and <code>require</code>; reviewers follow <code>source</code> back to the official text.</p>
+    <div class="pair">
+      <pre class="json" id="example"></pre>
+      <div>
+        <ul class="keys">
+          <li><code>id</code> is a stable name that survives renumbering between code editions.</li>
+          <li><code>when</code> lists the conditions, built from a shared set of <a href="data/code/facts.json">facts</a> such as <i>serves one home</i> or <i>drop beside the walking surface</i>.</li>
+          <li><code>require</code> gives limits in millimetres. What software cannot check yet is marked <code>manual</code>.</li>
+          <li><code>overridden_by</code> names the more specific rule that wins, instead of "except as provided in Sentence (3)".</li>
+          <li><code>source</code> points to the NBC article, sentences and table.</li>
+          <li><code>issues</code> links to bugs we logged where the original is unclear.</li>
+        </ul>
+        <p><a class="btn ghost" href="data/code/nbc2020-9.8-stairs-guards.json" download>Download the rules (JSON)</a></p>
+      </div>
+    </div>
+    <h3>What makes it shorter</h3>
+    <ul>
+      <li>One defined idea, "serves one home", replaces "a single dwelling unit or a house with a secondary suite including their common spaces", which the original spells out 11 times in 7 of the 16 articles covered.</li>
+      <li>Exceptions sit next to the rule they change, instead of cross-references in both directions.</li>
+      <li>Tables are folded into the rule ("125 mm to 200 mm") so you do not need to jump to a table and its footnotes.</li>
+      <li>Measurement methods are said once, in the facts list, not in every article.</li>
+    </ul>
+  </section>
+
+  <section id="bugs">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="5" fill="none" stroke="var(--bad)" stroke-width="2"/><path d="M12 8V5M7 11H3M17 11h4M7 16l-3 2M17 16l3 2M9 5l-1-2M15 5l1-2" stroke="var(--bad)" stroke-width="2" stroke-linecap="round"/></svg>Bugs found while rewriting</h2>
+    <p>Rewriting forces every word to mean one thing. These are the places where the national code does not, logged in the <a href="index.html#issues">bug tracker</a>.</p>
+    <div id="code-bugs"></div>
+  </section>
+
+  <section id="licence">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copyright and limits</h2>
+    <div class="box info">
+      <p><b>This is not the code.</b> Clear Code is an unofficial, independent summary. The law is the code your province or city adopted, read with its amendments. Confirm with the authority having jurisdiction.</p>
+      <p><b>Copyright.</b> The National Building Code is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada (NRC). Its preface states that all rights are reserved and that commercial reproduction needs the NRC's written consent. Clear Code does not reproduce the NBC text: the rules are written in our own words, quote only numbers and article references, and the project is non-commercial. We will ask the NRC for explicit permission before going further, and we propose that the NRC publish the codes under an open licence (see <a href="index.html#CA-003">CA-003</a>).</p>
+      <p><b>Status.</b> Draft 0.1, based on NBC 2020, which most provinces enforce today. Not yet reviewed by a building official. Corrections are welcome: <a href="CONTRIBUTING.html">report a bug</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Not legal advice. Data: <a href="data/code/nbc2020-9.8-stairs-guards.json">rules</a>, <a href="data/code/facts.json">facts</a>. Method: <a href="docs/CLEAR-CODE.html">docs/CLEAR-CODE</a>.</p>
+</footer>
+<script src="assets/code.js"></script>
+</body>
+</html>
