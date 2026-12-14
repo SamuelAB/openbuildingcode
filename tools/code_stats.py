@@ -1,11 +1,11 @@
 """Add original word counts to a Clear Code rule file, so the site can show how much shorter the rewrite is.
-Usage: python3 tools/code_stats.py nbc.txt data/code/nbc2020-9.8-stairs-guards.json
+Usage: python3 tools/code_stats.py nbc.txt data/code/nbc2020-part9.json
 nbc.txt is `pdftotext` output (no -layout) of the NBC PDF. Only counts are stored, never the text."""
 import json, re, sys
 sys.path.insert(0, 'tools')
 from parse import parse
 
-FOOT = re.compile(r'^(National Building Code of Canada|Division B|©|\d+-\d+ Division B|Division B \d+-\d+)')
+FOOT = re.compile(r'^(National Building Code of Canada|Division [AB]|©|\d+-\d+ Division B|Division B \d+-\d+)')
 
 def words(s):
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9.,'’()/-]*", s))
@@ -15,11 +15,11 @@ path = sys.argv[2]
 doc = json.load(open(path))
 counts = {}
 for r in doc['rules']:
-    a = r['source']['article']
+    div, a = r['source'].get('division', 'B'), r['source']['article']
     if a not in counts:
-        body = '\n'.join(l for l in arts[('B', a)].split('\n') if not FOOT.match(l))
+        body = '\n'.join(l for l in arts[(div, a)].split('\n') if not FOOT.match(l))
         body = re.split(r'\n\d+\.\d+\.\d+\.\n', body)[0]  # drop a following subsection heading
-        counts[a] = words(titles[('B', a)] + '\n' + body)
+        counts[a] = words(titles[(div, a)] + '\n' + body)
 doc['stats'] = {
     'articles': len(counts),
     'original_words': sum(counts.values()),

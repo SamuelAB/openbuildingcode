@@ -1,6 +1,6 @@
 # Clear Code: method and style guide
 
-Clear Code is our own edition of the National Building Code of Canada: shorter, written in plain language, and published as structured data that software can check. It starts with NBC 2020 Part 9 stairs, handrails, guards and bedroom escape windows. See it on the [Clear Code page](../code.html).
+Clear Code is our own edition of the National Building Code of Canada (NBC): shorter, written in plain language, and published as structured data that software can check. It follows the order you design in (which Part applies, occupant load, exits, then building parts) and starts with NBC 2020 Part 9. See it on the [Clear Code page](../code.html).
 
 ## Why
 
@@ -35,7 +35,7 @@ Facts (`facts.json`) are the shared vocabulary: what a person types into the che
 
 ## Shorter by how much
 
-`tools/code_stats.py` counts the words of the original articles covered (titles, Sentences and tables, without page headers) and of our plain sentences. Only the counts are stored. The pilot is about 55% shorter: 2,471 words down to about 1,120.
+`tools/code_stats.py` counts the words of the original articles covered (titles, Sentences and tables, without page headers) and of our plain sentences. Only the counts are stored. The pilot is about half the length of the original: 3,127 words down to about 1,520.
 
 ## Copyright
 

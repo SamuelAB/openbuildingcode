@@ -8,9 +8,21 @@
   "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en",
   "copyright": "The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. This file is an independent plain-language summary in our own words. It does not reproduce the NBC text. Values and article numbers are cited so every rule can be checked against the original."
  },
- "scope": "Part 9 (houses and small buildings): stair dimensions, handrails, guards (Section 9.8) and bedroom escape windows (Article 9.9.10.1). Not yet covered: spiral stairs (9.8.4.7), winders (9.8.4.6), ramps (9.8.5), landings (9.8.6), nosings and open risers (9.8.4.8 to 9.8.4.9), guard loads and construction (9.8.8.2, 9.8.9, 9.8.10).",
+ "scope": "Part 9 (houses and small buildings): which Part applies (Division A 1.3.3.), occupant load (9.9.1.3.), exits, corridors and doors (9.9.3., 9.9.6.3., 9.9.7.4., 9.9.8.2.), stairs, handrails and guards (Section 9.8.) and bedroom escape windows (9.9.10.1.). Not yet covered: fire separations and fire ratings (9.10.), spatial separation, spiral stairs, winders, ramps, landings, guard loads and construction.",
  "how_to_read": "A rule applies when every condition in 'when' is true. If a rule listed in 'overridden_by' also applies, that more specific rule wins. 'require' lists what must be true; items marked manual cannot be checked from the facts yet.",
  "groups": [
+  {
+   "id": "scope",
+   "title": "Which Part of the code applies"
+  },
+  {
+   "id": "people",
+   "title": "Occupant load"
+  },
+  {
+   "id": "exits",
+   "title": "Exits, corridors and doors"
+  },
   {
    "id": "width",
    "title": "Stair width and headroom"
@@ -37,6 +49,258 @@
   }
  ],
  "rules": [
+  {
+   "id": "part9-scope",
+   "group": "scope",
+   "title": "When Part 9 applies",
+   "plain": "Part 9 covers buildings of 3 storeys or less with a footprint (building area) of 600 m² or less, used as homes and other residences (Group C), offices and personal services (Group D), shops (Group E), medium- or low-hazard industry (Group F, Divisions 2 and 3), or home-type care (Group B, Division 4).",
+   "when": [
+    {
+     "fact": "group",
+     "is": [
+      "B4",
+      "C",
+      "D",
+      "E",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "fact": "storeys",
+     "max": 3,
+     "unit": "storeys"
+    },
+    {
+     "fact": "building_area",
+     "max": 600,
+     "unit": "m2"
+    }
+   ],
+   "source": {
+    "division": "A",
+    "article": "1.3.3.3.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "part3-scope",
+   "group": "scope",
+   "title": "When Part 3 applies instead",
+   "plain": "Everything else follows Part 3 (and the structural, environmental and mechanical Parts 4 to 6): assembly buildings such as schools, restaurants and theatres (Group A), hospitals, care homes and jails (Group B, Divisions 1 to 3), high-hazard industry (Group F, Division 1), post-disaster buildings, and any building over 3 storeys or over 600 m² in footprint. Clear Code does not cover Part 3 yet.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Part 3 is not rewritten yet."
+    }
+   ],
+   "source": {
+    "division": "A",
+    "article": "1.3.3.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "occupant-load-homes",
+   "group": "people",
+   "title": "Occupant load of a home",
+   "plain": "Count 2 people for every bedroom or sleeping area.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Occupant load = 2 × bedrooms."
+    }
+   ],
+   "source": {
+    "article": "9.9.1.3.",
+    "sentences": [
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "occupant-load-other",
+   "group": "people",
+   "title": "Occupant load of other floors",
+   "plain": "Use the number of people the space is designed for, but never fewer than the floor area divided by the area per person for that use: for example 9.3 m² per person for offices, 3.7 m² for a ground-floor shop, 28 m² for a warehouse. A lower number is allowed only if you can show fewer people will use the space.",
+   "when": [
+    {
+     "fact": "group",
+     "is": [
+      "D",
+      "E",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "Occupant load = floor area ÷ area per person (NBC Table 3.1.17.1.), or the design number if higher."
+    }
+   ],
+   "source": {
+    "article": "9.9.1.3.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "3.1.17.1."
+   },
+   "issues": [
+    "CA-022"
+   ]
+  },
+  {
+   "id": "exits-two",
+   "group": "exits",
+   "title": "Two exits from every floor",
+   "plain": "Every floor area needs at least 2 exits, close enough that nobody walks more than 40 m to one in an office or personal services building, 45 m in any sprinklered floor, or 30 m otherwise.",
+   "when": [
+    {
+     "fact": "group",
+     "is": [
+      "D",
+      "E",
+      "F2",
+      "F3",
+      "C"
+     ]
+    },
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "At least 2 exits per floor area; travel distance 40 m (Group D), 45 m (sprinklered) or 30 m (other)."
+    }
+   ],
+   "overridden_by": [
+    "exits-one"
+   ],
+   "source": {
+    "article": "9.9.8.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exits-one",
+   "group": "exits",
+   "title": "When one exit is enough",
+   "plain": "In a building of 1 or 2 storeys, each storey may have a single exit if no more than 60 people use it and the floor is small enough: at most 100 m² and 15 m to the exit for residential (other than dwelling units), 200 m² and 25 m for offices, 150 m² and 15 m for shops, 150 m² and 10 m for medium-hazard industry, 200 m² and 15 m for low-hazard industry.",
+   "when": [
+    {
+     "fact": "storeys",
+     "max": 2
+    },
+    {
+     "fact": "occupant_load",
+     "max": 60
+    },
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Floor area and travel distance within the limits above (NBC Table 9.9.7.4.)."
+    }
+   ],
+   "source": {
+    "article": "9.9.8.2.",
+    "sentences": [
+     "(2)"
+    ],
+    "table": "9.9.7.4."
+   }
+  },
+  {
+   "id": "exit-width",
+   "group": "exits",
+   "title": "Width of exits",
+   "plain": "Every exit (other than doors, stairs and ramps, which have their own rules) must be at least 900 mm wide.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Exit facilities at least 900 mm wide."
+    }
+   ],
+   "source": {
+    "article": "9.9.3.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "corridor-width",
+   "group": "exits",
+   "title": "Width of corridors",
+   "plain": "Public corridors, corridors used by the public, and exit corridors must be at least 1 100 mm wide.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "At least 1 100 mm."
+    }
+   ],
+   "source": {
+    "article": "9.9.3.3.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "door-width",
+   "group": "exits",
+   "title": "Width of exit doors",
+   "plain": "Exit doors, and doors on the way out of a suite, need a clear opening of at least 800 mm. A pair of doors with both leaves active needs 1 210 mm, with no leaf under 610 mm; where only one leaf is active, that leaf must be at least 810 mm. Doors in a house (with or without a secondary suite) are exempt.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Clear opening at least 800 mm (one leaf) or 1 210 mm (two active leaves)."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
   {
    "id": "stair-width-residential",
    "group": "width",
@@ -1131,10 +1395,17 @@
   }
  ],
  "stats": {
-  "articles": 16,
-  "original_words": 2471,
-  "clear_words": 1120,
+  "articles": 23,
+  "original_words": 3127,
+  "clear_words": 1520,
   "original_words_by_article": {
+   "1.3.3.3.": 86,
+   "1.3.3.2.": 116,
+   "9.9.1.3.": 73,
+   "9.9.8.2.": 126,
+   "9.9.3.2.": 35,
+   "9.9.3.3.": 34,
+   "9.9.6.3.": 186,
    "9.8.2.1.": 153,
    "9.8.2.2.": 124,
    "9.8.3.1.": 152,
@@ -1153,5 +1424,76 @@
    "9.9.10.1.": 208
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
+ },
+ "story": [
+  {
+   "id": "site",
+   "n": 1,
+   "title": "Your site",
+   "q": "Where is it, and what does zoning allow?",
+   "text": "Zoning comes first, but it is not the building code. Your municipality's zoning by-law decides what may be built on the lot: the use, the height, the setbacks and the floor area. Your province or territory decides which edition of the building code applies, and what it changed in the national text.",
+   "groups": []
+  },
+  {
+   "id": "building",
+   "n": 2,
+   "title": "What you are building",
+   "q": "What is it used for, how tall and how big?",
+   "text": "The use sets the building's major occupancy, the code's word for its main type of use. Use, height and footprint then decide which Part of the code you follow: Part 9 for houses and small buildings, or Part 3 for large and complex ones.",
+   "groups": [
+    "scope"
+   ]
+  },
+  {
+   "id": "people",
+   "n": 3,
+   "title": "How many people",
+   "q": "How many people will each floor hold?",
+   "text": "The occupant load is the number of people the code assumes are on a floor. Homes count 2 people per bedroom. Other uses divide the floor area by a fixed area per person.",
+   "groups": [
+    "people"
+   ]
+  },
+  {
+   "id": "exits",
+   "n": 4,
+   "title": "What the number of people decides",
+   "q": "How many exits, and how wide?",
+   "text": "The use and the occupant load set the number of exits, how far people may walk to reach one, and the minimum width of exits, corridors, doors and stairs. Fire separations and fire-resistance ratings also follow from this step; we have not rewritten those yet.",
+   "groups": [
+    "exits"
+   ]
+  },
+  {
+   "id": "parts",
+   "n": 5,
+   "title": "The parts of the building",
+   "q": "Stairs, handrails, guards and windows",
+   "text": "Only now do the component rules come in. The answers above already decide which of them apply to you.",
+   "groups": [
+    "width",
+    "shape",
+    "steps",
+    "handrails",
+    "guards",
+    "escape"
+   ]
+  }
+ ],
+ "tables": {
+  "area_per_person": {
+   "source": "NBC 2020 Div. B Table 3.1.17.1. (selected Part 9 uses)",
+   "unit": "m2 per person",
+   "values": {
+    "offices": 9.3,
+    "personal services shops": 4.6,
+    "shops, basement or first storey": 3.7,
+    "shops, other storeys": 5.6,
+    "manufacturing or process rooms": 4.6,
+    "warehouse storage": 28.0,
+    "storage garages": 46.0,
+    "dormitories": 4.6
+   }
+  }
  }
 }
