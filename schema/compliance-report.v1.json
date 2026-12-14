@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbuildingcode.ca/schema/compliance-report.v1.json",
+  "title": "Open Compliance Report, version 1",
+  "description": "The result of checking one building design against building code rules. Every result is deterministic (same design facts + same rules = same result) and traceable to a numbered code provision. Any tool, from a city pre-check to a Revit or IFC checker, can write this format. Documentation: https://openbuildingcode.ca/docs/COMPLIANCE-REPORT.html",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "created",
+    "engine",
+    "place",
+    "rulesets",
+    "elements",
+    "results",
+    "summary",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "open-compliance-report/1",
+      "description": "Format name and major version. A breaking change bumps the number."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 of the canonical JSON of {place, rulesets, elements}. Two reports with the same id were computed from identical inputs and must contain identical results."
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "description": "Where the building is. Decides which code edition and which local changes apply.",
+      "required": [
+        "id",
+        "name",
+        "ruleset_stack"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Place id from openbuildingcode.ca, for example ON or ON-ottawa."
+        },
+        "name": {
+          "type": "string"
+        },
+        "ruleset_stack": {
+          "type": "string",
+          "description": "Which layers of code apply, national first, for example NBC2020+ON2024 or NBC2020+ON2024+TOR."
+        },
+        "applies_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Machine-readable answer to 'what applies here', for example https://openbuildingcode.ca/api/v1/applies/ON-ottawa.json"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "rulesets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every rule file used, pinned by digest so the check can be repeated exactly.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "based_on",
+          "digest"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "based_on": {
+            "type": "string",
+            "description": "The code text the rules encode, for example National Building Code of Canada 2020, Division B, Section 9.8."
+          },
+          "valid_here": {
+            "enum": [
+              "yes",
+              "changed-here",
+              "unknown"
+            ],
+            "description": "yes: the place applies these articles unchanged. changed-here: the place amends one or more encoded articles, so results for those articles are not reliable. unknown: no comparison exists yet for this place."
+          },
+          "version": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "description": "The parts of the design that were checked, with the facts read from them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "facts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable id. For IFC models use the element GlobalId."
+          },
+          "kind": {
+            "type": "string",
+            "description": "stair, guard, bedroom, window, building..."
+          },
+          "label": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "description": "Where the facts came from.",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "ifc",
+                  "revit",
+                  "drawing",
+                  "form",
+                  "other"
+                ]
+              },
+              "file": {
+                "type": "string"
+              },
+              "file_digest": {
+                "type": "string"
+              },
+              "ifc_guid": {
+                "type": "string"
+              },
+              "sheet": {
+                "type": "string"
+              }
+            }
+          },
+          "facts": {
+            "type": "object",
+            "description": "Fact name to value. Names come from the ruleset's fact vocabulary. Lengths in millimetres, areas in square metres.",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "string",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "One result per rule per element.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "ruleset",
+          "element",
+          "status",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "ruleset": {
+            "type": "string"
+          },
+          "element": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "not-applicable",
+              "missing-info",
+              "not-automated"
+            ],
+            "description": "pass and fail are decided by arithmetic alone. not-applicable: the rule's conditions are false, or a more specific rule overrides it. missing-info: a fact needed to decide is absent. not-automated: part of the rule cannot be decided from facts yet, which this project treats as a bug in the code or in the encoding."
+          },
+          "title": {
+            "type": "string"
+          },
+          "plain": {
+            "type": "string",
+            "description": "The rule in plain words."
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "code",
+              "provision"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "For example NBC 2020."
+              },
+              "provision": {
+                "type": "string",
+                "description": "Article or sentence number, for example 9.8.4.1.(1)."
+              },
+              "amended_here": {
+                "type": "boolean",
+                "description": "True when the place changes this provision."
+              }
+            }
+          },
+          "checks": {
+            "type": "array",
+            "description": "Each comparison made, so anyone can redo the arithmetic.",
+            "items": {
+              "type": "object",
+              "required": [
+                "fact",
+                "test",
+                "ok"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "fact": {
+                  "type": "string"
+                },
+                "test": {
+                  "enum": [
+                    "min",
+                    "max",
+                    "present",
+                    "equals"
+                  ]
+                },
+                "required": {},
+                "actual": {},
+                "unit": {
+                  "type": "string"
+                },
+                "ok": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "required_from": {
+                  "type": "object",
+                  "description": "When the limit comes from another fact, how it was computed, for example {\"fact\": \"run\", \"plus\": 25}."
+                }
+              }
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "not_automated": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What a person still has to judge, in plain words."
+          },
+          "overridden_by": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Bug-tracker ids for known problems with this rule, for example CA-022."
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "pass",
+        "fail",
+        "not-applicable",
+        "missing-info",
+        "not-automated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pass": {
+          "type": "integer"
+        },
+        "fail": {
+          "type": "integer"
+        },
+        "not-applicable": {
+          "type": "integer"
+        },
+        "missing-info": {
+          "type": "integer"
+        },
+        "not-automated": {
+          "type": "integer"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "approve",
+            "reject",
+            "incomplete",
+            "refer"
+          ],
+          "description": "reject if any result fails; otherwise incomplete if any fact is missing; otherwise refer if any part is not automated or any ruleset is not valid here; otherwise approve."
+        },
+        "reason": {
+          "type": "string"
+        },
+        "blocking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "rule@element pairs that set the outcome."
+        }
+      }
+    }
+  }
+}

@@ -56,12 +56,27 @@
       <p class="fine">Confirm with the local permit office before you design. Below: the ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code that applies.</p>
     </article>`;
   }
+  // "For software": what applies here, as machine-readable data (api/v1/applies).
+  const VALID = { 'yes': ['Valid here as written', 'low'], 'changed-here': ['Changed here', 'high'], 'unknown': ['Not compared yet', 'medium'] };
+  async function softwareBox(id) {
+    const a = await get(`api/v1/applies/${encodeURIComponent(id)}.json`);
+    const slot = document.getElementById('for-software');
+    if (!a || !slot) return;
+    slot.innerHTML = `<article class="box place software">
+      <p class="lbl">For software and building models</p>
+      <h2>${esc(a.ruleset_stack_label || a.ruleset_stack)}</h2>
+      <p class="fine">Layer id for software: <code>${esc(a.ruleset_stack)}</code></p>
+      <p class="fine">The <a href="api/v1/applies/${esc(id)}.json">machine-readable version of this answer</a> tells a checker which code layers apply here. It's one of the free files behind our <a href="docs/COMPLIANCE-REPORT.html">open format for automatic code checks</a>.</p>
+      <ul>${a.rulesets.map(r => { const [l, t] = VALID[r.valid_here] || [r.valid_here, 'medium']; return `<li><b>${esc(r.title)}</b> <span class="pill ${t}">${l}</span> <span class="muted">${esc(r.why)}</span></li>`; }).join('')}</ul>
+    </article>`;
+  }
   function showTown(id) {
     const t = townById[id]; if (!t) return false;
     let html = townCard(t);
     if (t.dir && byCode[t.dir]) html += card(byCode[t.dir], true);
     html += card(byCode[t.prov], true);
-    $('#result').innerHTML = html;
+    $('#result').innerHTML = html + '<div id="for-software"></div>';
+    softwareBox(t.id);
     $('#place').value = t.dir || t.prov;
     $('#town').value = t.name;
     return true;
@@ -81,7 +96,9 @@
     let html = card(p);
     if (p.parent) html += card(byCode[p.parent], true);
     else if (p.cities) html += `<p class="fine">Building in ${p.cities.map(c => `<a href="#${c}">${esc(byCode[c].name)}</a>`).join(', ')}? ${p.cities.length > 1 ? "Those cities add their" : "That city adds its"} own rules.</p>`;
-    $('#result').innerHTML = html;
+    const appliesId = p.kind === 'city' ? (towns.find(t => t.dir === p.code) || {}).id : p.kind === 'national' ? null : p.code;
+    $('#result').innerHTML = html + (appliesId ? '<div id="for-software"></div>' : '');
+    if (appliesId) softwareBox(appliesId);
   }
   $('#place').addEventListener('change', e => { history.replaceState(null, '', e.target.value ? '#' + e.target.value : location.pathname); show(e.target.value); });
   const fromHash = () => { const c = decodeURIComponent(location.hash.slice(1)); if (c.startsWith('town/')) { showTown(c.slice(5)); return; } if (byCode[c]) { $('#place').value = c; if ($('#town')) $('#town').value = ''; show(c); } };

@@ -1,0 +1,186 @@
+"""Build the 'what applies here' API: one JSON file per place under api/v1/applies/.
+
+Each file answers, for a province, territory, city or town:
+  - which layers of code apply (national model, provincial or territorial code, local rules),
+  - which edition is in force,
+  - which national articles this place changes (provision numbers only),
+  - whether each machine-readable rule set (data/rulesets.json) is valid here as written.
+
+Inputs: data/jurisdictions.json, data/codes-directory.json, data/municipalities.json,
+tools/sources.json, data/diffs/*.json, data/amendments/*.json, data/rulesets.json.
+Run: python3 tools/build_applies.py
+"""
+import json, pathlib, re, shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'api' / 'v1' / 'applies'
+SITE = 'https://openbuildingcode.ca'
+load = lambda p: json.loads((ROOT / p).read_text(encoding='utf-8'))
+
+jur = {j['code']: j for j in load('data/jurisdictions.json')['jurisdictions']}
+jur_as_of = load('data/jurisdictions.json')['as_of']
+directory = {p['code']: p for p in load('data/codes-directory.json')['places']}
+muni = load('data/municipalities.json')
+status = {j['code']: j for j in load('tools/sources.json')['jurisdictions']}
+rulesets = load('data/rulesets.json')['rulesets']
+
+NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)*\.?)')
+
+
+def norm(n):
+    return n if n.endswith('.') else n + '.'
+
+
+def ref_numbers(ref):
+    """'Sentences 9.8.8.1.(6) to (8)' -> ['9.8.8.1.'], 'Part 7' -> ['7.']"""
+    ref = re.sub(r'\(\w+\)', ' ', ref)
+    return [norm(m) for m in NUM.findall(ref)]
+
+
+def changed_articles(code):
+    """Division B provision numbers this place changes, from our diff or amendment list. None = no comparison yet."""
+    st = (status.get(code) or {}).get('status', '')
+    if st == 'done':
+        d = load(f'data/diffs/{code}.json')
+        arts = {x['art'] for x in d['changed'] if x['div'] == 'B' and x.get('class') != 'editorial'}
+        arts |= {x['art'] for x in d['added'] + d['removed'] if x['div'] == 'B'}
+        return sorted(arts, key=sortkey), 'article-level diff of the official texts'
+    if st == 'done-amendments':
+        d = load(f'data/amendments/{code}.json')
+        arts = {n for x in d['items'] if x.get('div', 'B') == 'B' for n in ref_numbers(x['ref'])}
+        return sorted(arts, key=sortkey), 'list of amendment instructions in the provincial regulation'
+    return None, None
+
+
+def sortkey(a):
+    return [int(x) for x in a.strip('.').split('.') if x.isdigit()]
+
+
+def touches(article, changed):
+    """True if a changed provision (article, subsection, section or part) covers this article, or sits inside it."""
+    return any(article.startswith(c) or c.startswith(article) for c in changed)
+
+
+def base_edition(code):
+    m = re.match(r'(\d{4})', jur[code]['nbc'])
+    return m.group(1) if m else None
+
+
+def ruleset_status(code, changed, local_rules=None):
+    out = []
+    for rs in rulesets:
+        ed = base_edition(code)
+        entry = {'id': rs['id'], 'title': rs['title'], 'url': SITE + '/' + rs['file']}
+        if local_rules == 'own-code':
+            entry.update(valid_here='unknown', why='This city has its own building code; no comparison yet.')
+        elif ed != rs['edition']:
+            entry.update(valid_here='unknown', why=f"These rules encode the {rs['edition']} national code; this place builds on the {ed} edition.")
+        elif changed is None:
+            entry.update(valid_here='unknown', why='We have not compared this code with the national code yet.')
+        else:
+            hit = sorted({a for a in rs['articles'] if touches(a, changed)}, key=sortkey)
+            if hit:
+                entry.update(valid_here='changed-here', why=f"This place changes {len(hit)} of the {len(rs['articles'])} articles these rules encode.", changed_articles=hit)
+            else:
+                entry.update(valid_here='yes', why=f"None of the {len(rs['articles'])} encoded articles is changed here.")
+        out.append(entry)
+    return out
+
+
+def province_layer(code):
+    j, d = jur[code], directory[code]
+    changed, method = changed_articles(code)
+    layer = {
+        'level': 'territorial' if d['kind'] == 'territory' else 'provincial',
+        'code': code, 'name': d['name'], 'model': j['model'],
+        'building_code_in_force': j['nbc'], 'fire': j['nfc'], 'plumbing': j['npc'], 'energy': j['necb'],
+        'read': d['read'], 'changes': d['changes'], 'ask': d['ask'],
+    }
+    if changed is not None:
+        layer['changes_national_articles'] = {'count': len(changed), 'method': method, 'diff_page': f'{SITE}/diff.html#{code}'}
+    else:
+        layer['changes_national_articles'] = {'count': None, 'method': 'not compared yet'}
+    return layer, changed
+
+
+def national_layer(code):
+    ed = base_edition(code)
+    return {'level': 'national', 'code': 'CA', 'name': f'National Building Code of Canada {ed}' if ed else 'National Building Code of Canada',
+            'edition': ed, 'role': 'Model code. Law only through the provincial or territorial layer below.',
+            'read': directory['CA']['read']}
+
+
+def stack_id(code, local=None):
+    ed = base_edition(code)
+    s = f'NBC{ed}+{code}'
+    return s + (f'+{local}' if local else '')
+
+
+def stack_label(code, local_name=None, rules=None):
+    ed = base_edition(code)
+    if rules == 'own-code':
+        return f'{local_name} has its own building code, based on the National Building Code {ed}'
+    s = f"National Building Code {ed}, as changed by {directory[code]['name']}"
+    return s + (f', plus {local_name} rules' if local_name else '')
+
+
+def write(pid, doc, compact=False):
+    text = json.dumps(doc, ensure_ascii=False, separators=(',', ':')) if compact else json.dumps(doc, ensure_ascii=False, indent=1)
+    (OUT / f'{pid}.json').write_text(text + '\n', encoding='utf-8')
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    index = []
+    common = {'api': 'applies/1', 'as_of': jur_as_of,
+              'docs': f'{SITE}/docs/COMPLIANCE-REPORT.html',
+              'disclaimer': 'Not legal advice. Confirm the code in force with the local permit office before you design or build.'}
+    prov_cache = {}
+    for code, d in directory.items():
+        if d['kind'] not in ('province', 'territory'):
+            continue
+        layer, changed = province_layer(code)
+        prov_cache[code] = (layer, changed)
+        doc = {**common, 'place': {'id': code, 'name': d['name'], 'kind': d['kind']},
+               'ruleset_stack': stack_id(code), 'ruleset_stack_label': stack_label(code), 'plain': d['plain'],
+               'layers': [national_layer(code), layer],
+               'rulesets': ruleset_status(code, changed)}
+        if changed is not None:
+            doc['changed_national_articles'] = changed
+        write(code, doc)
+        index.append({'id': code, 'name': d['name'], 'kind': d['kind'], 'url': f'{SITE}/api/v1/applies/{code}.json'})
+
+    for t in muni['places']:
+        prov = t['prov']
+        layer, changed = prov_cache[prov]
+        local = {'level': 'local', 'name': t['name'], 'rules': t['rules'], 'meaning': muni['rules'].get(t['rules'], t['rules'])}
+        if t.get('note'):
+            local['note'] = t['note']
+        if t.get('dir') and t['dir'] in directory:
+            c = directory[t['dir']]
+            local.update(read=c['read'], changes=c['changes'], ask=c['ask'])
+        has_local = t['rules'] in ('own-code', 'adds-standard') or t.get('dir')
+        doc = {**common, 'place': {'id': t['id'], 'name': t['name'], 'kind': 'municipality', 'province': prov,
+                                   'lat': t['lat'], 'lon': t['lon']},
+               'ruleset_stack': stack_id(prov, t.get('dir') if has_local else None),
+               'ruleset_stack_label': stack_label(prov, t['name'] if has_local else None, t['rules']),
+               'layers': [{'level': 'national', 'code': 'CA', 'edition': base_edition(prov)},
+                          {'level': layer['level'], 'code': prov, 'name': layer['name'],
+                           'building_code_in_force': layer['building_code_in_force'],
+                           'changes_national_articles': layer['changes_national_articles']['count'],
+                           'details': f'{SITE}/api/v1/applies/{prov}.json'},
+                          local],
+               'rulesets': [{k: v for k, v in r.items() if k != 'changed_articles'} for r in ruleset_status(prov, changed, t['rules'])]}
+        write(t['id'], doc, compact=True)
+        index.append({'id': t['id'], 'name': t['name'], 'kind': 'municipality', 'province': prov, 'url': f'{SITE}/api/v1/applies/{t["id"]}.json'})
+
+    (OUT / 'index.json').write_text(json.dumps({**common, 'count': len(index), 'places': index}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(f'wrote {len(index)} places to {OUT.relative_to(ROOT)}')
+    for code, (layer, changed) in prov_cache.items():
+        print(code, ruleset_status(code, changed)[0]['valid_here'], (len(changed) if changed is not None else '-'))
+
+
+if __name__ == '__main__':
+    main()

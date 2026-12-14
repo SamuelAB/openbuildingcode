@@ -1,0 +1,184 @@
+/* Open compliance engine, version 1.
+   Checks design facts against rule files written in the Clear Code format (data/code/*.json)
+   and returns an Open Compliance Report (schema/compliance-report.v1.json).
+   Pure arithmetic: the same facts and the same rules always give the same report.
+   Works in the browser (window.OBCEngine) and in Node (require('./assets/engine.js')). */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.OBCEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const VERSION = '1.0.0';
+  const FORMAT = 'open-compliance-report/1';
+  const STATUSES = ['pass', 'fail', 'not-applicable', 'missing-info', 'not-automated'];
+
+  // Canonical JSON: keys sorted at every level, no spaces. Used for digests.
+  function canonical(v) {
+    if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+    if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  async function sha256(text) {
+    if (typeof require === 'function' && typeof window === 'undefined') {
+      return 'sha256:' + require('crypto').createHash('sha256').update(text, 'utf8').digest('hex');
+    }
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  const has = (facts, k) => facts[k] !== undefined && facts[k] !== null && facts[k] !== '';
+
+  // A limit is a number, or a value taken from another fact: { fact, plus?, times? }.
+  // Returns { v: number | null, missing: [facts] }.
+  function limit(x, facts) {
+    if (x === null || typeof x !== 'object') return { v: x, missing: [] };
+    if (!has(facts, x.fact)) return { v: null, missing: [x.fact] };
+    return { v: facts[x.fact] * (x.times ?? 1) + (x.plus ?? 0), missing: [] };
+  }
+
+  // A condition is true, false, or unknown (a fact it needs is missing).
+  // Returns { v: true | false | null, missing: [facts] }.
+  function test(cond, facts) {
+    if (cond.any) {
+      const parts = cond.any.map(c => test(c, facts));
+      if (parts.some(p => p.v === true)) return { v: true, missing: [] };
+      if (parts.every(p => p.v === false)) return { v: false, missing: [] };
+      return { v: null, missing: parts.flatMap(p => p.missing) };
+    }
+    if (cond.all) {
+      const parts = cond.all.map(c => test(c, facts));
+      if (parts.some(p => p.v === false)) return { v: false, missing: [] };
+      if (parts.every(p => p.v === true)) return { v: true, missing: [] };
+      return { v: null, missing: parts.flatMap(p => p.missing) };
+    }
+    if (cond.not) {
+      const p = test(cond.not, facts);
+      return { v: p.v === null ? null : !p.v, missing: p.missing };
+    }
+    const k = cond.fact;
+    if ('present' in cond) return { v: has(facts, k) === !!cond.present, missing: [] };
+    if (!has(facts, k)) return { v: null, missing: [k] };
+    const x = facts[k];
+    let ok = true;
+    if ('is' in cond) ok = ok && (Array.isArray(cond.is) ? cond.is.includes(x) : x === cond.is);
+    const lim = {};
+    const need = [];
+    for (const t of ['gt', 'lt', 'min', 'max']) if (t in cond) { const l = limit(cond[t], facts); lim[t] = l.v; need.push(...l.missing); }
+    if (need.length) return { v: null, missing: need };
+    if ('gt' in lim) ok = ok && x > lim.gt;
+    if ('lt' in lim) ok = ok && x < lim.lt;
+    if ('min' in lim) ok = ok && x >= lim.min;
+    if ('max' in lim) ok = ok && x <= lim.max;
+    return { v: ok, missing: [] };
+  }
+
+  function applies(rule, facts) {
+    const parts = (rule.when || []).map(c => test(c, facts));
+    if (parts.some(p => p.v === false)) return { v: false, missing: [] };
+    if (parts.every(p => p.v === true)) return { v: true, missing: [] };
+    return { v: null, missing: [...new Set(parts.flatMap(p => p.missing))] };
+  }
+
+  function provision(src) {
+    const art = src.article || '';
+    const s = src.sentences || [];
+    return s.length ? s.map(x => art + x).join(', ') : art;
+  }
+
+  function checkRule(rule, ruleset, element, byId, amended) {
+    const facts = element.facts || {};
+    const base = {
+      rule: rule.id, ruleset: ruleset.id, element: element.id, title: rule.title, plain: rule.plain,
+      source: { code: ruleset.code, provision: provision(rule.source || {}) }
+    };
+    if (amended) base.source.amended_here = true;
+    if (rule.issues && rule.issues.length) base.issues = rule.issues.slice();
+    const a = applies(rule, facts);
+    if (a.v === false) return { ...base, status: 'not-applicable' };
+    if (a.v === null) return { ...base, status: 'missing-info', missing: a.missing };
+    for (const o of rule.overridden_by || []) {
+      const r = byId[o];
+      if (r && applies(r, facts).v === true) return { ...base, status: 'not-applicable', overridden_by: o };
+    }
+    const checks = [], missing = [], manual = [];
+    for (const q of rule.require || []) {
+      if (q.manual) { manual.push(q.manual); continue; }
+      const k = q.fact;
+      if ('present' in q) { checks.push({ fact: k, test: 'present', required: !!q.present, actual: has(facts, k), ok: has(facts, k) === !!q.present }); continue; }
+      if (!has(facts, k)) { missing.push(k); continue; }
+      const x = facts[k];
+      const unit = q.unit || 'mm';
+      let skip = false;
+      for (const t of ['min', 'max']) {
+        if (!(t in q)) continue;
+        const l = limit(q[t], facts);
+        if (l.v === null) { missing.push(...l.missing); skip = true; continue; }
+        const c = { fact: k, test: t, required: l.v, actual: x, unit, ok: t === 'min' ? x >= l.v : x <= l.v };
+        if (typeof q[t] === 'object') c.required_from = q[t];
+        checks.push(c);
+      }
+      if (skip) continue;
+      if ('is' in q) checks.push({ fact: k, test: 'equals', required: q.is, actual: x, ok: Array.isArray(q.is) ? q.is.includes(x) : x === q.is });
+    }
+    const r = { ...base, checks };
+    if (missing.length) r.missing = missing;
+    if (manual.length) r.not_automated = manual;
+    if (checks.some(c => c.ok === false)) r.status = 'fail';
+    else if (missing.length) r.status = 'missing-info';
+    else if (manual.length) r.status = 'not-automated';
+    else r.status = 'pass';
+    return r;
+  }
+
+  // Which encoded articles a place changes. amendedArticles: Set of '9.8.4.1.' style strings.
+  function isAmended(rule, amendedArticles) {
+    if (!amendedArticles) return false;
+    const art = (rule.source || {}).article;
+    return !!art && amendedArticles.has(art);
+  }
+
+  /* check({ place, rulesets: [{ id, code, based_on, url, version, valid_here, amended_articles, doc }], elements, engine })
+     doc = the parsed rule file. Returns a Promise of the report. */
+  async function check(input) {
+    const rulesets = await Promise.all(input.rulesets.map(async rs => ({
+      id: rs.id, title: rs.title || rs.doc.edition, based_on: rs.based_on || ((rs.doc.based_on || {}).code || ''),
+      valid_here: rs.valid_here || 'unknown', version: rs.version || rs.doc.edition,
+      digest: await sha256(canonical(rs.doc)), url: rs.url,
+      _doc: rs.doc, _code: rs.code || ((rs.doc.based_on || {}).short || ''), _amended: rs.amended_articles ? new Set(rs.amended_articles) : null
+    })));
+    const results = [];
+    for (const el of input.elements) {
+      for (const rs of rulesets) {
+        const byId = Object.fromEntries(rs._doc.rules.map(r => [r.id, r]));
+        for (const rule of rs._doc.rules) {
+          results.push(checkRule(rule, { id: rs.id, code: rs._code }, el, byId, isAmended(rule, rs._amended)));
+        }
+      }
+    }
+    const summary = Object.fromEntries(STATUSES.map(s => [s, results.filter(r => r.status === s).length]));
+    const pick = s => results.filter(r => r.status === s).map(r => `${r.rule}@${r.element}`);
+    const changed = rulesets.filter(r => r.valid_here !== 'yes');
+    const amendedHits = results.filter(r => r.source.amended_here && r.status !== 'not-applicable').map(r => `${r.rule}@${r.element}`);
+    let decision;
+    if (summary.fail) decision = { outcome: 'reject', reason: `${summary.fail} rule check${summary.fail > 1 ? 's' : ''} failed.`, blocking: pick('fail') };
+    else if (summary['missing-info']) decision = { outcome: 'incomplete', reason: `${summary['missing-info']} rule${summary['missing-info'] > 1 ? 's' : ''} could not be decided because a fact is missing from the design.`, blocking: pick('missing-info') };
+    else if (summary['not-automated'] || amendedHits.length || changed.length) {
+      const why = [];
+      if (summary['not-automated']) why.push(`${summary['not-automated']} rule${summary['not-automated'] > 1 ? 's' : ''} still need a person's judgment (logged as bugs: a rule a computer cannot decide is a rule two inspectors can read differently)`);
+      if (amendedHits.length) why.push(`${amendedHits.length} result${amendedHits.length > 1 ? 's' : ''} rest on articles this place changes`);
+      if (changed.length && !amendedHits.length) why.push(`no comparison yet between these rules and the code in force here`);
+      decision = { outcome: 'refer', reason: why.join('; ') + '.', blocking: [...pick('not-automated'), ...amendedHits] };
+    } else decision = { outcome: 'approve', reason: 'Every applicable rule passed by arithmetic alone.', blocking: [] };
+
+    const place = { ...input.place };
+    const pub = rulesets.map(({ _doc, _code, _amended, ...r }) => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined)));
+    const elements = input.elements;
+    const id = await sha256(canonical({ place: { id: place.id, ruleset_stack: place.ruleset_stack }, rulesets: pub.map(r => r.digest), elements }));
+    return {
+      format: FORMAT, id, created: input.created || new Date().toISOString(),
+      engine: input.engine || { name: 'openbuildingcode engine', version: VERSION, url: 'https://openbuildingcode.ca/assets/engine.js' },
+      place, rulesets: pub, elements, results, summary, decision
+    };
+  }
+
+  return { VERSION, FORMAT, check, canonical, sha256, test, applies };
+});

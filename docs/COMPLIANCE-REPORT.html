@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic code checks: the open format | Building Code Bug Tracker</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="../find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-find"/></svg>Find your code</a>
+      <a href="../index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="../diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="../changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="../docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-method"/></svg>Method</a>
+      <a href="../docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="../report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc"><h1>Automatic code checks: the open format</h1>
+<p>A building permit check should work like arithmetic: the same design, checked against the same rules, gives the same answer every time, and anyone can redo the math. This page describes two open tools that make that possible in Canada:</p>
+<ol>
+<li><strong>"What applies here"</strong>: for every province, territory and 1,541 cities and towns, a machine-readable file that says which code layers apply and whether our encoded rules are valid there as written.</li>
+<li><strong>The Open Compliance Report</strong>: one shared format for the result of a check, whoever runs it: a city pre-check, a vendor's AI, or a Revit or IFC (Industry Foundation Classes, the open building model format) checker.</li>
+</ol>
+<p>Both are free to use, with no sign-up.</p>
+<h2>Why a shared format</h2>
+<p>Toronto, Ottawa, Kingston, Surrey, Burlington and the BC Building Permit Hub all started automated pre-checks in 2025 and 2026. Each one encodes the same Ontario or BC rules privately, and each writes its results in its own format. None of them can be compared, audited or reused. The National Research Council's 2026 grant for compliance checkers asks for the same thing this format provides: deterministic results, traceable to the code, with "pass", "fail", "information not available" and "uncertain" outcomes.</p>
+<h2>How a check is decided</h2>
+<p>Every rule is checked against the facts of one part of the design (a stair, a guard, a bedroom window). The result is one of five statuses:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pass</td>
+<td>Every measurable requirement is met. Decided by arithmetic alone.</td>
+</tr>
+<tr>
+<td>fail</td>
+<td>At least one measured value is outside the limit.</td>
+</tr>
+<tr>
+<td>not-applicable</td>
+<td>The rule's conditions are false for this part, or a more specific rule replaces it.</td>
+</tr>
+<tr>
+<td>missing-info</td>
+<td>A fact needed to decide is not in the design.</td>
+</tr>
+<tr>
+<td>not-automated</td>
+<td>Part of the rule cannot yet be decided from facts.</td>
+</tr>
+</tbody>
+</table>
+<p>The report then reaches one decision for the whole design:</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reject</td>
+<td>Any result is fail.</td>
+</tr>
+<tr>
+<td>incomplete</td>
+<td>Nothing fails, but a fact is missing.</td>
+</tr>
+<tr>
+<td>refer</td>
+<td>Nothing fails or is missing, but some part needs a person's judgment, or the place changes an article the rules encode.</td>
+</tr>
+<tr>
+<td>approve</td>
+<td>Every applicable rule passed by arithmetic alone.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A rule a computer cannot decide is a rule two inspectors can read differently.</strong> So every "not-automated" result is treated as a bug: either in the code's wording or in our encoding. As those bugs get fixed, "refer" turns into "approve" or "reject", and the human step disappears for that rule.</p>
+<h2>What the first rule set shows</h2>
+<p>The pilot rule set covers stairs, handrails, guards and bedroom escape windows from the National Building Code 2020 (Section 9.8 and Article 9.9.10.1.): 36 rules covering 16 articles.</p>
+<ul>
+<li><strong>17 of the 36 rules have a part a computer cannot decide yet</strong>, and 13 of them can't be checked by a computer at all yet. Examples: "a handrail must be reachable for the whole length of the stair", or a minimum that "drops under beams and ducts in a secondary suite" without saying how the model should show it.</li>
+<li><strong>The same rules are only valid as written in 7 of the 13 provinces and territories.</strong> Ontario changes 11 of the 16 encoded articles, Quebec 5 and Alberta 2. British Columbia hasn't been compared yet. Newfoundland and Labrador builds on the 2025 edition and Nunavut on the 2015 edition. One national rule for a stair riser becomes several rules, and a checker has to know which one applies at each address.</li>
+</ul>
+<h2>"What applies here"</h2>
+<p><code>https://openbuildingcode.ca/api/v1/applies/{place}.json</code></p>
+<p>The place is a province or territory code (<code>ON</code>) or a town id from <a href="../api/v1/applies/index.json">the index</a> (<code>ON-ottawa</code>). Each file gives:</p>
+<ul>
+<li><code>ruleset_stack</code> and <code>ruleset_stack_label</code>: the code layers in order, for example <code>NBC2020+ON</code> (National Building Code 2020 as changed by Ontario) or <code>NBC2020+ON+TOR</code> (plus a Toronto standard).</li>
+<li><code>layers</code>: national, provincial or territorial, and local, with the edition in force, official links, and how many national articles the province changes.</li>
+<li><code>rulesets</code>: for each machine-readable rule set, <code>valid_here</code> is <code>yes</code>, <code>changed-here</code> (with the article numbers) or <code>unknown</code>, and <code>why</code>.</li>
+<li><code>changed_national_articles</code> (province files only): the Division B provision numbers the province changes. We publish numbers only, never code text.</li>
+</ul>
+<p>The files are static and allow requests from any website.</p>
+<h2>The report format</h2>
+<p>The JSON Schema is at <a href="../schema/compliance-report.v1.json">schema/compliance-report.v1.json</a>. A complete example, a house in Saskatoon with one failing stair riser, is at <a href="../data/examples/compliance-report-example.json">data/examples/compliance-report-example.json</a>. In short:</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: &quot;open-compliance-report/1&quot;,
+  &quot;id&quot;: &quot;sha256:…&quot;,
+  &quot;place&quot;: { &quot;id&quot;: &quot;SK-saskatoon&quot;, &quot;ruleset_stack&quot;: &quot;NBC2020+SK&quot; },
+  &quot;rulesets&quot;: [{ &quot;id&quot;: &quot;clear-code/nbc2020-9.8&quot;, &quot;valid_here&quot;: &quot;yes&quot;, &quot;digest&quot;: &quot;sha256:…&quot; }],
+  &quot;elements&quot;: [{ &quot;id&quot;: &quot;2Hk$9xQ1v0wPZ3b6mT1aAq&quot;, &quot;kind&quot;: &quot;stair&quot;, &quot;facts&quot;: { &quot;rise&quot;: 208, &quot;run&quot;: 255 } }],
+  &quot;results&quot;: [{
+    &quot;rule&quot;: &quot;rise-private&quot;, &quot;element&quot;: &quot;2Hk$9xQ1v0wPZ3b6mT1aAq&quot;, &quot;status&quot;: &quot;fail&quot;,
+    &quot;source&quot;: { &quot;code&quot;: &quot;NBC 2020&quot;, &quot;provision&quot;: &quot;9.8.4.1.(1)&quot; },
+    &quot;checks&quot;: [{ &quot;fact&quot;: &quot;rise&quot;, &quot;test&quot;: &quot;max&quot;, &quot;required&quot;: 200, &quot;actual&quot;: 208, &quot;unit&quot;: &quot;mm&quot;, &quot;ok&quot;: false }]
+  }],
+  &quot;decision&quot;: { &quot;outcome&quot;: &quot;reject&quot;, &quot;reason&quot;: &quot;1 rule check failed.&quot; }
+}
+</code></pre>
+<p>Three rules make a report trustworthy without trusting whoever made it:</p>
+<ol>
+<li><strong>Repeatable.</strong> <code>id</code> is a SHA-256 hash of the place, the exact rule files (each pinned by its own hash) and the design facts. The same id must always mean the same results.</li>
+<li><strong>Traceable.</strong> Every result names the code and the provision number it comes from, and flags when the place amends that provision.</li>
+<li><strong>Checkable by hand.</strong> Every comparison is written out (fact, limit, actual value, unit), so a homeowner, a designer or a judge can redo it.</li>
+</ol>
+<p>Element ids should be the IFC GlobalId when the facts come from a building model, so a result points to the exact object in Revit or any other BIM tool.</p>
+<h2>Run it</h2>
+<p>The reference engine is <a href="../assets/engine.js">assets/engine.js</a>: about 200 lines, no dependencies, and it runs in a browser or in Node. It reads rule files in the Clear Code format and writes this report.</p>
+<pre><code class="language-js">const engine = require('./assets/engine.js');
+const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, valid_here }], elements });
+</code></pre>
+<p><code>tools/make_example_report.js</code> builds the example above, and <code>tools/build_applies.py</code> rebuilds the "what applies here" files from this site's data.</p>
+<h2>What comes next</h2>
+<ul>
+<li>Read facts straight from an IFC model export, starting with stairs and guards.</li>
+<li>Encode the provincial versions of the stair articles, starting with Ontario, so <code>changed-here</code> turns into a rule set of its own.</li>
+<li>Invite the cities and vendors running pre-checks to publish their results in this format.</li>
+</ul></main>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+<script src="../assets/art.js"></script>
+</body></html>

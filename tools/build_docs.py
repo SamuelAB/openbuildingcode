@@ -3,7 +3,7 @@
 Run: pip install markdown && python3 tools/build_docs.py"""
 import pathlib, re, markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'CONTRIBUTING.md', 'tools/README.md']
+PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/COMPLIANCE-REPORT.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'CONTRIBUTING.md', 'tools/README.md']
 # Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
 ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
 ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. Bug categories', 'cats')]}
