@@ -403,3 +403,6 @@
   window.BCArt = { svg, fill, watch, has: k => !!(S[k] || W[k]), keys: () => Object.keys(S), wideKeys: () => Object.keys(W) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fill()); else fill();
 })();
+
+// Small flag for a jurisdiction code: 'CA' or a province or territory code. Pictures are in assets/flags (Wikimedia Commons, public domain).
+window.BCFlag = (code, name) => { const c = String(code || '').toLowerCase(); return /^(ca|ab|bc|mb|nb|nl|ns|nt|nu|on|pe|qc|sk|yt)$/.test(c) ? `<img class="flag" src="assets/flags/${c}.png" alt="${name ? '' : c === 'ca' ? 'Canada' : ''}" loading="lazy">` : ''; };
