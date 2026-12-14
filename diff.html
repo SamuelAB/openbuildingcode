@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code diffs: provinces vs the National Building Code</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>Code diffs <span class="tag">beta</span></h1>
+  <p class="lede">How far each province's building code departs from the National Building Code, article by article. Generated automatically from the official PDFs: treat each item as a lead to verify against the official text.</p>
+  <nav><a href="index.html">Bugs</a> <a href="index.html#map">Who runs which code</a> <a href="tools/README.md">How the diff works</a></nav>
+</header>
+<main>
+  <section>
+    <div class="filters">
+      <label>Jurisdiction <select id="j"></select></label>
+      <label>Show <select id="k">
+        <option value="substantive">Substantive changes</option>
+        <option value="all">All changed articles</option>
+        <option value="added">Articles added</option>
+        <option value="removed">Articles removed</option>
+      </select></label>
+      <label>Part <select id="p"><option value="">All</option></select></label>
+      <input id="q" type="search" placeholder="Search titles…">
+    </div>
+    <p class="muted" id="src"></p>
+    <section id="stats" class="stats"></section>
+    <h2>By Part</h2>
+    <div class="table-wrap"><table id="parts"><thead><tr><th>Part</th><th>Changed</th><th>Substantive</th><th>Added</th><th>Removed</th></tr></thead><tbody></tbody></table></div>
+    <h2 id="list-h">Articles</h2>
+    <div id="list"></div>
+  </section>
+  <section>
+    <h2>Not yet diffed</h2>
+    <ul id="todo"></ul>
+  </section>
+</main>
+<footer><p>Snippets are short excerpts for comparison; read the full text at the official source. Not legal advice.</p></footer>
+<script src="assets/diff.js"></script>
+</body>
+</html>
