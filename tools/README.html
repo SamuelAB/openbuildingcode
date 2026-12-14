@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code diff pipeline | Building Code Bug Tracker</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><header><nav><a href="../index.html">Bugs</a> <a href="../diff.html">Code diffs</a> <a href="../docs/AUDIT-FRAMEWORK.html">Method</a> <a href="../docs/REFORM-PROPOSALS.html">Proposed fixes</a> <a href="../docs/ROADMAP.html">Roadmap</a> <a href="../CONTRIBUTING.html">Report a bug</a></nav></header>
+<main class="doc"><h1>Code diff pipeline</h1>
+<p>Compares a provincial or territorial building code to the national model code, article by article.</p>
+<pre><code># 1. download the PDFs listed in sources.json (NRC Publications Archive serves them free)
+curl -L -o nbc2020_en.pdf &quot;&lt;base url&gt;&quot;;  curl -L -o qc.pdf &quot;&lt;jurisdiction url&gt;&quot;
+# 2. extract text
+pdftotext nbc2020_en.pdf nbc.txt; pdftotext qc.pdf qc.txt
+# 3. diff
+python3 tools/diffcodes.py nbc.txt qc.txt QC qc_raw.json
+# 4. publish trimmed data for the site
+python3 tools/publish_diff.py qc_raw.json data/diffs/QC.json QC Quebec &quot;NBC 2020&quot; &quot;&lt;label&gt;&quot; &quot;&lt;base url&gt;&quot; &quot;&lt;other url&gt;&quot;
+</code></pre>
+<p>How it works
+- <code>parse.py</code> splits the PDF text into articles keyed by Division and number (e.g. <code>B 9.8.8.1.</code>). Page headers, running titles, notes and the index are filtered out.
+- <code>diffcodes.py</code> matches articles by number and title (catches renumbering), normalises text (objective tags, note references, edition names such as NBC(AE)) and runs a word-level diff.
+- Each changed article is classed <code>editorial</code> (3 words or fewer), <code>minor</code> (15 or fewer) or <code>substantive</code>.</p>
+<p>Limits: tables and figures are extracted imperfectly from PDF, so some "changes" inside tables are layout noise. Treat results as leads to verify against the official text, not as legal findings. Accuracy will jump once codes are published as structured data (see docs/REFORM-PROPOSALS.md, fix 2).</p></main></body></html>

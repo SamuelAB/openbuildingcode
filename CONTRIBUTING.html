@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporting a building code bug | Building Code Bug Tracker</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><header><nav><a href="index.html">Bugs</a> <a href="diff.html">Code diffs</a> <a href="docs/AUDIT-FRAMEWORK.html">Method</a> <a href="docs/REFORM-PROPOSALS.html">Proposed fixes</a> <a href="docs/ROADMAP.html">Roadmap</a> <a href="CONTRIBUTING.html">Report a bug</a></nav></header>
+<main class="doc"><h1>Reporting a building code bug</h1>
+<p>Anyone can report one: designers, contractors, inspectors, owners.</p>
+<p><strong>Easiest:</strong> open a GitHub issue with the "Building code bug" form.</p>
+<p><strong>Directly:</strong> add an entry to <code>data/issues.json</code> and open a pull request. Fields:</p>
+<ul>
+<li><code>id</code>: jurisdiction code + number, e.g. <code>ON-004</code></li>
+<li><code>jurisdiction</code>: <code>CA</code>, <code>BC</code>, <code>AB</code>, <code>SK</code>, <code>MB</code>, <code>ON</code>, <code>QC</code>, <code>NB</code>, <code>NS</code>, <code>PE</code>, <code>NL</code>, <code>YT</code>, <code>NT</code>, <code>NU</code></li>
+<li><code>level</code>: <code>national</code>, <code>provincial</code>, <code>territorial</code>, <code>municipal</code></li>
+<li><code>category</code>: one of the categories in <code>docs/AUDIT-FRAMEWORK.md</code></li>
+<li><code>severity</code>: <code>high</code>, <code>medium</code>, <code>low</code></li>
+<li><code>status</code>: <code>verified</code> (official source linked), <code>reported</code> (stakeholder claim), <code>needs-verification</code></li>
+<li><code>title</code>, <code>summary</code>, <code>evidence</code> (label + URL), <code>proposed_fix</code></li>
+</ul>
+<p>Rules: cite article numbers and link official sources; don't paste large passages of code text (copyright); keep advocacy numbers marked <code>reported</code>.</p></main></body></html>
