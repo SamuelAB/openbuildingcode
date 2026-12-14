@@ -259,7 +259,7 @@ form.report button{font:inherit;cursor:pointer}
 
 /* Find your code: interactive map (assets/map.js) */
 .mapbox{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px 24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
-@media (max-width:860px){.mapbox{grid-template-columns:1fr}.map-side{order:-1}}
+@media (max-width:860px){.mapbox{grid-template-columns:1fr}.map-side{display:contents}.map-q-lbl,.map-search{order:-2}.map-stage{order:-1}#map-svg .rlab{display:none}}
 .mapbox [hidden]{display:none!important}
 .mapbox.ready~.picker{display:none} /* the map replaces the plain picker, which stays as the fallback if the map cannot load */
 .map-q-lbl{display:block;font:600 1.15rem var(--f-display);margin:4px 0 8px}
@@ -430,3 +430,8 @@ h2 .flag,h3 .flag{height:.72em;vertical-align:0}
 .seg-btns button{font:inherit;font-size:.9rem;padding:6px 14px;border:0;background:var(--surface);color:var(--accent);cursor:pointer}
 .seg-btns button[aria-pressed="true"]{background:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.seg-btns button[aria-pressed="true"]{color:#0B1020}}
+
+/* A flag and its name stay together: the name wraps beside the flag, never under it */
+.flagged{display:inline-flex;align-items:baseline;gap:.45em;max-width:100%}
+.flagged .flag{margin-right:0;flex:none;align-self:flex-start;margin-top:.35em}
+.pill.place{display:inline-flex;align-items:center}
