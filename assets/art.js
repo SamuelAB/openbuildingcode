@@ -361,6 +361,12 @@
     L(320, 14, 320, 156, 'ml') +
     T(480, 20, 'The fix', 'tg') + big(370, 34, 1, win(0, 0, 220, 110, 'ontario.ca/laws')) + [0, 1, 2, 3].map(i => G('pop', big(384 + i * 50, 62, 1, doc(0, 0, ['2025', 'Apr 26', 'Jul 26', 'Oct 26'][i], 40, 50, 'gs')), { d: i * .4, t: 6 })).join('') + G('pulse', check(596, 44, 10)) + T(480, 160, 'every version, open terms', 'sm tg')];
 
+  W.find = ['Drawing: a pin drops on one province in a row of thirteen, and points to that place\'s code with a free official link.',
+    ['BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU'].map((t, i) => R(24 + (i % 7) * 44 + (i > 6 ? 22 : 0), 70 + (i > 6 ? 36 : 0), 38, 28, t === 'QC' ? 'as' : 'ns', 4) + T(43 + (i % 7) * 44 + (i > 6 ? 22 : 0), 88 + (i > 6 ? 36 : 0), t)).join('') +
+    G('bob', P('M263 62s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z', 'bf') + C(263, 39, 4.5, 'tk'), { t: 2 }) + T(160, 30, 'Where are you building?') +
+    P('M350 85h50', 'm dash') + G('go', C(350, 85, 4, 'af'), { x: 50, t: 2 }) +
+    R(416, 20, 200, 130, 'f', 6) + T(432, 44, 'Quebec', 'big', 'start') + ['Building', 'Fire', 'Plumbing', 'Energy'].map((t, i) => G('pop', T(432, 68 + i * 20, t, '', 'start') + P(`M500 ${65 + i * 20}h70`, 'a') + check(596, 64 + i * 20, 6), { d: i * .4, t: 6 })).join('') + T(516, 164, 'official source, free link', 'sm tm')];
+
   W.cats = ['Drawing: the bug categories used by the audit: access, format, fragmentation, lag, layering, transition, ambiguity, process, stale information.',
     [['access', lock(0, 2)], ['format', braces(0, 6, 'big')], ['fragmentation', R(-12, -8, 10, 8, 'as') + R(2, -8, 10, 8, 'ws') + R(-12, 4, 10, 8, 'bs') + R(2, 4, 10, 8, 'gs')], ['lag', C(0, 0, 10, 's') + P('M0-6V0l5 3', 's')],
       ['layering', P('M-12 4l12-6l12 6l-12 6zM-12-2l12-6l12 6', 's')], ['transition', R(-13, -8, 16, 8, 'as') + R(-3, 2, 16, 8, 'ws')], ['ambiguity', T(0, 7, '?', 'big')], ['process', C(0, 0, 9, 's dash') + P('M-4 0l3 3l5-6', 's')], ['stale info', P('M-10 0a10 10 0 1 1 3 7', 's') + P('M-11 8l4-1l-1-4', 's')]]
