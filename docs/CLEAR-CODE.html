@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Code: method and style guide | Building Code Bug Tracker</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="../find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-find"/></svg>Find your code</a>
+      <a href="../index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="../diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="../changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="../code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-code"/></svg>Clear Code</a>
+      <a href="../docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-method"/></svg>Method</a>
+      <a href="../docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="../report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc"><h1>Clear Code: method and style guide</h1>
+<div data-art="roadmap"></div>
+<p>Clear Code is our own edition of the National Building Code of Canada (NBC): shorter, written in plain language, and published as structured data that software can check. It follows the order you design in (which Part applies, occupant load, exits, then building parts) and starts with NBC 2020 Part 9. See it on the <a href="../code.html">Clear Code page</a>.</p>
+<h2>Why</h2>
+<p>The free national code is a 1,500-page PDF (<a href="../index.html#CA-003">CA-003</a>). To find a guard height you read a Sentence, its exceptions, a table, the table's footnotes and an appendix note. No computer can check a design against it without someone first re-typing every rule by hand. Clear Code does that re-typing once, in the open, with every rule tied to its source.</p>
+<h2>The record</h2>
+<p>Each rule is one JSON object in <code>data/code/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Stable, readable name (<code>guard-height-home</code>). It does not change when the NBC renumbers an article between editions.</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>Topic for display.</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>plain</code></td>
+<td>The rule in one or two plain sentences.</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>Conditions, all of which must be true. Each tests a fact from <code>data/code/facts.json</code> with <code>is</code>, <code>gt</code>, <code>min</code>, <code>max</code> or <code>present</code>, and can nest <code>any</code> / <code>all</code>.</td>
+</tr>
+<tr>
+<td><code>require</code></td>
+<td>What must hold: <code>min</code> / <code>max</code> on a fact (in mm unless stated), or <code>manual</code> for what software cannot check yet.</td>
+</tr>
+<tr>
+<td><code>overridden_by</code></td>
+<td>More specific rules that win when they apply. Replaces "except as provided in Sentence (3)".</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>NBC article, Sentences and table. Every rule has one.</td>
+</tr>
+<tr>
+<td><code>issues</code></td>
+<td>Bugs we logged because the original is unclear.</td>
+</tr>
+</tbody>
+</table>
+<p>Facts (<code>facts.json</code>) are the shared vocabulary: what a person types into the checker, or what a Revit/IFC export would supply. "Serves one home" stands for the NBC's "a single dwelling unit or a house with a secondary suite including their common spaces".</p>
+<h2>Writing rules</h2>
+<ol>
+<li><strong>Fidelity first.</strong> Shorter is the goal, but never at the cost of changing what the rule requires. If a plain version would change the meaning, keep the longer one.</li>
+<li><strong>Our own words, never the NBC's text.</strong> Numbers and article references are cited; sentences are rewritten from scratch.</li>
+<li><strong>One rule per requirement.</strong> Split a Sentence that sets two limits; merge Sentences that say one thing.</li>
+<li><strong>Exceptions sit with the rule</strong>, or become a more specific rule named in <code>overridden_by</code>.</li>
+<li><strong>Fold tables into the rule</strong> ("125 mm to 200 mm").</li>
+<li><strong>Do not guess.</strong> If the original can be read two ways, write the most literal reading, and log a bug with the <code>ambiguity</code> category. Link it in <code>issues</code>.</li>
+<li><strong>Say what is not covered.</strong> Each file lists its scope and the articles still to do.</li>
+</ol>
+<h2>Shorter by how much</h2>
+<p><code>tools/code_stats.py</code> counts the words of the original articles covered (titles, Sentences and tables, without page headers) and of our plain sentences. Only the counts are stored. The pilot is about half the length of the original: 3,127 words down to about 1,520.</p>
+<h2>Copyright</h2>
+<p>The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. Its preface reserves all rights and requires written consent for commercial reproduction. Clear Code is non-commercial, does not copy the NBC's text, and cites the source of every rule. Values such as "900 mm" and article numbers are facts. Before expanding beyond the pilot we will ask NRC (Codes@nrc-cnrc.gc.ca) for explicit permission for a structured derivative, which is also fix 2 on the <a href="../changes.html">What needs to change</a> page.</p>
+<h2>Next</h2>
+<ol>
+<li>Review the pilot with a building official and fix what they find.</li>
+<li>Ask NRC for permission and comments.</li>
+<li>Extend to the rest of Section 9.8 (ramps, landings, winders, spiral stairs) and Section 9.9 (egress), then NBC 2025.</li>
+<li>Add provincial variants: the same <code>id</code>, with a <code>jurisdiction</code> override, fed by the <a href="../diff.html">code diffs</a>.</li>
+<li>Feed the rules to the IFC/Revit checker in the <a href="ROADMAP.html">roadmap</a>.</li>
+</ol></main>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+<script src="../assets/art.js"></script>
+</body></html>
