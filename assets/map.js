@@ -48,13 +48,15 @@
   const special = m => m.rules !== 'provincial';
 
   // ---------- markup ----------
-  const LAB = { PE: [20, -16], NS: [26, 16], NB: [-8, 2], NL: [10, -6] };
+  const SHORT = { NL: 'Newfoundland and Labrador', PE: 'P.E.I.', NT: 'Northwest Territories', BC: 'British Columbia', NB: 'New Brunswick', NS: 'Nova Scotia' };
+  const lines = (n, x) => { const k = n.lastIndexOf(' '); return k < 0 ? esc(n) : `<tspan x="${x}" dy="-8">${esc(n.slice(0, k))}</tspan><tspan x="${x}" dy="16">${esc(n.slice(k + 1))}</tspan>`; };
+  const LAB = { PE: [26, -20], NS: [34, 22], NB: [-14, 6], NL: [10, -6], NT: [0, 24], YT: [-6, -10], MB: [6, 0], SK: [-4, 0] };
   box.innerHTML = `
     <div class="map-stage">
       <button class="btn ghost" type="button" id="map-back" hidden>← All of Canada</button>
       <svg id="map-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of Canada. Choose a province or territory to see which building code applies there.">
         <g id="map-regions">${map.regions.map((r, i) => `<path class="reg y${year(r.code) || 'x'}" data-code="${r.code}" d="${r.d}" tabindex="0" role="button" style="--i:${i}" aria-label="${esc(r.name)}${year(r.code) ? ': building code based on the ' + year(r.code) + ' national code' : ''}"/>`).join('')}</g>
-        <g id="map-labels">${map.regions.map(r => { const o = LAB[r.code] || [0, 0]; return `<text class="rlab" data-code="${r.code}" x="${r.label[0] + o[0]}" y="${r.label[1] + o[1] + 5}">${r.code}</text>`; }).join('')}</g>
+        <g id="map-labels">${map.regions.map(r => { const o = LAB[r.code] || [0, 0]; return `<text class="rlab" data-code="${r.code}" x="${r.label[0] + o[0]}" y="${r.label[1] + o[1] + 5}">${lines(SHORT[r.code] || r.name, r.label[0] + o[0])}</text>`; }).join('')}</g>
         <g id="map-pins"></g>
       </svg>
       <div id="map-tip" hidden></div>
@@ -63,7 +65,7 @@
     <label class="map-q-lbl" for="map-q">Where are you building?</label>
     <div class="map-search"><input id="map-q" type="search" placeholder="Type a province, city or town…" autocomplete="off"><ul id="map-hits" hidden></ul></div>
     <div id="map-info" aria-live="polite"></div>
-    <div class="map-chips" role="group" aria-label="Provinces and territories">${map.regions.map(r => `<button type="button" data-code="${r.code}" title="${esc(r.name)}">${r.code}</button>`).join('')}</div>
+    <div class="map-chips" role="group" aria-label="Provinces and territories">${map.regions.map(r => `<button type="button" data-code="${r.code}" >${esc(r.name)}</button>`).join('')}</div>
     <div class="map-legend" aria-hidden="true">
       <span><i class="sw y2025"></i>2025 code</span><span><i class="sw y2020"></i>2020 code</span><span><i class="sw y2015"></i>2015 code</span>
       ${Object.keys(RULES).filter(k => k !== 'local' && munis.some(m => m.rules === k)).map(k => `<span><i class="dot r-${k}"></i>${esc(RULES[k][0].toLowerCase())}</span>`).join('') || '<span><i class="dot r-own-code"></i>city with its own rules</span>'}

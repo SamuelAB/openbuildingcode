@@ -73,12 +73,12 @@
   const S = {};
 
   S['CA-001'] = ['The national code is free, but the standards it points to are locked behind a price.',
-    doc(12, 30, 'NBC', 32, 42) + tag(28, 84, 'free', 'gf') +
+    doc(12, 30, 'Code', 32, 42) + tag(28, 84, 'free', 'gf') +
     [16, 46, 76].map((y, i) => arrow(48, 51, 92, y + 9, 'm dash') + doc(96, y, '', 18, 22) + G('pulse', lock(114, y + 18), { d: i * .4 }) +
-      T(126, y + 10, ['CSA', 'ULC', 'NFPA'][i], '', 'start') + G('blink', T(126, y + 19, '$', 'tb', 'start'), { d: i * .4 })).join('')];
+      T(120, y + 10, ['Wiring', 'Alarms', 'Sprinklers'][i], 'sm', 'start') + G('blink', T(120, y + 19, '$', 'tb', 'start'), { d: i * .4 })).join('')];
 
   S['CA-002'] = ['The Canadian Electrical Code is law everywhere, yet it is a product you must buy.',
-    doc(40, 22, '', 44, 58) + R(48, 26, 26, 11, 'af', 2) + T(61, 34.5, 'LAW', 'tw') + bolt(62, 58) + T(62, 76, 'C22.1', 'sm tm') +
+    doc(40, 22, '', 44, 58) + R(48, 26, 26, 11, 'af', 2) + T(61, 34.5, 'LAW', 'tw') + bolt(62, 58) + T(62, 76, 'wiring', 'sm tm') +
     G('shake', L(84, 30, 104, 44, 'm') + P('M98 42l10-6l16 10l-10 16l-16-10z', 'bs') + C(105, 44, 1.6, 'bf') + T(112, 54, '$', 'tb big'), { t: 2.6 }) +
     T(80, 98, 'sold by a private body', 'tm')];
 
@@ -91,7 +91,7 @@
       const j = [['BC', 'as'], ['AB', 'as'], ['SK', 'as'], ['MB', 'as'], ['ON', 'ws'], ['QC', 'as'], ['NB', 'as'], ['NS', 'as'], ['PE', 'as'], ['NL', 'gs'], ['YT', 'as'], ['NT', 'as'], ['NU', 'bs']];
       return j.map(([n, c], i) => {
         const x = 12 + (i % 5) * 28 + (i >= 10 ? 28 : 0), y = 10 + Math.floor(i / 5) * 22;
-        const t = R(x, y, 24, 17, c, 3) + T(x + 12, y + 11.5, n);
+        const t = R(x, y, 24, 17, c, 3);
         return c === 'as' ? t : G('pulse', t, { d: i * .1 });
       }).join('') +
         [['2015', 'bs'], ['mix', 'ws'], ['2020', 'as'], ['2025', 'gs']].map(([n, c], i) => R(14 + i * 35, 86, 8, 8, c, 2) + T(25 + i * 35, 93, n, 'tm', 'start')).join('');
@@ -107,16 +107,16 @@
     arrow(104, 51, 120, 51) + doc(124, 38, '', 22, 26) + G('blink', tag(136, 78, '$ ?')) + T(136, 30, 'rule', 'tm')];
 
   S['CA-007'] = ['The same alternative solution is accepted in one city and refused in the next.',
-    doc(66, 30, 'ALT', 28, 34) + arrow(64, 46, 46, 46) + arrow(96, 46, 114, 46) + civic(14, 34) + civic(118, 34) +
+    doc(66, 30, '', 28, 34) + arrow(64, 46, 46, 46) + arrow(96, 46, 114, 46) + civic(14, 34) + civic(118, 34) +
     T(28, 78, 'City A', 'tm') + T(132, 78, 'City B', 'tm') + G('pulse', check(28, 22)) + G('pulse', cross(132, 22), { d: 1.2 }) +
     T(80, 98, 'no shared precedent', 'tm')];
 
   S['CA-008'] = ['Energy tiers turn one national code into many: each province picks its own step.',
     P('M14 96h26v-14h26v-14h26v-14h26v-14h26v56z', 'f') + [1, 2, 3, 4, 5].map(i => T(1 + i * 26, 106 - i * 14 + (i ? 0 : 0), i, 'tm')).join('') +
-    G('bob', tag(27, 70, 'NB', 'af')) + G('bob', tag(79, 42, 'NS', 'wf'), { d: .5 }) + G('bob', tag(105, 28, 'BC', 'gf'), { d: 1 }) + T(40, 20, 'Tier', 'tm')];
+    G('bob', C(27, 72, 6, 'af')) + G('bob', C(79, 44, 6, 'wf'), { d: .5 }) + G('bob', C(105, 30, 6, 'gf'), { d: 1 }) + T(112, 18, 'differs in 3 provinces', 'tm sm') + T(40, 20, 'Tier', 'tm')];
 
   S['CA-009'] = ['Two official pages give two different answers about which code is in force.',
-    win(10, 26, 58, 50, 'NRC') + T(39, 62, '2015', 'big') + win(92, 26, 58, 50, 'CBHCC') + T(121, 62, '2020', 'big') +
+    win(10, 26, 58, 50, 'page A') + T(39, 62, '2015', 'big') + win(92, 26, 58, 50, 'page B') + T(121, 62, '2020', 'big') +
     G('blink', T(80, 60, '≠', 'huge tb')) + T(80, 94, 'which one is right?', 'tm')];
 
   S['CA-010'] = ['The 2025 harmonization target was missed.',
@@ -164,8 +164,8 @@
     tiles(26, 12, 5, 4, [2, 6, 13, 19]) + G('move', L(24, 8, 24, 78, 'a'), { x: 112, t: 3 }) + T(80, 96, '1 article in 5 changed', 'tb')];
 
   S['BC-001'] = ['Vancouver publishes its own building by-law instead of using the BC code.',
-    doc(20, 22, 'BC', 46, 60) + T(43, 96, 'BC Building Code', 'tm') + G('blink', T(86, 58, '≠', 'big tb')) +
-    G('bob', doc(102, 34, 'VAN', 32, 40, 'ws')) + T(118, 90, 'own by-law', 'tw2')];
+    doc(20, 22, '', 46, 60) + T(43, 96, 'Provincial code', 'tm') + G('blink', T(86, 58, '≠', 'big tb')) +
+    G('bob', doc(102, 34, '', 32, 40, 'ws')) + T(118, 90, 'Vancouver', 'tw2') + T(118, 100, 'own by-law', 'tw2 sm')];
 
   S['BC-002'] = ['The energy step required for the same house changes from one BC town to the next.',
     ground(92) + [[14, 'Step 3', 'af'], [64, 'Step 4', 'wf'], [114, 'Step 5', 'gf']].map(([x, t, c], i) => house(x, 92, 30) + G('bob', tag(x + 15, 44, t, c), { d: i * .5 })).join('') +
@@ -187,7 +187,7 @@
     G('move', C(27, 92, 5, 'af'), { x: 104, y: -60, t: 5 }) + G('blink', doc(126, 4, '2030', 26, 24, 'ws'), { t: 3 }) + T(40, 30, '4 steps', '') + T(40, 40, 'one code', 'tm')];
 
   S['NL-001'] = ['Newfoundland and Labrador is first on the 2025 code but has no province-wide plumbing or energy code.',
-    R(14, 62, 40, 36, 'gs', 2) + T(34, 86, '1', 'big tg') + G('bob', tag(34, 48, 'NBC 2025', 'gf')) +
+    R(14, 62, 40, 36, 'gs', 2) + T(34, 86, '1', 'big tg') + G('bob', tag(34, 48, '2025 code', 'gf')) +
     G('blink', R(72, 30, 74, 22, 'b dash', 3), { t: 3 }) + T(109, 44, 'Plumbing: by town', 'tb sm') +
     G('blink', R(72, 62, 74, 22, 'b dash', 3), { t: 3, d: 1.5 }) + T(109, 76, 'Energy: none', 'tb sm')];
 
@@ -221,7 +221,7 @@
   S['CA-014'] = ['The simplified wind and earthquake method has so many limits that ordinary houses need an engineer.',
     house(40, 92, 40) + ground(92, 8, 100) + [40, 56, 72].map((y, i) => G('go', arrow(6, y, 22, y, 'a'), { x: 12, t: 1.8, d: i * .3 })).join('') +
     [0, 1, 2, 3, 4].map(i => L(104, 20 + i * 9, 128, 20 + i * 9, 'ml') + T(136, 23 + i * 9, '×', 'tb')).join('') + T(120, 12, '10 limits', 'tm') +
-    G('pop', C(124, 82, 15, 'b') + T(124, 85, 'P.Eng', 'tb'), { t: 4 })];
+    G('pop', C(124, 82, 15, 'b') + T(124, 85, 'engineer', 'tb sm'), { t: 4 })];
 
   S['CA-015'] = ['No national interpretation service: every official reads the same clause differently.',
     R(64, 36, 32, 34, 'f', 3) + T(80, 62, '§', 'huge') + person(22, 60) + person(138, 60) + person(80, 88) +
@@ -233,10 +233,10 @@
 
   S['CA-017'] = ['Every province wrote its own rules for renovating existing buildings.',
     bldg(58, 34, 44, 64, 4) + ground() + P('M52 98V40M108 98V40M52 56h56M52 78h56', 'w') +
-    G('pop', tag(24, 30, 'QC Pt 10', 'af'), { t: 5 }) + G('pop', tag(136, 50, 'MB 1.3.5', 'wf'), { t: 5, d: .6 }) + G('pop', tag(26, 74, 'NS 3.x', 'bf'), { t: 5, d: 1.2 }) + T(80, 18, 'renovation rules', 'tm')];
+    G('pop', tag(26, 30, 'Quebec', 'af'), { t: 5 }) + G('pop', tag(134, 50, 'Manitoba', 'wf'), { t: 5, d: .6 }) + G('pop', tag(124, 80, 'Nova Scotia', 'bf'), { t: 5, d: 1.2 }) + T(80, 18, 'renovation rules', 'tm')];
 
   S['CA-018'] = ['The national farm building rules are dropped by some provinces and amended by others.',
-    barn(66, 86) + ground(86) + G('pop', tag(34, 26, 'AB: removed'), { t: 5 }) + G('pop', tag(124, 38, 'NS: removed'), { t: 5, d: .6 }) + G('pop', tag(40, 100, 'MB: amended', 'wf'), { t: 5, d: 1.2 }) + T(118, 102, 'same barn', 'tm')];
+    barn(66, 86) + ground(86) + G('pop', tag(46, 26, 'Alberta: removed'), { t: 5 }) + G('pop', tag(104, 44, 'Nova Scotia: removed'), { t: 5, d: .6 }) + G('pop', tag(52, 100, 'Manitoba: amended', 'wf'), { t: 5, d: 1.2 }) + T(134, 82, 'same barn', 'tm')];
 
   S['PE-001'] = ['PEI\'s amendment still points at the 2015 national code, which is no longer in force.',
     doc(14, 20, '2020', 34, 44) + T(31, 76, 'in force', 'tg') + R(30, 84, 40, 14, 'ws', 3) + T(50, 94, 'amendment', 'tw2 sm') +
@@ -251,7 +251,7 @@
     P('M106 10h6v86h-6', 's') + G('blink', T(134, 50, 'one', 'tb') + T(134, 60, 'zone', 'tb'), { t: 3 })];
 
   S['ON-005'] = ['Ontario\'s amendments to the national code run to about 820 pages and 586 instructions.',
-    doc(14, 44, 'NBC', 30, 40) + T(64, 68, '+', 'huge tm') +
+    doc(14, 44, 'Code', 30, 40) + T(64, 68, '+', 'huge tm') +
     [0, 1, 2, 3, 4, 5, 6, 7].map(i => G('pop', R(84, 78 - i * 7, 52, 8, i % 2 ? 'ws' : 'bs', 1.5), { d: i * .3, t: 6 })).join('') +
     T(110, 18, '586 amendments', 'tb') + T(110, 100, 'about 820 pages', 'tm')];
 
@@ -265,14 +265,14 @@
 
   // ---------- fixes ----------
   S['F1'] = ['Every rule that binds a builder is free to read online, including the standards.',
-    ['NBC', 'CSA', 'ON'].map((t, i) => doc(16 + i * 46, 26, t, 32, 42) + G('pop', check(46 + i * 46, 28), { d: i * .5, t: 5 })).join('') + tag(80, 88, 'free to read, all of it', 'gf')];
+    ['Code', 'Standards', 'Ontario'].map((t, i) => doc(16 + i * 46, 18, '', 32, 42) + T(32 + i * 46, 71, t, 'sm') + G('pop', check(46 + i * 46, 20), { d: i * .5, t: 5 })).join('') + tag(80, 90, 'free to read, all of it', 'gf')];
 
   S['F2'] = ['Codes are published as open structured data with a permanent link for every article.',
     doc(14, 28, 'PDF', 32, 44) + P('M52 50H92', 'g draw', 'pathLength="100"') + P('M88 46l5 4l-5 4', 'g') +
     R(98, 24, 50, 52, 'gs', 4) + braces(123, 46, 'big tg') + L(106, 56, 140, 56, 'g') + L(106, 64, 130, 64, 'g') + G('pulse', C(140, 28, 6, 'gf')) + T(80, 96, 'one link per article', 'tm')];
 
   S['F3'] = ['Each province publishes its changes as a short list, each with a reason.',
-    doc(18, 18, 'NBC', 50, 70) + T(80, 58, '+', 'big tm') + R(94, 30, 52, 46, 'f', 3) + T(120, 42, 'QC diff') +
+    doc(18, 18, 'National', 50, 70) + T(80, 58, '+', 'big tm') + R(94, 30, 52, 46, 'f', 3) + T(120, 42, 'Quebec') +
     L(100, 50, 104, 50, 'g') + L(102, 48, 102, 52, 'g') + P('M110 50H138', 'g draw', 'pathLength="100"') +
     L(100, 60, 104, 60, 'b') + P('M110 60H130', 'b draw', 'pathLength="100" style="--d:.5s"') +
     L(100, 69, 104, 69, 'g') + L(102, 67, 102, 71, 'g') + P('M110 69H134', 'g draw', 'pathLength="100" style="--d:1s"') + T(80, 102, 'short, public, with reasons', 'tm')];
@@ -310,12 +310,12 @@
   S['F11'] = ['Allow single-stair buildings and elevators built to European standards.',
     R(40, 14, 80, 72, 'f', 0) + [32, 50, 68].map(y => L(40, y, 120, y, 'm')).join('') + ground(86) +
     R(66, 14, 14, 72, 'ws', 0) + P('M66 86l14-18l-14-18l14-18l-14-18', 'w') + R(84, 14, 14, 72, 'ns', 0) + G('move', R(86, 70, 10, 14, 'gs', 1), { y: -52, t: 3.5 }) +
-    T(56, 100, '1 stair', 'tg') + T(110, 100, 'EN 81 lift', 'tg') + check(132, 26)];
+    T(56, 100, '1 stair', 'tg') + T(112, 100, 'European lift', 'tg') + check(132, 26)];
 
   S['F12'] = ['One national code for renovating existing buildings.',
     bldg(18, 36, 40, 60, 4) + ground(98, 6, 70) + P('M12 96V42M64 96V42M12 60h52M12 80h52', 'w') +
     doc(92, 18, '', 46, 44, 'gs') + T(115, 36, 'Existing', 'tg') + T(115, 46, 'buildings', 'tg') + G('pop', check(138, 20), { t: 4 }) +
-    ['BC', 'ON', 'QC', 'NS'].map((t, i) => R(86 + i * 16, 76, 14, 12, 'gs', 2) + T(93 + i * 16, 85, t, 'sm')).join('') + T(118, 102, 'same rules', 'tm')];
+    ['BC', 'ON', 'QC', 'NS'].map((t, i) => R(86 + i * 16, 76, 14, 12, 'gs', 2)).join('') + T(118, 102, 'same in every province', 'tm sm')];
 
   S['F13'] = ['Every province posts its amendments, current and past, free on its official laws site.',
     win(18, 10, 124, 70, 'official laws site') + ['2024', '2025', '2026'].map((t, i) => G('pop', doc(30 + i * 36, 28, t, 28, 36, 'gs'), { d: i * .5, t: 6 })).join('') + G('pulse', check(140, 14)) + tag(80, 94, 'every version, free', 'gf')];
@@ -364,10 +364,10 @@
     T(551, 140, '3. We check it') + T(551, 156, 'sources linked, fix proposed', 'sm tm')];
 
   W.changes = ['Drawing: on the left, a tangle of codes, paywalls and local patches. On the right, one free national code with short provincial diffs.',
-    T(150, 20, 'Today', 'tb') + [0, 1, 2, 3, 4, 5].map(i => G('bob', big(40 + (i % 3) * 78, 34 + Math.floor(i / 3) * 60, 1.1, doc(0, 0, ['2015', '2020', '2025', 'ON', 'QC', 'VAN'][i], 32, 40, ['bs', 'ws', 'ns', 'ws', 'bs', 'ns'][i]) + (i % 2 ? lock(30, 36) : '')), { d: i * .3 })).join('') +
+    T(150, 20, 'Today', 'tb') + [0, 1, 2, 3, 4, 5].map(i => G('bob', big(34 + (i % 3) * 80, 34 + Math.floor(i / 3) * 60, 1.1, doc(0, 0, ['2015', '2020', '2025', 'Ontario', 'Quebec', 'Vancouver'][i], 56, 40, ['bs', 'ws', 'ns', 'ws', 'bs', 'ns'][i]) + (i % 2 ? lock(54, 36) : '')), { d: i * .3 })).join('') +
     P('M290 90h56', 'a') + P('M340 83l8 7l-8 7', 'a') + G('go', C(290, 90, 4, 'af'), { x: 56, t: 2 }) +
-    T(490, 20, 'After', 'tg') + big(380, 34, 2.2, doc(0, 0, 'NBC', 40, 52, 'gs')) + G('pulse', check(470, 40, 10)) +
-    ['QC diff', 'ON diff', 'BC diff'].map((t, i) => G('pop', R(500, 40 + i * 36, 110, 26, 'f', 4) + T(512, 57 + i * 36, t, '', 'start') + L(566, 49 + i * 36, 600, 49 + i * 36, 'g') + L(566, 57 + i * 36, 590, 57 + i * 36, 'b'), { d: i * .5, t: 6 })).join('') + T(490, 160, 'free, structured, short diffs', 'sm tm')];
+    T(490, 20, 'After', 'tg') + big(380, 34, 2.2, doc(0, 0, 'Code', 46, 52, 'gs')) + G('pulse', check(484, 40, 10)) +
+    ['Quebec', 'Ontario', 'Alberta'].map((t, i) => G('pop', R(506, 40 + i * 36, 116, 26, 'f', 4) + T(516, 57 + i * 36, t, '', 'start') + L(566, 49 + i * 36, 600, 49 + i * 36, 'g') + L(566, 57 + i * 36, 590, 57 + i * 36, 'b'), { d: i * .5, t: 6 })).join('') + T(490, 160, 'free, structured, short local changes', 'sm tm')];
 
   W.ontario = ['Drawing: today, Ontario\'s amendments travel by email from the ministry as a locked document. The fix: every version posted on e-Laws for anyone to read.',
     T(160, 20, 'Today', 'tb') + big(30, 44, 1.8, civic(0, 0)) + T(55, 120, 'Ministry', 'sm tm') + P('M100 76h120', 'm dash') + G('go', big(100, 62, 1.4, env(0, 0)), { x: 100, t: 4 }) +

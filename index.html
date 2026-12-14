@@ -39,10 +39,38 @@
 
   <section class="routes" aria-labelledby="routes-h">
     <h2 id="routes-h">Same building, two routes to a permit</h2>
+    <div class="routes-grid">
+      <figure class="project">
+        <svg class="elev" viewBox="0 0 260 372" role="img" aria-labelledby="elevT">
+          <title id="elevT">Elevation drawing of a four-storey apartment building with a shop and entrance at street level, level markers on the left and an overall height dimension on the right.</title>
+          <g class="lv">
+            <path d="M14 104H52M14 164H52M14 218H52M14 272H52"/>
+            <text x="14" y="99">Roof</text><text x="14" y="159">Level 4</text><text x="14" y="213">Level 3</text><text x="14" y="267">Level 2</text><text x="14" y="335">Level 1</text>
+          </g>
+          <path class="cut" d="M8 340H252"/>
+          <path class="thin" d="M14 340l-6 8M30 340l-6 8M46 340l-6 8M230 340l-6 8M246 340l-6 8"/>
+          <rect class="wall" x="60" y="104" width="160" height="236"/>
+          <rect class="wall" x="56" y="97" width="168" height="7"/>
+          <path class="thin" d="M60 164H220M60 218H220M60 272H220M60 332H126M154 332H220"/>
+          <g class="glass">
+            <rect x="68" y="118" width="24" height="34"/><rect x="108" y="118" width="24" height="34"/><rect x="148" y="118" width="24" height="34"/><rect x="188" y="118" width="24" height="34"/>
+            <rect x="68" y="172" width="24" height="34"/><rect x="108" y="172" width="24" height="34"/><rect x="148" y="172" width="24" height="34"/><rect x="188" y="172" width="24" height="34"/>
+            <rect x="68" y="226" width="24" height="34"/><rect x="108" y="226" width="24" height="34"/><rect x="148" y="226" width="24" height="34"/><rect x="188" y="226" width="24" height="34"/>
+            <rect x="70" y="292" width="42" height="34"/><rect x="168" y="292" width="42" height="34"/>
+            <rect x="126" y="296" width="28" height="44"/>
+          </g>
+          <path class="thin" d="M80 118v34M120 118v34M160 118v34M200 118v34M68 130h24M108 130h24M148 130h24M188 130h24M80 172v34M120 172v34M160 172v34M200 172v34M68 184h24M108 184h24M148 184h24M188 184h24M80 226v34M120 226v34M160 226v34M200 226v34M68 238h24M108 238h24M148 238h24M188 238h24M91 292v34M189 292v34M140 296v44M126 304h28"/>
+          <path class="med" d="M66 153.5h28M106 153.5h28M146 153.5h28M186 153.5h28M66 207.5h28M106 207.5h28M146 207.5h28M186 207.5h28M66 261.5h28M106 261.5h28M146 261.5h28M186 261.5h28M68 327.5h46M166 327.5h46"/>
+          <rect class="wall" x="116" y="284" width="48" height="5"/>
+          <path class="thin" d="M136 318h2M142 318h2"/>
+          <g class="dim"><path d="M242 97V340M238 97h8M238 340h8"/><path class="tick" d="M239 100l6-6M239 343l6-6"/><text transform="rotate(-90 236 218)" x="236" y="218">4 storeys</text></g>
+        </svg>
+        <figcaption><b>Your project</b>The same small apartment building, anywhere in Canada.</figcaption>
+      </figure>
+      <div>
     <div class="route bad">
       <p class="route-h"><span class="status bad">Today</span> An obstacle course. Which rules apply, where are they, and who decides?</p>
       <ol class="stops">
-      <li class="stop end"><div data-art="H-start"></div><b>Your project</b><span>The same small apartment building, anywhere in Canada.</span></li>
       <li class="stop"><a href="#CA-004"><div data-art="CA-004"></div><b>1. Which code?</b><span>13 jurisdictions run 4 different editions.</span></a></li>
       <li class="stop"><a href="#CA-001"><div data-art="CA-001"></div><b>2. Pay to read the law</b><span>The standards the code makes mandatory are sold, not published.</span></a></li>
       <li class="stop"><a href="#ON-004"><div data-art="ON-004"></div><b>3. Ask by email</b><span>Ontario's 586 changes to the national code are not posted online.</span></a></li>
@@ -54,13 +82,14 @@
     <div class="route good">
       <p class="route-h"><span class="status done">With the fixes</span> A straight line. One code, open to everyone, with short local changes.</p>
       <ol class="stops">
-      <li class="stop end"><div data-art="H-start"></div><b>Your project</b><span>The same building.</span></li>
       <li class="stop"><a href="changes.html#F1"><div data-art="F1"></div><b>1. One free source</b><span>Every rule that binds you is online and free, standards included.</span></a></li>
       <li class="stop"><a href="changes.html#F3"><div data-art="F3"></div><b>2. Short local changes</b><span>Each province lists what it changes, and why.</span></a></li>
       <li class="stop"><a href="changes.html#F9"><div data-art="F9"></div><b>3. One answer</b><span>Interpretations are published once and reused everywhere.</span></a></li>
       <li class="stop end"><div data-art="H-good"></div><b>Permit</b><span>Same rules, same answer, in every town.</span></li>
       </ol>
       <i class="runner" aria-hidden="true"></i>
+    </div>
+      </div>
     </div>
     <p class="actions"><a class="btn primary" href="changes.html">See what needs to change</a></p>
   </section>
@@ -89,7 +118,7 @@
     <h2>Who runs which code</h2>
     <p class="muted" id="map-note"></p>
     <div class="table-wrap"><table id="jur-table">
-      <thead><tr><th>Jurisdiction</th><th>Approach</th><th>Building (NBC)</th><th>Fire (NFC)</th><th>Plumbing (NPC)</th><th>Energy (NECB)</th><th>Bugs</th></tr></thead>
+      <thead><tr><th>Jurisdiction</th><th>Approach</th><th>Building code</th><th>Fire code</th><th>Plumbing code</th><th>Energy code</th><th>Bugs</th></tr></thead>
       <tbody></tbody>
     </table></div>
   </section>

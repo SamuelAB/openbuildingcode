@@ -273,7 +273,7 @@ form.report button{font:inherit;cursor:pointer}
 .mapbox.zoomed #map-svg .reg:not(.on){opacity:.3}
 .mapbox.zoomed #map-svg .reg.on{stroke-width:2;cursor:default}
 .mapbox.zoomed #map-svg .reg.on.y2020{fill:var(--accent-soft)}.mapbox.zoomed #map-svg .reg.on.y2025{fill:var(--good-soft)}.mapbox.zoomed #map-svg .reg.on.y2015{fill:var(--bad-soft)}
-#map-svg .rlab{font:700 21px var(--f-display);fill:var(--ink);text-anchor:middle;pointer-events:none;transition:opacity .3s}
+#map-svg .rlab{font:600 17px var(--f-display);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;fill:var(--ink);text-anchor:middle;pointer-events:none;transition:opacity .3s}
 .mapbox.zoomed #map-svg .rlab{opacity:0}
 #map-svg .pin{cursor:pointer;outline:none}
 #map-svg .pin .pt{fill:var(--muted);stroke:var(--surface);stroke-width:1.2}
@@ -292,7 +292,7 @@ form.report button{font:inherit;cursor:pointer}
 .map-legend .dot.r-own-code,.map-groups .dot.r-own-code,.map-groups .dot.r-local{background:var(--bad)}.map-legend .dot.r-adds-standard,.map-groups .dot.r-adds-standard{background:var(--good)}.map-legend .dot.r-bylaw,.map-groups .dot.r-bylaw{background:var(--warn)}.map-legend .dot.r-partial,.map-groups .dot.r-partial{background:var(--accent)}
 .map-credit{font-size:.78rem;color:var(--muted);margin:10px 0 0}
 .map-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.map-chips button{font:600 .85rem var(--f-mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.map-chips button{font:500 .85rem var(--f-body);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .map-chips button:hover{border-color:var(--accent)}
 .map-chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme: dark){.map-chips button[aria-pressed=true]{color:#0B1020}}
@@ -320,9 +320,9 @@ form.report button{font:inherit;cursor:pointer}
 .route-h{margin:0 0 12px;font-size:1.02rem}
 .route-h .status{margin:0 8px 0 0;font-size:.85rem;padding:3px 12px}
 .status.bad{background:var(--bad-soft);color:var(--bad)}
-.stops{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(6,minmax(0,1fr))}
-.route.good .stops{grid-template-columns:repeat(5,minmax(0,1fr))}
-.stops::before{content:"";position:absolute;left:3%;right:3%;top:46px;height:14px;z-index:0}
+.stops{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.route.good .stops{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stops::before{content:"";position:absolute;left:-16px;right:3%;top:46px;height:14px;z-index:0}
 .route.bad .stops::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='14'%3E%3Cpath d='M0 7q11-10 22 0t22 0' fill='none' stroke='%23B8400E' stroke-width='2.5' stroke-dasharray='5 4'/%3E%3C/svg%3E") repeat-x}
 .route.good .stops::before{top:51px;height:4px;background:var(--good);border-radius:2px}
 .stop{position:relative;z-index:1;font-size:.86rem;line-height:1.35}
@@ -341,7 +341,30 @@ form.report button{font:inherit;cursor:pointer}
   .route.bad .runner::after{background:var(--bad);animation:run-bad 16s ease-in-out infinite}
   .route.good .runner::after{background:var(--good);animation:run-good 16s ease-in-out infinite}
   /* today: stop at every obstacle, and get sent back once */
-  @keyframes run-bad{0%,4%{left:7%}12%,20%{left:25%}28%,36%{left:42%}44%,50%{left:59%}56%,62%{left:42%}70%,76%{left:59%}84%,90%{left:76%}97%,100%{left:93%}}
+  @keyframes run-bad{0%,3%{left:0}10%,20%{left:9%}28%,36%{left:30%}44%,50%{left:50%}56%,62%{left:30%}70%,76%{left:50%}84%,90%{left:70%}97%,100%{left:91%}}
   /* fixed: straight through, then wait at the finish while the other one is still stuck */
-  @keyframes run-good{0%,4%{left:8%}22%,100%{left:92%}}
+  @keyframes run-good{0%,3%{left:0}22%,100%{left:89%}}
+}
+
+/* Home page: the project, drawn as an architectural elevation */
+.routes-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 22px;align-items:start}
+@media (max-width:860px){.routes-grid{grid-template-columns:1fr}.project{max-width:230px}}
+.project{margin:0}
+.project figcaption{font-size:.86rem;color:var(--muted);line-height:1.35}
+.project figcaption b{display:block;color:var(--ink);font:600 .95rem/1.25 var(--f-display);margin:4px 0 2px}
+.elev{display:block;width:100%;height:auto}
+.elev .cut{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:square}
+.elev .wall{fill:var(--surface);stroke:var(--ink);stroke-width:2;stroke-linejoin:miter}
+.elev .med{fill:none;stroke:var(--ink);stroke-width:1.3}
+.elev .thin{fill:none;stroke:var(--ink);stroke-width:.7}
+.elev .glass rect{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1}
+.elev .lv path{fill:none;stroke:var(--muted);stroke-width:.7;stroke-dasharray:7 2 1.5 2}
+.elev text{font:500 9.5px var(--f-body);fill:var(--muted);letter-spacing:.02em}
+.elev .dim path{fill:none;stroke:var(--muted);stroke-width:.7}
+.elev .dim .tick{stroke:var(--ink);stroke-width:1.4}
+.elev .dim text{text-anchor:middle}
+@media (prefers-reduced-motion: no-preference){
+  .elev .glass rect{animation:lit 9s ease-in-out infinite}
+  .elev .glass rect:nth-child(3n){animation-delay:-3s}.elev .glass rect:nth-child(3n+1){animation-delay:-6.5s}
+  @keyframes lit{0%,55%,100%{fill:var(--accent-soft)}65%,90%{fill:var(--warn-soft)}}
 }
