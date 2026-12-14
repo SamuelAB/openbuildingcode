@@ -1,0 +1,31 @@
+"""Add original word counts to a Clear Code rule file, so the site can show how much shorter the rewrite is.
+Usage: python3 tools/code_stats.py nbc.txt data/code/nbc2020-9.8-stairs-guards.json
+nbc.txt is `pdftotext` output (no -layout) of the NBC PDF. Only counts are stored, never the text."""
+import json, re, sys
+sys.path.insert(0, 'tools')
+from parse import parse
+
+FOOT = re.compile(r'^(National Building Code of Canada|Division B|©|\d+-\d+ Division B|Division B \d+-\d+)')
+
+def words(s):
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9.,'’()/-]*", s))
+
+arts, titles, order, _ = parse(sys.argv[1])
+path = sys.argv[2]
+doc = json.load(open(path))
+counts = {}
+for r in doc['rules']:
+    a = r['source']['article']
+    if a not in counts:
+        body = '\n'.join(l for l in arts[('B', a)].split('\n') if not FOOT.match(l))
+        body = re.split(r'\n\d+\.\d+\.\d+\.\n', body)[0]  # drop a following subsection heading
+        counts[a] = words(titles[('B', a)] + '\n' + body)
+doc['stats'] = {
+    'articles': len(counts),
+    'original_words': sum(counts.values()),
+    'clear_words': sum(words(r['plain']) for r in doc['rules']),
+    'original_words_by_article': counts,
+    'note': 'Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only.'
+}
+json.dump(doc, open(path, 'w'), indent=1, ensure_ascii=False)
+print(doc['stats']['original_words'], '->', doc['stats']['clear_words'])

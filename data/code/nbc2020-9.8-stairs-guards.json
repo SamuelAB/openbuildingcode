@@ -1,0 +1,1153 @@
+{
+ "edition": "Clear Code pilot 0.1",
+ "status": "draft: not reviewed by a code official",
+ "based_on": {
+  "code": "National Building Code of Canada 2020",
+  "short": "NBC 2020",
+  "volume": "Volume 2, Division B",
+  "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en",
+  "copyright": "The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. This file is an independent plain-language summary in our own words. It does not reproduce the NBC text. Values and article numbers are cited so every rule can be checked against the original."
+ },
+ "scope": "Part 9 (houses and small buildings): stair dimensions, handrails, guards (Section 9.8) and bedroom escape windows (Article 9.9.10.1). Not yet covered: spiral stairs (9.8.4.7), winders (9.8.4.6), ramps (9.8.5), landings (9.8.6), nosings and open risers (9.8.4.8 to 9.8.4.9), guard loads and construction (9.8.8.2, 9.8.9, 9.8.10).",
+ "how_to_read": "A rule applies when every condition in 'when' is true. If a rule listed in 'overridden_by' also applies, that more specific rule wins. 'require' lists what must be true; items marked manual cannot be checked from the facts yet.",
+ "groups": [
+  {
+   "id": "width",
+   "title": "Stair width and headroom"
+  },
+  {
+   "id": "shape",
+   "title": "Stair shape and size of flights"
+  },
+  {
+   "id": "steps",
+   "title": "Rise and run of each step"
+  },
+  {
+   "id": "handrails",
+   "title": "Handrails"
+  },
+  {
+   "id": "guards",
+   "title": "Guards"
+  },
+  {
+   "id": "escape",
+   "title": "Bedroom escape windows"
+  }
+ ],
+ "rules": [
+  {
+   "id": "stair-width-residential",
+   "group": "width",
+   "title": "Width of exit and public stairs in residential buildings",
+   "plain": "In a residential building, exit stairs and public stairs must be at least 900 mm wide.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "occupancy",
+     "is": "residential"
+    },
+    {
+     "any": [
+      {
+       "fact": "exit_stair",
+       "is": true
+      },
+      {
+       "fact": "stair_class",
+       "is": "public"
+      }
+     ]
+    }
+   ],
+   "require": [
+    {
+     "fact": "stair_width",
+     "min": 900
+    }
+   ],
+   "overridden_by": [
+    "stair-width-exit-one-home"
+   ],
+   "source": {
+    "article": "9.8.2.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "stair-width-exit-one-home",
+   "group": "width",
+   "title": "Width of exit stairs that serve one home",
+   "plain": "An exit stair that serves only one home (a house, or a house with a secondary suite) must be at least 860 mm wide.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "exit_stair",
+     "is": true
+    },
+    {
+     "fact": "serves_one_home",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "stair_width",
+     "min": 860
+    }
+   ],
+   "source": {
+    "article": "9.8.2.1.",
+    "sentences": [
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "stair-width-non-residential",
+   "group": "width",
+   "title": "Width of exit and public stairs in other buildings",
+   "plain": "In a non-residential building, exit stairs and public stairs must be at least 900 mm wide, and wider if the floor holds many people: 8 mm for every person the floor is designed for.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "occupancy",
+     "is": [
+      "industrial",
+      "other"
+     ]
+    },
+    {
+     "any": [
+      {
+       "fact": "exit_stair",
+       "is": true
+      },
+      {
+       "fact": "stair_class",
+       "is": "public"
+      }
+     ]
+    }
+   ],
+   "require": [
+    {
+     "fact": "stair_width",
+     "min": 900
+    },
+    {
+     "manual": "Also at least 8 mm per person, using the occupant load from NBC Table 3.1.17.1."
+    }
+   ],
+   "source": {
+    "article": "9.8.2.1.",
+    "sentences": [
+     "(3)"
+    ]
+   },
+   "issues": [
+    "CA-022"
+   ]
+  },
+  {
+   "id": "stair-width-in-home",
+   "group": "width",
+   "title": "Width of stairs in a home and its outdoor steps",
+   "plain": "Inside a home, at least one stair between each pair of floors must be at least 860 mm wide. The same minimum applies to outdoor stairs that serve one home.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "any": [
+      {
+       "fact": "within_home",
+       "is": true
+      },
+      {
+       "all": [
+        {
+         "fact": "exterior",
+         "is": true
+        },
+        {
+         "fact": "serves_one_home",
+         "is": true
+        },
+        {
+         "fact": "exit_stair",
+         "is": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "require": [
+    {
+     "fact": "stair_width",
+     "min": 860
+    }
+   ],
+   "source": {
+    "article": "9.8.2.1.",
+    "sentences": [
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "headroom",
+   "group": "width",
+   "title": "Headroom over stairs",
+   "plain": "Leave at least 2 050 mm of clear headroom over a stair, measured straight up from the line that touches the front edge of every step.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "headroom",
+     "min": 2050
+    }
+   ],
+   "overridden_by": [
+    "headroom-one-home"
+   ],
+   "source": {
+    "article": "9.8.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "headroom-one-home",
+   "group": "width",
+   "title": "Headroom over stairs in one home",
+   "plain": "For a stair that serves only one home, 1 950 mm of headroom is enough. Under a beam or duct in a secondary suite, 1 850 mm is enough.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "serves_one_home",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "headroom",
+     "min": 1950
+    },
+    {
+     "manual": "Under beams and ducts in a secondary suite, the minimum drops to 1 850 mm."
+    }
+   ],
+   "source": {
+    "article": "9.8.2.2.",
+    "sentences": [
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "stair-shapes",
+   "group": "shape",
+   "title": "Allowed stair shapes",
+   "plain": "Any building may use straight flights, curved flights or spiral stairs. Inside a home you may also use winders (only one set between two floors) or mix rectangular and tapered treads. All tapered treads in a flight must turn the same way.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Curved flights used as exits must also meet NBC Sentence 3.4.6.9.(2)."
+    }
+   ],
+   "source": {
+    "article": "9.8.3.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   }
+  },
+  {
+   "id": "min-risers",
+   "group": "shape",
+   "title": "No one- or two-step indoor flights outside homes",
+   "plain": "An indoor flight needs at least 3 risers, except inside a home.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "exterior",
+     "is": false
+    },
+    {
+     "fact": "within_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "fact": "risers",
+     "min": 3
+    }
+   ],
+   "source": {
+    "article": "9.8.3.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "max-flight-height",
+   "group": "shape",
+   "title": "Maximum height of a flight",
+   "plain": "A single flight may climb no more than 3.7 m before a landing.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "flight_height",
+     "max": 3700
+    }
+   ],
+   "source": {
+    "article": "9.8.3.3.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "rise-private",
+   "group": "steps",
+   "title": "Step rise in a home",
+   "plain": "On a stair that serves one home, each step rises between 125 mm and 200 mm.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "stair_class",
+     "is": "private"
+    }
+   ],
+   "require": [
+    {
+     "fact": "rise",
+     "min": 125,
+     "max": 200
+    }
+   ],
+   "source": {
+    "article": "9.8.4.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.8.4.1."
+   },
+   "issues": [
+    "CA-020"
+   ]
+  },
+  {
+   "id": "rise-public",
+   "group": "steps",
+   "title": "Step rise on public stairs",
+   "plain": "On every other stair (except one that only leads to a service room), each step rises between 125 mm and 180 mm.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "stair_class",
+     "is": "public"
+    }
+   ],
+   "require": [
+    {
+     "fact": "rise",
+     "min": 125,
+     "max": 180
+    }
+   ],
+   "source": {
+    "article": "9.8.4.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.8.4.1."
+   },
+   "issues": [
+    "CA-020"
+   ]
+  },
+  {
+   "id": "run-private",
+   "group": "steps",
+   "title": "Step run in a home",
+   "plain": "On a stair that serves one home, each rectangular step runs between 255 mm and 355 mm.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "stair_class",
+     "is": "private"
+    }
+   ],
+   "require": [
+    {
+     "fact": "run",
+     "min": 255,
+     "max": 355
+    }
+   ],
+   "source": {
+    "article": "9.8.4.2.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.8.4.2."
+   }
+  },
+  {
+   "id": "run-public",
+   "group": "steps",
+   "title": "Step run on public stairs",
+   "plain": "On every other stair, each rectangular step runs at least 280 mm. There is no maximum.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "stair_class",
+     "is": "public"
+    }
+   ],
+   "require": [
+    {
+     "fact": "run",
+     "min": 280
+    }
+   ],
+   "source": {
+    "article": "9.8.4.2.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.8.4.2."
+   }
+  },
+  {
+   "id": "tread-depth",
+   "group": "steps",
+   "title": "Tread overhang",
+   "plain": "A tread may be deeper than its run by up to 25 mm (the nosing overhang), never shallower.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "tread_depth",
+     "min": {
+      "fact": "run"
+     },
+     "max": {
+      "fact": "run",
+      "plus": 25
+     }
+    }
+   ],
+   "source": {
+    "article": "9.8.4.2.",
+    "sentences": [
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "tapered-treads",
+   "group": "steps",
+   "title": "Tapered treads",
+   "plain": "A tapered tread must be at least 150 mm deep at its narrow end, and must meet the normal run limits 300 mm in from the handrail on the narrow side. Tapered treads on exit stairs follow the Part 3 rules instead.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Narrow end at least 150 mm; run limits met 300 mm from the narrow-side handrail; tread depth between run and run + 25 mm; exit stairs see NBC 3.4.6.9."
+    }
+   ],
+   "source": {
+    "article": "9.8.4.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "riser-uniformity",
+   "group": "steps",
+   "title": "Even risers",
+   "plain": "Risers in a flight must be even: neighbouring risers may differ by 5 mm at most, and the tallest and shortest by 10 mm at most.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "rise_diff_adjacent",
+     "max": 5
+    },
+    {
+     "fact": "rise_diff_flight",
+     "max": 10
+    }
+   ],
+   "source": {
+    "article": "9.8.4.4.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "riser-sloped-ground",
+   "group": "steps",
+   "title": "First or last step on sloping ground",
+   "plain": "Where the top or bottom step meets a sloping surface such as a driveway or garage floor, that riser may vary in height across the stair by up to 1 in 12. This does not apply to exit stairs.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "exit_stair",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Riser height may vary across the stair by no more than 1 in 12."
+    }
+   ],
+   "source": {
+    "article": "9.8.4.4.",
+    "sentences": [
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "run-uniformity",
+   "group": "steps",
+   "title": "Even treads",
+   "plain": "Rectangular treads must be even: neighbouring runs may differ by 5 mm at most, and the deepest and shallowest by 10 mm at most. Tapered treads must meet the same limits, measured 300 mm from the handrail. Treads may slope no more than 1 in 50.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "run_diff_adjacent",
+     "max": 5
+    },
+    {
+     "fact": "run_diff_flight",
+     "max": 10
+    },
+    {
+     "manual": "Tread slope no more than 1 in 50."
+    }
+   ],
+   "source": {
+    "article": "9.8.4.4.",
+    "sentences": [
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   }
+  },
+  {
+   "id": "handrail-sides",
+   "group": "handrails",
+   "title": "How many sides need a handrail",
+   "plain": "Inside a home, one handrail is enough, except on a ramp 1 100 mm or wider (both sides). Elsewhere, a straight stair narrower than 1 100 mm needs one handrail; curved stairs, stairs 1 100 mm or wider, and all ramps need handrails on both sides.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Count handrails against the rule above (NBC Table 9.8.7.1.)."
+    }
+   ],
+   "source": {
+    "article": "9.8.7.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.8.7.1."
+   }
+  },
+  {
+   "id": "handrail-reach",
+   "group": "handrails",
+   "title": "A handrail within reach",
+   "plain": "On a stair or ramp that serves more than two homes, or any non-residential stair, at least one handrail must be within 750 mm of where people naturally walk.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "At least one handrail within 750 mm of the natural path of travel."
+    }
+   ],
+   "source": {
+    "article": "9.8.7.1.",
+    "sentences": [
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "handrail-exemptions",
+   "group": "handrails",
+   "title": "When a home stair needs no handrail, or only one",
+   "plain": "A stair serving a single dwelling unit needs no handrail if it has 2 risers or fewer indoors, or 3 or fewer outdoors, or if it is a ramp rising 400 mm or less. An outdoor stair with more than 3 risers serving one home (including a house with a secondary suite) needs only one handrail.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "serves_one_home",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Handrails can be omitted or reduced as described."
+    }
+   ],
+   "source": {
+    "article": "9.8.7.1.",
+    "sentences": [
+     "(3)",
+     "(4)"
+    ]
+   },
+   "issues": [
+    "CA-023"
+   ]
+  },
+  {
+   "id": "handrail-tapered",
+   "group": "handrails",
+   "title": "Handrail on the narrow side of tapered treads",
+   "plain": "Inside a home, a flight with tapered treads (other than winders) needs a handrail along the narrow end.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "within_home",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Handrail on the narrow side of tapered treads."
+    }
+   ],
+   "source": {
+    "article": "9.8.7.1.",
+    "sentences": [
+     "(5)"
+    ]
+   }
+  },
+  {
+   "id": "handrail-height",
+   "group": "handrails",
+   "title": "Handrail height",
+   "plain": "A required handrail is 865 mm to 1 070 mm high, measured from the line touching the step nosings (or from the landing or ramp surface). Extra handrails can be at any height.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "handrail_height",
+     "min": 865,
+     "max": 1070
+    }
+   ],
+   "source": {
+    "article": "9.8.7.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "guard-required",
+   "group": "guards",
+   "title": "When a guard is required",
+   "plain": "Put a guard along any open side of a walking surface (stairs, ramps, landings, porches, balconies, mezzanines, walkways) where the ground or floor within 1.2 m of the edge is more than 600 mm lower. A wall counts as protection. No guard is needed at the top edge of a flight, at loading docks, at service pits in repair garages, or where access is for maintenance only.",
+   "when": [
+    {
+     "fact": "drop",
+     "gt": 600
+    }
+   ],
+   "require": [
+    {
+     "fact": "guard_height",
+     "present": true
+    }
+   ],
+   "source": {
+    "article": "9.8.8.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "issues": [
+    "CA-019"
+   ]
+  },
+  {
+   "id": "guard-doors-windows",
+   "group": "guards",
+   "title": "Doors and windows with a drop behind them (homes and apartments)",
+   "plain": "In a residential building, a door with a drop of more than 600 mm on the other side needs a guard or a stop that keeps it from opening more than 100 mm. An openable window needs a guard or a tool-release stop limiting the opening to 100 mm, unless its sill is more than 900 mm above the floor or less than 1 800 mm above the ground outside.",
+   "when": [
+    {
+     "fact": "occupancy",
+     "is": "residential"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Guard or opening limiter on doors and low windows as described."
+    }
+   ],
+   "source": {
+    "article": "9.8.8.1.",
+    "sentences": [
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   }
+  },
+  {
+   "id": "guard-glazing",
+   "group": "guards",
+   "title": "Low glass beside stairs and landings",
+   "plain": "Glass over a stair, ramp or landing that comes lower than 1 070 mm above the walking surface (900 mm inside a home) needs a guard, or must be fixed shut and strong enough to act as a balcony guard. The same applies to glass lower than 1 m in public areas above the second storey of residential buildings.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Guard, or fixed glass designed for balcony guard loads (NBC 4.1.5.14.)."
+    }
+   ],
+   "source": {
+    "article": "9.8.8.1.",
+    "sentences": [
+     "(6)",
+     "(7)",
+     "(8)"
+    ]
+   }
+  },
+  {
+   "id": "guard-height",
+   "group": "guards",
+   "title": "Guard height",
+   "plain": "A guard must be at least 1 070 mm high. On stairs, measure from the line touching the step nosings.",
+   "when": [
+    {
+     "fact": "guard_height",
+     "present": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "guard_height",
+     "min": 1070
+    }
+   ],
+   "overridden_by": [
+    "guard-height-home",
+    "guard-height-low-deck"
+   ],
+   "source": {
+    "article": "9.8.8.3.",
+    "sentences": [
+     "(1)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "guard-height-home",
+   "group": "guards",
+   "title": "Guard height inside a home",
+   "plain": "Inside a home, a guard can be 900 mm high.",
+   "when": [
+    {
+     "fact": "guard_height",
+     "present": true
+    },
+    {
+     "fact": "within_home",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "fact": "guard_height",
+     "min": 900
+    }
+   ],
+   "source": {
+    "article": "9.8.8.3.",
+    "sentences": [
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "guard-height-low-deck",
+   "group": "guards",
+   "title": "Guard height on a low deck of one home",
+   "plain": "Outdoors, a guard serving one home can be 900 mm high if the deck or porch is no more than 1 800 mm above the ground.",
+   "when": [
+    {
+     "fact": "guard_height",
+     "present": true
+    },
+    {
+     "fact": "exterior",
+     "is": true
+    },
+    {
+     "fact": "serves_one_home",
+     "is": true
+    },
+    {
+     "fact": "surface_above_ground",
+     "max": 1800
+    }
+   ],
+   "require": [
+    {
+     "fact": "guard_height",
+     "min": 900
+    }
+   ],
+   "source": {
+    "article": "9.8.8.3.",
+    "sentences": [
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "guard-openings",
+   "group": "guards",
+   "title": "Gaps in guards",
+   "plain": "A 100 mm ball must not pass through any gap in a guard. Under the bottom rail of a stair guard, the triangle formed by the riser and tread must stop a 150 mm ball (except in industrial buildings).",
+   "when": [
+    {
+     "fact": "guard_height",
+     "present": true
+    },
+    {
+     "fact": "occupancy",
+     "is": [
+      "residential",
+      "other"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "fact": "guard_gap",
+     "max": 100
+    },
+    {
+     "manual": "Triangle under the bottom rail on stairs: no 150 mm ball passes."
+    }
+   ],
+   "source": {
+    "article": "9.8.8.5.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "guard-openings-industrial",
+   "group": "guards",
+   "title": "Rail guards in industrial buildings",
+   "plain": "In an industrial building (other than a storage garage), a guard can be a top rail plus horizontal rails spaced so a 535 mm ball cannot pass.",
+   "when": [
+    {
+     "fact": "occupancy",
+     "is": "industrial"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Openings stop a 535 mm ball."
+    }
+   ],
+   "source": {
+    "article": "9.8.8.5.",
+    "sentences": [
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "guard-openings-optional",
+   "group": "guards",
+   "title": "Gaps in guards that are not required",
+   "plain": "A guard that is not required (and not industrial) must have gaps either smaller than 100 mm or at least 200 mm, so a child's head cannot get stuck.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Gaps under 100 mm or at least 200 mm."
+    }
+   ],
+   "source": {
+    "article": "9.8.8.5.",
+    "sentences": [
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "guard-not-climbable",
+   "group": "guards",
+   "title": "Guards that children cannot climb",
+   "plain": "Where a required guard protects a drop of more than 4.2 m (outside industrial buildings), nothing between 140 mm and 900 mm above the floor may make it easy to climb.",
+   "when": [
+    {
+     "fact": "drop",
+     "gt": 4200
+    },
+    {
+     "fact": "occupancy",
+     "is": [
+      "residential",
+      "other"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "No climbable rails, attachments or openings between 140 mm and 900 mm."
+    }
+   ],
+   "source": {
+    "article": "9.8.8.6.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "bedroom-escape",
+   "group": "escape",
+   "title": "Every bedroom needs a way out",
+   "plain": "If the suite has no sprinklers, every bedroom needs at least one outside window or door that opens from the inside without keys, tools or know-how.",
+   "when": [
+    {
+     "fact": "bedroom",
+     "is": true
+    },
+    {
+     "fact": "sprinklered",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Escape window or door in each bedroom."
+    }
+   ],
+   "source": {
+    "article": "9.9.10.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "issues": [
+    "CA-021"
+   ]
+  },
+  {
+   "id": "bedroom-escape-size",
+   "group": "escape",
+   "title": "Size of the escape window",
+   "plain": "The escape window must open to at least 0.35 m², with no side under 380 mm, and stay open by itself.",
+   "when": [
+    {
+     "fact": "bedroom",
+     "is": true
+    },
+    {
+     "fact": "sprinklered",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "fact": "window_opening_area",
+     "min": 0.35,
+     "unit": "m2"
+    },
+    {
+     "fact": "window_opening_min_side",
+     "min": 380
+    }
+   ],
+   "source": {
+    "article": "9.9.10.1.",
+    "sentences": [
+     "(2)"
+    ]
+   },
+   "issues": [
+    "CA-021"
+   ]
+  },
+  {
+   "id": "bedroom-escape-well",
+   "group": "escape",
+   "title": "Escape window in a window well",
+   "plain": "If the escape window opens into a window well, leave at least 760 mm clear in front of it. A sash swinging into the well must not block the way out, and any cover over the well must open from inside without keys or tools.",
+   "when": [
+    {
+     "fact": "bedroom",
+     "is": true
+    },
+    {
+     "fact": "sprinklered",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "fact": "window_well_clearance",
+     "min": 760
+    }
+   ],
+   "source": {
+    "article": "9.9.10.1.",
+    "sentences": [
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "articles": 16,
+  "original_words": 2471,
+  "clear_words": 1120,
+  "original_words_by_article": {
+   "9.8.2.1.": 153,
+   "9.8.2.2.": 124,
+   "9.8.3.1.": 152,
+   "9.8.3.2.": 22,
+   "9.8.3.3.": 18,
+   "9.8.4.1.": 127,
+   "9.8.4.2.": 129,
+   "9.8.4.3.": 115,
+   "9.8.4.4.": 180,
+   "9.8.7.1.": 266,
+   "9.8.7.4.": 92,
+   "9.8.8.1.": 497,
+   "9.8.8.3.": 131,
+   "9.8.8.5.": 196,
+   "9.8.8.6.": 61,
+   "9.9.10.1.": 208
+  },
+  "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
+ }
+}

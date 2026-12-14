@@ -1,0 +1,147 @@
+{
+ "about": "The facts a rule can test. A checker (a person filling in a form, or a Revit/IFC export) supplies these values; each rule's 'when' and 'require' refer to them by key. Lengths are in millimetres.",
+ "facts": {
+  "stair": {
+   "type": "bool",
+   "label": "Checking a stair",
+   "help": "Turn on to check stair, step and handrail rules."
+  },
+  "bedroom": {
+   "type": "bool",
+   "label": "Checking a bedroom",
+   "help": "Turn on to check bedroom escape window rules."
+  },
+  "occupancy": {
+   "type": "enum",
+   "values": [
+    "residential",
+    "industrial",
+    "other"
+   ],
+   "label": "What the building is used for",
+   "help": "Residential covers houses, apartments, hotels and the like. 'Other' covers offices, shops, schools and so on."
+  },
+  "serves_one_home": {
+   "type": "bool",
+   "label": "Serves only one home",
+   "help": "The stair, guard or room serves a single dwelling unit, or a house with a secondary suite (including their shared spaces), or a garage that serves one of these. The national code calls these 'private' stairs."
+  },
+  "within_home": {
+   "type": "bool",
+   "label": "Inside a home",
+   "help": "Located inside a dwelling unit or a house with a secondary suite."
+  },
+  "service_only": {
+   "type": "bool",
+   "label": "Serves only service rooms",
+   "help": "The stair only leads to service rooms or service spaces (furnace rooms, crawl spaces, mechanical spaces)."
+  },
+  "exit_stair": {
+   "type": "bool",
+   "label": "Required exit stair",
+   "help": "The stair is a required exit."
+  },
+  "exterior": {
+   "type": "bool",
+   "label": "Outdoors"
+  },
+  "sprinklered": {
+   "type": "bool",
+   "label": "Suite is sprinklered"
+  },
+  "stair_class": {
+   "type": "derived",
+   "values": [
+    "private",
+    "public",
+    "service"
+   ],
+   "rule": "service if service_only; else private if serves_one_home; else public",
+   "label": "Stair class"
+  },
+  "stair_width": {
+   "type": "mm",
+   "label": "Stair width"
+  },
+  "headroom": {
+   "type": "mm",
+   "label": "Clear height over the stair",
+   "help": "Measured straight up from the line touching the nosings to the lowest thing above."
+  },
+  "flight_height": {
+   "type": "mm",
+   "label": "Height of one flight",
+   "help": "Vertical distance between the landings at the bottom and top of one flight."
+  },
+  "risers": {
+   "type": "count",
+   "label": "Number of risers in the flight"
+  },
+  "rise": {
+   "type": "mm",
+   "label": "Rise of each step",
+   "help": "Vertical distance from nosing to nosing."
+  },
+  "run": {
+   "type": "mm",
+   "label": "Run of each step",
+   "help": "Horizontal distance from nosing to nosing."
+  },
+  "tread_depth": {
+   "type": "mm",
+   "label": "Tread depth",
+   "help": "Front to back of the tread, including the nosing overhang."
+  },
+  "rise_diff_adjacent": {
+   "type": "mm",
+   "label": "Largest difference between two neighbouring risers"
+  },
+  "rise_diff_flight": {
+   "type": "mm",
+   "label": "Tallest riser minus shortest riser in the flight"
+  },
+  "run_diff_adjacent": {
+   "type": "mm",
+   "label": "Largest difference between two neighbouring runs"
+  },
+  "run_diff_flight": {
+   "type": "mm",
+   "label": "Deepest run minus shallowest run in the flight"
+  },
+  "handrail_height": {
+   "type": "mm",
+   "label": "Handrail height",
+   "help": "Measured straight up from the nosing line (or landing surface) to the top of the rail."
+  },
+  "drop": {
+   "type": "mm",
+   "label": "Drop beside the walking surface",
+   "help": "Largest difference in height between the walking surface and any surface within 1.2 m of its edge."
+  },
+  "guard_height": {
+   "type": "mm",
+   "label": "Guard height"
+  },
+  "surface_above_ground": {
+   "type": "mm",
+   "label": "Height of the walking surface above finished ground"
+  },
+  "guard_gap": {
+   "type": "mm",
+   "label": "Largest opening through the guard",
+   "help": "Diameter of the largest ball that could pass through."
+  },
+  "window_opening_area": {
+   "type": "m2",
+   "label": "Window clear opening area"
+  },
+  "window_opening_min_side": {
+   "type": "mm",
+   "label": "Smallest side of the window clear opening"
+  },
+  "window_well_clearance": {
+   "type": "mm",
+   "label": "Clear space in front of the window, inside the window well"
+  }
+ }
+}
