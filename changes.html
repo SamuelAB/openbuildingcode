@@ -13,18 +13,19 @@
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
     <nav class="top-links" aria-label="Site pages">
-      <a href="index.html#issues">Bugs</a>
-      <a href="diff.html">Code diffs</a>
-      <a href="changes.html" aria-current="page">What needs to change</a>
-      <a href="docs/AUDIT-FRAMEWORK.html">Method</a>
-      <a href="docs/ROADMAP.html">Roadmap</a>
-      <a href="CONTRIBUTING.html">Report a bug</a>
+      <a href="index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="changes.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-method"/></svg>Method</a>
+      <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-flag"/></svg>Report a bug</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <h1>What needs to change</h1>
   <p class="lede">The bugs on this site come from a handful of design flaws in how Canada writes, adopts and publishes its building codes. Fixing these flaws would close almost every bug we have logged.</p>
+  <div data-art="changes"></div>
   <ul class="toc">
     <li><a href="#ontario">Ontario's code should be public</a></li>
     <li><a href="#fixes">The system fixes</a></li>
@@ -39,6 +40,8 @@
       <div class="box fix"><p class="lbl">The fix</p>
         <p>Post the current Amendment Document and every earlier version on e-Laws or ontario.ca, under the same open reuse terms as Ontario's statutes and regulations, and keep the consolidated Compendium up to date. The Province owns the copyright, so this needs a decision, not a lawsuit.</p></div>
     </div>
+
+    <div data-art="ontario"></div>
 
     <h3>What the law already says</h3>
     <p>Ontario's <a href="https://www.canlii.org/en/on/laws/stat/so-2006-c-21-sch-f/latest/so-2006-c-21-sch-f.html">Legislation Act, 2006, section 62(4)</a> covers documents incorporated into a regulation. The Minister</p>
@@ -78,15 +81,17 @@
 
   <section id="help">
     <h2>How to help</h2>
-    <div class="box info">
-      <p><b>Building official, designer, builder or owner?</b> Tell us where the code cost you time or money for no benefit, or where two rules contradict each other. A specific article number and one line of context is enough.</p>
-      <p><a class="btn primary" href="CONTRIBUTING.html">Report a bug</a></p>
+    <div class="box info with-art">
+      <div class="art-slot" data-art="F10"></div>
+      <div><p><b>Building official, designer, builder or owner?</b> Tell us where the code cost you time or money for no benefit, or where two rules contradict each other. A specific article number and one line of context is enough.</p>
+      <p><a class="btn primary" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-flag"/></svg>Report a bug</a></p></div>
     </div>
   </section>
 </main>
 <footer class="wrap">
   <p>Not legal advice. Always confirm the code in force with the authority having jurisdiction. Data: <a href="data/fixes.json">fixes.json</a>, <a href="data/issues.json">issues.json</a>.</p>
 </footer>
+<script src="assets/art.js"></script>
 <script src="assets/changes.js"></script>
 </body>
 </html>

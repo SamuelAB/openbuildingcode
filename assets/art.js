@@ -1,0 +1,385 @@
+/* Small animated drawings for the Building Code Bug Tracker.
+   One per bug (data/issues.json id), one per fix (data/fixes.json id), one per page.
+   Usage: BCArt.svg('CA-001') returns an SVG string; any <div data-art="KEY"> is filled on load.
+   Colours and motion live in assets/style.css (.art ...). Motion stops under prefers-reduced-motion,
+   so every drawing must also read correctly as a still picture. */
+(function () {
+  // ---------- helpers ----------
+  const st = o => o ? ` style="${Object.entries(o).map(([k, v]) => `--${k}:${typeof v === 'number' && (k === 'd' || k === 't') ? v + 's' : typeof v === 'number' ? v + 'px' : v}`).join(';')}"` : '';
+  const G = (cls, inner, o) => `<g class="${cls}"${st(o)}>${inner}</g>`;
+  const T = (x, y, txt, cls = '', anchor = 'middle') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${txt}</text>`;
+  const L = (x1, y1, x2, y2, cls = 's') => `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  const R = (x, y, w, h, cls = 'f', rx = 2) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+  const C = (x, y, r, cls = 'f') => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const P = (d, cls = 's', extra = '') => `<path class="${cls}" d="${d}" ${extra}/>`;
+
+  // page with folded corner, optional label and text lines
+  function doc(x, y, label = '', w = 30, h = 38, cls = 'f') {
+    let s = P(`M${x} ${y}h${w - 7}l7 7v${h - 7}h${-w}z`, cls) + P(`M${x + w - 7} ${y}v7h7`, 's');
+    const top = label ? y + 17 : y + 9;
+    if (label) s += T(x + w / 2 - 2, y + 11, label, w < 26 ? 'sm' : '');
+    for (let ly = top; ly < y + h - 3; ly += 6) s += L(x + 5, ly, x + w - 5, ly, 'ml');
+    return s;
+  }
+  function tag(x, y, txt, cls = 'bf', tcls = 'tw') {
+    const w = txt.length * 4.7 + 10;
+    return R(x - w / 2, y - 7, w, 13, cls, 6.5) + T(x, y + 2.8, txt, tcls);
+  }
+  const lock = (x, y, c = 'b') => P(`M${x - 3.5} ${y - 2}v-3.5a3.5 3.5 0 0 1 7 0v3.5`, c) + R(x - 6, y - 2, 12, 9, c + 'f', 2);
+  const check = (x, y, r = 6.5) => C(x, y, r, 'gf') + P(`M${x - r * .45} ${y}l${r * .3} ${r * .35}l${r * .55} ${-r * .65}`, 's', 'style="stroke:var(--surface);stroke-width:1.8"');
+  const cross = (x, y, r = 6.5) => C(x, y, r, 'bf') + P(`M${x - r * .38} ${y - r * .38}l${r * .76} ${r * .76}M${x + r * .38} ${y - r * .38}l${-r * .76} ${r * .76}`, 's', 'style="stroke:var(--surface);stroke-width:1.8"');
+  function arrow(x1, y1, x2, y2, cls = 'm') {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 4.5;
+    const p = d => `${(x2 - h * Math.cos(a + d)).toFixed(1)} ${(y2 - h * Math.sin(a + d)).toFixed(1)}`;
+    return L(x1, y1, x2, y2, cls) + P(`M${p(.5)}L${x2} ${y2}L${p(-.5)}`, cls);
+  }
+  // house: x,y = bottom-left
+  const house = (x, y, w = 28, cls = 'f') => P(`M${x} ${y}v${-w * .5}l${w / 2} ${-w * .42}l${w / 2} ${w * .42}v${w * .5}z`, cls) + R(x + w * .4, y - w * .3, w * .2, w * .3, 's', 0);
+  // multi-storey building: x,y = top-left
+  function bldg(x, y, w, h, floors = 3, cls = 'f') {
+    let s = R(x, y, w, h, cls, 0);
+    for (let i = 1; i < floors; i++) s += L(x, y + h * i / floors, x + w, y + h * i / floors, 'm');
+    return s;
+  }
+  // town hall: x,y = top-left of a 28 x 30 box
+  const civic = (x, y) => P(`M${x} ${y + 10}L${x + 14} ${y}L${x + 28} ${y + 10}z`, 'f') + R(x + 1, y + 26, 26, 4, 'f', 0) +
+    [5, 11, 17, 23].map(c => L(x + c, y + 12, x + c, y + 26)).join('');
+  const person = (x, y, c = 'f') => C(x, y, 4, c) + P(`M${x - 7} ${y + 15}a7 9 0 0 1 14 0z`, c);
+  const bubble = (x, y, txt, c = 'as') => P(`M${x - 8} ${y - 7}h16v12h-9l-4 4v-4h-3z`, c) + T(x, y + 2, txt);
+  const flame = (x, y) => P(`M${x} ${y - 9}c5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7c1 2 2 2 3-4z`, 'bf');
+  const bolt = (x, y, c = 'wf') => P(`M${x + 2} ${y - 9}l-7 10h5l-2 8l7-10h-5z`, c);
+  const win = (x, y, w, h, title = '') => R(x, y, w, h, 'f', 3) + L(x, y + 9, x + w, y + 9, 'm') + C(x + 5, y + 4.5, 1.2, 'mf') + C(x + 9, y + 4.5, 1.2, 'mf') + (title ? T(x + w / 2 + 4, y + 7, title, 'sm tm') : '');
+  const cal = (x, y, txt, c = 'bf') => R(x, y, 28, 26, 'f', 3) + P(`M${x} ${y + 8}v-5a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v5z`, c) + T(x + 14, y + 20.5, txt);
+  const barn = (x, y) => P(`M${x} ${y}v-14l5-8l9-5l9 5l5 8v14z`, 'f') + P(`M${x + 9} ${y}v-11h10v11M${x + 9} ${y - 11}l10 11M${x + 19} ${y - 11}l-10 11`, 's');
+  const env = (x, y) => R(x, y, 20, 13, 'f', 1.5) + P(`M${x} ${y + 1}l10 7l10-7`, 's');
+  const stairs = (x, y, s = 14) => R(x, y, s, s, 'ws', 0) + [1, 2, 3].map(i => L(x + s * i / 4, y, x + s * i / 4, y + s, 'w')).join('');
+  const pause = (x, y, r = 12) => C(x, y, r, 'bf') + R(x - r * .42, y - r * .45, r * .28, r * .9, 'tk', 1) + R(x + r * .14, y - r * .45, r * .28, r * .9, 'tk', 1);
+  const mag = (x, y, r = 9) => C(x, y, r, 'a') + L(x + r * .7, y + r * .7, x + r * 1.7, y + r * 1.7, 'a');
+  const bugi = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">` + P('M-6-4l-3-2M6-4l3-2M-7 1h-4M7 1h4M-6 5l-3 3M6 5l3 3', 'b') + `<ellipse class="bf" cx="0" cy="1" rx="6" ry="7"/>` + C(0, -7, 3.2, 'bf') + '</g>';
+  const coin = (x, y) => C(x, y, 6, 'ws') + T(x, y + 2.8, '$', 'tw2');
+  const braces = (x, y, cls = 'big') => T(x, y, '{ }', cls);
+  const ground = (y = 98, x1 = 8, x2 = 152) => L(x1, y, x2, y, 's');
+  const tiles = (x, y, cols, rows, red, tw = 18, th = 12, gap = 4) => {
+    let s = '';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = r * cols + c, hot = red.includes(i);
+      const t = R(x + c * (tw + gap), y + r * (th + gap), tw, th, hot ? 'bs' : 'ns') + L(x + c * (tw + gap) + 4, y + r * (th + gap) + th / 2, x + c * (tw + gap) + tw - 4, y + r * (th + gap) + th / 2, hot ? 'b' : 'ml');
+      s += hot ? G('pulse', t, { d: i * .15 }) : t;
+    }
+    return s;
+  };
+
+  // ---------- bugs (viewBox 160 x 110) ----------
+  const S = {};
+
+  S['CA-001'] = ['The national code is free, but the standards it points to are locked behind a price.',
+    doc(12, 30, 'NBC', 32, 42) + tag(28, 84, 'free', 'gf') +
+    [16, 46, 76].map((y, i) => arrow(48, 51, 92, y + 9, 'm dash') + doc(96, y, '', 18, 22) + G('pulse', lock(114, y + 18), { d: i * .4 }) +
+      T(126, y + 10, ['CSA', 'ULC', 'NFPA'][i], '', 'start') + G('blink', T(126, y + 19, '$', 'tb', 'start'), { d: i * .4 })).join('')];
+
+  S['CA-002'] = ['The Canadian Electrical Code is law everywhere, yet it is a product you must buy.',
+    doc(40, 22, '', 44, 58) + R(48, 26, 26, 11, 'af', 2) + T(61, 34.5, 'LAW', 'tw') + bolt(62, 58) + T(62, 76, 'C22.1', 'sm tm') +
+    G('shake', L(84, 30, 104, 44, 'm') + P('M98 42l10-6l16 10l-10 16l-16-10z', 'bs') + C(105, 44, 1.6, 'bf') + T(112, 54, '$', 'tb big'), { t: 2.6 }) +
+    T(80, 98, 'sold by a private body', 'tm')];
+
+  S['CA-003'] = ['The free code is a PDF. There is no structured, machine-readable edition.',
+    doc(16, 28, 'PDF', 36, 48) + L(60, 52, 96, 52, 'm dash') + G('blink', cross(78, 52, 7)) +
+    G('blink', braces(124, 58, 'huge tm'), { t: 3 }) + T(124, 76, 'no data', 'tm') + T(124, 86, 'no links', 'tm')];
+
+  S['CA-004'] = ['Thirteen jurisdictions run at least four different generations of the code.',
+    (() => {
+      const j = [['BC', 'as'], ['AB', 'as'], ['SK', 'as'], ['MB', 'as'], ['ON', 'ws'], ['QC', 'as'], ['NB', 'as'], ['NS', 'as'], ['PE', 'as'], ['NL', 'gs'], ['YT', 'as'], ['NT', 'as'], ['NU', 'bs']];
+      return j.map(([n, c], i) => {
+        const x = 12 + (i % 5) * 28 + (i >= 10 ? 28 : 0), y = 10 + Math.floor(i / 5) * 22;
+        const t = R(x, y, 24, 17, c, 3) + T(x + 12, y + 11.5, n);
+        return c === 'as' ? t : G('pulse', t, { d: i * .1 });
+      }).join('') +
+        [['2015', 'bs'], ['mix', 'ws'], ['2020', 'as'], ['2025', 'gs']].map(([n, c], i) => R(14 + i * 35, 86, 8, 8, c, 2) + T(25 + i * 35, 93, n, 'tm', 'start')).join('');
+    })()];
+
+  S['CA-005'] = ['A code published every five years takes close to ten years to reach the job site.',
+    L(14, 72, 148, 72, 's') + [[22, '2020'], [70, '2025'], [118, '2030']].map(([x, t]) => L(x, 68, x, 76) + T(x, 87, t, 'tm')).join('') +
+    doc(13, 22, '', 18, 22) + T(22, 16, 'published') + house(104, 66, 22) + T(115, 36, 'job site') +
+    G('go', C(22, 60, 4, 'af'), { x: 78, t: 6 }) + T(70, 104, 'about 9 years', 'tb')];
+
+  S['CA-006'] = ['Code changes are decided behind closed doors, with no published cost or reason.',
+    G('go', doc(8, 40, '', 18, 22), { x: 34, t: 4 }) + R(52, 28, 50, 46, 'kf', 4) + T(77, 60, '?', 'huge tk') + T(77, 88, 'in camera', 'tm') +
+    arrow(104, 51, 120, 51) + doc(124, 38, '', 22, 26) + G('blink', tag(136, 78, '$ ?')) + T(136, 30, 'rule', 'tm')];
+
+  S['CA-007'] = ['The same alternative solution is accepted in one city and refused in the next.',
+    doc(66, 30, 'ALT', 28, 34) + arrow(64, 46, 46, 46) + arrow(96, 46, 114, 46) + civic(14, 34) + civic(118, 34) +
+    T(28, 78, 'City A', 'tm') + T(132, 78, 'City B', 'tm') + G('pulse', check(28, 22)) + G('pulse', cross(132, 22), { d: 1.2 }) +
+    T(80, 98, 'no shared precedent', 'tm')];
+
+  S['CA-008'] = ['Energy tiers turn one national code into many: each province picks its own step.',
+    P('M14 96h26v-14h26v-14h26v-14h26v-14h26v56z', 'f') + [1, 2, 3, 4, 5].map(i => T(1 + i * 26, 106 - i * 14 + (i ? 0 : 0), i, 'tm')).join('') +
+    G('bob', tag(27, 70, 'NB', 'af')) + G('bob', tag(79, 42, 'NS', 'wf'), { d: .5 }) + G('bob', tag(105, 28, 'BC', 'gf'), { d: 1 }) + T(40, 20, 'Tier', 'tm')];
+
+  S['CA-009'] = ['Two official pages give two different answers about which code is in force.',
+    win(10, 26, 58, 50, 'NRC') + T(39, 62, '2015', 'big') + win(92, 26, 58, 50, 'CBHCC') + T(121, 62, '2020', 'big') +
+    G('blink', T(80, 60, '≠', 'huge tb')) + T(80, 94, 'which one is right?', 'tm')];
+
+  S['CA-010'] = ['The 2025 harmonization target was missed.',
+    C(62, 54, 30, 'bs') + C(62, 54, 20, 'f') + C(62, 54, 10, 'bf') + T(62, 100, 'target: 2025', 'tm') +
+    G('shake', P('M110 60L138 24', 's') + P('M110 60l1-9M110 60l9-2', 's') + P('M138 24l-7 1M138 24l-1 7M134 29l-7 1M134 29l-1 7', 'm'), { t: 1.4 }) +
+    G('blink', T(132, 76, 'missed', 'tb'))];
+
+  S['ON-001'] = ['Ontario wrote its own full code until late 2025, then switched to the national code plus amendments.',
+    L(14, 36, 148, 36, 'a') + T(14, 28, 'National code', 'ta', 'start') + P('M14 80H84C104 80 100 36 122 36', 'b draw', 'pathLength="100"') +
+    T(14, 94, 'Ontario\'s own code', 'tb', 'start') + G('pulse', C(122, 36, 5, 'bf')) + T(124, 54, '2025', '')];
+
+  S['ON-002'] = ['Ontario mixes editions: a 2020 building code with a 2015 energy code.',
+    R(30, 16, 100, 20, 'as', 3) + T(80, 29.5, 'Building 2020') + G('blink', R(30, 42, 100, 20, 'bs', 3) + T(80, 55.5, 'Energy 2015', 'tb'), { t: 3 }) +
+    R(30, 68, 100, 20, 'ws', 3) + T(80, 81.5, 'Fire 2015 + 2020', 'tw2') + T(80, 103, 'three editions at once', 'tm')];
+
+  S['ON-003'] = ['Bill 17 removes municipal standards that sit above the Ontario code, including green standards.',
+    bldg(52, 44, 56, 54, 3) + T(80, 76, 'Ontario code') + ground() +
+    G('go', R(52, 30, 56, 12, 'gs', 2) + T(80, 39, 'local standard', 'tg sm'), { y: -22, t: 4.5 }) + T(134, 60, 'Bill 17', 'tm')];
+
+  S['ON-004'] = ['Part of Ontario\'s building code is not online. You get it by emailing the ministry.',
+    civic(10, 44) + T(24, 86, 'Ministry', 'tm') + G('go', env(44, 56), { x: 56, t: 4 }) + person(134, 54) + T(134, 86, 'you', 'tm') +
+    win(54, 8, 52, 30, 'e-Laws') + G('blink', cross(80, 26, 6)) + T(80, 102, 'by email only', 'tb')];
+
+  S['QC-001'] = ['Two building codes are legally usable in Quebec, with no end date.',
+    doc(14, 26, 'old', 32, 42) + doc(56, 26, 'new', 32, 42) + check(42, 30, 5.5) + check(84, 30, 5.5) + T(51, 82, 'both valid', 'tm') +
+    cal(112, 30, '') + G('blink', T(126, 52, '?', 'big tb')) + T(126, 70, 'until when?', 'tb')];
+
+  S['QC-002'] = ['Small residential buildings fall outside Quebec\'s provincial code and under each town\'s by-law.',
+    P('M10 52a36 30 0 0 1 72 0z', 'as') + L(46, 52, 46, 98, 's') + bldg(26, 58, 40, 40, 3) + T(46, 40, 'Provincial') + ground() +
+    house(96, 98, 22) + house(126, 98, 22) + G('pulse', tag(107, 66, 'A', 'wf'), { d: 0 }) + G('pulse', tag(137, 66, 'B', 'bf'), { d: .8 }) + T(122, 52, 'by-laws', 'tm')];
+
+  S['QC-003'] = ['In Quebec the fire code is adopted town by town, each on its own edition.',
+    [[12, '2010', 'bf'], [66, '2015', 'wf'], [120, '2020', 'af']].map(([x, y, c], i) => civic(x, 40) + G('pulse', flame(x + 14, 28), { d: i * .5 }) + tag(x + 14, 86, y, c)).join('')];
+
+  S['QC-004'] = ['Quebec suspended its whole new code over a handful of contested provisions.',
+    doc(50, 14, '', 60, 80) + L(56, 35, 92, 35, 'b') + L(56, 59, 84, 59, 'b') + L(56, 77, 96, 77, 'b') +
+    G('pulse', pause(80, 54, 15), { t: 2 }) + T(134, 40, 'a few', 'tb') + T(134, 50, 'articles', 'tb') + T(80, 106, 'whole code paused', 'tm')];
+
+  S['QC-005'] = ['Granby was told to install sprinklers over an indoor swimming pool.',
+    L(10, 14, 150, 14, 's') + [30, 62, 98, 130].map((x, i) => L(x, 14, x, 22) + P(`M${x - 5} 22h10`, 'b') +
+      [0, 1, 2].map(k => G('go', C(x - 4 + k * 4, 26, 1.4, 'af'), { y: 42, x: (k - 1) * 4, t: 1.6, d: i * .25 + k * .35 })).join('')).join('') +
+    R(14, 72, 132, 26, 'as', 3) + G('move', P('M22 80q6-5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0', 'a'), { x: 8, t: 1.8 }) + T(80, 94, 'indoor pool', 'ta')];
+
+  S['QC-006'] = ['Quebec changes about one in five articles of the national code.',
+    tiles(26, 12, 5, 4, [2, 6, 13, 19]) + G('move', L(24, 8, 24, 78, 'a'), { x: 112, t: 3 }) + T(80, 96, '1 article in 5 changed', 'tb')];
+
+  S['BC-001'] = ['Vancouver publishes its own building by-law instead of using the BC code.',
+    doc(20, 22, 'BC', 46, 60) + T(43, 96, 'BC Building Code', 'tm') + G('blink', T(86, 58, '≠', 'big tb')) +
+    G('bob', doc(102, 34, 'VAN', 32, 40, 'ws')) + T(118, 90, 'own by-law', 'tw2')];
+
+  S['BC-002'] = ['The energy step required for the same house changes from one BC town to the next.',
+    ground(92) + [[14, 'Step 3', 'af'], [64, 'Step 4', 'wf'], [114, 'Step 5', 'gf']].map(([x, t, c], i) => house(x, 92, 30) + G('bob', tag(x + 15, 44, t, c), { d: i * .5 })).join('') +
+    T(80, 105, 'same house, three towns', 'tm')];
+
+  S['AB-001'] = ['Alberta builders ask the province to pause the 2025 code, citing added cost per house.',
+    doc(16, 24, '2025', 36, 46) + G('pulse', pause(52, 26, 9)) + house(102, 92, 32) + ground(92, 84, 152) +
+    G('go', coin(118, 58), { y: -22, t: 3 }) + G('go', coin(132, 62), { y: -22, t: 3, d: 1 }) + T(118, 20, '+$17k to $40k', 'tb') + T(118, 30, '(reported)', 'tm sm') + T(34, 84, 'pause?', 'tm')];
+
+  S['AB-002'] = ['Alberta changes about one in eight national articles and drops the farm building rules.',
+    tiles(12, 18, 4, 2, [5]) + T(54, 62, '1 in 8 changed', 'tb') + barn(110, 60) + G('blink', P('M104 26l40 38M144 26l-40 38', 'b')) + T(124, 76, 'farm rules', 'tm') + T(124, 86, 'removed', 'tb')];
+
+  S['SK-001'] = ['Saskatchewan\'s code took effect before its amending regulation was approved.',
+    L(12, 74, 148, 74, 's') + L(40, 74, 40, 34, 's') + P('M40 34h28l-6 8l6 8h-28z', 'gs') + T(40, 90, 'in force', 'tg') + T(40, 100, 'Jan 2024', 'tm sm') +
+    G('blink', C(116, 50, 15, 'b dash') + T(116, 53, '?', 'big tb')) + T(116, 90, 'regulation', 'tb') + T(116, 100, 'still pending', 'tm sm') + arrow(102, 20, 62, 20, 'm dash') + T(82, 14, 'wrong order', 'tm sm')];
+
+  S['NS-001'] = ['Nova Scotia phases in energy tiers on four different dates through 2029.',
+    P('M12 98h30v-16h30v-16h30v-16h30v-16h18', 's') + ['2026', '2027', '2027', '2029'].map((t, i) => T(57 + i * 30, 94 - i * 16, t, 'tm sm')).join('') +
+    G('move', C(27, 92, 5, 'af'), { x: 104, y: -60, t: 5 }) + G('blink', doc(126, 4, '2030', 26, 24, 'ws'), { t: 3 }) + T(40, 30, '4 steps', '') + T(40, 40, 'one code', 'tm')];
+
+  S['NL-001'] = ['Newfoundland and Labrador is first on the 2025 code but has no province-wide plumbing or energy code.',
+    R(14, 62, 40, 36, 'gs', 2) + T(34, 86, '1', 'big tg') + G('bob', tag(34, 48, 'NBC 2025', 'gf')) +
+    G('blink', R(72, 30, 74, 22, 'b dash', 3), { t: 3 }) + T(109, 44, 'Plumbing: by town', 'tb sm') +
+    G('blink', R(72, 62, 74, 22, 'b dash', 3), { t: 3, d: 1.5 }) + T(109, 76, 'Energy: none', 'tb sm')];
+
+  S['NU-001'] = ['Nunavut still enforces the 2015 codes.',
+    cal(24, 38, '') + T(38, 59, '2015', '') + P('M24 64l5 8l4-6l4 9l5-8l4 7l3-5', 'a') + T(38, 86, 'frozen', 'ta') +
+    G('go', doc(66, 20, '2020', 28, 26), { x: 62, t: 4 }) + G('go', doc(66, 62, '2025', 28, 26), { x: 62, t: 4, d: 2 })];
+
+  S['NT-001'] = ['The Northwest Territories adopted the building and fire codes, but no plumbing or energy code.',
+    R(26, 14, 50, 34, 'gs', 3) + T(51, 30, 'Building') + check(68, 40, 5) + R(84, 14, 50, 34, 'gs', 3) + T(109, 30, 'Fire') + check(126, 40, 5) +
+    G('blink', R(26, 56, 50, 34, 'b dash', 3) + T(51, 76, 'Plumbing', 'tb'), { t: 3 }) + G('blink', R(84, 56, 50, 34, 'b dash', 3) + T(109, 76, 'Energy', 'tb'), { t: 3, d: 1.5 }) + T(80, 104, '2 of 4 codes', 'tm')];
+
+  S['YT-001'] = ['Yukon has no energy code in regulation.',
+    house(14, 92, 50) + ground(92) + G('blink', C(39, 74, 9, 'b dash') + bolt(39, 74, 'bf'), { t: 2.6 }) +
+    ['Building', 'Fire', 'Plumbing'].map((t, i) => check(90, 22 + i * 18, 5.5) + T(100, 25 + i * 18, t, '', 'start')).join('') +
+    G('blink', cross(90, 76, 5.5), { t: 2.6 }) + T(100, 79, 'Energy', 'tb', 'start')];
+
+  S['CA-011'] = ['Small apartment buildings need two exit stairs in Canada. Most peer countries allow one.',
+    R(8, 30, 74, 40, 'f', 0) + G('pulse', stairs(11, 43), { t: 3 }) + G('pulse', stairs(65, 43), { t: 3 }) + R(28, 34, 16, 32, 'as', 0) + R(46, 34, 16, 32, 'as', 0) +
+    T(45, 22, 'Canada') + T(45, 84, '2 stairs', 'tb') +
+    R(100, 30, 52, 40, 'f', 0) + stairs(119, 43) + R(103, 34, 14, 32, 'as', 0) + R(135, 34, 14, 32, 'as', 0) + T(126, 22, 'Peers') + T(126, 84, '1 stair', 'tg') + T(80, 102, 'same homes, smaller lot', 'tm')];
+
+  S['CA-012'] = ['Mid-rise elevators cost about three times more in North America than in Europe.',
+    R(26, 14, 22, 62, 'f', 0) + G('move', R(29, 52, 16, 20, 'as', 1), { y: -34, t: 3 }) + T(37, 87, 'Europe') + T(37, 104, '1x', 'tg big') +
+    R(92, 14, 38, 62, 'f', 0) + G('move', R(96, 44, 30, 28, 'bs', 1), { y: -26, t: 3 }) + T(111, 87, 'Canada') + T(111, 104, '3x', 'tb big') +
+    [0, 1, 2].map(i => G('pulse', coin(142, 28 + i * 16), { d: i * .3 })).join('')];
+
+  S['CA-013'] = ['Each code cycle adds cost to a home, and nothing caps the total.',
+    house(52, 98, 44) + ground() + [0, 1, 2, 3].map(i => G('pop', R(62, 46 - i * 13, 24, 11, 'ws', 2) + T(74, 54.5 - i * 13, '+$', 'tw2'), { d: i * .7, t: 5 })).join('') +
+    G('blink', L(18, 22, 142, 22, 'b dash')) + T(122, 16, 'cap?', 'tb') + T(126, 70, 'per cycle', 'tm')];
+
+  S['CA-014'] = ['The simplified wind and earthquake method has so many limits that ordinary houses need an engineer.',
+    house(40, 92, 40) + ground(92, 8, 100) + [40, 56, 72].map((y, i) => G('go', arrow(6, y, 22, y, 'a'), { x: 12, t: 1.8, d: i * .3 })).join('') +
+    [0, 1, 2, 3, 4].map(i => L(104, 20 + i * 9, 128, 20 + i * 9, 'ml') + T(136, 23 + i * 9, '×', 'tb')).join('') + T(120, 12, '10 limits', 'tm') +
+    G('pop', C(124, 82, 15, 'b') + T(124, 85, 'P.Eng', 'tb'), { t: 4 })];
+
+  S['CA-015'] = ['No national interpretation service: every official reads the same clause differently.',
+    R(64, 36, 32, 34, 'f', 3) + T(80, 62, '§', 'huge') + person(22, 60) + person(138, 60) + person(80, 88) +
+    G('pop', bubble(34, 38, 'A', 'as'), { t: 4 }) + G('pop', bubble(126, 38, 'B', 'bs'), { t: 4, d: .6 }) + G('pop', bubble(102, 84, 'C', 'ws'), { t: 4, d: 1.2 }) + T(80, 18, 'one clause, three answers', 'tm')];
+
+  S['CA-016'] = ['Machine-readable codes are being studied, but slowly and out of public view.',
+    braces(80, 34, 'huge') + R(24, 52, 112, 12, 'f', 6) + G('growx', R(24, 52, 30, 12, 'af', 6), { t: 7 }) + T(80, 80, 'slow progress', 'tm') +
+    R(86, 44, 56, 28, 'kf', 3) + T(114, 61, 'not public', 'tk')];
+
+  S['CA-017'] = ['Every province wrote its own rules for renovating existing buildings.',
+    bldg(58, 34, 44, 64, 4) + ground() + P('M52 98V40M108 98V40M52 56h56M52 78h56', 'w') +
+    G('pop', tag(24, 30, 'QC Pt 10', 'af'), { t: 5 }) + G('pop', tag(136, 50, 'MB 1.3.5', 'wf'), { t: 5, d: .6 }) + G('pop', tag(26, 74, 'NS 3.x', 'bf'), { t: 5, d: 1.2 }) + T(80, 18, 'renovation rules', 'tm')];
+
+  S['CA-018'] = ['The national farm building rules are dropped by some provinces and amended by others.',
+    barn(66, 86) + ground(86) + G('pop', tag(34, 26, 'AB: removed'), { t: 5 }) + G('pop', tag(124, 38, 'NS: removed'), { t: 5, d: .6 }) + G('pop', tag(40, 100, 'MB: amended', 'wf'), { t: 5, d: 1.2 }) + T(118, 102, 'same barn', 'tm')];
+
+  S['PE-001'] = ['PEI\'s amendment still points at the 2015 national code, which is no longer in force.',
+    doc(14, 20, '2020', 34, 44) + T(31, 76, 'in force', 'tg') + R(30, 84, 40, 14, 'ws', 3) + T(50, 94, 'amendment', 'tw2 sm') +
+    P('M112 20h27l7 7v37h-34z', 'm dash') + T(129, 44, '2015', 'tm') + T(129, 76, 'replaced', 'tm') + G('blink', arrow(72, 90, 112, 62, 'b dash')) + T(100, 96, 'points here', 'tb sm')];
+
+  S['YT-002'] = ['Yukon modifies the 2020 code with a regulation written in 2014.',
+    doc(50, 12, '2020', 60, 78) + G('shake', R(62, 46, 60, 22, 'ws', 3) + T(92, 60.5, '2014 patch', 'tw2') + C(67, 51, 1.5, 'wf') + C(117, 63, 1.5, 'wf'), { t: 3 }) + T(80, 104, 'older than the code it changes', 'tm sm')];
+
+  S['SK-002'] = ['Saskatchewan treats the whole province as a single energy climate zone.',
+    P('M56 8h44v90h-48z', 'f') + P('M56 8h44v30h-45.3z', 'as') + P('M52.7 68h47.3v30h-48z', 'ws') +
+    G('spin', P('M78 16v14M71 19.5l14 7M85 19.5l-14 7', 'a')) + G('pulse', C(78, 83, 6, 'wf')) + T(34, 26, 'cold', 'ta') + T(32, 86, 'mild', 'tw2') +
+    P('M106 10h6v86h-6', 's') + G('blink', T(134, 50, 'one', 'tb') + T(134, 60, 'zone', 'tb'), { t: 3 })];
+
+  S['ON-005'] = ['Ontario\'s amendments to the national code run to about 820 pages and 586 instructions.',
+    doc(14, 44, 'NBC', 30, 40) + T(64, 68, '+', 'huge tm') +
+    [0, 1, 2, 3, 4, 5, 6, 7].map(i => G('pop', R(84, 78 - i * 7, 52, 8, i % 2 ? 'ws' : 'bs', 1.5), { d: i * .3, t: 6 })).join('') +
+    T(110, 18, '586 amendments', 'tb') + T(110, 100, 'about 820 pages', 'tm')];
+
+  // ---------- fixes ----------
+  S['F1'] = ['Every rule that binds a builder is free to read online, including the standards.',
+    ['NBC', 'CSA', 'ON'].map((t, i) => doc(16 + i * 46, 26, t, 32, 42) + G('pop', check(46 + i * 46, 28), { d: i * .5, t: 5 })).join('') + tag(80, 88, 'free to read, all of it', 'gf')];
+
+  S['F2'] = ['Codes are published as open structured data with a permanent link for every article.',
+    doc(14, 28, 'PDF', 32, 44) + P('M52 50H92', 'g draw', 'pathLength="100"') + P('M88 46l5 4l-5 4', 'g') +
+    R(98, 24, 50, 52, 'gs', 4) + braces(123, 46, 'big tg') + L(106, 56, 140, 56, 'g') + L(106, 64, 130, 64, 'g') + G('pulse', C(140, 28, 6, 'gf')) + T(80, 96, 'one link per article', 'tm')];
+
+  S['F3'] = ['Each province publishes its changes as a short list, each with a reason.',
+    doc(18, 18, 'NBC', 50, 70) + T(80, 58, '+', 'big tm') + R(94, 30, 52, 46, 'f', 3) + T(120, 42, 'QC diff') +
+    L(100, 50, 104, 50, 'g') + L(102, 48, 102, 52, 'g') + P('M110 50H138', 'g draw', 'pathLength="100"') +
+    L(100, 60, 104, 60, 'b') + P('M110 60H130', 'b draw', 'pathLength="100" style="--d:.5s"') +
+    L(100, 69, 104, 69, 'g') + L(102, 67, 102, 71, 'g') + P('M110 69H134', 'g draw', 'pathLength="100" style="--d:1s"') + T(80, 102, 'short, public, with reasons', 'tm')];
+
+  S['F4'] = ['Every jurisdiction adopts within a fixed window after the national code is published.',
+    L(12, 62, 148, 62, 's') + L(24, 56, 24, 68) + T(24, 80, 'published', 'tm') + R(74, 44, 50, 36, 'gs', 3) + T(99, 94, '18 to 24 months', 'tg') +
+    G('go', C(24, 62, 3.5, 'af'), { x: 50, t: 2.5 }) + [0, 1, 2].map(i => G('pop', C(86 + i * 13, 62, 4, 'gf'), { d: i * .5, t: 5 })).join('') + T(99, 36, 'all 13 arrive', 'tg')];
+
+  S['F5'] = ['Small, regular releases instead of one big edition every five years.',
+    L(10, 70, 150, 70, 's') + [26, 58, 90, 122].map(x => L(x, 66, x, 74)).join('') + T(80, 90, 'small updates, fixed calendar', 'tm') +
+    [0, 1, 2, 3].map(i => G('move', R(18 + i * 32, 46, 16, 14, 'gs', 2), { x: 14, t: 1.6 })).join('') + R(54, 12, 52, 20, 'ns dash', 3) + T(80, 25, 'no big bang', 'tm')];
+
+  S['F6'] = ['Every change carries a public reason and cost, within a budget for each cycle.',
+    R(12, 16, 62, 60, 'f', 4) + T(43, 30, 'Change') + T(22, 46, 'why', 'tm', 'start') + check(62, 43, 5) + T(22, 64, 'cost', 'tm', 'start') + check(62, 61, 5) +
+    R(90, 16, 20, 60, 'f', 3) + G('growy', R(90, 40, 20, 36, 'gs', 3), { t: 5 }) + L(84, 30, 116, 30, 'b') + T(132, 33, 'cap', 'tb') + T(112, 92, 'cost budget', 'tm')];
+
+  S['F7'] = ['At most twelve months where two editions are both usable.',
+    T(40, 22, 'two editions', 'tm') + R(12, 30, 86, 14, 'ns', 3) + T(40, 40, 'old', 'tm') + R(70, 56, 80, 14, 'as', 3) + T(124, 66, 'new', 'ta') +
+    G('pulse', R(70, 24, 28, 52, 'g dash', 3), { t: 3 }) + T(84, 90, '12 months max', 'tg')];
+
+  S['F8'] = ['Towns pick a tier from a provincial menu instead of writing their own rules.',
+    R(48, 10, 64, 84, 'f', 4) + T(80, 24, 'Menu') + [1, 2, 3, 4].map(i => C(60, 22 + i * 15, 4, 'm') + T(70, 25 + i * 15, 'Tier ' + i, '', 'start')).join('') +
+    G('pop', C(60, 52, 2.4, 'gf'), { t: 4 }) + G('pop', C(60, 67, 2.4, 'gf'), { t: 4, d: .7 }) +
+    house(10, 60, 22) + arrow(34, 52, 52, 52, 'g') + house(128, 78, 22) + arrow(126, 68, 108, 67, 'g')];
+
+  S['F9'] = ['One public, searchable registry of interpretations and accepted alternative solutions.',
+    P('M54 30v44a26 8 0 0 0 52 0V30', 'f') + `<ellipse class="gs" cx="80" cy="30" rx="26" ry="8"/>` + P('M54 46a26 8 0 0 0 52 0M54 60a26 8 0 0 0 52 0', 'm') +
+    G('go', bubble(14, 30, '§'), { x: 34, y: 14, t: 3.5 }) + G('go', bubble(146, 30, '§'), { x: -34, y: 14, t: 3.5, d: 1.7 }) + G('move', mag(100, 60, 8), { x: -28, y: -6, t: 2.5 }) + T(80, 100, 'ask once, reuse everywhere', 'tm')];
+
+  S['F10'] = ['A fast lane to flag absurd outcomes and get a ruling by a deadline.',
+    L(18, 78, 18, 40, 's') + P('M18 40h22l-5 7l5 7h-22z', 'bs') + T(24, 92, 'flag', 'tb') + R(46, 52, 62, 14, 'ns', 7) +
+    [0, 1, 2].map(i => G('go', P('M48 59h8', 'g'), { x: 50, t: 1.6, d: i * .5 })).join('') + T(77, 46, 'fast lane', 'tg') +
+    G('pop', C(132, 59, 15, 'gs') + P('M125 59l5 5l9-10', 'g'), { t: 4 }) + T(132, 92, 'ruling', 'tg')];
+
+  S['F11'] = ['Allow single-stair buildings and elevators built to European standards.',
+    R(40, 14, 80, 72, 'f', 0) + [32, 50, 68].map(y => L(40, y, 120, y, 'm')).join('') + ground(86) +
+    R(66, 14, 14, 72, 'ws', 0) + P('M66 86l14-18l-14-18l14-18l-14-18', 'w') + R(84, 14, 14, 72, 'ns', 0) + G('move', R(86, 70, 10, 14, 'gs', 1), { y: -52, t: 3.5 }) +
+    T(56, 100, '1 stair', 'tg') + T(110, 100, 'EN 81 lift', 'tg') + check(132, 26)];
+
+  S['F12'] = ['One national code for renovating existing buildings.',
+    bldg(18, 36, 40, 60, 4) + ground(98, 6, 70) + P('M12 96V42M64 96V42M12 60h52M12 80h52', 'w') +
+    doc(92, 18, '', 46, 44, 'gs') + T(115, 36, 'Existing', 'tg') + T(115, 46, 'buildings', 'tg') + G('pop', check(138, 20), { t: 4 }) +
+    ['BC', 'ON', 'QC', 'NS'].map((t, i) => R(86 + i * 16, 76, 14, 12, 'gs', 2) + T(93 + i * 16, 85, t, 'sm')).join('') + T(118, 102, 'same rules', 'tm')];
+
+  // ---------- page drawings (viewBox 640 x 170) ----------
+  const W = {};
+  const big = (x, y, s, inner) => `<g class="sc" transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+
+  W.method = ['Drawing: a magnifier scans a page of the building code, finds bugs, and each one is logged as a card with evidence and a fix.',
+    big(40, 14, 2, doc(0, 0, 'CODE', 56, 70) + L(6, 29, 40, 29, 'b') + L(6, 47, 34, 47, 'b') + L(6, 59, 44, 59, 'b') + G('move', mag(8, 26, 9), { x: 34, y: 30, t: 3.5 })) +
+    P('M180 85H250', 'm dash') + P('M244 79l7 6l-7 6', 'm') +
+    [0, 1, 2].map(i => G('pop', bugi(215, 40 + i * 44, 1.3), { d: i * .5, t: 5 })).join('') +
+    [['CA-003', 'format', 'bs'], ['QC-005', 'ambiguity', 'ws'], ['ON-004', 'access', 'bs']].map(([id, cat, c], i) => G('pop', R(270, 14 + i * 50, 200, 42, 'f', 5) + R(270, 14 + i * 50, 5, 42, c, 2) + T(286, 31 + i * 50, id, '', 'start') + R(340, 21 + i * 50, 64, 15, 'ns', 7.5) + T(372, 32 + i * 50, cat, 'sm tm') + L(286, 45 + i * 50, 440, 45 + i * 50, 'ml'), { d: .6 + i * .5, t: 5 })).join('') +
+    P('M486 85H520', 'm dash') + R(526, 30, 100, 110, 'gs', 6) + ['Evidence', 'Severity', 'Fix'].map((t, i) => T(538, 54 + i * 26, t, 'tg', 'start') + check(610, 50 + i * 26, 7)).join('') + T(576, 130, 'published', 'sm tm')];
+
+  W.roadmap = ['Drawing: a route with five stops. Audit site (now), structured code, model checking in Revit and IFC, AI code assistant, automatic checks on the code itself.',
+    P('M60 90C120 40 150 62 190 62S270 96 320 96S400 62 450 62S540 90 580 90', 'm dash') +
+    [[60, 90, '1', 'Audit site', 'now', 'gs'], [190, 62, '2', 'Structured code', 'one record per article', 'as'], [320, 96, '3', 'Check a model', 'Revit and IFC', 'as'], [450, 62, '4', 'AI assistant', 'always cites articles', 'as'], [580, 90, '5', 'Lint the code', 'finds bugs itself', 'as']].map(([x, y, n, t, sub, c], i) =>
+      G('pulse', C(x, y, 20, c) + T(x, y + 6, n, 'big'), { d: i * .8, t: 4 }) + T(x, y + (i % 2 ? -40 : 38), t) + T(x, y + (i % 2 ? -27 : 51), sub, 'sm tm')).join('')];
+
+  W.diff = ['Drawing: the national code and a provincial code side by side. Matching articles are grey, changed ones are highlighted, added ones are green and removed ones are red.',
+    T(170, 22, 'National code') + T(470, 22, 'Provincial code') +
+    [0, 1, 2, 3, 4, 5].map(i => {
+      const y = 34 + i * 21, k = [0, 1, 0, 2, 0, 3][i];
+      const l = R(60, y, 220, 15, k === 3 ? 'bs' : k === 1 ? 'ws' : 'ns', 3) + L(70, y + 7.5, 200 - i * 10, y + 7.5, 'ml');
+      const r = k === 3 ? R(360, y, 220, 15, 'm dash', 3) : R(360, y, 220, 15, k === 2 ? 'gs' : k === 1 ? 'ws' : 'ns', 3) + L(370, y + 7.5, 500 - i * 10, y + 7.5, 'ml');
+      const mid = k === 0 ? T(320, y + 11, '=', 'tm') : G('pulse', T(320, y + 11, ['', '≠', '+', '−'][k], k === 2 ? 'tg big' : k === 3 ? 'tb big' : 'tw2 big'), { d: i * .2 });
+      return (k === 2 ? R(60, y, 220, 15, 'm dash', 3) : l) + r + mid;
+    }).join('') + G('move', L(52, 30, 588, 30, 'a'), { y: 132, t: 4 })];
+
+  W.tools = ['Drawing: the diff pipeline. Official PDF, plain text, articles, then an article-by-article comparison.',
+    [['PDF', 'official file'], ['Text', 'pdftotext'], ['Articles', 'parse.py'], ['Diff', 'diffcodes.py']].map(([t, s], i) =>
+      R(40 + i * 150, 50, 110, 70, i === 3 ? 'gs' : 'f', 6) + T(95 + i * 150, 84, t, 'big') + T(95 + i * 150, 104, s, 'sm tm') +
+      (i < 3 ? P(`M${154 + i * 150} 85h32`, 'm dash') + G('go', C(154 + i * 150, 85, 4, 'af'), { x: 32, t: 1.8, d: i * .6 }) : '')).join('')];
+
+  W.report = ['Drawing: three steps. You spot a rule that makes no sense, you describe it in the form, we check the sources and publish it as a bug.',
+    big(40, 20, 1.6, doc(0, 0, '', 44, 56) + L(5, 27, 30, 27, 'b') + G('move', mag(10, 20, 8), { x: 14, y: 10, t: 2.5 })) + T(84, 140, '1. Spot it') + T(84, 156, 'a rule that makes no sense', 'sm tm') +
+    P('M170 70h60', 'm dash') + G('go', C(170, 70, 4, 'af'), { x: 60, t: 2 }) +
+    R(250, 16, 140, 104, 'f', 6) + [0, 1, 2].map(i => R(262, 28 + i * 22, 116, 14, 'ns', 3) + P(`M268 ${35 + i * 22}H${340 - i * 14}`, 'a draw', `pathLength="100" style="--d:${i * .6}s"`)).join('') + R(262, 96, 54, 16, 'af', 8) + T(289, 107.5, 'Send', 'tw sm') +
+    T(320, 140, '2. Tell us') + T(320, 156, 'two minutes, no account', 'sm tm') +
+    P('M410 70h60', 'm dash') + G('go', C(410, 70, 4, 'af'), { x: 60, t: 2, d: 1 }) +
+    R(486, 26, 130, 84, 'gs', 6) + bugi(516, 62, 1.5) + G('pop', check(590, 40, 10), { t: 4 }) + T(566, 66, 'verified') + T(566, 82, 'published', 'sm tm') +
+    T(551, 140, '3. We check it') + T(551, 156, 'sources linked, fix proposed', 'sm tm')];
+
+  W.changes = ['Drawing: on the left, a tangle of codes, paywalls and local patches. On the right, one free national code with short provincial diffs.',
+    T(150, 20, 'Today', 'tb') + [0, 1, 2, 3, 4, 5].map(i => G('bob', big(40 + (i % 3) * 78, 34 + Math.floor(i / 3) * 60, 1.1, doc(0, 0, ['2015', '2020', '2025', 'ON', 'QC', 'VAN'][i], 32, 40, ['bs', 'ws', 'ns', 'ws', 'bs', 'ns'][i]) + (i % 2 ? lock(30, 36) : '')), { d: i * .3 })).join('') +
+    P('M290 90h56', 'a') + P('M340 83l8 7l-8 7', 'a') + G('go', C(290, 90, 4, 'af'), { x: 56, t: 2 }) +
+    T(490, 20, 'After', 'tg') + big(380, 34, 2.2, doc(0, 0, 'NBC', 40, 52, 'gs')) + G('pulse', check(470, 40, 10)) +
+    ['QC diff', 'ON diff', 'BC diff'].map((t, i) => G('pop', R(500, 40 + i * 36, 110, 26, 'f', 4) + T(512, 57 + i * 36, t, '', 'start') + L(566, 49 + i * 36, 600, 49 + i * 36, 'g') + L(566, 57 + i * 36, 590, 57 + i * 36, 'b'), { d: i * .5, t: 6 })).join('') + T(490, 160, 'free, structured, short diffs', 'sm tm')];
+
+  W.ontario = ['Drawing: today, Ontario\'s amendments travel by email from the ministry as a locked document. The fix: every version posted on e-Laws for anyone to read.',
+    T(160, 20, 'Today', 'tb') + big(30, 44, 1.8, civic(0, 0)) + T(55, 120, 'Ministry', 'sm tm') + P('M100 76h120', 'm dash') + G('go', big(100, 62, 1.4, env(0, 0)), { x: 100, t: 4 }) +
+    big(232, 40, 1.7, doc(0, 0, '586', 34, 44, 'bs') + lock(30, 40)) + T(236, 140, 'by email, non-commercial', 'sm tb') +
+    L(320, 14, 320, 156, 'ml') +
+    T(480, 20, 'The fix', 'tg') + big(370, 34, 1, win(0, 0, 220, 110, 'ontario.ca/laws')) + [0, 1, 2, 3].map(i => G('pop', big(384 + i * 50, 62, 1, doc(0, 0, ['2025', 'Apr 26', 'Jul 26', 'Oct 26'][i], 40, 50, 'gs')), { d: i * .4, t: 6 })).join('') + G('pulse', check(596, 44, 10)) + T(480, 160, 'every version, open terms', 'sm tg')];
+
+  W.cats = ['Drawing: the bug categories used by the audit: access, format, fragmentation, lag, layering, transition, ambiguity, process, stale information.',
+    [['access', lock(0, 2)], ['format', braces(0, 6, 'big')], ['fragmentation', R(-12, -8, 10, 8, 'as') + R(2, -8, 10, 8, 'ws') + R(-12, 4, 10, 8, 'bs') + R(2, 4, 10, 8, 'gs')], ['lag', C(0, 0, 10, 's') + P('M0-6V0l5 3', 's')],
+      ['layering', P('M-12 4l12-6l12 6l-12 6zM-12-2l12-6l12 6', 's')], ['transition', R(-13, -8, 16, 8, 'as') + R(-3, 2, 16, 8, 'ws')], ['ambiguity', T(0, 7, '?', 'big')], ['process', C(0, 0, 9, 's dash') + P('M-4 0l3 3l5-6', 's')], ['stale info', P('M-10 0a10 10 0 1 1 3 7', 's') + P('M-11 8l4-1l-1-4', 's')]]
+      .map(([t, ic], i) => G('bob', C(48 + i * 68, 64, 26, 'f') + big(48 + i * 68, 64, 1.3, ic), { d: i * .25, t: 3.5 }) + T(48 + i * 68, 116, t, 'sm')).join('') + T(320, 150, 'nine ways a building code can be buggy', 'sm tm')];
+
+  // ---------- output ----------
+  const escA = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  function svg(key) {
+    const wide = W[key], e = wide || S[key];
+    if (!e) return '';
+    return `<svg class="art${wide ? ' wide' : ''}" viewBox="0 0 ${wide ? '640 170' : '160 110'}" role="img" aria-label="${escA(e[0])}"><title>${e[0].replace(/&/g, '&amp;')}</title>${e[1]}</svg>`;
+  }
+  // pause drawings that are off screen
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '80px' }) : null;
+  function watch(root) { if (io) (root || document).querySelectorAll('svg.art').forEach(s => io.observe(s)); }
+  function fill(root) {
+    (root || document).querySelectorAll('[data-art]').forEach(el => { if (!el.firstChild) el.innerHTML = svg(el.dataset.art); });
+    watch(root);
+  }
+  window.BCArt = { svg, fill, watch, has: k => !!(S[k] || W[k]), keys: () => Object.keys(S), wideKeys: () => Object.keys(W) };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fill()); else fill();
+})();

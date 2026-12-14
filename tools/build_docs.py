@@ -4,6 +4,10 @@ Run: pip install markdown && python3 tools/build_docs.py"""
 import pathlib, re, markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'CONTRIBUTING.md', 'tools/README.md']
+# Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
+ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
+ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. Bug categories', 'cats')]}
+CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Building Code Bug Tracker</title><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
@@ -12,17 +16,18 @@ TPL = """<!DOCTYPE html>
   <div class="wrap">
     <a class="brand" href="{up}index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
     <nav class="top-links" aria-label="Site pages">
-      <a href="{up}index.html#issues">Bugs</a>
-      <a href="{up}diff.html">Code diffs</a>
-      <a href="{up}changes.html">What needs to change</a>
-      <a href="{up}docs/AUDIT-FRAMEWORK.html">Method</a>
-      <a href="{up}docs/ROADMAP.html">Roadmap</a>
-      <a href="{up}CONTRIBUTING.html">Report a bug</a>
+      <a href="{up}index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="{up}docs/AUDIT-FRAMEWORK.html"{cur_method}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-method"/></svg>Method</a>
+      <a href="{up}docs/ROADMAP.html"{cur_roadmap}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="{up}report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-flag"/></svg>Report a bug</a>
     </nav>
   </div>
 </header>
 <main class="wrap doc">{body}</main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+<script src="{up}assets/art.js"></script>
 </body></html>
 """
 for rel in PAGES:
@@ -32,5 +37,12 @@ for rel in PAGES:
     body = markdown.markdown(text, extensions=['tables', 'fenced_code'])
     title = (re.search(r'^#\s+(.+)$', text, re.M) or [None, rel])[1]
     up = '../' * rel.count('/')
-    (ROOT / rel).with_suffix('.html').write_text(TPL.format(title=title, body=body, up=up), encoding='utf-8')
+    if rel in ART:
+        body = body.replace('</h1>', f'</h1>\n<div data-art="{ART[rel]}"></div>', 1)
+    for heading, key in ART_AFTER.get(rel, []):
+        body = body.replace(f'<h2>{heading}</h2>', f'<h2>{heading}</h2>\n<div data-art="{key}"></div>', 1)
+    cur = {k: '' for k in ('cur_method', 'cur_roadmap')}
+    if rel in CURRENT:
+        cur[CURRENT[rel]] = ' aria-current="page"'
+    (ROOT / rel).with_suffix('.html').write_text(TPL.format(title=title, body=body, up=up, **cur), encoding='utf-8')
     print('wrote', (ROOT / rel).with_suffix('.html').relative_to(ROOT))

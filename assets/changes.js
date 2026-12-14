@@ -13,12 +13,16 @@
     ['High-severity bugs closed', `${high.filter(i => covered.has(i.id)).length} of ${high.length}`]
   ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
   document.querySelector('#fix-list').innerHTML = fixDoc.fixes.map((f, n) => `
-    <article id="${f.id}">
+    <article class="fixcard with-art" id="${f.id}">
+      <div class="art-slot">${window.BCArt ? BCArt.svg(f.id) : ''}</div>
+      <div>
       <h3>${n + 1}. ${esc(f.title)}</h3>
       <div class="pair">
         <div class="box key"><p class="lbl">The problem</p><p>${esc(f.problem)}</p></div>
         <div class="box fix"><p class="lbl">The fix</p><p>${esc(f.fix)}</p></div>
       </div>
       <p class="closes">Closes ${f.closes.filter(id => byId[id]).map(id => `<a href="index.html#${id}" title="${esc(byId[id].title)}">${id}</a>`).join('')}</p>
+      </div>
     </article>`).join('');
+  if (window.BCArt) BCArt.watch(document.querySelector('#fix-list'));
 })();

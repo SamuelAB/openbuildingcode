@@ -2,7 +2,9 @@
 
 Anyone can report one: designers, contractors, inspectors, owners.
 
-**Easiest:** open a GitHub issue with the "Building code bug" form.
+**Easiest:** fill in the [report form](report.html). It takes two minutes and needs no account.
+
+**On GitHub:** open an issue with the "Building code bug" form.
 
 **Directly:** add an entry to `data/issues.json` and open a pull request. Fields:
 

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a bug | Building Code Bug Tracker</title>
+<meta name="description" content="Report a rule in a Canadian building code that is contradictory, outdated, impossible to get, or absurd in practice. Two minutes, no account.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-method"/></svg>Method</a>
+      <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="report.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Report a bug in the building code</h1>
+  <p class="lede">Seen a rule that contradicts another, costs money for no benefit, or that you could not even get a copy of? Tell us. It takes two minutes, and you do not need an account.</p>
+  <div data-art="report"></div>
+
+  <section id="what">
+    <h2>What counts as a bug</h2>
+    <ul class="examples">
+      <li><div data-art="QC-005"></div><b>An absurd outcome.</b> The rule was followed and the result makes no sense, like sprinklers over a swimming pool.</li>
+      <li><div data-art="CA-009"></div><b>A contradiction.</b> Two articles, two codes or two official pages that cannot both be right.</li>
+      <li><div data-art="ON-004"></div><b>A rule you cannot read.</b> A document that is paywalled, not posted, or only sent on request.</li>
+      <li><div data-art="CA-013"></div><b>Cost with no clear benefit.</b> A requirement that added time or money and nobody could explain why.</li>
+    </ul>
+  </section>
+
+  <section id="form">
+    <h2>Tell us what you found</h2>
+    <p class="muted">Only the first two boxes are required. An article number helps us a lot, but a plain description is enough to start.</p>
+    <form class="report" id="report" novalidate>
+      <div class="row">
+        <div><label for="r-jur">Where? <small>(required)</small></label>
+          <select id="r-jur" name="jurisdiction" required>
+            <option value="">Choose a province or territory</option>
+            <option>National (all of Canada)</option><option>British Columbia</option><option>Alberta</option><option>Saskatchewan</option><option>Manitoba</option><option>Ontario</option><option>Quebec</option><option>New Brunswick</option><option>Nova Scotia</option><option>Prince Edward Island</option><option>Newfoundland and Labrador</option><option>Yukon</option><option>Northwest Territories</option><option>Nunavut</option>
+          </select></div>
+        <div><label for="r-mun">City or town <small>(if it is a local rule)</small></label>
+          <input id="r-mun" name="municipality" maxlength="100" autocomplete="address-level2"></div>
+      </div>
+      <label for="r-what">What happens? <small>(required)</small></label>
+      <textarea id="r-what" name="what" required minlength="20" maxlength="4000" placeholder="The rule, the situation, and why the result makes no sense."></textarea>
+      <label for="r-art">Code and article number <small>(if you know it)</small></label>
+      <input id="r-art" name="article" maxlength="200" placeholder="Example: Quebec Construction Code, Chapter I, article 3.2.5.12">
+      <label for="r-ev">Links or evidence <small>(optional)</small></label>
+      <textarea id="r-ev" name="evidence" maxlength="2000" style="min-height:4rem" placeholder="Official pages, news articles, a ruling, a permit decision."></textarea>
+      <label for="r-fix">How would you fix it? <small>(optional)</small></label>
+      <textarea id="r-fix" name="fix" maxlength="2000" style="min-height:4rem"></textarea>
+      <div class="row">
+        <div><label for="r-role">You are <small>(optional)</small></label>
+          <select id="r-role" name="role"><option value="">Prefer not to say</option><option>Building official or inspector</option><option>Architect or designer</option><option>Engineer</option><option>Builder or contractor</option><option>Owner or developer</option><option>Other</option></select></div>
+        <div><label for="r-mail">Email <small>(optional, only so we can ask you a question; never published)</small></label>
+          <input id="r-mail" name="email" type="email" maxlength="200" autocomplete="email"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div id="r-note" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn primary" type="submit" id="r-send"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-flag"/></svg>Send report</button>
+        <button class="btn ghost" type="button" id="r-copy">Copy as text</button>
+      </div>
+      <p class="fine">Please do not paste long passages of code text (copyright) or anyone's personal details.</p>
+    </form>
+  </section>
+
+  <section id="next">
+    <h2>What happens next</h2>
+    <ol class="steps">
+      <li><b>We read it.</b> Every report is read by a person.</li>
+      <li><b>We check the sources.</b> We look up the article and link the official text. If we cannot confirm it yet, it is logged as "reported", not as fact.</li>
+      <li><b>It goes on the site.</b> The bug gets a number, a severity and a proposed fix, and is added to <a href="index.html#issues">the list</a>.</li>
+    </ol>
+    <p class="fine">Comfortable with GitHub? You can also open an issue or edit the data directly. See the <a href="CONTRIBUTING.html">contributor guide</a>.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p>
+</footer>
+<script src="assets/art.js"></script>
+<script src="assets/report.js"></script>
+</body>
+</html>
