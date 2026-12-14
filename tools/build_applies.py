@@ -23,6 +23,10 @@ directory = {p['code']: p for p in load('data/codes-directory.json')['places']}
 muni = load('data/municipalities.json')
 status = {j['code']: j for j in load('tools/sources.json')['jurisdictions']}
 rulesets = load('data/rulesets.json')['rulesets']
+for _rs in rulesets:
+    _doc = load(_rs['file'])
+    _rs['articles'] = sorted({f"{r['source'].get('division', 'B')}:{r['source']['article']}" for r in _doc['rules'] if r.get('source', {}).get('article')},
+                             key=lambda a: (a[0], [int(x) for x in a[2:].strip('.').split('.') if x.isdigit()]))
 
 NUM = re.compile(r'(?<![\d.])(\d+(?:\.\d+)*\.?)')
 
@@ -38,27 +42,28 @@ def ref_numbers(ref):
 
 
 def changed_articles(code):
-    """Division B provision numbers this place changes, from our diff or amendment list. None = no comparison yet."""
+    """Provision numbers this place changes, as division:number (B:9.8.4.1.), from our diff or amendment list. None = no comparison yet."""
     st = (status.get(code) or {}).get('status', '')
     if st == 'done':
         d = load(f'data/diffs/{code}.json')
-        arts = {x['art'] for x in d['changed'] if x['div'] == 'B' and x.get('class') != 'editorial'}
-        arts |= {x['art'] for x in d['added'] + d['removed'] if x['div'] == 'B'}
+        arts = {f"{x['div']}:{x['art']}" for x in d['changed'] if x.get('class') != 'editorial'}
+        arts |= {f"{x['div']}:{x['art']}" for x in d['added'] + d['removed']}
         return sorted(arts, key=sortkey), 'article-level diff of the official texts'
     if st == 'done-amendments':
         d = load(f'data/amendments/{code}.json')
-        arts = {n for x in d['items'] if x.get('div', 'B') == 'B' for n in ref_numbers(x['ref'])}
+        arts = {f"{x.get('div', 'B')}:{n}" for x in d['items'] if x.get('div', 'B') in ('A', 'B', 'C') for n in ref_numbers(x['ref'])}
         return sorted(arts, key=sortkey), 'list of amendment instructions in the provincial regulation'
     return None, None
 
 
 def sortkey(a):
-    return [int(x) for x in a.strip('.').split('.') if x.isdigit()]
+    div, _, num = a.rpartition(':')
+    return (div, [int(x) for x in num.strip('.').split('.') if x.isdigit()])
 
 
 def touches(article, changed):
     """True if a changed provision (article, subsection, section or part) covers this article, or sits inside it."""
-    return any(article.startswith(c) or c.startswith(article) for c in changed)
+    return any(c.split(':')[0] == article.split(':')[0] and (article.startswith(c) or c.startswith(article)) for c in changed)
 
 
 def base_edition(code):

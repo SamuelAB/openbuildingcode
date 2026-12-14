@@ -129,11 +129,12 @@
     return r;
   }
 
-  // Which encoded articles a place changes. amendedArticles: Set of '9.8.4.1.' style strings.
+  // Which encoded articles a place changes. amendedArticles: Set of 'B:9.8.4.1.' strings (division:article),
+  // as listed in rulesets[].changed_articles of api/v1/applies/{place}.json.
   function isAmended(rule, amendedArticles) {
     if (!amendedArticles) return false;
-    const art = (rule.source || {}).article;
-    return !!art && amendedArticles.has(art);
+    const src = rule.source || {};
+    return !!src.article && amendedArticles.has(`${src.division || 'B'}:${src.article}`);
   }
 
   /* check({ place, rulesets: [{ id, code, based_on, url, version, valid_here, amended_articles, doc }], elements, engine })

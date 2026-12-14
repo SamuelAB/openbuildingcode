@@ -36,10 +36,10 @@ The report then reaches one decision for the whole design:
 
 ## What the first rule set shows
 
-The pilot rule set covers stairs, handrails, guards and bedroom escape windows from the National Building Code 2020 (Section 9.8 and Article 9.9.10.1.): 36 rules covering 16 articles.
+The pilot rule set is the [Clear Code](../code.html) rewrite of National Building Code 2020 Part 9 (houses and small buildings): which Part applies, occupant load, exits, corridors and doors, stairs, handrails, guards and bedroom escape windows. It has 45 rules covering 23 articles.
 
-- **17 of the 36 rules have a part a computer cannot decide yet**, and 13 of them can't be checked by a computer at all yet. Examples: "a handrail must be reachable for the whole length of the stair", or a minimum that "drops under beams and ducts in a secondary suite" without saying how the model should show it.
-- **The same rules are only valid as written in 7 of the 13 provinces and territories.** Ontario changes 11 of the 16 encoded articles, Quebec 5 and Alberta 2. British Columbia hasn't been compared yet. Newfoundland and Labrador builds on the 2025 edition and Nunavut on the 2015 edition. One national rule for a stair riser becomes several rules, and a checker has to know which one applies at each address.
+- **25 of the 45 rules have a part a computer cannot decide yet**, and 21 of them can't be checked by a computer at all yet. Examples: "a handrail must be reachable for the whole length of the stair", or a minimum that "drops under beams and ducts in a secondary suite" without saying how the model should show it.
+- **The same rules are only valid as written in 6 of the 13 provinces and territories.** Ontario changes 14 of the 23 encoded articles, Quebec 5, Alberta 4 and Saskatchewan 1. British Columbia hasn't been compared yet. Newfoundland and Labrador builds on the 2025 edition and Nunavut on the 2015 edition. One national rule for a stair riser becomes several rules, and a checker has to know which one applies at each address.
 
 ## "What applies here"
 
@@ -50,20 +50,20 @@ The place is a province or territory code (`ON`) or a town id from [the index](.
 - `ruleset_stack` and `ruleset_stack_label`: the code layers in order, for example `NBC2020+ON` (National Building Code 2020 as changed by Ontario) or `NBC2020+ON+TOR` (plus a Toronto standard).
 - `layers`: national, provincial or territorial, and local, with the edition in force, official links, and how many national articles the province changes.
 - `rulesets`: for each machine-readable rule set, `valid_here` is `yes`, `changed-here` (with the article numbers) or `unknown`, and `why`.
-- `changed_national_articles` (province files only): the Division B provision numbers the province changes. We publish numbers only, never code text.
+- `changed_national_articles` (province files only): the provision numbers the province changes, written as division and number (`B:9.8.4.1.`). We publish numbers only, never code text.
 
 The files are static and allow requests from any website.
 
 ## The report format
 
-The JSON Schema is at [schema/compliance-report.v1.json](../schema/compliance-report.v1.json). A complete example, a house in Saskatoon with one failing stair riser, is at [data/examples/compliance-report-example.json](../data/examples/compliance-report-example.json). In short:
+The JSON Schema is at [schema/compliance-report.v1.json](../schema/compliance-report.v1.json). A complete example, a house in Winnipeg with one failing stair riser, is at [data/examples/compliance-report-example.json](../data/examples/compliance-report-example.json). In short:
 
 ```json
 {
   "format": "open-compliance-report/1",
   "id": "sha256:…",
-  "place": { "id": "SK-saskatoon", "ruleset_stack": "NBC2020+SK" },
-  "rulesets": [{ "id": "clear-code/nbc2020-9.8", "valid_here": "yes", "digest": "sha256:…" }],
+  "place": { "id": "MB-winnipeg", "ruleset_stack": "NBC2020+MB" },
+  "rulesets": [{ "id": "clear-code/nbc2020-part9", "valid_here": "yes", "digest": "sha256:…" }],
   "elements": [{ "id": "2Hk$9xQ1v0wPZ3b6mT1aAq", "kind": "stair", "facts": { "rise": 208, "run": 255 } }],
   "results": [{
     "rule": "rise-private", "element": "2Hk$9xQ1v0wPZ3b6mT1aAq", "status": "fail",

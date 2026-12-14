@@ -65,7 +65,7 @@
     <label class="map-q-lbl" for="map-q">Where are you building?</label>
     <div class="map-search"><input id="map-q" type="search" placeholder="Type a province, city or town…" autocomplete="off"><ul id="map-hits" hidden></ul></div>
     <div id="map-info" aria-live="polite"></div>
-    <div class="map-chips" role="group" aria-label="Provinces and territories">${map.regions.map(r => `<button type="button" data-code="${r.code}" >${esc(r.name)}</button>`).join('')}</div>
+    <div class="map-chips" role="group" aria-label="Provinces and territories">${map.regions.map(r => `<button type="button" data-code="${r.code}" >${window.BCFlag ? BCFlag(r.code, 1) : ''}${esc(r.name)}</button>`).join('')}</div>
     <div class="map-legend" aria-hidden="true">
       <span><i class="sw y2025"></i>2025 code</span><span><i class="sw y2020"></i>2020 code</span><span><i class="sw y2015"></i>2015 code</span>
       ${Object.keys(RULES).filter(k => k !== 'local' && munis.some(m => m.rules === k)).map(k => `<span><i class="dot r-${k}"></i>${esc(RULES[k][0].toLowerCase())}</span>`).join('') || '<span><i class="dot r-own-code"></i>city with its own rules</span>'}
@@ -114,7 +114,7 @@
   function describe(code, m) {
     if (m) {
       const [label, text] = RULES[m.rules];
-      info.innerHTML = `<div class="box ${HOT.has(m.rules) ? 'key' : special(m) ? 'info' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
+      info.innerHTML = `<div class="box ${HOT.has(m.rules) ? 'key' : special(m) ? 'info' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${window.BCFlag ? BCFlag(m.prov, 1) : ''}${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
         <p>${esc(m.note || text)}</p>${m.approx ? '<p class="fine">Location on the map is approximate.</p>' : ''}${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
         <p class="fine">Where to read the code and who to ask are just below.</p></div>`;
     } else if (code) {

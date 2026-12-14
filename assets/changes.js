@@ -20,15 +20,30 @@
     if (intro) intro.textContent = l.intro || '';
     const box = document.querySelector(`#fix-${l.id}`);
     if (!box) continue;
+    const NAMES = { CA: 'Canada-wide', AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick', NL: 'Newfoundland and Labrador', NS: 'Nova Scotia', NT: 'Northwest Territories', NU: 'Nunavut', ON: 'Ontario', PE: 'Prince Edward Island', QC: 'Quebec', SK: 'Saskatchewan', YT: 'Yukon' };
+    const flagsFor = f => { // national fixes carry the Canadian flag; the others carry the flag of each place whose bugs they close
+      let codes = (f.level || 'national') === 'national' ? ['CA'] : [...new Set((f.closes || []).map(c => c.split('-')[0]).filter(c => c !== 'CA'))];
+      if (!codes.length) codes = ['CA'];
+      const fl = c => window.BCFlag ? BCFlag(c, 1) : '';
+      return codes.length === 1 ? fl(codes[0]) + esc(NAMES[codes[0]] || codes[0]) : codes.map(c => `<span title="${esc(NAMES[c] || c)}">${fl(c).replace('alt=""', `alt="${esc(NAMES[c] || c)}"`)}</span>`).join('');
+    };
     box.innerHTML = fixDoc.fixes.filter(f => (f.level || 'national') === l.id).map(f => `
     <article class="fixcard with-art" id="${f.id}">
       <div class="art-slot">${window.BCArt ? BCArt.svg(f.id) : ''}</div>
       <div>
+      <p class="where">${flagsFor(f)}</p>
       <h3>${++n}. ${esc(f.title)}</h3>
       <div class="pair">
         <div class="box key"><p class="lbl">The problem</p><p>${esc(f.problem)}</p></div>
         <div class="box fix"><p class="lbl">The fix</p><p>${esc(f.fix)}</p></div>
       </div>
+      ${f.safety ? `<div class="box safe ${esc(f.safety.level || '')}">
+        <p class="lbl">Safety check: does it cost lives?</p>
+        <p><b>${esc(f.safety.verdict)}</b></p>
+        <ul>${(f.safety.findings || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${f.safety.conditions && f.safety.conditions.length ? `<p class="lbl sub">Only with these safeguards</p><ul class="conds">${f.safety.conditions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${f.safety.sources && f.safety.sources.length ? `<p class="src">Sources: ${f.safety.sources.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>`).join(' · ')}</p>` : ''}
+      </div>` : ''}
       <p class="closes">Closes ${f.closes.filter(id => byId[id]).map(id => `<a href="index.html#${id}" title="${esc(byId[id].title)}">${id}</a>`).join('')}</p>
       </div>
     </article>`).join('');

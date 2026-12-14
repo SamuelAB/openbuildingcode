@@ -16,6 +16,7 @@
       <a href="index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>Bugs</a>
       <a href="diff.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-diff"/></svg>Code diffs</a>
       <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-fix"/></svg>What needs to change</a>
+      <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg>Clear Code</a>
       <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-method"/></svg>Method</a>
       <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
       <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-flag"/></svg>Report a bug</a>
@@ -23,40 +24,34 @@
   </div>
 </header>
 <main class="wrap">
-  <h1>Code diffs <span class="tag">beta</span></h1>
-  <p class="lede">How far each province's building code departs from the National Building Code, article by article. Generated automatically from the official PDFs: treat each item as a lead to verify against the official text.</p>
+  <h1>Code diffs</h1>
+  <p class="lede">How far each province's and territory's building code departs from the National Building Code. Start with the big picture, then pick a jurisdiction to go down to the Part and the article.</p>
   <div data-art="diff"></div>
-  <p class="fine"><a href="tools/README.html">How the diff works</a> · <a href="index.html#map">Who runs which code</a></p>
 
-  <section>
-    <div class="filters">
-      <label>Jurisdiction <select id="j"></select></label>
-      <label>Show <select id="k">
-        <option value="substantive">Substantive changes</option>
-        <option value="all">All changed articles</option>
-        <option value="added">Articles added</option>
-        <option value="removed">Articles removed</option>
-      </select></label>
-      <label>Part <select id="p"><option value="">All</option></select></label>
-      <input id="q" type="search" placeholder="Search titles…">
+  <section id="macro">
+    <h2>The big picture</h2>
+    <div class="models">
+      <div class="box"><p class="lbl">Own edition</p><p>Quebec, Alberta and British Columbia publish a full code of their own, rewritten from the national text. You cannot see their changes without comparing article by article, which is what we did.</p></div>
+      <div class="box"><p class="lbl">National code plus a list of changes</p><p>Ontario, the Prairies, the Maritimes and the North adopt the national text and list their changes in a regulation. Ontario's list is so long it touches 40% of the code.</p></div>
+      <div class="box"><p class="lbl">Older edition</p><p>Nunavut still builds to the 2015 national code. Newfoundland and Labrador has moved to the 2025 edition, ahead of everyone else.</p></div>
     </div>
+    <h3>Share of the national code each jurisdiction changes</h3>
+    <p class="muted" id="macro-note"></p>
+    <div id="bars" class="bars"></div>
+  </section>
+
+  <section id="pick">
+    <h2>Pick a jurisdiction</h2>
+    <div id="tiles" class="tiles" role="tablist" aria-label="Jurisdictions"></div>
+  </section>
+
+  <section id="micro">
+    <h2 id="micro-h"></h2>
     <p class="muted" id="src"></p>
-    <section id="stats" class="stats"></section>
-    <h2>By Part</h2>
-    <div class="table-wrap"><table id="parts"><thead><tr><th>Part</th><th>Changed</th><th>Substantive</th><th>Added</th><th>Removed</th></tr></thead><tbody></tbody></table></div>
-    <h2 id="list-h">Articles</h2>
-    <div id="list"></div>
+    <div id="stats" class="stats"></div>
+    <div id="detail"></div>
   </section>
-  <section>
-    <h2>Provinces that amend the national code by regulation</h2>
-    <p class="muted">These provinces adopt the National Building Code text and list their changes in a regulation. Fewer amendments means closer to the national code.</p>
-    <div class="table-wrap"><table id="amend"><thead><tr><th>Jurisdiction</th><th>Regulation</th><th>Amendments</th><th>Highlights</th></tr></thead><tbody></tbody></table></div>
-    <div id="amend-detail"></div>
-  </section>
-  <section>
-    <h2>Not yet diffed</h2>
-    <ul id="todo"></ul>
-  </section>
+  <p class="fine"><a href="tools/README.html">How the comparison works</a> · <a href="find.html">Find your code</a> · <a href="index.html#map">Who runs which code</a></p>
 </main>
 <footer class="wrap"><p>Snippets are short excerpts for comparison; read the full text at the official source. Not legal advice.</p></footer>
 <script src="assets/art.js"></script>
