@@ -1,0 +1,74 @@
+// The code tree: every layer of code and whether its documents are free to read. Data: data/access-tree.json.
+(async function () {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const [tree, jurDoc, muniDoc] = await Promise.all(['data/access-tree.json', 'data/jurisdictions.json', 'data/municipalities.json'].map(u => fetch(u).then(r => r.json()).catch(() => null)));
+  if (!tree || !jurDoc) { $('#tree-sum').textContent = 'The tree could not be loaded.'; return; }
+  const ST = tree.statuses, SYM = { free: '✓', strings: '!', paid: '$', missing: '?', unchecked: '…' };
+  const RANK = ['free', 'unchecked', 'strings', 'missing', 'paid'];
+  const worst = docs => docs.map(d => d.status).sort((a, b) => RANK.indexOf(b) - RANK.indexOf(a))[0] || 'free';
+  const ORDER = ['BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU'];
+  const jur = Object.fromEntries(jurDoc.jurisdictions.map(j => [j.code, j]));
+  const place = Object.fromEntries(tree.places.map(p => [p.code, p]));
+  const name = c => c === 'CA' ? 'Canada' : (jur[c] && jur[c].name) || place[c].name || c;
+  const kids = c => tree.places.filter(p => p.parent === c);
+  const munis = (muniDoc && muniDoc.places) || [];
+  const groups = c => tree.groups.filter(g => g.parent === c).map(g => ({ ...g, n: munis.filter(m => m.prov === c && m.rules === g.rules).length })).filter(g => g.n);
+  const direct = c => munis.filter(m => m.prov === c && m.rules === 'provincial').length;
+  const flag = c => window.BCFlag ? BCFlag(c, 1) : '';
+  const badge = s => `<span class="st st-${s}"><i aria-hidden="true">${SYM[s]}</i>${esc(ST[s].label)}</span>`;
+
+  // ---- summary and legend
+  const all = [...tree.places.flatMap(p => p.docs), ...tree.standards.docs, ...tree.groups];
+  const own = ORDER.filter(c => worst([...place[c].docs, ...kids(c).flatMap(k => k.docs)]) !== 'free' || groups(c).length);
+  $('#tree-sum').innerHTML = `<p class="big"><b>0 of 13</b> provinces and territories have a building code you can read in full for free.</p>
+    <p>Every one of them inherits standards that are sold, not published. ${own.length} also have a document of their own, or of one of their cities, that is restricted, missing or not yet checked: ${own.map(c => `<a href="#t-${c}">${esc(name(c))}</a>`).join(', ')}.</p>`;
+  $('#tree-legend').innerHTML = Object.keys(ST).map(s => `<span class="lg">${badge(s)}<small>${esc(ST[s].plain)}</small></span>`).join('');
+
+  // ---- the diagram
+  const W = 1200, X = i => 168 + i * 82, BUS = 138, PAY = 116, FY = 176;
+  const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
+  const lines = (t, x, y, n, cls) => `<text class="${cls || ''}" x="${x}" y="${y}">${wrap(t, n).map((l, i) => `<tspan x="${x}" dy="${i ? 11.5 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+  const pill = (x, y, s, short) => { const t = short || { free: 'free', strings: 'with strings', paid: 'paid', missing: 'not found', unchecked: 'not checked' }[s], w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
+  let s = `<svg viewBox="0 0 ${W} 440" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
+  // trunk and paywall lines first, so nodes sit on top
+  s += `<path class="ln draw" d="M430 86V${BUS}M${X(0)} ${BUS}H${X(12)}${ORDER.map((c, i) => `M${X(i)} ${BUS}V${FY - 14}`).join('')}"/>`;
+  s += `<path class="ln" d="M590 52H800"/><text class="cap" x="695" y="45">make mandatory</text>`;
+  s += `<path class="pay" d="M965 86V${PAY}M${X(12) + 20} ${PAY}H${X(0) + 20}${ORDER.map((c, i) => `M${X(i) + 20} ${PAY}V${FY - 19}`).join('')}"/>`;
+  s += `<text class="pay-t" x="975" y="${PAY - 12}">the paywall is inherited</text>`;
+  // root and standards
+  s += `<g class="nd"><rect class="bx st-free" x="270" y="18" width="320" height="68" rx="10"/><image href="assets/flags/ca.png" x="284" y="30" width="40" height="20"/><text class="h" x="334" y="46">Canada</text><text class="sm" x="284" y="68">National building, fire, plumbing and energy codes</text>${pill(540, 40, 'free')}</g>`;
+  s += `<g class="nd"><rect class="bx st-paid" x="800" y="18" width="330" height="68" rx="10"/><text class="h" x="816" y="46">Mandatory standards</text><text class="sm" x="816" y="68">Wiring, sprinklers, fire alarms, materials, testing</text>${pill(1085, 40, 'paid')}</g>`;
+  ORDER.forEach((c, i) => {
+    const x = X(i), p = place[c], w = worst(p.docs), ks = kids(c), gs = groups(c);
+    s += `<a href="#t-${c}" class="nd pv"><rect class="ring st-${w}" x="${x - 25}" y="${FY - 14}" width="50" height="28" rx="5"/><image href="assets/flags/${c.toLowerCase()}.png" x="${x - 21}" y="${FY - 10.5}" width="42" height="21" preserveAspectRatio="xMidYMid slice"/>
+      <circle class="dollar" cx="${x + 20}" cy="${FY - 19}" r="7"/><text class="dollar-t" x="${x + 20}" y="${FY - 15.5}">$</text>
+      ${lines(name(c), x, FY + 30, 13, 'nm')}${pill(x, FY + 30 + wrap(name(c), 13).length * 11.5 + 4, w)}</a>`;
+    let y = FY + 30 + wrap(name(c), 13).length * 11.5 + 12;
+    [...ks.map(k => ({ t: k.name, st: worst(k.docs) })), ...gs.map(g => ({ t: `${g.n} local by-laws`, st: g.status }))].forEach((k, n) => {
+      const ky = 306 + n * 66;
+      s += `<path class="ln thin" d="M${x} ${y}V${ky - 8}"/><a href="#t-${c}" class="nd"><circle class="city st-${k.st}" cx="${x}" cy="${ky}" r="7"/>${lines(k.t, x, ky + 20, 14, 'nm sm2')}${pill(x, ky + 20 + wrap(k.t, 14).length * 11.5 + 2, k.st)}</a>`;
+      y = ky + 20 + wrap(k.t, 14).length * 11.5 + 10;
+    });
+  });
+  s += `<text class="lvl" x="8" y="48">National</text><text class="lvl" x="8" y="${FY - 2}"><tspan x="8">Provinces and</tspan><tspan x="8" dy="12">territories</tspan></text><text class="lvl" x="8" y="304"><tspan x="8">Cities and</tspan><tspan x="8" dy="12">regions</tspan></text></svg>`;
+  $('#tree-svg').innerHTML = s;
+
+  // ---- the cards
+  const bug = d => d.bug ? ` <a class="pill" href="index.html#${d.bug}">${d.bug}</a>` : '';
+  const row = d => `<li class="doc st-${d.status}"><i class="sym" aria-hidden="true">${SYM[d.status]}</i><div><b>${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name)}</b> ${badge(d.status)}${bug(d)}${d.why ? `<br><small>${esc(d.why)}</small>` : ''}</div></li>`;
+  const inherited = `<li class="doc st-paid inh"><i class="sym" aria-hidden="true">$</i><div><b><a href="#t-standards">Mandatory standards</a></b> ${badge('paid')}<br><small>Inherited from the national codes.</small></div></li>`;
+  $('#tree-top').innerHTML = `<article class="tcard st-free" id="t-CA"><h3><span class="flagged">${flag('CA')}Canada</span></h3><p class="muted">The national codes are models. They become law when a province or territory adopts them.</p><ul class="docs">${place.CA.docs.map(row).join('')}</ul></article>
+    <article class="tcard st-paid" id="t-standards"><h3>${esc(tree.standards.name)}</h3><p class="muted">${esc(tree.standards.plain)}</p><ul class="docs">${tree.standards.docs.map(row).join('')}</ul></article>`;
+  $('#tree-cards').innerHTML = ORDER.map(c => {
+    const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
+    const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
+      ...gs.map(g => `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: g.status })}</ul></li>`),
+      ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
+    return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>
+      ${j.nbc ? `<p class="muted">Building code in force: ${esc(j.nbc)}</p>` : ''}<ul class="docs">${p.docs.map(row).join('')}${inherited}</ul>
+      ${sub.length ? `<p class="lbl">Cities and regions</p><ul class="branch">${sub.join('')}</ul>` : ''}
+      <p class="more"><a href="find.html#${c}">How to find and read this code</a></p></article>`;
+  }).join('');
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+})();
