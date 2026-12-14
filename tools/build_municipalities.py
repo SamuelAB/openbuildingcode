@@ -34,7 +34,8 @@ def dist(a, b):
 MERGED = {'ON': {'Etobicoke','North York','Scarborough','East York','York','Willowdale','Concord','Bells Corners','Nepean','Kanata','Gloucester','Orléans','Stoney Creek','Ancaster','Dundas','Hespeler','Preston'},
           'NS': {'Dartmouth','Cole Harbour','Bedford','Sackville','Lower Sackville'},
           'BC': {'Ladner','West End','Tsawwassen','Steveston'},
-          'QC': {'Sainte-Foy','Charlesbourg','Beauport','Saint-Hubert','Greenfield Park','Chomedey','Montréal-Nord','Lachine','LaSalle','Verdun','Anjou','Pierrefonds','Saint Romuald','Jonquière','Chicoutimi','Hull','Aylmer','Cap-Rouge','Vimont','Duvernay','Fabreville','Sainte-Rose','Auteuil'}}
+          'QC': {'Sainte-Foy','Charlesbourg','Beauport','Saint-Hubert','Greenfield Park','Chomedey','Montréal-Nord','Lachine','LaSalle','Verdun','Anjou','Pierrefonds','Saint Romuald','Jonquière','Chicoutimi','Hull','Aylmer','Cap-Rouge','Vimont','Duvernay','Fabreville','Sainte-Rose','Auteuil'},
+          'NL': {'Goulds','Manuels','Topsail','Southlands','Karwood Estates','Donovans','Newton','Evergreen Village','Clovelly Trails','Seal Cove','Chamberlains','Clarenville-Shoal Harbour'}}
 def name_dropped(name, prov): return name in MERGED.get(prov, ())
 def radius(t):  # km around a town of 5,000+ inside which unlisted places are taken as its neighbourhoods
     pop = int(t['population'] or 0)
