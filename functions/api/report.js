@@ -3,12 +3,13 @@
 // POST /api/report  -> files the report as an issue in the (private) GitHub repository.
 // Stays switched off until a GITHUB_TOKEN secret is set on the Pages project
 // (fine-grained token, this repository only, permission "Issues: read and write").
+// CAPTCHA: when TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set, every report must pass Cloudflare Turnstile.
 const REPO = 'SamuelAB/building-code-canada';
 const LIMITS = { jurisdiction: 60, municipality: 100, article: 200, what: 4000, evidence: 2000, fix: 2000, role: 60, email: 200 };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 export function onRequestGet({ env }) {
-  return json({ enabled: Boolean(env.GITHUB_TOKEN) });
+  return json({ enabled: Boolean(env.GITHUB_TOKEN), sitekey: (env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY) || null });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -21,6 +22,13 @@ export async function onRequestPost({ request, env }) {
   try { d = await request.json(); } catch (e) { return json({ error: 'bad-json' }, 400); }
   if (!d || typeof d !== 'object') return json({ error: 'bad-json' }, 400);
   if (d.website) return json({ ok: true }); // hidden field: only bots fill it in
+  if (env.TURNSTILE_SECRET) {
+    const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(d['cf-turnstile-response'] || '').slice(0, 2048) });
+    const ip = request.headers.get('cf-connecting-ip');
+    if (ip) form.set('remoteip', ip);
+    const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then(r => r.json()).catch(() => null);
+    if (!v || !v.success) return json({ error: 'captcha' }, 403);
+  }
   const f = {};
   // The zero-width space after @ stops visitor text from notifying GitHub users.
   for (const [k, max] of Object.entries(LIMITS)) f[k] = String(d[k] ?? '').trim().slice(0, max).replace(/@/g, '@\u200b');
