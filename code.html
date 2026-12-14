@@ -33,8 +33,8 @@
       <p class="lede">The National Building Code, rewritten to be shorter and clearer, and published as data a computer can check. We start with Part 9 stairs, handrails, guards and bedroom escape windows.</p>
       <p>Every rule is one or two plain sentences, cites the exact NBC 2020 article it comes from, and is tagged with the facts it depends on. Where the original is unclear, we log a bug instead of guessing.</p>
       <div class="actions">
-        <a class="btn primary" href="#check">Check a stair</a>
-        <a class="btn ghost" href="#rules">Read the rules</a>
+        <a class="btn primary" href="#rules">Show only my rules</a>
+        <a class="btn ghost" href="#check">Check a stair</a>
       </div>
     </div>
     <svg class="scene stairfig" viewBox="0 0 640 360" role="img" aria-labelledby="stT">
@@ -63,12 +63,35 @@
   <div class="squeeze" id="squeeze" aria-hidden="true"><div class="bar orig"><span>NBC 2020 text</span></div><div class="bar clear"><span>Clear Code</span></div></div>
 
   <ul class="toc">
+    <li><a href="#rules">Only the rules for my project</a></li>
     <li><a href="#check">Check a stair</a></li>
-    <li><a href="#rules">The rules</a></li>
     <li><a href="#format">How the data works</a></li>
     <li><a href="#bugs">Bugs found while rewriting</a></li>
     <li><a href="#licence">Copyright and limits</a></li>
   </ul>
+
+  <section id="rules">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>The rules for your project</h2>
+    <div class="quiz" id="quiz">
+      <p class="lede">Answer three questions and we hide every rule that cannot apply to your project.</p>
+      <fieldset><legend>What are you building?</legend><div class="opts" data-q="type">
+        <button type="button" data-v="house">House</button>
+        <button type="button" data-v="suite">House with a basement or secondary suite</button>
+        <button type="button" data-v="apartment">Apartment or condo building</button>
+        <button type="button" data-v="other">Office, shop or school</button>
+        <button type="button" data-v="industrial">Factory or warehouse</button>
+        <button type="button" data-v="" aria-pressed="true">Show everything</button></div></fieldset>
+      <fieldset><legend>Which parts are you working on?</legend><div class="opts multi" data-q="parts">
+        <button type="button" data-v="stairs" aria-pressed="true">Stairs and handrails</button>
+        <button type="button" data-v="guards" aria-pressed="true">Guards, decks and balconies</button>
+        <button type="button" data-v="escape" aria-pressed="true">Bedroom windows</button></div></fieldset>
+      <fieldset><legend>Will the building have sprinklers?</legend><div class="opts" data-q="spr">
+        <button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button><button type="button" data-v="" aria-pressed="true">Not sure</button></div></fieldset>
+      <p class="quiz-out" id="quiz-out" aria-live="polite"></p>
+    </div>
+    <div class="filters"><label>Search <input id="rq" type="search" placeholder="guard, 860, bedroom…"></label></div>
+    <div id="rule-list"></div>
+  </section>
 
   <section id="check">
     <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 4l2 2 4-4" fill="none" stroke="var(--good)" stroke-width="2" stroke-linecap="round"/></svg>Check a stair</h2>
@@ -76,12 +99,6 @@
     <div class="presets" id="presets"></div>
     <form id="facts" class="factform" onsubmit="return false"></form>
     <div id="results" class="results" aria-live="polite"></div>
-  </section>
-
-  <section id="rules">
-    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>The rules</h2>
-    <div class="filters"><label>Search <input id="rq" type="search" placeholder="guard, 860, bedroom…"></label></div>
-    <div id="rule-list"></div>
   </section>
 
   <section id="format">

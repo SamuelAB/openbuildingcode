@@ -40,7 +40,7 @@
     if (c.any) return or3(c.any.map(x => cond(x, f)));
     if (c.all) return and3(c.all.map(x => cond(x, f)));
     const v = f[c.fact];
-    if ('present' in c) return (v != null) === c.present;
+    if ('present' in c) return f.__plan ? null : (v != null) === c.present;  // a plan has no measurements yet
     if (v == null) return null;
     if ('is' in c) return Array.isArray(c.is) ? c.is.includes(v) : v === c.is;
     if ('gt' in c) return v > c.gt;
@@ -134,10 +134,48 @@
     const s = q.min != null && q.max != null ? `${b(q.min)} ≤ ${name} ≤ ${b(q.max)}` : q.min != null ? `${name} ≥ ${b(q.min)}` : `${name} ≤ ${b(q.max)}`;
     return `<span class="chip">${esc(s)}</span>`;
   };
+  // questionnaire: turns three answers into facts, then hides rules whose conditions are false
+  const quiz = {type: '', parts: new Set(['stairs', 'guards', 'escape']), spr: ''};
+  const PARTGROUPS = {stairs: ['width', 'shape', 'steps', 'handrails'], guards: ['guards'], escape: ['escape']};
+  function quizFacts() {
+    const f = {__plan: true};
+    const t = quiz.type;
+    if (t === 'house' || t === 'suite') Object.assign(f, {occupancy: 'residential', serves_one_home: true, service_only: false});
+    if (t === 'apartment') Object.assign(f, {occupancy: 'residential'});
+    if (t === 'other') Object.assign(f, {occupancy: 'other', serves_one_home: false, within_home: false});
+    if (t === 'industrial') Object.assign(f, {occupancy: 'industrial', serves_one_home: false, within_home: false});
+    f.stair = quiz.parts.has('stairs');
+    f.bedroom = quiz.parts.has('escape');
+    if (quiz.spr) f.sprinklered = quiz.spr === 'yes';
+    return derive(f);
+  }
+  const visible = (r, f) => {
+    const groups = [...quiz.parts].flatMap(p => PARTGROUPS[p]);
+    if (!groups.includes(r.group)) return false;
+    if (applies(r, f) === false) return false;
+    return !(r.overridden_by || []).some(id => applies(byId[id], f) === true);
+  };
+  document.querySelectorAll('#quiz .opts').forEach(box => box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = box.dataset.q;
+    if (box.classList.contains('multi')) {
+      quiz[k].has(b.dataset.v) ? quiz[k].delete(b.dataset.v) : quiz[k].add(b.dataset.v);
+      b.setAttribute('aria-pressed', quiz[k].has(b.dataset.v));
+    } else {
+      quiz[k] = b.dataset.v;
+      box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }
+    renderRules();
+  }));
   function renderRules() {
     const q = $('#rq').value.toLowerCase();
+    const qf = quizFacts();
+    const shown = rules.filter(r => visible(r, qf));
+    const words = shown.reduce((n, r) => n + r.plain.split(/\s+/).length, 0);
+    $('#quiz-out').innerHTML = `<b>${shown.length} of ${rules.length} rules</b> apply to you: about <b>${fmt(words)} words</b> to read. The national code makes you read all ${fmt(st.original_words)} words of these articles to find them.` +
+      (quiz.type === 'suite' ? ' Your house has a suite, so watch bug <a href="index.html#CA-023">CA-023</a>: one handrail exemption covers houses without a suite only.' : '');
     $('#rule-list').innerHTML = doc.groups.map(g => {
-      const rs = rules.filter(r => r.group === g.id && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+      const rs = shown.filter(r => r.group === g.id && (!q || JSON.stringify(r).toLowerCase().includes(q)));
       if (!rs.length) return '';
       return `<h3>${esc(g.title)}</h3>` + rs.map(r => `<article class="rule" id="r-${r.id}">
         <h4>${esc(r.title)}</h4><p>${esc(r.plain)}</p>
