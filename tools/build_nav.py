@@ -16,11 +16,14 @@ MENU = [
         ('tree.html', 'i-tree', 'Code tree'),
     ]),
     ('Check a design', 'i-g-check', [
+        ('project.html', 'i-zone', 'Start a project'),
         ('check.html', 'i-permit', 'Check a house'),
         ('models.html', 'i-cube', '3D models'),
         ('code.html', 'i-check', 'Rules for your project'),
         ('prove.html', 'i-prove', 'Prove it'),
         ('walk.html', 'i-walk', 'Walk-through'),
+        ('fire.html', 'i-prove', 'Fire checks'),
+        ('moisture.html', 'i-prove', 'Moisture in walls'),
         ('escape.html', 'i-escape', 'Escape calculator'),
         ('openbep.html', 'i-param', 'What a model must say'),
     ]),
@@ -38,9 +41,11 @@ MENU = [
         ('lobbying.html', 'i-lobby', 'Who lobbies'),
     ]),
     ('About', 'i-g-about', [
+        ('mission.html', 'i-mission', "Where we're going"),
         ('about.html', 'i-about', 'About this site'),
         ('docs/AUDIT-FRAMEWORK.html', 'i-method', 'Method'),
         ('docs/ROADMAP.html', 'i-roadmap', 'Roadmap'),
+        ('docs/VALIDATION-SOFTWARE.html', 'i-cube', 'Our validation software'),
     ]),
 ]
 CTA = ('report.html', 'i-flag', 'Report a bug')

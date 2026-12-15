@@ -445,7 +445,9 @@
     // Project parameters (OpenBEP names, OB_...): facts about the whole project that a model can carry on its
     // building, site or project, in any property set. See docs/COMPLIANCE-REPORT.md for the list.
     const projIds = [bid, ...M.all('IFCSITE').map(e => e.id), ...M.all('IFCPROJECT').map(e => e.id)].filter(x => x !== undefined && x !== null);
-    const pp = nm => { for (const id of projIds) { const P = props(id); for (const k in P) if (k.split('.').pop() === nm && P[k].v !== '' && P[k].v !== null && P[k].v !== undefined) return { v: P[k].v, key: k }; } };
+    const pp1 = nm => { for (const id of projIds) { const P = props(id); for (const k in P) if (k.split('.').pop() === nm && P[k].v !== '' && P[k].v !== null && P[k].v !== undefined) return { v: P[k].v, key: k }; } };
+    const ALIAS = { OB_BuildingArea_m2: ['OB_BuildingArea', 'OB_BuildingArea_m2'], OB_SiteAddress: ['Project Address', 'OB_SiteAddress', 'OB_ProjectAddress'] }; // names in the OpenBEP register first, older proposals after
+    const pp = nm => { for (const n of ALIAS[nm] || [nm]) { const r = pp1(n); if (r) return r; } };
     const yes = v => v === true || v === 1 || /^(true|yes|oui|1|\.t\.)$/i.test(String(v).trim());
     const ppMO = pp('OB_MajorOccupancy');
     const ppG = ppMO && (/\b([A-F][1-4]?)\b/.exec(String(ppMO.v).replace(/group|groupe/i, '').trim().toUpperCase()) || /resid/i.test(ppMO.v) && [0, 'C'] || [])[1];

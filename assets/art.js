@@ -366,6 +366,234 @@
     Array.from({ length: 62 }, (_, i) => C(22 + (i % 13) * 9.7, 28 + Math.floor(i / 13) * 12, 3.4, i < 52 ? 'bs' : 'gf')).join('') +
     T(80, 98, '52 post no by-law online', 'tb')];
 
+  // ---- drafting errors found while rewriting the code (houses, large buildings, structure)
+  // a value printed large; shrinks to fit its box
+  const val = (x, y, v, c) => `<text x="${x}" y="${y}" text-anchor="middle" class="${c}" style="font:700 ${v.length > 8 ? 9.5 : v.length > 5 ? 12 : 15}px var(--f-display)">${v}</text>`;
+  // two answers for one case
+  const both = (subject, a, la, b, lb, verdict, mid = 'both apply') => T(80, 14, subject, 'tm sm') +
+    R(10, 22, 64, 42, 'as', 3) + val(42, 44, a, 'ta') + T(42, 57, la, 'tm sm') + R(86, 22, 64, 42, 'ws', 3) + val(118, 44, b, 'tw2') + T(118, 57, lb, 'tm sm') +
+    G('blink', T(80, 48, '?', 'tb big')) + T(80, 80, mid, 'tm') + T(80, 100, verdict, 'tb');
+  // a rule that sends the reader to another rule which does not answer
+  const xref = (from, to, about, verdict) => T(39, 15, from, 'tm sm') + doc(16, 20, '', 46, 46) + T(121, 15, to, 'tm sm') + doc(98, 20, '', 46, 46, 'ws') +
+    G('move', P('M66 43H92M87 39l5 4l-5 4', 'b'), { x: 3 }) + G('pop', cross(121, 43), { t: 5 }) + T(80, 82, about, 'tm sm') + T(80, 100, verdict, 'tb');
+  // a word the code uses but never defines, and two readings of it
+  const undef = (term, a, b, verdict) => R(14, 16, 132, 22, 'ws', 3) + T(80, 30, term, term.length > 26 ? 'sm' : '') + P('M56 38L42 52M104 38L118 52', 'm dash') +
+    tag(42, 60, a, 'af') + tag(118, 60, b, 'mf') + G('blink', T(80, 65, '?', 'tb big')) + T(80, 100, verdict, 'tb');
+  // a table with rows that are missing
+  const gapTable = (head, rows, verdict) => T(80, 14, head, 'tm sm') + rows.map(([label, ok], i) => { const y = 22 + i * 15;
+    return (ok ? R(12, y, 136, 15, 'f', 0) : G('pulse', R(12, y, 136, 15, 'bs', 0), { d: i * .2 })) + T(18, y + 10, label, 'sm', 'start') + (ok ? check(139, y + 7.5, 4.5) : T(139, y + 11, '?', 'tb')); }).join('') + T(80, 100, verdict, 'tb');
+  const toilet = (x, y, c = 'f') => R(x, y, 4, 12, c, 1) + P(`M${x + 4} ${y + 7}h9a1.5 1.5 0 0 1 0 3c-1 2.5-3 3.5-5 3.5v3h-4z`, c);
+
+  S['CA-031'] = ['A storm door for a sliding door must leak at least 5 cubic metres of air, so a door that seals too well fails the rule.',
+    T(80, 16, 'air leaking through a storm door', 'tm sm') + T(42, 40, 'too tight', 'tb sm') + T(85, 40, 'allowed', 'tg sm') + T(123, 40, 'too leaky', 'tb sm') +
+    G('pulse', R(20, 46, 45, 10, 'bs', 0)) + R(65, 46, 40, 10, 'gs', 0) + R(105, 46, 35, 10, 'bs', 0) + T(65, 68, '5') + T(105, 68, '8.35') + T(85, 80, 'm³ per hour per metre', 'tm sm') +
+    T(80, 100, 'a better seal fails the rule', 'tb')];
+
+  S['CA-032'] = ['One value in the energy points table reads 12.11 where its neighbour reads 12.1 and every other row matches.',
+    R(30, 14, 100, 68, 'f', 2) + L(30, 28, 130, 28, 'm') + L(80, 14, 80, 82, 'm') + T(55, 24, 'zone 7B', 'tm sm') + T(105, 24, 'zone 8', 'tm sm') +
+    [['6.1', '6.1'], ['12.1', '12.11'], ['18.0', '18.0'], ['22.7', '22.7']].map(([a, b], i) => T(55, 40 + i * 13, a) + (i === 1 ? G('pulse', R(84, 43, 42, 13, 'bs', 2)) + T(105, 53, b, 'tb') : T(105, 40 + i * 13, b))).join('') +
+    T(80, 100, 'a typing error, printed as a rule', 'tb')];
+
+  S['CA-033'] = ['The roof slope table sends gravel roofs to an exception written for metal roofing.',
+    xref('gravel roof slope', 'Sentence (3)', 'it is about profiled metal roofing', 'note points to the wrong rule')];
+
+  S['CA-034'] = ['Nail and staple lengths are given for thin floor underlay but not for the thickest ones the code requires.',
+    gapTable('fastener length, by underlay thickness', [['6 mm underlay', true], ['7.9 mm underlay', true], ['9.5 mm underlay', false], ['11 mm underlay, under tile', false]], 'no length for thick underlay')];
+
+  S['CA-035'] = ['The handrail load is waived for a single home but not for the same house with a secondary suite.',
+    T(80, 14, 'handrail load: waived?', 'tm') + ground(80, 14, 146) + house(22, 80, 36) + check(62, 40) + T(40, 92, 'one home', 'tm sm') +
+    house(92, 80, 36) + R(96, 66, 6, 14, 'as', 0) + G('pop', cross(132, 40), { t: 5 }) + T(110, 92, 'house with a suite', 'tm sm') + T(80, 104, 'same stair, same handrail', 'tb sm')];
+
+  S['CA-301'] = ['Home-type care is a class of building, but the large-building tables list only the other three care classes.',
+    gapTable('care buildings in the large-building tables', [['Division 1: detention', true], ['Division 2: treatment', true], ['Division 3: care', true], ['Division 4: home-type care', false]], 'home-type care is not listed')];
+
+  S['CA-302'] = ['Walk-in coolers are allowed where wood construction is "required", and no rule ever requires it.',
+    R(14, 30, 40, 40, 'as', 2) + T(34, 48, 'walk-in', 'sm') + T(34, 57, 'cooler', 'sm') + arrow(56, 50, 73, 50, 'm') + R(76, 26, 74, 26, 'ws', 3) + T(113, 37, 'allowed where wood', 'sm') + T(113, 46, 'is "required"', 'sm tb') +
+    G('pop', cross(113, 66), { t: 5 }) + T(80, 86, 'the code only permits wood, never requires it', 'tm sm') + T(80, 100, 'the permission never applies', 'tb')];
+
+  S['CA-303'] = ['A cable rule opens with an exception that, when you follow it, exempts cables from a different Sentence.',
+    xref('Sentence (3)', 'Sentence (4)', 'it exempts cables from Sentence (2) only', 'the exception does not match')];
+
+  S['CA-304'] = ['The same glass-mat gypsum board is accepted over one kind of insulation and left out for the other.',
+    T(80, 14, 'same glass-mat gypsum board', 'tm') + R(24, 26, 20, 44, 'as', 0) + R(44, 26, 6, 44, 'f', 0) + check(62, 48) + T(42, 82, 'combustible insulation', 'tm sm') +
+    R(98, 26, 20, 44, 'ws', 0) + R(118, 26, 6, 44, 'f', 0) + G('pop', cross(136, 48), { t: 5 }) + T(118, 82, 'foamed plastic', 'tm sm') + T(80, 100, 'accepted here, left out there', 'tb')];
+
+  S['CA-305'] = ['Two Sentences about outlet boxes allow the same thing, so the purpose of the second is unclear.',
+    R(12, 16, 136, 22, 'f', 3) + T(20, 30, '(1)  any outlet box, with a firestop', 'sm', 'start') + T(80, 53, '=', 'big tb') +
+    R(12, 58, 136, 22, 'ws', 3) + T(20, 72, '(2)  a combustible box, with a firestop', 'sm', 'start') + T(80, 100, 'what does (2) add?', 'tb')];
+
+  S['CA-306'] = ['A 1.5 hour door in a firewall must stay cool for 30 minutes, the same door at an exit for 1 hour, and the table gives no reason.',
+    both('1.5 hour fire door: how long it must stay cool', '30 min', 'in a firewall', '1 hour', 'at an exit', 'the table does not say why', 'same door rating')];
+
+  S['CA-307'] = ['A nailing rule opens with "except as permitted by" two provisions that do not limit it.',
+    xref('wood nailing rule', 'its two exceptions', 'they grant other allowances', 'the exception limits nothing')];
+
+  S['CA-308'] = ['A balcony may stand in for smoke-tight doors if it is "sized" for the people in the home, but no size is given.',
+    R(18, 22, 46, 66, 'f', 0) + L(64, 62, 112, 62, 's') + P('M112 62v-14M64 48h48', 's') + person(80, 44) + person(98, 44) + ground(88) +
+    L(64, 72, 112, 72, 'b') + L(64, 68, 64, 76, 'b') + L(112, 68, 112, 76, 'b') + G('blink', T(88, 84, '? m² each', 'tb')) + T(41, 58, 'home', 'tm sm') + T(80, 102, 'no area per person given', 'tb')];
+
+  S['CA-309'] = ['The upper portion of a 4 hour firewall may drop to 2 hours, but nothing says where the upper portion starts.',
+    ground(90) + R(18, 34, 52, 56, 'f', 0) + L(18, 62, 70, 62, 'm') + R(90, 22, 52, 68, 'f', 0) + L(90, 45, 142, 45, 'm') + L(90, 68, 142, 68, 'm') + R(76, 14, 8, 76, 'bs', 0) +
+    G('blink', L(62, 50, 98, 50, 'b dash')) + T(116, 37, '2 hours', 'sm') + T(116, 82, '4 hours', 'sm') + G('blink', T(44, 54, '?', 'tb big')) + T(80, 103, 'where does the upper part start?', 'tb')];
+
+  S['CA-310'] = ['Fire blocks in a wall are waived when the cavity is filled with insulation, with no limit on whether that insulation burns.',
+    T(80, 14, 'fire blocks not needed if the wall is…', 'tm sm') + R(30, 22, 10, 58, 'f', 0) + R(104, 22, 10, 58, 'f', 0) + R(40, 22, 64, 58, 'ws', 0) + T(72, 48, 'filled with') + T(72, 59, 'insulation') +
+    G('pulse', flame(134, 60)) + T(134, 78, 'any kind', 'tb sm') + T(80, 100, 'even insulation that burns?', 'tb')];
+
+  S['CA-311'] = ['Finish limits apply to "occupancies in the corridor", which could mean uses inside it or rooms that open onto it.',
+    R(10, 46, 140, 24, 'f', 0) + T(34, 61, 'corridor', 'tm sm') + [22, 64, 106].map(x => R(x, 20, 32, 26, 'f', 0) + L(x + 11, 46, x + 21, 46, 'ml')).join('') + G('blink', T(80, 38, 'rooms?', 'tb sm')) +
+    R(84, 52, 8, 8, 'as', 1) + R(96, 52, 8, 8, 'as', 1) + R(108, 52, 8, 8, 'as', 1) + G('blink', T(132, 61, 'seats?', 'tb sm'), { d: 1.2 }) + T(80, 86, '"occupancies in the corridor"', 'tm') + T(80, 101, 'inside it, or opening onto it?', 'tb')];
+
+  S['CA-312'] = ['For openings in a garage wall the list reads sprinklers, or a projection, or a recess, so sprinklers alone seem enough.',
+    T(80, 13, 'openings in the garage wall need', 'tm sm') + tag(80, 26, '(a) sprinklers', 'af') + G('blink', T(80, 44, 'and?', 'tb')) + tag(44, 60, '(b) projection', 'mf') + T(86, 63, 'or', 'tm sm') + tag(120, 60, '(c) recess', 'mf') +
+    T(80, 82, 'the list has no "and" after (a)', 'tm sm') + T(80, 100, 'are sprinklers alone enough?', 'tb')];
+
+  S['CA-313'] = ['Every sprinklered-building rule allows an exception under a Sentence that, in fact, adds sprinklers.',
+    xref('"sprinklered, except…"', '3.2.2.18.(2)', 'it requires more sprinklers, not fewer', 'the exception permits nothing')];
+
+  S['CA-314'] = ['The 10% limit for a small occupancy is measured against "the storey it is on", which fails when it is on several.',
+    ground(88, 20, 140) + R(34, 22, 76, 66, 'f', 0) + L(34, 44, 110, 44, 'm') + L(34, 66, 110, 66, 'm') + R(34, 44, 22, 22, 'ws', 0) + R(34, 66, 32, 22, 'ws', 0) +
+    P('M116 46c5 0 5 20 10 20c-5 0-5 20-10 20', 'b') + G('blink', T(140, 62, '10%', 'tb')) + T(140, 72, 'of?', 'tb') + T(80, 102, '10% of which storey?', 'tb')];
+
+  S['CA-315'] = ['A building with a locked-door zone is sent to "the appropriate" size rules, without saying which of 73 Articles that is.',
+    R(14, 30, 40, 52, 'f', 0) + L(14, 56, 54, 56, 'm') + lock(34, 44, 'b') + arrow(58, 56, 76, 56, 'm') + T(108, 22, '73 size rules', 'tm sm') + tiles(78, 28, 3, 3, []) + G('blink', T(151, 54, '?', 'tb big')) +
+    T(80, 100, 'which one is "appropriate"?', 'tb')];
+
+  S['CA-316'] = ['Two area limits for a one-storey hall: only the first line says "with no basement", so both lines fit a hall without one.',
+    both('one-storey assembly hall: largest area allowed', '2 400 m²', '"no basement"', '1 200 m²', '"1 storey"', 'both lines fit the same hall')];
+
+  S['CA-317'] = ['A high-hazard industrial building taller than 4 storeys or over the area limit has no rule that covers it.',
+    gapTable('high-hazard industrial building: its size rule', [['up to 4 storeys, within limits', true], ['taller, or larger', false]], 'no rule says what applies')];
+
+  S['CA-318'] = ['A one-storey plant may be any size if it holds only "low fire load occupancies", a term the code never defines.',
+    undef('"low fire load occupancy"', 'power plant', 'warehouse?', 'examples only, no definition')];
+
+  S['CA-319'] = ['The opening tables list fixed distances, and nothing says what to do with a distance that falls between two columns.',
+    T(80, 14, 'distance to the property line', 'tm sm') + [['1.2 m', 30], ['1.5 m', 64], ['2.0 m', 98]].map(([t, x]) => R(x, 20, 34, 14, 'f', 0) + T(x + 17, 30, t, 'sm') + R(x, 34, 34, 26, 'f', 0) + L(x + 7, 47, x + 27, 47, 'ml')).join('') +
+    G('blink', L(89, 36, 89, 64, 'b dash')) + tag(89, 72, '1.7 m', 'bf') + T(80, 100, 'round up, round down, or between?', 'tb sm')];
+
+  S['CA-320'] = ['The Sentence applies the halved distance to two tables only; its explanatory Note applies it everywhere.',
+    both('where the halved distance must be used', 'two tables', 'says the Sentence', 'everywhere', 'says its Note', 'rule and note disagree', 'which one?')];
+
+  S['CA-321'] = ['The opening tables for buildings without sprinklers cover every use except care and detention.',
+    gapTable('opening tables without sprinklers, by use', [['homes, offices, assembly halls', true], ['shops, higher-hazard industry', true], ['care and detention', false]], 'no table for care buildings')];
+
+  S['CA-322'] = ['A door or shutter in an exit wall must conform to an Article that is about wall distances and sets nothing for closures.',
+    xref('exit wall closure', 'Article 3.2.3.14.', 'it is about distance between walls', 'nothing there to conform to')];
+
+  S['CA-323'] = ['The rule says where walkway smoke detectors go, but never says that they must be installed.',
+    T(80, 14, 'smoke detector at a walkway', 'tm') + R(10, 24, 30, 50, 'f', 0) + R(120, 24, 30, 50, 'f', 0) + R(40, 40, 80, 22, 'f', 0) + G('pulse', C(80, 44, 3, 'bs')) + G('blink', T(80, 58, '?', 'tb')) +
+    check(22, 88, 5) + T(30, 91, 'where it goes', 'sm', 'start') + cross(90, 88, 5) + T(98, 91, 'if it is required', 'sm', 'start') + T(80, 105, 'location stated, duty missing', 'tb sm')];
+
+  S['CA-324'] = ['The standpipe area table leaves out care, shops and high-hazard industry, so they never need one on area grounds.',
+    gapTable('standpipe needed above this floor area', [['assembly, homes, offices', true], ['lower-hazard industry', true], ['care, shops, high-hazard uses', false]], 'three uses have no limit')];
+
+  S['CA-325'] = ['A fire truck route must be 6 m wide "unless a lesser width is satisfactory", with no test for what is satisfactory.',
+    L(12, 24, 148, 24, 's') + L(12, 68, 148, 68, 's') + R(26, 38, 36, 16, 'bs', 2) + C(34, 54, 3, 'kf') + C(54, 54, 3, 'kf') + L(128, 24, 128, 68, 'm') + L(124, 24, 132, 24, 'm') + L(124, 68, 132, 68, 'm') + T(141, 49, '6 m', 'sm') +
+    G('blink', L(12, 32, 112, 32, 'b dash') + L(12, 60, 112, 60, 'b dash')) + T(92, 49, '? m', 'tb') + T(80, 84, 'fire truck route, seen from above', 'tm sm') + T(80, 100, 'how narrow is "satisfactory"?', 'tb')];
+
+  S['CA-326'] = ['A small care building with no annunciator panel fits two backup-power durations for its fire alarm.',
+    both('fire alarm backup power, small care building', '1 hour', 'care buildings', '5 min', 'no annunciator', 'neither is said to govern')];
+
+  S['CA-327'] = ['A curved stair that is not an exit gets two different minimum tread depths from two rules.',
+    both('curved stair that is not an exit: tread depth', '240 mm', 'by one rule', '150 mm', 'by another', 'two minimums for one stair')];
+
+  S['CA-328'] = ['A required guard may let a 100 mm ball through; an optional guard must stop it.',
+    both('ball of exactly 100 mm at a guard opening', 'passes', 'required guard', 'stopped', 'optional guard', 'the optional guard is stricter', 'worded two ways')];
+
+  S['CA-329'] = ['A small care home whose corridors carry no beds falls under two corridor widths.',
+    both('corridor width, care home of 10 residents', '1 650 mm', 'beds not moved', '1 100 mm', '10 or fewer', 'the code does not pick one')];
+
+  S['CA-330'] = ['Compartment rules start above "a total of 10" patients, without saying whether that is a floor, a building or a facility.',
+    P('M10 16h140v66h-140z', 'm dash') + T(124, 27, 'facility', 'tm sm') + R(20, 30, 84, 46, 'f', 2) + T(84, 41, 'building', 'tm sm') + R(28, 46, 44, 24, 'as', 2) + T(50, 61, 'floor area', 'sm') +
+    G('blink', T(127, 58, '10', 'tb big')) + T(127, 70, 'of what?', 'tb sm') + T(80, 100, 'a total of 10, counted where?', 'tb')];
+
+  S['CA-331'] = ['A dash in the shaft table for dumbwaiters is not explained.',
+    R(12, 20, 66, 60, 'f', 2) + L(12, 35, 78, 35, 'm') + L(12, 50, 78, 50, 'm') + L(12, 65, 78, 65, 'm') + L(58, 20, 58, 80, 'm') + L(18, 28, 50, 28, 'ml') + L(18, 43, 50, 43, 'ml') + L(18, 73, 50, 73, 'ml') +
+    L(63, 28, 73, 28, 'ml') + L(63, 43, 73, 43, 'ml') + L(63, 73, 73, 73, 'ml') + G('pulse', R(58, 50, 20, 15, 'bs', 0)) + T(16, 60, 'dumbwaiter', 'sm', 'start') + T(68, 61, '—', 'tb') +
+    T(118, 34, 'no rating?', 'tm') + T(118, 50, 'no separation?', 'tm') + T(118, 66, 'not applicable?', 'tm') + T(80, 100, 'the dash is not explained', 'tb')];
+
+  S['CA-332'] = ['A storage exemption applies inside a "single-family dwelling unit", a term the code does not define.',
+    undef('"single-family dwelling unit"', 'a house', 'duplex unit?', 'the term is not defined')];
+
+  S['CA-333'] = ['The width of a balcony exit stair is sent to a Sentence that only covers interconnected floor spaces.',
+    xref('balcony stair width', 'Sentence (6)', 'it covers interconnected floor spaces', 'a balcony is not one of them')];
+
+  S['CA-334'] = ['A sprinklered office floor fits two travel distance limits, 40 m and 45 m.',
+    both('distance to an exit, sprinklered office floor', '40 m', 'offices', '45 m', 'sprinklered floors', 'neither is said to govern')];
+
+  S['CA-335'] = ['The door locking rule points to two Articles that, in the 2020 edition, are about something else.',
+    xref('door locking rule', 'Article 3.2.4.9.', 'it is about wiring supervision', 'the panel is in another Article')];
+
+  S['CA-336'] = ['The fire separation around a service room is dropped for a "limited quantity" of equipment, with no measure of how much.',
+    T(80, 14, '"limited quantity" of equipment', 'tm') + [[14, 1], [61, 3], [108, 6]].map(([x, n], i) => R(x, 24, 38, 40, 'f', 0) + Array.from({ length: n }, (_, k) => R(x + 5 + (k % 3) * 10, 48 - Math.floor(k / 3) * 12, 8, 10, i ? 'ws' : 'as', 1)).join('')).join('') +
+    check(33, 76, 5) + G('blink', T(80, 80, '?', 'tb big')) + G('blink', T(127, 80, '?', 'tb big'), { d: .6 }) + T(80, 101, 'no size or number given', 'tb')];
+
+  S['CA-337'] = ['A service space that passes through a fire wall must be separated "as in Sentence (2)", which gives no such rule.',
+    xref('service space rule', 'Sentence (2)', 'an option for spaces above a ceiling', 'no separation rule exists')];
+
+  S['CA-338'] = ['Toilet counts come out as fractions, and no rule says how to round them.',
+    T(80, 18, 'toilets needed: 3.4', '') + toilet(32, 40) + toilet(56, 40) + toilet(80, 40) + G('blink', toilet(104, 40, 'bs')) + T(37, 68, '1', 'tm sm') + T(61, 68, '2', 'tm sm') + T(85, 68, '3', 'tm sm') + T(110, 68, '4?', 'tb sm') +
+    T(80, 84, 'same question for "two thirds" of them', 'tm sm') + T(80, 100, 'round up or down? not stated', 'tb')];
+
+  S['CA-339'] = ['The toilet rule for care and residential buildings cites an exception written for primary schools and daycares.',
+    xref('care and homes rule', 'Sentence (5)', 'it covers primary schools and daycares', 'which care home does it catch?')];
+
+  S['CA-340'] = ['Public toilets are required when "floor area" passes 600 m², which could mean one storey or all of them together.',
+    ground(86, 14, 146) + R(22, 24, 62, 62, 'f', 0) + L(22, 44.7, 84, 44.7, 'm') + L(22, 65.3, 84, 65.3, 'm') + T(53, 38, '250 m²', 'sm') + T(53, 58, '250 m²', 'sm') + T(53, 79, '250 m²', 'sm') +
+    P('M90 25c6 0 6 30 12 30c-6 0-6 30-12 30', 'b') + G('blink', T(126, 50, '750 m²', 'tb')) + T(126, 63, 'or 250 m²?', 'tm') + T(80, 101, 'over 600 m², or under?', 'tb')];
+
+  S['CA-341'] = ['Self-storage buildings must sit 9 m from the next "group", and the code never says what makes a group.',
+    T(80, 14, 'self-storage buildings, seen from above', 'tm sm') + [16, 36, 56, 106, 126].map(x => R(x, 32, 14, 30, 'f', 0)).join('') + G('blink', P('M11 26h64v42h-64zM101 26h44v42h-44z', 'b dash')) +
+    L(75, 47, 101, 47, 'm') + L(75, 43, 75, 51, 'm') + L(101, 43, 101, 51, 'm') + T(88, 41, '9 m', 'sm') + T(43, 80, 'a group?', 'tb') + T(123, 80, 'a group?', 'tb') + T(80, 100, 'the word is never defined', 'tb')];
+
+  S['CA-342'] = ['"One accessible stall for every 10" does not say what a washroom with 4 stalls, or with 15, needs.',
+    T(80, 15, 'accessible stalls: "one for every 10"', 'tm sm') + [['4 stalls', '0 or 1?', 'tb'], ['10 stalls', '1', 'tg'], ['15 stalls', '1 or 2?', 'tb']].map(([a, b, c], i) => { const y = 34 + i * 18;
+      return T(22, y, a, '', 'start') + L(66, y - 3, 100, y - 3, 'ml') + (c === 'tb' ? G('blink', T(138, y, b, c, 'end'), { d: i * .4 }) : T(138, y, b, c, 'end')); }).join('') + T(80, 100, 'rounding is not stated', 'tb')];
+
+  S['CA-343'] = ['A hand-held shower head must work "at 1 200 mm and 2 030 mm": two fixed points, or anywhere between them?',
+    ground(88, 14, 146) + L(40, 16, 40, 88, 's') + C(40, 27, 2.6, 'af') + C(40, 52, 2.6, 'af') + T(46, 30, '2 030 mm', 'sm', 'start') + T(46, 55, '1 200 mm', 'sm', 'start') +
+    L(116, 16, 116, 88, 's') + R(114, 27, 4, 25, 'as', 2) + G('move', C(116, 30, 3.6, 'af'), { y: 19, t: 2.5 }) + G('blink', T(92, 46, 'or', 'tb')) +
+    T(44, 99, 'two fixed points', 'tm sm') + T(116, 99, 'a sliding range', 'tm sm')];
+
+  S['CA-401'] = ['A small home-type care building is sent to the large-building rules by one Article and to the small-building rules by another.',
+    both('small home-type care building: which rules?', 'Part 3', 'care buildings', 'Part 9', 'small buildings', 'no rule says which wins', 'both claim it')];
+
+  S['CA-402'] = ['Interior doors and windows are exempt from the water test in every case, but from the air test only in some.',
+    both('interior doors and windows: exempt?', 'some', 'air leakage test', 'all', 'water test', 'no reason for the difference', 'otherwise the same list')];
+
+  S['CA-403'] = ['The fire rating of an incinerator room is set for three kinds of neighbour and missing for the others.',
+    gapTable('incinerator room: rating, by neighbour', [['farm uses, Divisions 1 to 3', true], ['farm uses, Division 4', false], ['a non-farm use', false]], 'no rating for two neighbours')];
+
+  S['CA-404'] = ['Pesticide storage must keep a "limiting distance" of 6 m from other buildings, but that term measures to a property line.',
+    ground(84, 8, 152) + R(14, 48, 32, 36, 'f', 0) + T(30, 70, 'store', 'sm') + L(82, 26, 82, 92, 'm dash') + T(82, 20, 'property line', 'tm sm') + R(114, 42, 32, 42, 'f', 0) +
+    arrow(46, 58, 80, 58, 'a') + T(63, 54, 'defined', 'ta sm') + G('blink', arrow(46, 74, 112, 74, 'b')) + T(98, 70, '6 m?', 'tb sm') + T(80, 103, 'the term stops at the line', 'tb')];
+
+  S['CA-405'] = ['An exhaust rule sizes the fan against a "plenum" when the rest of the clause speaks only of a shaft.',
+    R(66, 22, 28, 62, 'f', 0) + C(80, 15, 6, 'as') + G('spin', L(75, 15, 85, 15, 'a') + L(80, 10, 80, 20, 'a'), { t: 3 }) + T(80, 56, 'shaft', 'sm') + arrow(28, 38, 64, 38, 'm') + arrow(28, 66, 64, 66, 'm') + arrow(132, 52, 96, 52, 'm') +
+    G('pop', tag(126, 28, '"plenum"?', 'bf'), { t: 5 }) + T(80, 100, 'is the shaft meant?', 'tb')];
+
+  S['CA-406'] = ['The weight of snow is given "for drifts", yet other snow rules send the reader to the same value.',
+    R(46, 34, 68, 28, 'ws', 3) + T(80, 46, 'weight of snow') + T(80, 56, '"for drifts"', 'tb sm') + tag(34, 18, 'low roofs', 'mf') + tag(126, 18, 'exposure', 'mf') + tag(80, 80, 'solar panels', 'mf') +
+    G('blink', arrow(40, 26, 54, 33, 'b') + arrow(120, 26, 106, 33, 'b') + arrow(80, 72, 80, 64, 'b')) + T(80, 101, 'used well beyond drifts', 'tb')];
+
+  S['CA-407'] = ['A weak storey in a High Importance building is allowed by one Sentence and banned by another.',
+    both('weak storey in a High Importance building', 'allowed', 'Sentence (1)', 'banned', 'Clause (3)(b)', 'the two conflict', 'same building')];
+
+  S['CA-408'] = ['Soil exactly at the boundary value is stiff soil in the clause and soft soil in the table.',
+    both('soil measured exactly at the boundary value', 'stiff', 'in the clause', 'soft', 'in the table', 'the bounds do not match', 'same soil')];
+
+  S['CA-409'] = ['A covered way over the sidewalk is waived where the site needs more than 2 m of distance, which reads backwards.',
+    ground(88) + P('M14 88v-62h40v62', 's dash') + L(14, 46, 54, 46, 'm') + L(14, 66, 54, 66, 'm') + L(60, 36, 98, 36, 'm') + L(60, 32, 60, 40, 'm') + L(98, 32, 98, 40, 'm') + T(79, 30, 'over 2 m', 'tm sm') +
+    person(118, 69) + G('blink', P('M100 56h38M104 56v32M134 56v32', 'b dash')) + T(120, 50, 'no cover?', 'tb sm') + T(80, 103, 'riskier site, less protection', 'tb')];
+
+  S['CA-410'] = ['A table with rows 50 m² and 100 m². A wall of 52.8 m² points at the 50 m² row in the code\'s example, though it is bigger than 50 m².',
+    R(14, 22, 92, 18, 'ns', 0) + T(34, 35, '50 m²', 'sm') + T(80, 35, '10 % · 57 %', 'sm') + R(14, 44, 92, 18, 'ns', 0) + T(34, 57, '100 m²', 'sm') + T(80, 57, '9 % · 34 %', 'sm') +
+    R(118, 30, 36, 26, 's', 2) + T(136, 47, '52.8', 'sm') + G('blink', P('M116 38H108', 'b')) + P('M116 50H108', 's dash') + T(80, 84, 'example reads 50, table says 100', 'tb sm') + T(80, 103, 'two answers for one wall', 'tb')];
+  S['CA-411'] = ['A wood stud wall with 15.9 mm Type X board: 40 min if it carries load, no value at all if it does not.',
+    R(20, 20, 6, 60, 'f', 0) + R(26, 20, 18, 60, 'ns', 0) + R(44, 20, 6, 60, 'f', 0) + T(35, 92, 'loadbearing', 'sm') + T(35, 14, '40 min', 'sm') +
+    R(110, 20, 6, 60, 'f', 0) + R(116, 20, 18, 60, 'ns', 0) + R(134, 20, 6, 60, 'f', 0) + T(125, 92, 'not loadbearing', 'sm') + G('blink', T(125, 14, 'no value?', 'tb sm')) + T(80, 108, 'the easier case gets nothing', 'tb')];
+
   // shown for a bug or fix that has no drawing of its own yet (tools/check_art.js lists them)
   S.fallback = ['Drawing to come for this item.',
     doc(56, 22, '', 48, 60) + bugi(80, 58, 1.3) + T(80, 100, 'drawing to come', 'tm')];
@@ -463,6 +691,11 @@
     R(64, 14, 6, 80, 'f', 0) + R(70, 14, 20, 80, 'ns', 0) + R(90, 14, 6, 80, 'f', 0) + [24, 44, 64, 84].map(y => L(70, y, 90, y, 'ml')).join('') +
     flame(40, 80) + flame(30, 60) + G('pulse', P('M30 30c6 4 6 10 0 14', 'b'), {}) +
     R(118, 26, 6, 50, 's', 3) + G('growy', R(119, 50, 4, 25, 'bf', 2), { t: 6 }) + C(121, 80, 5, 'bf') + T(80, 106, 'minutes before it fails', 'sm tm')];
+  S['validation'] = ['Drawing: three sources, a web page, a VIM plugin and Revit, feed arrows into one box labelled "one engine", which sends back check marks.',
+    R(8, 14, 40, 24, 's', 3) + T(28, 30, 'web', 'sm') + R(8, 46, 40, 24, 's', 3) + T(28, 62, 'VIM', 'sm') + R(8, 78, 40, 24, 's', 3) + T(28, 94, 'Revit', 'sm') +
+    [26, 58, 90].map((y, i) => G('pulse', P(`M50 ${y}L92 58`, 'b'), { d: i * .3 })).join('') +
+    R(94, 40, 52, 36, 'ns', 4) + T(120, 56, 'one', 'sm') + T(120, 68, 'engine', 'sm') +
+    P('M106 88l5 5l9-10', 'b') + P('M126 88l5 5l9-10', 'b') + T(80, 112, 'same rules everywhere', 'sm tm')];
   S['pv-ignition'] = ['Drawing: a wood stove with its required clearance drawn as a dashed zone. A shelf that burns sits inside the zone and is flagged.',
     R(56, 52, 36, 40, 'f', 3) + P('M68 52V20h12v32', 's') + flame(74, 84) + R(34, 30, 80, 70, 'b dash', 4) + R(100, 40, 30, 6, 'ws', 1) + cross(132, 34, 5) + T(80, 108, 'too close to something that burns', 'sm tm')];
   S['pv-alarm'] = ['Drawing: a bedroom with a sleeping person and a smoke alarm on the ceiling of the hall outside. Sound rings travel through the door, getting fainter, and a meter shows the sound level at the pillow.',
@@ -497,6 +730,23 @@
   S['pv-site'] = ['Drawing: a building under construction next to a sidewalk. A pedestrian walks under a covered walkway while the fall zone below the working level is shaded.',
     R(30, 30, 60, 64, 'ns', 0) + [46, 62, 78].map(y => L(30, y, 90, y, 'm')).join('') + R(90, 54, 40, 4, 'f', 0) + L(130, 54, 130, 94, 's') + R(92, 30, 60, 22, 'ws', 0) +
     G('go', person(140, 68), { x: -44, t: 4 }) + L(8, 94, 152, 94, 's') + T(80, 108, 'covered where things can fall', 'sm tm')];
+
+  // ---------- mission page steps ----------
+  S['ms-today'] = ['Drawing: a stack of codes, by-laws and a paid standard. A person asks which one applies while the weeks go by on a calendar.',
+    doc(14, 16, '', 34, 44) + doc(28, 24, '', 34, 44, 'ws') + doc(42, 32, '$', 34, 44, 'as') + person(104, 54) +
+    G('pulse', P('M96 30h16v12h-9l-4 4v-4h-3z', 'as') + T(104, 39, '?'), { t: 3 }) + cal(122, 60, 'wk 9') + T(80, 104, 'read, ask, wait', 'sm tm')];
+  S['ms-software'] = ['Drawing: one rule written as a clear test. The building model goes through it and comes out with a pass or a fail.',
+    R(10, 22, 70, 60, 'f', 5) + T(20, 40, '{', '', 'start') + T(26, 52, 'rise', 'sm', 'start') + T(26, 66, '≤ 200 mm', 'sm', 'start') + T(72, 76, '}', '', 'end') +
+    P('M86 52h20', 'm dash') + P('M101 47l6 5l-6 5', 'm') + G('go', C(86, 52, 3, 'af'), { x: 18, t: 1.6 }) +
+    P('M114 80V54L134 38L154 54V80Z', 'f') + G('pop', check(146, 30, 7), { d: .8, t: 4 }) + T(80, 104, 'same test, same answer', 'sm tm')];
+  S['ms-prove'] = ['Drawing: a floor plan. Simulated people walk from a room to the exit while a clock runs, which proves the design gets everyone out in time.',
+    R(12, 14, 136, 70, 'f', 0) + L(80, 14, 80, 56, 's') + L(12, 50, 56, 50, 's') + R(140, 40, 8, 16, 'gs', 0) +
+    P('M30 34H68V68H134V48', 'a dash') + G('go', C(30, 34, 3.5, 'af'), { x: 104, t: 4 }) + G('go', C(46, 70, 3.5, 'af'), { x: 88, t: 4, d: 1 }) +
+    C(110, 28, 9, 'as') + G('spin', L(110, 28, 110, 22, 's'), { t: 4 }) + T(80, 104, 'shown on the model, not argued', 'sm tm')];
+  S['ms-admin'] = ['Drawing: a tall pile of forms and letters shrinks to one page with a check mark.',
+    [0, 1, 2, 3, 4].map(i => R(18, 74 - i * 12, 50, 10, 'f', 1)).join('') + cross(70, 22, 6) +
+    P('M80 52h20', 'm dash') + P('M95 47l6 5l-6 5', 'm') +
+    doc(110, 30, '', 30, 40) + G('pop', check(136, 66, 7), { d: .8, t: 4 }) + T(80, 104, 'less paperwork, same safety', 'sm tm')];
 
   // ---------- page drawings (viewBox 640 x 170) ----------
   const W = {};
@@ -727,6 +977,23 @@
     R(506, 44, 70, 48, 'f', 4) + T(541, 74, '$', 'tb big') + T(541, 112, 'Standards bodies') + T(541, 125, 'and code bodies', 'sm tm') + P('M422 70h76', 'm dash') + cross(460, 70, 8) +
     T(170, 62, 'not affiliated', 'sm tm') + T(460, 54, 'not affiliated', 'sm tm')];
 
+  W.mission = ['Drawing: three stages. Today, a pile of codes, by-laws and paid standards that people read, question and argue over. Next, each rule written once like software: what it applies to and the limit it sets. Last, a building model checked against those rules in seconds, with the same answer in every town.',
+    // today: a pile of documents and two people asking each other
+    big(24, 26, 1.1, doc(0, 0, '', 40, 50) + doc(22, 10, '', 40, 50, 'ws') + doc(44, 20, '$', 40, 50, 'as')) +
+    person(52, 104) + person(122, 104) + G('pulse', P('M44 92h16v12h-9l-4 4v-4h-3z', 'as') + T(52, 101, '?'), { t: 3 }) + G('pulse', P('M114 92h16v12h-9l-4 4v-4h-3z', 'as') + T(122, 101, '?'), { t: 3, d: 1.5 }) +
+    P('M64 112C80 124 100 100 112 112', 'm dash') +
+    T(92, 146, 'Today') + T(92, 160, 'read, ask, argue, wait', 'sm tm') +
+    P('M186 80h40', 'm dash') + P('M220 74l7 6l-7 6', 'm') + G('go', C(186, 80, 3, 'af'), { x: 36, t: 2 }) +
+    // next: rules as software
+    R(242, 22, 156, 108, 'f', 6) + T(260, 44, '{', 'big', 'start') + T(380, 120, '}', 'big', 'end') +
+    T(270, 60, 'applies to: stairs in homes', 'sm', 'start') + T(270, 80, 'measure: rise of each step', 'sm', 'start') + T(270, 100, 'limit: 200 mm or less', 'sm', 'start') +
+    T(320, 146, 'Written like software') + T(320, 160, 'one rule, one clear test', 'sm tm') +
+    P('M414 80h40', 'm dash') + P('M448 74l7 6l-7 6', 'm') + G('go', C(414, 80, 3, 'af'), { x: 36, t: 2, d: 1 }) +
+    // last: model checked, result in seconds
+    P('M474 124V80L526 46L578 80V124Z', 'f') + R(516, 96, 20, 28, 's', 2) + R(486, 88, 18, 16, 's', 2) + R(548, 88, 18, 16, 's', 2) + L(466, 124, 600, 124, 'm') +
+    G('pop', check(596, 54, 9), { d: 1.4, t: 5 }) + G('pop', check(612, 80, 7), { d: 1.8, t: 5 }) +
+    T(536, 146, 'Checked in seconds') + T(536, 160, 'same answer in every town', 'sm tm')];
+
   W.notfound = ['Drawing: a link that leads to a page that is not there, next to the pages that do exist: Find your code, Bugs and What needs to change.',
     big(60, 40, 1.4, doc(0, 0, 'Link', 46, 56, 'f')) + P('M134 80h120', 'm dash') + cross(194, 80, 8) + T(194, 62, 'leads nowhere', 'sm tm') +
     R(262, 44, 70, 72, 'as', 6) + T(297, 90, '?', 'tb big') + T(297, 134, 'No page here') +
@@ -744,6 +1011,13 @@
     G('bob', P('M320 62s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z', 'bf') + C(320, 43, 4, 'tk'), { t: 2 }) +
     G('pop', R(452, 100, 140, 26, 'f', 4) + T(522, 117, 'zone RS · 10.5 m high', 'sm'), { d: 1.8, t: 6 }) +
     T(120, 116, 'type an address', 'sm tm')];
+
+  W.project = ['Drawing: an address pin on a lot, then a short list of answers, then a tag of project parameters that drops into a building model.',
+    R(20, 40, 150, 92, 'f', 2) + R(62, 66, 66, 44, 's', 2) + G('bob', P('M95 78s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z', 'bf') + C(95, 59, 4, 'tk'), { t: 2 }) + T(95, 150, 'the address', 'sm tm') +
+    G('pop', L(180, 86, 226, 86, 's') + P('M220 80l8 6l-8 6', 's'), { d: .5, t: 6 }) +
+    G('pop', R(236, 34, 150, 104, 'f', 4) + ['homes · 1', 'storeys · 2', 'footprint · 80 m²', 'sprinklers · no'].map((t, i) => T(248, 56 + i * 22, t, 'sm', 'start')).join(''), { d: .8, t: 6 }) + T(311, 150, 'five answers', 'sm tm') +
+    G('pop', L(396, 86, 442, 86, 's') + P('M436 80l8 6l-8 6', 's'), { d: 1.3, t: 6 }) +
+    G('pop', P('M470 132V78L530 44L590 78V132Z', 'as') + R(516, 96, 28, 36, 's', 2) + R(484, 60, 92, 22, 'f', 4) + T(530, 75, 'OB_ parameters', 'sm'), { d: 1.6, t: 6 }) + T(530, 150, 'in the model', 'sm tm')];
 
   W.models = ['Drawing: three building models side by side, a house, a row of houses and an apartment block. Each has been checked: a tag under each says how many checks pass and how many fail.',
     R(10, 132, 620, 6, 'ns', 0) +

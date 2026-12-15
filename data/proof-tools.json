@@ -52,16 +52,16 @@
    ],
    "validation_standard": "ISO 20414 (test protocol for evacuation models)",
    "validation_url": "https://www.iso.org/standard/78348.html",
-   "status": "calculator",
+   "status": "part",
    "value": 5,
    "feasibility": 5,
-   "next": "Today this site has only a typed calculator: you enter exit widths and room sizes and it estimates escape time with published hand methods. It is not a simulation. A simulation of people escaping through a real 3D model is being built and is not live yet.",
-   "build": "escape.html",
+   "next": "On a real 3D model (IFC or VIM), the walk-through now measures the walking distance from every point of every floor to the nearest exit and counts the storeys to a door outside, against the code's limits. People moving and queueing at exits as smoke spreads is the simulation still being built. The typed calculator (escape.html) stays for comparing designs.",
+   "build": "walk.html#travel",
    "rank": 1,
    "harm": "People die when they cannot get out in time.",
    "example": "A fire starts at night in a four-storey apartment building. The alarm sounds, people wake, find shoes, and head for the stairs. If the stair is too narrow, too far away, or the only one and full of smoke, some do not make it.",
    "code_asks": "At least two exits from most floors, a maximum walking distance to the nearest exit (30 to 45 m), minimum stair and door widths that grow with the number of people, and exits separated from the rest of the building by fire-rated walls.",
-   "build_label": "Open the typed escape calculator"
+   "build_label": "Open distance to exits on a 3D model"
   },
   {
    "id": "smoke",
@@ -116,16 +116,16 @@
    ],
    "validation_standard": "ISO 16730-1 (verification and validation of fire calculation methods)",
    "validation_url": "",
-   "status": "calculator",
+   "status": "part",
    "value": 5,
    "feasibility": 4,
-   "next": "Today this site has only a typed calculator that estimates how long one room stays clear of smoke. It is not a simulation. A simulation of smoke spreading through a real 3D model is being built and is not live yet.",
-   "build": "escape.html",
+   "next": "On a real 3D model, the walk-through now starts a growing fire in every room and works out when the first smoke alarm sounds, with NIST's published ceiling-jet method, and checks that every storey, bedroom and hallway has an alarm. Smoke filling rooms and spreading through doors (CFAST) is the simulation still being built. The typed calculator (escape.html) stays for comparing designs.",
+   "build": "walk.html#alarms",
    "rank": 2,
    "harm": "Smoke and heat kill people before they can get out.",
    "example": "A sofa catches fire in a living room. Within two or three minutes the room fills with smoke from the ceiling down. If the apartment door does not close by itself, the smoke pours into the corridor everyone needs to escape.",
    "code_asks": "Fire-rated walls and floors between homes and around exits, doors that close by themselves, smoke alarms in every home, and sprinklers in larger buildings.",
-   "build_label": "Open the typed smoke calculator"
+   "build_label": "Open smoke alarm timing on a 3D model"
   },
   {
    "id": "access",
@@ -249,18 +249,26 @@
      "kind": "method",
      "validation": "The code's spatial separation tables were built on this kind of radiation calculation and full-scale burns by the National Research Council.",
      "url": ""
+    },
+    {
+     "name": "Fire checks from a model (this site)",
+     "by": "Open Building Code",
+     "kind": "open",
+     "validation": "Reproduces every cell of Table 9.10.15.4. and the code's worked examples; its radiation method gives a median of 11.3 kW/m² at the table's limits against the 12.5 kW/m² the table was built on.",
+     "url": "fire.html#neighbours"
     }
    ],
    "validation_standard": "",
    "validation_url": "",
-   "status": "planned",
+   "status": "built",
    "value": 4,
    "feasibility": 5,
-   "next": "To build next: window-to-property-line radiation calculator read from the model.",
+   "next": "Built: open a VIM or IFC model, place the property line, and see the glazing allowed on each part of the wall and the heat its windows send to the neighbour. Next: read the property line from the model.",
    "rank": 5,
    "harm": "A house fire spreads to the house next door.",
    "example": "A house burns at night. Two metres away, the neighbour's vinyl siding starts melting from the heat pouring out of the burning house's large windows, then catches fire.",
-   "code_asks": "The closer a wall is to the property line, the less window area it may have and the more fire-resistant its wall and cladding must be (Subsections 3.2.3., 9.10.14. and 9.10.15.)."
+   "code_asks": "The closer a wall is to the property line, the less window area it may have and the more fire-resistant its wall and cladding must be (Subsections 3.2.3., 9.10.14. and 9.10.15.).",
+   "build": "fire.html#neighbours"
   },
   {
    "id": "fire-resistance",
@@ -307,18 +315,26 @@
      "kind": "open",
      "validation": "Validated in research papers.",
      "url": ""
+    },
+    {
+     "name": "Fire checks from a model (this site)",
+     "by": "Open Building Code",
+     "kind": "open",
+     "validation": "Hand checks against Tables D-2.3.4.-A to -G of the National Building Code 2020.",
+     "url": "fire.html#ratings"
     }
    ],
    "validation_standard": "Furnace test CAN/ULC-S101",
    "validation_url": "",
-   "status": "planned",
+   "status": "built",
    "value": 4,
    "feasibility": 4,
-   "next": "To build: Appendix D rating calculator driven by the Structure parameter.",
+   "next": "Built: every wall, floor and roof type in a VIM or IFC model is rated from its layers with Appendix D. Next: masonry and concrete (Sections D-1 and D-2.1), and the chain of supports.",
    "rank": 6,
    "harm": "Floors and walls give way in a fire, trapping people or dropping on firefighters.",
    "example": "Firefighters search the second floor of a burning house. The fire below has been burning the floor joists for 20 minutes. A floor of unprotected engineered joists can collapse much sooner than one of solid lumber with drywall below.",
-   "code_asks": "Fire-resistance ratings in minutes (for example 45 minutes or 1 hour) for floors, walls between homes and the structure that holds them up, proven by a furnace test or by the code's own calculation in Appendix D."
+   "code_asks": "Fire-resistance ratings in minutes (for example 45 minutes or 1 hour) for floors, walls between homes and the structure that holds them up, proven by a furnace test or by the code's own calculation in Appendix D.",
+   "build": "fire.html#ratings"
   },
   {
    "id": "ignition",
@@ -461,14 +477,16 @@
    ],
    "validation_standard": "EN 15026",
    "validation_url": "",
-   "status": "planned",
+   "status": "part",
    "value": 4,
    "feasibility": 3,
-   "next": "To build: condensation screening for every assembly read from the Structure parameter.",
+   "next": "On a real 3D model (IFC or VIM), every exterior wall is now read layer by layer and checked against the code's rule on where foam and other vapour-tight layers may go, for any of 672 places in Canada, with the dew point through the wall on the coldest day. A year-long simulation of heat, rain and moisture through each wall is the next step.",
    "rank": 9,
    "harm": "Water trapped in walls and roofs causes rot and mould.",
    "example": "Rain gets behind the cladding of a new condo building and cannot drain out. Within five years the sheathing has rotted and residents are moved out for repairs, as happened in British Columbia's leaky condo crisis.",
-   "code_asks": "Cladding with a drainage gap behind it, flashing at every window and roof edge, an air barrier, a vapour barrier on the warm side, and grading that sends water away from the foundation."
+   "code_asks": "Cladding with a drainage gap behind it, flashing at every window and roof edge, an air barrier, a vapour barrier on the warm side, and grading that sends water away from the foundation.",
+   "build": "moisture.html",
+   "build_label": "Open the wall moisture check on a 3D model"
   },
   {
    "id": "air",

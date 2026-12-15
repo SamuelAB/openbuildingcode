@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire checks from a model: the house next door and fire ratings | Building Code Bug Tracker</title>
+<meta name="description" content="Open a building model (VIM or IFC), place the property line, and see how much glazing each wall may have, how much heat its windows would send to the house next door, and what fire-resistance rating each wall and floor gets from its layers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="Fire checks from a model">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=5a1d441c">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-read"/></svg>Read the code<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-code"/></svg>Clear Code</a>
+        <a href="codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-treemap"/></svg>Code map</a>
+        <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-find"/></svg>Find your code</a>
+        <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-diff"/></svg>Compare codes</a>
+        <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-tree"/></svg>Code tree</a>
+      </div></details>
+      <details class="mg cur" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-check"/></svg>Check a design<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="project.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-zone"/></svg>Start a project</a>
+        <a href="check.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-permit"/></svg>Check a house</a>
+        <a href="models.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-cube"/></svg>3D models</a>
+        <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-check"/></svg>Rules for your project</a>
+        <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-prove"/></svg>Prove it</a>
+        <a href="walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-walk"/></svg>Walk-through</a>
+        <a href="fire.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-prove"/></svg>Fire checks</a>
+        <a href="moisture.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-prove"/></svg>Moisture in walls</a>
+        <a href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-escape"/></svg>Escape calculator</a>
+        <a href="openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-param"/></svg>What a model must say</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-local"/></svg>Local rules<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-bylaw"/></svg>Local by-laws</a>
+        <a href="local-rules.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-grid"/></svg>Local rules database</a>
+        <a href="template.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-model"/></svg>Model by-law</a>
+        <a href="docs/ZONING.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-zone"/></svg>Zoning at an address</a>
+        <a href="stories.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-story"/></svg>Stories</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-wrong"/></svg>What's wrong<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-bug"/></svg>Bugs</a>
+        <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-fix"/></svg>What needs to change</a>
+        <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-std"/></svg>Mandatory standards</a>
+        <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-lobby"/></svg>Who lobbies</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-about"/></svg>About<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="mission.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-mission"/></svg>Where we're going</a>
+        <a href="about.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-about"/></svg>About this site</a>
+        <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-method"/></svg>Method</a>
+        <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-roadmap"/></svg>Roadmap</a>
+        <a href="docs/VALIDATION-SOFTWARE.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-cube"/></svg>Our validation software</a>
+      </div></details>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <h1>Fire checks from a model</h1>
+  <p class="lede">Open a building model (VIM or IFC). Place the property line, and see how much glazing each wall may have under the code, how much heat its windows would send to the house next door in a fire, and what fire-resistance rating each wall and floor gets from its layers. It all runs in your browser; your model stays on your computer.</p>
+  <div data-art="pv-neighbours"></div>
+  <div class="box key"><p class="lbl">This is not an approval</p><p>It reads the model as drawn. A professional must check the model and the results, and only the building official can accept a design, especially one that departs from the code's rules.</p></div>
+
+  <h2>Pick a building</h2>
+  <div class="walk-gallery" id="fc-gallery"></div>
+  <label class="walk-own">Or open your own model (VIM or IFC; it stays on your computer)<input id="fc-file" type="file" accept=".ifc,.vim"></label>
+  <p class="walk-status" id="fc-status" role="status"></p>
+
+  <div id="fc-out" hidden>
+    <h2 id="neighbours">Fire spread to the house next door</h2>
+    <p>Pick the side of the building that faces a neighbour and how far the closest wall is from the property line, or click two points on the plan to draw the line yourself.</p>
+    <div class="fc-controls">
+      <div class="fc-sides" role="group" aria-label="Side facing the property line"><span>Side:</span>
+        <button type="button" data-side="N">Top of plan</button><button type="button" data-side="E">Right</button><button type="button" data-side="S">Bottom</button><button type="button" data-side="W">Left</button>
+        <button type="button" data-side="draw" class="ghost">Draw the line</button></div>
+      <label>Closest wall to the line, m <input id="fc-gap" type="number" min="0" max="40" step="0.1" value="1.5"></label>
+      <label><input type="checkbox" id="fc-spr"> Sprinklered (all rooms on this side)</label>
+      <label><input type="checkbox" id="fc-slow"> Fire trucks take over 10 min in 10 % of calls here</label>
+      <label><input type="checkbox" id="fc-interp"> Interpolate between table columns</label>
+      <label>Portions <select id="fc-group"><option value="band">Group the wall by distance (default)</option><option value="element">Each wall in the model</option><option value="whole">The whole face at its closest point</option></select></label>
+    </div>
+    <div class="fc-views">
+      <figure><canvas id="fc-plan" width="640" height="480" aria-label="Plan of the building and the property line"></canvas><figcaption>Plan. The red line is the property line; the arrow points at the building.</figcaption></figure>
+      <figure><canvas id="fc-elev" width="640" height="320" aria-label="The building as seen from the property line"></canvas><figcaption>The wall as seen from the property line: the exposing building face. <span class="fc-key"><i style="background:#2C7A4B"></i>wall within the limit <i style="background:#B8400E"></i>wall over the limit <i style="background:#1C55C9"></i>window <i style="background:#E8590C"></i>window over the limit <i style="background:#9A6A00"></i>wall that needs a 45 min rating</span></figcaption></figure>
+    </div>
+    <div id="fc-sep"></div>
+
+    <h2 id="ratings">Fire-resistance ratings from the layers</h2>
+    <p>Each wall, floor and roof type in the model, read layer by layer and rated with the code's own calculation (the component additive method of Appendix D). Most models do not say which gypsum board is Type X (fire-rated); where it isn't named, the board gets no time, as the code says.</p>
+    <div id="fc-frr"></div>
+    <p class="actions"><button type="button" class="btn ghost" id="fc-dl">Download the results (JSON)</button></p>
+  </div>
+
+  <h2>How the checks work</h2>
+  <h3>Fire spread to the house next door</h3>
+  <ol>
+    <li><b>A picture from the property line.</b> The model is seen from the line, square by square (10 cm). Each square keeps the nearest wall, window or door. That gives the exposing building face (the wall area facing the line, from finished ground to the uppermost ceiling, Article 9.10.15.2.), the area of each window as seen from the line, and the distance from the line of every point.</li>
+    <li><b>The code's table.</b> Table 9.10.15.4. gives the percentage of the face that may be glazed, from the face's total area and its distance from the line (limiting distance). Parts of the face at different distances get their own percentage (Sentence 9.10.15.4.(2)). Glazing may instead be up to the distance squared (Clause 9.10.15.4.(1)(c)), and double with sprinklers or glass block (Sentence (7)). Where fire trucks are slow, the distance is halved (Article 9.10.15.3.).</li>
+    <li><b>Openings close to the line.</b> Within 2 m, no single window may be more than half the allowed area (Sentence 9.10.15.4.(3)). Walls closer than 1.2 m need a 45 min fire-resistance rating and noncombustible or tested cladding (Article 9.10.15.5.). Roof soffits may not come within 0.45 m of the line, and within 1.2 m must be closed and protected.</li>
+    <li><b>The heat on the neighbour.</b> The table was built on a radiation calculation (<a href="https://nrc-publications.canada.ca/eng/view/ft/?id=fa884390-5c6b-40ec-9852-77ed062d08c2">National Research Council summary report, 2025</a>): burning rooms radiate 178 kW/m² out of their windows, the neighbour is a mirror image of the building across the property line, flames reach 1.83 m out of the window, and wood siding can catch fire at 12.5 kW/m². We run the same calculation on the actual windows, and on the same wall with the most glazing the table allows spread evenly. When a design fails the table but sends no more heat than the table's own limit, that comparison is the evidence for an alternative solution.</li>
+  </ol>
+  <p>Our check of the method: glazing at the table's limit gives a median of 11.3 kW/m² at the mirror building over 104 cases (6.2 to 14.1), against the 12.5 kW/m² it was built on. The test is in <a href="https://github.com/SamuelAB/openbuildingcode/blob/main/tools/test_proof_tools.js">tools/test_proof_tools.js</a>.</p>
+  <h3>Fire-resistance ratings</h3>
+  <p>The rating of a wood or steel framed wall, floor or roof is the time for the board on the fire side, plus the time for the studs or joists, plus extra time for insulation, less 10 min for resilient channels on a loadbearing wall with one layer (Appendix D, Article D-2.3.4., Tables D-2.3.4.-A to -G), up to 90 min. Walls between rooms are rated from each side, exterior walls from inside only, floors and roofs from below. Each number was read from the <a href="https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&amp;dsl=en">National Building Code 2020</a>.</p>
+  <h3>What the model must say</h3>
+  <ul>
+    <li>Layer materials with "Type X" in the name for fire-rated gypsum board; stud and joist spacing in <code>OB_FramingSpacing</code> (600 mm is assumed when missing); loadbearing walls marked (Revit's "Structural" or <code>OB_LoadBearing</code>).</li>
+    <li>Glazed doors named as such (glass, patio, sliding, French) or with <code>OB_GlazedArea</code>; other doors count as solid.</li>
+    <li>The property line is not read from the model yet: place it on the plan. Sprinklers and fire department response come from the boxes above (<code>OB_Sprinklered</code> and <code>OB_FireStationDriveTime</code> on the project, when the model has them).</li>
+  </ul>
+  <h3>The same checks in other tools</h3>
+  <p>The calculations live in two plain JavaScript files, <a href="assets/spatial.js?v=638a56d0">spatial.js</a> and <a href="assets/firerating.js?v=db2108e1">firerating.js</a>. The same files run unchanged in .NET through the Jint interpreter (<a href="https://github.com/SamuelAB/openbuildingcode/tree/main/tools/dotnet">tools/dotnet</a>), which is the base for a VIM plugin and a Revit add-in. See <a href="prove.html#own-software">our own validation software</a>.</p>
+  <p><a class="btn" href="prove.html">Back to Prove it</a></p>
+</main>
+<footer class="wrap">
+  <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
+</footer>
+<script src="assets/art.js?v=1bcf6615"></script>
+<script src="assets/walk3d.js?v=33f78d62"></script>
+<script src="assets/spatial.js?v=638a56d0"></script>
+<script src="assets/firerating.js?v=db2108e1"></script>
+<script src="assets/fire-ui.js?v=0f808ccb"></script>
+<script src="assets/menu.js?v=a99ada46"></script>
+</body>
+</html>
