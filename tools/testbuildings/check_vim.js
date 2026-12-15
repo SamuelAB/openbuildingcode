@@ -38,8 +38,8 @@ async function columns(file) {
   console.log(`${key.name}: ${path.basename(vimFile)} (${route || 'no route'} route${skipped ? ', ' + skipped + ' item(s) only another route can show' : ''})\n\nCode checks`);
   for (const e of (exp.code || []).filter(here)) {
     const want = e.result.split(' or ');
-    const hits = results.filter(r => r.rule === e.rule && (!e.where || r.where === e.where));
-    line(hits.some(r => want.includes(r.status)), `${e.rule}${e.where ? ' in ' + e.where : ''}: expected ${e.result}, got ${hits.map(r => r.status).join(', ') || 'no result'}`);
+    const hits = results.filter(r => r.rule === e.rule && (!e.where || r.where === e.where) && (!e.where_has || String(r.where).includes(e.where_has)));
+    line(hits.some(r => want.includes(r.status)), `${e.rule}${e.where ? ' in ' + e.where : ''}${e.where_has ? ' in ' + e.where_has : ''}: expected ${e.result}, got ${hits.map(r => r.status).join(', ') || 'no result'}`);
   }
   console.log('\nOpenBEP parameters');
   for (const e of (exp.quality || []).filter(here)) {

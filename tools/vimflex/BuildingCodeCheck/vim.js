@@ -143,7 +143,7 @@
     const roomKind = e => {
       const sp = P(e, 'OB_SleepingRoom'), up = P(e, 'OB_RoomUse'), use = up && up.raw !== '' ? String(up.shown || up.raw) : '';
       const sleep = sp && sp.raw !== '' ? /^(1|true|yes|oui)$/i.test(String(sp.raw).trim()) : undefined, lbl = name(e);
-      if (sleep !== undefined || use) return { bedroom: sleep ?? /^bedroom$/i.test(use), hall: !sleep && /^(hallway|corridor)$/i.test(use), how: 'OpenBEP' };
+      if (sleep !== undefined || use) return { bedroom: sleep ?? /^bedroom$/i.test(use), hall: !sleep && /(hallway|corridor|couloir)/i.test(use), how: 'OpenBEP' };
       return { bedroom: BED.test(lbl), hall: !BED.test(lbl) && HALL.test(lbl), how: 'name' };
     };
     const rooms = roomEl.map((e, ri) => ({ ri, e, label: (/^IfcSpace$/.test(cat(e)) && P(e, 'Name') && P(e, 'Name').raw) ? String(P(e, 'Name').raw) : name(e), level: elLevel[e] })).filter(r => r.e >= 0).map(r => ({ ...r, ...roomKind(r.e) }));
@@ -277,6 +277,72 @@
     }
     const loose = rails.filter(r => !r.used && r.kind === 'handrail').length;
     if (loose) warnings.push(`${loose} handrail${loose > 1 ? 's are' : ' is'} not hosted on a stair, so ${loose > 1 ? 'they were' : 'it was'} not checked.`);
+
+    // Buildings with more than one home: which home each room belongs to (OpenBEP OB_SuiteId on the room), shared
+    // corridors, the doors from each home onto them, and the fire separations between homes (walls flagged with
+    // OB_FireCompartmentBoundary). As in assets/ifc.js, widths come only from parameters, never from geometry.
+    const txt = (e, nm) => { const p = P(e, nm); return p && p.raw !== '' ? String(p.shown || p.raw).trim() : ''; };
+    const unitOf = new Map(rooms.map(r => [r.ri, txt(r.e, 'OB_SuiteId')]));
+    const units = [...new Set([...unitOf.values()].filter(Boolean))];
+    const unitStoreys = u => new Set(rooms.filter(r => unitOf.get(r.ri) === u).map(r => r.level)).size;
+    const homeStoreys = units.length ? Math.max(...units.map(unitStoreys)) : undefined;
+    const sharedRoom = r => !base.is_house && units.length > 0 && !unitOf.get(r.ri);
+    if (!base.is_house && !units.length && rooms.length) warnings.push(`The building holds ${base.dwelling_units} homes but no room has OB_SuiteId, so shared corridors, suite doors and the walls between homes could not be told apart.`);
+    if (homeStoreys !== undefined) {
+      const h = elements.find(x => x.id === hid);
+      h.facts.home_storeys = homeStoreys; note(hid, 'home_storeys', 'derived', `The most floors any home (OB_SuiteId) has rooms on: ${homeStoreys}`);
+    }
+    // a length parameter in mm: Revit Length parameters are in feet; a plain number is taken as mm
+    const mm = (e, nm) => { const p = P(e, nm); if (!p || p.raw === '') return undefined; const x = num(p); if (x === undefined) { const k = nm + ' = "' + (p.shown || p.raw) + '"'; bad.set(k, (bad.get(k) || 0) + 1); return undefined; } return /length|distance/i.test(p.type) || (!p.type && !fromIfc) ? Math.round(x * FT) : Math.round(x); };
+    const STAIRUSE = /stair|escalier/i;
+    for (const r of rooms.filter(r => r.hall)) {
+      const id = gid(r.e), f = { hallway: true };
+      const w = mm(r.e, 'OB_ClearWidth');
+      if (w !== undefined) { f.hallway_width = w; note(id, 'hallway_width', 'obc', 'OpenBEP OB_ClearWidth on the room'); }
+      f.public_corridor = sharedRoom(r);
+      note(id, 'public_corridor', 'derived', f.public_corridor ? 'A corridor that belongs to no home (no OB_SuiteId) in a building with several homes' : base.is_house ? 'A hallway in a house' : `A hallway inside ${unitOf.get(r.ri) || 'a home'}`);
+      const nok = obc(r.e, 'hallway_narrow_ok');
+      f.hallway_narrow_ok = nok === undefined ? false : !!nok; note(id, 'hallway_narrow_ok', nok === undefined ? 'derived' : 'obc', nok === undefined ? 'The model does not mark a second way out at the bedroom end of this hallway, so the full 860 mm applies' : 'Parameter hallway_narrow_ok');
+      if (w === undefined) warnings.push(`${r.label}: no OB_ClearWidth, so its width could not be checked.`);
+      add('hallway', id, r.label, f, [r.e]);
+    }
+    const roomByRi = new Map(rooms.map(r => [r.ri, r]));
+    for (let i = 0; i < n; i++) {
+      if (!/^doors$/i.test(rcat(i)) || !typeEl.has(i)) continue;
+      const sides = (sideRooms.get(i) || []).map(ri => roomByRi.get(ri)).filter(Boolean);
+      const id = gid(i), f = { door: true };
+      const shared = sides.find(r => sharedRoom(r) && (r.hall || STAIRUSE.test(txt(r.e, 'OB_RoomUse') + ' ' + r.label)));
+      const outside = sides.length === 1;
+      f.door_role = outside ? 'outside' : /bath|salle de bain|wc|toilet/i.test(sides.map(r => txt(r.e, 'OB_RoomUse') + ' ' + r.label).join(' ')) ? 'bathroom' : 'room';
+      note(id, 'door_role', 'derived', outside ? 'A door with a room on one side only: taken as an outside door' : 'A door between rooms');
+      f.exterior = outside; note(id, 'exterior', 'derived', outside ? 'Revit gives a room on one side only' : 'Rooms on both sides');
+      f.suite_exit = !base.is_house && !!shared && sides.some(r => unitOf.get(r.ri));
+      note(id, 'suite_exit', 'derived', f.suite_exit ? `The door out of ${sides.map(r => unitOf.get(r.ri)).filter(Boolean)[0]} onto the shared ${shared.label}` : base.is_house ? 'Doors in a house are exempt from the exit door sizes' : 'Not a door from a home onto a shared corridor or stair');
+      const w = mm(i, 'Width') ?? mm(i, 'Overall Width') ?? mm(i, 'Rough Width'), h = mm(i, 'Height') ?? mm(i, 'Overall Height') ?? mm(i, 'Rough Height'), cw = mm(i, 'OB_ClearWidth');
+      if (w !== undefined) { f.door_width = w; note(id, 'door_width', 'ifc', fromIfc ? 'IFC: door OverallWidth' : 'Revit: door Width (the leaf)'); }
+      if (h !== undefined) { f.door_height = h; note(id, 'door_height', 'ifc', fromIfc ? 'IFC: door OverallHeight' : 'Revit: door Height'); }
+      if (cw !== undefined) { f.door_clear_width = cw; note(id, 'door_clear_width', 'obc', 'OpenBEP OB_ClearWidth on the door'); }
+      f.drop = 0; note(id, 'drop', 'assumed', 'Assumed no drop beside the door');
+      add('door', id, (name(i) && name(i) !== typeName(i) ? name(i) + ' (' + typeName(i) + ')' : typeName(i) || 'Door') + (sides.length ? ': ' + sides.map(r => r.label).join(' / ') : ''), f, [i]);
+    }
+    const RATE = v => { const s = String(v).toLowerCase().replace(',', '.'); const x = parseFloat(s); if (!isFinite(x)) return undefined; if (/min/.test(s)) return Math.round(x); if (/h|hr|heure/.test(s) || x <= 4) return Math.round(x * 60); return Math.round(x); };
+    let seps = 0;
+    for (let i = 0; i < n; i++) {
+      if (!/^walls$/i.test(rcat(i))) continue;
+      const fb = P(i, 'OB_FireCompartmentBoundary'); if (!fb || !yes(fb.raw)) continue;
+      seps++;
+      const id = gid(i), f = { separation: true };
+      note(id, 'separation', 'obc', 'OpenBEP OB_FireCompartmentBoundary on the wall');
+      const rp = P(i, 'OB_FireResistanceRating'), tn = typeName(i);
+      let fr = rp && rp.raw !== '' ? RATE(rp.shown || rp.raw) : undefined, how = 'OpenBEP OB_FireResistanceRating: "' + (rp ? rp.shown || rp.raw : '') + '"';
+      if (fr === undefined && rp && rp.raw !== '') { const k = 'OB_FireResistanceRating = "' + (rp.shown || rp.raw) + '"'; bad.set(k, (bad.get(k) || 0) + 1); }
+      if (fr === undefined) { const m = /(\d+(?:[.,]\d+)?)\s*(h|hr|hour|heure|min)\b/i.exec(tn); if (m) { fr = RATE(m[1] + ' ' + m[2]); how = `Guessed from the wall type name "${tn}"`; } }
+      if (fr !== undefined) { f.fire_rating = fr; note(id, 'fire_rating', how.startsWith('Guessed') ? 'derived' : 'obc', how); }
+      if (homeStoreys !== undefined) { f.home_storeys = homeStoreys; note(id, 'home_storeys', 'derived', 'The most floors any home in the building has rooms on'); }
+      const lv = levels.find(l => l.li === elLevel[i]);
+      add('separation', id, `${name(i) && name(i) !== tn ? name(i) + ': ' : ''}${tn || 'Wall'}${lv ? ' (' + lv.name + ')' : ''}`, f, [i]);
+    }
+    if (!base.is_house && !seps) warnings.push('No wall has OB_FireCompartmentBoundary, so the fire separations between homes could not be checked.');
 
     for (const e of elements) for (const k of Object.keys(e.facts)) if (!(prov[e.id] || {})[k] && baseProv[k]) note(e.id, k, baseProv[k].from, baseProv[k].note);
     for (const [k, c] of bad) warnings.push(`${c} element${c > 1 ? 's have' : ' has'} ${k}, which is not a ${/OB_Interconnected|interconnected|hardwired|battery|ceiling/i.test(k) ? 'yes/no' : 'number'}, so it was left out.`);

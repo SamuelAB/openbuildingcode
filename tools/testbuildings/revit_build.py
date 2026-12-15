@@ -7,7 +7,7 @@
 # Spec shapes (all lengths in mm, points [x, y] in mm):
 #   levels:   [{name, elev_mm}]                        reuses the template's levels in order, then adds more
 #   walls:    {width_mm, depth_mm, height_mm, partitions_x_mm, level}   a rectangle (south/east/north/west)
-#          or [{id, level, from, to, height_mm}]        explicit segments
+#          or [{id, level, from, to, height_mm, type, values}]   explicit segments (type matches a wall type name)
 #   rooms:    [{name, level, x_mm, y_mm, values}]
 #   windows / doors: [{wall, at_mm | x_mm/y_mm, type, sill_mm, values, in_room}]  type matches "Family : Type"
 #   alarms:   [{name, room | x_mm/y_mm, level, height_mm, values}]   needs families.smoke_alarm (an .rfa)
@@ -118,6 +118,11 @@ try:
         lv = LV(s.get('level'))
         wa = Wall.Create(d, Line.CreateBound(P(*s['from']), P(*s['to'])), lv.Id, False)
         wa.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).Set(s['height_mm'] * MM)
+        if s.get('type'):
+            wt, _ = pick(BuiltInCategory.OST_Walls, s['type'], WallType); wa.ChangeTypeId(wt.Id)
+        mk = wa.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+        if mk: mk.Set(s['id'])
+        fill(wa, s.get('values', {}), 'wall ' + s['id'])
         walls[s['id']] = (wa, s)
     d.Regenerate()
 
@@ -140,6 +145,9 @@ try:
         sym, lab = pick(cat, op.get('type'))
         fi = d.Create.NewFamilyInstance(loc, sym, wa, LV(s.get('level')), Structure.StructuralType.NonStructural)
         if 'sill_mm' in op: fi.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM).Set(op['sill_mm'] * MM)
+        if op.get('name'):
+            mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+            if mk: mk.Set(op['name'])
         fill(fi, op.get('values', {}), what)
         return lab
     report['windows'] = [place_opening(o, BuiltInCategory.OST_Windows, 'window in ' + o.get('in_room', '?')) for o in SPEC.get('windows', [])]
