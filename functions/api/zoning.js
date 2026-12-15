@@ -26,10 +26,12 @@ const FACTS = [
 const pick = (attrs, names) => { for (const n of [].concat(names || [])) { const k = Object.keys(attrs).find(a => a.toLowerCase() === n.toLowerCase()); if (k && attrs[k] !== null && !/^\s*(<?null>?)?\s*$/i.test(String(attrs[k]))) return attrs[k]; } return null; };
 const day = ms => (ms && !isNaN(new Date(ms))) ? new Date(ms).toISOString().slice(0, 10) : null;
 
+let TRACE = null; // ?debug=1: what each city service answered, to fix field names
 async function getJSON(url, ttl = 3600) {
   const r = await fetch(url, { headers: UA, cf: { cacheTtl: ttl, cacheEverything: true } });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const t = await r.text();
+  if (TRACE) TRACE.push({ url, status: r.status, body: t.slice(0, 1500) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = JSON.parse(t);
   if (d && d.error) throw new Error(d.error.message || 'service error');
   return d;
@@ -118,9 +120,11 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const place = (u.searchParams.get('place') || '').slice(0, 60);
   const lat = +u.searchParams.get('lat'), lon = +u.searchParams.get('lon');
   if (!/^[A-Z]{2}(-[a-z0-9-]+)?$/.test(place) || !(lat > 41 && lat < 84) || !(lon > -142 && lon < -52)) return json({ error: 'bad-request', usage: '/api/zoning?place=ON-ottawa&lat=45.4215&lon=-75.6972' }, 400, 0);
+  const debug = u.searchParams.get('debug') === '1';
+  TRACE = debug ? [] : null;
   const cache = caches.default;
   const key = new Request(`https://cache.openbuildingcode.ca/zoning/v1/${place}/${lat.toFixed(5)},${lon.toFixed(5)}`);
-  const hit = await cache.match(key);
+  const hit = !debug && await cache.match(key);
   if (hit) return hit;
   const asset = async p => { try { const r = await env.ASSETS.fetch(new URL(p, u.origin)); return r.ok ? await r.json() : null; } catch (e) { return null; } };
   const sources = await asset('/data/zoning/sources.json');
@@ -135,7 +139,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
       const { feats, date } = await (layer.kind === 'ods' ? ods : arcgis)(layer, lat, lon);
       if (!feats.length) return { ...meta, status: 'outside', data_date: date };
       const r = readLayer(layer, feats[0]);
-      return { ...meta, status: 'found', data_date: date || (layer.date_field ? String(pick(feats[0], layer.date_field) || '').slice(0, 10) || null : null), role: layer.role || 'zone', ...r, more: feats.length > 1 ? feats.length - 1 : 0 };
+      return { ...meta, status: 'found', data_date: date || (layer.date_field ? day(Date.parse(String(pick(feats[0], layer.date_field) || '').replace(/(\d{4}).*$/, '$1') + ' 12:00 UTC')) : null), role: layer.role || 'zone', ...r, more: feats.length > 1 ? feats.length - 1 : 0 };
     } catch (e) { return { ...meta, status: 'error', error: String(e.message || e).slice(0, 200) }; }
   }));
 
@@ -163,7 +167,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   }
   if (zoneLayer && zoneLayer.rules_url && !rules) rules = { url: zoneLayer.rules_url };
   const missing = FACTS.map(f => f[0]).filter(k => !facts[k]);
-  const res = json({ ...base, status: zoneLayer ? 'found' : layers.some(l => l.status === 'error') ? 'error' : 'outside', bylaw: cfg.bylaw || null, map: cfg.map || null, facts, missing, rules, layers });
-  if (zoneLayer) waitUntil(cache.put(key, res.clone()));
+  const res = json({ ...base, status: zoneLayer ? 'found' : layers.some(l => l.status === 'error') ? 'error' : 'outside', bylaw: cfg.bylaw || null, map: cfg.map || null, facts, missing, rules, layers, ...(debug ? { trace: TRACE } : {}) });
+  if (zoneLayer && !debug) waitUntil(cache.put(key, res.clone()));
   return res;
 }
