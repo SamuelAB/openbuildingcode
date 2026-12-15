@@ -32,6 +32,17 @@ Another 20 cities have links to their official zoning map or by-law: see [data/z
 
 Place ids are the ones in [data/municipalities.json](../data/municipalities.json). `GET /api/geocode?q=...` returns address suggestions. Both answers are cached for a day.
 
+## Nearest fire station
+
+The same address also gives the nearest fire station and the driving time to it. Small buildings and houses (9.10.14.3 and 9.10.15.3) and large buildings (3.2.3.1) must count only half the distance to the property line when the fire department can't arrive within 10 minutes on at least 9 calls in 10, unless the building is sprinklered.
+
+- Stations come from OpenStreetMap (every place tagged as a fire station within 30 km, widening to 200 km), under the Open Database Licence.
+- Road distance and driving time come from OSRM, routing on OpenStreetMap roads at road speeds. Traffic, lights and sirens are not counted.
+- The time from the call to arrival adds about 1.1 minutes to take the call and 1.3 minutes for a full-time crew to get rolling (the targets in NFPA 1710, the United States standard for career fire departments). Volunteer crews first drive to the station, which adds several minutes.
+- More than 10 minutes of driving: the rule applies. More than 10 minutes with the call and turnout added: it probably applies. Otherwise the department's own response records for the area decide it.
+
+`GET /api/fire?lat=45.4215&lon=-75.6972` returns the six nearest stations with straight-line distance, road distance, minutes, and the verdict.
+
 ## Adding a city
 
 Add the city to `data/zoning/sources.json`: its official map and by-law links, and for each open map layer its address, type (`arcgis` or `ods`) and which fields hold the zone and the numbers. Add a file in `data/zoning/zones/` for the rules of its common zones, with the section and the date you read it.

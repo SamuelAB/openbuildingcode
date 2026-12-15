@@ -1,0 +1,90 @@
+// Cloudflare Pages Function: the nearest fire stations to a point, with road distance and driving time.
+// GET /api/fire?lat=45.42&lon=-75.69
+// Stations: OpenStreetMap (amenity=fire_station), through the Overpass API. Open Database Licence.
+// Road distance and time: OSRM routing on OpenStreetMap roads (router.project-osrm.org), car speeds, no traffic.
+// Used for the code rules that change when the fire department is slow to arrive (9.10.14.3, 9.10.15.3, 3.2.3.1).
+const json = (body, status = 200, maxAge = 604800) => new Response(JSON.stringify(body, null, 1), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${maxAge}`, 'access-control-allow-origin': '*' } });
+const UA = { 'user-agent': 'openbuildingcode.ca fire station distance (+https://openbuildingcode.ca/docs/ZONING.html)' };
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r, x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+let TRACE = null;
+
+async function stations(lat, lon, radius) {
+  const q = `[out:json][timeout:20];(node["amenity"="fire_station"](around:${radius},${lat},${lon});way["amenity"="fire_station"](around:${radius},${lat},${lon});relation["amenity"="fire_station"](around:${radius},${lat},${lon}););out center tags 60;`;
+  let err;
+  for (const host of OVERPASS) {
+    try {
+      const r = await fetch(host, { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+      const t = await r.text();
+      if (TRACE) TRACE.push({ host, status: r.status, body: t.slice(0, 600) });
+      if (!r.ok) { err = new Error(`map data HTTP ${r.status}`); continue; }
+      return JSON.parse(t).elements.map(e => {
+        const p = e.type === 'node' ? { lat: e.lat, lon: e.lon } : e.center;
+        const g = e.tags || {};
+        if (!p) return null;
+        const vol = g['fire_station:type'] || g['operator:type'] || g.volunteer || null;
+        return { name: g.name || g['name:en'] || g['name:fr'] || g.operator || 'Fire station', operator: g.operator || null, lat: p.lat, lon: p.lon, crew: /volunteer|yes/i.test(String(vol || '')) ? 'volunteer' : /career|full|professional/i.test(String(vol || '')) ? 'full-time' : null, osm: `https://www.openstreetmap.org/${e.type}/${e.id}` };
+      }).filter(Boolean);
+    } catch (e) { err = e; }
+  }
+  throw err || new Error('map data unavailable');
+}
+
+async function drive(from, list) {
+  const coords = [from, ...list].map(p => `${p.lon.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
+  const src = list.map((_, i) => i + 1).join(';');
+  const u = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=${src}&destinations=0&annotations=duration,distance`;
+  const r = await fetch(u, { headers: UA });
+  const t = await r.text();
+  if (TRACE) TRACE.push({ url: u, status: r.status, body: t.slice(0, 600) });
+  if (!r.ok) throw new Error(`routing HTTP ${r.status}`);
+  const d = JSON.parse(t);
+  if (d.code !== 'Ok') throw new Error(d.message || d.code);
+  return list.map((_, i) => ({ s: d.durations[i] && d.durations[i][0], m: d.distances && d.distances[i] && d.distances[i][0] }));
+}
+
+export async function onRequestGet({ request, waitUntil }) {
+  const u = new URL(request.url);
+  const lat = +u.searchParams.get('lat'), lon = +u.searchParams.get('lon');
+  if (!(lat > 41 && lat < 84) || !(lon > -142 && lon < -52)) return json({ error: 'bad-request', usage: '/api/fire?lat=45.4215&lon=-75.6972' }, 400, 0);
+  const debug = u.searchParams.get('debug') === '1';
+  TRACE = debug ? [] : null;
+  const cache = caches.default;
+  const key = new Request(`https://cache.openbuildingcode.ca/fire/v1/${lat.toFixed(4)},${lon.toFixed(4)}`);
+  const hit = !debug && await cache.match(key);
+  if (hit) return hit;
+  const here = { lat, lon };
+  const base = {
+    lat, lon, read_at: new Date().toISOString(),
+    sources: {
+      stations: { title: 'OpenStreetMap fire stations', url: 'https://www.openstreetmap.org/copyright', licence: 'Open Database Licence' },
+      roads: { title: 'OSRM routing on OpenStreetMap roads', url: 'https://project-osrm.org/', note: 'Car driving time at road speeds, with no traffic, lights or sirens' }
+    }
+  };
+  let list = [];
+  try {
+    for (const radius of [30000, 80000, 200000]) { list = await stations(lat, lon, radius); if (list.length) break; }
+  } catch (e) { return json({ ...base, status: 'error', error: String(e.message || e), ...(debug ? { trace: TRACE } : {}) }, 200, 0); }
+  if (!list.length) return json({ ...base, status: 'none', stations: [], ...(debug ? { trace: TRACE } : {}) }, 200, 86400);
+  list.forEach(s => { s.km_straight = +km(here, s).toFixed(2); });
+  list.sort((a, b) => a.km_straight - b.km_straight);
+  list = list.slice(0, 6);
+  let routed = true;
+  try {
+    const d = await drive(here, list);
+    d.forEach((x, i) => { if (x.s != null) { list[i].minutes = +(x.s / 60).toFixed(1); list[i].km_road = +(x.m / 1000).toFixed(1); } });
+    list.sort((a, b) => (a.minutes ?? 1e9) - (b.minutes ?? 1e9));
+  } catch (e) { routed = false; base.routing_error = String(e.message || e); }
+  const n = list[0];
+  // the rule's test is time from the call to the first truck arriving; driving is only part of it
+  const handling = 64 / 60, turnout = 80 / 60; // NFPA 1710 (2020) targets for a full-time crew: call handling 64 s, turnout 80 s
+  let verdict = null;
+  if (routed && n.minutes != null) {
+    const est = n.minutes + handling + turnout;
+    verdict = n.minutes > 10 ? 'slow' : est > 10 ? 'likely-slow' : n.minutes > 6 ? 'depends-on-crew' : 'likely-fast';
+    base.estimate = { full_time_crew_minutes: +est.toFixed(1), parts: { call_handling: handling, crew_turnout: turnout, drive: n.minutes }, basis: 'Call handling 64 s and crew turnout 80 s are the NFPA 1710 targets for full-time crews; volunteer crews first travel to the station, which adds several minutes.' };
+  }
+  const res = json({ ...base, status: 'found', routed, verdict, nearest: n, stations: list, rules: ['9.10.14.3', '9.10.15.3', '3.2.3.1'], ...(debug ? { trace: TRACE } : {}) });
+  if (!debug) waitUntil(cache.put(key, res.clone()));
+  return res;
+}
