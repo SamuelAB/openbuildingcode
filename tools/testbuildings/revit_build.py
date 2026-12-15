@@ -395,6 +395,30 @@ try:
 except Exception as e:
     t.RollBack(); report['notes'].append('views step failed: %s' % e)
 
+# ---------- site: the lot line (assumed lot), as a property line, else as model lines on the level nearest grade ----------
+site = SPEC.get('site')
+if site and site.get('lot_mm'):
+    t = Transaction(d, 'Lot line'); t.Start()
+    try:
+        pts = site['lot_mm']
+        segs = [Line.CreateBound(P(pts[i][0], pts[i][1]), P(pts[(i + 1) % len(pts)][0], pts[(i + 1) % len(pts)][1])) for i in range(len(pts))]
+        try:
+            loop = CurveLoop()
+            for c in segs: loop.Append(c)
+            PropertyLine.Create(d, List[CurveLoop]([loop]))   # not in every Revit API version; fall back below
+            report['lot_line'] = 'property line'
+        except Exception as e:
+            report['notes'].append('property line: %s; drew model lines instead' % e)
+            base = sorted(levels.values(), key=lambda lv: abs(lv.Elevation))[0]
+            up = XYZ(0, 0, base.Elevation)
+            sp = SketchPlane.Create(d, Plane.CreateByNormalAndOrigin(XYZ.BasisZ, up))
+            for c in segs:
+                mc = d.Create.NewModelCurve(Line.CreateBound(c.GetEndPoint(0) + up, c.GetEndPoint(1) + up), sp)
+            report['lot_line'] = 'model lines on ' + base.Name
+        t.Commit()
+    except Exception as e:
+        t.RollBack(); report['notes'].append('lot line step failed: %s' % e)
+
 out = SPEC['save_as']
 if not os.path.isdir(os.path.dirname(out)): os.makedirs(os.path.dirname(out))
 so = SaveAsOptions(); so.OverwriteExistingFile = True
