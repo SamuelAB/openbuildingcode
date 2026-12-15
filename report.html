@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report a bug | Building Code Bug Tracker</title>
-<meta name="description" content="Report a rule in a Canadian building code that is contradictory, outdated, impossible to get, or absurd in practice. Two minutes, no account.">
+<meta name="description" content="Report a rule in a Canadian building code that is contradictory, outdated, impossible to get, or absurd in practice, on GitHub.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Building Code Bug Tracker">
 <meta property="og:title" content="Report a bug">
@@ -61,7 +61,7 @@
 </header>
 <main class="wrap">
   <h1>Report a bug in the building code</h1>
-  <p class="lede">Seen a rule that contradicts another, costs money for no benefit, or that you could not even get a copy of? Tell us. It takes two minutes, and you do not need an account.</p>
+  <p class="lede">Seen a rule that contradicts another, costs money for no benefit, or that you could not even get a copy of? Report it on GitHub, where every bug and its fix is tracked in the open. It takes a few minutes.</p>
   <div data-art="report"></div>
 
   <section id="what">
@@ -75,41 +75,16 @@
   </section>
 
   <section id="form">
-    <h2>Tell us what you found</h2>
-    <p class="muted">Only the first two boxes are required. An article number helps us a lot, but a plain description is enough to start.</p>
-    <form class="report" id="report" novalidate>
-      <div class="row">
-        <div><label for="r-jur">Where? <small>(required)</small></label>
-          <select id="r-jur" name="jurisdiction" required>
-            <option value="">Choose a province or territory</option>
-            <option>National (all of Canada)</option><option>British Columbia</option><option>Alberta</option><option>Saskatchewan</option><option>Manitoba</option><option>Ontario</option><option>Quebec</option><option>New Brunswick</option><option>Nova Scotia</option><option>Prince Edward Island</option><option>Newfoundland and Labrador</option><option>Yukon</option><option>Northwest Territories</option><option>Nunavut</option>
-          </select></div>
-        <div><label for="r-mun">City or town <small>(if it is a local rule)</small></label>
-          <input id="r-mun" name="municipality" maxlength="100" autocomplete="address-level2"></div>
-      </div>
-      <label for="r-what">What happens? <small>(required)</small></label>
-      <textarea id="r-what" name="what" required minlength="20" maxlength="4000" placeholder="The rule, the situation, and why the result makes no sense."></textarea>
-      <label for="r-art">Code and article number <small>(if you know it)</small></label>
-      <input id="r-art" name="article" maxlength="200" placeholder="Example: Quebec Construction Code, Chapter I, article 3.2.5.12">
-      <label for="r-ev">Links or evidence <small>(optional)</small></label>
-      <textarea id="r-ev" name="evidence" maxlength="2000" style="min-height:4rem" placeholder="Official pages, news articles, a ruling, a permit decision."></textarea>
-      <label for="r-fix">How would you fix it? <small>(optional)</small></label>
-      <textarea id="r-fix" name="fix" maxlength="2000" style="min-height:4rem"></textarea>
-      <div class="row">
-        <div><label for="r-role">You are <small>(optional)</small></label>
-          <select id="r-role" name="role"><option value="">Prefer not to say</option><option>Building official or inspector</option><option>Architect or designer</option><option>Engineer</option><option>Builder or contractor</option><option>Owner or developer</option><option>Other</option></select></div>
-        <div><label for="r-mail">Email <small>(optional, only so we can ask you a question; never published)</small></label>
-          <input id="r-mail" name="email" type="email" maxlength="200" autocomplete="email"></div>
-      </div>
-      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <div id="r-captcha" style="margin-top:14px"></div>
-      <div id="r-note" role="status" aria-live="polite"></div>
-      <div class="actions">
-        <button class="btn primary" type="submit" id="r-send"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=33a6841c#i-flag"/></svg>Send report</button>
-        <button class="btn ghost" type="button" id="r-copy">Copy as text</button>
-      </div>
-      <p class="fine">Please do not paste long passages of code text (copyright) or anyone's personal details.</p>
-    </form>
+    <h2>How to report it on GitHub</h2>
+    <ol class="steps">
+      <li><b>Get a free GitHub account.</b> <a href="https://github.com/signup" rel="noopener">Sign up</a> with an email address, or <a href="https://github.com/login" rel="noopener">sign in</a> if you have one.</li>
+      <li><b>Check that it is not already reported.</b> Look through the <a href="https://github.com/SamuelAB/building-code-canada/issues?q=is%3Aissue+label%3Abug-report" rel="noopener">reported bugs</a>. If it is there, add a comment or a thumbs-up instead of a new report.</li>
+      <li><b>Open the bug form.</b> Press the button below. It opens our form on GitHub.</li>
+      <li><b>Fill in where and what happens.</b> Only those two are required. The code and article number, links to evidence and your proposed fix help a lot but are optional. You can drag a photo or screenshot into any box.</li>
+      <li><b>Press "Create".</b> GitHub emails you when we reply or the bug changes status.</li>
+    </ol>
+    <p class="actions"><a class="btn primary" href="https://github.com/SamuelAB/building-code-canada/issues/new?template=code-bug.yml" rel="noopener"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=33a6841c#i-flag"/></svg>Report a bug on GitHub</a></p>
+    <p class="fine">Everything you write on GitHub is public. Do not paste long passages of code text (copyright) or anyone's personal details, including your own.</p>
   </section>
 
   <section id="next">
@@ -126,7 +101,6 @@
   <p>Not legal advice. Always confirm the code in force with the authority having jurisdiction. <a href="about.html">About this site</a>.</p>
 </footer>
 <script src="assets/art.js?v=959e1469"></script>
-<script src="assets/report.js?v=e1b63907"></script>
 <script src="assets/menu.js?v=a99ada46"></script>
 </body>
 </html>
