@@ -44,6 +44,67 @@
   const lead = (x1, y1, x2, y2, t, anchor = 'start') => `<path class="leader" d="M${x1} ${y1}L${x2} ${y2}"/><circle class="dot" cx="${x1}" cy="${y1}" r="2"/><text class="lb" x="${x2 + (anchor === 'start' ? 4 : -4)}" y="${y2 + 3}" text-anchor="${anchor}">${t}</text>`;
   const fig = (title, body, note) => `<svg class="bk-fig" viewBox="0 0 640 274" role="img"><title>${esc(title)}</title>${body}<text class="note" x="16" y="268">${note}</text></svg>`;
   const ground = y => `<path class="grade" d="M10 ${y}H630"/>`;
+  // ---- one cover drawing per volume (key = ?part= value)
+  const arr = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+    return `<path class="ld" d="M${x1} ${y1}L${x2} ${y2}"/><path class="ldh" d="M${x2} ${y2}L${(x2 - h * Math.cos(a - .4)).toFixed(1)} ${(y2 - h * Math.sin(a - .4)).toFixed(1)}L${(x2 - h * Math.cos(a + .4)).toFixed(1)} ${(y2 - h * Math.sin(a + .4)).toFixed(1)}Z"/>`; };
+  const COVERS = {
+    a: () => fig('Elevations of a small and a large building. Part 9 covers houses and small buildings of up to 3 storeys and 600 square metres for most uses; bigger buildings, and assembly, care and high-hazard uses, follow Parts 3 to 6.',
+      `${ground(236)}<rect class="poche" x="90" y="146" width="150" height="90"/>${[176, 206].map(y => `<path class="flr" d="M90 ${y}H240"/>`).join('')}
+       <path class="ext" d="M90 142V120M240 142V120"/>${dimH(90, 240, 126, 'UP TO 600 m²')}<path class="ext" d="M242 146H270M242 236H270"/>${dimV(264, 146, 236, '3 STOREYS', 'OR LESS', 'start')}
+       <text class="lb" x="165" y="256" text-anchor="middle">PART 9</text>
+       <rect class="poche" x="400" y="46" width="160" height="190"/>${[76, 106, 136, 166, 196].map(y => `<path class="flr" d="M400 ${y}H560"/>`).join('')}
+       <text class="lb" x="480" y="256" text-anchor="middle">PARTS 3 TO 6</text><text class="lb" x="392" y="120" text-anchor="end">BIGGER, OR</text><text class="lb" x="392" y="134" text-anchor="end">ASSEMBLY, CARE,</text><text class="lb" x="392" y="148" text-anchor="end">HIGH HAZARD</text>`,
+      'Elevations. Division A sorts every building into the Parts that govern it.'),
+    general: () => fig('A drawing sheet with its title block: the professional seal, the drawing list a permit needs, and the field review that follows on site.',
+      `<rect class="wall" x="80" y="24" width="480" height="222"/><rect class="wall" x="420" y="24" width="140" height="222"/>
+       <path class="flr" d="M420 90H560M420 150H560M420 200H560"/>
+       <circle class="fan" cx="490" cy="57" r="24"/><text class="lb" x="490" y="60" text-anchor="middle">SEAL</text>
+       <text class="lb" x="430" y="112">DESIGNER</text><text class="lb" x="430" y="126">OF RECORD</text>
+       <text class="lb" x="430" y="172">FIELD REVIEW</text><text class="lb" x="430" y="186">ON SITE</text>
+       <text class="lb" x="430" y="222">CLIMATE DATA</text><text class="lb" x="430" y="236">APPENDIX C</text>
+       ${['SITE PLAN', 'FLOOR PLANS', 'STRUCTURE', 'FOUNDATIONS', 'ENVELOPE (PART 5)', 'HEATING AND VENTILATION (PART 6)', 'FIRE PROTECTION'].map((t, i) => `<path class="flr" d="M100 ${52 + i * 26}H112"/><text class="lb" x="120" y="${55 + i * 26}">${t}</text>`).join('')}`,
+      'Drawing sheet. What a permit application shows and who stands behind it.'),
+    2: () => fig('Section through a livestock barn over a liquid manure pit: the pit must be vented to the outdoors, and the barn ventilated, because manure gases can kill.',
+      `<rect class="soil" x="10" y="186" width="620" height="70"/>${ground(186)}
+       <path class="wall" d="M160 186V90L320 40L480 90V186"/><path class="flr" d="M160 186H480"/>
+       <rect class="solid" x="190" y="190" width="260" height="46"/><text class="lb" x="320" y="217" text-anchor="middle">LIQUID MANURE PIT</text>
+       <rect class="equip" x="466" y="110" width="14" height="30"/>${arr(482, 125, 540, 125)}<text class="lb" x="546" y="128">EXHAUST FAN</text>
+       ${arr(320, 222, 320, 200)}${lead(200, 200, 90, 150, 'GASES RISE', 'end')}
+       <text class="lb" x="320" y="150" text-anchor="middle">GROUP G (FARM USE)</text>`,
+      'Section. Farm buildings are sorted by hazard and by whether people work in them.'),
+    4: () => fig('Section through a building showing the loads it must carry: snow on the roof, piled deeper where it drifts against a higher wall, wind on the walls, earthquake shaking at the base, all taken down to footings in the ground.',
+      `<rect class="soil" x="10" y="210" width="620" height="46"/>${ground(210)}
+       <path class="wall" d="M180 210V60H420V210"/><path class="wall" d="M420 210V120H540V210"/>
+       <rect class="solid" x="170" y="210" width="30" height="16"/><rect class="solid" x="400" y="210" width="40" height="16"/><rect class="solid" x="520" y="210" width="30" height="16"/>
+       ${[200, 240, 280, 320, 360, 400].map(x => arr(x, 30, x, 56)).join('')}<text class="lb" x="300" y="22" text-anchor="middle">SNOW AND RAIN</text>
+       <path class="ld" d="M424 104L500 116"/>${[440, 470, 500, 530].map((x, i) => arr(x, 84 - (3 - i) * 4 + i * 3, x, 116)).join('')}<text class="lb" x="560" y="96">DRIFT</text>
+       ${[90, 130, 170].map(y => arr(110, y, 176, y)).join('')}<text class="lb" x="104" y="76" text-anchor="end">WIND</text>
+       ${arr(240, 240, 330, 240)}${arr(330, 248, 240, 248)}<text class="lb" x="340" y="248">EARTHQUAKE</text>
+       ${lead(420, 222, 470, 244, 'FOOTINGS')}`,
+      'Section. Part 4 works out every load, combines them, and checks the structure and its foundations.'),
+    5: () => fig('Section through an outside wall: cladding with a drained space behind it, sheathing membrane, insulation, an air barrier and a vapour barrier on the warm side, with rain, air leaks and vapour each controlled by a layer.',
+      `<rect class="clad" x="200" y="30" width="14" height="210"/><rect class="sheath" x="232" y="30" width="10" height="210"/>
+       <rect class="insul" x="242" y="30" width="80" height="210"/><path class="vb" d="M326 30V240"/><rect class="gyp" x="330" y="30" width="10" height="210"/>
+       ${lead(207, 60, 120, 40, 'CLADDING', 'end')}${lead(223, 100, 120, 90, 'DRAINED SPACE', 'end')}${lead(237, 140, 120, 140, 'SHEATHING MEMBRANE', 'end')}
+       ${lead(282, 90, 420, 60, 'INSULATION (HEAT)')}${lead(326, 140, 420, 120, 'AIR AND VAPOUR BARRIER')}${lead(335, 190, 420, 180, 'INTERIOR FINISH')}
+       ${arr(140, 210, 196, 210)}<text class="lb" x="134" y="214" text-anchor="end">RAIN</text><text class="lb" x="130" y="258">OUTSIDE</text><text class="lb" x="380" y="258">INSIDE</text>`,
+      'Wall section. Each layer controls one thing: rain, air, heat or vapour.'),
+    6: () => fig('Section through a floor with a fan unit: outdoor air comes in through an intake kept away from exhaust outlets, is ducted to the rooms, and stale air is exhausted outside.',
+      `${ground(236)}<path class="wall" d="M120 236V40H520V236"/><path class="flr" d="M120 140H520"/>
+       <rect class="equip" x="150" y="60" width="70" height="44"/><text class="lb" x="185" y="86" text-anchor="middle">FAN UNIT</text>
+       <path class="duct" d="M220 80H480V110"/><path class="duct" d="M300 80V110"/><path class="duct" d="M400 80V110"/>
+       ${arr(60, 80, 146, 80)}<text class="lb" x="30" y="70">OUTDOOR AIR</text>
+       <path class="duct" d="M300 170V180H520"/><rect class="equip" x="280" y="160" width="40" height="12"/>${arr(524, 180, 590, 180)}<text class="lb" x="596" y="172">EXHAUST</text>
+       ${lead(400, 110, 430, 128, 'SUPPLY TO ROOMS')}`,
+      'Section. Part 6 sizes ventilation, ducts, heating and cooling, and keeps them safe in a fire.'),
+    '7-8': () => fig('Site plan of a building under construction next to a sidewalk: a covered way protects people walking past, a fence closes the site, and traffic is kept clear.',
+      `<path class="lot" d="M80 30H560"/><rect class="poche" x="180" y="50" width="280" height="110"/><text class="lb inv" x="320" y="110" text-anchor="middle">BUILDING UNDER CONSTRUCTION</text>
+       <path class="wall" d="M100 40V176H540V40"/><text class="lb" x="550" y="110">SITE FENCE</text>
+       <rect class="solid" x="100" y="180" width="440" height="22"/><text class="lb" x="320" y="195" text-anchor="middle">COVERED WAY OVER SIDEWALK</text>
+       <path class="grade" d="M40 214H600"/><text class="lb" x="320" y="240" text-anchor="middle">STREET</text>
+       ${arr(140, 230, 230, 230)}${arr(500, 250, 410, 250)}`,
+      'Site plan. Part 8 protects the public around construction and demolition.')
+  };
   const FIGS = {
     building3: () => fig('Elevation of a large building: its height in storeys, its footprint (building area), sprinklers on every floor and the streets it faces, which together set how it must be built.',
       `${ground(236)}<rect class="poche" x="250" y="56" width="150" height="180"/>${[86, 116, 146, 176, 206].map(y => `<path class="flr" d="M250 ${y}H400"/>`).join('')}
@@ -119,7 +180,7 @@
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
     <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> ${VOL.name} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
-  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : FIGS.parts();
+  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : COVERS[PKEY] ? COVERS[PKEY]() : FIGS.parts();
   if (PART === 3) {
     FIGS.building = FIGS.building3; delete FIGS.site; delete FIGS.build; delete FIGS.rooms;
     document.title = 'Clear Code, Part 3: large buildings · Open Building Code';
