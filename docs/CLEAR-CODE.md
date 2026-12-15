@@ -75,7 +75,8 @@ Facts (`data/code/facts.json`) are the shared vocabulary: what a person enters, 
 
 1. **Part 9, in story order.** Done: rooms and spaces (9.5), glass (9.6), windows and doors (9.7), stairs and guards (9.8), exits (9.9) and fire protection (9.10). Next: sound (9.11), plumbing, ventilation, heating and electrical (9.31 to 9.35), energy efficiency (9.36), then the construction Sections (foundations, framing, roofing, cladding, finishes). The [coverage map](../code.html#coverage) shows progress live.
 2. **Part 3, large buildings:** done Dec 15, 2026. All 542 Articles of Sections 3.1 to 3.9 are rewritten as 1,742 rules in `data/code/nbc2020-part3.json`, read in the [book](../book.html?part=3). 43 bugs found in the original are logged as CA-301 onward. Still to do: make more Part 3 rules checkable on 3D models, and let the engine treat the building size Articles as alternatives (a building meets one option, not all).
-3. **Provincial versions:** the same rule `id` with a province override, fed by the [code diffs](../diff.html).
-4. **The 2025 national code,** once provinces adopt it.
+3. **The other national codes:** done Dec 15, 2026. The whole National Fire Code (777 Articles, 1,091 rules), National Plumbing Code (287 Articles, 461 rules) and National Energy Code for Buildings (271 Articles, 504 rules) are rewritten in `data/code/nfc2020.json`, `npc2020.json` and `necb2020.json`, read in the [book](../book.html?part=nfc) and coloured on the [code map](../codemap.html?code=NFC). 144 bugs found in the originals are logged as CA-501 onward (Plumbing), CA-601 onward (Energy) and CA-701 onward (Fire). Built by `tools/build_code_volume.py` from writer batches, each checked against the official text.
+4. **Provincial versions:** the same rule `id` with a province override, fed by the [code diffs](../diff.html).
+5. **The 2025 national code,** once provinces adopt it.
 
 Each batch is checked against the official text before it is published, and every ambiguity found is logged as a bug.

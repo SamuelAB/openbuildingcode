@@ -48,7 +48,7 @@ cc, rules_of = {}, {}
 rank = {'done': 0, 'auto': 1, 'bug': 2}
 rule_issues = {}
 for f in sorted(glob.glob('data/code/*.json')):
-    if f.split('/')[-1].startswith('codemap'): continue
+    if not f.split('/')[-1].startswith('nbc2020-'): continue  # the Fire, Plumbing and Energy volumes have their own maps
     try: doc = json.load(open(f))
     except ValueError: continue
     if not isinstance(doc, dict) or not isinstance(doc.get('rules'), list): continue

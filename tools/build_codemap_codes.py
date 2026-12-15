@@ -211,6 +211,11 @@ def build(code, write=True):
            'sections': {f'{d}|{s}': t for (d, s), t in secs.items() if (d, s) in used_secs},
            'articles': art_list, 'standards': std, 'documents': documents}
     if write:
+        try:  # keep the Clear Code status written by tools/build_code_volume.py
+            old = json.load(open(f'data/code/codemap-{code}.json'))
+            for k in ('clear', 'rules', 'bugs'):
+                if k in old: out[k] = old[k]
+        except (OSError, ValueError): pass
         json.dump(out, open(f'data/code/codemap-{code}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     n_refs = sum(len(v) for v in std.values())
     print(f"{code}: {len(art_list)} articles ({dict(Counter(x['d'] for x in art_list))}), {len(out['parts'])} parts, {len(out['sections'])} sections, "
