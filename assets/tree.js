@@ -2,7 +2,7 @@
 (async function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const [tree, jurDoc, muniDoc] = await Promise.all(['data/access-tree.json', 'data/jurisdictions.json', 'data/municipalities.json'].map(u => fetch(u).then(r => r.json()).catch(() => null)));
+  const [tree, jurDoc, muniDoc, stdDoc] = await Promise.all(['data/access-tree.json', 'data/jurisdictions.json', 'data/municipalities.json', 'data/standards.json'].map(u => fetch(u).then(r => r.json()).catch(() => null)));
   if (!tree || !jurDoc) { $('#tree-sum').textContent = 'The tree could not be loaded.'; return; }
   const ST = tree.statuses, SYM = { free: '✓', strings: '!', paid: '$', missing: '?', unchecked: '…' };
   const RANK = ['free', 'unchecked', 'strings', 'missing', 'paid'];
@@ -26,6 +26,11 @@
     <p>Every one of them inherits standards that are sold, not published. ${own.length} also have a document of their own, or of one of their cities, that is restricted, missing or not yet checked: ${own.map(c => `<a href="#t-${c}">${esc(name(c))}</a>`).join(', ')}.</p>`;
   $('#tree-legend').innerHTML = Object.keys(ST).map(s => `<span class="lg">${badge(s)}<small>${esc(ST[s].plain)}</small></span>`).join('');
 
+  const std = ((stdDoc && stdDoc.standards) || []).filter(d => d.mandatory), paid = std.filter(d => d.access === 'paid');
+  const pubs = [...new Set(paid.map(d => d.publisher_name || d.publisher))].map(n => ({ n, list: paid.filter(d => (d.publisher_name || d.publisher) === n).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })) })).sort((a, b) => b.list.length - a.list.length);
+  const paidList = paid.length ? `<div class="paid-all" id="paid-standards"><p class="lbl">All ${paid.length} paid standards the national building code makes mandatory</p>
+    <p class="muted">${std.length} standards are mandatory in all. ${paid.length} are sold, ${std.filter(d => d.access === 'view').length} can only be read on screen, and ${std.filter(d => d.access === 'free').length} are free. Each tile below is one you must buy. Hover or tap for its title. Prices are on the <a href="standards.html">Mandatory standards</a> page.</p>
+    ${pubs.map(p => `<div class="paid-pub"><p><b>${esc(p.n)}</b> <span class="count">${p.list.length}</span></p><ul class="paid-chips">${p.list.map(d => `<li><a href="standards.html?q=${encodeURIComponent(d.number)}" title="${esc(d.title)}${d.price ? '. ' + esc(d.price) : ''}"><i aria-hidden="true">$</i>${esc(d.number)}<span class="vh">: ${esc(d.title)}</span></a></li>`).join('')}</ul></div>`).join('')}</div>` : '';
   // ---- the diagram
   const W = 1200, X = i => 168 + i * 82, BUS = 138, PAY = 116, FY = 176;
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
@@ -39,7 +44,7 @@
   s += `<text class="pay-t" x="975" y="${PAY - 12}">the paywall is inherited</text>`;
   // root and standards
   s += `<g class="nd"><rect class="bx st-free" x="270" y="18" width="320" height="68" rx="10"/><image href="assets/flags/ca.png" x="284" y="30" width="40" height="20"/><text class="h" x="334" y="46">Canada</text><text class="sm" x="284" y="68">National building, fire, plumbing and energy codes</text>${pill(540, 40, 'free')}</g>`;
-  s += `<g class="nd"><rect class="bx st-paid" x="800" y="18" width="330" height="68" rx="10"/><text class="h" x="816" y="46">Mandatory standards</text><text class="sm" x="816" y="68">Wiring, sprinklers, fire alarms, materials, testing</text>${pill(1085, 40, 'paid')}</g>`;
+  s += `<g class="nd"><rect class="bx st-paid" x="800" y="18" width="330" height="68" rx="10"/><text class="h" x="816" y="46">Mandatory standards</text><text class="sm" x="816" y="68">${paid.length ? `${paid.length} of ${std.length} are sold, not published` : 'Wiring, sprinklers, fire alarms, materials, testing'}</text>${pill(1085, 40, 'paid')}</g>`;
   ORDER.forEach((c, i) => {
     const x = X(i), p = place[c], w = worst(p.docs), ks = kids(c), gs = groups(c);
     s += `<a href="#t-${c}" class="nd pv"><rect class="ring st-${w}" x="${x - 25}" y="${FY - 14}" width="50" height="28" rx="5"/><image href="assets/flags/${c.toLowerCase()}.png" x="${x - 21}" y="${FY - 10.5}" width="42" height="21" preserveAspectRatio="xMidYMid slice"/>
@@ -69,7 +74,7 @@
   const row = d => `<li class="tdoc st-${d.status}"><i class="sym" aria-hidden="true">${SYM[d.status]}</i><div><b>${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name)}</b> ${badge(d.status)}${bug(d)}${d.why ? `<br><small>${esc(d.why)}</small>` : ''}</div></li>`;
   const inherited = `<li class="tdoc st-paid inh"><i class="sym" aria-hidden="true">$</i><div><b><a href="#t-standards">Mandatory standards</a></b> ${badge('paid')}<br><small>Inherited from the national codes.</small></div></li>`;
   $('#tree-top').innerHTML = `<article class="tcard st-free" id="t-CA"><h3><span class="flagged">${flag('CA')}Canada</span></h3><p class="muted">The national codes are models. They become law when a province or territory adopts them.</p><ul class="docs">${place.CA.docs.map(row).join('')}</ul></article>
-    <article class="tcard st-paid" id="t-standards"><h3>${esc(tree.standards.name)}</h3><p class="muted">${esc(tree.standards.plain)}</p><ul class="docs">${tree.standards.docs.map(row).join('')}</ul></article>`;
+    <article class="tcard st-paid" id="t-standards"><h3>${esc(tree.standards.name)}</h3><p class="muted">${esc(tree.standards.plain)}</p><ul class="docs">${tree.standards.docs.map(row).join('')}</ul>${paidList}</article>`;
   $('#tree-cards').innerHTML = ORDER.map(c => {
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),

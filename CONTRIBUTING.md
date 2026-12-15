@@ -21,3 +21,11 @@ Rules: cite article numbers and link official sources; don't paste large passage
 ## Every bug needs a drawing
 
 Each bug and each fix has a small drawing in `assets/art.js`, keyed by its id. After adding one to the data, run `node tools/check_art.js`. It lists every bug or fix without a drawing and exits with an error until they all have one. Until then the site shows a placeholder drawing.
+
+## Adding a page
+
+Every page needs the full top menu with an icon on each item, a drawing, and tables inside `<div class="table-wrap">` so their header row stays frozen. Check with:
+
+```
+node tools/check_pages.js
+```
