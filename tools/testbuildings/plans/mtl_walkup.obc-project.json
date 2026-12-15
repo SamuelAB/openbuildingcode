@@ -26,7 +26,26 @@
    "rear_setback_min_m": 3,
    "coverage_min_pct": 30,
    "coverage_max_pct": 70
-  }
+  },
+  "lot_polygon_mm": [
+   [
+    -150,
+    -2600
+   ],
+   [
+    13550,
+    -2600
+   ],
+   [
+    13550,
+    14900
+   ],
+   [
+    -150,
+    14900
+   ]
+  ],
+  "lot_polygon_note": "Model coordinates, mm. Street side is y < 0. Front setback 2600 mm, rear yard 2700 mm."
  },
  "ruleset": {
   "applies": "https://openbuildingcode.ca/api/v1/applies/QC-montreal.json",
@@ -169,7 +188,7 @@
    "label": "Zoning by-law"
   },
   {
-   "name": "OB_MaxBuildingHeight",
+   "name": "OB_HeightMax",
    "value": 12.5,
    "type": "number",
    "from": "zoning",
@@ -177,14 +196,14 @@
    "unit": "m"
   },
   {
-   "name": "OB_MaxStoreys",
+   "name": "OB_StoreysMax",
    "value": 3,
    "type": "integer",
    "from": "zoning",
    "label": "Storeys the zone allows"
   },
   {
-   "name": "OB_SideSetback",
+   "name": "OB_SetbackSide",
    "value": 1.5,
    "type": "number",
    "from": "zoning",
@@ -192,7 +211,7 @@
    "unit": "m"
   },
   {
-   "name": "OB_RearSetback",
+   "name": "OB_SetbackRear",
    "value": 3,
    "type": "number",
    "from": "zoning",
@@ -200,11 +219,47 @@
    "unit": "m"
   },
   {
-   "name": "OB_MaxLotCoverage",
+   "name": "OB_LotCoverageMax",
    "value": 70,
    "type": "number",
    "from": "zoning",
    "label": "Share of the lot a building may cover",
+   "unit": "%"
+  },
+  {
+   "name": "OB_ZoneUses",
+   "value": "H.2-4",
+   "type": "text",
+   "from": "zoning",
+   "label": "Uses the zone allows"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Dwellings the uses allow, at least"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "value": 8,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Dwellings the uses allow, at most"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "value": 3,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Storeys the zone requires, at least"
+  },
+  {
+   "name": "OB_LotCoverageMin",
+   "value": 30,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building must cover, at least",
    "unit": "%"
   }
  ],
@@ -367,5 +422,6 @@
     "why": "Basement windows have 1300 mm sills. No OB parameter carries sill height above the floor yet, so 9.9.10.1 cannot be fully checked."
    }
   ]
- }
+ },
+ "parameter_names": "Register names (data/openbep-register.json and PR 14), the same the Revit model carries."
 }

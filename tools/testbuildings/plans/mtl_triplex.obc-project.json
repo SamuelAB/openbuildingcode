@@ -169,7 +169,7 @@
    "label": "Zoning by-law"
   },
   {
-   "name": "OB_MaxBuildingHeight",
+   "name": "OB_HeightMax",
    "value": 12.5,
    "type": "number",
    "from": "zoning",
@@ -177,14 +177,14 @@
    "unit": "m"
   },
   {
-   "name": "OB_MaxStoreys",
+   "name": "OB_StoreysMax",
    "value": 3,
    "type": "integer",
    "from": "zoning",
    "label": "Storeys the zone allows"
   },
   {
-   "name": "OB_SideSetback",
+   "name": "OB_SetbackSide",
    "value": 1.5,
    "type": "number",
    "from": "zoning",
@@ -192,7 +192,7 @@
    "unit": "m"
   },
   {
-   "name": "OB_RearSetback",
+   "name": "OB_SetbackRear",
    "value": 3,
    "type": "number",
    "from": "zoning",
@@ -200,11 +200,47 @@
    "unit": "m"
   },
   {
-   "name": "OB_MaxLotCoverage",
+   "name": "OB_LotCoverageMax",
    "value": 70,
    "type": "number",
    "from": "zoning",
    "label": "Share of the lot a building may cover",
+   "unit": "%"
+  },
+  {
+   "name": "OB_ZoneUses",
+   "value": "H.2-4",
+   "type": "text",
+   "from": "zoning",
+   "label": "Uses the zone allows"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Dwellings the uses allow, at least"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "value": 8,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Dwellings the uses allow, at most"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Storeys the zone requires, at least"
+  },
+  {
+   "name": "OB_LotCoverageMin",
+   "value": 30,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building must cover, at least",
    "unit": "%"
   }
  ],
@@ -347,5 +383,6 @@
     "why": "OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules."
    }
   ]
- }
+ },
+ "parameter_names": "Register names (data/openbep-register.json and PR 14), the same the Revit model carries."
 }

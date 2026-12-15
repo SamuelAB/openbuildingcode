@@ -23,7 +23,7 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 ## Open Building Code
 
 1. **The project page and the OpenBEP register use different names.** `assets/project.js` writes OB_MaxBuildingHeight, OB_MaxStoreys, OB_SideSetback, OB_RearSetback and OB_MaxLotCoverage, plus OB_Latitude and OB_Longitude. The register (`data/openbep/reference.json`) uses OB_HeightMax, OB_StoreysMax, OB_SetbackSide, OB_SetbackRear and OB_LotCoverageMax, and has no latitude or longitude parameters. As a result, a model filled from project.html fails the OpenBEP check, and the zoning checks can't find their facts.
-   *Fix:* make project.js write the register's names.
+   *Fix:* make project.js write the register's names. PR 14 does this. Until it merges, `sync_obc.py` renames them in the two project files here.
 2. **There is no Quebec ruleset.** The QC-montreal stack is NBC2020+QC+MTL, but only the national Part 9 rules are encoded. A Montréal building is therefore checked against rules that Quebec changes. The report should at least say "refer" for the articles Quebec changes.
 3. **Montreal zoning isn't connected.** project.html has no zone lookup for Montréal. The City's map (spectrum.montreal.ca) gives the zone number at a point, and the Plateau zone sheets (RU_Zone_XXXX.pdf) give the limits. Neither is open data, so these plans typed the limits by hand.
 4. **No rules check zoning.** The answer keys expect zoning checks: uses (dwellings), storeys, coverage and setbacks. No ruleset encodes them yet.
