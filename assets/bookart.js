@@ -80,6 +80,8 @@
   const bear = (v, member, support, lb = 'BEARING AT LEAST') => R(24, 50, 130, 26, 'wood') + T(86, 66, member) + R(110, 76, 44, 64, 'poche') + T(162, 112, support, 'start') + ext('M110 46V26M154 46V26') + dH(110, 154, 30, '', '') + T(162, 24, lb, 'start') + V(162, 36, v, 'start');
   // a wall rising out of the ground
   const upg = (v, name, lb = 'AT LEAST') => R(20, 100, 100, 44, 'soil') + P('M20 100H120', 'grade') + R(120, 20, 26, 124, 'poche') + ext('M148 60H186M148 100H186') + P('M120 60H146', 'flr') + dV(180, 60, 100, lb, v) + T(66, 92, 'GROUND') + ld(133, 40, 160, 30, name);
+  // something that must stay clear of the ground: foundation below, the named material above
+  const clearUp = (v, name, lb = 'AT LEAST') => R(20, 100, 100, 44, 'soil') + P('M20 100H120', 'grade') + R(120, 60, 26, 84, 'poche') + R(120, 14, 26, 46, 'wood') + ext('M148 60H186M148 100H186') + dV(180, 60, 100, lb, v) + T(66, 92, 'GROUND') + ld(133, 36, 160, 26, name) + T(196, 130, 'FOUNDATION');
   // stair in section with a line through the nosings; returns the drawing and leaves room on the left for a dimension
   const flight = P('M90 138H130V112H170V86H210V60H250V72H222L120 146H90Z', 'solid') + P('M100 131.5L236 43', 'nline');
   const house = P('M60 128V62L130 26L200 62V128Z', 'wall');
@@ -243,7 +245,7 @@
     'effective-rsi': () => R(20, 40, 220, 8, 'sheath') + R(20, 92, 220, 6, 'gyp') + R(20, 48, 220, 44, 'insul') + [40, 120, 200].map(x => R(x, 48, 14, 44, 'wood')).join('') + arrow('M127 98V24', 127, 24, 'u') + T(130, 14, 'HEAT ALSO LEAVES THROUGH THE STUDS') + ld(80, 70, 60, 114, 'INSULATION', 'middle') + ld(207, 70, 196, 114, 'STUD', 'middle') + T(130, 144, 'WALL (PLAN)'),
     'insulation-above-ground': () => stack([{n: 'CLADDING', c: 'clad', h: 8}, {n: 'SHEATHING', c: 'sheath', h: 8}, {n: 'INSULATION AND STUDS', c: 'insul', h: 60}, {n: 'DRYWALL', c: 'gyp', h: 8}], 'OUTSIDE', 'INSIDE'),
     'airtightness': () => house + P('M66 124V65L130 33L194 65V124Z', 'vb') + ld(170, 53, 190, 40, '') + T(214, 20, ['CONTINUOUS', 'AIR BARRIER']) + T(130, 96, 'HEATED SPACE'),
-    'hot-water-pipes': () => R(40, 50, 44, 84, 'equip') + T(62, 96, ['WATER', 'HEATER']) + P('M62 50V30H180', 'insulpipe') + P('M180 30H240', 'pipeline') + ext('M62 24V8M180 24V8') + dH(62, 180, 12, '', '') + V(150, 52, 'FIRST 2 m INSULATED') + T(212, 46, 'PIPE'),
+    'hot-water-pipes': () => R(40, 50, 44, 84, 'equip') + T(62, 96, ['WATER', 'HEATER']) + P('M62 50V30H180', 'insulpipe') + P('M180 30H240', 'pipeline') + ext('M62 24V8M180 24V8') + dH(62, 180, 12, '', '') + V(138, 54, 'FIRST 2 m INSULATED') + T(226, 48, 'PIPE'),
     'thermostats': () => sep('ITS OWN THERMOSTAT', 'HOME', 'HOME', 'EACH HOME OR SUITE'),
     'model-words': () => P('M30 110V66L75 42L120 66V110Z', 'wall') + P('M140 110V66L185 42L230 66V110Z', 'dashbox') + T(75, 126, 'PROPOSED HOUSE') + T(185, 126, 'REFERENCE HOUSE') + T(75, 138, '(AS DESIGNED)') + T(185, 138, '(BUILT TO THE TABLES)'),
     'model-compliance': () => P('M30 110V66L75 42L120 66V110Z', 'wall') + P('M140 110V66L185 42L230 66V110Z', 'dashbox') + T(75, 86, ['ENERGY', 'USE']) + T(185, 86, ['ENERGY', 'USE']) + V(130, 30, 'NO MORE THAN') + T(75, 126, 'PROPOSED HOUSE') + T(185, 126, 'REFERENCE HOUSE'),
@@ -296,6 +298,31 @@
     'roof-slopes': () => P('M30 124L210 64', 'firewall') + P('M90 74H150V54', 'dimline') + P('M90 74L150 54', 'leader') + T(120, 88, '3') + T(156, 68, '1', 'start') + T(130, 142, 'ASPHALT SHINGLES: SLOPE AT LEAST 1 IN 3') + T(70, 40, 'ROOF'),
     'eave-protection': () => P('M10 128L240 36', 'firewall') + R(60, 108, 14, 36, 'poche') + P('M12 123L160 64', 'mem') + ld(120, 80, 150, 110, 'EAVE PROTECTION') + V(154, 124, 'AT LEAST 900 mm UP', 'start') + T(52, 140, 'WALL', 'end') + T(170, 44, 'ROOF', 'end'),
     'roof-drainage': () => R(60, 10, 14, 110, 'poche') + P('M20 120H240', 'grade') + P('M80 14V108H150', 'pipeline') + arrow('M150 108H190', 190, 108, 'r') + T(40, 60, 'WALL', 'end') + ld(80, 60, 110, 50, 'DOWNSPOUT') + T(150, 96, 'EXTENSION') + T(200, 136, 'WATER LED AWAY'),
+    // cladding, stucco, finishes, flooring
+    'capillary-break': () => stack([{n: 'CLADDING', c: 'clad', h: 10}, {n: 'AIR SPACE, 9.5 mm OR MORE', c: 'opening', h: 18}, {n: 'SHEATHING MEMBRANE', c: 'mem', h: 6}, {n: 'SHEATHING', c: 'sheath', h: 12}, {n: 'STUDS', c: 'insul', h: 40}], 'OUTSIDE', 'INSIDE'),
+    'cladding-clearance': () => clearUp('200 mm', 'WOOD SIDING'),
+    'stucco-site': () => clearUp('200 mm', 'STUCCO'),
+    'stucco-coats': () => stack([{n: 'FINISH COAT', c: 'gyp', h: 8}, {n: 'SECOND BASE COAT', c: 'poche', h: 16}, {n: 'FIRST COAT, 6 mm OR MORE', c: 'poche', h: 16}, {n: 'LATH', c: 'mem', h: 6}, {n: 'SHEATHING', c: 'sheath', h: 12}], 'STUCCO, 15 mm IN ALL', 'WALL'),
+    'stucco-lath-install': () => R(30, 40, 130, 30, 'dashbox') + R(110, 56, 130, 30, 'dashbox') + R(110, 56, 50, 14, 'tint') + ext('M110 36V20M160 36V20') + dH(110, 160, 24, 'LAP AT LEAST', '50 mm') + T(70, 100, 'SHEET OF LATH') + T(200, 104, 'NEXT SHEET'),
+    'finish-waterproof': () => P('M20 134H240', 'grade') + R(50, 34, 90, 100, 'tint') + T(95, 80, ['WATERPROOF', 'FINISH']) + ext('M144 34H170') + dV(164, 34, 134, 'AT LEAST', '1.8 m') + T(95, 22, 'SHOWER STALL WALL') + T(210, 126, 'FLOOR'),
+    'finish-gypsum-nail-spacing': () => spacing('200 mm', 'NAIL', 'DRYWALL ON A WALL', 'EVERY'),
+    'finish-gypsum-screw-spacing': () => spacing('300 mm', 'SCREW', 'DRYWALL ON A CEILING', 'EVERY'),
+    'floor-wet-areas': () => stack([{n: 'FLOORING', c: 'gyp', h: 10}, {n: 'MEMBRANE', c: 'mem', h: 6}, {n: 'SUBFLOOR', c: 'wood', h: 22}], 'BATHROOM OR KITCHEN'),
+    'floor-underlay-required': () => stack([{n: 'FLOOR FINISH', c: 'gyp', h: 8}, {n: 'PANEL UNDERLAY, 6 mm', c: 'sheath', h: 12}, {n: 'LUMBER SUBFLOOR', c: 'wood', h: 22}]),
+    'floor-sleepers': () => stack([{n: 'WOOD FLOORING', c: 'wood', h: 12}, {n: 'TREATED SLEEPER, 19 × 38', c: 'sheath', h: 16}, {n: 'CONCRETE ON THE GROUND', c: 'poche', h: 34}]),
+    // materials and structure
+    'material-termites-decay': () => clearUp('450 mm', 'STRUCTURAL WOOD'),
+    'material-concrete-strength': () => R(20, 104, 220, 40, 'soil') + R(60, 30, 16, 74, 'poche') + R(46, 104, 44, 14, 'poche') + R(76, 90, 80, 10, 'poche') + R(156, 96, 80, 10, 'poche') + T(30, 60, 'WALL', 'middle') + V(30, 72, '15 MPa') + T(116, 76, 'HOUSE FLOOR') + V(116, 86, '20 MPa') + T(196, 80, 'GARAGE FLOOR') + V(196, 91, '32 MPa') + T(68, 132, 'FOOTING') + V(116, 132, '15 MPa'),
+    'structure-snow-loads': () => P('M60 128V70L130 40L200 70V128Z', 'wall') + P('M56 66L130 34L204 66V52L130 20L56 52Z', 'tint') + ld(150, 36, 196, 22, 'SNOW') + T(130, 100, 'ROOF DESIGNED FOR') + V(130, 113, 'AT LEAST 1 kPa'),
+    'structure-weak-layers': () => R(20, 40, 220, 104, 'soil') + R(20, 108, 220, 22, 'tint') + R(100, 40, 60, 14, 'poche') + R(120, 8, 20, 32, 'poche') + P('M100 54L69 108M160 54L191 108', 'nline') + T(130, 123, 'WEAKER LAYER') + T(130, 84, ['LOAD SPREADS', 'AT 60°']) + T(196, 50, 'FOOTING'),
+    'structure-bearing-pressure': () => foot({w: 'SIZED BY SOIL', wl: 'FOOTING'}),
+    // ramps, landings, building stairs
+    'ramp-width-height': () => corr('1 100 mm', 'RAMP'),
+    'ramp-slope': () => P('M30 124H230V104Z', 'solid') + T(130, 140, '10') + T(238, 118, '1', 'start') + T(130, 60, 'RAMP OUTDOORS OR IN A HOME') + V(130, 74, 'NO STEEPER THAN 1 IN 10'),
+    'landing-where': () => P('M20 124H80V104H105V84H130V64H155V44H240', 'wall') + T(50, 116, 'LANDING') + T(200, 36, 'LANDING') + T(170, 110, ['A LANDING AT EACH', 'END OF A FLIGHT']),
+    'landing-headroom': () => ht('2 050 mm', 'LANDING'),
+    'stair-stringers': () => P('M30 140L50 110H85V85H120V60H155V35H190L215 45L60 148Z', 'wood') + dimL(120, 85, 142.6, 93.6) + ld(131, 89, 148, 112, '') + T(152, 120, 'UNDER EACH NOTCH', 'start') + V(152, 132, 'AT LEAST 90 mm', 'start') + T(40, 70, ['WOOD', 'STRINGER']),
+    'stair-concrete-exterior': () => R(20, 110, 220, 34, 'soil') + P('M60 110V90H95V70H130V50H190V110', 'wall') + R(150, 50, 24, 80, 'poche') + T(100, 40, 'CONCRETE STEPS') + ld(162, 100, 200, 96, 'PIER OR') + T(204, 111, 'WALL', 'start'),
   };
 
   const svg = (body, title) => `<svg class="bk-fig bk-det" viewBox="0 0 260 150" role="img"><title>${esc(title)}</title>${body}</svg>`;

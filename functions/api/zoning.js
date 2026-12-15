@@ -74,13 +74,29 @@ async function ods(layer, lat, lon) {
   return { feats, date };
 }
 
+// Socrata portals (Edmonton): rows whose shape contains the point.
+async function socrata(layer, lat, lon) {
+  const m = layer.url.match(/^(https:\/\/[^/]+)\/resource\/([\w-]+)/);
+  let feats = null, err;
+  for (const g of [].concat(layer.geometry_field || ['the_geom', 'geometry', 'multipolygon', 'geometry_multipolygon'])) {
+    try {
+      const d = await getJSON(`${m[1]}/resource/${m[2]}.json?$limit=5&$where=${encodeURIComponent(`intersects(${g}, 'POINT (${lon} ${lat})')`)}`, 600);
+      if (Array.isArray(d)) { feats = d.map(r => Object.fromEntries(Object.entries(r).filter(([, v]) => typeof v !== 'object'))); break; }
+    } catch (e) { err = e; }
+  }
+  if (!feats) throw err || new Error('no result');
+  let date = null;
+  try { const v = await getJSON(`${m[1]}/api/views/${m[2]}.json`, 86400); date = day((v.rowsUpdatedAt || v.viewLastModified) * 1000); } catch (e) { }
+  return { feats, date };
+}
+
 function readLayer(layer, a) {
   const z = layer.zone || {};
   const out = { values: {}, details: {} };
   if (z.code) out.code = pick(a, z.code);
   if (z.label) out.label = pick(a, z.label);
   if (z.name) out.name = pick(a, z.name);
-  if (z.rules_url) out.rules_url = pick(a, z.rules_url);
+  if (z.rules_url) { out.rules_url = pick(a, z.rules_url); if (out.rules_url && z.rules_url_prefix && !/^https?:/.test(out.rules_url)) out.rules_url = z.rules_url_prefix + out.rules_url; }
   for (const v of layer.values || []) {
     let x = pick(a, v.field);
     if (x === null) continue;
@@ -136,7 +152,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const layers = await Promise.all((cfg.layers || []).map(async layer => {
     const meta = { id: layer.id, title: layer.title, publisher: layer.publisher, service_url: layer.url, dataset_url: layer.dataset_url || null, licence: layer.licence || null };
     try {
-      const { feats, date } = await (layer.kind === 'ods' ? ods : arcgis)(layer, lat, lon);
+      const { feats, date } = await ({ ods, socrata }[layer.kind] || arcgis)(layer, lat, lon);
       if (!feats.length) return { ...meta, status: 'outside', data_date: date };
       const r = readLayer(layer, feats[0]);
       return { ...meta, status: 'found', data_date: date || (layer.date_field ? day(Date.parse(String(pick(feats[0], layer.date_field) || '').replace(/(\d{4}).*$/, '$1') + ' 12:00 UTC')) : null), role: layer.role || 'zone', ...r, more: feats.length > 1 ? feats.length - 1 : 0 };

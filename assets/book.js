@@ -93,7 +93,7 @@
   // ---- progress
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
-    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> articles of the national code's housing part rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules, in ${fmt(st.clear_words)} words instead of ${fmt(st.original_words)}. <a href="#to-do">What is left</a>.</p>`;
+    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> articles of the national code's housing part rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules, in ${fmt(st.clear_words)} words instead of ${fmt(st.original_words)}. <a href="#to-do">${cov.rewritten === cov.articles ? 'Coverage map' : 'What is left'}</a>.</p>`;
   $('#bk-cover').innerHTML = FIGS.parts();
 
   // ---- chapters
@@ -106,7 +106,7 @@
   const numOf = {};
   chapters.forEach(c => c.secs.forEach((s, j) => s.rules.forEach((r, k) => { numOf[r.id] = `${c.n}.${j + 1}.${k + 1}`; })));
   $('#bk-toc').innerHTML = chapters.map(c => `<li data-ch="${c.id}"><a href="#ch-${c.id}"><b>${c.n}</b> ${esc(c.title)}</a><ol>${c.secs.map((s, j) => `<li><a href="#s-${s.id}" data-s="${s.id}"><span>${c.n}.${j + 1}</span> ${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('') +
-    `<li><a href="#to-do"><b>·</b> Still to rewrite</a></li>`;
+    `<li><a href="#to-do"><b>·</b> ${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</a></li>`;
 
   const tableHtml = t => `<figure class="bk-tab">${t.caption ? `<figcaption>${esc(t.caption)}</figcaption>` : ''}<div class="table-wrap"><table><thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row => `<tr>${row.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="bk-tnote">${esc(t.note)}</p>` : ''}</figure>`;
   const tablesOf = r => [].concat(r.table || [], tabDoc.tables[r.id] || []);
@@ -128,7 +128,7 @@
       ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}" data-here="${c.n}.${j + 1} ${esc(s.title)}"><h3><span class="num">${c.n}.${j + 1}</span> ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
-    `<section class="bk-ch" id="to-do" data-here="Still to rewrite"><p class="bk-kicker">Coverage</p><h2>Still to rewrite</h2>
+    `<section class="bk-ch" id="to-do" data-here="${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</h2>
       <p class="bk-intro">Every box is one article of the national code's housing part, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
       <div class="cm-panel"><div class="cm-head" id="bk-cm-head"></div><div class="cm-legend" id="bk-cm-legend"></div><div id="cm-map"><p>Loading the map…</p></div><div class="cm-tip" id="bk-cm-tip" hidden></div></div>
       <p class="fine"><a href="codemap.html">The whole national code on one map</a>, with the changes each province makes.</p></section>`;
@@ -185,7 +185,7 @@
   }
   $('#cm-map').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of every article of the national code's housing part, coloured by whether Clear Code has rewritten it">${svg}</svg>`;
   const all = Object.values(counts).reduce((a, b) => a + b, 0), tw = Object.values(words).reduce((a, b) => a + b, 0), left = counts.todo || 0;
-  $('#bk-cm-head').innerHTML = `<b>${fmt(left)} of ${fmt(all)} articles still to rewrite</b><span>${(100 * (tw - (words.todo || 0)) / tw).toFixed(0)}% of the original words are done. ${fmt(counts.auto || 0)} rules are checked automatically on 3D models, and ${fmt(counts.bug || 0)} turned up a bug in the original.</span>`;
+  $('#bk-cm-head').innerHTML = `<b>${left ? `${fmt(left)} of ${fmt(all)} articles still to rewrite` : `All ${fmt(all)} articles are rewritten`}</b><span>${(100 * (tw - (words.todo || 0)) / tw).toFixed(0)}% of the original words are done. ${fmt(counts.auto || 0)} rules are checked automatically on 3D models, and ${fmt(counts.bug || 0)} turned up a bug in the original.</span>`;
   $('#bk-cm-legend').innerHTML = LEG.map(([k, t]) => `<span><i class="cm-a ${k}"></i>${t} <b>${fmt(counts[k] || 0)}</b></span>`).join('');
   const tip = $('#bk-cm-tip'), map = $('#cm-map'), SN = Object.fromEntries(LEG);
   map.addEventListener('mousemove', e => {

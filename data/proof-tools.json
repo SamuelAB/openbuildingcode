@@ -1,69 +1,71 @@
 {
- "note": "For each goal of the building code: what software can already prove it, how that software is validated, and what is missing. Value and feasibility are our judgment on a 1 to 5 scale; value weighs how many rules serve the goal and how costly they are, feasibility weighs whether a validated method already exists.",
+ "note": "For each group of goals in the building code: what we are trying to prevent, how a simulation driven by the building model and its OpenBEP parameters can prove it, the software that exists today and how it is validated. Value and feasibility are our judgment on a 1 to 5 scale.",
  "checked": "2026-12-15",
  "areas": [
   {
    "id": "escape",
-   "name": "Getting everyone out",
+   "name": "Getting everyone out in an emergency",
+   "aim": "Everyone in the building must reach a safe place (outside, or a protected stair) before fire, smoke or another emergency makes the way impassable. The rules on number of exits, their width, how far you walk to reach one, and how they are protected all serve this.",
    "objectives": [
     "OS1.5",
     "OS3.7"
    ],
    "functions": [
     "F10",
-    "F05"
+    "F05",
+    "F12"
    ],
-   "status": "tools",
-   "status_label": "Proven tools exist, but closed and costly",
+   "simulation": {
+    "how": "Put the expected number of people in every room (from the use of each space), start them moving after a realistic delay, and walk each one to the nearest exit along real paths, queueing at doors and stairs. Repeat with each exit blocked in turn. Compare the time with the same building laid out to the minimum rules.",
+    "inputs": [
+     "room outlines and uses (OB_MajorOccupancy, Department)",
+     "door clear widths (Width)",
+     "stair geometry (Actual Riser Height, Actual Tread Depth, Actual Run Width)",
+     "which doors are exits (OB_FireExit)",
+     "sprinklers (OB_Sprinklered)"
+    ],
+    "measure": "Time for the last person to reach safety, with all exits open and with each exit blocked.",
+    "benchmark": "The same building with the fewest, narrowest exits and longest walk the code allows."
+   },
    "tools": [
     {
      "name": "Pathfinder",
      "by": "Thunderhead Engineering",
      "kind": "commercial",
-     "validation": "Publishes a verification and validation report each release, including the International Maritime Organization test cases and the test suite in NIST Technical Note 1822.",
+     "validation": "Verification and validation report each release (International Maritime Organization tests, NIST Technical Note 1822 suite).",
      "url": "https://files.thunderheadeng.com/support/documents/pathfinder-verification-validation-2024-2.pdf"
-    },
-    {
-     "name": "buildingEXODUS",
-     "by": "University of Greenwich",
-     "kind": "commercial",
-     "validation": "Decades of published comparisons with real evacuation drills.",
-     "url": ""
     },
     {
      "name": "JuPedSim",
      "by": "Jülich Research Centre",
      "kind": "open",
-     "validation": "Open source; its developers publish automated tests against standard test cases (arXiv 1809.01862).",
+     "validation": "Open source with automated tests against standard cases (arXiv 1809.01862).",
      "url": "https://pypi.org/project/jupedsim/1.0.0/"
     },
     {
-     "name": "Vadere",
-     "by": "Munich University of Applied Sciences",
-     "kind": "open",
-     "validation": "Open source research framework (arXiv 1907.09520).",
-     "url": "https://arxiv.org/pdf/1907.09520"
-    },
-    {
-     "name": "Hand method: hydraulic flow model",
-     "by": "Society of Fire Protection Engineers Handbook (Nelson and Mowrer; Gwynne and Rosenbaum)",
+     "name": "Hydraulic flow model",
+     "by": "Society of Fire Protection Engineers Handbook",
      "kind": "method",
-     "validation": "Equations fitted to measured crowd flows (Fruin, Pauls, Predtechenskii and Milinskii). Used by engineers worldwide for first estimates.",
+     "validation": "Fitted to measured crowd flows on stairs and in corridors.",
      "url": ""
     }
    ],
-   "validation_standard": "ISO 20414:2020, a test protocol for evacuation models",
+   "validation_standard": "ISO 20414 (test protocol for evacuation models)",
    "validation_url": "https://www.iso.org/standard/78348.html",
-   "gap": "No free tool that knows the Canadian code, compares a design with the code's own benchmark and writes the report Division C asks for. The weakest input everywhere is how long people take to start moving.",
+   "status": "built",
    "value": 5,
    "feasibility": 5,
+   "next": "Built: escape and smoke calculator. Agent simulation in a 3D model is being built in the smoke and escape simulation work.",
+   "build": "escape.html",
    "rank": 1,
-   "next": "Built: the escape and smoke calculator on this site.",
-   "build": "escape.html"
+   "harm": "People die when they cannot get out in time.",
+   "example": "A fire starts at night in a four-storey apartment building. The alarm sounds, people wake, find shoes, and head for the stairs. If the stair is too narrow, too far away, or the only one and full of smoke, some do not make it.",
+   "code_asks": "At least two exits from most floors, a maximum walking distance to the nearest exit (30 to 45 m), minimum stair and door widths that grow with the number of people, and exits separated from the rest of the building by fire-rated walls."
   },
   {
    "id": "smoke",
-   "name": "Smoke and heat inside",
+   "name": "Keeping smoke and heat away from people",
+   "aim": "Most fire deaths come from smoke, not flames. The rules on fire separations, closures, smoke alarms and sprinklers aim to keep smoke and heat in the room where the fire starts long enough for people to leave, and to keep fire safety systems working.",
    "objectives": [
     "OS1.2",
     "OP1.2",
@@ -73,118 +75,60 @@
    "functions": [
     "F02",
     "F03",
-    "F06"
+    "F06",
+    "F81"
    ],
-   "status": "tools",
-   "status_label": "Free, well-validated tools exist",
+   "simulation": {
+    "how": "Start a design fire in each room in turn, grow it at a standard rate, and track smoke filling the room and leaking through doors, gaps and shafts into corridors and stairs. Check each person's path against the smoke at the time they pass.",
+    "inputs": [
+     "room volumes and openings",
+     "door types and whether they close by themselves (OB_OperationType)",
+     "separations and their ratings (Fire Rating, OB_FireCompartmentBoundary)",
+     "sprinklers (OB_Sprinklered)",
+     "wall and ceiling finishes (flame-spread rating (new parameter to add))"
+    ],
+    "measure": "Time until smoke reaches head height on every escape path, compared with the time people pass.",
+    "benchmark": "The same building with the minimum separations and closures the code requires."
+   },
    "tools": [
     {
      "name": "Fire Dynamics Simulator",
      "by": "United States National Institute of Standards and Technology",
      "kind": "open",
-     "validation": "Public domain. A separate validation guide compares it with hundreds of full-scale fire experiments.",
+     "validation": "Public domain; validation guide compares it with hundreds of full-scale fire tests.",
      "url": "https://www.nist.gov/publications/fire-dynamics-simulator-technical-reference-guide-sixth-edition"
     },
     {
      "name": "Consolidated Fire and Smoke Transport model (CFAST)",
      "by": "National Institute of Standards and Technology",
      "kind": "open",
-     "validation": "Public domain. Validation in NIST Technical Note 1889, volume 3.",
+     "validation": "Public domain; validation in NIST Technical Note 1889, volume 3.",
      "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1889v3.pdf"
     },
     {
-     "name": "Hand method: smoke filling equation",
+     "name": "Smoke filling equation",
      "by": "NFPA 92, Standard for Smoke Control Systems",
      "kind": "method",
-     "validation": "Empirical equation fitted to large-space fire tests; valid only within stated room shapes (NIST IR 5516).",
+     "validation": "Fitted to large-space fire tests (NIST IR 5516).",
      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf"
     }
    ],
-   "validation_standard": "ISO 16730-1, verification and validation of fire calculation methods",
+   "validation_standard": "ISO 16730-1 (verification and validation of fire calculation methods)",
    "validation_url": "",
-   "gap": "The software is free and strong. What is missing is a shared library of design fires and input rules, so two engineers modelling the same room get the same answer.",
-   "value": 4,
+   "status": "built",
+   "value": 5,
    "feasibility": 4,
+   "next": "Built for one room in the escape and smoke calculator; whole-building smoke from 3D models is being built in the smoke and escape simulation work.",
+   "build": "escape.html",
    "rank": 2,
-   "next": "Built in part: the calculator includes the smoke filling equation for one room. Next: a public design-fire library.",
-   "build": "escape.html"
-  },
-  {
-   "id": "neighbours",
-   "name": "Fire spreading to the house next door",
-   "objectives": [
-    "OP3.1"
-   ],
-   "functions": [
-    "F03"
-   ],
-   "status": "gap",
-   "status_label": "Gap: no open tool",
-   "tools": [
-    {
-     "name": "Hand method: radiation from openings",
-     "by": "Society of Fire Protection Engineers Handbook, view-factor method",
-     "kind": "method",
-     "validation": "The code's own spatial separation tables were derived from this kind of radiation calculation and full-scale burns by the National Research Council.",
-     "url": ""
-    }
-   ],
-   "validation_standard": "",
-   "validation_url": "",
-   "gap": "The code limits windows near a property line with fixed tables. A designer who wants more glass must do a radiation calculation by hand. No free tool does it against the code's own target, and small infill homes hit this limit often.",
-   "value": 4,
-   "feasibility": 5,
-   "rank": 3,
-   "next": "Next to build: an open window-to-property-line radiation calculator."
-  },
-  {
-   "id": "fire-resistance",
-   "name": "Walls and floors that hold back fire",
-   "objectives": [
-    "OS1.3",
-    "OP1.3",
-    "OS1.2"
-   ],
-   "functions": [
-    "F04",
-    "F03"
-   ],
-   "status": "partial",
-   "status_label": "Partly solved: the code has a calculation, no tool",
-   "tools": [
-    {
-     "name": "Appendix D of the code, component additive method",
-     "by": "National Building Code, Division B, Appendix D",
-     "kind": "method",
-     "validation": "Part of the code: ratings calculated this way are deemed to comply.",
-     "url": ""
-    },
-    {
-     "name": "SAFIR",
-     "by": "University of Liège",
-     "kind": "commercial",
-     "validation": "Research licence; widely benchmarked against furnace tests.",
-     "url": "https://www.software.uliege.be/cms/c_20410932/fr/safir"
-    },
-    {
-     "name": "OpenSees with its fire module",
-     "by": "University of California, Berkeley and others",
-     "kind": "open",
-     "validation": "Open source; validated in research papers, not packaged for permits.",
-     "url": ""
-    }
-   ],
-   "validation_standard": "Furnace test: CAN/ULC-S101",
-   "validation_url": "",
-   "gap": "The code already lets you calculate a fire-resistance rating instead of testing, but nobody has made the calculation into a free tool. Every rated assembly not in a listing costs a test or a manual calculation.",
-   "value": 4,
-   "feasibility": 4,
-   "rank": 4,
-   "next": "Next to build: an Appendix D rating calculator."
+   "harm": "Smoke and heat kill people before they can get out.",
+   "example": "A sofa catches fire in a living room. Within two or three minutes the room fills with smoke from the ceiling down. If the apartment door does not close by itself, the smoke pours into the corridor everyone needs to escape.",
+   "code_asks": "Fire-rated walls and floors between homes and around exits, doors that close by themselves, smoke alarms in every home, and sprinklers in larger buildings."
   },
   {
    "id": "access",
-   "name": "Access for people with disabilities",
+   "name": "Letting people with disabilities get in, move around and use the building",
+   "aim": "A person in a wheelchair, using a walker, or with low vision must be able to enter, reach the same rooms as everyone else without a long detour, and use the washrooms, counters and controls. The barrier-free rules set path widths, door widths, ramps, turning spaces and reach heights.",
    "objectives": [
     "OA1",
     "OA2"
@@ -193,27 +137,283 @@
     "F73",
     "F74"
    ],
-   "status": "gap",
-   "status_label": "Gap: checking only",
+   "simulation": {
+    "how": "Drive a wheelchair agent of standard size from the entrance to every room. It can only pass where the clear width fits it, cannot climb a step or a threshold over 13 mm, uses ramps up to 1 in 12 and lifts. Measure which rooms it reaches, how much further it travels than a walking person, whether it can turn around in each room, and whether every control is within its reach range.",
+    "inputs": [
+     "room outlines and floor levels",
+     "door clear widths and thresholds (Width, threshold (new parameter to add))",
+     "ramps and their slope",
+     "lifts",
+     "barrier-free features (OB_BarrierFreeFeatures)",
+     "control and counter heights (mounting height (new parameter to add))"
+    ],
+    "measure": "Share of rooms reached; detour compared with walking; turning space in each room; controls within reach.",
+    "benchmark": "Barrier-free rules: 1 000 mm paths, 850 mm doors, 13 mm thresholds, ramps up to 1 in 12, controls 400 to 1 200 mm high (Articles 3.8.3.2., 3.8.3.5., 3.8.3.6., 3.8.3.8.)."
+   },
    "tools": [
     {
      "name": "Rule checkers in building model software",
-     "by": "several",
+     "by": "",
      "kind": "commercial",
-     "validation": "Check clear widths, turning spaces and slopes.",
+     "validation": "Check clear widths, turning spaces and slopes one by one.",
      "url": ""
     }
    ],
    "validation_standard": "",
    "validation_url": "",
-   "gap": "No accepted simulation of a wheelchair user or a person with low vision moving through a design. An open model would help, but it would need testing with the people it represents.",
+   "status": "built",
+   "value": 5,
+   "feasibility": 4,
+   "next": "Working on one floor plan: the walk-through finds where a wheelchair cannot go, its detours, turning space and reach, and the trip, slip and fall hazards on the routes people use. Next: lifts between floors, reading plans straight from 3D model files, and water depth for drowning risk.",
+   "rank": 3,
+   "harm": "People with disabilities are shut out of the building or parts of it.",
+   "example": "A man in a wheelchair arrives at a new clinic. There is one 150 mm step at the door, the washroom door is 760 mm wide, and the light switch is 1.4 m high. He cannot get in without help, cannot use the washroom, and cannot reach the switch.",
+   "code_asks": "A barrier-free path at least 1 000 mm wide, doors at least 850 mm clear, thresholds no more than 13 mm high, ramps no steeper than 1 in 12, space to turn around, and controls between 400 and 1 200 mm above the floor (Articles 3.8.3.2., 3.8.3.5., 3.8.3.6. and 3.8.3.8.).",
+   "build": "walk.html"
+  },
+  {
+   "id": "falls",
+   "name": "Preventing trips, slips, falls, bumps and drowning",
+   "aim": "Falls on stairs and from heights are among the most common injuries at home. The rules on stair rise and run, handrails, guards, headroom, floor surfaces and pool barriers all aim to stop people falling or hitting their head.",
+   "objectives": [
+    "OS3.1"
+   ],
+   "functions": [
+    "F30"
+   ],
+   "simulation": {
+    "how": "Send walkers of different sizes (an adult, a child, a person with a cane) along every path between every pair of rooms. Flag every place a path crosses an unmarked change in level, a single step, a stair whose steps vary, a slippery floor, a drop without a guard, a guard a child can climb or slip through, or an obstruction below head height. Weight each hazard by how many paths cross it.",
+    "inputs": [
+     "floor levels of each space",
+     "stair geometry (Actual Riser Height, Actual Tread Depth)",
+     "guards (Railing Height, OB_InfillType)",
+     "floor slip resistance (OB_NonSlipSurface, OB_SlipResistance (new parameter to add))",
+     "threshold heights (new parameter to add)",
+     "headroom (OB_Headroom)",
+     "pools and water"
+    ],
+    "measure": "Hazards found on each path, weighted by how many walks cross them.",
+    "benchmark": "Hazards allowed by the prescriptive rules (for example a guard only where the drop is more than 600 mm)."
+   },
+   "tools": [
+    {
+     "name": "Rule checkers (Solibri, this site's house checker)",
+     "by": "",
+     "kind": "mixed",
+     "validation": "Check geometry against the rules.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "status": "built",
    "value": 4,
-   "feasibility": 2,
-   "rank": 5
+   "feasibility": 4,
+   "next": "Working on one floor plan: walkers travel between every pair of rooms and report single steps, high thresholds, slippery floors and unguarded drops, ranked by how many trips pass them. Next: stairs checked step by step, and water depth for drowning risk.",
+   "rank": 4,
+   "harm": "People get hurt falling down stairs, tripping over steps, slipping, or falling off edges.",
+   "example": "A grandmother carrying laundry misses a single 100 mm step down into a sunken living room. A toddler climbs the horizontal rails of a balcony guard. A wet bathroom tile floor causes a fall.",
+   "code_asks": "Uniform stair steps within set rise and run limits, handrails, guards at least 900 mm high in homes (1 070 mm in most other buildings) wherever the drop is more than 600 mm with openings a child cannot pass, slip-resistant surfaces, and enough headroom.",
+   "build": "walk.html"
+  },
+  {
+   "id": "neighbours",
+   "name": "Stopping fire from spreading to the house next door",
+   "aim": "When a house burns, heat radiates out of its windows and can ignite the house next door. The code limits how much window area a wall may have, and what the wall is made of, depending on how close it is to the property line.",
+   "objectives": [
+    "OP3.1"
+   ],
+   "functions": [
+    "F03"
+   ],
+   "simulation": {
+    "how": "Treat every window and unprotected opening in the model as a hot radiating panel during a fully developed fire, and calculate the heat that reaches the neighbouring wall (or the property line) with standard view-factor geometry. Compare it with the heat at which wood siding ignites.",
+    "inputs": [
+     "window and door sizes and positions (Width, Height)",
+     "distance to the property line",
+     "wall construction and cladding (Structure, OB_CombustibleConstruction)",
+     "sprinklers (OB_Sprinklered)",
+     "glazing (OB_GlazingMakeUp)"
+    ],
+    "measure": "Peak heat reaching the property line or the neighbouring wall, in kilowatts per square metre.",
+    "benchmark": "The same wall with the largest window area the spatial separation tables allow."
+   },
+   "tools": [
+    {
+     "name": "Radiation from openings (view-factor method)",
+     "by": "Society of Fire Protection Engineers Handbook",
+     "kind": "method",
+     "validation": "The code's spatial separation tables were built on this kind of radiation calculation and full-scale burns by the National Research Council.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "status": "planned",
+   "value": 4,
+   "feasibility": 5,
+   "next": "To build next: window-to-property-line radiation calculator read from the model.",
+   "rank": 5,
+   "harm": "A house fire spreads to the house next door.",
+   "example": "A house burns at night. Two metres away, the neighbour's vinyl siding starts melting from the heat pouring out of the burning house's large windows, then catches fire.",
+   "code_asks": "The closer a wall is to the property line, the less window area it may have and the more fire-resistant its wall and cladding must be (Subsections 3.2.3., 9.10.14. and 9.10.15.)."
+  },
+  {
+   "id": "fire-resistance",
+   "name": "Keeping the structure standing in a fire",
+   "aim": "Floors, walls and columns must hold their load and keep fire on one side long enough for everyone to leave and for firefighters to work. The code asks for fire-resistance ratings in minutes on separations and supporting structure.",
+   "objectives": [
+    "OS1.3",
+    "OP1.3"
+   ],
+   "functions": [
+    "F04",
+    "F03"
+   ],
+   "simulation": {
+    "how": "Read each wall and floor assembly layer by layer from the model and calculate its rating with the code's own component method (Appendix D) or a heat-transfer simulation of a standard furnace fire; then check that each supporting element lasts at least as long as what it supports.",
+    "inputs": [
+     "assembly layers and thicknesses (Structure)",
+     "declared ratings (Fire Rating)",
+     "load on each element",
+     "combustible or not (OB_CombustibleConstruction)",
+     "what each element supports (model connections)"
+    ],
+    "measure": "Minutes each assembly keeps its strength and keeps fire on one side; chains where a weaker support holds a stronger element.",
+    "benchmark": "The ratings the code requires for this building size and use."
+   },
+   "tools": [
+    {
+     "name": "Appendix D component additive method",
+     "by": "National Building Code, Division B",
+     "kind": "method",
+     "validation": "Part of the code: ratings calculated this way are deemed to comply.",
+     "url": ""
+    },
+    {
+     "name": "SAFIR",
+     "by": "University of Liège",
+     "kind": "commercial",
+     "validation": "Benchmarked against furnace tests.",
+     "url": "https://www.software.uliege.be/cms/c_20410932/fr/safir"
+    },
+    {
+     "name": "OpenSees fire module",
+     "by": "Pacific Earthquake Engineering Research Center, University of California, Berkeley",
+     "kind": "open",
+     "validation": "Validated in research papers.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "Furnace test CAN/ULC-S101",
+   "validation_url": "",
+   "status": "planned",
+   "value": 4,
+   "feasibility": 4,
+   "next": "To build: Appendix D rating calculator driven by the Structure parameter.",
+   "rank": 6,
+   "harm": "Floors and walls give way in a fire, trapping people or dropping on firefighters.",
+   "example": "Firefighters search the second floor of a burning house. The fire below has been burning the floor joists for 20 minutes. A floor of unprotected engineered joists can collapse much sooner than one of solid lumber with drywall below.",
+   "code_asks": "Fire-resistance ratings in minutes (for example 45 minutes or 1 hour) for floors, walls between homes and the structure that holds them up, proven by a furnace test or by the code's own calculation in Appendix D."
+  },
+  {
+   "id": "ignition",
+   "name": "Preventing fires from starting",
+   "aim": "Heat sources (furnaces, chimneys, fireplaces, cooking, wiring) must be far enough from anything that can burn, and be certified products. The rules set clearances and require listed equipment.",
+   "objectives": [
+    "OS1.1",
+    "OP1.1"
+   ],
+   "functions": [
+    "F01",
+    "F81"
+   ],
+   "simulation": {
+    "how": "For every heat source in the model, draw its required clearance zone and find every combustible element inside it; read each product's certification from its data and flag uncertified equipment.",
+    "inputs": [
+     "appliance and chimney positions",
+     "clearance to combustibles (new parameter to add)",
+     "certification (OB_ListingCertification)",
+     "combustible elements (OB_CombustibleConstruction)"
+    ],
+    "measure": "Combustible material inside a clearance zone; uncertified heat sources.",
+    "benchmark": "The clearances in the code and in each product's certification."
+   },
+   "tools": [
+    {
+     "name": "Product certification",
+     "by": "testing laboratories",
+     "kind": "test",
+     "validation": "Appliances are tested and listed to standards.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "status": "planned",
+   "value": 3,
+   "feasibility": 5,
+   "next": "To build: clearance-zone check in the 3D model.",
+   "rank": 7,
+   "harm": "A fire starts because something hot is too close to something that burns.",
+   "example": "A wood stove is installed 300 mm from a wood-panelled wall instead of the 900 mm its maker requires. After a winter of use, the panelling chars and ignites.",
+   "code_asks": "Clearances between chimneys, furnaces, stoves and wiring and anything combustible, and certified (listed) appliances and equipment."
+  },
+  {
+   "id": "alarm",
+   "name": "Warning people in time",
+   "aim": "People must learn of a fire early, even when asleep, and the alarm must not be so loud that it injures. The rules place smoke alarms and detectors and set how they are wired and how loud they are.",
+   "objectives": [
+    "OS1.5",
+    "OS3.5"
+   ],
+   "functions": [
+    "F11",
+    "F13",
+    "F33"
+   ],
+   "simulation": {
+    "how": "Grow a fire in each room and calculate when the nearest detector activates (ceiling jet), then trace the alarm sound from each sounder through walls and closed doors to every bed and compare it with the level needed to wake a sleeper.",
+    "inputs": [
+     "detector and sounder positions and types (OB_ListingCertification)",
+     "ceiling heights",
+     "door and wall sound reduction (sound rating (new parameter to add))",
+     "bedroom locations (Department)"
+    ],
+    "measure": "Detection time per room; sound level at every pillow.",
+    "benchmark": "A layout that meets the alarm placement rules."
+   },
+   "tools": [
+    {
+     "name": "Detector activation in Fire Dynamics Simulator and CFAST",
+     "by": "National Institute of Standards and Technology",
+     "kind": "open",
+     "validation": "Validated detector activation times.",
+     "url": ""
+    },
+    {
+     "name": "Room acoustics software (EASE, ODEON)",
+     "by": "",
+     "kind": "commercial",
+     "validation": "Used to show alarms are heard in every room.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "Installation standards CAN/ULC-S524 and S553",
+   "validation_url": "",
+   "status": "planned",
+   "value": 3,
+   "feasibility": 4,
+   "next": "To build: detector coverage and alarm loudness at each bed.",
+   "rank": 8,
+   "harm": "People learn about a fire too late, especially when asleep.",
+   "example": "A fire starts in a basement at 3 a.m. The only smoke alarm is in the upstairs hallway behind closed bedroom doors. By the time it sounds and is heard, the stairs are full of smoke.",
+   "code_asks": "A smoke alarm on every storey and in every bedroom, connected so all sound together, wired to the electrical system, and alarm systems in larger buildings."
   },
   {
    "id": "moisture",
-   "name": "Moisture, rot and mould",
+   "name": "Keeping water out and walls dry (rot and mould)",
+   "aim": "Rain, ground water and indoor humidity must not get into walls, roofs and floors and stay there, or wood rots, metal rusts and mould grows. The rules on cladding, flashing, air and vapour barriers and drainage serve this.",
    "objectives": [
     "OH1.3",
     "OS2.3",
@@ -227,34 +427,49 @@
     "F63",
     "F80"
    ],
-   "status": "tools",
-   "status_label": "Commercial tools exist",
+   "simulation": {
+    "how": "For every wall, roof and floor assembly, run its layers through a year of local weather and indoor humidity and track where moisture condenses and how long each layer stays wet; flag layers wet long enough for mould or rot.",
+    "inputs": [
+     "assembly layers in order (Structure)",
+     "insulation (Thermal Resistance (R) - analytical properties)",
+     "vapour permeance of each layer (new parameter to add)",
+     "air leakage (OB_AirLeakageRate_Lsm2)",
+     "place (climate)"
+    ],
+    "measure": "Hours each layer stays above the moisture level where mould grows.",
+    "benchmark": "The same assembly built to the prescriptive Part 9 layer order."
+   },
    "tools": [
     {
      "name": "WUFI",
      "by": "Fraunhofer Institute for Building Physics",
      "kind": "commercial",
-     "validation": "Validated against field tests; follows EN 15026, the European standard for moisture simulation.",
+     "validation": "Validated against field tests; follows EN 15026.",
      "url": "https://www.ibp.fraunhofer.de/en/expertise/hygrothermics/component-simulation.html"
     },
     {
-     "name": "THERM",
-     "by": "Lawrence Berkeley National Laboratory",
-     "kind": "free",
-     "validation": "Free heat-flow tool used to check condensation risk at details.",
+     "name": "Condensation check (Glaser method, ISO 13788)",
+     "by": "international standard",
+     "kind": "method",
+     "validation": "Standard screening method; simple enough to run in a browser.",
      "url": ""
     }
    ],
    "validation_standard": "EN 15026",
    "validation_url": "",
-   "gap": "Big cost when it goes wrong (leaky condos), but the code has no moisture target to prove against, so a simulation cannot show \"as well as\". Value high, hard to do well.",
+   "status": "planned",
    "value": 4,
-   "feasibility": 2,
-   "rank": 6
+   "feasibility": 3,
+   "next": "To build: condensation screening for every assembly read from the Structure parameter.",
+   "rank": 9,
+   "harm": "Water trapped in walls and roofs causes rot and mould.",
+   "example": "Rain gets behind the cladding of a new condo building and cannot drain out. Within five years the sheathing has rotted and residents are moved out for repairs, as happened in British Columbia's leaky condo crisis.",
+   "code_asks": "Cladding with a drainage gap behind it, flashing at every window and roof edge, an air barrier, a vapour barrier on the warm side, and grading that sends water away from the foundation."
   },
   {
    "id": "air",
-   "name": "Fresh air and indoor air quality",
+   "name": "Fresh air and healthy indoor air",
+   "aim": "Indoor air must be replaced often enough to remove moisture, smells and pollutants, and soil gas such as radon must be kept out.",
    "objectives": [
     "OH1.1"
    ],
@@ -264,37 +479,182 @@
     "F50",
     "F53"
    ],
-   "status": "tools",
-   "status_label": "Free tools exist",
+   "simulation": {
+    "how": "Calculate the outdoor air delivered to each room by the ventilation system and the air moving between rooms, then the build-up of moisture and carbon dioxide over a day of use.",
+    "inputs": [
+     "room volumes and uses",
+     "fans and their flow",
+     "air leakage (OB_AirLeakageRate_Lsm2)",
+     "soil gas barrier (new parameter to add)"
+    ],
+    "measure": "Fresh air per person in each room; peak carbon dioxide.",
+    "benchmark": "The ventilation rates in the code and CSA F326."
+   },
    "tools": [
     {
      "name": "CONTAM",
      "by": "National Institute of Standards and Technology",
      "kind": "open",
-     "validation": "Public domain multizone airflow and contaminant model, validated against field measurements.",
+     "validation": "Public domain, validated against field measurements.",
      "url": "https://pages.nist.gov/CONTAM-apps/software/index.htm"
     }
    ],
    "validation_standard": "",
    "validation_url": "",
-   "gap": "Tools exist; they are rarely used for permits because ventilation follows a standard (CSA F326). Medium gap: no target for air quality the code states as a number.",
+   "status": "tools",
    "value": 3,
-   "feasibility": 2,
-   "rank": 7
+   "feasibility": 3,
+   "next": "Free tools exist; to build: a room-by-room ventilation check from the model.",
+   "rank": 10,
+   "harm": "Stale or polluted indoor air makes people sick.",
+   "example": "A family moves into a tightly sealed new home and the bathroom fan is undersized. Condensation runs down the windows all winter and mould grows behind the furniture. The basement has radon from the ground.",
+   "code_asks": "Mechanical ventilation sized to the number of bedrooms, exhaust fans in kitchens and bathrooms, a soil gas barrier under the slab, and sealed separation from attached garages."
+  },
+  {
+   "id": "hazards",
+   "name": "Hot surfaces, electric shock and hazardous substances",
+   "aim": "People, especially children, must not touch hot chimney or appliance surfaces or live wiring, and must not breathe gases from garages, fuel or stored chemicals.",
+   "objectives": [
+    "OS3.2",
+    "OS3.3",
+    "OS3.4",
+    "OH5"
+   ],
+   "functions": [
+    "F31",
+    "F32",
+    "F40",
+    "F43",
+    "F44"
+   ],
+   "simulation": {
+    "how": "Move a child-sized and an adult reach zone along every path and flag hot or live surfaces inside it; trace air from garages and storage rooms into living spaces with an airflow model.",
+    "inputs": [
+     "surface temperatures of chimneys and appliances (new parameter to add)",
+     "positions of electrical equipment",
+     "air sealing between garage and house (OB_AirLeakageRate_Lsm2)",
+     "storage rooms and what they hold"
+    ],
+    "measure": "Hot or live surfaces within reach; gas reaching bedrooms.",
+    "benchmark": "Clearances, guards and gas-tight separations in the rules."
+   },
+   "tools": [
+    {
+     "name": "CONTAM",
+     "by": "National Institute of Standards and Technology",
+     "kind": "open",
+     "validation": "Validated airflow and contaminant model.",
+     "url": "https://pages.nist.gov/CONTAM-apps/software/index.htm"
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "status": "planned",
+   "value": 2,
+   "feasibility": 4,
+   "next": "To build: reach-zone check, shared with the walk-through.",
+   "rank": 11,
+   "harm": "People are burned, shocked or poisoned by the building.",
+   "example": "A child presses a hand on the hot metal casing of a gas fireplace. A car left running in an attached garage sends carbon monoxide into the bedroom above.",
+   "code_asks": "Guards or clearances around hot surfaces, gas-tight walls and self-closing doors between garages and homes, and safe placement of electrical equipment."
+  },
+  {
+   "id": "security",
+   "name": "Resisting break-ins and being trapped",
+   "aim": "Doors and windows near the ground must resist being forced, residents must see who is at the door, and no one should be trapped in a space that only opens from outside.",
+   "objectives": [
+    "OS4.1",
+    "OS4.2",
+    "OS3.6"
+   ],
+   "functions": [
+    "F34",
+    "F35",
+    "F36"
+   ],
+   "simulation": {
+    "how": "Mark every door and window an intruder can reach from the ground or a balcony and check its hardware data; check each entrance door has a viewer or sidelight; walk an agent into every enclosed space and check it can open the way out from inside.",
+    "inputs": [
+     "door and window positions and heights above grade",
+     "hardware and strike plates (new parameter to add)",
+     "viewers and sidelights",
+     "door operation (OB_OperationType)"
+    ],
+    "measure": "Reachable openings with weak hardware; entrance doors without a view; spaces with no way out from inside.",
+    "benchmark": "Section 9.7 rules on forced entry, and the confined-space rules."
+   },
+   "tools": [],
+   "validation_standard": "Door and window forced-entry tests (ASTM F476, F588)",
+   "validation_url": "",
+   "status": "planned",
+   "value": 2,
+   "feasibility": 5,
+   "next": "To build: reachable-opening check in the model.",
+   "rank": 12,
+   "harm": "Intruders get in easily, or someone is trapped.",
+   "example": "A burglar kicks in a back door whose strike plate is held by short screws. A child shuts themselves in a crawl space that opens only from outside.",
+   "code_asks": "Solid doors with strong frames and locks, a way to see who is at the door, and no space that cannot be opened from inside."
+  },
+  {
+   "id": "sanitation",
+   "name": "Clean water, washing and waste",
+   "aim": "People must have safe drinking water, a place to wash, and sewage and pests must be kept out.",
+   "objectives": [
+    "OH2.1",
+    "OH2.2",
+    "OH2.3",
+    "OH2.4",
+    "OH2.5"
+   ],
+   "functions": [
+    "F42",
+    "F46",
+    "F70",
+    "F71",
+    "F72"
+   ],
+   "simulation": {
+    "how": "Trace the plumbing network in the model: every fixture reaches a drain with a trap, backflow is impossible at every cross-connection, and every unit has the fixtures it needs; check gaps in the envelope a mouse could pass.",
+    "inputs": [
+     "plumbing fixtures and pipes",
+     "backflow devices",
+     "openings in the foundation"
+    ],
+    "measure": "Missing fixtures, untrapped drains, cross-connections.",
+    "benchmark": "The plumbing code and Part 9 rules."
+   },
+   "tools": [
+    {
+     "name": "Plumbing design software",
+     "by": "",
+     "kind": "commercial",
+     "validation": "Sizes pipes to the plumbing code.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "status": "tools",
+   "value": 2,
+   "feasibility": 4,
+   "next": "To build: network trace in the model.",
+   "rank": 13,
+   "harm": "Dirty water, sewage or pests make people sick.",
+   "example": "Heavy rain backs sewage up through a basement floor drain because no backwater valve was installed.",
+   "code_asks": "Drinking water supply, enough toilets and sinks, trapped and vented drains, backflow prevention, and sealed openings at the foundation."
   },
   {
    "id": "structure",
-   "name": "Structure and foundations",
+   "name": "Keeping the structure from failing",
+   "aim": "The building must carry its own weight, people, snow, wind and earthquakes without collapsing, bending too much or damaging the buildings next door.",
    "objectives": [
     "OS2.1",
     "OS2.2",
-    "OS2.3",
     "OS2.4",
     "OS2.5",
     "OS2.6",
     "OP2.1",
     "OP2.2",
-    "OP2.3",
     "OP2.4",
     "OP2.5",
     "OP2.6",
@@ -310,105 +670,48 @@
     "F22",
     "F23"
    ],
-   "status": "solved",
-   "status_label": "Solved: engineers already prove it with software",
+   "simulation": {
+    "how": "Structural analysis of the model under the code's loads for the place (snow, wind, earthquake from the climate tables), checking strength, deflection and vibration of every member.",
+    "inputs": [
+     "members, sizes and materials (Structure)",
+     "connections",
+     "design loads (OB_DesignLoad_kNm)",
+     "place (for climate and earthquake data)"
+    ],
+    "measure": "Ratio of load to capacity for every member; deflection and vibration.",
+    "benchmark": "Code loads and limits in Part 4, or the span tables in Part 9."
+   },
    "tools": [
     {
-     "name": "Structural analysis software (S-FRAME, ETABS, SAP2000 and others)",
-     "by": "commercial",
+     "name": "Structural analysis software (S-FRAME, ETABS, SAP2000)",
+     "by": "",
      "kind": "commercial",
-     "validation": "Checked by the engineer who signs; Part 4 of the code assumes a professional designs the structure.",
+     "validation": "Checked by the engineer who signs.",
      "url": ""
     },
     {
      "name": "OpenSees",
-     "by": "open source",
+     "by": "Pacific Earthquake Engineering Research Center, University of California, Berkeley",
      "kind": "open",
      "validation": "Research standard for earthquake engineering.",
      "url": ""
-    },
-    {
-     "name": "Geotechnical software (PLAXIS, GeoStudio, Slide)",
-     "by": "commercial",
-     "kind": "commercial",
-     "validation": "Used under the engineer's seal.",
-     "url": ""
     }
    ],
    "validation_standard": "",
    "validation_url": "",
-   "gap": "Already works the way you describe: a licensed engineer proves it with any software and signs. The gap is only for small houses, where span tables are used because hiring an engineer costs more than extra wood.",
+   "status": "solved",
    "value": 2,
    "feasibility": 3,
-   "rank": 8
-  },
-  {
-   "id": "alarm",
-   "name": "Warning people in time",
-   "objectives": [
-    "OS1.5",
-    "OS3.5"
-   ],
-   "functions": [
-    "F11",
-    "F13",
-    "F33"
-   ],
-   "status": "tools",
-   "status_label": "Proven tools exist",
-   "tools": [
-    {
-     "name": "Detector response in Fire Dynamics Simulator and CFAST",
-     "by": "National Institute of Standards and Technology",
-     "kind": "open",
-     "validation": "Validated detector activation times in the same guides.",
-     "url": ""
-    },
-    {
-     "name": "Room acoustics software (EASE, ODEON)",
-     "by": "commercial",
-     "kind": "commercial",
-     "validation": "Used to show alarms are heard in every room.",
-     "url": ""
-    }
-   ],
-   "validation_standard": "Installation standards CAN/ULC-S524 and S537",
-   "validation_url": "",
-   "gap": "Small gap. Most designs follow the installation standards; proving an alarm layout by calculation is rare.",
-   "value": 2,
-   "feasibility": 3,
-   "rank": 9
-  },
-  {
-   "id": "falls",
-   "name": "Stairs, guards and falls",
-   "objectives": [
-    "OS3.1"
-   ],
-   "functions": [
-    "F30"
-   ],
-   "status": "gap",
-   "status_label": "Gap: can be checked, cannot be proven",
-   "tools": [
-    {
-     "name": "Rule checkers (Solibri, this site's checker)",
-     "by": "several",
-     "kind": "mixed",
-     "validation": "Check the geometry against the rules. They cannot show that a different stair is as safe.",
-     "url": ""
-    }
-   ],
-   "validation_standard": "",
-   "validation_url": "",
-   "gap": "No validated model predicts falls from a stair's shape. A designer who wants a steeper or narrower stair has no way to prove it is as safe. Closing this needs injury research, not software.",
-   "value": 3,
-   "feasibility": 1,
-   "rank": 10
+   "next": "Already proven by engineers with software. For houses: an open span calculator could replace the span tables.",
+   "rank": 14,
+   "harm": "The building or part of it fails under its loads.",
+   "example": "A heavy snowfall on a roof with too-small rafters makes it sag and collapse. A long floor span bounces so dishes rattle and drywall cracks.",
+   "code_asks": "Members sized for the loads in the place (snow, wind, earthquake), either from the span tables for houses or by an engineer's design."
   },
   {
    "id": "energy",
-   "name": "Energy use",
+   "name": "Not wasting energy",
+   "aim": "The building must not use more energy than one built to the code's efficiency rules.",
    "objectives": [
     "OE1.1"
    ],
@@ -423,61 +726,86 @@
     "F99",
     "F100"
    ],
-   "status": "solved",
-   "status_label": "Solved: the code itself accepts software",
+   "simulation": {
+    "how": "Annual energy simulation of the design and of a reference house built to the prescriptive rules.",
+    "inputs": [
+     "every assembly and window",
+     "heating, cooling and water heating equipment",
+     "air leakage"
+    ],
+    "measure": "Annual energy use.",
+    "benchmark": "The reference house (Subsection 9.36.5.)."
+   },
    "tools": [
     {
      "name": "HOT2000",
      "by": "Natural Resources Canada",
      "kind": "free",
-     "validation": "Free federal program used for most house energy ratings in Canada.",
+     "validation": "Used for most house energy ratings in Canada.",
      "url": "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/tools-industry-professionals"
     },
     {
      "name": "EnergyPlus",
      "by": "United States Department of Energy",
      "kind": "open",
-     "validation": "Open source, tested with ASHRAE Standard 140.",
+     "validation": "Tested with ASHRAE Standard 140.",
      "url": ""
     }
    ],
-   "validation_standard": "ANSI/ASHRAE 140, named in the code at Sentence 9.36.5.4.(8)",
+   "validation_standard": "ASHRAE Standard 140, named in the code (Sentence 9.36.5.4.(8))",
    "validation_url": "",
-   "gap": "None for the method. This is the model to copy: the code says any program is acceptable if it passes a published test (ASHRAE Standard 140), then compares the design with a reference house built to the prescriptive rules.",
+   "status": "solved",
    "value": 1,
    "feasibility": 5,
-   "rank": 11
+   "next": "Solved, and the model to copy: the code names the test a program must pass.",
+   "rank": 15,
+   "harm": "The building wastes energy.",
+   "example": "Two identical houses on the same street: one with poor insulation and leaky windows uses twice the heating energy of the other.",
+   "code_asks": "Minimum insulation levels, window performance, air tightness and equipment efficiency, or an energy model showing the house uses no more than a reference house (Section 9.36.)."
   },
   {
    "id": "sound",
-   "name": "Noise between homes",
+   "name": "Quiet between neighbours",
+   "aim": "Sound from the next unit, the corridor or the elevator must be reduced enough that people are not disturbed in their home.",
    "objectives": [
     "OH3.1"
    ],
    "functions": [
     "F56"
    ],
-   "status": "solved",
-   "status_label": "Solved: free federal tool",
+   "simulation": {
+    "how": "Calculate sound through the separating wall or floor and every flanking path around it.",
+    "inputs": [
+     "separating assemblies (Structure)",
+     "junctions between walls and floors"
+    ],
+    "measure": "Apparent sound transmission class.",
+    "benchmark": "Apparent sound transmission class 47 (Article 9.11.1.1.)."
+   },
    "tools": [
     {
      "name": "soundPATHS",
      "by": "National Research Council of Canada",
      "kind": "free",
-     "validation": "Implements the calculation method the code itself gives in Article 9.11.1.4. and its notes (based on ISO 15712).",
+     "validation": "Runs the calculation the code itself gives (Article 9.11.1.4.).",
      "url": "https://nrc.canada.ca/en/research-development/products-services/software-applications/soundpaths-web-application-predict-sound-transmission-between-rooms"
     }
    ],
    "validation_standard": "",
    "validation_url": "",
-   "gap": "None. Another model to copy: a free government web tool that runs the code's own calculation.",
+   "status": "solved",
    "value": 1,
    "feasibility": 5,
-   "rank": 12
+   "next": "Solved by a free federal tool.",
+   "rank": 16,
+   "harm": "Noise from neighbours harms health and sleep.",
+   "example": "A couple in a new condo hears every conversation and footstep from the unit next door through a single-stud wall.",
+   "code_asks": "Walls and floors between homes that reduce sound by a set amount (apparent sound transmission class 47), counting sound that travels around the wall through the floor and ceiling."
   },
   {
    "id": "comfort",
-   "name": "Heat, cold and drafts",
+   "name": "Staying warm without drafts",
+   "aim": "Every room must be heated to a healthy temperature in the coldest weather, without cold drafts.",
    "objectives": [
     "OH1.2"
    ],
@@ -486,12 +814,21 @@
     "F52",
     "F54"
    ],
-   "status": "solved",
-   "status_label": "Solved: standard heat loss calculations",
+   "simulation": {
+    "how": "Heat loss calculation per room on the coldest design day from the model's walls, windows and air leakage, compared with the heat delivered to the room.",
+    "inputs": [
+     "assemblies (Thermal Resistance (R) - analytical properties)",
+     "windows (Heat Transfer Coefficient (U) - analytical properties)",
+     "air leakage (OB_AirLeakageRate_Lsm2)",
+     "place (design temperature)"
+    ],
+    "measure": "Room temperature on the coldest day.",
+    "benchmark": "22 °C in living spaces (Part 9 heating rules)."
+   },
    "tools": [
     {
-     "name": "Heat loss and gain calculation (CSA F280) software",
-     "by": "several",
+     "name": "Heat loss software (CSA F280)",
+     "by": "",
      "kind": "commercial",
      "validation": "Follows the standard the code references.",
      "url": ""
@@ -499,55 +836,20 @@
    ],
    "validation_standard": "",
    "validation_url": "",
-   "gap": "Small.",
+   "status": "solved",
    "value": 1,
-   "feasibility": 4,
-   "rank": 13
+   "feasibility": 5,
+   "next": "Already done with standard software.",
+   "rank": 17,
+   "harm": "Rooms are too cold or drafty to live in healthily.",
+   "example": "A bedroom over an unheated garage has no heat run to it and stays below 15 °C through January.",
+   "code_asks": "Heating that can keep living spaces at 22 °C on the coldest day, insulation, and air sealing."
   },
   {
-   "id": "ignition",
-   "name": "Fires starting",
+   "id": "site",
+   "name": "Protecting the public next to a construction site",
+   "aim": "People walking or driving past a construction or demolition site must not be hit by falling objects, forced into traffic, or wander into the site.",
    "objectives": [
-    "OS1.1",
-    "OP1.1"
-   ],
-   "functions": [
-    "F01"
-   ],
-   "status": "na",
-   "status_label": "Not a software question",
-   "tools": [
-    {
-     "name": "Product certification and clearance rules",
-     "by": "testing laboratories",
-     "kind": "test",
-     "validation": "Appliances, chimneys and wiring are tested and listed.",
-     "url": ""
-    }
-   ],
-   "validation_standard": "",
-   "validation_url": "",
-   "gap": "Proven by testing products, not by software.",
-   "value": 1,
-   "feasibility": 1,
-   "rank": 14
-  },
-  {
-   "id": "other",
-   "name": "Sanitation, hot surfaces, shocks, break-ins, construction sites",
-   "objectives": [
-    "OH2.1",
-    "OH2.2",
-    "OH2.3",
-    "OH2.4",
-    "OH2.5",
-    "OH5",
-    "OS3.2",
-    "OS3.3",
-    "OS3.4",
-    "OS3.6",
-    "OS4.1",
-    "OS4.2",
     "OS5.1",
     "OS5.2",
     "OS5.3",
@@ -559,28 +861,31 @@
     "OS5.9"
    ],
    "functions": [
-    "F31",
-    "F32",
+    "F30",
     "F34",
-    "F35",
-    "F36",
-    "F42",
-    "F43",
-    "F44",
-    "F46",
-    "F70",
-    "F71",
-    "F72"
+    "F43"
    ],
-   "status": "na",
-   "status_label": "Not a software question",
+   "simulation": {
+    "how": "Model the site plan through each construction phase: walk pedestrians along the sidewalks, check the fall zone below each working level is covered or fenced, and check excavations near public ways are shored.",
+    "inputs": [
+     "site plan with hoarding, covered ways and gates",
+     "building height in each phase",
+     "excavation depths"
+    ],
+    "measure": "Pedestrian paths inside a fall zone; open excavations next to public ways.",
+    "benchmark": "Part 8 rules."
+   },
    "tools": [],
    "validation_standard": "",
    "validation_url": "",
-   "gap": "Handled by product standards, the plumbing code and site practice. Software would add little.",
+   "status": "planned",
    "value": 1,
-   "feasibility": 1,
-   "rank": 15
+   "feasibility": 3,
+   "next": "Later: few rules, and site plans are rarely modelled.",
+   "rank": 18,
+   "harm": "People passing a construction site get hurt.",
+   "example": "Wind blows a sheet of plywood off the third floor of a site onto the sidewalk below.",
+   "code_asks": "Fencing, covered walkways over sidewalks, protection of excavations, and keeping public ways clear and safe."
   }
  ]
 }

@@ -17,20 +17,23 @@
      "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial11/MapServer/3",
      "zone": {
       "code": [
-       "ZN_ZONE",
-       "ZONE"
+       "ZN_ZONE"
       ],
       "label": [
        "ZN_STRING",
-       "ZBL_STRING",
-       "ZONE_STRING"
-      ]
+       "ZN_ZONE"
+      ],
+      "rules_url": [
+       "BYLAW_SECTIONLINK",
+       "BYLAW_CHAPTERLINK"
+      ],
+      "rules_url_prefix": "https://www.toronto.ca/zoning/bylaw_amendments/ZBL_NewProvision_"
      },
      "values": [
       {
        "key": "lot_width_min_m",
        "field": [
-        "FRONTAGE"
+        "ZN_FRONTAGE"
        ],
        "number": true,
        "zero_means_none": true
@@ -46,7 +49,7 @@
       {
        "key": "units_max",
        "field": [
-        "UNITS"
+        "ZN_UNIT_COUNT"
        ],
        "number": true,
        "zero_means_none": true
@@ -54,8 +57,8 @@
       {
        "key": "far_max",
        "field": [
-        "FSI_TOTAL",
-        "DENSITY"
+        "ZN_FSI_DENSITY",
+        "FSI_TOTAL"
        ],
        "number": true,
        "zero_means_none": true
@@ -63,7 +66,7 @@
       {
        "key": "coverage_max_pct",
        "field": [
-        "COVERAGE"
+        "ZN_COVERAGE"
        ],
        "number": true,
        "zero_means_none": true
@@ -89,8 +92,7 @@
       {
        "key": "storeys_max",
        "field": [
-        "HT_STORYS",
-        "HT_STOREYS"
+        "HT_STORIES"
        ],
        "number": true,
        "zero_means_none": true
@@ -108,8 +110,7 @@
       {
        "key": "coverage_max_pct",
        "field": [
-        "PRCNT_CVER",
-        "COVERAGE"
+        "ZN_COVERAGE"
        ],
        "number": true,
        "zero_means_none": true
@@ -230,24 +231,34 @@
     {
      "id": "edmonton-zone",
      "role": "zone",
-     "title": "Zoning Bylaw 20001 zones",
+     "title": "Zoning Bylaw 20001: zones",
      "publisher": "City of Edmonton",
-     "kind": "arcgis",
-     "url": "https://gis.edmonton.ca/site1/rest/services/VertiGIS/Zoning/MapServer/0",
+     "kind": "socrata",
+     "url": "https://data.edmonton.ca/resource/fixa-tstc",
+     "dataset_url": "https://data.edmonton.ca/Thematic-Features/Zoning-Bylaw-Geographical-Data/fixa-tstc",
+     "licence": "Open Government Licence - City of Edmonton",
      "label_modifiers": true,
      "zone": {
       "code": [
-       "ZONING"
+       "zoning",
+       "zone",
+       "zone_code",
+       "zoning_code"
       ],
       "label": [
-       "ZONING_STRING",
-       "ZONING"
+       "zoning_string",
+       "zone_string",
+       "zoning",
+       "zone"
       ],
       "name": [
-       "DESCRIPTION"
+       "description",
+       "zone_description",
+       "zone_name"
       ],
       "rules_url": [
-       "DOCUMENT_URL"
+       "document_url",
+       "url"
       ]
      }
     }
@@ -283,12 +294,13 @@
        "zone_name"
       ],
       "name": [
-       "zoning_category",
-       "zoning_classification"
+       "zoning_classification",
+       "zoning_category"
       ]
      }
     }
-   ]
+   ],
+   "zones": "/data/zoning/zones/BC-vancouver.json"
   },
   "QC-montreal": {
    "map": {
@@ -396,7 +408,32 @@
    "bylaw": {
     "title": "The Regina Zoning Bylaw, 2019",
     "url": "https://open.regina.ca/dataset/bylaw-no-2019-19-the-regina-zoning-bylaw-2019"
-   }
+   },
+   "layers": [
+    {
+     "id": "regina-zone",
+     "role": "zone",
+     "title": "Zoning and land use",
+     "publisher": "City of Regina",
+     "kind": "arcgis",
+     "url": "https://opengis.regina.ca/arcgis/rest/services/OpenData/ZoningAndLandUse/MapServer/0",
+     "zone": {
+      "code": [
+       "GIS.Zoning.ZONING",
+       "ZONING"
+      ],
+      "label": [
+       "GIS.Zoning.ZONING",
+       "ZONING"
+      ],
+      "name": [
+       "GIS.ZONING_CODE_2019.DESCRIPTION",
+       "GIS.Zoning.ZONING_DESC",
+       "ZONING_DESC"
+      ]
+     }
+    }
+   ]
   },
   "ON-kitchener": {
    "bylaw": {
