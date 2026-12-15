@@ -26,7 +26,8 @@
   function html(prov, town, d, opt) {
     const h = get(prov, town), o = opt || {}, st = d && d.status;
     let out = o.short ? '' : '<h4 class="hs-h">What it says about houses</h4>';
-    if (GAP[prov] && !o.short) out += `<p class="hs-gap">${esc(GAP[prov])}</p>`;
+    const gap = (doc && doc.gap && doc.gap[prov]) || GAP[prov];
+    if (gap && !o.short) out += `<p class="hs-gap"><b>What the province lets towns change:</b> ${esc(gap)}</p>`;
     const code = (h && h.code) || named(d && d.why);
     if (h) {
       out += verdict(prov, town) + '<dl class="hs-dl">' +
