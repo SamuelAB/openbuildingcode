@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_reviewed": "2026-12-14",
+  "last_reviewed": "2026-12-15",
   "categories": {
     "access": "Access & cost: the law is hard or expensive to read",
     "format": "Format: not machine-readable, no stable links, unclear reuse rights",
@@ -2632,6 +2632,52 @@
         }
       ],
       "proposed_fix": "Define the room types the table relies on by something measurable (for example: a closet is a storage space with no window and under 4 m²; a utility room holds a furnace, water heater or electrical panel), and say that the 810 mm entrance is one outside door per home, chosen by the designer and marked on the plans."
+    },
+    {
+      "id": "CA-410",
+      "jurisdiction": "CA",
+      "level": "national",
+      "category": "ambiguity",
+      "severity": "low",
+      "status": "verified",
+      "title": "The code's own worked example reads the wrong row of the window-area table",
+      "summary": "National Building Code 2020, Table A-9.10.15.4.(2) works out the glazing allowed on a stepped house wall whose exposing building face totals 52.8 m². It reads 10 %, 57 % and 100 % for the three parts, which are the values of the 50 m² row of Table 9.10.15.4. The table's rows are maximum total areas, and 52.8 m² is more than 50 m², so a literal reading uses the 100 m² row: 9 %, 34 % and 56 %. The example allows 32.8 m² of glazing where a literal reading of the table allows 19.2 m². Designers and officials who follow the example and those who follow the table get different answers for the same wall. Found when the site's spatial separation checker was tested against the code's examples.",
+      "evidence": [
+        {
+          "label": "NBC 2020 Div. B Table 9.10.15.4. and Note A-9.10.15.4.(2)",
+          "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en"
+        },
+        {
+          "label": "Test that reproduces it (tools/test_proof_tools.js)",
+          "url": "https://github.com/SamuelAB/building-code-canada/blob/main/tools/test_proof_tools.js"
+        },
+        {
+          "label": "Fire checks from a model (this site)",
+          "url": "fire.html"
+        }
+      ],
+      "proposed_fix": "Say how to read a face area between two rows (next larger row, or interpolation), and correct the example to match."
+    },
+    {
+      "id": "CA-411",
+      "jurisdiction": "CA",
+      "level": "national",
+      "category": "ambiguity",
+      "severity": "low",
+      "status": "verified",
+      "title": "Fire-rating table gives 15.9 mm Type X board on a non-loadbearing wall only for steel studs",
+      "summary": "National Building Code 2020, Table D-2.3.4.-A assigns 40 min to 15.9 mm Type X gypsum board on loadbearing walls, with a note that this applies only to wood-framed walls, and 40 min on non-loadbearing walls, with a note that this applies only to steel-framed walls. Read literally, a non-loadbearing wood stud wall with 15.9 mm Type X gets no value at all, although the harder case (the same board on a loadbearing wood wall) gets 40 min. Most people read 40 min for both, but the table does not say so. Found when the site's Appendix D calculator was written.",
+      "evidence": [
+        {
+          "label": "NBC 2020 Div. B Appendix D, Table D-2.3.4.-A and its Notes (2) and (3)",
+          "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en"
+        },
+        {
+          "label": "Fire checks from a model (this site)",
+          "url": "fire.html#ratings"
+        }
+      ],
+      "proposed_fix": "Give 40 min for 15.9 mm Type X on non-loadbearing walls whatever the stud material, or say why wood walls are left out."
     }
   ]
 }

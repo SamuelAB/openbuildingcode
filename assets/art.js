@@ -587,6 +587,13 @@
     ground(88) + P('M14 88v-62h40v62', 's dash') + L(14, 46, 54, 46, 'm') + L(14, 66, 54, 66, 'm') + L(60, 36, 98, 36, 'm') + L(60, 32, 60, 40, 'm') + L(98, 32, 98, 40, 'm') + T(79, 30, 'over 2 m', 'tm sm') +
     person(118, 69) + G('blink', P('M100 56h38M104 56v32M134 56v32', 'b dash')) + T(120, 50, 'no cover?', 'tb sm') + T(80, 103, 'riskier site, less protection', 'tb')];
 
+  S['CA-410'] = ['A table with rows 50 m² and 100 m². A wall of 52.8 m² points at the 50 m² row in the code\'s example, though it is bigger than 50 m².',
+    R(14, 22, 92, 18, 'ns', 0) + T(34, 35, '50 m²', 'sm') + T(80, 35, '10 % · 57 %', 'sm') + R(14, 44, 92, 18, 'ns', 0) + T(34, 57, '100 m²', 'sm') + T(80, 57, '9 % · 34 %', 'sm') +
+    R(118, 30, 36, 26, 's', 2) + T(136, 47, '52.8', 'sm') + G('blink', P('M116 38H108', 'b')) + P('M116 50H108', 's dash') + T(80, 84, 'example reads 50, table says 100', 'tb sm') + T(80, 103, 'two answers for one wall', 'tb')];
+  S['CA-411'] = ['A wood stud wall with 15.9 mm Type X board: 40 min if it carries load, no value at all if it does not.',
+    R(20, 20, 6, 60, 'f', 0) + R(26, 20, 18, 60, 'ns', 0) + R(44, 20, 6, 60, 'f', 0) + T(35, 92, 'loadbearing', 'sm') + T(35, 14, '40 min', 'sm') +
+    R(110, 20, 6, 60, 'f', 0) + R(116, 20, 18, 60, 'ns', 0) + R(134, 20, 6, 60, 'f', 0) + T(125, 92, 'not loadbearing', 'sm') + G('blink', T(125, 14, 'no value?', 'tb sm')) + T(80, 108, 'the easier case gets nothing', 'tb')];
+
   // shown for a bug or fix that has no drawing of its own yet (tools/check_art.js lists them)
   S.fallback = ['Drawing to come for this item.',
     doc(56, 22, '', 48, 60) + bugi(80, 58, 1.3) + T(80, 100, 'drawing to come', 'tm')];
@@ -684,6 +691,11 @@
     R(64, 14, 6, 80, 'f', 0) + R(70, 14, 20, 80, 'ns', 0) + R(90, 14, 6, 80, 'f', 0) + [24, 44, 64, 84].map(y => L(70, y, 90, y, 'ml')).join('') +
     flame(40, 80) + flame(30, 60) + G('pulse', P('M30 30c6 4 6 10 0 14', 'b'), {}) +
     R(118, 26, 6, 50, 's', 3) + G('growy', R(119, 50, 4, 25, 'bf', 2), { t: 6 }) + C(121, 80, 5, 'bf') + T(80, 106, 'minutes before it fails', 'sm tm')];
+  S['validation'] = ['Drawing: three sources, a web page, a VIM plugin and Revit, feed arrows into one box labelled "one engine", which sends back check marks.',
+    R(8, 14, 40, 24, 's', 3) + T(28, 30, 'web', 'sm') + R(8, 46, 40, 24, 's', 3) + T(28, 62, 'VIM', 'sm') + R(8, 78, 40, 24, 's', 3) + T(28, 94, 'Revit', 'sm') +
+    [26, 58, 90].map((y, i) => G('pulse', P(`M50 ${y}L92 58`, 'b'), { d: i * .3 })).join('') +
+    R(94, 40, 52, 36, 'ns', 4) + T(120, 56, 'one', 'sm') + T(120, 68, 'engine', 'sm') +
+    P('M106 88l5 5l9-10', 'b') + P('M126 88l5 5l9-10', 'b') + T(80, 112, 'same rules everywhere', 'sm tm')];
   S['pv-ignition'] = ['Drawing: a wood stove with its required clearance drawn as a dashed zone. A shelf that burns sits inside the zone and is flagged.',
     R(56, 52, 36, 40, 'f', 3) + P('M68 52V20h12v32', 's') + flame(74, 84) + R(34, 30, 80, 70, 'b dash', 4) + R(100, 40, 30, 6, 'ws', 1) + cross(132, 34, 5) + T(80, 108, 'too close to something that burns', 'sm tm')];
   S['pv-alarm'] = ['Drawing: a bedroom with a sleeping person and a smoke alarm on the ceiling of the hall outside. Sound rings travel through the door, getting fainter, and a meter shows the sound level at the pillow.',
