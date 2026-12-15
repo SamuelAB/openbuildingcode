@@ -19,6 +19,9 @@
 #   roof:     {level, footprint: [[x, y], ...], type, slope_deg, overhang_mm, sloped_edges: [i, ...]}   edge i = point i to i+1
 #   ground:   {points: [[x, y, z], ...]}                toposurface
 #   view3d:   {name, from: [dx, dy, dz]}                shaded isometric with levels hidden, eye toward 'from'
+#   stairs may give runs: [{start, direction, risers}, ...] for a switchback; landings are automatic
+#   wall_types: {name: {make_from, thickness_mm}}; missing floor/roof/door/window types are duplicated too
+#   room_separations: [{level, from, to}] for open-plan rooms
 #   plans:    made automatically, one per level with walls, cropped to the building, rooms tagged
 import os, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
@@ -109,6 +112,50 @@ try:
         if isinstance(s, FamilySymbol) and not s.IsActive: s.Activate(); d.Regenerate()
         return s, lab(s)
 
+    # ---------- types the spec names that the template lacks: duplicate a near one and size it ----------
+    t = tx(d, 'Types')
+    report['made_types'] = []
+    def has(cat, cls, want):
+        try: pick(cat, want, cls); return True
+        except Exception: return False
+    def first(cat, cls, wants):
+        for w in wants:
+            if w is not None and has(cat, cls, w): return pick(cat, w, cls)[0]
+        return pick(cat, '', cls)[0]
+    def thick(tp, mm):
+        # keep the other layers, make the core (or only) layer take up the rest of the total
+        cs = tp.GetCompoundStructure()
+        if cs is None or not mm: return
+        i = cs.GetFirstCoreLayerIndex()
+        if i < 0: i = 0
+        other = sum(cs.GetLayerWidth(j) for j in range(cs.LayerCount) if j != i)
+        cs.SetLayerWidth(i, max(mm * MM - other, 10 * MM)); tp.SetCompoundStructure(cs)
+    for name, ws in (SPEC.get('wall_types') or {}).items():
+        if has(BuiltInCategory.OST_Walls, WallType, name): continue
+        nt = first(BuiltInCategory.OST_Walls, WallType, [ws.get('make_from'), 'Generic']).Duplicate(name)
+        thick(nt, ws.get('thickness_mm')); report['made_types'].append(name)
+    for f in SPEC.get('floors', []):
+        if f.get('type') and not has(BuiltInCategory.OST_Floors, FloorType, f['type']):
+            nt = first(BuiltInCategory.OST_Floors, FloorType, [f.get('make_from'), 'Generic']).Duplicate(f['type'])
+            thick(nt, f.get('thickness_mm')); report['made_types'].append(f['type'])
+    R0 = SPEC.get('roof')
+    if R0 and R0.get('type') and not has(BuiltInCategory.OST_Roofs, RoofType, R0['type']):
+        nt = first(BuiltInCategory.OST_Roofs, RoofType, [R0.get('make_from'), 'Generic']).Duplicate(R0['type'])
+        thick(nt, R0.get('thickness_mm')); report['made_types'].append(R0['type'])
+    for cat, ops in ((BuiltInCategory.OST_Doors, SPEC.get('doors', [])), (BuiltInCategory.OST_Windows, SPEC.get('windows', []))):
+        for want in sorted(set(o['type'] for o in ops if o.get('type') and ' : ' in o['type'])):
+            if has(cat, FamilySymbol, want): continue
+            fam, size = want.split(' : ', 1)
+            syms = [s for s in FilteredElementCollector(d).OfCategory(cat).OfClass(FamilySymbol).ToElements() if s.FamilyName == fam]
+            if not syms: raise Exception('No family %r to make %r from' % (fam, want))
+            nt = syms[0].Duplicate(size.strip())
+            wmm, hmm = [float(x) for x in size.lower().replace('mm', '').split('x')]
+            for pn, v in (('Width', wmm), ('Height', hmm)):
+                prm = nt.LookupParameter(pn)
+                if prm and not prm.IsReadOnly: prm.Set(v * MM)
+            report['made_types'].append(want)
+    t.Commit()
+
     # ---------- walls, rooms, openings, alarms, loose railings, project ----------
     t = tx(d, 'Build ' + SPEC['name'])
     W = SPEC['walls']; walls = {}
@@ -130,6 +177,23 @@ try:
         fill(wa, s.get('values', {}), 'wall ' + s['id'])
         walls[s['id']] = (wa, s)
     d.Regenerate()
+
+    # room separation lines (open-plan rooms), drawn in a plan of their level before the rooms are placed
+    seps = SPEC.get('room_separations', [])
+    if seps:
+        pft0 = [x for x in FilteredElementCollector(d).OfClass(ViewFamilyType).ToElements() if x.ViewFamily == ViewFamily.FloorPlan][0]
+        for lname in sorted(set(sp.get('level') for sp in seps)):
+            lv = LV(lname)
+            vp = [v for v in FilteredElementCollector(d).OfClass(ViewPlan).ToElements()
+                  if not v.IsTemplate and v.ViewType == ViewType.FloorPlan and v.GenLevel and v.GenLevel.Id == lv.Id]
+            vp = vp[0] if vp else ViewPlan.Create(d, pft0.Id, lv.Id)
+            sk = SketchPlane.Create(d, Plane.CreateByNormalAndOrigin(XYZ.BasisZ, XYZ(0, 0, lv.Elevation)))
+            ca = CurveArray()
+            for sp in seps:
+                if sp.get('level') == lname:
+                    ca.Append(Line.CreateBound(P(sp['from'][0], sp['from'][1], lv.Elevation / MM), P(sp['to'][0], sp['to'][1], lv.Elevation / MM)))
+            d.Create.NewRoomBoundaryLines(sk, ca, vp)
+        d.Regenerate(); report['room_separations'] = len(seps)
 
     rooms = {}
     for r in SPEC['rooms']:
@@ -309,12 +373,23 @@ try:
             stt, _ = pick(BuiltInCategory.OST_Stairs, st['type'], StairsType); stairs.ChangeTypeId(stt.Id)
         stairs.DesiredRisersNumber = int(st['risers'])
         if st.get('tread_mm'): stairs.ActualTreadDepth = st['tread_mm'] * MM
-        dx = {'x': (1, 0), '-x': (-1, 0), 'y': (0, 1), '-y': (0, -1)}[st.get('direction', 'x')]
+        DIRS = {'x': (1, 0), '-x': (-1, 0), 'y': (0, 1), '-y': (0, -1)}
         n = int(st['risers']); tread = (st.get('tread_mm') or 280)
-        sx, sy = st['start']; ex, ey = sx + dx[0] * tread * (n - 1), sy + dx[1] * tread * (n - 1)
-        path = Line.CreateBound(P(sx, sy) + XYZ(0, 0, b.Elevation), P(ex, ey) + XYZ(0, 0, b.Elevation))
-        run = StairsRun.CreateStraightRun(d, sid, path, StairsRunJustification.Center)
-        if st.get('width_mm'): run.ActualRunWidth = st['width_mm'] * MM
+        # one straight run, or several (a switchback) joined by automatic landings; each run starts at the
+        # height of the risers below it
+        runs = st.get('runs') or [{'start': st['start'], 'direction': st.get('direction', 'x'), 'risers': n}]
+        rise = (tp.Elevation - b.Elevation) / n
+        made_runs = []; below = 0
+        for rs in runs:
+            dx = DIRS[rs.get('direction', 'x')]; k = int(rs['risers'])
+            sx, sy = rs['start']; ex, ey = sx + dx[0] * tread * (k - 1), sy + dx[1] * tread * (k - 1)
+            z = b.Elevation + rise * below
+            path = Line.CreateBound(P(sx, sy) + XYZ(0, 0, z), P(ex, ey) + XYZ(0, 0, z))
+            run = StairsRun.CreateStraightRun(d, sid, path, StairsRunJustification.Center)
+            if st.get('width_mm'): run.ActualRunWidth = st['width_mm'] * MM
+            made_runs.append(run); below += k
+        for r1, r2 in zip(made_runs, made_runs[1:]):
+            StairsLanding.CreateAutomaticLanding(d, r1.Id, r2.Id)
         t.Commit()
         sc.Commit(Quiet())
         t = tx(d, 'Stair values')

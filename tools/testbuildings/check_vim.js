@@ -31,7 +31,8 @@ async function columns(file) {
   const results = out.report.results.map(r => ({ rule: r.rule, status: r.status, where: label.get(r.element) || r.element, missing: r.missing }));
   const problems = [];
   for (const p of (out.quality && out.quality.params) || []) for (const k of p.problems || []) problems.push({ param: p.name, kind: k.kind, text: k.text, values: (k.values || []).map(v => String(v.value)) });
-  let missed = 0;
+  let missed = 0, mt;
+  const modelText = () => mt || (mt = JSON.stringify(out.parsed));
   const line = (ok, s) => { if (!ok) missed++; console.log(`${ok ? 'found  ' : 'MISSED '} ${s}`); };
 
   const skipped = [...(exp.code || []), ...(exp.quality || [])].filter(e => !here(e)).length;
@@ -39,7 +40,10 @@ async function columns(file) {
   for (const e of (exp.code || []).filter(here)) {
     const want = e.result.split(' or ');
     const hits = results.filter(r => r.rule === e.rule && (!e.where || r.where === e.where) && (!e.where_has || String(r.where).includes(e.where_has)));
-    line(hits.some(r => want.includes(r.status)), `${e.rule}${e.where ? ' in ' + e.where : ''}${e.where_has ? ' in ' + e.where_has : ''}: expected ${e.result}, got ${hits.map(r => r.status).join(', ') || 'no result'}`);
+    // a rule that does not apply to a room gives no result at all (the reader keeps only the rooms some rule needs);
+    // that counts as not-applicable as long as the room is named somewhere in the model
+    const absentOk = !hits.length && want.includes('not-applicable') && e.where && modelText().includes(e.where);
+    line(absentOk || hits.some(r => want.includes(r.status)), `${e.rule}${e.where ? ' in ' + e.where : ''}${e.where_has ? ' in ' + e.where_has : ''}: expected ${e.result}, got ${hits.map(r => r.status).join(', ') || 'no result'}`);
   }
   console.log('\nOpenBEP parameters');
   for (const e of (exp.quality || []).filter(here)) {
