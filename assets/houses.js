@@ -1,0 +1,38 @@
+// What a local by-law says about houses and small buildings.
+// Data: data/bylaw-houses.json, one record per town we have read, keyed "PROVINCE|townname" (letters and digits only).
+// Used by the by-law map, the Find your code map and the Local by-laws table.
+(function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // why the town's by-law matters for a house, by province
+  const GAP = {
+    QC: 'Quebec\'s provincial building code leaves out houses and small apartment buildings (up to 2 storeys and 8 homes). For those, this town\'s by-law is the only building rule.',
+    NL: 'The province\'s rules say nothing about one- and two-family houses. The town\'s own by-law is what makes a building code apply to them.'
+  };
+  let doc = null, wait = null;
+  const load = () => wait || (wait = fetch('data/bylaw-houses.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => { doc = d || { towns: {} }; return doc; }));
+  const get = (prov, town) => (doc && doc.towns[prov + '|' + norm(town)]) || null;
+  const named = why => { const m = /Code named: ([^.]+(?:\.[^.]*edition\))?)/.exec(why || ''); return m ? m[1].trim() : ''; };
+
+  // prov: two-letter code, town: name, d: the by-law record from access-tree.json (may be undefined), opt.short: no heading
+  function html(prov, town, d, opt) {
+    const h = get(prov, town), o = opt || {}, st = d && d.status;
+    let out = o.short ? '' : '<h4 class="hs-h">What it says about houses</h4>';
+    if (GAP[prov] && !o.short) out += `<p class="hs-gap">${esc(GAP[prov])}</p>`;
+    const code = (h && h.code) || named(d && d.why);
+    if (h) {
+      out += '<dl class="hs-dl">' +
+        (code ? `<dt>Building code it names</dt><dd>${esc(code)}</dd>` : '<dt>Building code it names</dt><dd>None that we could find in the text.</dd>') +
+        (h.applies_to ? `<dt>What it covers</dt><dd>${esc(h.applies_to)}</dd>` : '') + '</dl>' +
+        (h.rules && h.rules.length ? `<p class="hs-lbl">Local rules that touch a house</p><ul class="hs-rules">${h.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<p class="muted">We found no rule of its own for houses beyond the code it names.</p>') +
+        `<p class="fine">${h.adopted ? `Adopted in ${esc(h.adopted)}${h.amended && h.amended !== h.adopted ? `, last change we saw: ${esc(h.amended)}` : ''}. ` : ''}${h.read === 'part' ? 'We could read only part of the text. ' : ''}Our own summary, made by a machine reading of the by-law${doc.as_of ? ' on ' + esc(doc.as_of) : ''} and not yet checked by a person. The by-law itself is the law.</p>`;
+    } else if (st === 'missing') {
+      out += '<p>We could not find the text of this by-law, so nobody can tell what it asks of a house without calling the town office.</p>';
+    } else if (d) {
+      out += (code ? `<dl class="hs-dl"><dt>Building code it names</dt><dd>${esc(code)}</dd></dl>` : '') +
+        `<p class="muted">We have not summarised the house rules in this by-law yet.${d.url ? ' You can read it at the link above.' : ''}</p>`;
+    } else out += '<p class="muted">We have not read this by-law yet.</p>';
+    return `<div class="hs">${out}</div>`;
+  }
+  window.BCHouses = { load, get, html, norm, GAP };
+})();

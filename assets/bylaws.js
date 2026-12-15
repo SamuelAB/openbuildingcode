@@ -3,6 +3,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const [tree, jurDoc] = await Promise.all(['data/access-tree.json', 'data/jurisdictions.json'].map(u => fetch(u).then(r => r.json())));
+  if (window.BCHouses) await BCHouses.load();
   const ST = tree.statuses, pname = Object.fromEntries(jurDoc.jurisdictions.map(j => [j.code, j.name]));
   const rows = [];
   tree.places.filter(p => p.parent).forEach(p => p.docs.forEach(d => rows.push({ town: p.name, prov: p.parent, ...d })));
@@ -28,15 +29,22 @@
     const q = $('#bl-q').value.trim().toLowerCase();
     const f = rows.filter(r => (P === 'all' || r.prov === P) && (S === 'all' || (S === 'old' ? r.year && +r.year < 2015 : r.status === S)) &&
       (!q || [r.town, r.name, r.why, r.edition, pname[r.prov]].join(' ').toLowerCase().includes(q)));
-    $('#bl-list').innerHTML = f.length ? `<div class="table-wrap"><table><thead><tr><th>Town</th><th>Province</th><th>By-law</th><th>Code edition named</th><th>Can you read it?</th><th>What we found</th></tr></thead><tbody>${f.map(r => `<tr>
+    $('#bl-list').innerHTML = f.length ? `<div class="table-wrap"><table><thead><tr><th>Town</th><th>Province</th><th>By-law</th><th>Code edition named</th><th>Can you read it?</th><th>What we found</th><th>About houses</th></tr></thead><tbody>${f.map(r => `<tr data-r="${rows.indexOf(r)}">
       <td><b>${esc(r.town)}</b></td><td>${esc(pname[r.prov] || r.prov)}</td>
       <td>${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.label || 'Link')}</a>` : esc(r.label)}</td>
       <td>${r.year ? `<b${+r.year < 2015 ? ' class="tb"' : ''}>${esc(r.year)}</b>` : ''}</td>
       <td><span class="tag st-${r.status}">${esc(ST[r.status].label)}</span></td>
-      <td><small>${esc((r.why || '').replace(/\s*Code named: [^.]+\.?/, ''))}</small></td></tr>`).join('')}</tbody></table></div><p class="fine">${f.length} shown.</p>` : '<p class="muted">Nothing matches.</p>';
+      <td><small>${esc((r.why || '').replace(/\s*Code named: [^.]+\.?/, ''))}</small></td>
+      <td>${window.BCHouses && BCHouses.get(r.prov, r.town) ? '<button type="button" class="hs-open" aria-expanded="false">Summary</button>' : ''}</td></tr>`).join('')}</tbody></table></div><p class="fine">${f.length} shown.</p>` : '<p class="muted">Nothing matches.</p>';
   };
   const seg = (id, set) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
   seg('#bl-prov', v => { P = v; }); seg('#bl-st', v => { S = v; });
+  $('#bl-list').addEventListener('click', e => { // open the house summary under its row
+    const b = e.target.closest('.hs-open'); if (!b) return; const tr = b.closest('tr'), r = rows[+tr.dataset.r], open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', !open); b.textContent = open ? 'Summary' : 'Close';
+    if (open) { tr.nextElementSibling.remove(); return; }
+    tr.insertAdjacentHTML('afterend', `<tr class="hs-row"><td colspan="7">${BCHouses.html(r.prov, r.town, r)}</td></tr>`);
+  });
   $('#bl-q').addEventListener('input', draw);
   const q0 = new URLSearchParams(location.search).get('q'); if (q0) $('#bl-q').value = q0;
   draw();

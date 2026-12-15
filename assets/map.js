@@ -7,7 +7,8 @@
   const box = document.querySelector('#map');
   if (!box) return;
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [map, dir, jurDoc, muniDoc] = await Promise.all([get('data/map-canada.json'), get('data/codes-directory.json'), get('data/jurisdictions.json'), get('data/municipalities.json')]);
+  const [map, dir, jurDoc, muniDoc, bndDoc, tree] = await Promise.all([get('data/map-canada.json'), get('data/codes-directory.json'), get('data/jurisdictions.json'), get('data/municipalities.json'), get('data/boundaries.json'), get('data/access-tree.json')]);
+  if (window.BCHouses) await BCHouses.load();
   if (!map || !dir) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -45,6 +46,13 @@
   const fromFile = new Set(muniDoc?.places?.map(m => m.id));
   munis.forEach(m => { [m.x, m.y] = project(m.lon, m.lat); m.key = String(m.id); m.town = fromFile.has(m.id); });
   const muniByKey = Object.fromEntries(munis.map(m => [m.key, m]));
+  // outlines of municipalities (data/boundaries.json) and the by-law each one has (data/access-tree.json)
+  const areas = bndDoc?.places || {}, ASCALE = bndDoc?.scale || 1000;
+  munis.forEach(m => { const a = areas[m.id]; m.w = a ? Math.max(a.bb[2] - a.bb[0], a.bb[3] - a.bb[1]) : 0; });
+  const nrm = s => fold(s).replace(/[^a-z0-9]/g, ''), bylaw = {};
+  (tree?.groups || []).forEach(g => (g.checked || []).forEach(d => { bylaw[g.parent + '|' + nrm(d.town || d.name)] = d; }));
+  (tree?.places || []).filter(p => p.parent && p.docs && p.docs[0]).forEach(p => { bylaw[p.parent + '|' + nrm(p.name)] = p.docs[0]; });
+  const STL = tree?.statuses || {};
   const special = m => m.rules !== 'provincial';
 
   // ---------- markup ----------
@@ -54,9 +62,11 @@
   box.innerHTML = `
     <div class="map-stage">
       <button class="btn ghost" type="button" id="map-back" hidden>← All of Canada</button>
+      <span class="map-pm"><button type="button" id="map-in" aria-label="Zoom in">+</button><button type="button" id="map-out" aria-label="Zoom out">−</button></span>
       <svg id="map-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of Canada. Choose a province or territory to see which building code applies there.">
         <g id="map-regions">${map.regions.map((r, i) => `<path class="reg y${year(r.code) || 'x'}" data-code="${r.code}" d="${r.d}" tabindex="0" role="button" style="--i:${i}" aria-label="${esc(r.name)}${year(r.code) ? ': building code based on the ' + year(r.code) + ' national code' : ''}"/>`).join('')}</g>
         <g id="map-labels">${map.regions.map(r => { const o = LAB[r.code] || [0, 0]; return `<text class="rlab" data-code="${r.code}" x="${r.label[0] + o[0]}" y="${r.label[1] + o[1] + 5}">${lines(SHORT[r.code] || r.name, r.label[0] + o[0])}</text>`; }).join('')}</g>
+        <g id="map-areas" transform="scale(${1 / ASCALE})"></g>
         <g id="map-pins"></g>
       </svg>
       <div id="map-tip" hidden></div>
@@ -70,15 +80,15 @@
       <span><i class="sw y2025"></i>2025 code</span><span><i class="sw y2020"></i>2020 code</span><span><i class="sw y2015"></i>2015 code</span>
       ${Object.keys(RULES).filter(k => k !== 'local' && munis.some(m => m.rules === k)).map(k => `<span><i class="dot r-${k}"></i>${esc(RULES[k][0].toLowerCase())}</span>`).join('') || '<span><i class="dot r-own-code"></i>city with its own rules</span>'}
     </div>
-    <p class="map-credit">Shapes: Natural Earth.${fromFile.size ? ' Places: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).' : ''}</p>
+    <p class="map-credit">Shapes: Natural Earth. Municipal boundaries: Statistics Canada, 2016 census subdivisions (Open Licence), via geoBoundaries.${fromFile.size ? ' Places: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).' : ''}</p>
     </div>`;
   const $ = s => box.querySelector(s);
-  const svg = $('#map-svg'), pins = $('#map-pins'), tip = $('#map-tip'), info = $('#map-info'), back = $('#map-back');
+  const svg = $('#map-svg'), pins = $('#map-pins'), areasG = $('#map-areas'), tip = $('#map-tip'), info = $('#map-info'), back = $('#map-back');
   const sel = document.querySelector('#place');
 
   // ---------- zoom ----------
   let vb = [0, 0, W, H], raf = 0, current = '', activeMuni = '';
-  const setVB = v => { vb = v; svg.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' ')); const z = v[2] / (svg.clientWidth || W); pins.querySelectorAll('g.pin').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${z})`)); };
+  const setVB = v => { vb = v; svg.setAttribute('viewBox', v.map(n => n.toFixed(3)).join(' ')); const z = v[2] / (svg.clientWidth || W); pins.querySelectorAll('g.pin').forEach(g => { g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${z})`); g.classList.toggle('has-area', +g.dataset.w > 14 * z); }); };
   function zoomTo(target) {
     cancelAnimationFrame(raf);
     if (still) return setVB(target);
@@ -86,9 +96,9 @@
     const step = now => { const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; setVB(from.map((f, i) => f + (target[i] - f) * e)); if (t < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
   }
-  function fit(bb, pad = 0.12) { // keep the map's own proportions so nothing jumps
+  function fit(bb, pad = 0.12, min = 60) { // keep the map's own proportions so nothing jumps
     let w = (bb[2] - bb[0]) * (1 + 2 * pad), h = (bb[3] - bb[1]) * (1 + 2 * pad);
-    w = Math.max(w, 60); h = Math.max(h, 60 * H / W);
+    w = Math.max(w, min); h = Math.max(h, min * H / W);
     if (w / h > W / H) h = w * H / W; else w = h * W / H;
     return [(bb[0] + bb[2]) / 2 - w / 2, (bb[1] + bb[3]) / 2 - h / 2, w, h];
   }
@@ -102,9 +112,10 @@
       const left = m.x > target[0] + target[2] * .8;
       if (![...named.keys()].some(o => Math.abs(o.y - m.y) < 24 * zf && Math.abs(o.x - m.x) < 150 * zf)) named.set(m, left);
     }
+    areasG.innerHTML = list.filter(m => areas[m.id]).map(m => `<path class="area r-${m.rules}${m.key === activeMuni ? ' on' : ''}" data-key="${esc(m.key)}" d="${areas[m.id].d}"/>`).join('');
     pins.innerHTML = list.sort((a, b) => (a.key === activeMuni) - (b.key === activeMuni) || named.has(a) - named.has(b) || HOT.has(a.rules) - HOT.has(b.rules)).map((m, i) => {
       const s = special(m), hot = HOT.has(m.rules), r = Math.max(hot ? 6 : 3, Math.min(6, Math.log10((m.pop || 1000) / 1000) * 1.5 + 3));
-      return `<g class="pin r-${m.rules}${m.key === activeMuni ? ' on' : ''}" data-key="${esc(m.key)}" data-x="${m.x.toFixed(1)}" data-y="${m.y.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(m.name)}: ${esc(RULES[m.rules][0])}">
+      return `<g class="pin r-${m.rules}${m.key === activeMuni ? ' on' : ''}" data-key="${esc(m.key)}" data-x="${m.x.toFixed(3)}" data-y="${m.y.toFixed(3)}" data-w="${m.w || 0}" tabindex="0" role="button" aria-label="${esc(m.name)}: ${esc(RULES[m.rules][0])}">
         <g class="pin-in" style="--i:${Math.min(i, 40)}">${hot ? `<circle class="ring" r="${r}"/>` : ''}<circle class="pt" r="${r}"/>${named.has(m) ? `<text x="${named.get(m) ? -r - 4 : r + 4}" y="4"${named.get(m) ? ' text-anchor="end"' : ''}>${esc(m.name)}</text>` : ''}</g></g>`;
     }).join('');
     setVB(vb);
@@ -115,7 +126,7 @@
     if (m) {
       const [label, text] = RULES[m.rules];
       info.innerHTML = `<div class="box ${HOT.has(m.rules) ? 'key' : special(m) ? 'info' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${window.BCFlag ? BCFlag(m.prov, 1) : ''}${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
-        <p>${esc(m.note || text)}</p>${m.approx ? '<p class="fine">Location on the map is approximate.</p>' : ''}${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
+        <p>${esc(m.note || text)}</p>${(() => { const d = bylaw[m.prov + '|' + nrm(m.name)]; if (!d || !window.BCHouses) return ''; const lab = d.name && d.name.startsWith(m.name + ':') ? d.name.slice(m.name.length + 1).trim() : d.name; return `<p><b>Its by-law:</b> ${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(lab)}</a>` : esc(lab)}${STL[d.status] ? ` <span class="st st-${d.status}">${esc(STL[d.status].label)}</span>` : ''}</p>` + BCHouses.html(m.prov, m.name, d); })()}${m.approx ? '<p class="fine">Location on the map is approximate.</p>' : ''}${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
         <p class="fine">Where to read the code and who to ask are just below.</p></div>`;
     } else if (code) {
       const here = munis.filter(x => x.prov === code), kind = code === 'YT' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial';
@@ -135,7 +146,7 @@
     svg.querySelectorAll('.reg,.rlab').forEach(p => p.classList.toggle('on', p.dataset.code === code));
     box.querySelectorAll('.map-chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.code === code));
     let target = code ? fit(region[code].bbox) : [0, 0, W, H];
-    if (m && target[2] > 110) target = fit([m.x - 30, m.y - 23, m.x + 30, m.y + 23], 0); // closer look around the chosen town
+    if (m) { const a = areas[m.id]; if (a) { const pad = Math.max(1.5, m.w * .6); target = fit([a.bb[0] - pad, a.bb[1] - pad, a.bb[2] + pad, a.bb[3] + pad], 0, 3); } else if (target[2] > 110) target = fit([m.x - 30, m.y - 23, m.x + 30, m.y + 23], 0); } // closer look around the chosen town
     drawPins(code, target); zoomTo(target); describe(code, m);
   }
   function pick(code, muniKey) { // update the picture and the code card below
@@ -158,17 +169,38 @@
 
   // ---------- events ----------
   const act = el => { const p = el.closest('.pin,[data-key]'); if (p && p.dataset.key) return pick('', p.dataset.key); const r = el.closest('[data-code]'); if (r) pick(r.dataset.code === current && !activeMuni && el.closest('.map-chips') ? '' : r.dataset.code, ''); };
-  box.addEventListener('click', e => { if (e.target.closest('.pin,[data-code],[data-key]') && !e.target.closest('#map-hits')) act(e.target); });
+  box.addEventListener('click', e => { if (dragged) { dragged = false; return; } if (e.target.closest('.pin,[data-code],[data-key]') && !e.target.closest('#map-hits')) act(e.target); });
   box.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.reg,.pin')) { e.preventDefault(); act(e.target); } if (e.key === 'Escape' && current) pick('', ''); });
   back.addEventListener('click', () => pick('', ''));
   svg.addEventListener('pointermove', e => {
-    const p = e.target.closest('.pin'), r = e.target.closest('.reg');
+    const p = e.target.closest('.pin,.area'), r = e.target.closest('.reg');
     const html = p ? `<b>${esc(muniByKey[p.dataset.key].name)}</b>${esc(RULES[muniByKey[p.dataset.key].rules][0])}` : r ? `<b>${esc(region[r.dataset.code].name)}</b>${esc(jur[r.dataset.code]?.nbc ? 'Building code: ' + jur[r.dataset.code].nbc.split(';')[0] : '')}` : '';
     tip.hidden = !html; if (!html) return;
     tip.innerHTML = html; const b = svg.getBoundingClientRect();
     tip.style.left = Math.min(b.width - 190, Math.max(0, e.clientX - b.left + 14)) + 'px'; tip.style.top = (e.clientY - b.top + 14) + 'px';
   });
   svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  // ---------- free zoom: mouse wheel, two fingers, drag, and the + and − buttons ----------
+  let dragged = false, relabel = 0;
+  const MINW = 0.8; // closest view, about 4 km across
+  const clampVB = b => { b[2] = Math.min(W, Math.max(MINW, b[2])); b[3] = b[2] * H / W; b[0] = Math.min(W - b[2], Math.max(0, b[0])); b[1] = Math.min(H - b[3], Math.max(0, b[1])); return b; };
+  const zoomAt = (f, cx, cy) => { cx = cx ?? vb[0] + vb[2] / 2; cy = cy ?? vb[1] + vb[3] / 2; const w = vb[2] * f; return clampVB([cx - (cx - vb[0]) * f, cy - (cy - vb[1]) * f, w, w * H / W]); };
+  const toMap = (x, y) => { const r = svg.getBoundingClientRect(); return [vb[0] + (x - r.left) / r.width * vb[2], vb[1] + (y - r.top) / r.height * vb[3]]; };
+  const provAt = () => { const cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2; let best = '', d = 1e9; for (const m of munis) { const q = (m.x - cx) ** 2 + (m.y - cy) ** 2; if (q < d) { d = q; best = m.prov; } } return best; };
+  const moved = () => { cancelAnimationFrame(raf); tip.hidden = true; clearTimeout(relabel); relabel = setTimeout(() => { if (vb[2] < 420) { const c = current || provAt(); if (c !== current) { current = c; box.classList.add('zoomed'); back.hidden = false; svg.querySelectorAll('.reg,.rlab').forEach(p => p.classList.toggle('on', p.dataset.code === c)); } drawPins(current, vb); } }, 160); };
+  svg.addEventListener('wheel', e => { if (vb[2] >= W - 1 && e.deltaY > 0) return; e.preventDefault(); const m = toMap(e.clientX, e.clientY); setVB(zoomAt(Math.exp(Math.max(-.6, Math.min(.6, e.deltaY / 300))), m[0], m[1])); moved(); }, { passive: false });
+  const ptrs = new Map(); let last = null, pinch = 0;
+  svg.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, e); last = [e.clientX, e.clientY]; pinch = 0; dragged = false; });
+  svg.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, e); const r = svg.getBoundingClientRect();
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) { const m = toMap((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2); setVB(zoomAt(pinch / d, m[0], m[1])); moved(); } pinch = d; dragged = true; return; }
+    const dx = e.clientX - last[0], dy = e.clientY - last[1]; if (!dragged && Math.abs(dx) + Math.abs(dy) < 5) return;
+    if (vb[2] >= W - 1) return; dragged = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} last = [e.clientX, e.clientY]; setVB(clampVB([vb[0] - dx / r.width * vb[2], vb[1] - dy / r.height * vb[3], vb[2], vb[3]])); moved();
+  });
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, e => { ptrs.delete(e.pointerId); pinch = 0; }));
+  $('#map-in').addEventListener('click', () => { zoomTo(zoomAt(.5)); setTimeout(moved, 700); });
+  $('#map-out').addEventListener('click', () => { zoomTo(zoomAt(2)); setTimeout(moved, 700); });
 
   // ---------- search ----------
   const q = $('#map-q'), hits = $('#map-hits');
