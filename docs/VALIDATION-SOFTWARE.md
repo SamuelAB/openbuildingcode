@@ -22,8 +22,8 @@ Order = how simple the method is, how big the gap in the market, and how much ha
 | 2 | Fire-resistance ratings from layers | Appendix D component additive method (Tables D-2.3.4.-A to -G) | Done by hand from the tables; none we found reads a model's layers | Browser | **Built**, [fire.html](../fire.html#ratings) |
 | 3 | Stairs, guards, windows, alarms | Measurements against limits | Commercial rule checkers | Browser | Built, [check.html](../check.html) |
 | 4 | Wheelchair access and falls | Shortest paths on a walkable grid | Commercial checkers test widths one by one | Browser | Built, [walk.html](../walk.html) |
-| 5 | Travel distance to exits | Shortest paths on the same grid | Measured by hand, or full evacuation software | Browser | Next |
-| 6 | Smoke alarm timing | Published ceiling-jet correlations | Old free programs with no model input | Browser | Next |
+| 5 | Travel distance to exits | Shortest paths on the same grid | Measured by hand, or full evacuation software | Browser | Built, [walk.html](../walk.html#travel) |
+| 6 | Smoke alarm timing | Published ceiling-jet correlations | Old free programs with no model input | Browser | Built, [walk.html](../walk.html#alarms) |
 | 7 | Smoke spread | CFAST zone model (NIST, public domain, validated) | CFAST is free, but has no model import | VIM plugin or server | Planned |
 | 8 | Moisture in walls | Heat and moisture through layers over a year | Commercial (WUFI) | VIM plugin or server | Planned |
 
@@ -62,3 +62,13 @@ Proposed for OpenBEP:
 - Tests: `node tools/test_proof_tools.js`
 - The same tests in .NET: `cd tools/dotnet/ProofHost && dotnet run -- test`
 - One assembly or one face from .NET: `dotnet run -- rate assembly.json`, `dotnet run -- face face.json`
+
+## Travel distance and smoke alarm timing (added December 15, 2026)
+
+Both run on the walk-through's map of the model (`assets/walk3d.js`), in the browser, in Node and in .NET (Jint), with the same hand checks (`tools/test_travel.js`, `tools/test_smokealarm.js`; `dotnet run -- test` runs all three test files).
+
+**Travel distance** (`assets/travel.js`). From every place a person can stand, the shortest walking route to the nearest exit: a door to the outside, or, when the option is ticked, an enclosed exit stair. Stairs count the walking line plus the rise. Per floor it reports the farthest point and its room against Sentence 9.9.8.2.(1) (30 m; 40 m for business and personal services; 45 m sprinklered). In homes it counts the storeys to a level with a door outside (Article 9.9.9.1.), treating landings and split levels less than 1.8 m apart as one storey. Floor the walkers cannot reach is reported as a model problem, not a failure.
+
+**Smoke alarm timing** (`assets/smokealarm.js`). A t-squared fire (slow, medium, fast or ultra-fast) starts at the place in each room farthest from every alarm. The ceiling jet is computed with the correlations NIST's DETACT-T2 uses (Evans and Stroup, NBSIR 85-3167, 1985), and a smoke alarm sounds when the gas under the ceiling is 13 °C warmer than the room (the same report, section 4). The engine reproduces the report's worked example: 297.82 s against DETACT-T2's printed 297.88 s, and 1 038 kW. To get there, the plume arrival time has to be counted twice, as the scanned program listing does; the equations exactly as printed give 276.7 s. The report says the program matches the NFPA tables within 7.5 %, so either reading is within the method's stated accuracy. The page uses the printed equations, which give the earlier time.
+
+Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation (planned) gives the firm number. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.
