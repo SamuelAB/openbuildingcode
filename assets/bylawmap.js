@@ -18,11 +18,15 @@
   tree.groups.forEach(g => (g.checked || []).forEach(d => { checked[g.parent + '|' + norm(d.town || d.name)] = d; }));
   const city = {};
   tree.places.filter(p => p.parent).forEach(p => { city[p.parent + '|' + norm(p.name)] = p; });
+  // a by-law record whose town name differs from the map's by a letter or two (spelling variants)
+  const lev = (s, t) => { let p = Array.from({ length: t.length + 1 }, (_, i) => i); for (let i = 1; i <= s.length; i++) { const q = [i]; for (let j = 1; j <= t.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (s[i - 1] !== t[j - 1])); p = q; } return p[t.length]; };
+  const cnames = new Set(muniDoc.places.map(m => m.prov + '|' + norm(m.name)));
+  const near = k => { const hit = Object.keys(checked).find(c => !cnames.has(c) && c.slice(0, 3) === k.slice(0, 3) && k.length > 12 && lev(c, k) <= 2); return hit && checked[hit]; };
   const pts = [], direct = [];
   muniDoc.places.forEach(m => {
     const [x, y] = project(m.lon, m.lat);
     if (m.rules === 'provincial') { direct.push([x, y]); return; }
-    const k = m.prov + '|' + norm(m.name), d = checked[k], c = city[k];
+    const k = m.prov + '|' + norm(m.name), c = city[k], d = checked[k] || near(k);
     const docs = c ? c.docs : d ? [d] : [];
     pts.push({ id: m.id, name: m.name, prov: m.prov, pop: m.pop || 0, x, y, docs, status: docs.length ? worst(docs) : 'unchecked' });
   });
@@ -86,5 +90,8 @@
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => svg.addEventListener(t, e => { ptrs.delete(e.pointerId); pinch = 0; }));
   svg.addEventListener('wheel', e => { if (!e.ctrlKey && vb[2] >= W - 1 && e.deltaY > 0) return; e.preventDefault(); const m = toMap(e); vb = clamp(zoomBy(e.deltaY > 0 ? 1.25 : .8, m[0], m[1])); apply(); pressed(''); }, { passive: false });
-  apply();
+  // links like #bylaws-QC open the map zoomed on that province
+  const fromHash = () => { const m = location.hash.match(/^#bylaws-([A-Z]{2})$/); if (!m) return; const list = pts.filter(p => p.prov === m[1]); if (!list.length) return; pressed(m[1]); go(box(list), true); document.getElementById('bylaws').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
+  addEventListener('hashchange', fromHash);
+  apply(); fromHash();
 })();

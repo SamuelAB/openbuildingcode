@@ -14,6 +14,11 @@
   const kids = c => tree.places.filter(p => p.parent === c);
   const munis = (muniDoc && muniDoc.places) || [];
   const groups = c => tree.groups.filter(g => g.parent === c).map(g => ({ ...g, n: munis.filter(m => m.prov === c && m.rules === g.rules).length })).filter(g => g.n);
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // what we found for each group of local by-laws: [[status, how many], ...], unchecked last
+  const tallyOf = g => { const seen = new Map(); (g.checked || []).forEach(d => seen.set(norm(d.town || d.name), d.status)); const v = [...seen.values()];
+    const out = ['free', 'strings', 'missing', 'paid'].map(k => [k, v.filter(s => s === k).length]).filter(([, n]) => n); const rest = Math.max(0, g.n - v.length); if (rest) out.push(['unchecked', rest]); return out; };
+  const gworst = g => { const ty = tallyOf(g).map(([k]) => k); return ty.length ? ty.sort((a, b) => RANK.indexOf(b) - RANK.indexOf(a))[0] : g.status; };
   const direct = c => munis.filter(m => m.prov === c && m.rules === 'provincial').length;
   const flag = c => window.BCFlag ? BCFlag(c, 1) : '';
   const sh = s => (ST[s] && ST[s].short) || { free: 'free', strings: 'restricted', paid: 'paid', missing: 'not found', unchecked: 'not checked' }[s] || s;
@@ -36,7 +41,7 @@
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
   const lines = (t, x, y, n, cls) => `<text class="${cls || ''}" x="${x}" y="${y}">${wrap(t, n).map((l, i) => `<tspan x="${x}" dy="${i ? 11.5 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
   const pill = (x, y, s, short) => { const t = short || sh(s), w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
-  let s = `<svg viewBox="0 0 ${W} 440" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
+  let s = `<svg viewBox="0 0 ${W} 480" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
   // trunk and paywall lines first, so nodes sit on top
   s += `<path class="ln draw" d="M430 86V${BUS}M${X(0)} ${BUS}H${X(12)}${ORDER.map((c, i) => `M${X(i)} ${BUS}V${FY - 14}`).join('')}"/>`;
   s += `<path class="ln" d="M590 52H800"/><text class="cap" x="695" y="45">make mandatory</text>`;
@@ -51,8 +56,11 @@
       <circle class="dollar" cx="${x + 20}" cy="${FY - 19}" r="7"/><text class="dollar-t" x="${x + 20}" y="${FY - 15.5}">$</text>
       ${lines(name(c), x, FY + 30, 13, 'nm')}${pill(x, FY + 30 + wrap(name(c), 13).length * 11.5 + 4, w)}</a>`;
     let y = FY + 30 + wrap(name(c), 13).length * 11.5 + 12;
-    [...ks.map(k => ({ t: k.name, st: worst(k.docs) })), ...gs.map(g => ({ t: `${g.n} local by-laws`, st: g.status }))].forEach((k, n) => {
+    [...ks.map(k => ({ t: k.name, st: worst(k.docs) })), ...gs.map(g => ({ t: `${g.n} local by-laws`, st: gworst(g), g }))].forEach((k, n) => {
       const ky = 306 + n * 66;
+      if (k.g) { const ty = tallyOf(k.g), tot = ty.reduce((m, [, v]) => m + v, 0); let bx = x - 32;
+        s += `<path class="ln thin" d="M${x} ${y}V${ky - 8}"/><a href="#bylaws-${c}" class="nd"><title>See all ${k.g.n} on the map</title>${ty.map(([st, v]) => { const w = 64 * v / tot, r = `<rect class="bseg st-${st}" x="${bx.toFixed(1)}" y="${ky - 6}" width="${w.toFixed(1)}" height="11"/>`; bx += w; return r; }).join('')}<rect class="segbox" x="${x - 32}" y="${ky - 6}" width="64" height="11" rx="2"/>${lines(k.t, x, ky + 20, 14, 'nm sm2')}${ty.map(([st, v], i) => `<text class="cnt st-${st}" x="${x}" y="${ky + 20 + wrap(k.t, 14).length * 11.5 + 1 + i * 11}">${v} ${esc(sh(st))}</text>`).join('')}<text class="cnt onmap" x="${x}" y="${ky + 20 + wrap(k.t, 14).length * 11.5 + 3 + ty.length * 11}">see them on the map</text></a>`;
+        y = ky + 60; return; }
       s += `<path class="ln thin" d="M${x} ${y}V${ky - 8}"/><a href="#t-${c}" class="nd"><circle class="city st-${k.st}" cx="${x}" cy="${ky}" r="7"/>${lines(k.t, x, ky + 20, 14, 'nm sm2')}${pill(x, ky + 20 + wrap(k.t, 14).length * 11.5 + 2, k.st)}</a>`;
       y = ky + 20 + wrap(k.t, 14).length * 11.5 + 10;
     });
@@ -65,9 +73,9 @@
   $('#tree-v').innerHTML = `<a class="vroot st-free" href="#t-CA"><span class="flagged">${flag('CA')}<b>Canada</b></span>${vp('free')}<small>National building, fire, plumbing and energy codes</small></a>
     <a class="vroot st-paid" href="#t-standards"><b>Mandatory standards</b>${vp('paid')}<small>The national codes make these law. They are sold, and every province and territory inherits the paywall.</small></a>
     <ul class="vlist">${ORDER.map(c => {
-      const sub = [...kids(c).map(k => ({ t: k.name, st: worst(k.docs) })), ...groups(c).map(g => ({ t: `${g.n} local by-laws`, st: g.status }))];
+      const sub = [...kids(c).map(k => ({ t: k.name, st: worst(k.docs) })), ...groups(c).map(g => ({ t: `${g.n} local by-laws`, g }))];
       return `<li><a href="#t-${c}" class="vrow"><span class="flagged">${flag(c)}<b>${esc(name(c))}</b></span>${vp(worst(place[c].docs))}<span class="vp st-paid inh" title="Inherits the paid standards"><i aria-hidden="true">$</i>standards</span></a>
-        ${sub.length ? `<ul>${sub.map(k => `<li><a href="#t-${c}" class="vrow"><span>${esc(k.t)}</span>${vp(k.st)}</a></li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ul>`;
+        ${sub.length ? `<ul>${sub.map(k => k.g ? `<li><a href="#bylaws-${c}" class="vrow"><span>${esc(k.t)}</span>${tallyOf(k.g).map(([st, v]) => `<span class="vp st-${st}"><i aria-hidden="true">${SYM[st]}</i>${v} ${esc(sh(st))}</span>`).join('')}<span class="onmap">see them on the map</span></a></li>` : `<li><a href="#t-${c}" class="vrow"><span>${esc(k.t)}</span>${vp(k.st)}</a></li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ul>`;
 
   // ---- the cards
   const bug = d => d.bug ? ` <a class="pill" href="bugs.html#${d.bug}">${d.bug}</a>` : '';
@@ -79,7 +87,7 @@
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
       ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${sh(k)}`).join(', ');
-        return `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: ch.length >= g.n ? worst(ch) : g.status, why: ch.length ? `Checked ${ch.length} of ${g.n}, largest first: ${tally}.` : '' })}</ul>${ch.length ? `<details class="checked"><summary>See the ${ch.length} checked by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
+        return `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: gworst(g), why: tallyOf(g).map(([k, v]) => `${v} ${sh(k)}`).join(', ') + '.' })}</ul><p class="more"><a href="#bylaws-${c}">See all ${g.n} on the map</a></p>${ch.length ? `<details class="checked"><summary>See the ${ch.length} checked by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
       ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
     return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>
       ${j.nbc ? `<p class="muted">Building code in force: ${esc(j.nbc)}</p>` : ''}<ul class="docs">${p.docs.map(row).join('')}${inherited}</ul>
