@@ -40,3 +40,12 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 6. **The answer keys can't all be scored automatically.** The `expected.probes` rows have no `rule`. Code rows locate the element by `where_has` or by `where`, and zoning rows give no location at all. Most seeded code failures exist only on the IFC route (`routes: ["ifc"]`), so on the native .vim only the corridor rows apply. The quality row for U002 Kitchen is the reverse: it exists only on the native route.
    *Fix:* give each expected row a rule id and one locator field, and list the routes on every row.
 7. **Values need converting before comparison.** parameters[] carries yes/no as `false` and numbers in m, m2 and %. The model stores `raw|display`, with lengths in feet. The file should say the unit of each value, as it already does for some.
+
+## Revit 2027 native VIM (found 2026-12-15)
+
+1. **The answer keys' route notes are out of date for 2027.** They skip stairs, railings and smoke alarms on the native route because Revit 2020's VIM export left out stairs and family instances. Vim.Revit 1.5.9.6 in Revit 2027 exports them: the triplex's 2027 native VIM shows handrail-height, guard-openings and both smoke-alarm failures that the keys only expect from the IFC route.
+   *Fix:* add `native-2027` (or a Revit-version field) to the keys' routes, so the 2027 native VIM is scored against those rows too.
+2. **Windows aren't linked to rooms in the native VIM.** The reader warns "no window found in this room" for every bedroom, so bedroom-escape-size gives no result (triplex F1 Bedroom 1, F1 Double bedroom, F3 Bedroom 2; walk-up U001/U002 Bedroom 1). The IFC route links them through IfcRelSpaceBoundary.
+   *Fix:* in vim.js, match a window to the room whose boundary its host wall bounds, or to the room it's in (Revit's FromRoom/ToRoom), when the VIM has no space link.
+3. **separate-residential-suites is not-applicable on the native VIM.** The walk-up expects Level 3 fail and Level 1 pass. The rule can't tell which suites a wall separates (see Open Building Code 5).
+4. **Fill is 55–58 % of slots.** Counted like the dashboard (`fill_vim.js`): triplex 54.9 % of all OpenBEP slots and 71.1 % of the slots the checks read; walk-up 57.7 % and 73.7 %. Nothing is set yet for door OB_SelfClosing and OB_FireExit, wall Fire Rating, STC and ASTC, smoke-alarm listing and type, stair width and OB_PartOfAnExit, guard infill, or project grade elevation, construction and occupant load. Some of these are deliberate seeded defects; the rest are the build's job before V1.
