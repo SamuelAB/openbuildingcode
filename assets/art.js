@@ -459,6 +459,11 @@
     R(64, 14, 6, 80, 'f', 0) + R(70, 14, 20, 80, 'ns', 0) + R(90, 14, 6, 80, 'f', 0) + [24, 44, 64, 84].map(y => L(70, y, 90, y, 'ml')).join('') +
     flame(40, 80) + flame(30, 60) + G('pulse', P('M30 30c6 4 6 10 0 14', 'b'), {}) +
     R(118, 26, 6, 50, 's', 3) + G('growy', R(119, 50, 4, 25, 'bf', 2), { t: 6 }) + C(121, 80, 5, 'bf') + T(80, 106, 'minutes before it fails', 'sm tm')];
+  S['validation'] = ['Drawing: three sources, a web page, a VIM plugin and Revit, feed arrows into one box labelled "one engine", which sends back check marks.',
+    R(8, 14, 40, 24, 's', 3) + T(28, 30, 'web', 'sm') + R(8, 46, 40, 24, 's', 3) + T(28, 62, 'VIM', 'sm') + R(8, 78, 40, 24, 's', 3) + T(28, 94, 'Revit', 'sm') +
+    [26, 58, 90].map((y, i) => G('pulse', P(`M50 ${y}L92 58`, 'b'), { d: i * .3 })).join('') +
+    R(94, 40, 52, 36, 'ns', 4) + T(120, 56, 'one', 'sm') + T(120, 68, 'engine', 'sm') +
+    P('M106 88l5 5l9-10', 'b') + P('M126 88l5 5l9-10', 'b') + T(80, 112, 'same rules everywhere', 'sm tm')];
   S['pv-ignition'] = ['Drawing: a wood stove with its required clearance drawn as a dashed zone. A shelf that burns sits inside the zone and is flagged.',
     R(56, 52, 36, 40, 'f', 3) + P('M68 52V20h12v32', 's') + flame(74, 84) + R(34, 30, 80, 70, 'b dash', 4) + R(100, 40, 30, 6, 'ws', 1) + cross(132, 34, 5) + T(80, 108, 'too close to something that burns', 'sm tm')];
   S['pv-alarm'] = ['Drawing: a bedroom with a sleeping person and a smoke alarm on the ceiling of the hall outside. Sound rings travel through the door, getting fainter, and a meter shows the sound level at the pillow.',

@@ -5,9 +5,9 @@ import pathlib, re, sys, markdown
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_nav import nav_html  # the top menu is defined once, in tools/build_nav.py
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'docs/CLEAR-CODE.md', 'docs/COMPLIANCE-REPORT.md', 'docs/ZONING.md', 'CONTRIBUTING.md', 'tools/README.md']
+PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'docs/CLEAR-CODE.md', 'docs/COMPLIANCE-REPORT.md', 'docs/ZONING.md', 'docs/VALIDATION-SOFTWARE.md', 'CONTRIBUTING.md', 'tools/README.md']
 # Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
-ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/COMPLIANCE-REPORT.md': 'compliance', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'docs/CLEAR-CODE.md': 'clearcode', 'docs/ZONING.md': 'zoning', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
+ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/COMPLIANCE-REPORT.md': 'compliance', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'docs/CLEAR-CODE.md': 'clearcode', 'docs/ZONING.md': 'zoning', 'docs/VALIDATION-SOFTWARE.md': 'validation', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
 ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. The kinds of bugs', 'cats')]}
 CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>

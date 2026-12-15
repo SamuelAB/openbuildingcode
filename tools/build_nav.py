@@ -21,6 +21,7 @@ MENU = [
         ('code.html', 'i-check', 'Rules for your project'),
         ('prove.html', 'i-prove', 'Prove it'),
         ('walk.html', 'i-walk', 'Walk-through'),
+        ('fire.html', 'i-prove', 'Fire checks'),
         ('escape.html', 'i-escape', 'Escape calculator'),
         ('openbep.html', 'i-param', 'What a model must say'),
     ]),
@@ -41,6 +42,7 @@ MENU = [
         ('about.html', 'i-about', 'About this site'),
         ('docs/AUDIT-FRAMEWORK.html', 'i-method', 'Method'),
         ('docs/ROADMAP.html', 'i-roadmap', 'Roadmap'),
+        ('docs/VALIDATION-SOFTWARE.html', 'i-cube', 'Our validation software'),
     ]),
 ]
 CTA = ('report.html', 'i-flag', 'Report a bug')

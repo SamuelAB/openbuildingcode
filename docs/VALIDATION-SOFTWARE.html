@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our own validation software | Building Code Bug Tracker</title><meta name="description" content="Our own validation software. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Our own validation software"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=ac7419fe"></head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-g-read"/></svg>Read the code<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-chev"/></svg></summary><div class="mg-p">
+        <a href="../book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-code"/></svg>Clear Code</a>
+        <a href="../codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-treemap"/></svg>Code map</a>
+        <a href="../find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-find"/></svg>Find your code</a>
+        <a href="../diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-diff"/></svg>Compare codes</a>
+        <a href="../tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-tree"/></svg>Code tree</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-g-check"/></svg>Check a design<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-chev"/></svg></summary><div class="mg-p">
+        <a href="../check.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-permit"/></svg>Check a house</a>
+        <a href="../check.html#gallery"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-cube"/></svg>3D models</a>
+        <a href="../code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-check"/></svg>Rules for your project</a>
+        <a href="../prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-prove"/></svg>Prove it</a>
+        <a href="../walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-walk"/></svg>Walk-through</a>
+        <a href="../fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-prove"/></svg>Fire checks</a>
+        <a href="../escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-escape"/></svg>Escape calculator</a>
+        <a href="../openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-param"/></svg>What a model must say</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-g-local"/></svg>Local rules<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-chev"/></svg></summary><div class="mg-p">
+        <a href="../bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-bylaw"/></svg>Local by-laws</a>
+        <a href="../local-rules.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-grid"/></svg>Local rules database</a>
+        <a href="../template.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-model"/></svg>Model by-law</a>
+        <a href="../docs/ZONING.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-zone"/></svg>Zoning at an address</a>
+        <a href="../stories.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-story"/></svg>Stories</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-g-wrong"/></svg>What's wrong<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-chev"/></svg></summary><div class="mg-p">
+        <a href="../bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-bug"/></svg>Bugs</a>
+        <a href="../changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-fix"/></svg>What needs to change</a>
+        <a href="../standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-std"/></svg>Mandatory standards</a>
+        <a href="../lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-lobby"/></svg>Who lobbies</a>
+      </div></details>
+      <details class="mg cur" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-g-about"/></svg>About<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-chev"/></svg></summary><div class="mg-p">
+        <a href="../about.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-about"/></svg>About this site</a>
+        <a href="../docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-method"/></svg>Method</a>
+        <a href="../docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-roadmap"/></svg>Roadmap</a>
+        <a href="../docs/VALIDATION-SOFTWARE.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-cube"/></svg>Our validation software</a>
+      </div></details>
+      <a class="cta" href="../report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=33a6841c#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc"><h1>Our own validation software</h1>
+<div data-art="validation"></div>
+<p>Plan and status, December 15, 2026. The goal: every goal on <a href="../prove.html">Prove it</a> gets a check or a simulation that reads a building model, so a designer can show a design is at least as safe as the code's own design. We write our own where the method is simple and what exists is costly, old, or doesn't read a model.</p>
+<h2>How it fits together</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What runs there</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The browser</strong> (pages on this site)</td>
+<td>Every check that can: fire spread to neighbours, fire-resistance ratings, stairs and guards, wheelchair access and falls, travel distance, smoke alarm timing</td>
+<td>Nothing to install. The model never leaves the visitor's computer. VIM and IFC files are read directly.</td>
+</tr>
+<tr>
+<td><strong>A VIM plugin</strong> (.NET, using VIM's open-source <a href="https://github.com/vimaec/vim-format">vim-format</a> library)</td>
+<td>The same JavaScript checks, plus what can't run in a browser: smoke spread with CFAST (Fortran), later moisture and energy runs</td>
+<td>Heavy or native engines. Writes the same report format as the web pages.</td>
+</tr>
+<tr>
+<td><strong>Revit</strong></td>
+<td>Nothing is computed in Revit. Export a VIM with VIM's free exporter and open it on the site or in the VIM plugin. A small add-in that colours elements in Revit from our report can come later.</td>
+<td>Revit is one way to make the model among several. One engine, not one per program.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One engine.</strong> Each check is one plain JavaScript file in <code>assets/</code>, with no dependencies: <a href="../assets/spatial.js?v=638a56d0">spatial.js</a> (fire spread to neighbours), <a href="../assets/firerating.js?v=db2108e1">firerating.js</a> (Appendix D), <a href="../assets/engine.js?v=42b73752">engine.js</a> (rule checks), <a href="../assets/walk3d.js?v=3737b0d0">walk3d.js</a> (walk-through). The browser loads them as scripts. Node loads them with <code>require</code> for tests. .NET runs them unchanged through <a href="https://github.com/sebastienros/jint">Jint</a>, a JavaScript interpreter written in C# that also runs on .NET Framework 4.8 (Revit 2024 and older). <code>tools/dotnet/ProofHost</code> proves it: it runs the full Node test file inside .NET and gets the same 94 results.</p>
+<h2>Ranking</h2>
+<p>Order = how simple the method is, how big the gap in the market, and how much harm the goal covers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Method</th>
+<th>What exists</th>
+<th>Runs in</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fire spread to the house next door</td>
+<td>Table 9.10.15.4. and a radiation (configuration factor) calculation</td>
+<td>Web calculators where the wall's numbers are typed by hand; none we found reads a model</td>
+<td>Browser</td>
+<td><strong>Built</strong>, <a href="../fire.html#neighbours">fire.html</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fire-resistance ratings from layers</td>
+<td>Appendix D component additive method (Tables D-2.3.4.-A to -G)</td>
+<td>Done by hand from the tables; none we found reads a model's layers</td>
+<td>Browser</td>
+<td><strong>Built</strong>, <a href="../fire.html#ratings">fire.html</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Stairs, guards, windows, alarms</td>
+<td>Measurements against limits</td>
+<td>Commercial rule checkers</td>
+<td>Browser</td>
+<td>Built, <a href="../check.html">check.html</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wheelchair access and falls</td>
+<td>Shortest paths on a walkable grid</td>
+<td>Commercial checkers test widths one by one</td>
+<td>Browser</td>
+<td>Built, <a href="../walk.html">walk.html</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Travel distance to exits</td>
+<td>Shortest paths on the same grid</td>
+<td>Measured by hand, or full evacuation software</td>
+<td>Browser</td>
+<td>Next</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Smoke alarm timing</td>
+<td>Published ceiling-jet correlations</td>
+<td>Old free programs with no model input</td>
+<td>Browser</td>
+<td>Next</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Smoke spread</td>
+<td>CFAST zone model (NIST, public domain, validated)</td>
+<td>CFAST is free, but has no model import</td>
+<td>VIM plugin or server</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Moisture in walls</td>
+<td>Heat and moisture through layers over a year</td>
+<td>Commercial (WUFI)</td>
+<td>VIM plugin or server</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table></div>
+<p>Left out: energy (HOT2000, ASHRAE 140), structure (structural software) and sound between homes (soundPATHS), which existing tools already prove.</p>
+<h2>What was checked</h2>
+<ul>
+<li><strong>Table 9.10.15.4.:</strong> all 60 printed cells, the lesser-column rule and the optional interpolation of Note A-9.10.15.4.(2), Figure A-9.10.15.4.(2)-C worked through portion by portion, Clause (1)(c) (distance squared), doubling for sprinklers, halving for slow fire department response, and the 50 % rule for single openings within 2 m.</li>
+<li><strong>Radiation:</strong> with the values in the National Research Council's 2025 summary of how the tables were made (178 kW/m² from openings, a mirror building across the property line, a 1.83 m flame front, 12.5 kW/m² critical flux), glazing at the table's limits gives a median of 11.3 kW/m² at the mirror building over 104 cases (6.2 to 14.1). The method reproduces the table's basis, so it can serve as the "as well as" comparison for an alternative solution.</li>
+<li><strong>Appendix D:</strong> 20 hand-worked assemblies (walls, floors, roofs; loadbearing or not; channels, insulation, concrete topping, the 90 min cap).</li>
+<li><strong>Two code bugs found on the way:</strong> <a href="../bugs.html#CA-410">CA-410</a> (the code's worked example reads the wrong row of the table) and <a href="../bugs.html#CA-411">CA-411</a> (15.9 mm Type X on non-loadbearing wood walls has no value).</li>
+<li><strong>Real models:</strong> the Wolford Residence (VIM, Revit 2025) and the buildingSMART Duplex (IFC) run in about 1.5 s per side in the browser. Neither model marks any gypsum board as Type X, so neither gets an Appendix D rating: the model, not the method, is the gap.</li>
+</ul>
+<h2>What the model must say (OpenBEP)</h2>
+<p>Read today: material layer names (Revit compound structures in VIM, IfcMaterialLayerSet in IFC), Revit's Structural and Structural Usage, Function (exterior or interior), Fire Rating.</p>
+<p>Proposed for OpenBEP:</p>
+<ul>
+<li><code>OB_FramingSpacing</code> (mm), on wall, floor and roof types. Without it, 600 mm is assumed.</li>
+<li><code>OB_LoadBearing</code> (yes/no), on walls, because Revit's default "Non-bearing" is rarely set on purpose.</li>
+<li><code>OB_FireResistanceRating</code> (min), declared, to compare with the calculated value.</li>
+<li><code>OB_GlazedArea</code> (m²), on doors.</li>
+<li>"Type X" in gypsum board material names, or <code>OB_GypsumType</code>.</li>
+<li>A property line in the model (Revit property lines are not in VIM exports yet). Until then it is placed on the plan.</li>
+<li>From the project: <code>OB_Sprinklered</code> and <code>OB_FireStationDriveTime</code>, used for Sentence 9.10.15.4.(7) and Article 9.10.15.3.</li>
+</ul>
+<h2>What still needs a test in Revit or VIM</h2>
+<ul>
+<li><strong>A VIM file exported from Revit with Type X layers, property lines and OpenBEP parameters.</strong> The VIM reader is tested on the Wolford Residence only. Sam's sample house has no layers.</li>
+<li><strong>A VIM plugin host.</strong> The Jint bridge is tested in .NET 8 on Linux. Running it inside VIM's desktop tools, and on .NET Framework 4.8, still needs a test.</li>
+<li><strong>A Revit add-in to colour elements from the report.</strong> Not built: it needs Revit to test, and VIM export plus the web page covers the checks today.</li>
+</ul>
+<h2>Run it</h2>
+<ul>
+<li>Tests: <code>node tools/test_proof_tools.js</code></li>
+<li>The same tests in .NET: <code>cd tools/dotnet/ProofHost &amp;&amp; dotnet run -- test</code></li>
+<li>One assembly or one face from .NET: <code>dotnet run -- rate assembly.json</code>, <code>dotnet run -- face face.json</code></li>
+</ul></main>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
+<script src="../assets/art.js?v=a56b3788"></script>
+<script src="../assets/menu.js?v=a99ada46"></script>
+</body></html>
