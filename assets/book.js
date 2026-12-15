@@ -4,14 +4,37 @@
    Tables: data/code/clear-tables.json by rule id, or a rule's own "table".
    Data: data/code/nbc2020-part9.json (rules, groups, story steps), data/code/coverage.json, data/issues.json, data/code/codemap.json. */
 (async function () {
-  const PART = new URLSearchParams(location.search).get('part') === '3' ? 3 : 9;
+  // volumes of the rewrite: ?part=<key> picks one; each is a data/code/nbc2020-<file>.json
+  const VOLS = {
+    '9': {file: 'part9', name: 'Part 9', label: 'Part 9: houses and small buildings'},
+    '3': {file: 'part3', name: 'Part 3', label: 'Part 3: large buildings'},
+    'a': {file: 'div-a', name: 'Division A', label: 'Division A: what the code covers and why',
+      lede: 'What the code applies to, which Part governs your building, how to comply, what its key words mean, and the objectives every rule serves.'},
+    'general': {file: 'general', name: 'Division B Part 1 and Division C', label: 'General rules and paperwork',
+      lede: 'The climate and seismic data you design with, the referenced standards, and the paperwork: drawings, professional design and review, alternative solutions.'},
+    '2': {file: 'part2', name: 'Part 2', label: 'Part 2: farm buildings',
+      lede: 'Barns, greenhouses and other farm buildings: how big, how protected from fire, how people get out, and farm hazards like manure gases.'},
+    '4': {file: 'part4', name: 'Part 4', label: 'Part 4: structural design',
+      lede: 'The structural design method for buildings outside Part 9: loads from use, snow, wind and earthquakes, then foundations and materials.'},
+    '5': {file: 'part5', name: 'Part 5', label: 'Part 5: walls, roofs and floors that separate inside from outside',
+      lede: 'How walls, roofs and floors must control heat, air, vapour, rain, ground water and sound in buildings outside Part 9.'},
+    '6': {file: 'part6', name: 'Part 6', label: 'Part 6: heating, ventilating and air-conditioning',
+      lede: 'Heating, ventilation, ducts, piping and cooling in buildings outside Part 9.'},
+    '7-8': {file: 'part7-8', name: 'Parts 7 and 8', label: 'Parts 7 and 8: plumbing and construction sites',
+      lede: 'Plumbing (mostly through the National Plumbing Code) and keeping the public safe around construction and demolition sites.'}
+  };
+  const qp = new URLSearchParams(location.search).get('part');
+  const PKEY = VOLS[qp] ? qp : '9', VOL = VOLS[PKEY], PART = /^\d$/.test(PKEY) ? +PKEY : PKEY;
   const [doc, cov9, issDoc, tabDoc] = await Promise.all([
-    fetch(`data/code/nbc2020-part${PART}.json`).then(r => r.json()),
+    fetch(`data/code/nbc2020-${VOL.file}.json`).then(r => r.json()),
     PART === 9 ? fetch('data/code/coverage.json').then(r => r.json()) : null,
     fetch('data/issues.json').then(r => r.json()),
     fetch('data/code/clear-tables.json').then(r => r.json()).catch(() => ({tables: {}}))
   ]);
   const cov = PART === 9 ? cov9 : doc.coverage;
+  // which Articles of the code map belong to this volume
+  const inVol = a => PKEY === 'a' ? a.d === 'A' : PKEY === 'general' ? a.d === 'C' || (a.d === 'B' && a.a.startsWith('1.')) : PKEY === '7-8' ? a.d === 'B' && /^[78]\./.test(a.a) : a.d === 'B' && a.a.startsWith(PKEY + '.');
+  const MAPVOL = !!window.BCTreemap;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = n => n.toLocaleString('en-CA').replace(/,/g, ' ');
@@ -28,6 +51,67 @@
   const lead = (x1, y1, x2, y2, t, anchor = 'start') => `<path class="leader" d="M${x1} ${y1}L${x2} ${y2}"/><circle class="dot" cx="${x1}" cy="${y1}" r="2"/><text class="lb" x="${x2 + (anchor === 'start' ? 4 : -4)}" y="${y2 + 3}" text-anchor="${anchor}">${t}</text>`;
   const fig = (title, body, note) => `<svg class="bk-fig" viewBox="0 0 640 274" role="img"><title>${esc(title)}</title>${body}<text class="note" x="16" y="268">${note}</text></svg>`;
   const ground = y => `<path class="grade" d="M10 ${y}H630"/>`;
+  // ---- one cover drawing per volume (key = ?part= value)
+  const arr = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+    return `<path class="ld" d="M${x1} ${y1}L${x2} ${y2}"/><path class="ldh" d="M${x2} ${y2}L${(x2 - h * Math.cos(a - .4)).toFixed(1)} ${(y2 - h * Math.sin(a - .4)).toFixed(1)}L${(x2 - h * Math.cos(a + .4)).toFixed(1)} ${(y2 - h * Math.sin(a + .4)).toFixed(1)}Z"/>`; };
+  const COVERS = {
+    a: () => fig('Elevations of a small and a large building. Part 9 covers houses and small buildings of up to 3 storeys and 600 square metres for most uses; bigger buildings, and assembly, care and high-hazard uses, follow Parts 3 to 6.',
+      `${ground(236)}<rect class="poche" x="90" y="146" width="150" height="90"/>${[176, 206].map(y => `<path class="flr" d="M90 ${y}H240"/>`).join('')}
+       <path class="ext" d="M90 142V120M240 142V120"/>${dimH(90, 240, 126, 'UP TO 600 m²')}<path class="ext" d="M242 146H270M242 236H270"/>${dimV(264, 146, 236, '3 STOREYS', 'OR LESS', 'start')}
+       <text class="lb" x="165" y="256" text-anchor="middle">PART 9</text>
+       <rect class="poche" x="400" y="46" width="160" height="190"/>${[76, 106, 136, 166, 196].map(y => `<path class="flr" d="M400 ${y}H560"/>`).join('')}
+       <text class="lb" x="480" y="256" text-anchor="middle">PARTS 3 TO 6</text><text class="lb" x="392" y="120" text-anchor="end">BIGGER, OR</text><text class="lb" x="392" y="134" text-anchor="end">ASSEMBLY, CARE,</text><text class="lb" x="392" y="148" text-anchor="end">HIGH HAZARD</text>`,
+      'Elevations. Division A sorts every building into the Parts that govern it.'),
+    general: () => fig('A drawing sheet with its title block: the professional seal, the drawing list a permit needs, and the field review that follows on site.',
+      `<rect class="wall" x="80" y="24" width="480" height="222"/><rect class="wall" x="420" y="24" width="140" height="222"/>
+       <path class="flr" d="M420 90H560M420 150H560M420 200H560"/>
+       <circle class="fan" cx="490" cy="57" r="24"/><text class="lb" x="490" y="60" text-anchor="middle">SEAL</text>
+       <text class="lb" x="430" y="112">DESIGNER</text><text class="lb" x="430" y="126">OF RECORD</text>
+       <text class="lb" x="430" y="172">FIELD REVIEW</text><text class="lb" x="430" y="186">ON SITE</text>
+       <text class="lb" x="430" y="222">CLIMATE DATA</text><text class="lb" x="430" y="236">APPENDIX C</text>
+       ${['SITE PLAN', 'FLOOR PLANS', 'STRUCTURE', 'FOUNDATIONS', 'ENVELOPE (PART 5)', 'HEATING AND VENTILATION (PART 6)', 'FIRE PROTECTION'].map((t, i) => `<path class="flr" d="M100 ${52 + i * 26}H112"/><text class="lb" x="120" y="${55 + i * 26}">${t}</text>`).join('')}`,
+      'Drawing sheet. What a permit application shows and who stands behind it.'),
+    2: () => fig('Section through a livestock barn over a liquid manure pit: the pit must be vented to the outdoors, and the barn ventilated, because manure gases can kill.',
+      `<rect class="soil" x="10" y="186" width="620" height="70"/>${ground(186)}
+       <path class="wall" d="M160 186V90L320 40L480 90V186"/><path class="flr" d="M160 186H480"/>
+       <rect class="solid" x="190" y="190" width="260" height="46"/><text class="lb" x="320" y="217" text-anchor="middle">LIQUID MANURE PIT</text>
+       <rect class="equip" x="466" y="110" width="14" height="30"/>${arr(482, 125, 540, 125)}<text class="lb" x="546" y="128">EXHAUST FAN</text>
+       ${arr(320, 222, 320, 200)}${lead(200, 200, 90, 150, 'GASES RISE', 'end')}
+       <text class="lb" x="320" y="150" text-anchor="middle">GROUP G (FARM USE)</text>`,
+      'Section. Farm buildings are sorted by hazard and by whether people work in them.'),
+    4: () => fig('Section through a building showing the loads it must carry: snow on the roof, piled deeper where it drifts against a higher wall, wind on the walls, earthquake shaking at the base, all taken down to footings in the ground.',
+      `<rect class="soil" x="10" y="210" width="620" height="46"/>${ground(210)}
+       <path class="wall" d="M180 210V60H420V210"/><path class="wall" d="M420 210V120H540V210"/>
+       <rect class="solid" x="170" y="210" width="30" height="16"/><rect class="solid" x="400" y="210" width="40" height="16"/><rect class="solid" x="520" y="210" width="30" height="16"/>
+       ${[200, 240, 280, 320, 360, 400].map(x => arr(x, 30, x, 56)).join('')}<text class="lb" x="300" y="22" text-anchor="middle">SNOW AND RAIN</text>
+       <path class="ld" d="M424 104L500 116"/>${[440, 470, 500, 530].map((x, i) => arr(x, 84 - (3 - i) * 4 + i * 3, x, 116)).join('')}<text class="lb" x="560" y="96">DRIFT</text>
+       ${[90, 130, 170].map(y => arr(110, y, 176, y)).join('')}<text class="lb" x="104" y="76" text-anchor="end">WIND</text>
+       ${arr(240, 240, 330, 240)}${arr(330, 248, 240, 248)}<text class="lb" x="340" y="248">EARTHQUAKE</text>
+       ${lead(420, 222, 470, 244, 'FOOTINGS')}`,
+      'Section. Part 4 works out every load, combines them, and checks the structure and its foundations.'),
+    5: () => fig('Section through an outside wall: cladding with a drained space behind it, sheathing membrane, insulation, an air barrier and a vapour barrier on the warm side, with rain, air leaks and vapour each controlled by a layer.',
+      `<rect class="clad" x="200" y="30" width="14" height="210"/><rect class="sheath" x="232" y="30" width="10" height="210"/>
+       <rect class="insul" x="242" y="30" width="80" height="210"/><path class="vb" d="M326 30V240"/><rect class="gyp" x="330" y="30" width="10" height="210"/>
+       ${lead(207, 60, 120, 40, 'CLADDING', 'end')}${lead(223, 100, 120, 90, 'DRAINED SPACE', 'end')}${lead(237, 140, 120, 140, 'SHEATHING MEMBRANE', 'end')}
+       ${lead(282, 90, 420, 60, 'INSULATION (HEAT)')}${lead(326, 140, 420, 120, 'AIR AND VAPOUR BARRIER')}${lead(335, 190, 420, 180, 'INTERIOR FINISH')}
+       ${arr(140, 210, 196, 210)}<text class="lb" x="134" y="214" text-anchor="end">RAIN</text><text class="lb" x="130" y="258">OUTSIDE</text><text class="lb" x="380" y="258">INSIDE</text>`,
+      'Wall section. Each layer controls one thing: rain, air, heat or vapour.'),
+    6: () => fig('Section through a floor with a fan unit: outdoor air comes in through an intake kept away from exhaust outlets, is ducted to the rooms, and stale air is exhausted outside.',
+      `${ground(236)}<path class="wall" d="M120 236V40H520V236"/><path class="flr" d="M120 140H520"/>
+       <rect class="equip" x="150" y="60" width="70" height="44"/><text class="lb" x="185" y="86" text-anchor="middle">FAN UNIT</text>
+       <path class="duct" d="M220 80H480V110"/><path class="duct" d="M300 80V110"/><path class="duct" d="M400 80V110"/>
+       ${arr(60, 80, 146, 80)}<text class="lb" x="30" y="70">OUTDOOR AIR</text>
+       <path class="duct" d="M300 170V180H520"/><rect class="equip" x="280" y="160" width="40" height="12"/>${arr(524, 180, 590, 180)}<text class="lb" x="596" y="172">EXHAUST</text>
+       ${lead(400, 110, 430, 128, 'SUPPLY TO ROOMS')}`,
+      'Section. Part 6 sizes ventilation, ducts, heating and cooling, and keeps them safe in a fire.'),
+    '7-8': () => fig('Site plan of a building under construction next to a sidewalk: a covered way protects people walking past, a fence closes the site, and traffic is kept clear.',
+      `<path class="lot" d="M80 30H560"/><rect class="poche" x="180" y="50" width="280" height="110"/><text class="lb inv" x="320" y="110" text-anchor="middle">BUILDING UNDER CONSTRUCTION</text>
+       <path class="wall" d="M100 40V176H540V40"/><text class="lb" x="550" y="110">SITE FENCE</text>
+       <rect class="solid" x="100" y="180" width="440" height="22"/><text class="lb" x="320" y="195" text-anchor="middle">COVERED WAY OVER SIDEWALK</text>
+       <path class="grade" d="M40 214H600"/><text class="lb" x="320" y="240" text-anchor="middle">STREET</text>
+       ${arr(140, 230, 230, 230)}${arr(500, 250, 410, 250)}`,
+      'Site plan. Part 8 protects the public around construction and demolition.')
+  };
   const FIGS = {
     building3: () => fig('Elevation of a large building: its height in storeys, its footprint (building area), sprinklers on every floor and the streets it faces, which together set how it must be built.',
       `${ground(236)}<rect class="poche" x="250" y="56" width="150" height="180"/>${[86, 116, 146, 176, 206].map(y => `<path class="flr" d="M250 ${y}H400"/>`).join('')}
@@ -102,16 +186,21 @@
   // ---- progress
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
-    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> Part ${PART} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
-  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : FIGS.parts();
+    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> ${VOL.name} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
+  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : COVERS[PKEY] ? COVERS[PKEY]() : FIGS.parts();
   if (PART === 3) {
     FIGS.building = FIGS.building3; delete FIGS.site; delete FIGS.build; delete FIGS.rooms;
     document.title = 'Clear Code, Part 3: large buildings · Open Building Code';
     $('#bk-tag').textContent = 'Draft · Part 3, large and complex buildings';
     $('#bk-lede').textContent = 'The national building code rules for fire protection, occupant safety and accessibility in large buildings, rewritten in plain words and in the order you design: building, people, fire and exits, rooms, parts, systems.';
+  } else if (PART !== 9) {
+    document.title = `Clear Code, ${VOL.label} · Open Building Code`;
+    $('#bk-tag').textContent = `Draft · ${VOL.label}`;
+    $('#bk-lede').textContent = VOL.lede;
+    for (const k of Object.keys(FIGS)) if (!['parts', 'building3'].includes(k)) delete FIGS[k];
   }
-  document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART === 3) a.hidden = true; });
-  document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === String(PART)));
+  document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART !== 9) a.hidden = true; });
+  document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === PKEY));
 
   // ---- chapters
   const groups = Object.fromEntries(doc.groups.map(g => [g.id, g]));
@@ -145,10 +234,16 @@
       ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}" data-here="${c.n}.${j + 1} ${esc(s.title)}"><h3><span class="num">${c.n}.${j + 1}</span> ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
+    (MAPVOL ?
     `<section class="bk-ch" id="to-do" data-here="${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</h2>
-      <p class="bk-intro">Every box is one article of ${PART === 3 ? "the national code's large-building part" : "the national code's housing part"}, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
+      <p class="bk-intro">Every box is one article of ${esc(VOL.name)} of the national code, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
       <div class="cm-panel"><div class="cm-head" id="bk-cm-head"></div><div class="cm-legend" id="bk-cm-legend"></div><div id="cm-map"><p>Loading the map…</p></div><div class="cm-tip" id="bk-cm-tip" hidden></div></div>
-      <p class="fine"><a href="codemap.html">The whole national code on one map</a>, with the changes each province makes.</p></section>`;
+      <p class="fine"><a href="codemap.html">The whole national code on one map</a>, with the changes each province makes.</p></section>` :
+    `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</h2>
+      <p>${VOL.name} ${PART === 'general' || PART === '7-8' ? 'have' : 'has'} ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. ${cov.rewritten === cov.articles ? 'Every one of them is rewritten in plain words.' : 'Bars show how many of each Section\'s Articles are rewritten.'}</p>
+      <div class="table-wrap"><table class="bk-cov"><thead><tr><th>${PART === 3 ? 'Subsection' : 'Section'}</th><th>Title</th><th>Rewritten</th><th></th></tr></thead><tbody>
+      ${cov.sections.map(s => `<tr class="${s.rewritten === s.articles ? 'done' : s.rewritten ? 'part' : 'none'}"><td>${s.section}</td><td>${esc(s.title)}</td><td>${s.rewritten} of ${s.articles}</td><td><span class="mini"><span style="width:${Math.round(100 * s.rewritten / s.articles)}%"></span></span></td></tr>`).join('')}
+      </tbody></table></div></section>`);
 
   // ---- frozen bar: where you are, search, national code switch
   const bar = $('#bk-tools'), here = $('#bk-here'), ncr = $('#bk-ncr'), count = $('#bk-count');
@@ -187,20 +282,20 @@
   const M = await fetch('data/code/codemap.json').then(r => r.json());
   const LEG = [['auto', 'Rewritten and checked automatically on 3D models'], ['done', 'Rewritten in plain words'], ['bug', 'Rewritten, and we found a bug in the original'], ['todo', 'Not rewritten yet']];
   const secs = {};
-  for (const a of M.articles) if (a.d === 'B' && a.a.startsWith(PART + '.')) (secs[a.s] = secs[a.s] || {k: a.s, arts: []}).arts.push({...a, v: a.w});
+  for (const a of M.articles) if (inVol(a)) (secs[a.d + '|' + a.s] = secs[a.d + '|' + a.s] || {k: a.d + '|' + a.s, arts: []}).arts.push({...a, v: a.w});
   const list = Object.values(secs).map(s => ({...s, v: s.arts.reduce((t, a) => t + a.w, 0)})).sort((a, b) => b.v - a.v);
   const W = 1200, H = 640, counts = {}, words = {}; let svg = '';
   const clip = (t, w) => t.length * 6 > w - 6 ? t.slice(0, Math.max(0, Math.floor((w - 6) / 6) - 1)) + (w > 30 ? '…' : '') : t;
   for (const s of BCTreemap.squarify(list, 0, 0, W, H)) {
-    const sh = s.h > 30 && s.w > 60 ? 12 : 0, done = s.arts.filter(a => M.clear[`B|${a.a}`]).length;
+    const sh = s.h > 30 && s.w > 60 ? 12 : 0, done = s.arts.filter(a => M.clear[`${a.d}|${a.a}`]).length;
     svg += `<rect class="cm-sbox" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}"/>`;
     for (const a of BCTreemap.squarify(s.arts.sort((x, y) => cmp(x.a, y.a)), s.x + 1, s.y + 1 + sh, s.w - 2, s.h - 2 - sh)) {
-      const c = M.clear[`B|${a.a}`], stt = c ? c.s : 'todo'; counts[stt] = (counts[stt] || 0) + 1; words[stt] = (words[stt] || 0) + a.v;
+      const c = M.clear[`${a.d}|${a.a}`], stt = c ? c.s : 'todo'; counts[stt] = (counts[stt] || 0) + 1; words[stt] = (words[stt] || 0) + a.v;
       svg += `<rect class="cm-a ${stt}" x="${(a.x + .4).toFixed(1)}" y="${(a.y + .4).toFixed(1)}" width="${Math.max(.3, a.w - .8).toFixed(1)}" height="${Math.max(.3, a.h - .8).toFixed(1)}" data-a="${a.a}" data-t="${esc(a.t)}" data-s="${stt}"${c && numOf[c.id] ? ` data-r="${c.id}"` : ''}/>`;
     }
-    if (sh) svg += `<text class="cm-st" x="${s.x + 3}" y="${s.y + 10}">${esc(clip(`${M.sections['B|' + s.k] || ''} · ${done} of ${s.arts.length}`, s.w))}</text>`;
+    if (sh) svg += `<text class="cm-st" x="${s.x + 3}" y="${s.y + 10}">${esc(clip(`${M.sections[s.k] || ''} · ${done} of ${s.arts.length}`, s.w))}</text>`;
   }
-  $('#cm-map').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of every article of the national code's housing part, coloured by whether Clear Code has rewritten it">${svg}</svg>`;
+  $('#cm-map').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of every article of this part of the national code, coloured by whether Clear Code has rewritten it">${svg}</svg>`;
   const all = Object.values(counts).reduce((a, b) => a + b, 0), tw = Object.values(words).reduce((a, b) => a + b, 0), left = counts.todo || 0;
   $('#bk-cm-head').innerHTML = `<b>${left ? `${fmt(left)} of ${fmt(all)} articles still to rewrite` : `All ${fmt(all)} articles are rewritten`}</b><span>${(100 * (tw - (words.todo || 0)) / tw).toFixed(0)}% of the original words are done. ${fmt(counts.auto || 0)} rules are checked automatically on 3D models, and ${fmt(counts.bug || 0)} turned up a bug in the original.</span>`;
   $('#bk-cm-legend').innerHTML = LEG.map(([k, t]) => `<span><i class="cm-a ${k}"></i>${t} <b>${fmt(counts[k] || 0)}</b></span>`).join('');
