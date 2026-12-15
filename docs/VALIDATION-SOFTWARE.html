@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our own validation software | Building Code Bug Tracker</title><meta name="description" content="Our own validation software. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Our own validation software"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=1103a562"></head>
+<title>Our own validation software | Building Code Bug Tracker</title><meta name="description" content="Our own validation software. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Our own validation software"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=5a1d441c"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -21,6 +21,7 @@
         <a href="../prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-prove"/></svg>Prove it</a>
         <a href="../walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-walk"/></svg>Walk-through</a>
         <a href="../fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-prove"/></svg>Fire checks</a>
+        <a href="../moisture.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-prove"/></svg>Moisture in walls</a>
         <a href="../smoke.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-smoke"/></svg>Smoke and escape</a>
         <a href="../escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-escape"/></svg>Escape calculator</a>
         <a href="../openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg?v=ac5c855f#i-param"/></svg>What a model must say</a>
@@ -79,7 +80,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>One engine.</strong> Each check is one plain JavaScript file in <code>assets/</code>, with no dependencies: <a href="../assets/spatial.js?v=638a56d0">spatial.js</a> (fire spread to neighbours), <a href="../assets/firerating.js?v=db2108e1">firerating.js</a> (Appendix D), <a href="../assets/engine.js?v=d9122854">engine.js</a> (rule checks), <a href="../assets/walk3d.js?v=3737b0d0">walk3d.js</a> (walk-through). The browser loads them as scripts. Node loads them with <code>require</code> for tests. .NET runs them unchanged through <a href="https://github.com/sebastienros/jint">Jint</a>, a JavaScript interpreter written in C# that also runs on .NET Framework 4.8 (Revit 2024 and older). <code>tools/dotnet/ProofHost</code> proves it: it runs the full Node test file inside .NET and gets the same 94 results.</p>
+<p><strong>One engine.</strong> Each check is one plain JavaScript file in <code>assets/</code>, with no dependencies: <a href="../assets/spatial.js?v=638a56d0">spatial.js</a> (fire spread to neighbours), <a href="../assets/firerating.js?v=db2108e1">firerating.js</a> (Appendix D), <a href="../assets/engine.js?v=d9122854">engine.js</a> (rule checks), <a href="../assets/walk3d.js?v=33f78d62">walk3d.js</a> (walk-through). The browser loads them as scripts. Node loads them with <code>require</code> for tests. .NET runs them unchanged through <a href="https://github.com/sebastienros/jint">Jint</a>, a JavaScript interpreter written in C# that also runs on .NET Framework 4.8 (Revit 2024 and older). <code>tools/dotnet/ProofHost</code> proves it: it runs the full Node test file inside .NET and gets the same 94 results.</p>
 <h2>Ranking</h2>
 <p>Order = how simple the method is, how big the gap in the market, and how much harm the goal covers.</p>
 <div class="table-wrap"><table>
@@ -132,7 +133,7 @@
 <td>Shortest paths on the same grid</td>
 <td>Measured by hand, or full evacuation software</td>
 <td>Browser</td>
-<td>Next</td>
+<td>Built, <a href="../walk.html#travel">walk.html</a></td>
 </tr>
 <tr>
 <td>6</td>
@@ -140,7 +141,7 @@
 <td>Published ceiling-jet correlations</td>
 <td>Old free programs with no model input</td>
 <td>Browser</td>
-<td>Next</td>
+<td>Built, <a href="../walk.html#alarms">walk.html</a></td>
 </tr>
 <tr>
 <td>7</td>
@@ -153,10 +154,10 @@
 <tr>
 <td>8</td>
 <td>Moisture in walls</td>
-<td>Heat and moisture through layers over a year</td>
+<td>The code's resistance ratio (Table 9.25.5.2.) and a steady-state dew point; year-long simulation next</td>
 <td>Commercial (WUFI)</td>
-<td>VIM plugin or server</td>
-<td>Planned</td>
+<td>Browser; year-long simulation in a VIM plugin or server</td>
+<td>Code check built, <a href="../moisture.html">moisture.html</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -192,7 +193,24 @@
 <li>Tests: <code>node tools/test_proof_tools.js</code></li>
 <li>The same tests in .NET: <code>cd tools/dotnet/ProofHost &amp;&amp; dotnet run -- test</code></li>
 <li>One assembly or one face from .NET: <code>dotnet run -- rate assembly.json</code>, <code>dotnet run -- face face.json</code></li>
-</ul></main>
+</ul>
+<h2>Travel distance and smoke alarm timing (added December 15, 2026)</h2>
+<p>Both run on the walk-through's map of the model (<code>assets/walk3d.js</code>), in the browser, in Node and in .NET (Jint), with the same hand checks (<code>tools/test_travel.js</code>, <code>tools/test_smokealarm.js</code>; <code>dotnet run -- test</code> runs all three test files).</p>
+<p><strong>Travel distance</strong> (<code>assets/travel.js</code>). From every place a person can stand, the shortest walking route to the nearest exit: a door to the outside, or, when the option is ticked, an enclosed exit stair. Stairs count the walking line plus the rise. Per floor it reports the farthest point and its room against Sentence 9.9.8.2.(1) (30 m; 40 m for business and personal services; 45 m sprinklered). In homes it counts the storeys to a level with a door outside (Article 9.9.9.1.), treating landings and split levels less than 1.8 m apart as one storey. Floor the walkers cannot reach is reported as a model problem, not a failure.</p>
+<p><strong>Smoke alarm timing</strong> (<code>assets/smokealarm.js</code>). A t-squared fire (slow, medium, fast or ultra-fast) starts at the place in each room farthest from every alarm. The ceiling jet is computed with the correlations NIST's DETACT-T2 uses (Evans and Stroup, NBSIR 85-3167, 1985), and a smoke alarm sounds when the gas under the ceiling is 13 °C warmer than the room (the same report, section 4). The engine reproduces the report's worked example: 297.82 s against DETACT-T2's printed 297.88 s, and 1 038 kW. To get there, the plume arrival time has to be counted twice, as the scanned program listing does; the equations exactly as printed give 276.7 s. The report says the program matches the NFPA tables within 7.5 %, so either reading is within the method's stated accuracy. The page uses the printed equations, which give the earlier time.</p>
+<p>Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation (planned) gives the firm number. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.</p>
+<h2>Moisture in walls (added December 15, 2026)</h2>
+<p><code>assets/moisture.js</code> reads each exterior wall type's layers, using the same readers as the fire-resistance ratings (Revit compound structures in VIM, <code>IfcMaterialLayerSet</code> in IFC). It checks Article 9.25.5.2. for the place picked from Table C-2 (672 places: heating degree-days and the January design temperature, in <code>data/climate-c2.json</code>).</p>
+<p>Every sheet or panel layer that stops air and vapour (Article 9.25.5.1.) must meet one of three conditions:
+- it sits on the warm face;
+- it sits outboard of a vented air space;
+- the ratio of outboard to inboard thermal resistance is at least the value Table 9.25.5.2. gives for those degree-days.</p>
+<p>Two exemptions apply: wood sheathing up to 12.5 mm, and boards of at least 30 ng/(Pa·s·m²) and RSI 0.7 below 6 000 degree-days. Layer values come from Tables A-9.36.2.4.(1)-D and A-9.25.5.1.(1). The engine reproduces the four worked examples in Note A-9.25.5.2.: ratios 0.44, 0.28, 0.25 and 0.16 (<code>tools/test_moisture.js</code>, 21 checks, also run in .NET).</p>
+<p>For information, the page also draws the temperature and the dew point through each wall on the coldest design day (steady-state Glaser). The code's table rests on season-long averages, so a dew point inside the wall on that day is shown as a warning, not a failure.</p>
+<p>Two assumptions are shown dashed and stated in words:
+- When the model draws the studs but not the batts, the cavity is taken to be full of batts.
+- When the model draws no vapour barrier, one is placed on the warm side of the insulation, as Article 9.25.4.1. requires. This is skipped when the innermost insulation is itself vapour-tight.</p>
+<p>Revit's 12.7 mm (1/2 inch) plywood is read as the Canadian 12.5 mm panel.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
 <script src="../assets/art.js?v=1bcf6615"></script>
 <script src="../assets/menu.js?v=a99ada46"></script>

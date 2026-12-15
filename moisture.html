@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moisture in walls from a model: where foam may go | Building Code Bug Tracker</title>
+<meta name="description" content="Open a building model (VIM or IFC) and check, for any of 672 places in Canada, whether each exterior wall puts its foam board and other vapour-tight layers where the code allows, with the dew point through the wall on the coldest day.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="Moisture in walls from a model">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=5a1d441c">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-read"/></svg>Read the code<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-code"/></svg>Clear Code</a>
+        <a href="codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-treemap"/></svg>Code map</a>
+        <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-find"/></svg>Find your code</a>
+        <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-diff"/></svg>Compare codes</a>
+        <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-tree"/></svg>Code tree</a>
+      </div></details>
+      <details class="mg cur" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-check"/></svg>Check a design<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="project.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-zone"/></svg>Start a project</a>
+        <a href="check.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-permit"/></svg>Check a house</a>
+        <a href="models.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-cube"/></svg>3D models</a>
+        <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-check"/></svg>Rules for your project</a>
+        <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Prove it</a>
+        <a href="walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-walk"/></svg>Walk-through</a>
+        <a href="fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Fire checks</a>
+        <a href="moisture.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Moisture in walls</a>
+        <a href="smoke.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-smoke"/></svg>Smoke and escape</a>
+        <a href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-escape"/></svg>Escape calculator</a>
+        <a href="openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-param"/></svg>What a model must say</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-local"/></svg>Local rules<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-bylaw"/></svg>Local by-laws</a>
+        <a href="local-rules.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-grid"/></svg>Local rules database</a>
+        <a href="template.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-model"/></svg>Model by-law</a>
+        <a href="docs/ZONING.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-zone"/></svg>Zoning at an address</a>
+        <a href="stories.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-story"/></svg>Stories</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-wrong"/></svg>What's wrong<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-bug"/></svg>Bugs</a>
+        <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-fix"/></svg>What needs to change</a>
+        <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-std"/></svg>Mandatory standards</a>
+        <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-lobby"/></svg>Who lobbies</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-about"/></svg>About<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="mission.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-mission"/></svg>Where we're going</a>
+        <a href="about.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-about"/></svg>About this site</a>
+        <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-method"/></svg>Method</a>
+        <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-roadmap"/></svg>Roadmap</a>
+        <a href="docs/VALIDATION-SOFTWARE.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-cube"/></svg>Our validation software</a>
+      </div></details>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <h1>Moisture in walls from a model</h1>
+  <p class="lede">Warm indoor air carries water vapour into walls. If it meets a cold layer that stops vapour, such as foam board or some sheathing, it condenses, and wood rots and mould grows. The code says where those layers may go. Open a building model (VIM or IFC), pick the place it is built, and every exterior wall is checked layer by layer. It runs in your browser; your model stays on your computer.</p>
+  <div data-art="pv-moisture"></div>
+  <div class="box key"><p class="lbl">This is not an approval</p><p>It reads the wall layers as drawn. A professional must check the model and the results, and only the building official can accept a design.</p></div>
+
+  <h2>Pick a building</h2>
+  <div class="walk-gallery" id="mo-gallery"></div>
+  <label class="walk-own">Or open your own model (VIM or IFC; it stays on your computer)<input id="mo-file" type="file" accept=".ifc,.vim"></label>
+  <div class="walk-topts"><label>Where it is built <input id="mo-place" list="mo-places" size="34"><datalist id="mo-places"></datalist></label>
+    <label>Indoor humidity in winter, % <input id="mo-rh" type="number" min="15" max="70" step="5" value="35"></label></div>
+  <p class="fine" id="mo-clim"></p>
+  <p class="walk-status" id="mo-status" role="status"></p>
+  <div id="mo-out" hidden><h2 id="walls">Exterior walls</h2><div id="mo-walls"></div></div>
+
+  <h2>How the check works</h2>
+  <ol>
+    <li><b>Which layers count.</b> A sheet or panel that stops both air and vapour (under 0.1 L/(s·m²) of air at 75 Pa and under 60 ng/(Pa·s·m²) of vapour) must be placed as Article 9.25.5.2. says (Article 9.25.5.1.). Wood sheathing up to 12.5 mm thick is exempt, and so is a board of at least 30 ng/(Pa·s·m²) and RSI 0.7 where the heating degree-days are under 6 000.</li>
+    <li><b>Where they may go.</b> On the warm face of the wall; outboard of an air space vented to the outdoors; or where the thermal resistance outboard of the layer's inner face, divided by the resistance inboard of it, is at least the ratio Table 9.25.5.2. gives for the place's heating degree-days (0.20 below 5 000, up to 0.75 at 12 000 and more). That keeps the layer's inner face warm enough through the winter.</li>
+    <li><b>The numbers.</b> Thermal resistance of each layer from Table A-9.36.2.4.(1)-D, vapour permeance from Table A-9.25.5.1.(1) (thicker layers let less vapour through, in proportion), air films 0.03 outside and 0.12 inside, heating degree-days and the January design temperature from Table C-2, all read from the <a href="https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&amp;dsl=en">National Building Code 2020</a>. The engine reproduces the four worked examples of Note A-9.25.5.2. (ratios 0.44, 0.28, 0.25 and 0.16).</li>
+    <li><b>The dew point, for information.</b> The drawing shows the temperature and the dew point through the wall on the coldest design day, with 21 °C and the humidity you choose inside (the steady-state Glaser method of ISO 13788). The code's table was built on season-long averages with about 35 % humidity inside (Note A-9.25.5.2.), so a dew point inside the wall on the coldest day is a warning, not a failure. A year-long simulation of heat and moisture (as WUFI does) is the next step, in a VIM plugin or on a server.</li>
+  </ol>
+  <h3>What the model must say</h3>
+  <ul>
+    <li>Each layer of the wall type with a material name the reader recognises (for example "Extruded polystyrene", "OSB", "Fiberglass batt", "Polyethylene"). Unrecognised layers count as no resistance and are listed.</li>
+    <li>Revit often draws the studs but not the batts, and leaves out the vapour barrier. Then the stud cavity is taken to be full of batts, and a polyethylene vapour barrier is assumed on the warm side, as Article 9.25.4.1. requires. Both are shown dashed and said in words.</li>
+    <li>Foam named only "rigid insulation" is read as extruded polystyrene, the least permeable common board. Exterior walls come from Revit's Function parameter, or from the type name.</li>
+  </ul>
+  <p>The calculation is one plain JavaScript file, <a href="assets/moisture.js?v=5b936f5f">moisture.js</a>, tested in <a href="https://github.com/SamuelAB/openbuildingcode/blob/main/tools/test_moisture.js">tools/test_moisture.js</a>. It runs unchanged in .NET (<a href="https://github.com/SamuelAB/openbuildingcode/tree/main/tools/dotnet">tools/dotnet</a>) for a VIM plugin or a Revit add-in. See <a href="prove.html#own-software">our own validation software</a>.</p>
+  <p><a class="btn" href="prove.html">Back to Prove it</a></p>
+</main>
+<footer class="wrap">
+  <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
+</footer>
+<script src="assets/art.js?v=1bcf6615"></script>
+<script src="assets/firerating.js?v=db2108e1"></script>
+<script src="assets/moisture.js?v=5b936f5f"></script>
+<script src="assets/moisture-ui.js?v=38f92d0c"></script>
+<script src="assets/menu.js?v=a99ada46"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=1103a562">
+<link rel="stylesheet" href="assets/style.css?v=5a1d441c">
 <link rel="stylesheet" href="assets/openbep.css?v=3c686ad6">
 </head>
 <body>
@@ -34,6 +34,7 @@
         <a href="prove.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Prove it</a>
         <a href="walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-walk"/></svg>Walk-through</a>
         <a href="fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Fire checks</a>
+        <a href="moisture.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Moisture in walls</a>
         <a href="smoke.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-smoke"/></svg>Smoke and escape</a>
         <a href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-escape"/></svg>Escape calculator</a>
         <a href="openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-param"/></svg>What a model must say</a>
@@ -97,10 +98,10 @@
     <tr><td>2</td><td><a href="fire.html#ratings"><b>Fire-resistance ratings from layers</b></a><br><span class="fine">Each wall, floor and roof rated with the code's Appendix D</span></td><td>Adding minutes from seven tables</td><td>Done by hand from the tables; none we found reads the layers of a model</td><td>Browser</td><td><a href="fire.html#ratings">Built</a></td></tr>
     <tr><td>3</td><td><a href="check.html"><b>Stairs, guards, windows, alarms</b></a></td><td>Measurements against limits</td><td>Commercial rule checkers</td><td>Browser</td><td><a href="check.html">Built</a></td></tr>
     <tr><td>4</td><td><a href="walk.html"><b>Wheelchair access and falls</b></a></td><td>Shortest paths on a grid</td><td>Commercial checkers test widths one by one</td><td>Browser</td><td><a href="walk.html">Built</a></td></tr>
-    <tr><td>5</td><td><b>Travel distance to exits</b></td><td>Shortest paths on the same grid as the walk-through</td><td>Measured by hand on drawings, or full evacuation software</td><td>Browser</td><td>Next</td></tr>
-    <tr><td>6</td><td><b>Smoke alarm timing</b></td><td>Published ceiling-jet formulas (heat and smoke under the ceiling)</td><td>Old free programs without model input</td><td>Browser</td><td>Next</td></tr>
+    <tr><td>5</td><td><a href="walk.html#travel"><b>Travel distance to exits</b></a><br><span class="fine">Walking distance from every point of every floor, and storeys to a door outside</span></td><td>Shortest paths on the same grid as the walk-through</td><td>Measured by hand on drawings, or full evacuation software</td><td>Browser</td><td><a href="walk.html#travel">Built</a></td></tr>
+    <tr><td>6</td><td><a href="walk.html#alarms"><b>Smoke alarm timing</b></a><br><span class="fine">For a fire in each room, when the first alarm sounds; alarms in every bedroom, hall and storey</span></td><td>Published ceiling-jet formulas (heat and smoke under the ceiling); reproduces NIST's worked example</td><td>Old free programs without model input</td><td>Browser</td><td><a href="walk.html#alarms">Built</a></td></tr>
     <tr><td>7</td><td><b>Smoke spread through the house</b></td><td>A zone fire model (CFAST, free from the United States National Institute of Standards and Technology)</td><td>CFAST is free and validated, but has no model import</td><td>VIM plugin or a small server: CFAST is Fortran and does not run in a browser</td><td>Planned</td></tr>
-    <tr><td>8</td><td><b>Moisture in walls</b></td><td>A year of heat and moisture through each layer</td><td>Commercial (WUFI)</td><td>VIM plugin or server</td><td>Planned</td></tr>
+    <tr><td>8</td><td><a href="moisture.html"><b>Moisture in walls</b></a><br><span class="fine">Where foam and other vapour-tight layers may go in each exterior wall, and the dew point through it</span></td><td>The code's ratio of thermal resistances (Table 9.25.5.2.) and the steady-state dew-point method; a year-long simulation is next</td><td>Commercial (WUFI); none we found reads a model's layers for the code check</td><td>Browser; year-long simulation in a VIM plugin or server</td><td><a href="moisture.html">Built</a> (code check)</td></tr>
   </tbody></table></div>
   <p class="fine">Not on the list: energy, structure and sound between homes, which free or established tools already prove (HOT2000, structural software, soundPATHS). How it fits together, and what still needs a test inside Revit, is in the plan.</p>
   <p class="actions"><a class="btn ghost" href="docs/VALIDATION-SOFTWARE.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-roadmap"/></svg>Read the plan for our validation software</a></p>
@@ -122,7 +123,7 @@
   <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
 </footer>
 <script src="assets/art.js?v=1bcf6615"></script>
-<script src="assets/prove.js?v=a72fae6e"></script>
+<script src="assets/prove.js?v=01508662"></script>
 <script src="assets/menu.js?v=a99ada46"></script>
 </body>
 </html>
