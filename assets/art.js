@@ -966,6 +966,13 @@
     G('pop', R(452, 100, 140, 26, 'f', 4) + T(522, 117, 'zone RS · 10.5 m high', 'sm'), { d: 1.8, t: 6 }) +
     T(120, 116, 'type an address', 'sm tm')];
 
+  W.project = ['Drawing: an address pin on a lot, then a short list of answers, then a tag of project parameters that drops into a building model.',
+    R(20, 40, 150, 92, 'f', 2) + R(62, 66, 66, 44, 's', 2) + G('bob', P('M95 78s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z', 'bf') + C(95, 59, 4, 'tk'), { t: 2 }) + T(95, 150, 'the address', 'sm tm') +
+    G('pop', L(180, 86, 226, 86, 's') + P('M220 80l8 6l-8 6', 's'), { d: .5, t: 6 }) +
+    G('pop', R(236, 34, 150, 104, 'f', 4) + ['homes · 1', 'storeys · 2', 'footprint · 80 m²', 'sprinklers · no'].map((t, i) => T(248, 56 + i * 22, t, 'sm', 'start')).join(''), { d: .8, t: 6 }) + T(311, 150, 'five answers', 'sm tm') +
+    G('pop', L(396, 86, 442, 86, 's') + P('M436 80l8 6l-8 6', 's'), { d: 1.3, t: 6 }) +
+    G('pop', P('M470 132V78L530 44L590 78V132Z', 'as') + R(516, 96, 28, 36, 's', 2) + R(484, 60, 92, 22, 'f', 4) + T(530, 75, 'OB_ parameters', 'sm'), { d: 1.6, t: 6 }) + T(530, 150, 'in the model', 'sm tm')];
+
   W.models = ['Drawing: three building models side by side, a house, a row of houses and an apartment block. Each has been checked: a tag under each says how many checks pass and how many fail.',
     R(10, 132, 620, 6, 'ns', 0) +
     G('pop', P('M40 132V78L100 44L160 78V132Z', 'f') + R(86, 96, 28, 36, 's', 2) + R(52, 92, 22, 20, 's', 2) + R(126, 92, 22, 20, 's', 2), { d: .2, t: 6 }) +

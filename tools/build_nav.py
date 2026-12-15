@@ -16,6 +16,7 @@ MENU = [
         ('tree.html', 'i-tree', 'Code tree'),
     ]),
     ('Check a design', 'i-g-check', [
+        ('project.html', 'i-zone', 'Start a project'),
         ('check.html', 'i-permit', 'Check a house'),
         ('models.html', 'i-cube', '3D models'),
         ('code.html', 'i-check', 'Rules for your project'),

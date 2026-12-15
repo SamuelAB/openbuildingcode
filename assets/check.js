@@ -222,6 +222,16 @@
     if (!model.placed) {
       model.placed = true;
       const pr = parsed.project || {};
+      // a project started on project.html: its place and what the person declared there, unless the model says otherwise
+      let pj = null; try { pj = JSON.parse(localStorage.getItem('obc-project') || 'null'); } catch (e) { pj = null; }
+      if (pj && pj.site && pj.site.address && !Q.get('place') && !Q.get('cmhc') && !Q.get('model') && !Q.get('sample') && !pr.municipality) {
+        const val = n => (pj.params || []).find(x => x.name === n);
+        if (pj.site.place) { placeId = pj.site.place; showPlace(); }
+        let again = false;
+        for (const [n, k] of [['OB_DwellingUnits', 'dwelling_units'], ['OB_SecondarySuite', 'secondary_suite'], ['OB_Sprinklered', 'sprinklered']]) if (val(n) && overrides[k] === undefined && !(parsed.provenance[(parsed.elements[0] || {}).id] || {})[k]?.from?.match(/^(ifc|obc)$/)) { overrides[k] = val(n).value; again = true; }
+        model.project = pj;
+        if (again) { model.placed = true; return run(); }
+      }
       if (pr.municipality || pr.province) {
         const pc = pr.province && (Object.keys(provName).find(c => c.toLowerCase() === pr.province.trim().toLowerCase() || provName[c].toLowerCase() === pr.province.trim().toLowerCase()));
         const t = pr.municipality && towns.find(x => x.name.toLowerCase() === pr.municipality.trim().toLowerCase() && (!pc || x.prov === pc));
@@ -356,6 +366,7 @@
       <p class="fine">The rules that apply depend on these facts. Each one says where it came from. Change any that is wrong and the checks run again.</p>
       <div class="table-wrap"><table class="ck-facts-t"><tbody>
         ${parsed.project && (parsed.project.address || parsed.project.municipality || parsed.project.zone) ? `<tr><th scope="row">Site</th><td colspan="2">${esc([parsed.project.address, parsed.project.municipality, parsed.project.province].filter(Boolean).join(', '))}${parsed.project.zone ? ` · zone ${esc(parsed.project.zone)}` : ''} <span class="ck-from ifc">read from the model</span>${model.placedBy ? ' <span class="fine">The place above was set from it.</span>' : ''}</td></tr>` : ''}
+        ${model.project ? `<tr><th scope="row">Your project</th><td colspan="2">${esc(model.project.site.address)} <span class="ck-from user">from Start a project</span> <span class="fine">The place, and the homes, suite and sprinklers you declared there, are used here. <a href="project.html">Change the project</a></span></td></tr>` : ''}
         ${row('dwelling_units', 'Homes in the building', nb('dwelling_units', units, 1))}
         ${row('secondary_suite', 'One of them is a secondary suite<br><span class="fine">a second, smaller home inside a house</span>', cb('secondary_suite', f.secondary_suite))}
         ${units > 1 && stairs.length ? `<tr><th scope="row">Stairs shared by several homes</th><td><select data-ov="stairs_shared" data-type="tri"><option value="">worked out for each stair</option><option value="true"${overrides.stairs_shared === true ? ' selected' : ''}>all shared</option><option value="false"${overrides.stairs_shared === false ? ' selected' : ''}>each inside one home</option></select></td><td>${overrides.stairs_shared === undefined ? '<span class="ck-from derived">worked out</span>' : '<span class="ck-from user">you set this</span>'} <span class="fine">${sharedN} of ${plural(stairs.length, 'stair')} treated as shared. A shared stair has tighter limits on steps and width.</span></td></tr>` : ''}
