@@ -1,37 +1,46 @@
 """Build data/code/codemap.json: every Article of the National Building Code 2020 (one box each, sized by its word count),
 with its status in the Clear Code rewrite and in each province's, territory's or city's version of the code.
-Usage: python3 tools/build_codemap.py /tmp/nbc/plain.txt
+Usage: python3 tools/build_codemap.py /tmp/nbc/plain.txt   (full build, re-reads the Articles from the code text)
+       python3 tools/build_codemap.py                       (refresh rewrite status, bugs, standards, places and towns; run after every Clear Code batch)
+       python3 tools/build_codemap.py --check               (exit 1 if codemap.json is out of date; run by tools/check_pages.js)
 plain.txt is `pdftotext` output (no -layout) of the NBC 2020 PDF. Stores numbers, titles and counts only, never code text."""
 import glob, json, re, sys
 sys.path.insert(0, 'tools')
 from parse import parse
 
-src = sys.argv[1]
-arts, titles, order, _ = parse(src)
+args = [x for x in sys.argv[1:] if not x.startswith('--')]
+CHECK = '--check' in sys.argv
 PARTS = {'A-1': 'Compliance', 'A-2': 'Objectives', 'A-3': 'Functional statements', 'B-1': 'General', 'B-2': 'Farm buildings',
          'B-3': 'Fire protection, occupant safety and accessibility', 'B-4': 'Structural design', 'B-5': 'Environmental separation',
          'B-6': 'Heating, ventilating and air-conditioning', 'B-7': 'Plumbing services', 'B-8': 'Safety at construction and demolition sites',
          'B-9': 'Housing and small buildings', 'C-1': 'General', 'C-2': 'Administrative provisions'}
-lines = [l.strip() for l in open(src, encoding='utf-8', errors='replace').read().split('\n')]
-secname, div = {}, 'A'
-for i, l in enumerate(lines):
-    m = re.match(r'^Division ([ABC])$', l)
-    if m: div = m.group(1); continue
-    m = re.match(r'^Section (\d+\.\d+)\. ([A-Z].+)$', l)
-    if m and (div, m.group(1)) not in secname:
-        t = m.group(2); nxt = lines[i + 1] if i + 1 < len(lines) else ''
-        if nxt and nxt[0].islower(): t += ' ' + nxt
-        secname[(div, m.group(1))] = t
-cov = json.load(open('data/code/coverage.json'))
-for x in cov['sections']: secname[('B', x['section'])] = x['title']
-HDR = re.compile(r'^(National Building|Division [ABC]|©|\d+-\d+$)')
-words = lambda s: len(re.findall(r'\w+', '\n'.join(l for l in s.split('\n') if not HDR.match(l))))
-CAP = 3000  # the last Article of a Part can swallow the notes that follow it in the PDF
-keys = [k for k in order if f"{k[0]}-{k[1].split('.')[0]}" in PARTS]
-art_list = []
-for k in keys:
-    p = k[1].split('.')
-    art_list.append({'d': k[0], 'a': k[1], 't': titles.get(k, ''), 'w': min(CAP, max(8, words(arts[k]) + len(titles.get(k, '').split()))), 's': f"{p[0]}.{p[1]}"})
+if args:  # full build from the national code text
+    src = args[0]
+    arts, titles, order, _ = parse(src)
+    lines = [l.strip() for l in open(src, encoding='utf-8', errors='replace').read().split('\n')]
+    secname, div = {}, 'A'
+    for i, l in enumerate(lines):
+        m = re.match(r'^Division ([ABC])$', l)
+        if m: div = m.group(1); continue
+        m = re.match(r'^Section (\d+\.\d+)\. ([A-Z].+)$', l)
+        if m and (div, m.group(1)) not in secname:
+            t = m.group(2); nxt = lines[i + 1] if i + 1 < len(lines) else ''
+            if nxt and nxt[0].islower(): t += ' ' + nxt
+            secname[(div, m.group(1))] = t
+    cov = json.load(open('data/code/coverage.json'))
+    for x in cov['sections']: secname[('B', x['section'])] = x['title']
+    HDR = re.compile(r'^(National Building|Division [ABC]|©|\d+-\d+$)')
+    words = lambda s: len(re.findall(r'\w+', '\n'.join(l for l in s.split('\n') if not HDR.match(l))))
+    CAP = 3000  # the last Article of a Part can swallow the notes that follow it in the PDF
+    keys = [k for k in order if f"{k[0]}-{k[1].split('.')[0]}" in PARTS]
+    art_list = []
+    for k in keys:
+        p = k[1].split('.')
+        art_list.append({'d': k[0], 'a': k[1], 't': titles.get(k, ''), 'w': min(CAP, max(8, words(arts[k]) + len(titles.get(k, '').split()))), 's': f"{p[0]}.{p[1]}"})
+else:  # no PDF text: keep the Articles, titles, sizes and Section names already in codemap.json, refresh everything else from the repo
+    old = json.load(open('data/code/codemap.json'))
+    art_list = old['articles']
+    secname = {tuple(k.split('|')): v for k, v in old['sections'].items()}
 have = {(x['d'], x['a']) for x in art_list}
 
 # ---- Clear Code status, and every rule per Article (any data/code/*.json with a top-level "rules" list, so new Parts join on their own)
@@ -173,6 +182,10 @@ out = {'base': 'National Building Code of Canada 2020', 'note': 'One box per Art
        'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'rules': rules,
        'bugs': bugs, 'bug_sections': bug_sections, 'standards': standards, 'std': std, 'codes': codes, 'subjects': subjects,
        'towns': [{k: t[k] for k in ('code', 'name', 'prov')} for t in towns]}
-json.dump(out, open('data/code/codemap.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-json.dump({'as_of': json.load(open('data/local-rules/towns.json')).get('as_of', ''), 'towns': towns}, open('data/code/codemap-towns.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+files = {'data/code/codemap.json': out, 'data/code/codemap-towns.json': {'as_of': json.load(open('data/local-rules/towns.json')).get('as_of', ''), 'towns': towns}}
+if CHECK:
+    stale = [f for f, d in files.items() if json.load(open(f)) != json.loads(json.dumps(d, ensure_ascii=False))]
+    if stale: print('Code map is out of date with the Clear Code rules or other data: ' + ', '.join(stale) + '\nRun: python3 tools/build_codemap.py'); sys.exit(1)
+    print('Code map is up to date.'); sys.exit(0)
+for f, d in files.items(): json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(towns), 'towns;', len(art_list), 'articles;', len(clear), 'rewritten;', len(bugs), 'with bugs;', len(std), 'citing', len(standards), 'standards;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))
