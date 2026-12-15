@@ -7,7 +7,7 @@ const icons = new Set([...read('assets/icons.svg').matchAll(/id="(i-[a-z-]+)"/g)
 const art = read('assets/art.js');
 const hasArt = k => art.includes(`W.${k} =`) || art.includes(`S['${k}']`) || art.includes(`S.${k} =`) || new RegExp(`['"]?${k}['"]?\\s*:`).test(art);
 // pages whose drawing is built by their own script, and the element that holds it
-const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js' };
+const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js', 'bylaws.html': 'id="bylaw-map"' };
 const pages = [...fs.readdirSync(root).filter(f => f.endsWith('.html')), ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.html')).map(f => 'docs/' + f)];
 const menu = [...read('index.html').matchAll(/<a (?:class="cta" )?href="([^"]+)"[^>]*><svg class="ni"/g)].map(m => m[1]);
 const bad = [];
