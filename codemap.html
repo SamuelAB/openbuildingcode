@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=83c0a828">
-<link rel="stylesheet" href="assets/book.css?v=98d60316">
+<link rel="stylesheet" href="assets/book.css?v=35a5f94d">
 </head>
 <body>
 <header class="top">
@@ -40,9 +40,9 @@
 <main class="wrap bk">
   <section class="hero solo">
     <p><span class="tag">Code map</span></p>
-    <h1>The building code, decompiled</h1>
-    <p class="lede">Every one of the 2 046 Articles of the National Building Code 2020 is one box below, as big as its text is long, grouped by Part and Section. Pick a view to colour them by how far our plain-language rewrite has got, or by what a province, territory or city changed.</p>
-    <p class="actions"><a class="btn primary" href="book.html">Read Clear Code</a> <a class="btn ghost" href="diff.html">Compare codes</a></p>
+    <h1>The building codes, decompiled</h1>
+    <p class="lede">Every Article of Canada's national codes is one box below, as big as its text is long, grouped by Part and Section: the Building Code (2 046 Articles), and the Fire, Plumbing and Energy codes. Pick a view to colour them by how far our plain-language rewrite has got, by the paid standards they make mandatory, by what a province, territory or city changed, or by what a town's own by-law adds on top. Click any box for its rules, bugs and standards.</p>
+    <p class="actions"><a class="btn primary" href="book.html">Read Clear Code</a> <a class="btn ghost" href="diff.html">Compare codes</a> <a class="btn ghost" href="local-rules.html">Town rules</a></p>
   </section>
   <div class="cm-views" id="cm-views"></div>
   <section class="cm-panel">
@@ -50,14 +50,16 @@
     <div class="cm-legend" id="cm-legend"></div>
     <div id="cm-map"></div>
     <div class="cm-tip" id="cm-tip" hidden></div>
+    <form class="cm-go" id="cm-go" role="search"><label for="cm-q">Open an Article</label> <input id="cm-q" type="text" inputmode="decimal" placeholder="9.8.4.1" autocomplete="off"> <button type="submit">Open</button> <span id="cm-go-msg" role="status"></span></form>
+    <p class="cm-help" id="cm-help">Click a box, or focus the map and use the arrow keys, to see its rules, bugs and the standards it makes mandatory.</p>
+    <aside class="cm-detail" id="cm-detail" aria-label="Article details" hidden></aside>
+    <p class="cm-live" id="cm-live" aria-live="polite"></p>
   </section>
-  <p class="fine">Box size = words in the national code 2020 Article (titles and text, without notes), capped at 3 000 for the few long tables. Articles a place added get a standard box in the Section where they sit. Province and territory statuses come from our own comparisons of the official texts and amendment lists; verify before citing. Data: <a href="data/code/codemap.json">codemap.json</a>.</p>
-</main>
-</main>
+  <p class="fine">Box size = words in the national 2020 Article (titles and text, without notes), capped at 3 000 for the few long tables. Articles a place added get a standard box in the Section where they sit. Province and territory statuses come from our own comparisons of the official texts and amendment lists. Town views come from our reading of each town's construction by-law (<a href="local-rules.html">town rules database</a>), matched by subject to the national Articles that deal with the same thing; what the code does not cover gets its own boxes. Verify before citing. Data: <a href="data/code/codemap.json">codemap.json</a>, <a href="data/code/codemap-towns.json">towns</a>, <a href="data/code/codemap-NFC.json">Fire</a>, <a href="data/code/codemap-NPC.json">Plumbing</a>, <a href="data/code/codemap-NECB.json">Energy</a>.</p>
 </main>
 <footer class="wrap">
   <p>Not legal advice. Data: <a href="data/code/nbc2020-part9.json">rules</a>, <a href="data/code/facts.json">facts</a>. Method: <a href="docs/CLEAR-CODE.html">docs/CLEAR-CODE</a>. <a href="about.html">About this site</a>.</p>
 </footer>
-<script src="assets/codemap.js?v=3e129b63"></script>
+<script src="assets/codemap.js?v=798a9e6c"></script>
 </body>
 </html>
