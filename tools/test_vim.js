@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+// Checks the VIM reader (assets/vim.js): read() from a .vim file and build() from columns a host already has
+// (the VIM Flex workflow gets them in SQL) give the same report, and OpenBEP project parameters are read.
+// Run: node tools/test_vim.js
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const root = path.join(__dirname, '..');
+global.self = global; require(path.join(root, 'assets/vendor/vim-format.js'));
+const OBCVim = require(path.join(root, 'assets/vim.js'));
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); };
+
+(async () => {
+  // 1. the sample house: read() and build() on the same columns, passed as plain arrays the way SQL returns them
+  const file = path.join(root, 'data/examples/sample-house-openbep.vim');
+  const b = fs.readFileSync(file), buffer = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  const fromFile = await OBCVim.read(buffer, 'sample.vim', {});
+  const V = global.VimFormat, doc = await V.VimDocument.createFromBfast(new V.BFast({ buffer }));
+  const cols = {};
+  for (const [k, t, c] of OBCVim.COLUMNS) {
+    const a = (doc[t] && doc[t]['getAll' + c]) ? (await doc[t]['getAll' + c]()) || [] : [];
+    cols[k] = Array.from(a, v => v === null || v === undefined ? (typeof a[0] === 'string' ? '' : -1) : v);
+  }
+  const fromCols = OBCVim.build(cols, 'sample.vim', {});
+  ok(strip(fromFile) === strip(fromCols), 'build() on plain-array columns gives the same report as read()');
+  ok(fromFile.elements.length > 0 && fromFile.counts.stairs > 0, 'the sample house has elements and stairs');
+  ok(fromFile.provenance[fromFile.elements[0].id] !== undefined, 'every report carries provenance');
+  const g = Object.values(fromFile.provenance).map(p => p.group).find(Boolean);
+  ok(g && g.from === 'obc' && /OB_MajorOccupancy/.test(g.note), 'the group comes from OB_MajorOccupancy in the sample');
+
+  // 2. a model with only a Project Information element: OpenBEP project parameters set the building facts
+  const P = [['OB_MajorOccupancy', 'Group C', 'Text'], ['OB_DwellingUnits', '2', 'Integer'], ['OB_SecondarySuite', '1', 'YesNo'],
+    ['OB_StoreysAboveGrade', '2', 'Integer'], ['OB_BuildingArea', '120', 'Number'], ['OB_Municipality', 'Montréal', 'Text'], ['OB_ProvinceTerritory', 'QC', 'Text']];
+  const syn = {
+    catName: ['Project Information', 'Rooms'], elCat: [0, 1], elName: ['Project Information', 'Living'], elId: [1, 2], elLevel: [-1, -1], elRoom: [-1, -1], elUid: ['a', 'b'],
+    pEl: [...P.map(() => 0), 1], pDesc: [...P.map((_, i) => i), P.length], pVal: [...P.map(p => p[1]), 'F2'],
+    dName: [...P.map(p => p[0]), 'OB_MajorOccupancy'], dType: [...P.map(p => p[2]), 'Text']
+  };
+  const r = OBCVim.build(syn, 'syn.vim', {});
+  ok(r.project.municipality === 'Montréal' && r.project.province === 'QC', 'municipality and province come from the project');
+  ok(r.project.address === undefined, 'facts the project does not give stay out');
+  const pv = Object.assign({}, ...Object.values(r.provenance));
+  ok(pv.group && /on the project/.test(pv.group.note), 'Project Information wins over a room that says F2: ' + JSON.stringify(pv.group));
+  const home = r.elements.find(x => x.kind === 'home').facts;
+  ok(home.group === 'C' && home.dwelling_units === 2 && home.secondary_suite === true && home.storeys === 2 && home.building_area === 120, 'project parameters set the building facts: ' + JSON.stringify(home));
+  // an empty model does not throw
+  const e = OBCVim.build({}, 'empty.vim', {});
+  ok(e.counts.entities === 0 && e.elements.every(x => x.kind === 'home'), 'an empty model gives only the building itself');
+  console.log('test_vim: ' + n + ' checks pass');
+})().catch(e => { console.error(e.message || e); process.exit(1); });

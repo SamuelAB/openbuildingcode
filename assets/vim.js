@@ -11,6 +11,14 @@
   const FT = 304.8, FT2 = 0.09290304;
   const r1 = v => Math.round(v * 10) / 10;
 
+  // The columns the reader needs, by name. read() takes them from a .vim file with vim-format; a host that already
+  // has the model open (the VIM Flex workflow, which queries it in SQL) can pass the same columns to build().
+  const COLUMNS = [['catName', 'category', 'Name'], ['elCat', 'element', 'CategoryIndex'], ['elName', 'element', 'Name'], ['elId', 'element', 'Id'], ['elLevel', 'element', 'LevelIndex'], ['elRoom', 'element', 'RoomIndex'], ['elUid', 'element', 'UniqueId'],
+    ['lvEl', 'level', 'ElementIndex'], ['lvElev', 'level', 'Elevation'], ['roomEl', 'room', 'ElementIndex'],
+    ['fiEl', 'familyInstance', 'ElementIndex'], ['fiType', 'familyInstance', 'FamilyTypeIndex'], ['ftEl', 'familyType', 'ElementIndex'],
+    ['pEl', 'parameter', 'ElementIndex'], ['pVal', 'parameter', 'Value'], ['pDesc', 'parameter', 'ParameterDescriptorIndex'], ['dName', 'parameterDescriptor', 'Name'], ['dType', 'parameterDescriptor', 'ParameterType'],
+    ['sysEl', 'system', 'ElementIndex'], ['esSys', 'elementInSystem', 'SystemIndex'], ['esEl', 'elementInSystem', 'ElementIndex']];
+
   async function read(buffer, fileName, opts = {}) {
     const t0 = Date.now();
     const V = root.VimFormat || globalThis.VimFormat;
@@ -18,12 +26,16 @@
     const doc = await V.VimDocument.createFromBfast(new V.BFast({ buffer }));
     if (!doc || !doc.element) throw new Error('This is not a VIM file, or it holds no building data.');
     const all = async (t, col) => (doc[t] && doc[t]['getAll' + col]) ? (await doc[t]['getAll' + col]()) || [] : [];
-    const [catName, elCat, elName, elId, elLevel, elRoom, elUid, lvEl, lvElev, roomEl, fiEl, fiType, ftEl, pEl, pVal, pDesc, dName, dType, sysEl, esSys, esEl] = await Promise.all([
-      all('category', 'Name'), all('element', 'CategoryIndex'), all('element', 'Name'), all('element', 'Id'), all('element', 'LevelIndex'), all('element', 'RoomIndex'), all('element', 'UniqueId'),
-      all('level', 'ElementIndex'), all('level', 'Elevation'), all('room', 'ElementIndex'),
-      all('familyInstance', 'ElementIndex'), all('familyInstance', 'FamilyTypeIndex'), all('familyType', 'ElementIndex'),
-      all('parameter', 'ElementIndex'), all('parameter', 'Value'), all('parameter', 'ParameterDescriptorIndex'), all('parameterDescriptor', 'Name'), all('parameterDescriptor', 'ParameterType'),
-      all('system', 'ElementIndex'), all('elementInSystem', 'SystemIndex'), all('elementInSystem', 'ElementIndex')]);
+    const vals = await Promise.all(COLUMNS.map(([, t, c]) => all(t, c)));
+    const out = build(Object.fromEntries(COLUMNS.map(([k], i) => [k, vals[i]])), fileName, opts);
+    out.ms = Date.now() - t0;
+    return out;
+  }
+
+  // cols: one array per entry of COLUMNS, indexed as in the VIM tables (element index, level index...). Missing columns count as empty.
+  function build(cols, fileName, opts = {}) {
+    const t0 = Date.now();
+    const { catName, elCat, elName, elId, elLevel, elRoom, elUid, lvEl, lvElev, roomEl, fiEl, fiType, ftEl, pEl, pVal, pDesc, dName, dType, sysEl, esSys, esEl } = Object.fromEntries(COLUMNS.map(([k]) => [k, cols[k] || []]));
     const n = elCat.length;
     const cat = i => catName[elCat[i]] || '';
     const name = i => elName[i] || '';
@@ -49,10 +61,21 @@
     const ov = opts.overrides || {};
     const base = {}, baseProv = {};
     const setBase = (k, v, from, t) => { if (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'You set this', was: v !== undefined ? { v, from, note: t } : null }; } else if (v !== undefined) { base[k] = v; baseProv[k] = { from, note: t }; } };
-    setBase('group', 'C', 'assumed', 'Assumed residential (Group C): this demo checks houses');
-    setBase('occupancy', 'residential', 'assumed', 'Residential, from the major occupancy');
-    setBase('dwelling_units', 1, 'assumed', 'Assumed one home: a VIM file does not say how many');
-    setBase('secondary_suite', false, 'assumed', 'Assumed none');
+    // OpenBEP project parameters (OB_...), as in assets/ifc.js: on Project Information first, else on any element
+    const projFirst = [...params.keys()].sort((a, b) => (/project information|informations sur le projet/i.test(cat(b)) ? 1 : 0) - (/project information|informations sur le projet/i.test(cat(a)) ? 1 : 0));
+    const pp1 = nm => { for (const e of projFirst) { const p = params.get(e)[nm]; if (p && p.raw !== '') return { v: /bool|yes/i.test(p.type) && /^[01]$/.test(p.raw) ? p.raw === '1' : p.raw, key: nm, e }; } };
+    const ALIAS = { OB_BuildingArea_m2: ['OB_BuildingArea', 'OB_BuildingArea_m2'], OB_SiteAddress: ['Project Address', 'OB_SiteAddress', 'OB_ProjectAddress'] };
+    const pp = nm => { for (const k of ALIAS[nm] || [nm]) { const r = pp1(k); if (r) return r; } };
+    const yes = v => v === true || v === 1 || /^(true|yes|oui|1)$/i.test(String(v).trim());
+    const where = r => r.key + (/project information/i.test(cat(r.e)) ? ' on the project' : ' in the model');
+    const ppMO = pp('OB_MajorOccupancy');
+    const ppG = ppMO && (/\b([A-F][1-4]?)\b/.exec(String(ppMO.v).replace(/group|groupe/i, '').trim().toUpperCase()) || /resid/i.test(ppMO.v) && [0, 'C'] || [])[1];
+    if (ppG) setBase('group', ppG, 'obc', where(ppMO)); else setBase('group', 'C', 'assumed', 'Assumed residential (Group C): this demo checks houses');
+    setBase('occupancy', base.group === 'C' ? 'residential' : ['F1', 'F2', 'F3'].includes(base.group) ? 'industrial' : 'other', ppG ? 'derived' : 'assumed', 'From the major occupancy group');
+    const ppDU = pp('OB_DwellingUnits');
+    if (ppDU && Number(ppDU.v) > 0) setBase('dwelling_units', Number(ppDU.v), 'obc', where(ppDU)); else setBase('dwelling_units', 1, 'assumed', 'Assumed one home: a VIM file does not say how many');
+    const ppSS = pp('OB_SecondarySuite');
+    if (ppSS) setBase('secondary_suite', yes(ppSS.v), 'obc', where(ppSS)); else setBase('secondary_suite', false, 'assumed', 'Assumed none');
     if (base.secondary_suite && base.dwelling_units !== 2) { base.dwelling_units = 2; baseProv.dwelling_units = { from: 'derived', note: 'A house with a secondary suite holds two homes' }; }
     base.is_house = base.dwelling_units === 1 || (base.dwelling_units === 2 && base.secondary_suite === true);
     baseProv.is_house = { from: 'derived', note: base.is_house ? (base.secondary_suite ? 'A house with a secondary suite' : 'One home') : base.dwelling_units + ' homes: not a single house' };
@@ -68,10 +91,14 @@
     const levels = lvEl.map((e, li) => ({ li, e, name: name(e), elev: r1((lvElev[li] || 0) * FT), story: (P(e, 'Building Story') || {}).raw })).filter(l => l.e >= 0);
     const storeys = levels.filter(l => l.story !== '0' && !ROOF.test(l.name)).sort((a, b) => a.elev - b.elev);
     const above = storeys.filter(l => l.elev >= -300);
-    setBase('storeys', above.length || undefined, 'derived', `Counted ${above.length} building storeys at or above ground level`);
+    const ppST = pp('OB_StoreysAboveGrade');
+    if (ppST && Number(ppST.v) > 0) setBase('storeys', Number(ppST.v), 'obc', where(ppST));
+    else setBase('storeys', above.length || undefined, 'derived', `Counted ${above.length} building storeys at or above ground level`);
     // building facts given as parameters on any element (models converted from IFC put them on the building)
     let bArea; for (const [e, ps] of params) if (ps.building_area || ps['OBC building_area']) { bArea = obc(e, 'building_area'); break; }
-    if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
+    const ppBA = pp('OB_BuildingArea_m2');
+    if (ppBA && Number(ppBA.v) > 0) setBase('building_area', Number(ppBA.v), 'obc', where(ppBA));
+    else if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
     const levelOf = i => elLevel[i];
 
     // rooms
@@ -207,9 +234,11 @@
     return {
       reader: { name: 'openbuildingcode VIM reader', version: VERSION }, schema: 'VIM',
       counts: { entities: n, storeys: storeys.length, spaces: rooms.length, stairs: stairIdx.length, railings: rails.length, alarms: alarms.length, windows: windows.length },
-      building: { name: '', guid: '' }, elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
+      building: { name: '', guid: '' },
+      project: Object.fromEntries([['address', 'OB_SiteAddress'], ['municipality', 'OB_Municipality'], ['province', 'OB_ProvinceTerritory'], ['zone', 'OB_ZoneCode'], ['code', 'OB_ApplicableCode']].map(([k, nm]) => [k, pp(nm) && String(pp(nm).v)]).filter(x => x[1])),
+      elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
     };
   }
-  const api = { VERSION, read };
+  const api = { VERSION, COLUMNS, read, build };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCVim = api;
 })(typeof self !== 'undefined' ? self : this);
