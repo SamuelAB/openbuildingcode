@@ -73,7 +73,7 @@ Facts (`data/code/facts.json`) are the shared vocabulary: what a person enters, 
 
 ## 6. Order of work
 
-1. **Part 9, in story order:** the rest of means of egress (9.9) and fire protection (9.10), then rooms and spaces (9.5), windows and doors (9.7), ventilation (9.32), heating (9.33), energy efficiency (9.36), and the construction Sections (foundations, framing, roofing, cladding).
+1. **Part 9, in story order.** Done: rooms and spaces (9.5), glass (9.6), windows and doors (9.7), stairs and guards (9.8), exits (9.9) and fire protection (9.10). Next: sound (9.11), plumbing, ventilation, heating and electrical (9.31 to 9.35), energy efficiency (9.36), then the construction Sections (foundations, framing, roofing, cladding, finishes). The [coverage map](../code.html#coverage) shows progress live.
 2. **Part 3 basics:** occupancy classification, building size and construction (3.2.2), occupant load and exits (3.4).
 3. **Provincial versions:** the same rule `id` with a province override, fed by the [code diffs](../diff.html).
 4. **The 2025 national code,** once provinces adopt it.

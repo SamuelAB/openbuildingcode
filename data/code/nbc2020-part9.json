@@ -98,6 +98,30 @@
   {
    "id": "fire-doors",
    "title": "Fire doors, dampers and other closures"
+  },
+  {
+   "id": "spatial",
+   "title": "Distance to the property line: windows and walls"
+  },
+  {
+   "id": "fire-blocks",
+   "title": "Fire blocks in hidden spaces"
+  },
+  {
+   "id": "finishes-fire",
+   "title": "How fast wall and ceiling finishes may burn"
+  },
+  {
+   "id": "alarms",
+   "title": "Fire alarms, detectors and firefighter access"
+  },
+  {
+   "id": "camps",
+   "title": "Construction camps"
+  },
+  {
+   "id": "cooking",
+   "title": "Clearances around the stove"
   }
  ],
  "rules": [
@@ -5428,12 +5452,1185 @@
     ]
    },
    "when": []
+  },
+  {
+   "id": "spatial-scope",
+   "group": "spatial",
+   "title": "Which buildings use which spacing rules",
+   "plain": "Houses, row houses and houses with a secondary suite (no home stacked over another) use the house spacing rules. All other Part 9 buildings use the general spacing rules. Detached carports serving one home are exempt.",
+   "require": [
+    {
+     "manual": "Pick the house rules or the general rules."
+    }
+   ],
+   "source": {
+    "article": "9.10.14.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "spatial-face",
+   "group": "spatial",
+   "title": "Measuring the wall that faces a neighbour",
+   "plain": "The exposing face is the outside wall facing one direction, from the ground to the top ceiling, or per fire compartment if the building is divided by 45 minute separations. The limiting distance is measured from that face to the property line (or the middle of the street, or an imaginary line between buildings on the same lot). For skewed walls, slide the face out to the closest point.",
+   "require": [
+    {
+     "manual": "Measure the face area and the limiting distance."
+    }
+   ],
+   "source": {
+    "article": "9.10.14.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "spatial-slow-fire-dept",
+   "group": "spatial",
+   "title": "Far from a fire station",
+   "plain": "If the fire department takes more than 10 minutes to arrive on 10% or more of calls, and the building is not fully sprinklered, use half the real limiting distance in the spacing rules.",
+   "require": [
+    {
+     "manual": "Halve the limiting distance where response is slow and unsprinklered."
+    }
+   ],
+   "source": {
+    "article": "9.10.14.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "spatial-openings",
+   "group": "spatial",
+   "title": "How much window a wall may have (general rules)",
+   "plain": "Windows, doors and other unprotected openings may total no more than the table allows for the face area and limiting distance, or the Part 3 calculation, or (at 1.2 m or more) the limiting distance squared in m² for homes, offices and low-hazard industry, or half that for shops and medium-hazard industry. No openings at all under 1.2 m, except rated closures. Within 2 m, each opening is capped (0.35 m² at 1.2 m, 0.78 m² at 1.5 m, 1.88 m² at 2 m) and openings into one room must be 2 m apart, unless sprinklered or the window is an escape window of 0.35 m². Double the total with wired glass, glass block or full sprinklers. Open-air parking garages 3 m away and street-level storefronts 9 m away are exempt.",
+   "when": [
+    {
+     "any": [
+      {
+       "fact": "is_house",
+       "is": false
+      },
+      {
+       "fact": "group",
+       "is": [
+        "A",
+        "A2",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "D",
+        "E",
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "Opening area within the table or the LD² formula."
+    }
+   ],
+   "source": {
+    "article": "9.10.14.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)"
+    ],
+    "table": "9.10.14.4.-A, 9.10.14.4.-B"
+   }
+  },
+  {
+   "id": "spatial-walls",
+   "group": "spatial",
+   "title": "How the facing wall is built (general rules)",
+   "plain": "The more openings a wall is allowed, the less fire-resistant it needs to be. For homes, offices and low-hazard industry: up to 10% openings, 1 h wall, non-combustible construction and cladding; 10 to 25%, 1 h, non-combustible cladding; 25 to 50%, 45 min, non-combustible cladding; over 50%, 45 min, any cladding. Shops and medium-hazard industry: 2 h, 2 h, 1 h, 1 h. Combustible cladding is allowed where the wall passes the ULC wall fire test, or (25 to 50%) when 5 m away, 2.5 m away for small faces, sprinklered, or for fire-retardant wood or thin vinyl over 12.7 mm gypsum sheathing. Combustible projections over 1 m up may not come within 1.2 m of the line (2.4 m of another building's projection), except on one- and two-home buildings; enclosed chimneys within 1.2 m are built like the wall. No roof overhang if the wall is 0.45 m or less from the line; otherwise the soffit stops 0.45 m short (unless facing a street), and within 1.2 m it has no vents and a fire-resistant lining. Detached garages of one home: 45 min only under 0.6 m.",
+   "require": [
+    {
+     "manual": "Rating, construction and cladding from the table; projection and soffit limits."
+    }
+   ],
+   "source": {
+    "article": "9.10.14.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)",
+     "(13)",
+     "(14)"
+    ],
+    "table": "9.10.14.5.-A, 9.10.14.5.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "house-spatial-scope",
+   "group": "spatial",
+   "title": "House spacing rules apply to",
+   "plain": "The house spacing rules apply to buildings with only homes and none stacked over another (detached, semi-detached, row houses), and to houses with a secondary suite.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Use the house rules."
+    }
+   ],
+   "source": {
+    "article": "9.10.15.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "house-spatial-face",
+   "group": "spatial",
+   "title": "Measuring a house wall that faces a neighbour",
+   "plain": "As for other buildings, but a house may split its wall into portions, each with its own limiting distance, when using the house window table. A room within 2 m of the line cannot be split.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Whole face or portions; rooms within 2 m stay whole."
+    }
+   ],
+   "source": {
+    "article": "9.10.15.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "house-spatial-slow-fire-dept",
+   "group": "spatial",
+   "title": "Houses far from a fire station",
+   "plain": "If the fire department takes more than 10 minutes to arrive on 10% or more of calls and the house is not sprinklered, use half the real limiting distance.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Halve the limiting distance."
+    }
+   ],
+   "source": {
+    "article": "9.10.15.3.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "house-windows",
+   "group": "spatial",
+   "title": "How much window a house wall may have",
+   "plain": "Windows in a house wall may total no more than the table percentage of the wall: none under 1.2 m from the line; about 7% at 1.2 m; 8 to 12% at 2 m; 12 to 39% at 4 m; 19 to 88% at 6 m; unlimited from about 8 to 20 m depending on wall size. At 1.2 m or more you may instead use the limiting distance squared (in m²). Within 2 m, one window or group may be at most half the allowed total, and windows of one room 2 m apart, unless sprinklered or it is an escape window of 0.35 m². Double the total with glass block or full sprinklers. No limit facing your own detached garage or shed.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Glazed area within the table or LD²."
+    }
+   ],
+   "source": {
+    "article": "9.10.15.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ],
+    "table": "9.10.15.4."
+   }
+  },
+  {
+   "id": "house-close-walls",
+   "group": "spatial",
+   "title": "House walls close to the property line",
+   "plain": "A house wall less than 1.2 m from the line needs a 45 minute fire rating. Under 0.6 m: metal or masonry-type cladding, thin (2 mm) non-combustible-faced cladding over 12.7 mm gypsum sheathing, or a wall that passed the ULC wall fire test. From 0.6 to 1.2 m, fire-retardant wood, vinyl or similar cladding over 12.7 mm gypsum sheathing also works. Chimneys and other enclosed bump-outs within 1.2 m are built the same way, with a protected underside. Other combustible projections (decks, balconies) over 1 m up stay 1.2 m from the line, except on one- and two-home buildings. No roof overhang if the wall is 0.45 m or less from the line; otherwise the soffit stops 0.45 m short (unless facing a street), and within 1.2 m it has no vents and a fire-resistant lining (sheet steel, unvented aluminum, drywall, plywood, OSB or lumber). Walls facing your own detached garage are exempt.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "45 min and protected cladding within 1.2 m; soffit limits."
+    }
+   ],
+   "source": {
+    "article": "9.10.15.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)",
+     "(13)"
+    ]
+   }
+  },
+  {
+   "id": "fire-blocks-where",
+   "group": "fire-blocks",
+   "title": "Where fire blocks go",
+   "plain": "Hidden spaces inside walls, floors, ceilings, attics and crawl spaces must be cut off from each other by fire blocks, so fire cannot race through them. Block where wall cavities meet floor or ceiling cavities, at drop ceilings and soffits lined with combustible materials, and at the top and bottom of stairs through such floors. Unsprinklered wood attics and ceiling spaces: compartments no longer than 60 m, and no larger than 300 m² (20 m max side) if lined with combustible material. Mansard roofs, cornices, balconies and canopies: every 20 m and at each fire separation.",
+   "require": [
+    {
+     "manual": "Fire blocks at each junction and at the spacing limits."
+    }
+   ],
+   "source": {
+    "article": "9.10.16.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-blocks-walls",
+   "group": "fire-blocks",
+   "title": "Fire blocks inside walls",
+   "plain": "Block wall cavities (including furring spaces) at each floor, at each rated ceiling, and at least every 20 m sideways and 3 m up. Not needed if the cavity is filled with insulation, is a single air gap of 25 mm or less in an insulated wall, or is lined only with non-combustible or low flame-spread materials.",
+   "require": [
+    {
+     "manual": "Block at floors, rated ceilings, 20 m / 3 m; or fill with insulation."
+    }
+   ],
+   "source": {
+    "article": "9.10.16.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-block-materials",
+   "group": "fire-blocks",
+   "title": "What fire blocks are made of",
+   "plain": "A fire block must stop flames for 15 minutes in the standard fire test. These always qualify: 0.38 mm sheet steel, 12.7 mm drywall, 12.5 mm plywood or OSB with supported joints, two layers of 19 mm lumber with staggered joints, or 38 mm lumber. In wood buildings, dense mineral-fibre board (45 kg/m³ or more) can fill a gap of 25 mm or less between double walls at a floor.",
+   "require": [
+    {
+     "manual": "One of the listed materials, or 15 min tested."
+    }
+   ],
+   "source": {
+    "article": "9.10.16.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-block-penetrations",
+   "group": "fire-blocks",
+   "title": "Pipes through fire blocks",
+   "plain": "Seal around pipes, ducts and cables that pass through a fire block so it still stops flames.",
+   "require": [
+    {
+     "manual": "Seal around penetrations."
+    }
+   ],
+   "source": {
+    "article": "9.10.16.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-general",
+   "group": "finishes-fire",
+   "title": "Wall and ceiling finishes",
+   "plain": "Every inside wall and ceiling surface, skylights and glass included, must have a flame-spread rating of 150 or less (ordinary drywall, wood panelling and paint qualify). Doors may be up to 200. Doors inside a home have no limit, except the door to the garage.",
+   "require": [
+    {
+     "manual": "Walls and ceilings 150; doors 200."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-exits",
+   "group": "finishes-fire",
+   "title": "Finishes in exits and public corridors",
+   "plain": "Exit walls and ceilings, and unsprinklered public corridor ceilings: at least 90% of the surface rated 25 or less (drywall, plaster, concrete). A lobby used as an exit: 75% of its walls. Unsprinklered public corridor walls: 90% at 75 or less, or the upper half at 25 or less. An outdoor passageway that is the only way out: walls, ceiling, soffit and guard at 25, with up to 10% at 150. Glass, combustible doors and light lenses are left out of the area count. Anything set up in a corridor (a kiosk, seating) follows the corridor limits.",
+   "require": [
+    {
+     "manual": "25 in exits (90%); corridor limits as listed."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-exit-walls",
+   "group": "finishes-fire",
+   "title": "Exit wall finishes",
+   "plain": "At least 90% of exit wall surfaces must be rated 25 or less (75% in a lobby used as an exit).",
+   "require": [
+    {
+     "manual": "90% at 25 (lobby 75%)."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-outdoor-passage",
+   "group": "finishes-fire",
+   "title": "Outdoor passageway finishes",
+   "plain": "Where an outdoor passageway is the only way out, its walls, ceiling, soffit and guard must be rated 25 or less, with up to 10% of walls and 10% of ceiling allowed at 150.",
+   "require": [
+    {
+     "manual": "25, with 10% at 150."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-corridor-walls",
+   "group": "finishes-fire",
+   "title": "Public corridor wall finishes",
+   "plain": "In an unsprinklered public corridor, 90% of the walls must be rated 75 or less, or 90% of the upper half rated 25 or less.",
+   "when": [
+    {
+     "fact": "sprinklered",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "90% at 75, or upper half at 25."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.5.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "flame-spread-area",
+   "group": "finishes-fire",
+   "title": "What counts in the area",
+   "plain": "Leave skylights, glass, combustible doors and light lenses out when working out wall and ceiling percentages.",
+   "require": [
+    {
+     "manual": "Exclude glass, doors, lenses."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.6.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-corridor-use",
+   "group": "finishes-fire",
+   "title": "Uses set up in corridors",
+   "plain": "If a corridor holds another use (a kiosk, a seating area), that use's walls and ceiling follow the corridor finish limits.",
+   "require": [
+    {
+     "manual": "Corridor limits apply."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "light-lenses",
+   "group": "finishes-fire",
+   "title": "Plastic light lenses",
+   "plain": "Light diffusers and lenses that burn faster than the ceiling allows must meet the Part 3 rule (they must fall out before they burn, and be limited in area).",
+   "require": [
+    {
+     "manual": "Meet Sentence 3.1.13.4.(1)."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.8.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "plastic-skylights-corridors",
+   "group": "finishes-fire",
+   "title": "Plastic skylights in rated corridors",
+   "plain": "In corridors that need fire separations, each plastic skylight may be at most 1 m², spaced at least 1.2 m apart.",
+   "require": [
+    {
+     "manual": "1 m² each, 1.2 m apart."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.9.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foam-plastic",
+   "group": "finishes-fire",
+   "title": "Cover foam insulation",
+   "plain": "Foam plastic insulation in a wall or ceiling must be covered on the room side: with an approved interior finish such as 12.7 mm drywall; outside residential buildings, with 0.38 mm sheet metal fastened on its own; or with a tested thermal barrier. Hidden spaces (attics, crawl spaces, inside walls) are exempt. Walk-in coolers with metal-skinned foam panels and insulated garage doors of single homes (foil-faced, rated 200) are allowed.",
+   "require": [
+    {
+     "manual": "Thermal barrier over foam on the room side."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.10.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "bathroom-finishes",
+   "group": "finishes-fire",
+   "title": "Bathroom finishes",
+   "plain": "In homes, bathroom walls and ceilings may be rated up to 200 (for example, plastic tub surrounds).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "200 or less."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.11.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "duct-linings",
+   "group": "finishes-fire",
+   "title": "Duct coverings and linings",
+   "plain": "Duct coverings and linings follow the flame-spread limits in the heating rules.",
+   "require": [
+    {
+     "manual": "Per Article 9.33.6.4 or 3.6.5.4."
+    }
+   ],
+   "source": {
+    "article": "9.10.17.12.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "alarm-firewall-door",
+   "group": "alarms",
+   "title": "A door through a firewall joins the alarm",
+   "plain": "If there is a door through a firewall, apply the alarm rules to both sides as one building.",
+   "require": [
+    {
+     "manual": "Treat both sides as one building for alarms."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-alarm-required",
+   "group": "alarms",
+   "title": "When a fire alarm system is needed",
+   "plain": "A fire alarm system (pull stations, bells, a panel) is needed: in any sprinklered building (except home-style sprinklers, or fewer than 9 heads); in any building over 3 storeys counting basements; where more than 300 people; where more than 10 people sleep in a residential building; or where more than 150 (offices, shops) or 75 (industry) are above or below the first storey. Residential buildings where each exit or corridor serves 4 suites or fewer, or every suite has its own outside exit, are exempt.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Fire alarm system if any trigger applies."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ],
+    "table": "9.10.18.2."
+   }
+  },
+  {
+   "id": "fire-alarm-design",
+   "group": "alarms",
+   "title": "How the fire alarm is designed",
+   "plain": "Fire alarm and detection systems follow the Part 3 rules, minus a few that only matter in big buildings (annunciators, two-stage alarms, voice systems, and so on).",
+   "require": [
+    {
+     "manual": "Design to Subsection 3.2.4 (except the listed Articles)."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "detectors-where",
+   "group": "alarms",
+   "title": "Where detectors go",
+   "plain": "With a fire alarm system: smoke detectors in residential public corridors and every exit stair. If not sprinklered, also heat or smoke detectors in shared storage, service and janitor rooms, rooms with hazardous materials, elevator and chute shafts, and shared laundry rooms. Supervised sprinklers with a flow alarm replace these.",
+   "require": [
+    {
+     "manual": "Detectors in the listed rooms."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "duct-smoke-detectors",
+   "group": "alarms",
+   "title": "Stop air systems from spreading smoke",
+   "plain": "In buildings with a fire alarm, a recirculating air system serving more than one suite on a floor, or more than 1 storey, needs a duct smoke detector that stops it from moving smoke around.",
+   "require": [
+    {
+     "manual": "Duct smoke detector shuts down recirculation."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "alarm-separate-buildings",
+   "group": "alarms",
+   "title": "A 1 hour wall makes separate buildings for alarms",
+   "plain": "A portion walled off by a 1 hour vertical separation with only pipe and wire openings can be treated as its own building for alarm rules (not for service and storage rooms).",
+   "require": [
+    {
+     "manual": "1 h wall with no doors."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "vacuum-shutdown",
+   "group": "alarms",
+   "title": "Shared central vacuums shut off in a fire",
+   "plain": "A central vacuum serving more than one suite or storey must shut off when the fire alarm sounds.",
+   "require": [
+    {
+     "manual": "Interlock with the fire alarm."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "open-garage-no-alarm",
+   "group": "alarms",
+   "title": "Open-air parking garages",
+   "plain": "An open-air parking garage with no other use in the building needs no fire alarm.",
+   "require": [
+    {
+     "manual": "No alarm needed."
+    }
+   ],
+   "source": {
+    "article": "9.10.18.8.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "smoke-alarm-sound",
+   "group": "fire",
+   "title": "How smoke alarms sound",
+   "plain": "Smoke alarms must use the standard 3-beep fire pattern, or that pattern with a voice message.",
+   "require": [
+    {
+     "manual": "Temporal 3 pattern."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "smoke-alarm-hush",
+   "group": "fire",
+   "title": "Hush button",
+   "plain": "Smoke alarms in a home need a hush button that silences them for up to 10 minutes, then resets. Not needed where detectors are part of the building fire alarm.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Silence for 10 min at most."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarm-instructions",
+   "group": "fire",
+   "title": "Care instructions",
+   "plain": "If smoke alarms need maintenance to keep working, post the instructions where occupants can find them.",
+   "require": [
+    {
+     "manual": "Post instructions."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "home-warning-system",
+   "group": "fire",
+   "title": "A home fire warning system instead of smoke alarms",
+   "plain": "Where no fire alarm system is needed, a monitored home fire warning system to the ULC residential standard may replace smoke alarms, if it sounds the same, has backup power and a hush button.",
+   "require": [
+    {
+     "manual": "CAN/ULC-S540 system with the same sound, power and hush."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.8.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "firefighter-windows",
+   "group": "alarms",
+   "title": "Windows firefighters can get in through",
+   "plain": "On unsprinklered 2nd and 3rd storeys, at least one street-facing wall needs a window or panel at least 1 100 mm high and 550 mm wide, with the sill no more than 900 mm above the floor, openable or plain glass. Houses and houses with a secondary suite are exempt.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    },
+    {
+     "fact": "sprinklered",
+     "is": false
+    },
+    {
+     "fact": "storeys",
+     "min": 2
+    }
+   ],
+   "require": [
+    {
+     "manual": "1 100 × 550 mm opening, sill 900 mm, street side."
+    }
+   ],
+   "source": {
+    "article": "9.10.20.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "basement-access",
+   "group": "alarms",
+   "title": "Firefighter access to big basements",
+   "plain": "An unsprinklered basement longer or wider than 25 m needs a door, window (1 100 × 550 mm, sill 900 mm) or outside stair giving firefighters direct access from a street. Basements of a single home are exempt.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    },
+    {
+     "fact": "sprinklered",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Direct outdoor access to a street."
+    }
+   ],
+   "source": {
+    "article": "9.10.20.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "fire-truck-access",
+   "group": "alarms",
+   "title": "Room for the fire truck",
+   "plain": "Every building needs fire truck access by a street, private road or yard. Design the road for the truck's weight, width, turning radius, overhead clearance, hydrants, fire department connections and parking.",
+   "require": [
+    {
+     "manual": "Fire route designed for the local trucks."
+    }
+   ],
+   "source": {
+    "article": "9.10.20.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "extinguishers",
+   "group": "alarms",
+   "title": "Fire extinguishers",
+   "plain": "Install portable fire extinguishers in all buildings (not inside homes) as provincial rules, local by-laws or the national fire code require.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Per the fire code."
+    }
+   ],
+   "source": {
+    "article": "9.10.20.4.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "freeze-protect-fire",
+   "group": "alarms",
+   "title": "Keep fire equipment from freezing",
+   "plain": "Protect fire equipment in unheated areas (for example sprinkler pipes) from freezing.",
+   "require": [
+    {
+     "manual": "Freeze protection."
+    }
+   ],
+   "source": {
+    "article": "9.10.20.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-general",
+   "group": "camps",
+   "title": "Construction camps follow the fire rules",
+   "plain": "Work camp buildings follow all the fire protection rules, with the changes below.",
+   "require": [
+    {
+     "manual": "Apply 9.10.1 to 9.10.20 with the camp changes."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-sleeping-rooms",
+   "group": "camps",
+   "title": "Camp sleeping rooms",
+   "plain": "Separate camp sleeping rooms from each other and the rest with 30 minute walls, and make the floor between the 1st and 2nd storey a 30 minute separation.",
+   "require": [
+    {
+     "manual": "30 min walls and floors."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-floors",
+   "group": "camps",
+   "title": "Camp floors",
+   "plain": "In a camp building, the floor between the 1st and 2nd storey must be a 30 minute separation (outside homes).",
+   "require": [
+    {
+     "manual": "30 min floor."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-walkways",
+   "group": "camps",
+   "title": "Camp walkways",
+   "plain": "Wooden walkways joining camp buildings need a 45 minute separation at each building.",
+   "require": [
+    {
+     "manual": "45 min at each end."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-spacing",
+   "group": "camps",
+   "title": "Space between camp buildings",
+   "plain": "Keep camp buildings 10 m apart, unless the spacing rules allow closer.",
+   "require": [
+    {
+     "manual": "10 m apart."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-finishes",
+   "group": "camps",
+   "title": "Camp corridor finishes",
+   "plain": "Camp corridors and walkways: 90% of walls and ceilings rated 25, the rest 150. Rated corridors from sleeping rooms follow the normal finish rules.",
+   "require": [
+    {
+     "manual": "90% at 25."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-detectors",
+   "group": "camps",
+   "title": "Camp smoke detectors",
+   "plain": "Camps sleeping more than 10 need smoke detectors in corridors from sleeping rooms, tied to the alarm.",
+   "require": [
+    {
+     "manual": "Corridor detectors on the alarm."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-extinguishers",
+   "group": "camps",
+   "title": "Camp extinguishers",
+   "plain": "Each camp building needs portable extinguishers as the fire code requires.",
+   "require": [
+    {
+     "manual": "Per the fire code."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.8.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "camps-hoses",
+   "group": "camps",
+   "title": "Camp hose stations",
+   "plain": "Camps sleeping more than 30 need frost-protected hose stations near exits, reaching every part of the building: hose at least 19 mm, fed by the water main or a 4 500 L tank and pump giving 5 L/s at 300 kPa.",
+   "require": [
+    {
+     "manual": "Hose stations, 19 mm, 5 L/s at 300 kPa."
+    }
+   ],
+   "source": {
+    "article": "9.10.21.9.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "gas-stoves",
+   "group": "cooking",
+   "title": "Installing gas stoves",
+   "plain": "Install natural gas and propane stoves and ovens to provincial rules, or the Canadian gas installation code (CSA B149.1). Clearances follow the rules below for gas and electric.",
+   "require": [
+    {
+     "manual": "CSA B149.1 or provincial rules."
+    }
+   ],
+   "source": {
+    "article": "9.10.22.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "cooktop-above",
+   "group": "cooking",
+   "title": "Space above the cooktop",
+   "plain": "Keep cabinets, framing and finishes at least 750 mm above the burners, or 600 mm if they are non-combustible or under a metal hood that sticks out 125 mm past them.",
+   "require": [
+    {
+     "manual": "750 mm, or 600 mm with a hood."
+    }
+   ],
+   "source": {
+    "article": "9.10.22.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "cooktop-sides",
+   "group": "cooking",
+   "title": "Walls beside the cooktop",
+   "plain": "Within 450 mm of the cooktop, protect combustible walls and cabinet sides above burner level with 9.5 mm drywall or a material rated 10 minutes and flame spread 25. Backsplashes, and cabinets 450 mm or more above the burners, need nothing.",
+   "require": [
+    {
+     "manual": "9.5 mm drywall within 450 mm."
+    }
+   ],
+   "source": {
+    "article": "9.10.22.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
   }
  ],
  "stats": {
-  "articles": 190,
-  "original_words": 22221,
-  "clear_words": 8527,
+  "articles": 245,
+  "original_words": 30866,
+  "clear_words": 10807,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -5624,7 +6821,62 @@
    "9.10.13.12.": 37,
    "9.10.13.13.": 265,
    "9.10.13.14.": 59,
-   "9.10.13.16.": 33
+   "9.10.13.16.": 33,
+   "9.10.14.1.": 43,
+   "9.10.14.2.": 246,
+   "9.10.14.3.": 99,
+   "9.10.14.4.": 890,
+   "9.10.14.5.": 1366,
+   "9.10.15.1.": 36,
+   "9.10.15.2.": 311,
+   "9.10.15.3.": 92,
+   "9.10.15.4.": 598,
+   "9.10.15.5.": 1171,
+   "9.10.16.1.": 282,
+   "9.10.16.2.": 157,
+   "9.10.16.3.": 243,
+   "9.10.16.4.": 32,
+   "9.10.17.1.": 80,
+   "9.10.17.2.": 44,
+   "9.10.17.3.": 69,
+   "9.10.17.4.": 81,
+   "9.10.17.5.": 57,
+   "9.10.17.6.": 32,
+   "9.10.17.7.": 46,
+   "9.10.17.8.": 28,
+   "9.10.17.9.": 38,
+   "9.10.17.10.": 297,
+   "9.10.17.11.": 31,
+   "9.10.17.12.": 32,
+   "9.10.18.1.": 38,
+   "9.10.18.2.": 238,
+   "9.10.18.3.": 68,
+   "9.10.18.4.": 155,
+   "9.10.18.5.": 69,
+   "9.10.18.6.": 107,
+   "9.10.18.7.": 36,
+   "9.10.18.8.": 28,
+   "9.10.19.2.": 35,
+   "9.10.19.6.": 122,
+   "9.10.19.7.": 43,
+   "9.10.19.8.": 105,
+   "9.10.20.1.": 129,
+   "9.10.20.2.": 114,
+   "9.10.20.3.": 92,
+   "9.10.20.4.": 38,
+   "9.10.20.5.": 36,
+   "9.10.21.1.": 22,
+   "9.10.21.2.": 43,
+   "9.10.21.3.": 46,
+   "9.10.21.4.": 30,
+   "9.10.21.5.": 30,
+   "9.10.21.6.": 93,
+   "9.10.21.7.": 40,
+   "9.10.21.8.": 41,
+   "9.10.21.9.": 125,
+   "9.10.22.1.": 79,
+   "9.10.22.2.": 100,
+   "9.10.22.3.": 142
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -5635,7 +6887,9 @@
    "title": "Your site",
    "q": "Where is it, and what does zoning allow?",
    "text": "Zoning comes first, but it is not the building code. Your municipality's zoning by-law decides what may be built on the lot: the use, the height, the setbacks and the floor area. Your province or territory decides which edition of the building code applies, and what it changed in the national text.",
-   "groups": []
+   "groups": [
+    "spatial"
+   ]
   },
   {
    "id": "building",
@@ -5673,7 +6927,11 @@
     "fire-basics",
     "fire-walls",
     "service-rooms",
-    "fire-doors"
+    "fire-doors",
+    "fire-blocks",
+    "finishes-fire",
+    "alarms",
+    "camps"
    ]
   },
   {
@@ -5684,7 +6942,8 @@
    "text": "Before choosing stairs, guards and windows, lay out the rooms. These rules set minimum heights and widths, and who must be able to get in.",
    "groups": [
     "rooms",
-    "access"
+    "access",
+    "cooking"
    ]
   },
   {

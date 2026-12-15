@@ -151,7 +151,7 @@
     const p3 = p === 3 ? out('warn', 'This building follows <b>Part 3</b>, which Clear Code has not rewritten yet. The steps below show Part 9 only.') : '';
     switch (step.id) {
       case 'site':
-        return `<p class="links"><a class="btn ghost sm" href="find.html">Find the code for your province or city</a> <a class="btn ghost sm" href="diff.html">See what your province changed</a></p>`;
+        return `<p class="links"><a class="btn ghost sm" href="find.html">Find the code for your province or city</a> <a class="btn ghost sm" href="diff.html">See what your province changed</a></p>${groupsIn(step.groups, f)}`;
       case 'building': {
         let r = '';
         if (u) r = out(p === 9 ? 'good' : p === 3 ? 'bad' : '', `Major occupancy: <b>${GROUPNAME[u.group]}</b>. ` +
@@ -182,8 +182,7 @@
           ...(u.group === 'C' ? [['45 min', 'fire separation around each apartment (1 h if it has 2 storeys)'], ['Linked', 'hard-wired smoke alarms on every storey and in every bedroom']] :
             u.group === 'D' ? [['45 min', 'fire-resistance rating of floors']] : [['45 min', 'fire separation between suites'], ['45 min', 'fire-resistance rating of floors']])
         ];
-        return p3 + `<ul class="decides">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-          <p class="fine">Still to rewrite in this step: fire alarm systems, spatial separation between buildings and the rest of the national code's Section 9.10 (fire protection).</p>${rulesIn(step.groups, f)}`;
+        return p3 + `<ul class="decides">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>${rulesIn(step.groups, f)}`;
       }
       case 'parts': {
         const list = doc.groups.filter(g => PARTGROUPS.includes(g.id) && S.parts.has(g.id)).map(g => {
