@@ -559,12 +559,12 @@
     big(512, 38, 1.5, doc(0, 0, 'Copy', 46, 56, 'bs') + lock(40, 50)) + G('blink', T(604, 66, '$', 'tb big'), { t: 2 }) + T(546, 142, '4. Pay to read it') + T(546, 157, 'sold per copy', 'sm tm') +
     P('M546 34V16H394', 'm dash') + P('M236 16H70V34', 'm dash') + P('M64 28l6 7l6-7', 'm') + T(315, 20, 'the same public pays again', 'sm tb')];
 
-  W.standards = ['Drawing: the national building code points to 327 outside standards and makes them law. Each small square is one standard: 271 are sold, 12 can only be read on screen and 44 are free.',
+  W.standards = ['Drawing: the national building code points to 327 outside standards and makes them law. Each small square is one standard: 264 are sold, 12 can only be read on screen and 51 are free.',
     big(30, 34, 1.7, doc(0, 0, 'Code', 46, 56, 'as')) + T(69, 150, 'National building code') +
     P('M124 82h62', 'm dash') + P('M180 76l7 6l-7 6', 'm') + T(155, 72, 'makes law', 'sm tm') +
-    Array.from({ length: 327 }, (_, i) => { const c = i % 33, r = Math.floor(i / 33), k = i < 271 ? 'bf' : i < 283 ? 'wf' : 'gf';
+    Array.from({ length: 327 }, (_, i) => { const c = i % 33, r = Math.floor(i / 33), k = i < 264 ? 'bf' : i < 276 ? 'wf' : 'gf';
       return `<rect class="${k} pop" x="${204 + c * 12.6}" y="${22 + r * 11}" width="9.6" height="8" rx="1.5" style="animation-delay:${(c * 30 + r * 60)}ms"/>`; }).join('') +
-    R(204, 139, 9.6, 8, 'bf', 1.5) + T(218, 146, '271 sold', 'tb', 'start') + R(300, 139, 9.6, 8, 'wf', 1.5) + T(314, 146, '12 read on screen only', '', 'start') + R(452, 139, 9.6, 8, 'gf', 1.5) + T(466, 146, '44 free to read', 'tg', 'start') +
+    R(204, 139, 9.6, 8, 'bf', 1.5) + T(218, 146, '264 sold', 'tb', 'start') + R(300, 139, 9.6, 8, 'wf', 1.5) + T(314, 146, '12 read on screen only', '', 'start') + R(452, 139, 9.6, 8, 'gf', 1.5) + T(466, 146, '51 free to read', 'tg', 'start') +
     T(204, 164, '327 standards the code makes mandatory, one square each', 'sm tm', 'start')];
 
   function svg(key) {
