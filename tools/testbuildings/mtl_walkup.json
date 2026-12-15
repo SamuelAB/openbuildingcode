@@ -1,0 +1,2167 @@
+{
+ "name": "mtl_walkup",
+ "about": "Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on the street, kitchen in the middle, two bedrooms at the back), two per floor on each side of one stair hall that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Renovation: a storage closet built into the level 3 landing. Seeded code problems: the level 3 west hall wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use (Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the room uses \"Public corridor\" and \"Exit stair\", which are not on OpenBEP's OB_RoomUse list.",
+ "sources": [
+  "Typical post-war Montreal walk-up plan; not one surveyed address."
+ ],
+ "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
+ "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/mtl_walkup.rvt",
+ "families": {
+  "smoke_alarm": "C:/Users/Sam-Beast/Architecture/testbuildings/families/Smoke Alarm.rfa"
+ },
+ "levels": [
+  {
+   "name": "Basement",
+   "elev_mm": -1200
+  },
+  {
+   "name": "Level 1",
+   "elev_mm": 1350
+  },
+  {
+   "name": "Level 2",
+   "elev_mm": 4150
+  },
+  {
+   "name": "Level 3",
+   "elev_mm": 6950
+  }
+ ],
+ "walls": [
+  {
+   "id": "0-south",
+   "level": "Basement",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    13400,
+    0
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "0-east",
+   "level": "Basement",
+   "from": [
+    13400,
+    0
+   ],
+   "to": [
+    13400,
+    12200
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "0-north",
+   "level": "Basement",
+   "from": [
+    13400,
+    12200
+   ],
+   "to": [
+    0,
+    12200
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "0-west",
+   "level": "Basement",
+   "from": [
+    0,
+    12200
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "0-hall-w",
+   "level": "Basement",
+   "from": [
+    5800,
+    0
+   ],
+   "to": [
+    5800,
+    12200
+   ],
+   "height_mm": 2500,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "0-hall-e",
+   "level": "Basement",
+   "from": [
+    7600,
+    0
+   ],
+   "to": [
+    7600,
+    12200
+   ],
+   "height_mm": 2500,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "0-landing",
+   "level": "Basement",
+   "from": [
+    5800,
+    6000
+   ],
+   "to": [
+    7600,
+    6000
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "0-w-front",
+   "level": "Basement",
+   "from": [
+    0,
+    4600
+   ],
+   "to": [
+    5800,
+    4600
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "0-w-back",
+   "level": "Basement",
+   "from": [
+    0,
+    8400
+   ],
+   "to": [
+    5800,
+    8400
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "0-w-bed",
+   "level": "Basement",
+   "from": [
+    2900,
+    8400
+   ],
+   "to": [
+    2900,
+    12200
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "0-e-front",
+   "level": "Basement",
+   "from": [
+    7600,
+    4600
+   ],
+   "to": [
+    13400,
+    4600
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "0-e-back",
+   "level": "Basement",
+   "from": [
+    7600,
+    8400
+   ],
+   "to": [
+    13400,
+    8400
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "0-e-bed",
+   "level": "Basement",
+   "from": [
+    10500,
+    8400
+   ],
+   "to": [
+    10500,
+    12200
+   ],
+   "height_mm": 2500,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-south",
+   "level": "Level 1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    13400,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "1-east",
+   "level": "Level 1",
+   "from": [
+    13400,
+    0
+   ],
+   "to": [
+    13400,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "1-north",
+   "level": "Level 1",
+   "from": [
+    13400,
+    12200
+   ],
+   "to": [
+    0,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "1-west",
+   "level": "Level 1",
+   "from": [
+    0,
+    12200
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "1-hall-w",
+   "level": "Level 1",
+   "from": [
+    5800,
+    0
+   ],
+   "to": [
+    5800,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "1-hall-e",
+   "level": "Level 1",
+   "from": [
+    7600,
+    0
+   ],
+   "to": [
+    7600,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "1-landing",
+   "level": "Level 1",
+   "from": [
+    5800,
+    6000
+   ],
+   "to": [
+    7600,
+    6000
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-w-front",
+   "level": "Level 1",
+   "from": [
+    0,
+    4600
+   ],
+   "to": [
+    5800,
+    4600
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-w-back",
+   "level": "Level 1",
+   "from": [
+    0,
+    8400
+   ],
+   "to": [
+    5800,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-w-bed",
+   "level": "Level 1",
+   "from": [
+    2900,
+    8400
+   ],
+   "to": [
+    2900,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-e-front",
+   "level": "Level 1",
+   "from": [
+    7600,
+    4600
+   ],
+   "to": [
+    13400,
+    4600
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-e-back",
+   "level": "Level 1",
+   "from": [
+    7600,
+    8400
+   ],
+   "to": [
+    13400,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "1-e-bed",
+   "level": "Level 1",
+   "from": [
+    10500,
+    8400
+   ],
+   "to": [
+    10500,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-south",
+   "level": "Level 2",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    13400,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "2-east",
+   "level": "Level 2",
+   "from": [
+    13400,
+    0
+   ],
+   "to": [
+    13400,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "2-north",
+   "level": "Level 2",
+   "from": [
+    13400,
+    12200
+   ],
+   "to": [
+    0,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "2-west",
+   "level": "Level 2",
+   "from": [
+    0,
+    12200
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "2-hall-w",
+   "level": "Level 2",
+   "from": [
+    5800,
+    0
+   ],
+   "to": [
+    5800,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "2-hall-e",
+   "level": "Level 2",
+   "from": [
+    7600,
+    0
+   ],
+   "to": [
+    7600,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "2-landing",
+   "level": "Level 2",
+   "from": [
+    5800,
+    6000
+   ],
+   "to": [
+    7600,
+    6000
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-w-front",
+   "level": "Level 2",
+   "from": [
+    0,
+    4600
+   ],
+   "to": [
+    5800,
+    4600
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-w-back",
+   "level": "Level 2",
+   "from": [
+    0,
+    8400
+   ],
+   "to": [
+    5800,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-w-bed",
+   "level": "Level 2",
+   "from": [
+    2900,
+    8400
+   ],
+   "to": [
+    2900,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-e-front",
+   "level": "Level 2",
+   "from": [
+    7600,
+    4600
+   ],
+   "to": [
+    13400,
+    4600
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-e-back",
+   "level": "Level 2",
+   "from": [
+    7600,
+    8400
+   ],
+   "to": [
+    13400,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "2-e-bed",
+   "level": "Level 2",
+   "from": [
+    10500,
+    8400
+   ],
+   "to": [
+    10500,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-south",
+   "level": "Level 3",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    13400,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "3-east",
+   "level": "Level 3",
+   "from": [
+    13400,
+    0
+   ],
+   "to": [
+    13400,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "3-north",
+   "level": "Level 3",
+   "from": [
+    13400,
+    12200
+   ],
+   "to": [
+    0,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "3-west",
+   "level": "Level 3",
+   "from": [
+    0,
+    12200
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 200mm",
+   "values": {}
+  },
+  {
+   "id": "3-hall-w",
+   "level": "Level 3",
+   "from": [
+    5800,
+    0
+   ],
+   "to": [
+    5800,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "30 min"
+   }
+  },
+  {
+   "id": "3-hall-e",
+   "level": "Level 3",
+   "from": [
+    7600,
+    0
+   ],
+   "to": [
+    7600,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Interior - 138mm Partition (1-hr)",
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h"
+   }
+  },
+  {
+   "id": "3-landing",
+   "level": "Level 3",
+   "from": [
+    5800,
+    6000
+   ],
+   "to": [
+    7600,
+    6000
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-w-front",
+   "level": "Level 3",
+   "from": [
+    0,
+    4600
+   ],
+   "to": [
+    5800,
+    4600
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-w-back",
+   "level": "Level 3",
+   "from": [
+    0,
+    8400
+   ],
+   "to": [
+    5800,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-w-bed",
+   "level": "Level 3",
+   "from": [
+    2900,
+    8400
+   ],
+   "to": [
+    2900,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-e-front",
+   "level": "Level 3",
+   "from": [
+    7600,
+    4600
+   ],
+   "to": [
+    13400,
+    4600
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-e-back",
+   "level": "Level 3",
+   "from": [
+    7600,
+    8400
+   ],
+   "to": [
+    13400,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  },
+  {
+   "id": "3-e-bed",
+   "level": "Level 3",
+   "from": [
+    10500,
+    8400
+   ],
+   "to": [
+    10500,
+    12200
+   ],
+   "height_mm": 2700,
+   "type": "Generic - 150mm",
+   "values": {}
+  }
+ ],
+ "parameters": [
+  {
+   "name": "OB_MajorOccupancy",
+   "on": "Rooms",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_RoomUse",
+   "on": "Rooms",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SleepingRoom",
+   "on": "Rooms",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SuiteId",
+   "on": "Rooms",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "ad3db6b8-aac6-5eee-a741-92f1ff39ee13"
+  },
+  {
+   "name": "OB_ClearWidth",
+   "on": [
+    "Rooms",
+    "Doors"
+   ],
+   "type": "Length",
+   "binding": "instance",
+   "guid": "aa99be3b-df2e-557e-b0ad-21d1a942c34b"
+  },
+  {
+   "name": "OB_OccupantLoad",
+   "on": "Rooms",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep",
+   "defect": "wrong-type"
+  },
+  {
+   "name": "OB_ClearOpeningArea",
+   "on": "Windows",
+   "type": "Area",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ClearOpeningMinDimension",
+   "on": "Windows",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Interconnected",
+   "on": "FireAlarmDevices",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_FireCompartmentBoundary",
+   "on": "Walls",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_FireResistanceRating",
+   "on": "Walls",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_DwellingUnits",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_StoreysAboveGrade",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_BuildingArea",
+   "on": "ProjectInformation",
+   "type": "Area",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Sprinklered",
+   "on": "ProjectInformation",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "random",
+   "defect": "wrong-guid"
+  },
+  {
+   "name": "OB_ProvinceTerritory",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Municipality",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ApplicableCode",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  }
+ ],
+ "rooms": [
+  {
+   "name": "U001 Living",
+   "level": "Basement",
+   "x_mm": 2900,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U001"
+   }
+  },
+  {
+   "name": "U001 Kitchen",
+   "level": "Basement",
+   "x_mm": 2900,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U001"
+   }
+  },
+  {
+   "name": "U001 Bedroom 1",
+   "level": "Basement",
+   "x_mm": 1450,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U001"
+   }
+  },
+  {
+   "name": "U001 Bedroom 2",
+   "level": "Basement",
+   "x_mm": 4350,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U001"
+   }
+  },
+  {
+   "name": "U002 Living",
+   "level": "Basement",
+   "x_mm": 10500,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U002"
+   }
+  },
+  {
+   "name": "U002 Kitchen",
+   "level": "Basement",
+   "x_mm": 10500,
+   "y_mm": 6500,
+   "values": {
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U002"
+   }
+  },
+  {
+   "name": "U002 Bedroom 1",
+   "level": "Basement",
+   "x_mm": 9050,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U002"
+   }
+  },
+  {
+   "name": "U002 Bedroom 2",
+   "level": "Basement",
+   "x_mm": 11950,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U002"
+   }
+  },
+  {
+   "name": "Corridor 0",
+   "level": "Basement",
+   "x_mm": 6700,
+   "y_mm": 3000,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Public corridor",
+    "OB_SleepingRoom": 0,
+    "OB_ClearWidth": 1700
+   }
+  },
+  {
+   "name": "Exit stair 0",
+   "level": "Basement",
+   "x_mm": 6700,
+   "y_mm": 9100,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Exit stair",
+    "OB_SleepingRoom": 0
+   }
+  },
+  {
+   "name": "U101 Living",
+   "level": "Level 1",
+   "x_mm": 2900,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U101"
+   }
+  },
+  {
+   "name": "U101 Kitchen",
+   "level": "Level 1",
+   "x_mm": 2900,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U101"
+   }
+  },
+  {
+   "name": "U101 Bedroom 1",
+   "level": "Level 1",
+   "x_mm": 1450,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U101"
+   }
+  },
+  {
+   "name": "U101 Bedroom 2",
+   "level": "Level 1",
+   "x_mm": 4350,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Chambre",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U101"
+   }
+  },
+  {
+   "name": "U102 Living",
+   "level": "Level 1",
+   "x_mm": 10500,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U102"
+   }
+  },
+  {
+   "name": "U102 Kitchen",
+   "level": "Level 1",
+   "x_mm": 10500,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U102"
+   }
+  },
+  {
+   "name": "U102 Bedroom 1",
+   "level": "Level 1",
+   "x_mm": 9050,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U102"
+   }
+  },
+  {
+   "name": "U102 Bedroom 2",
+   "level": "Level 1",
+   "x_mm": 11950,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U102"
+   }
+  },
+  {
+   "name": "Corridor 1",
+   "level": "Level 1",
+   "x_mm": 6700,
+   "y_mm": 3000,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Public corridor",
+    "OB_SleepingRoom": 0,
+    "OB_ClearWidth": 1700
+   }
+  },
+  {
+   "name": "Exit stair 1",
+   "level": "Level 1",
+   "x_mm": 6700,
+   "y_mm": 9100,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Exit stair",
+    "OB_SleepingRoom": 0
+   }
+  },
+  {
+   "name": "U201 Living",
+   "level": "Level 2",
+   "x_mm": 2900,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U201"
+   }
+  },
+  {
+   "name": "U201 Kitchen",
+   "level": "Level 2",
+   "x_mm": 2900,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U201"
+   }
+  },
+  {
+   "name": "U201 Bedroom 1",
+   "level": "Level 2",
+   "x_mm": 1450,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U201"
+   }
+  },
+  {
+   "name": "U201 Bedroom 2",
+   "level": "Level 2",
+   "x_mm": 4350,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U201"
+   }
+  },
+  {
+   "name": "U202 Living",
+   "level": "Level 2",
+   "x_mm": 10500,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U202"
+   }
+  },
+  {
+   "name": "U202 Kitchen",
+   "level": "Level 2",
+   "x_mm": 10500,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U202"
+   }
+  },
+  {
+   "name": "U202 Bedroom 1",
+   "level": "Level 2",
+   "x_mm": 9050,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U202"
+   }
+  },
+  {
+   "name": "U202 Bedroom 2",
+   "level": "Level 2",
+   "x_mm": 11950,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U202"
+   }
+  },
+  {
+   "name": "Corridor 2",
+   "level": "Level 2",
+   "x_mm": 6700,
+   "y_mm": 3000,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Public corridor",
+    "OB_SleepingRoom": 0,
+    "OB_ClearWidth": 1700
+   }
+  },
+  {
+   "name": "Exit stair 2",
+   "level": "Level 2",
+   "x_mm": 6700,
+   "y_mm": 9100,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Exit stair",
+    "OB_SleepingRoom": 0
+   }
+  },
+  {
+   "name": "U301 Living",
+   "level": "Level 3",
+   "x_mm": 2900,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U301"
+   }
+  },
+  {
+   "name": "U301 Kitchen",
+   "level": "Level 3",
+   "x_mm": 2900,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U301"
+   }
+  },
+  {
+   "name": "U301 Bedroom 1",
+   "level": "Level 3",
+   "x_mm": 1450,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U301"
+   }
+  },
+  {
+   "name": "U301 Bedroom 2",
+   "level": "Level 3",
+   "x_mm": 4350,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U301"
+   }
+  },
+  {
+   "name": "U302 Living",
+   "level": "Level 3",
+   "x_mm": 10500,
+   "y_mm": 2300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U302"
+   }
+  },
+  {
+   "name": "U302 Kitchen",
+   "level": "Level 3",
+   "x_mm": 10500,
+   "y_mm": 6500,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Kitchen",
+    "OB_SleepingRoom": 0,
+    "OB_SuiteId": "U302"
+   }
+  },
+  {
+   "name": "U302 Bedroom 1",
+   "level": "Level 3",
+   "x_mm": 9050,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U302"
+   }
+  },
+  {
+   "name": "U302 Bedroom 2",
+   "level": "Level 3",
+   "x_mm": 11950,
+   "y_mm": 10300,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1,
+    "OB_SuiteId": "U302"
+   }
+  },
+  {
+   "name": "Corridor 3",
+   "level": "Level 3",
+   "x_mm": 6700,
+   "y_mm": 3000,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Public corridor",
+    "OB_SleepingRoom": 0,
+    "OB_ClearWidth": 1000
+   }
+  },
+  {
+   "name": "Exit stair 3",
+   "level": "Level 3",
+   "x_mm": 6700,
+   "y_mm": 9100,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Exit stair",
+    "OB_SleepingRoom": 0
+   }
+  }
+ ],
+ "windows": [
+  {
+   "in_room": "U001 Living",
+   "wall": "0-south",
+   "x_mm": 2900,
+   "sill_mm": 1300,
+   "type": "0915 x 1220",
+   "values": {}
+  },
+  {
+   "in_room": "U001 Bedroom 1",
+   "wall": "0-north",
+   "x_mm": 1450,
+   "sill_mm": 1300,
+   "type": "0406 x 1830",
+   "values": {
+    "OB_ClearOpeningArea": 0.3,
+    "OB_ClearOpeningMinDimension": 300
+   }
+  },
+  {
+   "in_room": "U001 Bedroom 2",
+   "wall": "0-north",
+   "x_mm": 4350,
+   "sill_mm": 1300,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U002 Living",
+   "wall": "0-south",
+   "x_mm": 10500,
+   "sill_mm": 1300,
+   "type": "0915 x 1220",
+   "values": {}
+  },
+  {
+   "in_room": "U002 Bedroom 1",
+   "wall": "0-north",
+   "x_mm": 9050,
+   "sill_mm": 1300,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U002 Bedroom 2",
+   "wall": "0-north",
+   "x_mm": 11950,
+   "sill_mm": 1300,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U101 Living",
+   "wall": "1-south",
+   "x_mm": 2900,
+   "sill_mm": 600,
+   "type": "0915 x 1830",
+   "values": {}
+  },
+  {
+   "in_room": "U101 Bedroom 1",
+   "wall": "1-north",
+   "x_mm": 1450,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U101 Bedroom 2",
+   "wall": "1-north",
+   "x_mm": 4350,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U102 Living",
+   "wall": "1-south",
+   "x_mm": 10500,
+   "sill_mm": 600,
+   "type": "0915 x 1830",
+   "values": {}
+  },
+  {
+   "in_room": "U102 Bedroom 1",
+   "wall": "1-north",
+   "x_mm": 9050,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U102 Bedroom 2",
+   "wall": "1-north",
+   "x_mm": 11950,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U201 Living",
+   "wall": "2-south",
+   "x_mm": 2900,
+   "sill_mm": 600,
+   "type": "0915 x 1830",
+   "values": {}
+  },
+  {
+   "in_room": "U201 Bedroom 1",
+   "wall": "2-north",
+   "x_mm": 1450,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U201 Bedroom 2",
+   "wall": "2-north",
+   "x_mm": 4350,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U202 Living",
+   "wall": "2-south",
+   "x_mm": 10500,
+   "sill_mm": 600,
+   "type": "0915 x 1830",
+   "values": {}
+  },
+  {
+   "in_room": "U202 Bedroom 1",
+   "wall": "2-north",
+   "x_mm": 9050,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U202 Bedroom 2",
+   "wall": "2-north",
+   "x_mm": 11950,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U301 Living",
+   "wall": "3-south",
+   "x_mm": 2900,
+   "sill_mm": 600,
+   "type": "0915 x 1830",
+   "values": {}
+  },
+  {
+   "in_room": "U301 Bedroom 1",
+   "wall": "3-north",
+   "x_mm": 1450,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U301 Bedroom 2",
+   "wall": "3-north",
+   "x_mm": 4350,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U302 Living",
+   "wall": "3-south",
+   "x_mm": 10500,
+   "sill_mm": 600,
+   "type": "0915 x 1830",
+   "values": {}
+  },
+  {
+   "in_room": "U302 Bedroom 1",
+   "wall": "3-north",
+   "x_mm": 9050,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "in_room": "U302 Bedroom 2",
+   "wall": "3-north",
+   "x_mm": 11950,
+   "sill_mm": 900,
+   "type": "0915 x 1220",
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  }
+ ],
+ "doors": [
+  {
+   "name": "U001 entry",
+   "wall": "0-hall-w",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "U002 entry",
+   "wall": "0-hall-e",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "U101 entry",
+   "wall": "1-hall-w",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "U102 entry",
+   "wall": "1-hall-e",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "U201 entry",
+   "wall": "2-hall-w",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "U202 entry",
+   "wall": "2-hall-e",
+   "y_mm": 2300,
+   "type": "0762 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 760
+   }
+  },
+  {
+   "name": "U301 entry",
+   "wall": "3-hall-w",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "U302 entry",
+   "wall": "3-hall-e",
+   "y_mm": 2300,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820
+   }
+  },
+  {
+   "name": "Main entrance",
+   "wall": "1-south",
+   "x_mm": 6700,
+   "type": "0915 x 2134mm",
+   "values": {
+    "OB_ClearWidth": 860
+   }
+  }
+ ],
+ "alarms": [
+  {
+   "name": "SA-U001-L",
+   "room": "U001 Living",
+   "level": "Basement",
+   "height_mm": 2350,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U001-B1",
+   "room": "U001 Bedroom 1",
+   "level": "Basement",
+   "height_mm": 2350,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U001-B2",
+   "room": "U001 Bedroom 2",
+   "level": "Basement",
+   "height_mm": 2350,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U002-L",
+   "room": "U002 Living",
+   "level": "Basement",
+   "height_mm": 2350,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U002-B1",
+   "room": "U002 Bedroom 1",
+   "level": "Basement",
+   "height_mm": 2350,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U002-B2",
+   "room": "U002 Bedroom 2",
+   "level": "Basement",
+   "height_mm": 2350,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U101-L",
+   "room": "U101 Living",
+   "level": "Level 1",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U101-B1",
+   "room": "U101 Bedroom 1",
+   "level": "Level 1",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U101-B2",
+   "room": "U101 Bedroom 2",
+   "level": "Level 1",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U102-L",
+   "room": "U102 Living",
+   "level": "Level 1",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U102-B1",
+   "room": "U102 Bedroom 1",
+   "level": "Level 1",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U102-B2",
+   "room": "U102 Bedroom 2",
+   "level": "Level 1",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U201-L",
+   "room": "U201 Living",
+   "level": "Level 2",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 0
+   }
+  },
+  {
+   "name": "SA-U201-B1",
+   "room": "U201 Bedroom 1",
+   "level": "Level 2",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U201-B2",
+   "room": "U201 Bedroom 2",
+   "level": "Level 2",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U202-L",
+   "room": "U202 Living",
+   "level": "Level 2",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U202-B1",
+   "room": "U202 Bedroom 1",
+   "level": "Level 2",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U202-B2",
+   "room": "U202 Bedroom 2",
+   "level": "Level 2",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U301-L",
+   "room": "U301 Living",
+   "level": "Level 3",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U301-B1",
+   "room": "U301 Bedroom 1",
+   "level": "Level 3",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U301-B2",
+   "room": "U301 Bedroom 2",
+   "level": "Level 3",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U302-L",
+   "room": "U302 Living",
+   "level": "Level 3",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-U302-B1",
+   "room": "U302 Bedroom 1",
+   "level": "Level 3",
+   "height_mm": 2550,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  }
+ ],
+ "stairs": [
+  {
+   "name": "ST-1",
+   "base_level": "Level 1",
+   "top_level": "Level 2",
+   "start": [
+    6300,
+    6400
+   ],
+   "direction": "y",
+   "width_mm": 1100,
+   "risers": 15,
+   "tread_mm": 255,
+   "values": {}
+  },
+  {
+   "name": "ST-2",
+   "base_level": "Level 2",
+   "top_level": "Level 3",
+   "start": [
+    6300,
+    6400
+   ],
+   "direction": "y",
+   "width_mm": 1100,
+   "risers": 15,
+   "tread_mm": 255,
+   "values": {}
+  }
+ ],
+ "project": {
+  "name": "Walk-up, Montréal (test)",
+  "number": "TB-MTL-2",
+  "values": {
+   "OB_DwellingUnits": 8,
+   "OB_StoreysAboveGrade": 3,
+   "OB_BuildingArea": 163,
+   "OB_Sprinklered": 0,
+   "OB_ProvinceTerritory": "QC",
+   "OB_Municipality": "Montréal",
+   "OB_ApplicableCode": "Code de construction du Québec, chapitre I (CNB 2015 modifié)"
+  }
+ },
+ "expected": {
+  "quality": [
+   {
+    "param": "OB_OccupantLoad",
+    "kind": "wrong-type"
+   },
+   {
+    "param": "OB_Sprinklered",
+    "kind": "wrong-guid"
+   },
+   {
+    "param": "OB_RoomUse",
+    "kind": "not-allowed",
+    "value": "Chambre"
+   },
+   {
+    "param": "OB_RoomUse",
+    "kind": "not-allowed",
+    "value": "Public corridor"
+   },
+   {
+    "param": "OB_MajorOccupancy",
+    "kind": "empty",
+    "room": "U002 Kitchen",
+    "routes": [
+     "native"
+    ]
+   }
+  ],
+  "code": [
+   {
+    "check": "public corridor width",
+    "rule": "corridor-width",
+    "where_has": "Corridor 3",
+    "result": "fail",
+    "why": "Seeded: closet in the landing, 1000 mm clear, under 1100 mm"
+   },
+   {
+    "check": "public corridor width",
+    "rule": "corridor-width",
+    "where_has": "Corridor 1",
+    "result": "pass",
+    "why": "1700 mm"
+   },
+   {
+    "check": "suite entry door width",
+    "rule": "door-width",
+    "where_has": "U202 Living",
+    "result": "fail",
+    "why": "Seeded: 760 mm clear, under 800 mm",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "suite entry door width",
+    "rule": "door-width",
+    "where_has": "U201 Living",
+    "result": "pass",
+    "why": "820 mm clear",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "suite fire separation",
+    "rule": "separate-residential-suites",
+    "where_has": "(Level 3)",
+    "result": "fail",
+    "why": "Seeded: level 3 hall wall marked 30 min",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "suite fire separation",
+    "rule": "separate-residential-suites",
+    "where_has": "(Level 1)",
+    "result": "pass",
+    "why": "1 h",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "bedroom window opening",
+    "rule": "bedroom-escape-size",
+    "where": "U001 Bedroom 1",
+    "result": "fail",
+    "why": "Seeded basement hopper, 0.30 m2 and 300 mm",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "bedroom window opening",
+    "rule": "bedroom-escape-size",
+    "where": "U002 Bedroom 1",
+    "result": "pass",
+    "why": "0.45 m2 and 450 mm",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "smoke alarms",
+    "rule": "smoke-alarms-bedrooms",
+    "result": "fail",
+    "why": "Seeded: none in U302 Bedroom 2",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "smoke alarms interconnected",
+    "rule": "smoke-alarms-linked",
+    "result": "fail",
+    "why": "Seeded: SA-U201-L not interconnected",
+    "routes": [
+     "ifc"
+    ]
+   }
+  ],
+  "probes": [
+   {
+    "check": "Quebec edition",
+    "why": "Same as the triplex: the model says Quebec code, the rules are NBC 2020."
+   },
+   {
+    "check": "basement bedroom sill",
+    "why": "Basement windows have 1300 mm sills. No OB parameter carries sill height above the floor yet, so 9.9.10.1 cannot be fully checked."
+   }
+  ],
+  "cannot_see": [
+   {
+    "check": "stairs and smoke alarms on the native route",
+    "why": "Revit 2020's VIM export leaves out stairs and family instances (see house.json)."
+   }
+  ],
+  "routes": {
+   "native": "Revit's own VIM export (mtl_walkup.vim).",
+   "ifc": "IFC export with space boundaries, ifc2vim, then vim_room_links.js (mtl_walkup-ifc-rooms.vim)."
+  }
+ }
+}
