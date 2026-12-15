@@ -7,7 +7,7 @@
     catName: ['Categories', 'name'],
     elCat: ['Elements', 'categoryIndex'], elName: ['Elements', 'name'], elId: ['Elements', 'id'], elLevel: ['Elements', 'levelIndex'], elRoom: ['Elements', 'roomIndex'], elUid: ['Elements', 'uniqueId'],
     lvEl: ['Levels', 'elementIndex'], lvElev: ['Levels', 'elevation'], roomEl: ['Rooms', 'elementIndex'],
-    fiEl: ['FamilyInstances', 'elementIndex'], fiType: ['FamilyInstances', 'familyTypeIndex'], ftEl: ['FamilyTypes', 'elementIndex'],
+    fiEl: ['FamilyInstances', 'elementIndex'], fiType: ['FamilyInstances', 'familyTypeIndex'], fiFrom: ['FamilyInstances', 'fromRoomIndex'], fiTo: ['FamilyInstances', 'toRoomIndex'], ftEl: ['FamilyTypes', 'elementIndex'],
     pEl: ['Parameters', 'elementIndex'], pVal: ['Parameters', 'value'], pDesc: ['Parameters', 'parameterDescriptorIndex'],
     dName: ['ParameterDescriptors', 'name'], dType: ['ParameterDescriptors', 'parameterType'],
     dGuid: ['ParameterDescriptors', 'guid'], dShared: ['ParameterDescriptors', 'isShared'], dInst: ['ParameterDescriptors', 'isInstance'], dStorage: ['ParameterDescriptors', 'storageType'],

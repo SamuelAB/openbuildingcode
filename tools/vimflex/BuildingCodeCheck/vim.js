@@ -17,7 +17,7 @@
   // has the model open (the VIM Flex workflow, which queries it in SQL) can pass the same columns to build().
   const COLUMNS = [['catName', 'category', 'Name'], ['elCat', 'element', 'CategoryIndex'], ['elName', 'element', 'Name'], ['elId', 'element', 'Id'], ['elLevel', 'element', 'LevelIndex'], ['elRoom', 'element', 'RoomIndex'], ['elUid', 'element', 'UniqueId'],
     ['lvEl', 'level', 'ElementIndex'], ['lvElev', 'level', 'Elevation'], ['roomEl', 'room', 'ElementIndex'],
-    ['fiEl', 'familyInstance', 'ElementIndex'], ['fiType', 'familyInstance', 'FamilyTypeIndex'], ['ftEl', 'familyType', 'ElementIndex'],
+    ['fiEl', 'familyInstance', 'ElementIndex'], ['fiType', 'familyInstance', 'FamilyTypeIndex'], ['fiFrom', 'familyInstance', 'FromRoomIndex'], ['fiTo', 'familyInstance', 'ToRoomIndex'], ['ftEl', 'familyType', 'ElementIndex'],
     ['pEl', 'parameter', 'ElementIndex'], ['pVal', 'parameter', 'Value'], ['pDesc', 'parameter', 'ParameterDescriptorIndex'], ['dName', 'parameterDescriptor', 'Name'], ['dType', 'parameterDescriptor', 'ParameterType'],
     ['dGuid', 'parameterDescriptor', 'Guid'], ['dShared', 'parameterDescriptor', 'IsShared'], ['dInst', 'parameterDescriptor', 'IsInstance'], ['dStorage', 'parameterDescriptor', 'StorageType'],
     ['sysEl', 'system', 'ElementIndex'], ['esSys', 'elementInSystem', 'SystemIndex'], ['esEl', 'elementInSystem', 'ElementIndex']];
@@ -38,7 +38,7 @@
   // cols: one array per entry of COLUMNS, indexed as in the VIM tables (element index, level index...). Missing columns count as empty.
   function build(cols, fileName, opts = {}) {
     const t0 = Date.now();
-    const { catName, elCat, elName, elId, elLevel, elRoom, elUid, lvEl, lvElev, roomEl, fiEl, fiType, ftEl, pEl, pVal, pDesc, dName, dType, sysEl, esSys, esEl } = Object.fromEntries(COLUMNS.map(([k]) => [k, cols[k] || []]));
+    const { catName, elCat, elName, elId, elLevel, elRoom, elUid, lvEl, lvElev, roomEl, fiEl, fiType, fiFrom, fiTo, ftEl, pEl, pVal, pDesc, dName, dType, sysEl, esSys, esEl } = Object.fromEntries(COLUMNS.map(([k]) => [k, cols[k] || []]));
     const n = elCat.length;
     const cat = i => catName[elCat[i]] || '';
     const name = i => elName[i] || '';
@@ -53,7 +53,12 @@
       m[dName[pDesc[i]]] = { raw: k >= 0 ? v.slice(0, k) : v, shown: k >= 0 ? v.slice(k + 1) : v, type: dType[pDesc[i]] || '' };
     }
     const typeEl = new Map(); for (let i = 0; i < fiEl.length; i++) if (fiType[i] >= 0) typeEl.set(fiEl[i], ftEl[fiType[i]]);
+    // a window or door's From/To room (Revit fills these on family instances even where the element's own RoomIndex is empty)
+    const sideRooms = new Map(); for (let i = 0; i < fiEl.length; i++) { const r = [fiFrom[i], fiTo[i]].filter(x => x !== null && x !== undefined && x >= 0); if (r.length) sideRooms.set(fiEl[i], r); }
+    const inRoom = (e, ri) => elRoom[e] === ri || (sideRooms.get(e) || []).includes(ri);
     const P = (e, nm) => (params.get(e) || {})[nm] || (typeEl.has(e) ? (params.get(typeEl.get(e)) || {})[nm] : undefined);
+    // IFC-sourced VIMs name categories by IFC class (IfcWindow); Revit's IFC export keeps the Revit category as a "Category" parameter.
+    const rcat = i => { const c = cat(i); if (!/^Ifc/.test(c)) return c; const p = P(i, 'Category'); return p && p.raw ? String(p.shown || p.raw) : c; };
     const num = p => { if (!p) return undefined; const x = parseFloat(p.raw); return isFinite(x) ? x : undefined; };
     const len = (e, nm) => { const p = P(e, nm); const x = num(p); return x === undefined ? undefined : /length|distance/i.test(p.type) || !p.type ? r1(x * FT) : x; };
     // OpenBEP names come first; the older fact-named parameters still work. A Revit Length or Area parameter is stored in
@@ -138,7 +143,7 @@
       if (sleep !== undefined || use) return { bedroom: sleep ?? /^bedroom$/i.test(use), hall: !sleep && /^(hallway|corridor)$/i.test(use), how: 'OpenBEP' };
       return { bedroom: BED.test(lbl), hall: !BED.test(lbl) && HALL.test(lbl), how: 'name' };
     };
-    const rooms = roomEl.map((e, ri) => ({ ri, e, label: name(e), level: elLevel[e] })).filter(r => r.e >= 0).map(r => ({ ...r, ...roomKind(r.e) }));
+    const rooms = roomEl.map((e, ri) => ({ ri, e, label: (/^IfcSpace$/.test(cat(e)) && P(e, 'Name') && P(e, 'Name').raw) ? String(P(e, 'Name').raw) : name(e), level: elLevel[e] })).filter(r => r.e >= 0).map(r => ({ ...r, ...roomKind(r.e) }));
     const byName = rooms.filter(r => r.how === 'name').length;
     if (byName) warnings.push(`${byName} of ${rooms.length} rooms have no OB_RoomUse or OB_SleepingRoom, so bedrooms and hallways in them were guessed from the room name.`);
 
@@ -146,7 +151,7 @@
     const SMOKE = /smoke|fum[ée]e|d[ée]tecteur/i;
     const alarmCats = /fire alarm|security|electrical fixture|communication|generic|specialty|data device|nurse/i;
     const alarms = [];
-    for (let i = 0; i < n; i++) if (alarmCats.test(cat(i)) && (SMOKE.test(name(i)) || SMOKE.test(typeName(i))) && typeEl.has(i)) alarms.push({ i, room: elRoom[i], level: levelOf(i), name: name(i) });
+    for (let i = 0; i < n; i++) if (alarmCats.test(rcat(i)) && (SMOKE.test(name(i)) || SMOKE.test(typeName(i))) && typeEl.has(i)) alarms.push({ i, room: elRoom[i], level: levelOf(i), name: name(i) });
     const sysOf = new Map(); for (let k = 0; k < esEl.length; k++) { if (!sysOf.has(esEl[k])) sysOf.set(esEl[k], new Set()); sysOf.get(esEl[k]).add(esSys[k]); }
 
     const elements = [];
@@ -185,13 +190,13 @@
     if (!rooms.length) warnings.push('The model has no rooms, so bedrooms and hallways could not be found. Place Revit rooms (with names such as Bedroom) before exporting.');
 
     // bedrooms
-    const windows = []; for (let i = 0; i < n; i++) if (/^windows$/i.test(cat(i)) && typeEl.has(i)) windows.push(i);
+    const windows = []; for (let i = 0; i < n; i++) if (/^windows$/i.test(rcat(i)) && typeEl.has(i)) windows.push(i);
     for (const b of rooms.filter(r => r.bedroom)) {
       const id = gid(b.e), f = { bedroom: true, drop: 0 };
       note(id, 'drop', 'assumed', 'A room floor has no drop beside it');
       const al = alarms.filter(a => a.room === b.ri); f.alarm_in_room = al.length > 0;
       note(id, 'alarm_in_room', 'derived', al.length ? `${al[0].name} is in this room` : 'No smoke alarm found in this room');
-      const ws = windows.filter(w => elRoom[w] === b.ri);
+      const ws = windows.filter(w => inRoom(w, b.ri));
       const w = ws.map(i => ({ i, area: obc(i, 'window_opening_area'), side: obc(i, 'window_opening_min_side'), well: obc(i, 'window_well_clearance') })).sort((a, c) => (c.area || 0) - (a.area || 0))[0];
       if (w) {
         if (w.area !== undefined) { f.window_opening_area = w.area; note(id, 'window_opening_area', 'obc', via('window_opening_area')); }
@@ -207,8 +212,8 @@
     // stairs, and the railings Revit hosts on them (listed right after the stair in the model)
     const stairIdx = [], rails = [];
     for (let i = 0; i < n; i++) {
-      if (/^stairs$/i.test(cat(i)) && P(i, 'Actual Number of Risers')) stairIdx.push(i);
-      else if (/^railings$/i.test(cat(i)) && typeEl.has(i)) {
+      if (/^stairs$/i.test(rcat(i)) && P(i, 'Actual Number of Risers')) stairIdx.push(i);
+      else if (/^railings$/i.test(rcat(i)) && typeEl.has(i)) {
         const nm = name(i) + ' ' + typeName(i);
         rails.push({ i, kind: /guard|balcon|balust|garde/i.test(nm) ? 'guard' : /hand|main courante/i.test(nm) ? 'handrail' : 'guard', h: obc(i, 'guard_height') ?? len(i, 'Railing Height') ?? len(i, 'Height'), gap: obc(i, 'guard_gap'), drop: obc(i, 'drop'), hosted: elLevel[i] < 0, used: false });
       }
@@ -251,7 +256,7 @@
       const dr = [obc(i, 'drop'), ...gs.map(r => r.drop)].filter(v => v != null);
       if (dr.length) set('drop', Math.max(...dr), 'obc', 'Parameter drop');
       else if (gs.length && f.flight_height) set('drop', f.flight_height, 'derived', 'The stair has a guard, so its open side is taken to drop the full height of the stair');
-      const sub = []; for (let k = i + 1; k < next; k++) if (/stair|railing|landing|support|run/i.test(cat(k))) sub.push(k);
+      const sub = []; for (let k = i + 1; k < next; k++) if (/stair|railing|landing|support|run/i.test(rcat(k))) sub.push(k);
       add('stair', id, name(i) || 'Stair', f, [i, ...sub]);
     }
     for (const r of rails.filter(r => !r.used && r.kind === 'guard')) {

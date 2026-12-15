@@ -3,43 +3,213 @@
   "about": "Smallest test building: three rooms and one window, with one OpenBEP setup or value defect of each kind the quality check knows, and two code problems. Built in Revit 2020 by build.py; the expected results below are the answer key.",
   "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
   "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/calibrate.rvt",
-  "walls": { "width_mm": 9000, "depth_mm": 4000, "height_mm": 2700, "partitions_x_mm": [3500, 6500] },
+  "walls": {
+    "width_mm": 9000,
+    "depth_mm": 4000,
+    "height_mm": 2700,
+    "partitions_x_mm": [
+      3500,
+      6500
+    ]
+  },
   "parameters": [
-    { "name": "OB_MajorOccupancy", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_RoomUse", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_SleepingRoom", "on": "Rooms", "type": "YesNo", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_SpaceClassification", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_Sprinklered", "on": "Rooms", "type": "YesNo", "binding": "instance", "guid": "random", "defect": "wrong-guid" },
-    { "name": "OB_OccupantLoad", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep", "defect": "wrong-type" },
-    { "name": "OB_Interconected", "on": "Rooms", "type": "YesNo", "binding": "instance", "guid": "random", "defect": "near-miss", "of": "OB_Interconnected" },
-    { "name": "OB_ClearOpeningArea", "on": "Windows", "type": "Area", "binding": "instance", "guid": "openbep", "defect": "instance-type" }
+    {
+      "name": "OB_MajorOccupancy",
+      "on": "Rooms",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_RoomUse",
+      "on": "Rooms",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_SleepingRoom",
+      "on": "Rooms",
+      "type": "YesNo",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_SpaceClassification",
+      "on": "Rooms",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_Sprinklered",
+      "on": "Rooms",
+      "type": "YesNo",
+      "binding": "instance",
+      "guid": "random",
+      "defect": "wrong-guid"
+    },
+    {
+      "name": "OB_OccupantLoad",
+      "on": "Rooms",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep",
+      "defect": "wrong-type"
+    },
+    {
+      "name": "OB_Interconected",
+      "on": "Rooms",
+      "type": "YesNo",
+      "binding": "instance",
+      "guid": "random",
+      "defect": "near-miss",
+      "of": "OB_Interconnected"
+    },
+    {
+      "name": "OB_ClearOpeningArea",
+      "on": "Windows",
+      "type": "Area",
+      "binding": "instance",
+      "guid": "openbep",
+      "defect": "instance-type"
+    }
   ],
   "rooms": [
-    { "name": "Bedroom", "x_mm": 1750, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_RoomUse": "Bedroom", "OB_SleepingRoom": 1, "OB_SpaceClassification": "13-55 11 11", "OB_OccupantLoad": "2" } },
-    { "name": "Den", "x_mm": 5000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "Residential", "OB_RoomUse": "TBD", "OB_SleepingRoom": 1, "OB_SpaceClassification": "Den" } },
-    { "name": "Hall", "x_mm": 7750, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C" } }
+    {
+      "name": "Bedroom",
+      "x_mm": 1750,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_RoomUse": "Bedroom",
+        "OB_SleepingRoom": 1,
+        "OB_SpaceClassification": "13-55 11 11",
+        "OB_OccupantLoad": "2"
+      }
+    },
+    {
+      "name": "Den",
+      "x_mm": 5000,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "Residential",
+        "OB_RoomUse": "TBD",
+        "OB_SleepingRoom": 1,
+        "OB_SpaceClassification": "Den"
+      }
+    },
+    {
+      "name": "Hall",
+      "x_mm": 7750,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C"
+      }
+    }
   ],
   "windows": [
-    { "in_room": "Bedroom", "wall": "south", "x_mm": 1750, "sill_mm": 900, "values": { "OB_ClearOpeningArea": 0.25 } }
+    {
+      "in_room": "Bedroom",
+      "wall": "south",
+      "x_mm": 1750,
+      "sill_mm": 900,
+      "values": {
+        "OB_ClearOpeningArea": 0.25
+      }
+    }
   ],
   "expected": {
     "quality": [
-      { "param": "OB_Sprinklered", "kind": "wrong-guid" },
-      { "param": "OB_OccupantLoad", "kind": "wrong-type" },
-      { "param": "OB_Interconnected", "kind": "near-miss" },
-      { "param": "OB_ClearOpeningArea", "kind": "instance-type" },
-      { "param": "OB_MajorOccupancy", "kind": "not-allowed", "value": "Residential" },
-      { "param": "OB_RoomUse", "kind": "placeholder", "value": "TBD" },
-      { "param": "OB_RoomUse", "kind": "empty", "room": "Hall" },
-      { "param": "OB_SpaceClassification", "kind": "bad-pattern", "value": "Den" }
+      {
+        "param": "OB_Sprinklered",
+        "kind": "wrong-guid",
+        "routes": [
+          "native"
+        ]
+      },
+      {
+        "param": "OB_OccupantLoad",
+        "kind": "wrong-type",
+        "routes": [
+          "native"
+        ]
+      },
+      {
+        "param": "OB_Interconnected",
+        "kind": "near-miss",
+        "routes": [
+          "native"
+        ]
+      },
+      {
+        "param": "OB_MajorOccupancy",
+        "kind": "not-allowed",
+        "value": "Residential"
+      },
+      {
+        "param": "OB_RoomUse",
+        "kind": "placeholder",
+        "value": "TBD"
+      },
+      {
+        "param": "OB_RoomUse",
+        "kind": "empty",
+        "room": "Hall",
+        "routes": [
+          "native"
+        ]
+      },
+      {
+        "param": "OB_SpaceClassification",
+        "kind": "bad-pattern",
+        "value": "Den"
+      }
     ],
     "not_built": [
-      { "kind": "not-shared", "why": "The Revit 2020 API can only add project parameters from a shared-parameter file. A not-shared OB_ parameter needs a family parameter or manual setup; the bungalow will carry one." }
+      {
+        "kind": "not-shared",
+        "why": "The Revit 2020 API can only add project parameters from a shared-parameter file. A not-shared OB_ parameter needs a family parameter or manual setup; the bungalow will carry one."
+      }
     ],
     "code": [
-      { "check": "bedroom window opening", "result": "fail", "where": "Bedroom", "why": "OB_ClearOpeningArea 0.25 m2 is under 0.35 m2" },
-      { "check": "bedroom window opening", "result": "missing-info", "where": "Den", "why": "OB_SleepingRoom is Yes and the Den has no window" },
-      { "check": "smoke alarms", "result": "fail or missing-info", "why": "no smoke alarm in the dwelling" }
-    ]
+      {
+        "check": "bedroom window opening",
+        "result": "fail",
+        "where": "Bedroom",
+        "why": "OB_ClearOpeningArea 0.25 m2 is under 0.35 m2",
+        "rule": "bedroom-escape-size",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "bedroom window opening",
+        "result": "missing-info",
+        "where": "Den",
+        "why": "OB_SleepingRoom is Yes and the Den has no window",
+        "rule": "bedroom-escape-size",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "smoke alarms",
+        "result": "fail or missing-info",
+        "why": "no smoke alarm in the dwelling",
+        "rule": "smoke-alarms-bedrooms"
+      }
+    ],
+    "cannot_see": [
+      {
+        "param": "OB_ClearOpeningArea",
+        "kind": "instance-type",
+        "why": "Neither route shows it: the native Revit 2020 VIM export without geometry leaves out family instances, and the IFC export writes the value on the window without saying whether it was a type or instance parameter."
+      }
+    ],
+    "routes": {
+      "native": "Revit's own VIM export (calibrate.vim). Keeps parameter GUIDs and data types, so setup defects show; has no family instances, so windows are not seen.",
+      "ifc": "Revit IFC export with space boundaries, then the VIM IFC converter, then tools/ifc/vim_room_links.js (calibrate-ifc-rooms.vim). Sees windows and which room they serve; drops GUIDs, data types and empty values."
+    }
   }
 }

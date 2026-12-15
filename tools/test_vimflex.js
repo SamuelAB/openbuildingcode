@@ -62,8 +62,8 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   // 2c. parameter quality on the sample house: built from IFC, so no GUIDs and one data type
   const qy = flex.quality;
   ok(qy && Array.isArray(qy.params) && qy.summary.found > 0, 'the quality check finds OpenBEP parameters in the sample house');
-  ok(qy.limits.length === 2, 'and says it cannot check sharing or data types in this file: ' + qy.limits.join(' | '));
-  ok(!qy.params.some(p => p.problems.some(x => ['not-shared', 'wrong-guid', 'wrong-type'].includes(x.kind))), 'so it flags no sharing or type problems');
+  ok(qy.limits.length >= 2 && /GUID/.test(qy.limits.join()) && /data type/.test(qy.limits.join()), 'and says it cannot check sharing or data types in this file: ' + qy.limits.join(' | '));
+  ok(!qy.params.some(p => p.problems.some(x => ['not-shared', 'wrong-guid', 'wrong-type', 'instance-type'].includes(x.kind))), 'so it flags no sharing or type problems');
   ok(D.reference && D.reference.OB_Headroom && D.referenceVersion, 'the OpenBEP reference is built into data.js');
 
   // 3. presence

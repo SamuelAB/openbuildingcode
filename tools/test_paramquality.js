@@ -69,8 +69,14 @@ ok(q.summary.setup === 6 && q.summary.values === 6, 'summary ' + JSON.stringify(
 // A file with no GUIDs and one data type (like the IFC-built sample house): say so, do not flag sharing or types.
 const flat = { dName: ['OB_Headroom', 'OB_MajorOccupancy'], dType: ['Text', 'Text'], dGuid: ['', ''], dShared: ['false', 'false'], dInst: ['true', 'true'], dStorage: ['', ''], pEl: [1], pVal: ['2100|2100'], pDesc: [0] };
 const qf = quality(flat, ref);
-ok(qf.limits.length === 2, 'two limits for a flat file');
-ok(!qf.params.some(p => p.problems.some(x => /shared|guid|type/.test(x.kind) && x.kind !== 'instance-type')), 'no sharing/type findings in a flat file');
+ok(qf.limits.length === 3, 'three limits for a flat file: ' + qf.limits.join(' | '));
+ok(!qf.params.some(p => p.problems.some(x => /shared|guid|type/.test(x.kind))), 'no sharing, type or instance-type findings in a flat file');
+
+// An IFC conversion through VIM's converter: types mostly blank, storage all 0, everything marked "type".
+const ifc = { dName: ['OB_Headroom', 'OB_MajorOccupancy', 'OB_SleepingRoom', 'Area', 'Name'], dType: ['', '', '', 'Double', 'String'], dGuid: ['', '', '', '', ''], dShared: ['false', 'false', 'false', 'false', 'false'], dInst: ['false', 'false', 'false', 'false', 'false'], dStorage: [0, 0, 0, 0, 0], pEl: [1], pVal: ['2100|2100'], pDesc: [0] };
+const qi = quality(ifc, ref);
+ok(qi.limits.length === 3 && /no data type/.test(qi.limits.join()), 'IFC file: three limits, types mostly blank: ' + qi.limits.join(' | '));
+ok(!qi.params.some(p => p.problems.some(x => /shared|guid|type/.test(x.kind))), 'IFC file: no storage-type or instance-type findings');
 
 // helpers
 ok(norm('OB_Head_room') === 'headroom' && norm('Obstruction') === 'obstruction', 'norm strips only an OB_ prefix');

@@ -27,7 +27,7 @@
     VOLUME: { re: /volume/i, storage: [2] },
     YESNO: { re: /yes|bool/i, storage: [1] },
     INTEGER: { re: /integer/i, storage: [1] },
-    NUMBER: { re: /number|double/i, storage: [2] }
+    NUMBER: { re: /number|double|currency/i, storage: [2] }
   };
   const SHOWN = { 'not-shared': 'Not a shared parameter', 'wrong-guid': 'Shared, but not OpenBEP\'s GUID', renamed: 'OpenBEP\'s GUID under another name', 'near-miss': 'Name close to an OpenBEP name', 'wrong-type': 'Wrong data type', 'instance-type': 'Instance or type differs from OpenBEP', empty: 'Empty', placeholder: 'Placeholder value', 'not-allowed': 'Not one of OpenBEP\'s values', 'bad-pattern': 'Does not match OpenBEP\'s format', 'out-of-range': 'Outside OpenBEP\'s range' };
   const norm = s => String(s || '').toLowerCase().replace(/^ob[_ .-]/, '').replace(/[^a-z0-9]/g, '');
@@ -70,11 +70,18 @@
     // where every parameter has the same data type has lost the types: say so rather than flag every parameter.
     const okGuid = g => { g = guidOf(g); return !!g && !/^-/.test(g) && !/^0{8}-/.test(g); };
     const sharingKnown = dGuid.some(okGuid);
-    const types = new Set(dType.filter(Boolean).map(String));
-    const typesKnown = types.size > 1;
+    // An IFC conversion leaves most data types blank, every storage type 0 and every parameter marked "type": a column
+    // that is mostly blank or all one value says nothing, so its checks are skipped and the limit is reported.
+    const typed = dType.filter(v => v !== undefined && v !== null && v !== '' && v !== -1).map(String);
+    const types = new Set(typed);
+    const typesKnown = types.size > 1 && typed.length * 2 >= dName.filter(Boolean).length;
+    const distinct = a => new Set(a.filter(v => v !== undefined && v !== '').map(String)).size;
+    const storageKnown = sharingKnown || distinct(dStorage) > 1;
+    const instKnown = sharingKnown || distinct(dInst) > 1;
     const limits = [];
     if (!sharingKnown) limits.push('This file has no parameter GUIDs, so shared, not-shared and wrong-GUID cannot be checked.');
-    if (!typesKnown) limits.push('Every parameter in this file has the same data type' + (types.size ? ' (' + [...types][0] + ')' : '') + ', so data types cannot be checked.');
+    if (!typesKnown) limits.push(types.size > 1 ? 'Most parameters in this file have no data type, so data types cannot be checked.' : 'Every parameter in this file has the same data type' + (types.size ? ' (' + [...types][0] + ')' : '') + ', so data types cannot be checked.');
+    if (!instKnown && distinct(dInst) === 1 && dName.filter(Boolean).length > 1) limits.push('Every parameter in this file is marked the same way (instance or type), so instance-or-type cannot be checked.');
     for (let d = 0; d < dName.length; d++) {
       const nm = dName[d]; if (!nm) continue;
       const g = guidOf(dGuid[d]), hasGuid = okGuid(dGuid[d]);
@@ -96,9 +103,9 @@
         else if (hasGuid && g !== r.guid) add(e, 'wrong-guid', `${n} has GUID ${g}; OpenBEP's is ${r.guid}. It came from another shared-parameter file.`, undefined, g);
       }
       const t = TYPE[r.type], vt = String(dType[d] || '');
-      if (t && typesKnown && (vt ? !t.re.test(vt) : dStorage[d] !== undefined && dStorage[d] !== '' && !t.storage.includes(Number(dStorage[d]))))
+      if (t && typesKnown && (vt ? !t.re.test(vt) : storageKnown && dStorage[d] !== undefined && dStorage[d] !== '' && !t.storage.includes(Number(dStorage[d]))))
         add(e, 'wrong-type', `${n} is ${vt || 'storage type ' + dStorage[d]} in this model; OpenBEP defines it as ${r.type}${r.unit ? ' (' + r.unit + ')' : ''}.`, undefined, vt || String(dStorage[d]));
-      if (r.instance && dInst[d] !== undefined && dInst[d] !== '' && (yes(dInst[d]) ? 'instance' : 'type') !== r.instance)
+      if (r.shared && r.instance && instKnown && dInst[d] !== undefined && dInst[d] !== '' && (yes(dInst[d]) ? 'instance' : 'type') !== r.instance)
         add(e, 'instance-type', `${n} is a ${yes(dInst[d]) ? 'instance' : 'type'} parameter here; OpenBEP binds it to ${r.instance === 'type' ? 'types' : 'instances'}.`);
     }
 
@@ -111,12 +118,12 @@
       const ph = (r.placeholders || []).find(p => p.toLowerCase() === shown.toLowerCase() || p.toLowerCase() === raw.toLowerCase());
       if (ph && !(ph === '0' && r.type === 'YESNO')) { add(e, 'placeholder', `${n} holds a placeholder`, el, shown || raw); continue; }
       if (r.allowed && r.allowed.length && !r.allowed.some(a => String(a).toLowerCase() === shown.toLowerCase() || String(a).toLowerCase() === raw.toLowerCase()))
-        add(e, 'not-allowed', `${n} must be one of: ${r.allowed.join(', ')}`, el, shown);
-      if (r.pattern) { let re; try { re = new RegExp(r.pattern); } catch (_) { re = null; } if (re && !re.test(shown) && !re.test(raw)) add(e, 'bad-pattern', `${n} must match ${r.pattern}`, el, shown); }
+        add(e, 'not-allowed', `${n} must be one of: ${r.allowed.join(', ')}`, el, shown || raw);
+      if (r.pattern) { let re; try { re = new RegExp(r.pattern); } catch (_) { re = null; } if (re && !re.test(shown) && !re.test(raw)) add(e, 'bad-pattern', `${n} must match ${r.pattern}`, el, shown || raw); }
       if (r.min != null || r.max != null) {
         const x = parseFloat(raw), y = isFinite(x) ? inUnit(x, r.type, r.unit) : undefined;
         if (y !== undefined && ((r.min != null && y < r.min - 1e-9) || (r.max != null && y > r.max + 1e-9)))
-          add(e, 'out-of-range', `${n} must be${r.min != null ? ' at least ' + r.min : ''}${r.min != null && r.max != null ? ' and' : ''}${r.max != null ? ' at most ' + r.max : ''}${r.unit ? ' ' + r.unit : ''}`, el, shown);
+          add(e, 'out-of-range', `${n} must be${r.min != null ? ' at least ' + r.min : ''}${r.min != null && r.max != null ? ' and' : ''}${r.max != null ? ' at most ' + r.max : ''}${r.unit ? ' ' + r.unit : ''}`, el, shown || raw);
       }
     }
 

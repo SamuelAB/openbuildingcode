@@ -4,6 +4,7 @@
 # and saves a copy. It never touches the document that is open in Revit.
 import os, uuid, tempfile
 from Autodesk.Revit.DB import *
+from System import Guid
 
 MM = 1.0 / 304.8
 def P(x, y, z=0.0): return XYZ(x * MM, y * MM, z * MM)
@@ -68,6 +69,6 @@ except Exception:
 out = SPEC['save_as']
 if not os.path.isdir(os.path.dirname(out)): os.makedirs(os.path.dirname(out))
 so = SaveAsOptions(); so.OverwriteExistingFile = True
+OUT = {'saved': out, 'parameters': made, 'rooms': list(rooms.keys()), 'window_family': sym.FamilyName + ' : ' + Element.Name.GetValue(sym)}
 d.SaveAs(out, so)
 d.Close(False)
-OUT = {'saved': out, 'parameters': made, 'rooms': list(rooms.keys()), 'window_family': sym.FamilyName + ' : ' + Element.Name.GetValue(sym)}
