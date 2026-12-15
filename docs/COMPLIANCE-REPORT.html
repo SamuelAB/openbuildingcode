@@ -20,6 +20,7 @@
   </div>
 </header>
 <main class="wrap doc"><h1>Automatic code checks: the open format</h1>
+<div data-art="tools"></div>
 <p>A building permit check should work like arithmetic: the same design, checked against the same rules, gives the same answer every time, and anyone can redo the math. This page describes two open tools that make that possible in Canada:</p>
 <ol>
 <li><strong>"What applies here"</strong>: for every province, territory and 1,541 cities and towns, a machine-readable file that says which code layers apply and whether our encoded rules are valid there as written.</li>
@@ -30,7 +31,7 @@
 <p>Toronto, Ottawa, Kingston, Surrey, Burlington and the BC Building Permit Hub all started automated pre-checks in 2025 and 2026. Each one encodes the same Ontario or BC rules privately, and each writes its results in its own format. None of them can be compared, audited or reused. The National Research Council's 2026 grant for compliance checkers asks for the same thing this format provides: deterministic results, traceable to the code, with "pass", "fail", "information not available" and "uncertain" outcomes.</p>
 <h2>How a check is decided</h2>
 <p>Every rule is checked against the facts of one part of the design (a stair, a guard, a bedroom window). The result is one of five statuses:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Status</th>
@@ -59,9 +60,9 @@
 <td>Part of the rule cannot yet be decided from facts.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The report then reaches one decision for the whole design:</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Decision</th>
@@ -86,7 +87,7 @@
 <td>Every applicable rule passed by arithmetic alone.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>A rule a computer cannot decide is a rule two inspectors can read differently.</strong> So every "not-automated" result is treated as a bug: either in the code's wording or in our encoding. As those bugs get fixed, "refer" turns into "approve" or "reject", and the human step disappears for that rule.</p>
 <h2>What the first rule set shows</h2>
 <p>The pilot rule set is the <a href="../code.html">Clear Code</a> rewrite of National Building Code 2020 Part 9 (houses and small buildings): which Part applies, occupant load, exits, corridors and doors, stairs, handrails, guards and bedroom escape windows. It has 45 rules covering 23 articles.</p>

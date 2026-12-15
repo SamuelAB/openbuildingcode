@@ -25,5 +25,6 @@
   };
   $('#std-k').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; k = b.dataset.k; $('#std-q').value = ''; $('#std-k').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
   $('#std-q').addEventListener('input', draw);
+  const q0 = new URLSearchParams(location.search).get('q'); if (q0) $('#std-q').value = q0;
   draw();
 })();

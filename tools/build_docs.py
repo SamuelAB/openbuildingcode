@@ -5,8 +5,8 @@ import pathlib, re, markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'docs/CLEAR-CODE.md', 'docs/COMPLIANCE-REPORT.md', 'CONTRIBUTING.md', 'tools/README.md']
 # Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
-ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'docs/CLEAR-CODE.md': 'roadmap', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
-ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. Bug categories', 'cats')]}
+ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/COMPLIANCE-REPORT.md': 'tools', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'docs/CLEAR-CODE.md': 'roadmap', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
+ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. The kinds of bugs', 'cats')]}
 CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,6 +39,8 @@ for rel in PAGES:
     text = src.read_text(encoding='utf-8')
     text = re.sub(r'\]\(([^)#]+)\.md(#[^)]*)?\)', lambda m: f']({m.group(1)}.html{m.group(2) or ""})', text)
     body = markdown.markdown(text, extensions=['tables', 'fenced_code'])
+    # every table sits in a scrolling frame so its header row stays frozen
+    body = body.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
     title = (re.search(r'^#\s+(.+)$', text, re.M) or [None, rel])[1]
     up = '../' * rel.count('/')
     if rel in ART:

@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+// Checks that every page follows the site rules: a menu with an icon on every item, a drawing,
+// and frozen headers on tables. Run: node tools/check_pages.js   (exit code 1 if anything is missing)
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const icons = new Set([...read('assets/icons.svg').matchAll(/id="(i-[a-z-]+)"/g)].map(m => m[1]));
+const art = read('assets/art.js');
+const hasArt = k => art.includes(`W.${k} =`) || art.includes(`S['${k}']`) || art.includes(`S.${k} =`) || new RegExp(`['"]?${k}['"]?\\s*:`).test(art);
+// pages whose drawing is built by their own script, and the element that holds it
+const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js' };
+const pages = [...fs.readdirSync(root).filter(f => f.endsWith('.html')), ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.html')).map(f => 'docs/' + f)];
+const menu = [...read('index.html').matchAll(/<a (?:class="cta" )?href="([^"]+)"[^>]*><svg class="ni"/g)].map(m => m[1]);
+const bad = [];
+for (const f of pages) {
+  const h = read(f), nav = (h.match(/<nav class="top-links"[\s\S]*?<\/nav>/) || [''])[0], up = f.includes('/') ? '../' : '';
+  if (!nav) { bad.push(`${f}: no top menu`); continue; }
+  const links = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  for (const [, href, inner] of links) {
+    const id = (inner.match(/icons\.svg#(i-[a-z-]+)/) || [])[1];
+    if (!id) bad.push(`${f}: menu item ${href} has no icon`);
+    else if (!icons.has(id)) bad.push(`${f}: menu icon ${id} is not in assets/icons.svg`);
+  }
+  for (const m of menu) if (!links.some(l => l[1] === up + m)) bad.push(`${f}: menu is missing ${m} (menus must match index.html)`);
+  const keys = [...h.matchAll(/data-art="([^"]+)"/g)].map(m => m[1]);
+  if (!keys.length && !(OWN[f] && h.includes(OWN[f]))) bad.push(`${f}: no drawing (add <div data-art="KEY"> and a drawing in assets/art.js)`);
+  for (const k of keys) if (!hasArt(k)) bad.push(`${f}: drawing "${k}" is not in assets/art.js`);
+  if (keys.length && !/assets\/art\.js/.test(h)) bad.push(`${f}: uses data-art but does not load assets/art.js`);
+}
+// every table, in a page or built by a script, must sit in a .table-wrap frame (that is what freezes its header)
+for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f)]) {
+  const h = read(f); let i = -1;
+  while ((i = h.indexOf('<table', i + 1)) >= 0) if (!/class="table-wrap[^"]*">\s*$/.test(h.slice(Math.max(0, i - 80), i))) bad.push(`${f}: a table is not inside <div class="table-wrap">, so its header will not stay frozen`);
+}
+if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
+console.log(`All ${pages.length} pages have a full menu with icons, a drawing and framed tables.`);
