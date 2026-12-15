@@ -75,6 +75,10 @@
      ]
     }
    ],
+   "applies_to": [
+    "building",
+    "home"
+   ],
    "require": [
     {
      "fact": "storeys",
@@ -101,6 +105,9 @@
    "title": "When Part 3 applies instead",
    "plain": "Everything else follows Part 3 (and the structural, environmental and mechanical Parts 4 to 6): assembly buildings such as schools, restaurants and theatres (Group A), hospitals, care homes and jails (Group B, Divisions 1 to 3), high-hazard industry (Group F, Division 1), post-disaster buildings, and any building over 3 storeys or over 600 m² in footprint. Clear Code does not cover Part 3 yet.",
    "when": [],
+   "applies_to": [
+    "building"
+   ],
    "require": [
     {
      "manual": "Part 3 is not rewritten yet."
@@ -782,9 +789,18 @@
      "is": "C"
     }
    ],
+   "applies_to": [
+    "home"
+   ],
    "require": [
     {
-     "manual": "Listed smoke alarms (CAN/ULC-S531) in each home."
+     "fact": "alarm_count",
+     "min": 1,
+     "unit": "alarms"
+    },
+    {
+     "fact": "alarms_listed",
+     "is": true
     }
    ],
    "source": {
@@ -797,23 +813,118 @@
   {
    "id": "smoke-alarms-placement",
    "group": "fire",
-   "title": "Smoke alarm placement",
-   "plain": "On each storey with bedrooms, put one alarm in each bedroom and one between the bedrooms and the rest of the storey. Every storey, including the basement, has at least one. All go on or near the ceiling.",
+   "title": "A smoke alarm on every storey",
+   "plain": "Every storey of a home, including the basement, has at least one smoke alarm.",
    "when": [
     {
      "fact": "group",
      "is": "C"
     }
    ],
+   "applies_to": [
+    "storey"
+   ],
    "require": [
     {
-     "manual": "See plain text."
+     "fact": "alarm_on_storey",
+     "is": true
     }
    ],
    "source": {
     "article": "9.10.19.3.",
     "sentences": [
-     "(1)",
+     "(1)(a)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-bedrooms",
+   "group": "fire",
+   "title": "A smoke alarm in every bedroom",
+   "plain": "Each bedroom has its own smoke alarm.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "applies_to": [
+    "bedroom"
+   ],
+   "require": [
+    {
+     "fact": "alarm_in_room",
+     "is": true
+    }
+   ],
+   "source": {
+    "article": "9.10.19.3.",
+    "sentences": [
+     "(1)(b)(i)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-hallway",
+   "group": "fire",
+   "title": "A smoke alarm between the bedrooms and the rest of the storey",
+   "plain": "On a storey with bedrooms, one more alarm goes between the bedrooms and the rest of the storey. If a hallway serves the bedrooms, it goes in the hallway.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "storey_has_bedrooms",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "storey"
+   ],
+   "require": [
+    {
+     "fact": "alarm_between_bedrooms",
+     "is": true
+    }
+   ],
+   "source": {
+    "article": "9.10.19.3.",
+    "sentences": [
+     "(1)(b)(ii)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-install",
+   "group": "fire",
+   "title": "Smoke alarms go on or near the ceiling",
+   "plain": "Smoke alarms go on or near the ceiling, installed to the Canadian installation standard (CAN/ULC-S553). The code does not say how near is near enough.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "alarm_count",
+     "min": 1
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "alarms_on_ceiling",
+     "is": true
+    },
+    {
+     "manual": "Installed to CAN/ULC-S553, a standard that is sold, not free to read."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.3.",
+    "sentences": [
      "(2)",
      "(3)"
     ]
@@ -828,20 +939,60 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "alarm_count",
+     "min": 1
     }
+   ],
+   "applies_to": [
+    "home"
    ],
    "require": [
     {
-     "manual": "Permanent wiring, no disconnect switch, 7-day battery backup."
+     "fact": "alarms_hardwired",
+     "is": true
+    },
+    {
+     "fact": "alarms_battery_backup",
+     "is": true
     }
+   ],
+   "overridden_by": [
+    "smoke-alarms-power-off-grid"
    ],
    "source": {
     "article": "9.10.19.4.",
     "sentences": [
      "(1)",
-     "(2)",
      "(3)",
      "(4)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-power-off-grid",
+   "group": "fire",
+   "title": "Battery smoke alarms where there is no electricity",
+   "plain": "A building with no electrical power may use battery-only smoke alarms.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "off_grid",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [],
+   "source": {
+    "article": "9.10.19.4.",
+    "sentences": [
+     "(2)"
     ]
    }
   },
@@ -854,11 +1005,19 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "alarm_count",
+     "min": 2
     }
+   ],
+   "applies_to": [
+    "home"
    ],
    "require": [
     {
-     "manual": "Interconnected within the home, and across the whole house with a secondary suite."
+     "fact": "alarms_interconnected",
+     "is": true
     }
    ],
    "source": {
@@ -900,6 +1059,9 @@
      ]
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "stair_width",
@@ -934,6 +1096,9 @@
      "fact": "serves_one_home",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -977,6 +1142,9 @@
       }
      ]
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1032,6 +1200,9 @@
      ]
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "stair_width",
@@ -1055,6 +1226,9 @@
      "fact": "stair",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1088,6 +1262,9 @@
      "is": true
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "headroom",
@@ -1114,7 +1291,14 @@
     {
      "fact": "stair",
      "is": true
+    },
+    {
+     "fact": "tapered_treads",
+     "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1151,6 +1335,9 @@
      "is": false
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "risers",
@@ -1174,6 +1361,9 @@
      "fact": "stair",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1202,6 +1392,9 @@
      "fact": "stair_class",
      "is": "private"
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1236,6 +1429,9 @@
      "is": "public"
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "rise",
@@ -1269,6 +1465,9 @@
      "is": "private"
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "run",
@@ -1299,6 +1498,9 @@
      "is": "public"
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "fact": "run",
@@ -1323,6 +1525,9 @@
      "fact": "stair",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1352,7 +1557,14 @@
     {
      "fact": "stair",
      "is": true
+    },
+    {
+     "fact": "tapered_treads",
+     "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1378,6 +1590,9 @@
      "fact": "stair",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1411,6 +1626,9 @@
      "is": false
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "manual": "Riser height may vary across the stair by no more than 1 in 12."
@@ -1433,6 +1651,9 @@
      "fact": "stair",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1467,6 +1688,9 @@
      "is": true
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "manual": "Count handrails against the rule above (NBC Table 9.8.7.1.)."
@@ -1489,7 +1713,33 @@
     {
      "fact": "stair",
      "is": true
+    },
+    {
+     "any": [
+      {
+       "fact": "occupancy",
+       "is": [
+        "industrial",
+        "other"
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "serves_one_home",
+         "is": false
+        },
+        {
+         "fact": "homes_served",
+         "gt": 2
+        }
+       ]
+      }
+     ]
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1517,6 +1767,9 @@
      "fact": "serves_one_home",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1547,7 +1800,14 @@
     {
      "fact": "within_home",
      "is": true
+    },
+    {
+     "fact": "tapered_treads",
+     "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1571,6 +1831,9 @@
      "fact": "stair",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair"
    ],
    "require": [
     {
@@ -1598,6 +1861,10 @@
      "fact": "drop",
      "gt": 600
     }
+   ],
+   "applies_to": [
+    "stair",
+    "guard"
    ],
    "require": [
     {
@@ -1627,6 +1894,10 @@
      "is": "residential"
     }
    ],
+   "applies_to": [
+    "window",
+    "door"
+   ],
    "require": [
     {
      "manual": "Guard or opening limiter on doors and low windows as described."
@@ -1652,6 +1923,9 @@
      "is": true
     }
    ],
+   "applies_to": [
+    "stair"
+   ],
    "require": [
     {
      "manual": "Guard, or fixed glass designed for balcony guard loads (NBC 4.1.5.14.)."
@@ -1676,6 +1950,10 @@
      "fact": "guard_height",
      "present": true
     }
+   ],
+   "applies_to": [
+    "stair",
+    "guard"
    ],
    "require": [
     {
@@ -1709,6 +1987,10 @@
      "fact": "within_home",
      "is": true
     }
+   ],
+   "applies_to": [
+    "stair",
+    "guard"
    ],
    "require": [
     {
@@ -1746,6 +2028,10 @@
      "max": 1800
     }
    ],
+   "applies_to": [
+    "stair",
+    "guard"
+   ],
    "require": [
     {
      "fact": "guard_height",
@@ -1777,6 +2063,10 @@
      ]
     }
    ],
+   "applies_to": [
+    "stair",
+    "guard"
+   ],
    "require": [
     {
      "fact": "guard_gap",
@@ -1805,6 +2095,10 @@
      "is": "industrial"
     }
    ],
+   "applies_to": [
+    "stair",
+    "guard"
+   ],
    "require": [
     {
      "manual": "Openings stop a 535 mm ball."
@@ -1822,7 +2116,27 @@
    "group": "guards",
    "title": "Gaps in guards that are not required",
    "plain": "A guard that is not required (and not industrial) must have gaps either smaller than 100 mm or at least 200 mm, so a child's head cannot get stuck.",
-   "when": [],
+   "when": [
+    {
+     "fact": "guard_height",
+     "present": true
+    },
+    {
+     "fact": "drop",
+     "max": 600
+    },
+    {
+     "fact": "occupancy",
+     "is": [
+      "residential",
+      "other"
+     ]
+    }
+   ],
+   "applies_to": [
+    "stair",
+    "guard"
+   ],
    "require": [
     {
      "manual": "Gaps under 100 mm or at least 200 mm."
@@ -1853,6 +2167,10 @@
      ]
     }
    ],
+   "applies_to": [
+    "stair",
+    "guard"
+   ],
    "require": [
     {
      "manual": "No climbable rails, attachments or openings between 140 mm and 900 mm."
@@ -1879,6 +2197,9 @@
      "fact": "sprinklered",
      "is": false
     }
+   ],
+   "applies_to": [
+    "bedroom"
    ],
    "require": [
     {
@@ -1909,6 +2230,9 @@
      "fact": "sprinklered",
      "is": false
     }
+   ],
+   "applies_to": [
+    "bedroom"
    ],
    "require": [
     {
@@ -1944,7 +2268,14 @@
     {
      "fact": "sprinklered",
      "is": false
+    },
+    {
+     "fact": "window_in_well",
+     "is": true
     }
+   ],
+   "applies_to": [
+    "bedroom"
    ],
    "require": [
     {
