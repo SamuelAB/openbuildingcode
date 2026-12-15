@@ -9,8 +9,12 @@
 #   walls:    {width_mm, depth_mm, height_mm, partitions_x_mm, level}   a rectangle (south/east/north/west)
 #          or [{id, level, from, to, height_mm, type, values}]   explicit segments (type matches a wall type name)
 #   rooms:    [{name, level, x_mm, y_mm, values}]
-#   windows / doors: [{wall, at_mm | x_mm/y_mm, type, sill_mm, values, in_room}]  type matches "Family : Type"
+#   windows / doors: [{wall, at_mm | x_mm/y_mm, type, sill_mm, width_mm, values, in_room}]  type matches "Family : Type";
+#             width_mm makes a copy of the type with that Width
+#   openings: [{name, wall, at x_mm/y_mm, width_mm, height_mm, sill_mm}]   a bare hole in a wall, no leaf
 #   alarms:   [{name, room | x_mm/y_mm, level, height_mm, values}]   needs families.smoke_alarm (an .rfa)
+#   furniture: [{name, family_path | family, type, type_name, type_values, room | x_mm/y_mm, level, rotation_deg, face_of}]
+#             see the furniture block below
 #   stairs:   [{name, base_level, top_level, start, direction 'x'|'-x'|'y'|'-y', width_mm, risers, tread_mm,
 #               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
@@ -143,6 +147,15 @@ try:
             loc = wa.Location.Curve.Project(P(op.get('x_mm', s['from'][0]), op.get('y_mm', s['from'][1]))).XYZPoint
         else: loc = wa.Location.Curve.Evaluate(0.5, True)
         sym, lab = pick(cat, op.get('type'))
+        if op.get('width_mm'):
+            # a leaf width the template has no type for (a 711 mm bathroom door): a copy of the picked type, Width changed
+            tn = '%s w%d' % (nm(sym), op['width_mm'])
+            same = [x for x in FilteredElementCollector(d).OfClass(FamilySymbol).ToElements() if x.FamilyName == sym.FamilyName and nm(x) == tn]
+            if same: sym = same[0]
+            else:
+                sym = sym.Duplicate(tn); sym.LookupParameter('Width').Set(op['width_mm'] * MM)
+            if not sym.IsActive: sym.Activate(); d.Regenerate()
+            lab = sym.FamilyName + ' : ' + tn
         fi = d.Create.NewFamilyInstance(loc, sym, wa, LV(s.get('level')), Structure.StructuralType.NonStructural)
         if 'sill_mm' in op: fi.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM).Set(op['sill_mm'] * MM)
         if op.get('name'):
@@ -172,6 +185,87 @@ try:
             if mk and al.get('name'): mk.Set(al['name'])
             fill(fi, al.get('values', {}), 'alarm ' + al.get('name', ''))
             report['alarms'].append(al.get('name') or al.get('room'))
+
+    # ---------- wall openings with no door leaf (a pocket door stand-in: the template has no sliding door) ----------
+    report['openings'] = []
+    for op in SPEC.get('openings', []):
+        wa, s = walls[op['wall']]; lv = LV(s.get('level'))
+        a, b = P(*s['from']), P(*s['to']); dirv = (b - a).Normalize()
+        c = wa.Location.Curve.Project(P(op.get('x_mm', s['from'][0]), op.get('y_mm', s['from'][1]))).XYZPoint
+        z0 = lv.Elevation + op.get('sill_mm', 0) * MM
+        p1 = XYZ(c.X, c.Y, z0) - dirv * (op['width_mm'] * MM / 2)
+        p2 = XYZ(c.X, c.Y, z0 + op['height_mm'] * MM) + dirv * (op['width_mm'] * MM / 2)
+        d.Create.NewOpening(wa, p1, p2)
+        report['openings'].append(op.get('name') or op['wall'])
+
+    # ---------- furniture and fixtures ----------
+    # Each entry: family_path (an .rfa) or family (one already in the template), type (substring of the type name;
+    # with type_name and type_values a copy of that type is made with those values), room | x_mm/y_mm (where the
+    # middle of its bounding box goes), level, rotation_deg (about the vertical, counter-clockwise), and face_of (a wall
+    # id) for face-hosted families: placed on the side of that wall facing the point, centred along the wall there.
+    report['furniture'] = []
+    fams = {}
+    def fam_symbols(f):
+        if 'family_path' in f:
+            path = f['family_path']
+            if path not in fams:
+                fam = clr.Reference[Family]()
+                if d.LoadFamily(path, fam): fams[path] = fam.Value
+                else:
+                    want = os.path.splitext(os.path.basename(path))[0]
+                    hit = [x for x in FilteredElementCollector(d).OfClass(Family).ToElements() if nm(x) == want]
+                    if not hit: raise Exception('Could not load ' + path)
+                    fams[path] = hit[0]
+            return [d.GetElement(i) for i in fams[path].GetFamilySymbolIds()]
+        return [x for x in FilteredElementCollector(d).OfClass(FamilySymbol).ToElements() if x.FamilyName == f['family']]
+    for f in SPEC.get('furniture', []):
+        syms = fam_symbols(f)
+        if f.get('type_name'):
+            same = [x for x in syms if nm(x) == f['type_name']]
+            if same: sym = same[0]
+            else:
+                base = [x for x in syms if not f.get('type') or f['type'].lower() in nm(x).lower()]
+                if not base: raise Exception('No type %r in %s' % (f.get('type'), f.get('family_path') or f.get('family')))
+                sym = base[0].Duplicate(f['type_name']); fill(sym, f.get('type_values', {}), 'type ' + f['type_name'])
+        else:
+            hit = [x for x in syms if not f.get('type') or f['type'].lower() in nm(x).lower()]
+            if not hit: raise Exception('No type %r in %s; have %s' % (f.get('type'), f.get('family_path') or f.get('family'), [nm(x) for x in syms]))
+            sym = hit[0]
+        if not sym.IsActive: sym.Activate(); d.Regenerate()
+        lv = LV(f.get('level'))
+        if 'room' in f:
+            rr = [r for r in SPEC['rooms'] if r['name'] == f['room']][0]; x, y = rr['x_mm'], rr['y_mm']
+        else: x, y = f['x_mm'], f['y_mm']
+        T = P(x, y, 0) + XYZ(0, 0, lv.Elevation)
+        if f.get('face_of'):
+            wa, s = walls[f['face_of']]
+            crv = wa.Location.Curve; dirv = (crv.GetEndPoint(1) - crv.GetEndPoint(0)).Normalize()
+            q = crv.Project(XYZ(T.X, T.Y, crv.GetEndPoint(0).Z)).XYZPoint; q = XYZ(q.X, q.Y, lv.Elevation)
+            ref = None
+            for side in (ShellLayerType.Interior, ShellLayerType.Exterior):
+                for r in HostObjectUtils.GetSideFaces(wa, side):
+                    fc = wa.GetGeometryObjectFromReference(r)
+                    if fc.FaceNormal.DotProduct(T - q) > 0: ref = r
+            if ref is None: raise Exception('No face of %s faces %s' % (f['face_of'], f.get('name')))
+            fi = d.Create.NewFamilyInstance(ref, q, dirv, sym)
+            d.Regenerate()
+            bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
+            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv))
+        else:
+            fi = d.Create.NewFamilyInstance(T, sym, lv, Structure.StructuralType.NonStructural)
+            if f.get('rotation_deg'):
+                ElementTransformUtils.RotateElement(d, fi.Id, Line.CreateBound(T, T + XYZ.BasisZ), f['rotation_deg'] * 3.141592653589793 / 180)
+            d.Regenerate()
+            bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
+            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, 0))
+        if f.get('name'):
+            mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+            if mk: mk.Set(f['name'])
+        fill(fi, f.get('values', {}), 'furniture ' + f.get('name', ''))
+        d.Regenerate()
+        bb = fi.get_BoundingBox(None)
+        report['furniture'].append('%s | %s : %s | %dx%dx%d | base %+d' % (f.get('name', ''), sym.FamilyName, nm(sym),
+            round((bb.Max.X - bb.Min.X) / MM), round((bb.Max.Y - bb.Min.Y) / MM), round((bb.Max.Z - bb.Min.Z) / MM), round((bb.Min.Z - lv.Elevation) / MM)))
 
     def rail_type(want, height_mm, kind):
         rt, lab = pick(BuiltInCategory.OST_StairsRailing, want, RailingType) if want else pick(BuiltInCategory.OST_StairsRailing, '', RailingType)

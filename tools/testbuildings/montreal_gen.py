@@ -32,10 +32,33 @@ def room(rooms, name, lv, x, y, use, sleep, occ='C', **extra):
     rooms.append(dict(name=name, level=lv, x_mm=x, y_mm=y, values={k: x for k, x in v.items() if x is not None}))
 
 
+# ------------------------------------------------------------------ furniture and fixtures
+# Sam's own families (absolute paths on his machine; they are not in the repo). Sizes measured from the families.
+FAM = 'C:/Users/Sam-Beast/Architecture/families/'
+BED, SOFA, ARM, DRESS, NIGHT, COFFEE = 'OR-Bed-Queen-BoxSpring.rfa', 'OR-Sofa-Brown.rfa', 'OR-Armchair-Origami.rfa', 'OR-Dresser-Low-Black.rfa', 'OR-SideTable-Plywood.rfa', 'OR-Table-Small-Dark.rfa'
+CHAIR, SINK_BASE, FRIDGE, RANGE = 'Kitchen-Chair-WireSled.rfa', 'Kitchen-BaseCabinets-Sink.rfa', 'Kitchen-Fridge.rfa', 'Kitchen-Range.rfa'
+WC, TUB, BASIN = 'BA-Toilet.rfa', 'BA-Tub.rfa', 'BA-Sink-Pedestal.rfa'
+# The side each family's back is on before rotation (degrees: 0 east, 90 north); "against" names the wall its back goes to
+BACK = {BED: 180}
+DIR = dict(e=0, n=90, w=180, s=270)
+FLIP = dict(e='w', w='e', n='n', s='s')
+DOOR = '0813 x 2032mm'
+DINING = dict(family='M_Desk', type='1525 x 762mm', type_name='Dining table 1100 x 750', type_values={'Width': 1100, 'Depth': 750})
+
+
+def put(furn, name, fam, lv, x, y, against=None, face_of=None, **k):
+    f = dict(name=name, level=lv, x_mm=x, y_mm=y, **k)
+    if fam.endswith('.rfa'): f['family_path'] = FAM + fam
+    if fam == BED: f['type'] = 'Queen'
+    if against: f['rotation_deg'] = (DIR[against] - BACK.get(fam, 90)) % 360
+    if face_of: f['face_of'] = face_of
+    furn.append(f)
+
+
 # ------------------------------------------------------------------ triplex
 def triplex():
     L = [('Level 1', '1', 0, 3000), ('Level 2', '2', 3050, 3000), ('Level 3', '3', 6100, 2900)]
-    walls, rooms, windows, doors, alarms = [], [], [], [], []
+    walls, rooms, windows, doors, alarms, openings, furn = [], [], [], [], [], [], []
     for lv, k, _, h in L:
         def W(i, a, b, t='Generic - 200mm', v=None):
             walls.append(dict(id=k + '-' + i, level=lv, **{'from': a}, to=b, height_mm=h, type=t, values=v or {}))
@@ -52,6 +75,9 @@ def triplex():
         W('arch', [0, 7200], [6600, 7200], 'Generic - 150mm')
         W('kitchen-n', [0, 10200], [4600, 10200], 'Generic - 150mm')
         W('wing-mid', [0, 12600], [4600, 12600], 'Generic - 150mm')
+        # bathroom off the hall, taken out of the east end of the kitchen (non-rated partitions)
+        W('bath-n', [4600, 9000], [6600, 9000], 'Generic - 150mm')
+        W('bath-w', [4600, 7200], [4600, 9000], 'Generic - 150mm')
         f = 'F' + k
         room(rooms, f + ' Living', lv, 3300, 2100, 'Living', 0)
         # The renovation: the back half of the double parlour, closed off as a bedroom. No outside wall, no window.
@@ -60,6 +86,7 @@ def triplex():
         room(rooms, f + ' Hall', lv, 7100, 7200, 'Hallway', 0, OB_ClearWidth=840 if k == '2' else 960)
         room(rooms, f + ' Bedroom 2', lv, 2300, 11400, 'Chambre' if k == '3' else 'Bedroom', 1)
         room(rooms, f + ' Bedroom 1', lv, 2300, 13800, 'Bedroom', 1)
+        room(rooms, f + ' Bathroom', lv, 5600, 8100, 'Bathroom', 0)
         windows += [
             dict(in_room=f + ' Living', wall=k + '-south', x_mm=2500, sill_mm=600, type='0915 x 1830', values={}),
             dict(in_room=f + ' Kitchen', wall=k + '-jog', x_mm=5600, sill_mm=900, type='0915 x 1220', values={}),
@@ -70,6 +97,44 @@ def triplex():
         # Each flat's own door is in the street wall (in the real building the level 3 door is on the level 2
         # landing and opens on an inside stair; not modelled).
         doors.append(dict(name=f + ' entry', wall=k + '-south', x_mm=7000, type='0864 x 2032mm', values={'OB_ClearWidth': 820}))
+        # Interior swing doors, 813 mm (bathroom 711 mm). Bedroom 1 is reached through Bedroom 2, as in the back wing
+        # of many plexes (no separate passage modelled).
+        def D(n, w, x=None, y=None, **o):
+            d = dict(name=f + ' ' + n, wall=k + '-' + w, type=DOOR, values={'OB_ClearWidth': 770})
+            if x is not None: d['x_mm'] = x
+            if y is not None: d['y_mm'] = y
+            d.update(o); doors.append(d)
+        D('living-hall', 'salon', x=7100)
+        D('double bedroom', 'hall', y=5700)
+        D('bathroom', 'hall', y=8100, type='0762 x 2032mm', width_mm=711, values={'OB_ClearWidth': 670})
+        D('kitchen', 'hall', y=9600)
+        D('bedroom 2', 'kitchen-n', x=3800)
+        D('bedroom 1', 'wing-mid', x=3800)
+        # Where the arch was: a sliding pocket door. The template has no pocket-door family, so this is a bare
+        # 813 x 2032 opening in the new wall.
+        openings.append(dict(name=f + ' pocket door (opening)', wall=k + '-salon', x_mm=3300, width_mm=813, height_mm=2032))
+        # furniture: living
+        put(furn, f + ' sofa', SOFA, lv, 560, 2100, 'w'); put(furn, f + ' coffee table', COFFEE, lv, 1500, 2100, 'w')
+        put(furn, f + ' armchair', ARM, lv, 3600, 700, 's')
+        # double bedroom
+        put(furn, f + ' DB bed', BED, lv, 1100, 5700, 'w')
+        put(furn, f + ' DB night table 1', NIGHT, lv, 300, 4719, 'w'); put(furn, f + ' DB night table 2', NIGHT, lv, 300, 6681, 'w')
+        put(furn, f + ' DB dresser', DRESS, lv, 3300, 6890, 'n')
+        # kitchen: fridge, sink base, range on the old arch wall; table and four chairs
+        put(furn, f + ' fridge', FRIDGE, lv, 470, 7675, 's'); put(furn, f + ' sink cabinets', SINK_BASE, lv, 1735, 7597, 's')
+        put(furn, f + ' range', RANGE, lv, 2995, 7635, 's')
+        put(furn, f + ' dining table', 'M_Desk', lv, 2300, 9200, **DINING)
+        for i, (cx, cy, ag) in enumerate([(2000, 8565, 's'), (2600, 8565, 's'), (2000, 9835, 'n'), (2600, 9835, 'n')], 1):
+            put(furn, f + ' chair %d' % i, CHAIR, lv, cx, cy, ag)
+        # bathroom: tub on the old arch wall, toilet and basin on the new partitions
+        put(furn, f + ' tub', TUB, lv, 5270, 7650, face_of=k + '-arch')
+        put(furn, f + ' toilet', WC, lv, 5000, 8500, face_of=k + '-bath-w')
+        put(furn, f + ' basin', BASIN, lv, 5800, 8700, face_of=k + '-bath-n')
+        # bedrooms in the back wing: bed head to the north wall
+        for b, yn in (('Bedroom 2', 12525), ('Bedroom 1', 14900)):
+            put(furn, f + ' %s bed' % b, BED, lv, 1800, yn - 1021, 'n')
+            put(furn, f + ' %s night table 1' % b, NIGHT, lv, 830, yn - 210, 'n'); put(furn, f + ' %s night table 2' % b, NIGHT, lv, 2770, yn - 210, 'n')
+            put(furn, f + ' %s dresser' % b, DRESS, lv, 300, yn - 1600, 'w')
         al = lambda n, r, link=1: alarms.append(dict(name=n, room=r, level=lv, height_mm=h - 150, values={'OB_Interconnected': link}))
         al('SA-%s-H' % k, f + ' Hall'); al('SA-%s-B1' % k, f + ' Bedroom 1', 0 if k == '3' else 1); al('SA-%s-B2' % k, f + ' Bedroom 2')
         if k != '2': al('SA-%s-DB' % k, f + ' Double bedroom')   # seeded: no alarm in the level 2 double bedroom
@@ -83,7 +148,9 @@ def triplex():
               'alarm in the level 2 double bedroom; the level 3 Bedroom 1 alarm is not interconnected; the outdoor stair '
               'has 203 mm risers, an 800 mm handrail and a guard with 120 mm gaps. Seeded parameter mistakes: French '
               'values (Québec, Résidentiel, Chambre, 1 heure) where OpenBEP expects its own codes, OB_DwellingUnits '
-              'misspelled OB_DwellingUnit with a home-made GUID, and OB_Municipality left at TBD.',
+              'misspelled OB_DwellingUnit with a home-made GUID, and OB_Municipality left at TBD. Fitted out as a lived-in '
+              'flat: swing doors (813 mm, bathroom 711 mm), a pocket-door opening where the arch was, a bathroom off the hall, '
+              'and furniture at real sizes (Sam\'s families).',
         sources=['A. Kennedy, "Montreal\'s Duplexes and Triplexes", The Fifth Column 10(4), McGill, figs 2-4 '
                  '(https://fifthcolumn.library.mcgill.ca/article/view/645/633)',
                  'J.-C. Marsan, Montreal in Evolution, McGill-Queen\'s University Press, 1974, pp. 277-278 (via Kennedy)'],
@@ -103,7 +170,7 @@ def triplex():
                     P('OB_Sprinklered', 'ProjectInformation', 'YesNo'), P('OB_SecondarySuite', 'ProjectInformation', 'YesNo'),
                     P('OB_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Municipality', 'ProjectInformation', 'Text'),
                     P('OB_ApplicableCode', 'ProjectInformation', 'Text')],
-        rooms=rooms, windows=windows, doors=doors, alarms=alarms,
+        rooms=rooms, windows=windows, doors=doors, alarms=alarms, openings=openings, furniture=furn,
         # Outdoor front stair: 15 risers of 203 mm from the sidewalk up to the level 2 landing, in front of the facade
         stairs=[dict(name='EXT-FRONT', base_level='Level 1', top_level='Level 2', start=[6600, -3600], direction='y', width_mm=900,
                      risers=15, tread_mm=230, values={'OB_Headroom': 2100},
@@ -137,7 +204,7 @@ def triplex():
 # ------------------------------------------------------------------ walk-up
 def walkup():
     L = [('Basement', '0', -1200, 2500), ('Level 1', '1', 1350, 2700), ('Level 2', '2', 4150, 2700), ('Level 3', '3', 6950, 2700)]
-    walls, rooms, windows, doors, alarms = [], [], [], [], []
+    walls, rooms, windows, doors, alarms, furn = [], [], [], [], [], []
     for lv, k, _, h in L:
         def W(i, a, b, t='Generic - 200mm', v=None):
             walls.append(dict(id=k + '-' + i, level=lv, **{'from': a}, to=b, height_mm=h, type=t, values=v or {}))
@@ -168,6 +235,35 @@ def walkup():
                         dict(in_room=u + ' Bedroom 1', wall=bw, x_mm=q1, sill_mm=1300 if k == '0' else 900,
                              type='0406 x 1830' if u == 'U001' else '0915 x 1220', values=SMALL_WIN if u == 'U001' else OK_WIN),
                         dict(in_room=u + ' Bedroom 2', wall=bw, x_mm=q3, sill_mm=1300 if k == '0' else 900, type='0915 x 1220', values=OK_WIN)]
+            # --- fit-out: bathroom at the back of the kitchen against the outside wall, interior doors, furniture.
+            # X(dx) measures from the outside wall, so the east flat is the mirror of the west one.
+            X = (lambda dx: x0 + dx) if side == 'w' else (lambda dx: x1 - dx)
+            ag = (lambda a: a) if side == 'w' else (lambda a: FLIP[a])
+            sk = k + '-' + side
+            ext = k + ('-west' if side == 'w' else '-east')
+            W(side + '-baths', [X(0), 6800], [X(1700), 6800], 'Generic - 150mm')
+            W(side + '-bathx', [X(1700), 6800], [X(1700), 8400], 'Generic - 150mm')
+            room(rooms, u + ' Bathroom', lv, X(850), 7600, 'Bathroom', 0, OB_SuiteId=u)
+            iw = lambda n, w, **o: doors.append(dict(dict(name=u + ' ' + n, wall=w, type=DOOR, values={'OB_ClearWidth': 770}), **o))
+            iw('bathroom', sk + '-bathx', y_mm=7600, type='0762 x 2032mm', width_mm=711, values={'OB_ClearWidth': 670})
+            outer, inner = ('Bedroom 1', 'Bedroom 2') if side == 'w' else ('Bedroom 2', 'Bedroom 1')
+            iw(outer.lower(), sk + '-back', x_mm=X(2300))
+            iw(inner.lower(), sk + '-back', x_mm=X(3500))
+            iw('kitchen', sk + '-front', x_mm=X(5000))
+            if k != '0':   # balcony door at the back, in Bedroom 2
+                iw('balcony door', k + '-north', x_mm=5250 if side == 'w' else 12850)
+            windows.append(dict(in_room=u + ' Kitchen', wall=ext, y_mm=5700, sill_mm=1300 if k == '0' else 900, type='0915 x 1220', values={}))
+            F = lambda n, fam, dx, y, a=None, **o: put(furn, u + ' ' + n, fam, lv, X(dx), y, ag(a) if a else None, **o)
+            F('sofa', SOFA, 560, 2300, 'w'); F('coffee table', COFFEE, 1500, 2300, 'w'); F('armchair', ARM, 3800, 700, 's')
+            F('fridge', FRIDGE, 1280, 5075, 's'); F('sink cabinets', SINK_BASE, 2535, 4997, 's'); F('range', RANGE, 3790, 5035, 's')
+            put(furn, u + ' dining table', 'M_Desk', lv, X(3200), 6700, **DINING)
+            for i, (dx, cy, a) in enumerate([(2900, 6065, 's'), (3500, 6065, 's'), (2900, 7335, 'n'), (3500, 7335, 'n')], 1):
+                F('chair %d' % i, CHAIR, dx, cy, a)
+            F('tub', TUB, 700, 7900, face_of=sk + '-back'); F('toilet', WC, 450, 7200, face_of=ext); F('basin', BASIN, 1250, 7100, face_of=sk + '-baths')
+            for b, bx, nx, dx, a in ((outer, 1121, 305, 1200, 'w'), (inner, 4690, 5490, 4500, 'e')):
+                F(b + ' bed', BED, bx, 10100, a)
+                F(b + ' night table 1', NIGHT, nx, 9119, a); F(b + ' night table 2', NIGHT, nx, 11081, a)
+                F(b + ' dresser', DRESS, dx, 8705, 's')
             al = lambda n, r, link=1: alarms.append(dict(name=n, room=r, level=lv, height_mm=h - 150, values={'OB_Interconnected': link}))
             al('SA-%s-L' % u, u + ' Living', 0 if u == 'U201' else 1)   # seeded: not interconnected
             al('SA-%s-B1' % u, u + ' Bedroom 1')
@@ -186,7 +282,9 @@ def walkup():
               'window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded '
               'parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use '
               '(Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the '
-              'room uses "Public corridor" and "Exit stair", which are not on OpenBEP\'s OB_RoomUse list.',
+              'room uses "Public corridor" and "Exit stair", which are not on OpenBEP\'s OB_RoomUse list. Fitted out as lived-in '
+              'flats: a bathroom per flat, swing doors (813 mm, bathroom 711 mm), a kitchen window, a balcony door at the back '
+              '(levels 1-3), and furniture at real sizes (Sam\'s families).',
         sources=['Typical post-war Montreal walk-up plan; not one surveyed address.'],
         template=TEMPLATE,
         save_as='C:/Users/Sam-Beast/Architecture/testbuildings/mtl_walkup.rvt',
@@ -203,7 +301,7 @@ def walkup():
                     P('OB_BuildingArea', 'ProjectInformation', 'Area'), P('OB_Sprinklered', 'ProjectInformation', 'YesNo', 'random', defect='wrong-guid'),
                     P('OB_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Municipality', 'ProjectInformation', 'Text'),
                     P('OB_ApplicableCode', 'ProjectInformation', 'Text')],
-        rooms=rooms, windows=windows, doors=doors, alarms=alarms,
+        rooms=rooms, windows=windows, doors=doors, alarms=alarms, furniture=furn,
         stairs=[dict(name='ST-%d' % i, base_level=a, top_level=b, start=[6300, 6400], direction='y', width_mm=1100, risers=r, tread_mm=255, values={})
                 for i, (a, b, r) in enumerate([('Level 1', 'Level 2', 15), ('Level 2', 'Level 3', 15)], 1)],
         project=dict(name='Walk-up, Montréal (test)', number='TB-MTL-2', values=dict(
