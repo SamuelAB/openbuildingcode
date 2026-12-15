@@ -17,7 +17,7 @@ counts = {}
 for r in doc['rules']:
     div = r['source'].get('division', 'B')
     for a in [r['source']['article'], *r['source'].get('also', [])]:  # also = further Articles the same rule covers
-        if a in counts: continue
+        if a in counts or (div, a) not in arts: continue  # an Article the PDF parser merged into its neighbour
         body = '\n'.join(l for l in arts[(div, a)].split('\n') if not FOOT.match(l))
         body = re.split(r'\n\d+\.\d+\.\d+\.\n', body)[0]  # drop a following subsection heading
         counts[a] = words(titles[(div, a)] + '\n' + body)

@@ -49,5 +49,7 @@ for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f
 }
 // stylesheet and script links must carry the current version stamp
 try { require('child_process').execFileSync('python3', [path.join(__dirname, 'stamp.py'), '--check'], { stdio: 'pipe' }); } catch (e) { bad.push(String(e.stdout || e.message).trim()); }
+// the Code map must show every published Clear Code rule, bug and town reading
+try { require('child_process').execFileSync('python3', [path.join(__dirname, 'build_codemap.py'), '--check'], { stdio: 'pipe', cwd: root }); } catch (e) { bad.push(String(e.stdout || e.message).trim()); }
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 console.log(`All ${pages.length} pages have a full menu with icons, a drawing, framed tables and no filler text.`);
