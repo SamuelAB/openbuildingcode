@@ -1,6 +1,6 @@
 {
  "name": "mtl_walkup",
- "about": "Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on the street, kitchen in the middle, two bedrooms at the back), two per floor on each side of one stair hall that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Renovation: a storage closet built into the level 3 landing. Seeded code problems: the level 3 west hall wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use (Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the room uses \"Public corridor\" and \"Exit stair\", which are not on OpenBEP's OB_RoomUse list.",
+ "about": "Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on the street, kitchen in the middle, two bedrooms at the back), two per floor on each side of one stair hall that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Renovation: a storage closet built into the level 3 landing. Seeded code problems: the level 3 west hall wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use (Chambre), U002 Kitchen with no OB_MajorOccupancy. Room uses \"Public corridor\" and \"Exit stair\" are on the OB_RoomUse list (added Dec 15 2026). Hall walls say what they separate (OB_SeparatesSuites). Zone 0390 (Plateau, H.2-4 = 2 to 8 homes, exactly 3 storeys, 12.5 m) is on Project Information.",
  "sources": [
   "Typical post-war Montreal walk-up plan; not one surveyed address."
  ],
@@ -103,7 +103,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U001 / Public corridor"
    }
   },
   {
@@ -121,7 +122,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U002 / Public corridor"
    }
   },
   {
@@ -304,7 +306,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U101 / Public corridor"
    }
   },
   {
@@ -322,7 +325,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U102 / Public corridor"
    }
   },
   {
@@ -505,7 +509,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U201 / Public corridor"
    }
   },
   {
@@ -523,7 +528,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U202 / Public corridor"
    }
   },
   {
@@ -706,7 +712,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "30 min"
+    "OB_FireResistanceRating": "30 min",
+    "OB_SeparatesSuites": "U301 / Public corridor"
    }
   },
   {
@@ -724,7 +731,8 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_SeparatesSuites": "U302 / Public corridor"
    }
   },
   {
@@ -916,6 +924,13 @@
    "guid": "openbep"
   },
   {
+   "name": "OB_SeparatesSuites",
+   "on": "Walls",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
    "name": "OB_DwellingUnits",
    "on": "ProjectInformation",
    "type": "Integer",
@@ -962,6 +977,90 @@
    "name": "OB_ApplicableCode",
    "on": "ProjectInformation",
    "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ZoneCode",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ZoneUses",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_StoreysMax",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_HeightMax",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_BuildingHeight",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_LotCoverageMin",
+   "on": "ProjectInformation",
+   "type": "Number",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_LotCoverageMax",
+   "on": "ProjectInformation",
+   "type": "Number",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SetbackSide",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SetbackRear",
+   "on": "ProjectInformation",
+   "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   }
@@ -2017,7 +2116,19 @@
    "OB_Sprinklered": 0,
    "OB_ProvinceTerritory": "QC",
    "OB_Municipality": "Montréal",
-   "OB_ApplicableCode": "Code de construction du Québec, chapitre I (CNB 2015 modifié)"
+   "OB_ApplicableCode": "Code de construction du Québec, chapitre I (CNB 2015 modifié)",
+   "OB_ZoneCode": "0390",
+   "OB_ZoneUses": "H.2-4",
+   "OB_DwellingUnitsMin": 2,
+   "OB_DwellingUnitsMax": 8,
+   "OB_StoreysMin": 3,
+   "OB_StoreysMax": 3,
+   "OB_HeightMax": 12500,
+   "OB_BuildingHeight": 9600,
+   "OB_LotCoverageMin": 30,
+   "OB_LotCoverageMax": 70,
+   "OB_SetbackSide": 1500,
+   "OB_SetbackRear": 3000
   }
  },
  "expected": {
@@ -2034,11 +2145,6 @@
     "param": "OB_RoomUse",
     "kind": "not-allowed",
     "value": "Chambre"
-   },
-   {
-    "param": "OB_RoomUse",
-    "kind": "not-allowed",
-    "value": "Public corridor"
    },
    {
     "param": "OB_MajorOccupancy",
@@ -2141,12 +2247,30 @@
     "routes": [
      "ifc"
     ]
+   },
+   {
+    "check": "dwellings allowed",
+    "rule": "zoning-uses",
+    "result": "pass",
+    "why": "8 homes; H.2-4 allows 2 to 8 (H.4 is 4 to 8 homes). The first answer key said fail, reading H.2-4 as 2 to 4 homes."
+   },
+   {
+    "check": "storeys",
+    "rule": "zoning-storeys",
+    "result": "pass",
+    "why": "3 storeys; the zone requires exactly 3"
+   },
+   {
+    "check": "height",
+    "rule": "zoning-height",
+    "result": "pass",
+    "why": "9.6 m (OB_BuildingHeight), under 12.5 m"
    }
   ],
   "probes": [
    {
     "check": "Quebec edition",
-    "why": "Same as the triplex: the model says Quebec code, the rules are NBC 2020."
+    "why": "Same as the triplex: the model says Quebec code, the rules are NBC 2020. The checker now refers the 155 articles Quebec changes and says so."
    },
    {
     "check": "basement bedroom sill",

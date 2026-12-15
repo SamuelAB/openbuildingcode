@@ -17,6 +17,15 @@ const labels = Object.fromEntries(reg.params.filter(p => p.label).map(p => [p.na
 const names = Object.fromEntries(reg.elements.map(e => [e.id, e.name]));
 // what each OpenBEP parameter must look like (tools/openbep_reference.js), for the parameter quality check
 const ref = J('data/openbep/reference.json');
-const data = { subset, groups, categories, statuses, labels, names, openbep: reg.openbep || null, reference: ref.params, referenceVersion: ref.version };
-fs.writeFileSync(path.join(out, 'data.js'), head('data/code/nbc2020-part9.json, data/openbep-register.json and data/openbep/reference.json') + 'window.OBC_DATA = ' + JSON.stringify(data) + ';\n');
+// the zoning rules (data/code/zoning.json): limits come from the model's OB_ zoning parameters
+const zoning = J('data/code/zoning.json');
+// what each province and territory changes in the encoded articles (api/v1/applies/{PT}.json), so a model that names
+// its province is checked as the national rules with those articles referred to a person, as on the web checker
+const places = {};
+for (const f of fs.readdirSync(path.join(root, 'api/v1/applies')).filter(f => /^[A-Z]{2}\.json$/.test(f))) {
+  const a = J('api/v1/applies/' + f), rs = (a.rulesets || []).find(r => r.id === 'clear-code/nbc2020-part9');
+  places[a.place.id] = { id: a.place.id, name: a.place.name, ruleset_stack: a.ruleset_stack, label: a.ruleset_stack_label || a.ruleset_stack, as_of: a.as_of, valid_here: rs ? rs.valid_here : 'unknown', why: rs ? rs.why || '' : '', changed: rs ? rs.changed_articles || [] : [] };
+}
+const data = { subset, zoning, places, groups, categories, statuses, labels, names, openbep: reg.openbep || null, reference: ref.params, referenceVersion: ref.version };
+fs.writeFileSync(path.join(out, 'data.js'), head('data/code/nbc2020-part9.json, data/code/zoning.json, api/v1/applies/{PT}.json, data/openbep-register.json and data/openbep/reference.json') + 'window.OBC_DATA = ' + JSON.stringify(data) + ';\n');
 console.log('build_vimflex: wrote', ['engine.js', 'vim.js', 'data.js'].map(f => f + ' ' + Math.round(fs.statSync(path.join(out, f)).size / 1024) + ' KB').join(', '));

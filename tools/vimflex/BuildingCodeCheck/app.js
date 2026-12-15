@@ -8,7 +8,7 @@ import * as Widgets from "vimflex://shell/components/widgets.js";
 const D = window.OBC_DATA;
 const deps = { OBCVim: window.OBCVim, OBCEngine: window.OBCEngine, OBCPresence: window.OBCPresence, OBCQuality: window.OBCQuality, data: D };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ruleById = Object.fromEntries(D.subset.rules.map(r => [r.id, r]));
+const ruleById = Object.fromEntries([...D.subset.rules, ...(D.zoning ? D.zoning.rules : [])].map(r => [r.id, r]));
 const COLOR = { fail: [220, 60, 60, 255], "missing-info": [235, 170, 40, 255], pass: [70, 180, 100, 255] };
 const OUTCOME = { approve: "Complies", refer: "Needs a person's review", incomplete: "Missing information", reject: "Does not comply" };
 
@@ -29,7 +29,7 @@ async function analyse(vp) {
   const { cols } = await OBCFlex.readColumns(q);
   const name = (vp.name || vp.title || "model") + ".vim";
   const out = await OBCFlex.run(cols, name, deps);
-  return { viewportId: vp.id, ...out, warnings: [...warnings, ...(out.parsed.warnings || [])], ms: Math.round(performance.now() - t0) };
+  return { viewportId: vp.id, ...out, warnings: [...warnings, ...(out.notes || []), ...(out.parsed.warnings || [])], ms: Math.round(performance.now() - t0) };
 }
 
 function elementsOf(resultsOrIds) {
@@ -76,7 +76,8 @@ function render() {
   const rules = Object.entries(byRule).sort((a, b) => order[worst(a[1])] - order[worst(b[1])] || a[0].localeCompare(b[0])).map(([id, rs]) => {
     const rule = ruleById[id] || {}, w = worst(rs), n = st => rs.filter(r => r.status === st).length;
     const missing = [...new Set(rs.flatMap(r => r.missing || []))];
-    return `<div class="row" data-rule="${esc(id)}"><span class="dot s-${w}"></span><span>${esc(rule.title || rule.name || id)}</span><span class="muted">${esc((rule.source || {}).article || "")}</span>
+    const changed = rs.some(r => r.source && r.source.amended_here);
+    return `<div class="row" data-rule="${esc(id)}"><span class="dot s-${w}"></span><span>${esc(rule.title || rule.name || id)}${changed ? '<span class="tag">changed here: refer</span>' : ""}</span><span class="muted">${esc((rule.source || {}).article || (rule.group === "zoning" ? "zoning" : ""))}</span>
       <span class="sub">${n("fail") ? n("fail") + " fail · " : ""}${n("missing-info") ? n("missing-info") + " missing a fact · " : ""}${n("pass")} pass${missing.length ? " · needs " + esc(missing.join(", ")) : ""}</span></div>`;
   }).join("");
   const qp = quality ? quality.params.filter(p => p.problems.length) : [];
@@ -90,7 +91,7 @@ function render() {
   root.innerHTML = `
     <div class="decision ${esc(dec.outcome)}"><b>${esc(OUTCOME[dec.outcome] || dec.outcome)}</b>${esc(dec.reason)}</div>
     <div class="counts">${["fail", "missing-info", "pass", "not-automated", "not-applicable"].map(k => `<span class="chip">${s[k] || 0} ${k.replace("-", " ")}</span>`).join("")}</div>
-    <div class="muted">NBC 2020 Part 9 pilot, ${D.subset.rules.length} rules · ${parsed.elements.length} parts of the design read · ${state.ms} ms. Local amendments are not applied yet. Red fails, amber is missing a fact, green passes.</div>
+    <div class="muted">${esc(report.place.name)} · NBC 2020 Part 9 pilot, ${D.subset.rules.length} rules${D.zoning ? ` and ${D.zoning.rules.length} zoning rules` : ""} · ${parsed.elements.length} parts of the design read · ${state.ms} ms. Red fails, amber is missing a fact, green passes.</div>
     ${state.warnings.length ? `<div class="muted">${state.warnings.map(esc).join("<br>")}</div>` : ""}
     <h3>1. OpenBEP parameters in this model</h3>${groupRows}
     ${qsec}

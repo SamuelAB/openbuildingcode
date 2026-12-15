@@ -10,6 +10,14 @@
 (function (root) {
   const VERSION = '1.0.0';
   const FT = 304.8, FT2 = 0.09290304;
+  // Zoning: OpenBEP project parameter -> fact the zoning rules read (data/code/zoning.json lists the same pairs, and
+  // tools/test_zoning.js checks that they match). kind: text, number, m (a length in metres), m2 (an area).
+  const ZONING_PARAMS = [['zone_code', 'OB_ZoneCode', 'text'], ['zone_uses', 'OB_ZoneUses', 'text'],
+    ['zone_dwellings_min', 'OB_DwellingUnitsMin', 'number'], ['zone_dwellings_max', 'OB_DwellingUnitsMax', 'number'],
+    ['zone_storeys_min', 'OB_StoreysMin', 'number'], ['zone_storeys_max', 'OB_StoreysMax', 'number'],
+    ['zone_height_max', 'OB_HeightMax', 'm'], ['zone_coverage_min', 'OB_LotCoverageMin', 'number'], ['zone_coverage_max', 'OB_LotCoverageMax', 'number'],
+    ['zone_setback_front_min', 'OB_SetbackFront', 'm'], ['zone_setback_side_min', 'OB_SetbackSide', 'm'], ['zone_setback_rear_min', 'OB_SetbackRear', 'm'],
+    ['building_height', 'OB_BuildingHeight', 'm'], ['lot_area', 'OB_SiteArea', 'm2']];
   const r1 = v => Math.round(v * 10) / 10;
 
   // The columns the reader needs, by name. read() takes them from a .vim file with vim-format; a host that already
@@ -172,6 +180,26 @@
       const sets = alarms.map(a => sysOf.get(a.i) || new Set()); const shared = [...sets[0]].filter(s => sets.every(x => x.has(s)));
       if (shared.length) { hf.alarms_interconnected = true; note(hid, 'alarms_interconnected', 'derived', 'All alarms belong to one system in the model'); }
     }
+    // zoning: the zone's limits, and the building's height and lot, from OpenBEP project parameters
+    for (const [fact, nm, kind] of ZONING_PARAMS) {
+      const r = pp(nm); if (!r) continue;
+      const t = (P(r.e, nm) || {}).type || '';
+      let v = r.v;
+      if (kind === 'text') v = String(v).trim();
+      else {
+        const x = parseFloat(v);
+        if (!isFinite(x)) { const k = nm + ' = "' + v + '"'; bad.set(k, (bad.get(k) || 0) + 1); continue; }
+        // Revit stores lengths in feet and areas in square feet; an untyped length from an IFC file is in mm when large
+        v = kind === 'm' ? (/length|distance/i.test(t) ? x * FT / 1000 : !t && fromIfc && x > 300 ? x / 1000 : x) : kind === 'm2' && /area/i.test(t) ? x * FT2 : x;
+        v = Math.round(v * 1000) / 1000;
+      }
+      hf[fact] = v; note(hid, fact, 'obc', where(r));
+    }
+    if (hf.building_height === undefined) {
+      const roofs = levels.filter(l => /roof|toit/i.test(l.name)), first = above[0];
+      if (roofs.length && first) { const top = Math.max(...roofs.map(l => l.elev)); hf.building_height = Math.round(top - first.elev) / 1000; note(hid, 'building_height', 'derived', `From the ${first.name} level to the highest roof level (${roofs.find(l => l.elev === top).name}); the by-law may measure from the ground`); }
+    }
+    if (hf.lot_area > 0 && base.building_area > 0) { hf.lot_coverage = Math.round(base.building_area / hf.lot_area * 1000) / 10; note(hid, 'lot_coverage', 'derived', `Building area ${base.building_area} m² on a lot of ${hf.lot_area} m²`); }
     add('home', hid, 'The whole house', hf);
 
     // storeys
@@ -298,8 +326,8 @@
       const id = gid(r.e), f = { hallway: true };
       const w = mm(r.e, 'OB_ClearWidth');
       if (w !== undefined) { f.hallway_width = w; note(id, 'hallway_width', 'obc', 'OpenBEP OB_ClearWidth on the room'); }
-      f.public_corridor = sharedRoom(r);
-      note(id, 'public_corridor', 'derived', f.public_corridor ? 'A corridor that belongs to no home (no OB_SuiteId) in a building with several homes' : base.is_house ? 'A hallway in a house' : `A hallway inside ${unitOf.get(r.ri) || 'a home'}`);
+      f.public_corridor = sharedRoom(r) || (!base.is_house && /public corridor|corridor commun/i.test(txt(r.e, 'OB_RoomUse')));
+      note(id, 'public_corridor', 'derived', f.public_corridor ? (/public corridor/i.test(txt(r.e, 'OB_RoomUse')) ? 'OB_RoomUse is "Public corridor"' : 'A corridor that belongs to no home (no OB_SuiteId) in a building with several homes') : base.is_house ? 'A hallway in a house' : `A hallway inside ${unitOf.get(r.ri) || 'a home'}`);
       const nok = obc(r.e, 'hallway_narrow_ok');
       f.hallway_narrow_ok = nok === undefined ? false : !!nok; note(id, 'hallway_narrow_ok', nok === undefined ? 'derived' : 'obc', nok === undefined ? 'The model does not mark a second way out at the bedroom end of this hallway, so the full 860 mm applies' : 'Parameter hallway_narrow_ok');
       if (w === undefined) warnings.push(`${r.label}: no OB_ClearWidth, so its width could not be checked.`);
@@ -325,23 +353,39 @@
       add('door', id, (name(i) && name(i) !== typeName(i) ? name(i) + ' (' + typeName(i) + ')' : typeName(i) || 'Door') + (sides.length ? ': ' + sides.map(r => r.label).join(' / ') : ''), f, [i]);
     }
     const RATE = v => { const s = String(v).toLowerCase().replace(',', '.'); const x = parseFloat(s); if (!isFinite(x)) return undefined; if (/min/.test(s)) return Math.round(x); if (/h|hr|heure/.test(s) || x <= 4) return Math.round(x * 60); return Math.round(x); };
-    let seps = 0;
+    // OB_SeparatesSuites on a wall: what it stands between, "U201 / U202" or "U201 / Public corridor". It makes the wall a
+    // separation between homes (or not, when no side is a home), and gives the storeys of the homes it actually bounds.
+    let seps = 0, unsaid = 0;
+    const unitSet = new Set(units.map(u => u.toUpperCase()));
     for (let i = 0; i < n; i++) {
-      if (!/^walls$/i.test(rcat(i))) continue;
-      const fb = P(i, 'OB_FireCompartmentBoundary'); if (!fb || !yes(fb.raw)) continue;
+      if (!/^(walls|floors)$/i.test(rcat(i))) continue;
+      const fb = P(i, 'OB_FireCompartmentBoundary'), between = txt(i, 'OB_SeparatesSuites');
+      if (!(fb && yes(fb.raw)) && !between) continue;
+      if (/^floors$/i.test(rcat(i)) && !between) continue; // a floor counts only when it says which homes it separates
       seps++;
       const id = gid(i), f = { separation: true };
-      note(id, 'separation', 'obc', 'OpenBEP OB_FireCompartmentBoundary on the wall');
+      const sides = between ? between.split(/\s*(?:\/|\||;|,| and | et )\s*/i).map(s => s.trim()).filter(Boolean) : [];
+      const homes = [...new Set(sides.filter(s => unitSet.has(s.toUpperCase())))];
+      if (between) {
+        f.separates = sides.join(' / ');
+        f.separation = homes.length > 0 && !(sides.length === 2 && sides[0].toUpperCase() === sides[1].toUpperCase());
+        note(id, 'separation', 'obc', f.separation ? `OB_SeparatesSuites: "${between}"` : `OB_SeparatesSuites: "${between}" names no two different spaces with a home among them, so it is not a separation between homes`);
+        note(id, 'separates', 'obc', 'OpenBEP OB_SeparatesSuites on the ' + rcat(i).toLowerCase().replace(/s$/, ''));
+        const odd = sides.filter(s => !unitSet.has(s.toUpperCase()) && !/corridor|stair|escalier|couloir|garage|service|mechanical|storage|commercial|exterior|outside/i.test(s));
+        if (units.length && odd.length) warnings.push(`${name(i) || typeName(i) || 'A wall'}: OB_SeparatesSuites names ${odd.map(s => '"' + s + '"').join(', ')}, which is not an OB_SuiteId of any room.`);
+      } else { note(id, 'separation', 'obc', 'OpenBEP OB_FireCompartmentBoundary on the wall'); if (!base.is_house) unsaid++; }
       const rp = P(i, 'OB_FireResistanceRating'), tn = typeName(i);
       let fr = rp && rp.raw !== '' ? RATE(rp.shown || rp.raw) : undefined, how = 'OpenBEP OB_FireResistanceRating: "' + (rp ? rp.shown || rp.raw : '') + '"';
       if (fr === undefined && rp && rp.raw !== '') { const k = 'OB_FireResistanceRating = "' + (rp.shown || rp.raw) + '"'; bad.set(k, (bad.get(k) || 0) + 1); }
       if (fr === undefined) { const m = /(\d+(?:[.,]\d+)?)\s*(h|hr|hour|heure|min)\b/i.exec(tn); if (m) { fr = RATE(m[1] + ' ' + m[2]); how = `Guessed from the wall type name "${tn}"`; } }
       if (fr !== undefined) { f.fire_rating = fr; note(id, 'fire_rating', how.startsWith('Guessed') ? 'derived' : 'obc', how); }
-      if (homeStoreys !== undefined) { f.home_storeys = homeStoreys; note(id, 'home_storeys', 'derived', 'The most floors any home in the building has rooms on'); }
+      if (homes.length) { f.home_storeys = Math.max(...homes.map(h => unitStoreys(units.find(u => u.toUpperCase() === h.toUpperCase())))); note(id, 'home_storeys', 'derived', `The most floors ${homes.join(' or ')} has rooms on`); }
+      else if (homeStoreys !== undefined) { f.home_storeys = homeStoreys; note(id, 'home_storeys', 'derived', 'The most floors any home in the building has rooms on (the wall does not say which homes it separates: OB_SeparatesSuites)'); }
       const lv = levels.find(l => l.li === elLevel[i]);
       add('separation', id, `${name(i) && name(i) !== tn ? name(i) + ': ' : ''}${tn || 'Wall'}${lv ? ' (' + lv.name + ')' : ''}`, f, [i]);
     }
-    if (!base.is_house && !seps) warnings.push('No wall has OB_FireCompartmentBoundary, so the fire separations between homes could not be checked.');
+    if (!base.is_house && !seps) warnings.push('No wall has OB_FireCompartmentBoundary or OB_SeparatesSuites, so the fire separations between homes could not be checked.');
+    if (unsaid) warnings.push(`${unsaid} fire separation${unsaid > 1 ? 's do' : ' does'} not say what ${unsaid > 1 ? 'they separate' : 'it separates'} (OB_SeparatesSuites, for example "U201 / Public corridor"), so ${unsaid > 1 ? 'each was' : 'it was'} taken as a separation between homes, with the storeys of the tallest home.`);
 
     for (const e of elements) for (const k of Object.keys(e.facts)) if (!(prov[e.id] || {})[k] && baseProv[k]) note(e.id, k, baseProv[k].from, baseProv[k].note);
     for (const [k, c] of bad) warnings.push(`${c} element${c > 1 ? 's have' : ' has'} ${k}, which is not a ${/OB_Interconnected|interconnected|hardwired|battery|ceiling/i.test(k) ? 'yes/no' : 'number'}, so it was left out.`);
@@ -353,6 +397,6 @@
       elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
     };
   }
-  const api = { VERSION, COLUMNS, read, build };
+  const api = { VERSION, COLUMNS, read, build, ZONING_PARAMS };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCVim = api;
 })(typeof self !== 'undefined' ? self : this);

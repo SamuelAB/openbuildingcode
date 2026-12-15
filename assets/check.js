@@ -41,6 +41,8 @@
     $('#site').innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km }) + BCZoning.fireCard(f, { address: hit.label });
     run();
   });
+  // a zone typed on the zoning card (cities with no open zoning data, such as Montréal)
+  document.addEventListener('bczoning', e => { if (site) { site.z = e.detail; run(); } });
   // the zoning facts a model can be compared with today
   function siteChecks(parsed) {
     if (!site) return '';

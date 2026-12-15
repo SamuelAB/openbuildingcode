@@ -22,6 +22,17 @@ SUITE = 'ad3db6b8-aac6-5eee-a741-92f1ff39ee13'   # OB_SuiteId, proposed in the o
 CW = 'aa99be3b-df2e-557e-b0ad-21d1a942c34b'      # OB_ClearWidth, same
 RATED = 'Interior - 138mm Partition (1-hr)'
 P = lambda n, on, t, g='openbep', b='instance', **k: dict(name=n, on=on, type=t, binding=b, guid=g, **k)
+# Zoning limits on Project Information, as Start a project writes them (data/zoning/zones/QC-montreal.json, Plateau
+# zone sheets). Lengths in mm, as for every Length parameter here.
+ZONING_P = [P('OB_ZoneCode', 'ProjectInformation', 'Text'), P('OB_ZoneUses', 'ProjectInformation', 'Text'),
+            P('OB_DwellingUnitsMin', 'ProjectInformation', 'Integer'), P('OB_DwellingUnitsMax', 'ProjectInformation', 'Integer'),
+            P('OB_StoreysMin', 'ProjectInformation', 'Integer'), P('OB_StoreysMax', 'ProjectInformation', 'Integer'),
+            P('OB_HeightMax', 'ProjectInformation', 'Length'), P('OB_BuildingHeight', 'ProjectInformation', 'Length'),
+            P('OB_LotCoverageMin', 'ProjectInformation', 'Number'), P('OB_LotCoverageMax', 'ProjectInformation', 'Number'),
+            P('OB_SetbackSide', 'ProjectInformation', 'Length'), P('OB_SetbackRear', 'ProjectInformation', 'Length')]
+def zoning(zone, smin, height_mm):
+    return dict(OB_ZoneCode=zone, OB_ZoneUses='H.2-4', OB_DwellingUnitsMin=2, OB_DwellingUnitsMax=8, OB_StoreysMin=smin, OB_StoreysMax=3,
+                OB_HeightMax=12500, OB_BuildingHeight=height_mm, OB_LotCoverageMin=30, OB_LotCoverageMax=70, OB_SetbackSide=1500, OB_SetbackRear=3000)
 OK_WIN = {'OB_ClearOpeningArea': 0.45, 'OB_ClearOpeningMinDimension': 450}
 SMALL_WIN = {'OB_ClearOpeningArea': 0.30, 'OB_ClearOpeningMinDimension': 300}
 
@@ -102,7 +113,8 @@ def triplex():
                     P('OB_StoreysAboveGrade', 'ProjectInformation', 'Integer'), P('OB_BuildingArea', 'ProjectInformation', 'Area'),
                     P('OB_Sprinklered', 'ProjectInformation', 'YesNo'), P('OB_SecondarySuite', 'ProjectInformation', 'YesNo'),
                     P('OB_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Municipality', 'ProjectInformation', 'Text'),
-                    P('OB_ApplicableCode', 'ProjectInformation', 'Text')],
+                    P('OB_ApplicableCode', 'ProjectInformation', 'Text'),
+                    P('OB_SiteArea', 'ProjectInformation', 'Area')] + ZONING_P,
         rooms=rooms, windows=windows, doors=doors, alarms=alarms,
         # Outdoor front stair: 15 risers of 203 mm from the sidewalk up to the level 2 landing, in front of the facade
         stairs=[dict(name='EXT-FRONT', base_level='Level 1', top_level='Level 2', start=[6600, -3600], direction='y', width_mm=900,
@@ -110,7 +122,8 @@ def triplex():
                      railings=[dict(kind='Handrail', height_mm=800, values={}), dict(kind='Guard', height_mm=920, values={'OB_InfillMaxOpening': 120})])],
         project=dict(name='Triplex, Plateau-Mont-Royal (test)', number='TB-MTL-1', values=dict(
             OB_DwellingUnit=3, OB_StoreysAboveGrade=3, OB_BuildingArea=100, OB_Sprinklered=0, OB_SecondarySuite=0,
-            OB_ProvinceTerritory='Québec', OB_Municipality='TBD', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)')),
+            OB_ProvinceTerritory='Québec', OB_Municipality='TBD', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
+            OB_SiteArea=205.2, **zoning('0443', 2, 9000))),
         expected=dict(
             quality=[dict(param='OB_ProvinceTerritory', kind='not-allowed', value='Québec'),
                      dict(param='OB_MajorOccupancy', kind='not-allowed', value='Résidentiel'),
@@ -125,10 +138,14 @@ def triplex():
                   dict(check='smoke alarms', rule='smoke-alarms-bedrooms', result='fail', why='Seeded: no alarm in F2 Double bedroom', routes=['ifc']),
                   dict(check='smoke alarms interconnected', rule='smoke-alarms-linked', result='fail', why='Seeded: SA-3-B1 not interconnected', routes=['ifc']),
                   dict(check='handrail height', rule='handrail-height', result='fail', why='Outdoor stair handrail 800 mm, under 865 mm', routes=['ifc']),
-                  dict(check='guard openings', rule='guard-openings', result='fail', why='OB_InfillMaxOpening 120 mm, over 100 mm', routes=['ifc'])],
+                  dict(check='guard openings', rule='guard-openings', result='fail', why='OB_InfillMaxOpening 120 mm, over 100 mm', routes=['ifc']),
+                  dict(check='dwellings allowed', rule='zoning-uses', result='fail', why='The seeded misspelling OB_DwellingUnit hides the 3 homes, so the reader assumes one home, under the 2 that H.2-4 needs. With OB_DwellingUnits = 3 this passes.'),
+                  dict(check='storeys', rule='zoning-storeys', result='pass', why='3 storeys, 2 to 3 allowed'),
+                  dict(check='lot coverage', rule='zoning-coverage', result='pass', why='100 m2 on 205.2 m2 (OB_SiteArea): 48.7 %, between 30 and 70 %'),
+                  dict(check='height', rule='zoning-height', result='pass', why='9.0 m (OB_BuildingHeight), under 12.5 m')],
             probes=[dict(check='outdoor stair rise', rules=['rise-private', 'rise-public'], why='203 mm risers: over 200 mm either way. Which rule the checker picks for an outdoor stair serving two flats is itself the test.'),
                     dict(check='hallway width', rule='hallway-width', where='F2 Hall', why='OB_ClearWidth 840 mm, under 860 mm. Not yet proven on any test building.'),
-                    dict(check='Quebec edition', why='OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules.')],
+                    dict(check='Quebec edition', why='OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it now says so and refers the articles Quebec changes.')],
             cannot_see=[dict(check='stairs, railings and smoke alarms on the native route', why="Revit 2020's VIM export leaves out stairs and family instances (see house.json).")],
             routes={'native': "Revit's own VIM export (mtl_triplex.vim).", 'ifc': 'IFC export with space boundaries, ifc2vim, then vim_room_links.js (mtl_triplex-ifc-rooms.vim).'}))
     return spec
@@ -141,11 +158,11 @@ def walkup():
     for lv, k, _, h in L:
         def W(i, a, b, t='Generic - 200mm', v=None):
             walls.append(dict(id=k + '-' + i, level=lv, **{'from': a}, to=b, height_mm=h, type=t, values=v or {}))
-        sep = lambda r: {'OB_FireCompartmentBoundary': 1, 'OB_FireResistanceRating': r}
+        sep = lambda r, u: {'OB_FireCompartmentBoundary': 1, 'OB_FireResistanceRating': r, 'OB_SeparatesSuites': u + ' / Public corridor'}
         W('south', [0, 0], [13400, 0]); W('east', [13400, 0], [13400, 12200]); W('north', [13400, 12200], [0, 12200]); W('west', [0, 12200], [0, 0])
         # seeded: level 3 west stair-hall wall marked 30 min where 45 min is needed around suites and exits
-        W('hall-w', [5800, 0], [5800, 12200], RATED, sep('30 min' if k == '3' else '1 h'))
-        W('hall-e', [7600, 0], [7600, 12200], RATED, sep('1 h'))
+        W('hall-w', [5800, 0], [5800, 12200], RATED, sep('30 min' if k == '3' else '1 h', 'U%s01' % k))
+        W('hall-e', [7600, 0], [7600, 12200], RATED, sep('1 h', 'U%s02' % k))
         W('landing', [5800, 6000], [7600, 6000], 'Generic - 150mm')
         for side, x0, x1 in (('w', 0, 5800), ('e', 7600, 13400)):
             W(side + '-front', [x0, 4600], [x1, 4600], 'Generic - 150mm')
@@ -185,8 +202,9 @@ def walkup():
               'wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom '
               'window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded '
               'parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use '
-              '(Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the '
-              'room uses "Public corridor" and "Exit stair", which are not on OpenBEP\'s OB_RoomUse list.',
+              '(Chambre), U002 Kitchen with no OB_MajorOccupancy. Room uses "Public corridor" and "Exit stair" are on the '
+              'OB_RoomUse list (added Dec 15 2026). Hall walls say what they separate (OB_SeparatesSuites). Zone 0390 '
+              '(Plateau, H.2-4 = 2 to 8 homes, exactly 3 storeys, 12.5 m) is on Project Information.',
         sources=['Typical post-war Montreal walk-up plan; not one surveyed address.'],
         template=TEMPLATE,
         save_as='C:/Users/Sam-Beast/Architecture/testbuildings/mtl_walkup.rvt',
@@ -199,21 +217,22 @@ def walkup():
                     P('OB_ClearOpeningArea', 'Windows', 'Area'), P('OB_ClearOpeningMinDimension', 'Windows', 'Length'),
                     P('OB_Interconnected', 'FireAlarmDevices', 'YesNo'),
                     P('OB_FireCompartmentBoundary', 'Walls', 'YesNo'), P('OB_FireResistanceRating', 'Walls', 'Text'),
+                    P('OB_SeparatesSuites', 'Walls', 'Text'),
                     P('OB_DwellingUnits', 'ProjectInformation', 'Integer'), P('OB_StoreysAboveGrade', 'ProjectInformation', 'Integer'),
                     P('OB_BuildingArea', 'ProjectInformation', 'Area'), P('OB_Sprinklered', 'ProjectInformation', 'YesNo', 'random', defect='wrong-guid'),
                     P('OB_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Municipality', 'ProjectInformation', 'Text'),
-                    P('OB_ApplicableCode', 'ProjectInformation', 'Text')],
+                    P('OB_ApplicableCode', 'ProjectInformation', 'Text')] + ZONING_P,
         rooms=rooms, windows=windows, doors=doors, alarms=alarms,
         stairs=[dict(name='ST-%d' % i, base_level=a, top_level=b, start=[6300, 6400], direction='y', width_mm=1100, risers=r, tread_mm=255, values={})
                 for i, (a, b, r) in enumerate([('Level 1', 'Level 2', 15), ('Level 2', 'Level 3', 15)], 1)],
         project=dict(name='Walk-up, Montréal (test)', number='TB-MTL-2', values=dict(
             OB_DwellingUnits=8, OB_StoreysAboveGrade=3, OB_BuildingArea=163, OB_Sprinklered=0,
-            OB_ProvinceTerritory='QC', OB_Municipality='Montréal', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)')),
+            OB_ProvinceTerritory='QC', OB_Municipality='Montréal', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
+            **zoning('0390', 3, 9600))),
         expected=dict(
             quality=[dict(param='OB_OccupantLoad', kind='wrong-type'),
                      dict(param='OB_Sprinklered', kind='wrong-guid'),
                      dict(param='OB_RoomUse', kind='not-allowed', value='Chambre'),
-                     dict(param='OB_RoomUse', kind='not-allowed', value='Public corridor'),
                      dict(param='OB_MajorOccupancy', kind='empty', room='U002 Kitchen', routes=['native'])],
             code=[dict(check='public corridor width', rule='corridor-width', where_has='Corridor 3', result='fail', why='Seeded: closet in the landing, 1000 mm clear, under 1100 mm'),
                   dict(check='public corridor width', rule='corridor-width', where_has='Corridor 1', result='pass', why='1700 mm'),
@@ -224,8 +243,11 @@ def walkup():
                   dict(check='bedroom window opening', rule='bedroom-escape-size', where='U001 Bedroom 1', result='fail', why='Seeded basement hopper, 0.30 m2 and 300 mm', routes=['ifc']),
                   dict(check='bedroom window opening', rule='bedroom-escape-size', where='U002 Bedroom 1', result='pass', why='0.45 m2 and 450 mm', routes=['ifc']),
                   dict(check='smoke alarms', rule='smoke-alarms-bedrooms', result='fail', why='Seeded: none in U302 Bedroom 2', routes=['ifc']),
-                  dict(check='smoke alarms interconnected', rule='smoke-alarms-linked', result='fail', why='Seeded: SA-U201-L not interconnected', routes=['ifc'])],
-            probes=[dict(check='Quebec edition', why='Same as the triplex: the model says Quebec code, the rules are NBC 2020.'),
+                  dict(check='smoke alarms interconnected', rule='smoke-alarms-linked', result='fail', why='Seeded: SA-U201-L not interconnected', routes=['ifc']),
+                  dict(check='dwellings allowed', rule='zoning-uses', result='pass', why='8 homes; H.2-4 allows 2 to 8 (H.4 is 4 to 8 homes). The first answer key said fail, reading H.2-4 as 2 to 4 homes.'),
+                  dict(check='storeys', rule='zoning-storeys', result='pass', why='3 storeys; the zone requires exactly 3'),
+                  dict(check='height', rule='zoning-height', result='pass', why='9.6 m (OB_BuildingHeight), under 12.5 m')],
+            probes=[dict(check='Quebec edition', why='Same as the triplex: the model says Quebec code, the rules are NBC 2020. The checker now refers the 155 articles Quebec changes and says so.'),
                     dict(check='basement bedroom sill', why='Basement windows have 1300 mm sills. No OB parameter carries sill height above the floor yet, so 9.9.10.1 cannot be fully checked.')],
             cannot_see=[dict(check='stairs and smoke alarms on the native route', why="Revit 2020's VIM export leaves out stairs and family instances (see house.json).")],
             routes={'native': "Revit's own VIM export (mtl_walkup.vim).", 'ifc': 'IFC export with space boundaries, ifc2vim, then vim_room_links.js (mtl_walkup-ifc-rooms.vim).'}))

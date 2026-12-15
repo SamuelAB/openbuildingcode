@@ -15,6 +15,8 @@
    "sheet": "http://www1.ville.montreal.qc.ca/CartesInteractives/plateau/zonage/RU_Zone_0390.pdf",
    "sheet_updated": "2025-11-28",
    "uses": "H.2-4",
+   "units_min": 2,
+   "units_max": 8,
    "storeys_min": 3,
    "storeys_max": 3,
    "height_max_m": 12.5,
@@ -31,7 +33,7 @@
   "ruleset_stack_label": "National Building Code 2020, as changed by Quebec, plus Montréal rules",
   "encoded": "clear-code/nbc2020-part9 (data/code/nbc2020-part9.json)",
   "valid_here": "changed-here",
-  "gap": "No Quebec ruleset is encoded: the checker runs NBC 2020 Part 9 as written, while Montréal enforces the Quebec Construction Code, Chapter I."
+  "gap": "No Quebec ruleset is encoded: the checker runs NBC 2020 Part 9 as written, while Montréal enforces the Quebec Construction Code, Chapter I. Until there is one, results on the articles Quebec changes are marked changed here and the decision is refer."
  },
  "targets": {
   "openbep_parameters_filled": [
@@ -48,7 +50,8 @@
    "value": "4365-4375, rue Fabre, Montréal (Québec)",
    "type": "text",
    "from": "typed",
-   "label": "Site address"
+   "label": "Site address",
+   "builtin": "Project Address"
   },
   {
    "name": "OB_Municipality",
@@ -65,20 +68,22 @@
    "label": "Province or territory"
   },
   {
-   "name": "OB_Latitude",
+   "name": "Latitude",
    "value": 45.53097,
    "type": "number",
    "from": "address",
-   "label": "Latitude of the site",
-   "unit": "degrees"
+   "label": "Latitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
-   "name": "OB_Longitude",
+   "name": "Longitude",
    "value": -73.57391,
    "type": "number",
    "from": "address",
-   "label": "Longitude of the site",
-   "unit": "degrees"
+   "label": "Longitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
    "name": "OB_ApplicableCode",
@@ -133,7 +138,7 @@
   {
    "name": "OB_OccupantLoad",
    "value": 32,
-   "type": "integer",
+   "type": "number",
    "from": "worked-out",
    "label": "People the building is designed for (two per bedroom)"
   },
@@ -166,7 +171,28 @@
    "label": "Zoning by-law"
   },
   {
-   "name": "OB_MaxBuildingHeight",
+   "name": "OB_ZoneUses",
+   "value": "H.2-4",
+   "type": "text",
+   "from": "zoning",
+   "label": "Uses the zone allows, as the by-law writes them"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest homes the zone allows"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "value": 8,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Most homes the zone allows"
+  },
+  {
+   "name": "OB_HeightMax",
    "value": 12.5,
    "type": "number",
    "from": "zoning",
@@ -174,14 +200,21 @@
    "unit": "m"
   },
   {
-   "name": "OB_MaxStoreys",
+   "name": "OB_StoreysMin",
+   "value": 3,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest storeys the zone allows"
+  },
+  {
+   "name": "OB_StoreysMax",
    "value": 3,
    "type": "integer",
    "from": "zoning",
    "label": "Storeys the zone allows"
   },
   {
-   "name": "OB_SideSetback",
+   "name": "OB_SetbackSide",
    "value": 1.5,
    "type": "number",
    "from": "zoning",
@@ -189,7 +222,7 @@
    "unit": "m"
   },
   {
-   "name": "OB_RearSetback",
+   "name": "OB_SetbackRear",
    "value": 3,
    "type": "number",
    "from": "zoning",
@@ -197,7 +230,15 @@
    "unit": "m"
   },
   {
-   "name": "OB_MaxLotCoverage",
+   "name": "OB_LotCoverageMin",
+   "value": 30,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building must cover, at least",
+   "unit": "%"
+  },
+  {
+   "name": "OB_LotCoverageMax",
    "value": 70,
    "type": "number",
    "from": "zoning",
@@ -315,11 +356,6 @@
     "value": "Chambre"
    },
    {
-    "param": "OB_RoomUse",
-    "kind": "not-allowed",
-    "value": "Public corridor"
-   },
-   {
     "param": "OB_MajorOccupancy",
     "kind": "empty",
     "room": "U002 Kitchen",
@@ -332,8 +368,8 @@
    {
     "check": "dwellings allowed",
     "rule": "zoning-uses",
-    "result": "fail",
-    "why": "Zone 0390 allows H.2-4 (2 to 4 dwellings); the walk-up has 8."
+    "result": "pass",
+    "why": "Zone 0390 allows H.2-4: H.2 to H.4, 2 to 8 homes (H.4 is 4 to 8). The walk-up has 8. The first key read H.2-4 as 2 to 4 homes and said fail."
    },
    {
     "check": "storeys",
@@ -345,7 +381,7 @@
   "probes": [
    {
     "check": "Quebec edition",
-    "why": "Same as the triplex: the model says Quebec code, the rules are NBC 2020."
+    "why": "Same as the triplex: the model says Quebec code, the rules are NBC 2020. The checker now refers the 155 articles Quebec changes and says so."
    },
    {
     "check": "basement bedroom sill",

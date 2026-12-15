@@ -1,0 +1,348 @@
+{
+ "edition": "Clear Code zoning 0.1",
+ "status": "draft: generic zoning limits, not tied to one by-law",
+ "based_on": {
+  "code": "The zone's own by-law, as carried by the model",
+  "short": "Zoning",
+  "note": "These rules hold no numbers of their own. Every limit comes from the model's OpenBEP project parameters (OB_StoreysMax, OB_HeightMax...), which Start a project fills from the zone. So the same rules work in every town."
+ },
+ "scope": "Homes allowed, storeys, height, lot coverage and setbacks of the zone the lot is in.",
+ "how_to_read": "Same format as the building code rules (data/code/nbc2020-part9.json). A limit written {\"fact\": ...} is read from that fact, so a zone that sets no limit leaves that requirement out (only_if). A rule applies only when the model names its zone (OB_ZoneCode).",
+ "facts_from_openbep": [
+  {
+   "fact": "zone_code",
+   "param": "OB_ZoneCode",
+   "kind": "text"
+  },
+  {
+   "fact": "zone_uses",
+   "param": "OB_ZoneUses",
+   "kind": "text"
+  },
+  {
+   "fact": "zone_dwellings_min",
+   "param": "OB_DwellingUnitsMin",
+   "kind": "number"
+  },
+  {
+   "fact": "zone_dwellings_max",
+   "param": "OB_DwellingUnitsMax",
+   "kind": "number"
+  },
+  {
+   "fact": "zone_storeys_min",
+   "param": "OB_StoreysMin",
+   "kind": "number"
+  },
+  {
+   "fact": "zone_storeys_max",
+   "param": "OB_StoreysMax",
+   "kind": "number"
+  },
+  {
+   "fact": "zone_height_max",
+   "param": "OB_HeightMax",
+   "kind": "m"
+  },
+  {
+   "fact": "zone_coverage_min",
+   "param": "OB_LotCoverageMin",
+   "kind": "number"
+  },
+  {
+   "fact": "zone_coverage_max",
+   "param": "OB_LotCoverageMax",
+   "kind": "number"
+  },
+  {
+   "fact": "zone_setback_front_min",
+   "param": "OB_SetbackFront",
+   "kind": "m"
+  },
+  {
+   "fact": "zone_setback_side_min",
+   "param": "OB_SetbackSide",
+   "kind": "m"
+  },
+  {
+   "fact": "zone_setback_rear_min",
+   "param": "OB_SetbackRear",
+   "kind": "m"
+  },
+  {
+   "fact": "building_height",
+   "param": "OB_BuildingHeight",
+   "kind": "m"
+  },
+  {
+   "fact": "lot_area",
+   "param": "OB_SiteArea",
+   "kind": "m2"
+  }
+ ],
+ "derived_facts": {
+  "lot_coverage": "building_area (OB_BuildingArea) / lot_area (OB_SiteArea) x 100",
+  "building_height": "when OB_BuildingHeight is blank: from the first storey above ground to the highest level named roof or toit",
+  "dwelling_units": "OB_DwellingUnits",
+  "storeys": "OB_StoreysAboveGrade"
+ },
+ "groups": [
+  {
+   "id": "zoning",
+   "title": "Zoning"
+  }
+ ],
+ "rules": [
+  {
+   "id": "zoning-uses",
+   "group": "zoning",
+   "title": "Number of homes the zone allows",
+   "plain": "The zone sets how many homes a building may hold. The building's homes must be within that range.",
+   "when": [
+    {
+     "fact": "zone_code",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "dwelling_units",
+     "min": {
+      "fact": "zone_dwellings_min"
+     },
+     "unit": "homes",
+     "only_if": [
+      {
+       "fact": "zone_dwellings_min",
+       "present": true
+      }
+     ]
+    },
+    {
+     "fact": "dwelling_units",
+     "max": {
+      "fact": "zone_dwellings_max"
+     },
+     "unit": "homes",
+     "only_if": [
+      {
+       "fact": "zone_dwellings_max",
+       "present": true
+      }
+     ]
+    },
+    {
+     "manual": "The zone does not give a number of homes. Read the uses it allows (OB_ZoneUses) against the zone sheet.",
+     "only_if": [
+      {
+       "fact": "zone_dwellings_min",
+       "present": false
+      },
+      {
+       "fact": "zone_dwellings_max",
+       "present": false
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "zoning",
+    "provision": "uses allowed in the zone"
+   }
+  },
+  {
+   "id": "zoning-storeys",
+   "group": "zoning",
+   "title": "Storeys the zone allows",
+   "plain": "The building's storeys must be within the zone's minimum and maximum.",
+   "when": [
+    {
+     "fact": "zone_code",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "storeys",
+     "min": {
+      "fact": "zone_storeys_min"
+     },
+     "unit": "storeys",
+     "only_if": [
+      {
+       "fact": "zone_storeys_min",
+       "present": true
+      }
+     ]
+    },
+    {
+     "fact": "storeys",
+     "max": {
+      "fact": "zone_storeys_max"
+     },
+     "unit": "storeys",
+     "only_if": [
+      {
+       "fact": "zone_storeys_max",
+       "present": true
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "zoning",
+    "provision": "storeys"
+   }
+  },
+  {
+   "id": "zoning-height",
+   "group": "zoning",
+   "title": "Height the zone allows",
+   "plain": "The building must be no taller than the zone allows, measured the way the by-law measures it.",
+   "when": [
+    {
+     "fact": "zone_code",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "building_height",
+     "max": {
+      "fact": "zone_height_max"
+     },
+     "unit": "m",
+     "only_if": [
+      {
+       "fact": "zone_height_max",
+       "present": true
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "zoning",
+    "provision": "height"
+   }
+  },
+  {
+   "id": "zoning-coverage",
+   "group": "zoning",
+   "title": "Share of the lot the building covers",
+   "plain": "The building's footprint, as a share of the lot, must be within the zone's minimum and maximum.",
+   "when": [
+    {
+     "fact": "zone_code",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "lot_coverage",
+     "min": {
+      "fact": "zone_coverage_min"
+     },
+     "unit": "%",
+     "only_if": [
+      {
+       "fact": "zone_coverage_min",
+       "present": true
+      }
+     ]
+    },
+    {
+     "fact": "lot_coverage",
+     "max": {
+      "fact": "zone_coverage_max"
+     },
+     "unit": "%",
+     "only_if": [
+      {
+       "fact": "zone_coverage_max",
+       "present": true
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "zoning",
+    "provision": "lot coverage"
+   }
+  },
+  {
+   "id": "zoning-setbacks",
+   "group": "zoning",
+   "title": "Distance from the lot lines",
+   "plain": "The building must keep at least the zone's distance from the front, side and rear lot lines. Models rarely carry the lot lines, so this is usually confirmed on the site plan.",
+   "when": [
+    {
+     "fact": "zone_code",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "setback_front",
+     "min": {
+      "fact": "zone_setback_front_min"
+     },
+     "unit": "m",
+     "only_if": [
+      {
+       "fact": "zone_setback_front_min",
+       "present": true
+      }
+     ],
+     "else_site": "Front setback: confirm on the site plan or certificate of location"
+    },
+    {
+     "fact": "setback_side",
+     "min": {
+      "fact": "zone_setback_side_min"
+     },
+     "unit": "m",
+     "only_if": [
+      {
+       "fact": "zone_setback_side_min",
+       "present": true
+      }
+     ],
+     "else_site": "Side setbacks: confirm on the site plan or certificate of location (in Montréal they apply only where the building is not built against the neighbour)"
+    },
+    {
+     "fact": "setback_rear",
+     "min": {
+      "fact": "zone_setback_rear_min"
+     },
+     "unit": "m",
+     "only_if": [
+      {
+       "fact": "zone_setback_rear_min",
+       "present": true
+      }
+     ],
+     "else_site": "Rear setback: confirm on the site plan or certificate of location"
+    }
+   ],
+   "source": {
+    "kind": "zoning",
+    "provision": "setbacks"
+   }
+  }
+ ]
+}

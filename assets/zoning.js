@@ -10,13 +10,16 @@
     ['zone', 'Zone'],
     ['uses', 'Buildings and uses allowed'],
     ['height_max_m', 'Maximum height', 'm'],
+    ['storeys_min', 'Minimum storeys'],
     ['storeys_max', 'Maximum storeys'],
     ['front_setback_min_m', 'Front setback, at least', 'm'],
     ['side_setback_min_m', 'Side setback, at least', 'm'],
     ['flanking_setback_min_m', 'Street-side setback on a corner lot, at least', 'm'],
     ['rear_setback_min_m', 'Rear setback, at least', 'm'],
+    ['coverage_min_pct', 'Share of the lot a building must cover, at least', '%'],
     ['coverage_max_pct', 'Share of the lot a building may cover, at most', '%'],
     ['far_max', 'Floor area allowed, as a multiple of the lot area'],
+    ['units_min', 'Homes in the building, at least'],
     ['units_max', 'Homes allowed on the lot, at most'],
     ['units_per_ha_max', 'Homes per hectare, at most'],
     ['lot_width_min_m', 'Lot width, at least', 'm'],
@@ -90,8 +93,10 @@
     input.addEventListener('blur', () => setTimeout(close, 150));
   }
 
-  async function lookup(placeId, lat, lon) {
-    const [z, s] = await Promise.all([get(`/api/zoning?place=${encodeURIComponent(placeId)}&lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}`), sources()]);
+  // pick: { borough, zone } for a city with no open zoning data (Montréal), where the person types the zone
+  async function lookup(placeId, lat, lon, pick) {
+    const extra = pick && pick.borough ? `&borough=${encodeURIComponent(pick.borough)}&zone=${encodeURIComponent(pick.zone || '')}` : '';
+    const [z, s] = await Promise.all([get(`/api/zoning?place=${encodeURIComponent(placeId)}&lat=${(+lat).toFixed(6)}&lon=${(+lon).toFixed(6)}${extra}`), sources()]);
     const cfg = (s && s.places && s.places[placeId]) || null;
     return z || { place: placeId, lat, lon, status: 'unreachable', facts: {}, missing: FACTS.map(f => f[0]), layers: [], bylaw: cfg && cfg.bylaw, map: cfg && cfg.map };
   }
@@ -107,12 +112,15 @@
   }
   function source(f) {
     const s = f.from || {};
+    if (s.kind === 'typed') return `You typed it${s.url ? `, from <a href="${esc(s.url)}" rel="noopener">${esc(s.title || 'the city map')}</a>` : ''}`;
     if (s.kind === 'city-map') return `<a href="${esc(s.url)}" rel="noopener">${esc(s.publisher || s.title)} zoning map</a>${s.data_date ? `, data dated ${date(s.data_date)}` : ''}; read live ${date(s.read_at)}`;
     return `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}${s.section ? ', subsection ' + esc(s.section) : ''}</a>${s.read_on ? `; we read it ${date(s.read_on)}` : ''}`;
   }
 
   // opts: { address, town, how, km }
+  let lastOpts = {};
   function card(z, opts = {}) {
+    if (z && z.pick) lastOpts = opts;
     const t = opts.town;
     const where = esc(opts.address || (t && t.name) || '');
     const facts = z.facts || {};
@@ -127,6 +135,7 @@
     const town = t ? esc(t.name) : 'this town';
     let head, lede;
     if (z.status === 'found') { head = `Zone ${esc(facts.zone.value)}`; lede = facts.zone.name ? esc(facts.zone.name) + '.' : ''; }
+    else if (z.status === 'pick-zone') { head = `Type the zone for ${town}`; lede = `${town} doesn't publish its zoning as open data. Find the zone number on the City's map, then pick the borough and type it here. We fill in the rules we have read for that zone and link its zone sheet.`; }
     else if (z.status === 'outside') { head = 'No zone found at this point'; lede = `The point the address finder gave falls outside every zone on ${town}'s map, often a street or a park edge. Try the full civic address, or check the official map.`; }
     else if (z.status === 'error' || z.status === 'unreachable') { head = 'The city\'s zoning map did not answer'; lede = `${town}'s map service did not reply just now. Try again in a minute, or use the official map below.`; }
     else { head = `No open zoning data for ${town} yet`; lede = linkList ? `${town} doesn't publish its zoning in a form a computer can read, or we haven't connected it yet. Its official zoning sources are below.` : `We haven't found where ${town} publishes its zoning map yet.`; }
@@ -140,10 +149,33 @@
       ${rows ? `<div class="table-wrap"><table class="zn-table"><thead><tr><th>What</th><th>Rule here</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}
       ${notes}
       ${missing.length && z.status === 'found' ? `<p class="zn-missing"><b>Not in open data yet:</b> ${missing.map(([, l]) => esc(l.replace(/, at (least|most)$/, '').toLowerCase())).join(', ')}. Read ${rules && rules.url ? 'the rules for this zone' : 'the by-law'} for these.</p>` : ''}
+      ${z.pick ? pickForm(z) : ''}
       ${linkList ? `<ul class="zn-links">${linkList}</ul>` : ''}
       ${z.status === 'found' ? `<p class="fine">The zone comes straight from the city's own map at this point. Exceptions, overlays and amendments for a single property can change these numbers, and the by-law text governs. For software: <a href="/api/zoning?place=${esc(z.place)}&amp;lat=${z.lat}&amp;lon=${z.lon}">this answer as data</a>.</p>` : ''}
     </article>`;
   }
+
+  // Montréal and other cities with no open zoning data: borough + zone number, typed by the person
+  function pickForm(z) {
+    const p = z.pick, cur = z.borough || '', zone = z.facts && z.facts.zone ? z.facts.zone.value : '';
+    const rows = p.boroughs.map(b => `<tr><td>${esc(b.name)}</td><td>${b.bylaw ? (b.bylaw.url ? `<a href="${esc(b.bylaw.url)}" rel="noopener">${esc(b.bylaw.title)}</a>` : esc(b.bylaw.title)) : ''}</td><td>${b.zone_sheet ? 'one sheet per zone' : b.zone_grid ? `<a href="${esc(b.zone_grid.url)}" rel="noopener">${esc(b.zone_grid.title)}</a>` : b.zone_map ? `<a href="${esc(b.zone_map)}" rel="noopener">borough map</a>` : 'in the by-law'}</td></tr>`).join('');
+    return `<form class="zn-pick" data-place="${esc(z.place)}" data-lat="${esc(z.lat)}" data-lon="${esc(z.lon)}">
+        <label>Borough <select name="borough" required><option value="">Choose…</option>${p.boroughs.map(b => `<option value="${esc(b.id)}"${b.id === cur ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>
+        <label>Zone number <input name="zone" value="${esc(zone)}" placeholder="0390" size="8" required pattern="[A-Za-z0-9.\\-]{1,12}"></label>
+        <button class="btn ghost" type="submit">${zone ? 'Change zone' : 'Use this zone'}</button>
+        ${p.find_zone ? `<a href="${esc(p.find_zone.url)}" rel="noopener">${esc(p.find_zone.title)}</a>` : ''}
+      </form>
+      <details class="fine"><summary>Each borough's zoning by-law</summary><div class="table-wrap"><table class="zn-table"><thead><tr><th>Borough</th><th>By-law</th><th>Zone rules</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  }
+  // a typed zone replaces the card in place, and tells the page (event "bczoning", detail = the new result)
+  document.addEventListener('submit', async e => {
+    const f = e.target.closest && e.target.closest('form.zn-pick'); if (!f) return;
+    e.preventDefault();
+    const d = new FormData(f), z = await lookup(f.dataset.place, +f.dataset.lat, +f.dataset.lon, { borough: d.get('borough'), zone: String(d.get('zone') || '').trim() });
+    const art = f.closest('article');
+    if (art) { const box = document.createElement('div'); box.innerHTML = card(z, lastOpts); art.replaceWith(box.firstElementChild); }
+    document.dispatchEvent(new CustomEvent('bczoning', { detail: z }));
+  });
 
   // ---------- nearest fire station (via /api/fire: OpenStreetMap stations, OSRM road times) ----------
   async function fire(lat, lon) {

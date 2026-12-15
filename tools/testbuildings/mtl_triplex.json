@@ -677,6 +677,97 @@
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
+  },
+  {
+   "name": "OB_SiteArea",
+   "on": "ProjectInformation",
+   "type": "Area",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ZoneCode",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ZoneUses",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_StoreysMax",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_HeightMax",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_BuildingHeight",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_LotCoverageMin",
+   "on": "ProjectInformation",
+   "type": "Number",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_LotCoverageMax",
+   "on": "ProjectInformation",
+   "type": "Number",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SetbackSide",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SetbackRear",
+   "on": "ProjectInformation",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
   }
  ],
  "rooms": [
@@ -1171,7 +1262,20 @@
    "OB_SecondarySuite": 0,
    "OB_ProvinceTerritory": "Québec",
    "OB_Municipality": "TBD",
-   "OB_ApplicableCode": "Code de construction du Québec, chapitre I (CNB 2015 modifié)"
+   "OB_ApplicableCode": "Code de construction du Québec, chapitre I (CNB 2015 modifié)",
+   "OB_SiteArea": 205.2,
+   "OB_ZoneCode": "0443",
+   "OB_ZoneUses": "H.2-4",
+   "OB_DwellingUnitsMin": 2,
+   "OB_DwellingUnitsMax": 8,
+   "OB_StoreysMin": 2,
+   "OB_StoreysMax": 3,
+   "OB_HeightMax": 12500,
+   "OB_BuildingHeight": 9000,
+   "OB_LotCoverageMin": 30,
+   "OB_LotCoverageMax": 70,
+   "OB_SetbackSide": 1500,
+   "OB_SetbackRear": 3000
   }
  },
  "expected": {
@@ -1271,6 +1375,30 @@
     "routes": [
      "ifc"
     ]
+   },
+   {
+    "check": "dwellings allowed",
+    "rule": "zoning-uses",
+    "result": "fail",
+    "why": "The seeded misspelling OB_DwellingUnit hides the 3 homes, so the reader assumes one home, under the 2 that H.2-4 needs. With OB_DwellingUnits = 3 this passes."
+   },
+   {
+    "check": "storeys",
+    "rule": "zoning-storeys",
+    "result": "pass",
+    "why": "3 storeys, 2 to 3 allowed"
+   },
+   {
+    "check": "lot coverage",
+    "rule": "zoning-coverage",
+    "result": "pass",
+    "why": "100 m2 on 205.2 m2 (OB_SiteArea): 48.7 %, between 30 and 70 %"
+   },
+   {
+    "check": "height",
+    "rule": "zoning-height",
+    "result": "pass",
+    "why": "9.0 m (OB_BuildingHeight), under 12.5 m"
    }
   ],
   "probes": [
@@ -1290,7 +1418,7 @@
    },
    {
     "check": "Quebec edition",
-    "why": "OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules."
+    "why": "OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it now says so and refers the articles Quebec changes."
    }
   ],
   "cannot_see": [
