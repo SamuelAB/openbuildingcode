@@ -25,7 +25,7 @@ Order = how simple the method is, how big the gap in the market, and how much ha
 | 5 | Travel distance to exits | Shortest paths on the same grid | Measured by hand, or full evacuation software | Browser | Built, [walk.html](../walk.html#travel) |
 | 6 | Smoke alarm timing | Published ceiling-jet correlations | Old free programs with no model input | Browser | Built, [walk.html](../walk.html#alarms) |
 | 7 | Smoke spread | CFAST zone model (NIST, public domain, validated) | CFAST is free, but has no model import | VIM plugin or server | Planned |
-| 8 | Moisture in walls | Heat and moisture through layers over a year | Commercial (WUFI) | VIM plugin or server | Planned |
+| 8 | Moisture in walls | The code's resistance ratio (Table 9.25.5.2.) and a steady-state dew point; year-long simulation next | Commercial (WUFI) | Browser; year-long simulation in a VIM plugin or server | Code check built, [moisture.html](../moisture.html) |
 
 Left out: energy (HOT2000, ASHRAE 140), structure (structural software) and sound between homes (soundPATHS), which existing tools already prove.
 
@@ -72,3 +72,23 @@ Both run on the walk-through's map of the model (`assets/walk3d.js`), in the bro
 **Smoke alarm timing** (`assets/smokealarm.js`). A t-squared fire (slow, medium, fast or ultra-fast) starts at the place in each room farthest from every alarm. The ceiling jet is computed with the correlations NIST's DETACT-T2 uses (Evans and Stroup, NBSIR 85-3167, 1985), and a smoke alarm sounds when the gas under the ceiling is 13 °C warmer than the room (the same report, section 4). The engine reproduces the report's worked example: 297.82 s against DETACT-T2's printed 297.88 s, and 1 038 kW. To get there, the plume arrival time has to be counted twice, as the scanned program listing does; the equations exactly as printed give 276.7 s. The report says the program matches the NFPA tables within 7.5 %, so either reading is within the method's stated accuracy. The page uses the printed equations, which give the earlier time.
 
 Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation (planned) gives the firm number. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.
+
+## Moisture in walls (added December 15, 2026)
+
+`assets/moisture.js` reads each exterior wall type's layers, using the same readers as the fire-resistance ratings (Revit compound structures in VIM, `IfcMaterialLayerSet` in IFC). It checks Article 9.25.5.2. for the place picked from Table C-2 (672 places: heating degree-days and the January design temperature, in `data/climate-c2.json`).
+
+Every sheet or panel layer that stops air and vapour (Article 9.25.5.1.) must meet one of three conditions:
+- it sits on the warm face;
+- it sits outboard of a vented air space;
+- the ratio of outboard to inboard thermal resistance is at least the value Table 9.25.5.2. gives for those degree-days.
+
+Two exemptions apply: wood sheathing up to 12.5 mm, and boards of at least 30 ng/(Pa·s·m²) and RSI 0.7 below 6 000 degree-days. Layer values come from Tables A-9.36.2.4.(1)-D and A-9.25.5.1.(1). The engine reproduces the four worked examples in Note A-9.25.5.2.: ratios 0.44, 0.28, 0.25 and 0.16 (`tools/test_moisture.js`, 21 checks, also run in .NET).
+
+For information, the page also draws the temperature and the dew point through each wall on the coldest design day (steady-state Glaser). The code's table rests on season-long averages, so a dew point inside the wall on that day is shown as a warning, not a failure.
+
+Two assumptions are shown dashed and stated in words:
+- When the model draws the studs but not the batts, the cavity is taken to be full of batts.
+- When the model draws no vapour barrier, one is placed on the warm side of the insulation, as Article 9.25.4.1. requires. This is skipped when the innermost insulation is itself vapour-tight.
+
+Revit's 12.7 mm (1/2 inch) plywood is read as the Canadian 12.5 mm panel.
+
