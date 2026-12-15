@@ -599,3 +599,17 @@ button.bl-key{cursor:pointer}button.bl-key[aria-pressed="false"]{opacity:.45;tex
 .tcard .grp{margin:0 0 4px}.tcard .grp-n{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 6px}
 .paid-chips small{font:500 .68rem var(--f-mono);color:var(--muted);margin-left:2px}.paid-chips a:hover small,.paid-chips a:focus small{color:inherit}
 .paid-all{border-top:0;padding-top:0;margin-top:0}a.pill,.pill{white-space:nowrap}
+
+/* Code tree: paid standards by subject, one block each, sized by how many there are */
+.subj{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.subj-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:112px;padding:12px 14px;border:1.5px solid var(--bad);background:var(--bad-soft);color:var(--ink);border-radius:12px;font:inherit;text-align:left;cursor:pointer}
+.subj-b svg{width:26px;height:26px;fill:none;stroke:var(--bad);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.subj-b b{font:700 1.9rem/1.1 var(--f-display);color:var(--bad)}.subj-b span{font:600 .9rem/1.25 var(--f-body)}
+.subj-b:hover,.subj-b:focus-visible{box-shadow:0 0 0 2px var(--bad)}
+.subj-b[aria-expanded="true"]{background:var(--bad);border-color:var(--bad);color:var(--surface)}.subj-b[aria-expanded="true"] b{color:inherit}.subj-b[aria-expanded="true"] svg{stroke:var(--surface)}
+.subj-list:not(:empty){border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 18px;margin:4px 0 12px}
+.subj-list h3{display:flex;align-items:center;gap:8px;margin:0 0 8px}.subj-list h3 svg{width:22px;height:22px;fill:none;stroke:var(--bad);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.subj-list ul{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:28px}
+.subj-list li{break-inside:avoid;padding:6px 0;border-bottom:1px dashed var(--line)}
+.subj-list small{display:block;color:var(--muted);font-size:.8rem}
+@media (max-width:560px){.subj-b{flex-basis:calc(50% - 4px)!important;max-width:none!important;min-height:96px}}
