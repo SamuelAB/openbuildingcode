@@ -71,7 +71,7 @@ def base_edition(code):
     return m.group(1) if m else None
 
 
-def ruleset_status(code, changed, local_rules=None):
+def ruleset_status(code, changed, local_rules=None, who='This place'):
     out = []
     for rs in rulesets:
         ed = base_edition(code)
@@ -87,15 +87,15 @@ def ruleset_status(code, changed, local_rules=None):
             if changed is None:
                 entry.update(valid_here='unknown', why='We have not compared this code with the national code yet.')
             elif hit:
-                entry.update(valid_here='changed-here', why=f"This place builds on the {ed} national code. {len(hit)} of the {len(rs['articles'])} articles these rules encode differ from the {rs['edition']} edition or are changed here.", changed_articles=hit)
+                entry.update(valid_here='changed-here', why=f"{who} builds on the {ed} national code. {len(hit)} of the {len(rs['articles'])} articles these rules encode differ from the {rs['edition']} edition or are changed here.", changed_articles=hit)
             else:
-                entry.update(valid_here='yes', why=f"This place builds on the {ed} national code, but none of the {len(rs['articles'])} encoded articles differs from the {rs['edition']} edition or is changed here.")
+                entry.update(valid_here='yes', why=f"{who} builds on the {ed} national code, but none of the {len(rs['articles'])} encoded articles differs from the {rs['edition']} edition or is changed here.")
         elif changed is None:
             entry.update(valid_here='unknown', why='We have not compared this code with the national code yet.')
         else:
             hit = sorted({a for a in rs['articles'] if touches(a, changed)}, key=sortkey)
             if hit:
-                entry.update(valid_here='changed-here', why=f"This place changes {len(hit)} of the {len(rs['articles'])} articles these rules encode.", changed_articles=hit)
+                entry.update(valid_here='changed-here', why=f"{who} changes {len(hit)} of the {len(rs['articles'])} articles these rules encode.", changed_articles=hit)
             else:
                 entry.update(valid_here='yes', why=f"None of the {len(rs['articles'])} encoded articles is changed here.")
         out.append(entry)
@@ -173,6 +173,8 @@ def main():
         local = {'level': 'local', 'name': t['name'], 'rules': t['rules'], 'meaning': muni['rules'].get(t['rules'], t['rules'])}
         if t.get('note'):
             local['note'] = t['note']
+        if t.get('links'):
+            local['sources'] = t['links']
         if t.get('dir') and t['dir'] in directory:
             c = directory[t['dir']]
             local.update(read=c['read'], changes=c['changes'], ask=c['ask'])
@@ -187,12 +189,12 @@ def main():
                            'changes_national_articles': layer['changes_national_articles']['count'],
                            'details': f'{SITE}/api/v1/applies/{prov}.json'},
                           local],
-               'rulesets': [{k: v for k, v in r.items() if k != 'changed_articles'} for r in ruleset_status(prov, changed, t['rules'])]}
+               'rulesets': [{k: v for k, v in r.items() if k != 'changed_articles'} for r in ruleset_status(prov, changed, t['rules'], who=layer['name'])]}
         cd = t.get('dir')
         if t['rules'] == 'own-code' and cd and (ROOT / f'data/diffs/{cd}.json').exists() and changed is not None:
             vd = load(f'data/diffs/{cd}.json')
             own = {f"{x['div']}:{x['art']}" for x in vd['changed'] + vd['added'] + vd['removed']}
-            st = ruleset_status(prov, sorted(set(changed) | own))
+            st = ruleset_status(prov, sorted(set(changed) | own), who=t['name'])
             for r in st:
                 r['why'] = r['why'] + f" Includes {t['name']}'s own changes to Part 9."
             doc['rulesets'] = [{k: v for k, v in r.items() if k != 'changed_articles'} for r in st]

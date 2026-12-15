@@ -44,15 +44,30 @@
     </article>`;
   }
   const RULE = { 'provincial': ['Provincial code applies', 'good'], 'own-code': ['Own building code', 'bad'], 'bylaw': ['Code adopted by local by-law', 'warn'], 'adds-standard': ['Adds a local standard', 'warn'], 'partial': ['Local by-law for some buildings', 'warn'] };
+  // Why a town cannot change the code: the law in each province or territory (towns with their own rules carry a note instead).
+  const WHY = {
+    ON: "Ontario's Building Code Act (section 35) puts the code above any municipal by-law on how buildings are built, so a town can run permits but not change the rules.",
+    BC: "Since December 15, 2017, British Columbia's Building Act cancels local building rules on anything the BC code covers; towns may only ask for a higher Energy or Zero Carbon Step Code level. We have not found such a rule here; the permit office can confirm.",
+    AB: "Alberta's Safety Codes Act makes the provincial code apply everywhere; a municipality can run permits and inspections but cannot change the technical rules.",
+    SK: "Saskatchewan's Construction Codes Act makes the code apply everywhere; the local authority must enforce it and cannot change it.",
+    MB: "Manitoba's code applies across the province; a municipality that issues permits enforces it without changes.",
+    NB: "New Brunswick's Building Code Administration Act makes the code apply across the province; local governments and regional service commissions enforce it.",
+    NS: "Nova Scotia's Building Code Act makes the code apply across the province; the municipality enforces it.",
+    PE: "Prince Edward Island's Building Codes Act makes the code apply across the island; the province or the municipality enforces it.",
+    NT: "The territory's code applies in every community; permits come from the community or the territory.",
+    NU: "The territory's code applies in every community; permits come from the territory.",
+    YT: "The territory's code applies in every community; permits come from the community or the territory.",
+  };
   function townCard(t) {
     const prov = byCode[t.prov];
     let [label, tone] = RULE[t.rules] || [t.rules, 'good'];
     if (t.rules === 'provincial' && prov.kind === 'territory') label = 'Territorial code applies';
-    const note = t.note || `${prov.name}'s ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code applies here as is. Your permit comes from the municipality or, outside towns, from the ${prov.kind === 'territory' ? 'territory' : 'province'}.`;
+    const note = t.note || `${prov.name}'s ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code applies here as is. ${WHY[t.prov] || ''}`;
     return `<article class="box info place town" id="card-town">
-      <p class="lbl">${esc(prov.name)}${t.pop ? ` · about ${t.pop.toLocaleString('en-CA')} people` : ''}</p>
+      <p class="lbl">${esc(prov.name)}${t.pop ? (t.pop_source === 'census2021' ? ` · ${t.pop.toLocaleString('en-CA')} people (2021 census)` : ` · about ${t.pop.toLocaleString('en-CA')} people`) : ''}</p>
       <h2>${window.BCFlag ? BCFlag(t.prov, 1) : ''}${esc(t.name)} <span class="pill ${tone === 'bad' ? 'high' : tone === 'warn' ? 'medium' : 'low'}">${esc(label)}</span></h2>
       <p class="lede">${esc(note)}</p>
+      ${t.links && t.links.length ? `<ul class="fine">${links(t.links)}</ul>` : ''}
       <p class="fine">Confirm with the local permit office before you design. Below: the ${prov.kind === 'territory' ? 'territorial' : 'provincial'} code that applies.</p>
     </article>`;
   }
