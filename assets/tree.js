@@ -33,10 +33,33 @@
   $('#tree-legend').innerHTML = Object.keys(ST).filter(s => used.has(s)).map(s => `<span class="lg">${badge(s)}<small>${esc(ST[s].plain)}</small></span>`).join('');
 
   const std = ((stdDoc && stdDoc.standards) || []).filter(d => d.mandatory), paid = std.filter(d => d.access === 'paid');
-  const pubs = [...new Set(paid.map(d => d.publisher_name || d.publisher))].map(n => ({ n, list: paid.filter(d => (d.publisher_name || d.publisher) === n).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })) })).sort((a, b) => b.list.length - a.list.length);
+  // the paid standards, sorted into plain subjects by the words in their titles (our own grouping, first match wins)
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const SUBJ = [
+    ['fire', 'Fire safety', /fire|flame|smoke|sprinkler|alarm|firestop|combusti|burning characteristics|standpipe|extinguish|carbon monoxide|emergency|lightning|exit sign/, ic('<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4c.5 1.5 1.5 2 2 2c0-3-1-5 1-8z"/>')],
+    ['heat', 'Heating, ventilation and gas', /furnace|boiler|heating|hydronic|\bgas\b|propane|oil-|oil burning|fuel|chimney|flue|\bvent|refrigerat|air condition|heat pump|fans|ventilat|duct|stove|fireplace|water heater|earth energy|cooling|dehumidif|airflow|hrai|ashrae|energy analysis/, ic('<path d="M4 8c3-3 5 3 8 0s5 3 8 0M4 13c3-3 5 3 8 0s5 3 8 0M4 18c3-3 5 3 8 0s5 3 8 0"/>')],
+    ['plumb', 'Plumbing and water', /plumb|drain|sewer|pipe(?! piles)|water closet|faucet|backflow|fixture|septic|potable|pressure vessel|legionell/, ic('<path d="M5 3v6M5 6h7a4 4 0 0 1 4 4v2M14 12h4v3h-4zM16 18v1M16 21v1"/>')],
+    ['elec', 'Electrical', /electric|\bwire|cable|lighting|luminaire|photovolt/, ic('<path d="M13 3L6 13h5l-1 8l7-10h-5z"/>')],
+    ['window', 'Windows, doors and glass', /window|door|fenestration|glass|glazing|skylight/, ic('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/>')],
+    ['roof', 'Roofing and waterproofing', /roof|shingle|asphalt|bitumen|waterproof|membrane|dampproof|flashing|siding|soffit/, ic('<path d="M3 12l9-7l9 7M6 10v9h12v-9"/>')],
+    ['insul', 'Insulation and air sealing', /insulat|vapour|vapor|air barrier|sheathing|thermal resistance|thermal transmi|sealant|caulk|cellular|polystyrene|mineral fib|urethane|foam/, ic('<path d="M4 5h16M4 19h16M5 9c2 0 2 2 4 2s2-2 4-2s2 2 4 2s2-2 2-2M5 14c2 0 2 2 4 2s2-2 4-2s2 2 4 2s2-2 2-2"/>')],
+    ['wood', 'Wood', /wood|lumber|timber|plywood|osb|strandboard|particleboard|fibreboard|hardboard|truss|preserv|glulam|waferboard|\blog\b|processing and treatment/, ic('<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8c1 3 1 5 0 8M13 8c1.5 3 1.5 5 0 8"/>')],
+    ['concrete', 'Concrete, masonry and plaster', /concrete|cement|masonry|brick|mortar|grout|aggregate|stucco|plaster|gypsum|lath|lime|\btile|formwork/, ic('<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/>')],
+    ['steel', 'Steel and structure', /steel|alumin|metal|weld|zinc|galvan|nail|fasten|screw|bolt|anchor|stainless|structur|loads|seismic|foundation|geotech|\bwind\b|snow|design of|guard|parking|bridge/, ic('<path d="M5 4h14M5 20h14M12 4v16M8 4v2M16 4v2M8 18v2M16 18v2"/>')],
+    ['access', 'Accessibility and lifts', /accessib|barrier-free|elevator|\blift|escalator/, ic('<circle cx="12" cy="5" r="2"/><path d="M12 8v6h5l2 5M12 11h5M11 14a5 5 0 1 0 5 6"/>')],
+    ['other', 'Sound, signs and other', /./, ic('<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>')]];
+  paid.forEach(d => { d.subj = SUBJ.find(s => s[2].test(d.title.toLowerCase()))[0]; });
+  const groupsS = SUBJ.map(([k, label, , icon]) => ({ k, label, icon, list: paid.filter(d => d.subj === k).sort((a, b) => a.title.localeCompare(b.title)) })).filter(g => g.list.length).sort((a, b) => (a.k === 'other') - (b.k === 'other') || b.list.length - a.list.length);
+  const low = d => { const m = /\$\s?([\d,]+)/.exec(d.price || ''); return m ? +m[1].replace(/,/g, '') : null; };
+  const priced = paid.filter(d => low(d) != null), sum = priced.reduce((m, d) => m + low(d), 0), nPub = new Set(paid.map(d => d.publisher_name || d.publisher)).size;
   const paidList = paid.length ? `<div class="paid-all">
-    <p class="muted">${std.length} standards are mandatory in all. ${paid.length} are sold, ${std.filter(d => d.access === 'view').length} can only be read on screen, and ${std.filter(d => d.access === 'free').length} are free. Each tile below is one you must buy to read. Prices are on the <a href="standards.html">Mandatory standards</a> page.</p>
-    ${pubs.map(p => `<div class="paid-pub"><p><b>${esc(p.n)}</b> <span class="count">${p.list.length}</span></p><ul class="paid-chips">${p.list.map(d => `<li><a href="standards.html?q=${encodeURIComponent(d.number)}" title="${esc(d.title)}${d.price ? '. ' + esc(d.price) : ''}"><i aria-hidden="true">$</i>${esc(d.title.length > 52 ? d.title.slice(0, 50) + '…' : d.title)} <small>${esc(d.number)}</small></a></li>`).join('')}</ul></div>`).join('')}</div>` : '';
+    <div class="stats"><div class="stat"><b>${paid.length}</b><span>standards you must buy</span></div><div class="stat"><b>${nPub}</b><span>different sellers</span></div>${priced.length ? `<div class="stat"><b>US$${sum.toLocaleString('en-CA')}</b><span>for the ${priced.length} we have priced so far, one copy each</span></div>` : ''}<div class="stat"><b>${std.length - paid.length}</b><span>other mandatory standards are free or readable on screen</span></div></div>
+    <p class="muted">Pick a subject to see the standards behind it. The bigger the block, the more standards you have to buy.</p>
+    <div class="subj" role="group" aria-label="Paid standards by subject">${groupsS.map(g => `<button type="button" class="subj-b" data-k="${g.k}" aria-expanded="false" style="flex-grow:${g.list.length};flex-basis:${Math.round(96 + g.list.length * 3.2)}px;max-width:${Math.round((96 + g.list.length * 3.2) * 1.8)}px">${g.icon}<b>${g.list.length}</b><span>${esc(g.label)}</span></button>`).join('')}</div>
+    <div id="subj-list" class="subj-list" aria-live="polite"></div>
+    <p class="fine">Subjects are our own grouping, from each standard's title. Names, sellers, editions and prices for all of them are on the <a href="standards.html">Mandatory standards</a> page.</p></div>` : '';
+  const showSubj = k => { const g = groupsS.find(x => x.k === k), box = $('#subj-list'); document.querySelectorAll('.subj-b').forEach(b => b.setAttribute('aria-expanded', b.dataset.k === k));
+    box.innerHTML = g ? `<h3>${g.icon}${esc(g.label)}: ${g.list.length} paid standards</h3><ul>${g.list.map(d => `<li><a href="standards.html?q=${encodeURIComponent(d.number)}">${esc(d.title)}</a><small>${esc(d.number)} · ${esc(d.publisher_name || d.publisher)}${d.price ? ` · ${esc(d.price)}` : ''}</small></li>`).join('')}</ul>` : ''; };
   // ---- the diagram
   const W = 1200, X = i => 168 + i * 82, BUS = 138, PAY = 116, FY = 176;
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
@@ -84,7 +107,8 @@
   const inherited = `<li class="tdoc st-paid inh"><i class="sym" aria-hidden="true">$</i><div><b><a href="#t-standards">Mandatory standards</a></b> ${badge('paid')}<br><small>Inherited from the national codes.</small></div></li>`;
   $('#tree-top').innerHTML = `<article class="tcard st-free" id="t-CA"><h3><span class="flagged">${flag('CA')}Canada</span></h3><p class="muted">The national codes are models. They become law when a province or territory adopts them.</p><ul class="docs">${place.CA.docs.map(row).join('')}</ul></article>
     <article class="tcard st-paid" id="t-standards"><h3>${esc(tree.standards.name)}</h3><p class="muted">${esc(tree.standards.plain)}</p><ul class="docs">${tree.standards.docs.map(row).join('')}</ul>${paid.length ? `<p class="more"><a href="#paid-standards">See all ${paid.length} paid standards, by name</a></p>` : ''}</article>`;
-  if ($('#paid-host')) $('#paid-host').innerHTML = paidList;
+  if ($('#paid-host')) { $('#paid-host').innerHTML = paidList;
+    $('#paid-host').addEventListener('click', e => { const b = e.target.closest('.subj-b'); if (!b) return; const open = b.getAttribute('aria-expanded') === 'true'; showSubj(open ? '' : b.dataset.k); if (!open) $('#subj-list').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }); }
   $('#tree-cards').innerHTML = ORDER.map(c => {
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
