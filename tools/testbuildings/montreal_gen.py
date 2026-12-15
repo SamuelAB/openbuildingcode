@@ -22,6 +22,31 @@ SUITE = 'ad3db6b8-aac6-5eee-a741-92f1ff39ee13'   # OB_SuiteId, proposed in the o
 CW = 'aa99be3b-df2e-557e-b0ad-21d1a942c34b'      # OB_ClearWidth, same
 RATED = 'Interior - 138mm Partition (1-hr)'
 P = lambda n, on, t, g='openbep', b='instance', **k: dict(name=n, on=on, type=t, binding=b, guid=g, **k)
+# Parameters Open Building Code PR 14 proposes that this branch's register does not have yet (GUIDs from that PR's
+# data/openbep/reference.json, derived the OpenBEP way: uuid5(NAMESPACE_URL, "urn:canbim:parameter:CA_<name>")).
+PR14 = {'OB_SeparatesSuites': '7c27bfd0-8f36-5118-adb0-eb301db0e266', 'OB_StoreysMin': '0dee024d-204b-561a-a61b-309ee3b4fc4d',
+        'OB_LotCoverageMin': 'a4389f6c-f5c4-5cb8-af5b-0f2afa113913', 'OB_DwellingUnitsMin': 'd7461fe4-484e-5e67-ac8b-d6a1a939931d',
+        'OB_DwellingUnitsMax': '2e8b16d4-d609-5efa-891e-c906d699941a', 'OB_ZoneUses': '30657ee1-4930-5933-b140-c782d83cec79',
+        'OB_SetbackFront': '14af411c-43a7-52d8-aeff-8b0117b1159a'}
+
+
+def zoning_params():
+    """Zoning limits on Project Information, with the register's names (not project.html's old OB_SideSetback etc.)."""
+    pi = 'ProjectInformation'
+    return [P('OB_ZoningBylaw', pi, 'Text'), P('OB_ZoneCode', pi, 'Text'), P('OB_ZoneUses', pi, 'Text', PR14['OB_ZoneUses']),
+            P('OB_DwellingUnitsMin', pi, 'Integer', PR14['OB_DwellingUnitsMin']), P('OB_DwellingUnitsMax', pi, 'Integer', PR14['OB_DwellingUnitsMax']),
+            P('OB_StoreysMin', pi, 'Integer', PR14['OB_StoreysMin']), P('OB_StoreysMax', pi, 'Integer'), P('OB_HeightMax', pi, 'Length'),
+            P('OB_SetbackSide', pi, 'Length'), P('OB_SetbackRear', pi, 'Length'),
+            P('OB_LotCoverageMin', pi, 'Number', PR14['OB_LotCoverageMin']), P('OB_LotCoverageMax', pi, 'Number')]
+
+
+def zoning_values(zone, storeys_min):
+    """01-277 (Plateau-Mont-Royal) limits for an H.2-4 zone, as on the zone sheet (see plans/*.obc-project.json)."""
+    return dict(OB_ZoningBylaw='01-277', OB_ZoneCode=zone, OB_ZoneUses='H.2-4', OB_DwellingUnitsMin=2, OB_DwellingUnitsMax=8,
+                OB_StoreysMin=storeys_min, OB_StoreysMax=3, OB_HeightMax=12500, OB_SetbackSide=1500, OB_SetbackRear=3000,
+                OB_LotCoverageMin=30, OB_LotCoverageMax=70)
+
+
 OK_WIN = {'OB_ClearOpeningArea': 0.45, 'OB_ClearOpeningMinDimension': 450}
 SMALL_WIN = {'OB_ClearOpeningArea': 0.30, 'OB_ClearOpeningMinDimension': 300}
 
@@ -169,15 +194,16 @@ def triplex():
                     P('OB_StoreysAboveGrade', 'ProjectInformation', 'Integer'), P('OB_BuildingArea', 'ProjectInformation', 'Area'),
                     P('OB_Sprinklered', 'ProjectInformation', 'YesNo'), P('OB_SecondarySuite', 'ProjectInformation', 'YesNo'),
                     P('OB_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Municipality', 'ProjectInformation', 'Text'),
-                    P('OB_ApplicableCode', 'ProjectInformation', 'Text')],
+                    P('OB_ApplicableCode', 'ProjectInformation', 'Text')] + zoning_params(),
         rooms=rooms, windows=windows, doors=doors, alarms=alarms, openings=openings, furniture=furn,
         # Outdoor front stair: 15 risers of 203 mm from the sidewalk up to the level 2 landing, in front of the facade
         stairs=[dict(name='EXT-FRONT', base_level='Level 1', top_level='Level 2', start=[6600, -3600], direction='y', width_mm=900,
                      risers=15, tread_mm=230, values={'OB_Headroom': 2100},
                      railings=[dict(kind='Handrail', height_mm=800, values={}), dict(kind='Guard', height_mm=920, values={'OB_InfillMaxOpening': 120})])],
-        project=dict(name='Triplex, Plateau-Mont-Royal (test)', number='TB-MTL-1', values=dict(
+        project=dict(name='Triplex, Plateau-Mont-Royal (test)', number='TB-MTL-1', address='4389-4391, rue Marquette, Montréal (Québec), lot 2 316 860 (fictional project)', values=dict(
             OB_DwellingUnit=3, OB_StoreysAboveGrade=3, OB_BuildingArea=100, OB_Sprinklered=0, OB_SecondarySuite=0,
-            OB_ProvinceTerritory='Québec', OB_Municipality='TBD', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)')),
+            OB_ProvinceTerritory='Québec', OB_Municipality='TBD', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
+            **zoning_values('0443', 2))),
         expected=dict(
             quality=[dict(param='OB_ProvinceTerritory', kind='not-allowed', value='Québec'),
                      dict(param='OB_MajorOccupancy', kind='not-allowed', value='Résidentiel'),
@@ -211,8 +237,9 @@ def walkup():
         sep = lambda r: {'OB_FireCompartmentBoundary': 1, 'OB_FireResistanceRating': r}
         W('south', [0, 0], [13400, 0]); W('east', [13400, 0], [13400, 12200]); W('north', [13400, 12200], [0, 12200]); W('west', [0, 12200], [0, 0])
         # seeded: level 3 west stair-hall wall marked 30 min where 45 min is needed around suites and exits
-        W('hall-w', [5800, 0], [5800, 12200], RATED, sep('30 min' if k == '3' else '1 h'))
-        W('hall-e', [7600, 0], [7600, 12200], RATED, sep('1 h'))
+        # OB_SeparatesSuites (Open Building Code PR 14) says what the wall stands between, e.g. "U101 / Public corridor"
+        W('hall-w', [5800, 0], [5800, 12200], RATED, dict(sep('30 min' if k == '3' else '1 h'), OB_SeparatesSuites='U%s01 / Public corridor' % k))
+        W('hall-e', [7600, 0], [7600, 12200], RATED, dict(sep('1 h'), OB_SeparatesSuites='U%s02 / Public corridor' % k))
         W('landing', [5800, 6000], [7600, 6000], 'Generic - 150mm')
         for side, x0, x1 in (('w', 0, 5800), ('e', 7600, 13400)):
             W(side + '-front', [x0, 4600], [x1, 4600], 'Generic - 150mm')
@@ -300,13 +327,21 @@ def walkup():
                     P('OB_DwellingUnits', 'ProjectInformation', 'Integer'), P('OB_StoreysAboveGrade', 'ProjectInformation', 'Integer'),
                     P('OB_BuildingArea', 'ProjectInformation', 'Area'), P('OB_Sprinklered', 'ProjectInformation', 'YesNo', 'random', defect='wrong-guid'),
                     P('OB_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Municipality', 'ProjectInformation', 'Text'),
-                    P('OB_ApplicableCode', 'ProjectInformation', 'Text')],
+                    P('OB_ApplicableCode', 'ProjectInformation', 'Text'),
+                    P('OB_SeparatesSuites', 'Walls', 'Text', PR14['OB_SeparatesSuites'])] + zoning_params(),
         rooms=rooms, windows=windows, doors=doors, alarms=alarms, furniture=furn,
         stairs=[dict(name='ST-%d' % i, base_level=a, top_level=b, start=[6300, 6400], direction='y', width_mm=1100, risers=r, tread_mm=255, values={})
                 for i, (a, b, r) in enumerate([('Level 1', 'Level 2', 15), ('Level 2', 'Level 3', 15)], 1)],
-        project=dict(name='Walk-up, Montréal (test)', number='TB-MTL-2', values=dict(
+        project=dict(name='Walk-up, Montréal (test)', number='TB-MTL-2', address='4365-4375, rue Fabre, Montréal (Québec), lot 1 884 836 (fictional project)', values=dict(
             OB_DwellingUnits=8, OB_StoreysAboveGrade=3, OB_BuildingArea=163, OB_Sprinklered=0,
-            OB_ProvinceTerritory='QC', OB_Municipality='Montréal', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)')),
+            OB_ProvinceTerritory='QC', OB_Municipality='Montréal', OB_ApplicableCode='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
+            **zoning_values('0390', 3))),
+        # Assumed lot 13.7 x 17.5 m (plans/mtl_walkup.obc-project.json). Street side is y < 0 (the living rooms face it).
+        # Building 13.4 x 12.2 m, 2.6 m back from the street line, 0.15 m from each side line: rear yard 2.7 m, 3.0 m
+        # required, so zoning-rear-setback fails. Lot 239.75 m2, coverage 163.5 m2 = 68 %, passes. V5 moves the building
+        # 0.4 m toward the street (shift_mm), so the rear yard becomes 3.1 m; the lot does not move.
+        site=dict(lot_mm=[[-150, -2600], [13550, -2600], [13550, 14900], [-150, 14900]],
+                  address='4365-4375, rue Fabre, Montréal (Québec)', cadastre_lot='1 884 836', front_setback_mm=2600, rear_yard_mm=2700),
         expected=dict(
             quality=[dict(param='OB_OccupantLoad', kind='wrong-type'),
                      dict(param='OB_Sprinklered', kind='wrong-guid'),
