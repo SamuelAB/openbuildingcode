@@ -188,6 +188,14 @@ def main():
                            'details': f'{SITE}/api/v1/applies/{prov}.json'},
                           local],
                'rulesets': [{k: v for k, v in r.items() if k != 'changed_articles'} for r in ruleset_status(prov, changed, t['rules'])]}
+        cd = t.get('dir')
+        if t['rules'] == 'own-code' and cd and (ROOT / f'data/diffs/{cd}.json').exists() and changed is not None:
+            vd = load(f'data/diffs/{cd}.json')
+            own = {f"{x['div']}:{x['art']}" for x in vd['changed'] + vd['added'] + vd['removed']}
+            st = ruleset_status(prov, sorted(set(changed) | own))
+            for r in st:
+                r['why'] = r['why'] + f" Includes {t['name']}'s own changes to Part 9."
+            doc['rulesets'] = [{k: v for k, v in r.items() if k != 'changed_articles'} for r in st]
         write(t['id'], doc, compact=True)
         index.append({'id': t['id'], 'name': t['name'], 'kind': 'municipality', 'province': prov, 'url': f'{SITE}/api/v1/applies/{t["id"]}.json'})
 

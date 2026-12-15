@@ -55,7 +55,7 @@
   const stat = list => list.map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
 
   function renderDiff(d) {
-    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.`;
+    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
     const t = d.totals;
     $('#stats').innerHTML = stat([['Articles identical', t.identical], ['Articles changed', t.changed], ['Substantive changes', t.substantive], ['Articles added', t.added], ['Articles removed', t.removed]]);
     const maxp = Math.max(...Object.values(d.parts).map(v => v.changed + v.added + v.removed));
