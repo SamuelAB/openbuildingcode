@@ -731,6 +731,23 @@
     R(30, 30, 60, 64, 'ns', 0) + [46, 62, 78].map(y => L(30, y, 90, y, 'm')).join('') + R(90, 54, 40, 4, 'f', 0) + L(130, 54, 130, 94, 's') + R(92, 30, 60, 22, 'ws', 0) +
     G('go', person(140, 68), { x: -44, t: 4 }) + L(8, 94, 152, 94, 's') + T(80, 108, 'covered where things can fall', 'sm tm')];
 
+  // ---------- mission page steps ----------
+  S['ms-today'] = ['Drawing: a stack of codes, by-laws and a paid standard. A person asks which one applies while the weeks go by on a calendar.',
+    doc(14, 16, '', 34, 44) + doc(28, 24, '', 34, 44, 'ws') + doc(42, 32, '$', 34, 44, 'as') + person(104, 54) +
+    G('pulse', P('M96 30h16v12h-9l-4 4v-4h-3z', 'as') + T(104, 39, '?'), { t: 3 }) + cal(122, 60, 'wk 9') + T(80, 104, 'read, ask, wait', 'sm tm')];
+  S['ms-software'] = ['Drawing: one rule written as a clear test. The building model goes through it and comes out with a pass or a fail.',
+    R(10, 22, 70, 60, 'f', 5) + T(20, 40, '{', '', 'start') + T(26, 52, 'rise', 'sm', 'start') + T(26, 66, '≤ 200 mm', 'sm', 'start') + T(72, 76, '}', '', 'end') +
+    P('M86 52h20', 'm dash') + P('M101 47l6 5l-6 5', 'm') + G('go', C(86, 52, 3, 'af'), { x: 18, t: 1.6 }) +
+    P('M114 80V54L134 38L154 54V80Z', 'f') + G('pop', check(146, 30, 7), { d: .8, t: 4 }) + T(80, 104, 'same test, same answer', 'sm tm')];
+  S['ms-prove'] = ['Drawing: a floor plan. Simulated people walk from a room to the exit while a clock runs, which proves the design gets everyone out in time.',
+    R(12, 14, 136, 70, 'f', 0) + L(80, 14, 80, 56, 's') + L(12, 50, 56, 50, 's') + R(140, 40, 8, 16, 'gs', 0) +
+    P('M30 34H68V68H134V48', 'a dash') + G('go', C(30, 34, 3.5, 'af'), { x: 104, t: 4 }) + G('go', C(46, 70, 3.5, 'af'), { x: 88, t: 4, d: 1 }) +
+    C(110, 28, 9, 'as') + G('spin', L(110, 28, 110, 22, 's'), { t: 4 }) + T(80, 104, 'shown on the model, not argued', 'sm tm')];
+  S['ms-admin'] = ['Drawing: a tall pile of forms and letters shrinks to one page with a check mark.',
+    [0, 1, 2, 3, 4].map(i => R(18, 74 - i * 12, 50, 10, 'f', 1)).join('') + cross(70, 22, 6) +
+    P('M80 52h20', 'm dash') + P('M95 47l6 5l-6 5', 'm') +
+    doc(110, 30, '', 30, 40) + G('pop', check(136, 66, 7), { d: .8, t: 4 }) + T(80, 104, 'less paperwork, same safety', 'sm tm')];
+
   // ---------- page drawings (viewBox 640 x 170) ----------
   const W = {};
   const big = (x, y, s, inner) => `<g class="sc" transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
@@ -959,6 +976,23 @@
     big(52, 44, 1.5, civic(0, 0)) + T(73, 112, 'Governments') + P('M122 78h96', 'm dash') + cross(170, 78, 8) +
     R(506, 44, 70, 48, 'f', 4) + T(541, 74, '$', 'tb big') + T(541, 112, 'Standards bodies') + T(541, 125, 'and code bodies', 'sm tm') + P('M422 70h76', 'm dash') + cross(460, 70, 8) +
     T(170, 62, 'not affiliated', 'sm tm') + T(460, 54, 'not affiliated', 'sm tm')];
+
+  W.mission = ['Drawing: three stages. Today, a pile of codes, by-laws and paid standards that people read, question and argue over. Next, each rule written once like software: what it applies to and the limit it sets. Last, a building model checked against those rules in seconds, with the same answer in every town.',
+    // today: a pile of documents and two people asking each other
+    big(24, 26, 1.1, doc(0, 0, '', 40, 50) + doc(22, 10, '', 40, 50, 'ws') + doc(44, 20, '$', 40, 50, 'as')) +
+    person(52, 104) + person(122, 104) + G('pulse', P('M44 92h16v12h-9l-4 4v-4h-3z', 'as') + T(52, 101, '?'), { t: 3 }) + G('pulse', P('M114 92h16v12h-9l-4 4v-4h-3z', 'as') + T(122, 101, '?'), { t: 3, d: 1.5 }) +
+    P('M64 112C80 124 100 100 112 112', 'm dash') +
+    T(92, 146, 'Today') + T(92, 160, 'read, ask, argue, wait', 'sm tm') +
+    P('M186 80h40', 'm dash') + P('M220 74l7 6l-7 6', 'm') + G('go', C(186, 80, 3, 'af'), { x: 36, t: 2 }) +
+    // next: rules as software
+    R(242, 22, 156, 108, 'f', 6) + T(260, 44, '{', 'big', 'start') + T(380, 120, '}', 'big', 'end') +
+    T(270, 60, 'applies to: stairs in homes', 'sm', 'start') + T(270, 80, 'measure: rise of each step', 'sm', 'start') + T(270, 100, 'limit: 200 mm or less', 'sm', 'start') +
+    T(320, 146, 'Written like software') + T(320, 160, 'one rule, one clear test', 'sm tm') +
+    P('M414 80h40', 'm dash') + P('M448 74l7 6l-7 6', 'm') + G('go', C(414, 80, 3, 'af'), { x: 36, t: 2, d: 1 }) +
+    // last: model checked, result in seconds
+    P('M474 124V80L526 46L578 80V124Z', 'f') + R(516, 96, 20, 28, 's', 2) + R(486, 88, 18, 16, 's', 2) + R(548, 88, 18, 16, 's', 2) + L(466, 124, 600, 124, 'm') +
+    G('pop', check(596, 54, 9), { d: 1.4, t: 5 }) + G('pop', check(612, 80, 7), { d: 1.8, t: 5 }) +
+    T(536, 146, 'Checked in seconds') + T(536, 160, 'same answer in every town', 'sm tm')];
 
   W.notfound = ['Drawing: a link that leads to a page that is not there, next to the pages that do exist: Find your code, Bugs and What needs to change.',
     big(60, 40, 1.4, doc(0, 0, 'Link', 46, 56, 'f')) + P('M134 80h120', 'm dash') + cross(194, 80, 8) + T(194, 62, 'leads nowhere', 'sm tm') +

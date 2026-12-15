@@ -40,6 +40,7 @@ MENU = [
         ('lobbying.html', 'i-lobby', 'Who lobbies'),
     ]),
     ('About', 'i-g-about', [
+        ('mission.html', 'i-mission', "Where we're going"),
         ('about.html', 'i-about', 'About this site'),
         ('docs/AUDIT-FRAMEWORK.html', 'i-method', 'Method'),
         ('docs/ROADMAP.html', 'i-roadmap', 'Roadmap'),
