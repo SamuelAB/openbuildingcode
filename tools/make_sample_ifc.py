@@ -65,12 +65,14 @@ def build(mistakes):
         api.run('aggregate.assign_object', f, relating_object=bldg, products=[s])
         storeys[key] = s
 
+    HW = 800 if mistakes else 1500
     # rooms: (storey, name, x, y, dx, dy)
     rooms = [
         ('B', 'Recreation room', 0, 0, 6000, 5000), ('B', 'Bedroom 4', 0, 5000, 4000, 3000), ('B', 'Utility room', 6000, 0, 4000, 4000), ('B', 'Basement hall', 4000, 4000, 6000, 4000),
         ('G', 'Living room', 0, 0, 6000, 5000), ('G', 'Kitchen', 6000, 0, 4000, 5000), ('G', 'Entry hall', 0, 5000, 10000, 3000),
         ('U', 'Bedroom 1', 0, 0, 4500, 4000), ('U', 'Bedroom 2', 4500, 0, 3000, 4000), ('U', 'Bedroom 3', 7500, 0, 2500, 4000),
-        ('U', 'Hallway', 0, 4000, 7000, 1500), ('U', 'Bathroom', 7000, 4000, 3000, 4000), ('U', 'Stair landing', 0, 5500, 7000, 2500),
+        # the upper hallway is 1 500 mm wide, or 800 mm in the house with mistakes (the rule asks for 860 mm)
+        ('U', 'Hallway', 0, 4000, 10000, HW), ('U', 'Bathroom', 7000, 4000 + HW, 3000, 4000 - HW), ('U', 'Stair landing', 0, 4000 + HW, 7000, 4000 - HW),
     ]
     space, size = {}, {}
     for st, name, x, y, dx, dy in rooms:
@@ -79,7 +81,8 @@ def build(mistakes):
         place(sp, x, y, 0, storeys[st])
         box(sp, dx, dy, H - 300)
         api.run('aggregate.assign_object', f, relating_object=storeys[st], products=[sp])
-        qto(sp, 'Qto_SpaceBaseQuantities', {'Height': float(H - 300), 'NetFloorArea': dx * dy / 1e6})
+        # ceiling 2 400 mm; in the house with mistakes the basement bedroom has 2 050 mm (the rule asks for 2 100 mm)
+        qto(sp, 'Qto_SpaceBaseQuantities', {'Height': float(H - 300), 'FinishCeilingHeight': 2050. if mistakes and name == 'Bedroom 4' else float(H - 300), 'NetFloorArea': dx * dy / 1e6})
         space[name] = sp
         size[name] = (dx, dy)
 
@@ -148,6 +151,28 @@ def build(mistakes):
     if not mistakes:
         sysm = api.run('root.create_entity', f, ifc_class='IfcDistributionSystem', name='Interconnected smoke alarms', predefined_type='FIREPROTECTION')
         api.run('group.assign_group', f, group=sysm, products=alarms)
+
+    # Doors: (storey, name, x, y, along, width, height). 'along' is the wall direction: 'x' or 'y'. The checker finds the
+    # rooms on each side of a door from its position, so a door on a room's edge with nothing beyond is an outside door.
+    def door(st, name, x, y, along, width, height=2030):
+        d = api.run('root.create_entity', f, ifc_class='IfcDoor', name=name)
+        d.OverallWidth, d.OverallHeight = float(width), float(height)
+        loc = f.createIfcCartesianPoint((float(x), float(y), 0.))
+        ax = f.createIfcAxis2Placement3D(loc, f.createIfcDirection((0., 0., 1.)), f.createIfcDirection((1., 0., 0.) if along == 'x' else (0., 1., 0.)))
+        d.ObjectPlacement = f.createIfcLocalPlacement(storeys[st].ObjectPlacement, ax)
+        box(d, width, 40, height)
+        contain(d, storeys[st])
+        props(d, 'Pset_DoorCommon', {'IsExternal': name == 'Front door'})
+        return d
+    door('G', 'Front door', 4000, 8000, 'x', 760 if mistakes else 915)      # the main entrance needs 810 mm
+    door('G', 'Living room door', 2500, 5000, 'x', 810)
+    door('G', 'Kitchen door', 7500, 5000, 'x', 810)
+    door('U', 'Bedroom 1 door', 2000, 4000, 'x', 760)
+    door('U', 'Bedroom 2 door', 5500, 4000, 'x', 710 if mistakes else 760)   # rooms need 760 mm
+    door('U', 'Bedroom 3 door', 8200, 4000, 'x', 760)
+    door('U', 'Bathroom door', 8000, 4000 + HW, 'x', 710)                   # bathrooms may have 610 mm
+    door('B', 'Bedroom 4 door', 4000, 6000, 'y', 760)
+    door('B', 'Utility room door', 7500, 4000, 'x', 810)
 
     # Bedroom windows, contained in the bedroom they serve.
     for r, area, side, well in [('Bedroom 1', 0.45, 450, None), ('Bedroom 2', 0.45, 450, None), ('Bedroom 3', 0.45, 450, None),

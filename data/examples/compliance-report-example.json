@@ -1,10 +1,10 @@
 {
  "format": "open-compliance-report/1",
- "id": "sha256:2d8df2f79d8649dd541ca7fba24d7ec2144f349cfe0f50e4491a59acf65700fa",
+ "id": "sha256:61051b5d853124cbecb630fd009ac4b60fc87ec1eadfde6592d0a5edaafeff25",
  "created": "2026-12-14T00:00:00Z",
  "engine": {
   "name": "openbuildingcode engine",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "url": "https://openbuildingcode.ca/assets/engine.js"
  },
  "place": {
@@ -21,7 +21,7 @@
    "based_on": "National Building Code of Canada 2020, Part 9 (pilot)",
    "valid_here": "changed-here",
    "version": "Clear Code pilot 0.1",
-   "digest": "sha256:426305a040228f2dfcfb0a4a5ecdb89c4daec4a9be13ae12f681cdda711df9fc",
+   "digest": "sha256:5096767ee98dc40de5a02237b6286a5e2d21a1d26749d515627ea54d78257030",
    "url": "https://openbuildingcode.ca/data/code/nbc2020-part9.json"
   }
  ],
@@ -120,7 +120,7 @@
    "ruleset": "clear-code/nbc2020-part9",
    "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
    "title": "When Part 3 applies instead",
-   "plain": "Everything else follows Part 3 (and the structural, environmental and mechanical Parts 4 to 6): assembly buildings such as schools, restaurants and theatres (Group A), hospitals, care homes and jails (Group B, Divisions 1 to 3), high-hazard industry (Group F, Division 1), post-disaster buildings, and any building over 3 storeys or over 600 m² in footprint. Clear Code does not cover Part 3 yet.",
+   "plain": "Everything else follows Part 3 (and the structural, environmental and mechanical Parts 4 to 6): assembly buildings such as schools, restaurants and theatres (Group A), hospitals, care homes and jails (Group B, Divisions 1 to 3), high-hazard industry (Group F, Division 1), post-disaster buildings, and any building over 3 storeys or over 600 m² in footprint. Clear Code rewrites Part 3 too: see book.html?part=3.",
    "source": {
     "code": "NBC 2020",
     "provision": "1.3.3.2.(1)"
@@ -137,11 +137,7 @@
     "code": "NBC 2020",
     "provision": "9.9.1.3.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Occupant load = 2 × bedrooms."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "occupant-load-other",
@@ -447,6 +443,18 @@
    "status": "not-applicable"
   },
   {
+   "rule": "separate-residential-suites-storeys",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Walls around a home on two or more storeys",
+   "plain": "Where a home in a building of several homes has 2 or more storeys (basements count), the walls and floors around it must resist fire for 1 hour.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.16.(2)"
+   },
+   "status": "not-applicable"
+  },
+  {
    "rule": "separate-secondary-suite",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
@@ -471,11 +479,7 @@
     "code": "NBC 2020",
     "provision": "9.10.13.15.(1), 9.10.13.15.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Tight, weather-stripped, self-closing; not into a bedroom."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-where",
@@ -657,20 +661,11 @@
     "code": "NBC 2020",
     "provision": "9.8.2.2.(3), 9.8.2.2.(4)"
    },
-   "checks": [
-    {
-     "fact": "headroom",
-     "test": "min",
-     "required": 1950,
-     "actual": 1980,
-     "unit": "mm",
-     "ok": true
-    }
+   "checks": [],
+   "missing": [
+    "secondary_suite"
    ],
-   "not_automated": [
-    "Under beams and ducts in a secondary suite, the minimum drops to 1 850 mm."
-   ],
-   "status": "not-automated"
+   "status": "missing-info"
   },
   {
    "rule": "stair-shapes",
@@ -897,11 +892,10 @@
     "code": "NBC 2020",
     "provision": "9.8.4.4.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Riser height may vary across the stair by no more than 1 in 12."
-   ],
-   "status": "not-automated"
+   "status": "missing-info",
+   "missing": [
+    "lands_on_slope"
+   ]
   },
   {
    "rule": "run-uniformity",
@@ -931,10 +925,10 @@
      "ok": true
     }
    ],
-   "not_automated": [
-    "Tread slope no more than 1 in 50."
+   "site_checks": [
+    "Tread slope of no more than 1 in 50 is a building tolerance, measured on site."
    ],
-   "status": "not-automated"
+   "status": "pass"
   },
   {
    "rule": "handrail-sides",
@@ -947,10 +941,22 @@
     "provision": "9.8.7.1.(1)"
    },
    "checks": [],
-   "not_automated": [
-    "Count handrails against the rule above (national code Table 9.8.7.1.)."
+   "missing": [
+    "handrail_count"
    ],
-   "status": "not-automated"
+   "status": "missing-info"
+  },
+  {
+   "rule": "handrail-sides-wide",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Handrails on both sides of wide or curved shared stairs",
+   "plain": "Outside a home, a stair 1 100 mm or wider, or a curved stair, needs a handrail on both sides.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.8.7.1.(1)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "handrail-reach",
@@ -977,11 +983,7 @@
    "issues": [
     "CA-023"
    ],
-   "checks": [],
-   "not_automated": [
-    "Handrails can be omitted or reduced as described."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "handrail-tapered",
@@ -1071,11 +1073,10 @@
     "code": "NBC 2020",
     "provision": "9.8.8.1.(6), 9.8.8.1.(7), 9.8.8.1.(8)"
    },
-   "checks": [],
-   "not_automated": [
-    "Guard, or fixed glass designed for balcony guard loads (national code 4.1.5.14.)."
-   ],
-   "status": "not-automated"
+   "status": "missing-info",
+   "missing": [
+    "glazing_beside_stair"
+   ]
   },
   {
    "rule": "guard-height",
@@ -1144,10 +1145,10 @@
      "ok": true
     }
    ],
-   "not_automated": [
-    "Triangle under the bottom rail on stairs: no 150 mm ball passes."
+   "site_checks": [
+    "The triangle under the bottom rail of a stair guard is tested on site with a 150 mm ball."
    ],
-   "status": "not-automated"
+   "status": "pass"
   },
   {
    "rule": "guard-openings-industrial",
@@ -1305,10 +1306,7 @@
     "code": "NBC 2020",
     "provision": "9.5.3.1.(1), 9.5.3.1.(4)"
    },
-   "status": "missing-info",
-   "missing": [
-    "secondary_suite"
-   ]
+   "status": "not-applicable"
   },
   {
    "rule": "ceiling-heights-suites",
@@ -1320,10 +1318,7 @@
     "code": "NBC 2020",
     "provision": "9.5.3.1.(2), 9.5.3.1.(3), 9.5.3.1.(4)"
    },
-   "status": "missing-info",
-   "missing": [
-    "secondary_suite"
-   ]
+   "status": "not-applicable"
   },
   {
    "rule": "mezzanine-height",
@@ -1363,11 +1358,19 @@
     "code": "NBC 2020",
     "provision": "9.5.4.1.(1)"
    },
-   "checks": [],
-   "not_automated": [
-    "860 mm clear, or 710 mm with only bedrooms and bathrooms beyond and a second way out."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "hallway-width-bedroom-end",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Narrower hallway to bedrooms with a second way out",
+   "plain": "A hallway may be 710 mm wide where only bedrooms and bathrooms sit at its far end and there is a second way out, at that end of the hallway or in each bedroom.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.4.1.(1)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "door-sizes-homes",
@@ -1379,11 +1382,34 @@
     "code": "NBC 2020",
     "provision": "9.5.5.1.(1), 9.5.5.1.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "810, 610 or 760 mm wide by 1 980 mm high, by room (1 890 mm high in a low-ceiling secondary suite)."
+   "status": "not-applicable"
+  },
+  {
+   "rule": "door-sizes-homes-entrance",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "The main entrance door",
+   "plain": "The entrance to a home needs a door opening at least 810 mm wide. The checker reads this as: the widest outside door of the home must be at least 810 mm.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.1.(1)"
+   },
+   "issues": [
+    "CA-036"
    ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "door-sizes-homes-bathroom",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Bathroom doors",
+   "plain": "A door to a bathroom, toilet room or shower room may be as narrow as 610 mm, and must be at least 1 980 mm high.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.1.(1)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "door-public-washroom",
@@ -11645,7 +11671,7 @@
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
    "title": "When Part 3 applies instead",
-   "plain": "Everything else follows Part 3 (and the structural, environmental and mechanical Parts 4 to 6): assembly buildings such as schools, restaurants and theatres (Group A), hospitals, care homes and jails (Group B, Divisions 1 to 3), high-hazard industry (Group F, Division 1), post-disaster buildings, and any building over 3 storeys or over 600 m² in footprint. Clear Code does not cover Part 3 yet.",
+   "plain": "Everything else follows Part 3 (and the structural, environmental and mechanical Parts 4 to 6): assembly buildings such as schools, restaurants and theatres (Group A), hospitals, care homes and jails (Group B, Divisions 1 to 3), high-hazard industry (Group F, Division 1), post-disaster buildings, and any building over 3 storeys or over 600 m² in footprint. Clear Code rewrites Part 3 too: see book.html?part=3.",
    "source": {
     "code": "NBC 2020",
     "provision": "1.3.3.2.(1)"
@@ -11662,11 +11688,7 @@
     "code": "NBC 2020",
     "provision": "9.9.1.3.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Occupant load = 2 × bedrooms."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "occupant-load-other",
@@ -11972,6 +11994,18 @@
    "status": "not-applicable"
   },
   {
+   "rule": "separate-residential-suites-storeys",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Walls around a home on two or more storeys",
+   "plain": "Where a home in a building of several homes has 2 or more storeys (basements count), the walls and floors around it must resist fire for 1 hour.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.16.(2)"
+   },
+   "status": "not-applicable"
+  },
+  {
    "rule": "separate-secondary-suite",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
@@ -11996,11 +12030,7 @@
     "code": "NBC 2020",
     "provision": "9.10.13.15.(1), 9.10.13.15.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Tight, weather-stripped, self-closing; not into a bedroom."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-where",
@@ -12340,6 +12370,18 @@
    "status": "not-applicable"
   },
   {
+   "rule": "handrail-sides-wide",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Handrails on both sides of wide or curved shared stairs",
+   "plain": "Outside a home, a stair 1 100 mm or wider, or a curved stair, needs a handrail on both sides.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.8.7.1.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
    "rule": "handrail-reach",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
@@ -12527,10 +12569,13 @@
     "CA-021"
    ],
    "checks": [],
-   "not_automated": [
-    "Escape window or door in each bedroom."
+   "missing": [
+    "has_escape_opening"
    ],
-   "status": "not-automated"
+   "site_checks": [
+    "That it opens from the inside without keys, tools or special knowledge is checked on site."
+   ],
+   "status": "missing-info"
   },
   {
    "rule": "bedroom-escape-size",
@@ -12723,11 +12768,19 @@
     "code": "NBC 2020",
     "provision": "9.5.4.1.(1)"
    },
-   "checks": [],
-   "not_automated": [
-    "860 mm clear, or 710 mm with only bedrooms and bathrooms beyond and a second way out."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "hallway-width-bedroom-end",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Narrower hallway to bedrooms with a second way out",
+   "plain": "A hallway may be 710 mm wide where only bedrooms and bathrooms sit at its far end and there is a second way out, at that end of the hallway or in each bedroom.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.4.1.(1)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "door-sizes-homes",
@@ -12739,11 +12792,34 @@
     "code": "NBC 2020",
     "provision": "9.5.5.1.(1), 9.5.5.1.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "810, 610 or 760 mm wide by 1 980 mm high, by room (1 890 mm high in a low-ceiling secondary suite)."
+   "status": "not-applicable"
+  },
+  {
+   "rule": "door-sizes-homes-entrance",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "The main entrance door",
+   "plain": "The entrance to a home needs a door opening at least 810 mm wide. The checker reads this as: the widest outside door of the home must be at least 810 mm.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.1.(1)"
+   },
+   "issues": [
+    "CA-036"
    ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "door-sizes-homes-bathroom",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Bathroom doors",
+   "plain": "A door to a bathroom, toilet room or shower room may be as narrow as 610 mm, and must be at least 1 980 mm high.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.1.(1)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "door-public-washroom",
@@ -22990,11 +23066,11 @@
   }
  ],
  "summary": {
-  "pass": 10,
+  "pass": 12,
   "fail": 1,
-  "not-applicable": 182,
-  "missing-info": 9,
-  "not-automated": 1260
+  "not-applicable": 203,
+  "missing-info": 12,
+  "not-automated": 1244
  },
  "decision": {
   "outcome": "reject",

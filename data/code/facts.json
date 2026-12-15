@@ -34,7 +34,7 @@
   },
   "occupant_load": {
    "type": "count",
-   "label": "Occupant load of the floor"
+   "label": "Occupant load"
   },
   "stair": {
    "type": "bool",
@@ -241,19 +241,134 @@
   "window_in_well": {
    "type": "bool",
    "label": "The escape window opens into a window well"
+  },
+  "dwelling_units": {
+   "type": "count",
+   "label": "Homes in the building"
+  },
+  "bedrooms": {
+   "type": "count",
+   "label": "Bedrooms"
+  },
+  "home_storeys": {
+   "type": "count",
+   "label": "Floors one home has rooms on, basement included"
+  },
+  "storeys_to_way_out": {
+   "type": "count",
+   "label": "Storeys from the farthest floor of a home to a floor with a way out"
+  },
+  "far_floor_escape": {
+   "type": "bool",
+   "label": "The far floor has a balcony or a large, low, openable window"
+  },
+  "entrance_door_width": {
+   "type": "mm",
+   "label": "Widest outside door of the home"
+  },
+  "room": {
+   "type": "bool",
+   "label": "Checking a room"
+  },
+  "room_type": {
+   "type": "enum",
+   "label": "What the room is"
+  },
+  "room_area": {
+   "type": "m2",
+   "label": "Room floor area"
+  },
+  "ceiling_height": {
+   "type": "mm",
+   "label": "Ceiling height"
+  },
+  "hallway_width": {
+   "type": "mm",
+   "label": "Narrowest clear width of the hallway"
+  },
+  "public_corridor": {
+   "type": "bool",
+   "label": "A corridor shared by several homes"
+  },
+  "hallway_narrow_ok": {
+   "type": "bool",
+   "label": "Only bedrooms and bathrooms beyond, with a second way out"
+  },
+  "door": {
+   "type": "bool",
+   "label": "Checking a door"
+  },
+  "door_role": {
+   "type": "enum",
+   "label": "What the door serves"
+  },
+  "door_width": {
+   "type": "mm",
+   "label": "Door width"
+  },
+  "door_height": {
+   "type": "mm",
+   "label": "Door height"
+  },
+  "door_clear_width": {
+   "type": "mm",
+   "label": "Clear opening of the door"
+  },
+  "suite_exit": {
+   "type": "bool",
+   "label": "A door on the way out of a home or building with several homes"
+  },
+  "opens_into_bedroom": {
+   "type": "bool",
+   "label": "The garage door opens into a bedroom"
+  },
+  "self_closing": {
+   "type": "bool",
+   "label": "The door closes by itself"
+  },
+  "separation": {
+   "type": "bool",
+   "label": "A wall or floor between two homes"
+  },
+  "fire_rating": {
+   "type": "minutes",
+   "label": "Fire-resistance rating"
+  },
+  "has_escape_opening": {
+   "type": "bool",
+   "label": "The bedroom has an outside window or door that opens"
+  },
+  "handrail_count": {
+   "type": "count",
+   "label": "Handrails along the stair"
+  },
+  "lands_on_slope": {
+   "type": "bool",
+   "label": "The top or bottom step meets a sloping surface"
+  },
+  "glazing_beside_stair": {
+   "type": "bool",
+   "label": "Glass beside the stair or its landing"
+  },
+  "guard_triangle_gap": {
+   "type": "mm",
+   "label": "Largest ball through the triangle under the bottom rail"
   }
  },
  "element_kinds": {
   "about": "A rule with 'applies_to' is checked only on parts of the design of those kinds. A rule without it is checked on every part.",
   "kinds": {
    "building": "The whole building",
-   "home": "One home (dwelling unit) as a whole",
+   "home": "One home, or the whole building where it holds several",
    "storey": "One storey of a home, basement included",
    "stair": "A stair, with its handrails and any guards along it",
    "guard": "A guard (a railing that stops falls) not part of a stair",
    "bedroom": "A bedroom, with its windows",
    "window": "A window",
-   "door": "A door"
+   "door": "A door",
+   "room": "A room that is not a bedroom or a hallway",
+   "hallway": "A hallway or corridor",
+   "separation": "A wall or floor between two homes"
   }
  }
 }

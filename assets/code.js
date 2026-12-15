@@ -42,11 +42,13 @@
   function cond(c, f) {
     if (c.any) return or3(c.any.map(x => cond(x, f)));
     if (c.all) return and3(c.all.map(x => cond(x, f)));
+    if (c.not) { const x = cond(c.not, f); return x === null ? null : !x; }
     const v = f[c.fact];
     if ('present' in c) return f.__plan ? null : (v != null) === c.present;  // a plan has no measurements yet
     if (v == null) return null;
     if ('is' in c) return Array.isArray(c.is) ? c.is.includes(v) : v === c.is;
     if ('gt' in c) return v > c.gt;
+    if ('lt' in c) return v < c.lt;
     if ('max' in c) return v <= c.max;
     if ('min' in c) return v >= c.min;
     return null;
@@ -57,6 +59,7 @@
   const yn = x => x === true ? 'yes' : x === false ? 'no' : x;
   function checkReq(q, f) {
     if (q.manual) return {s: 'manual', msg: q.manual};
+    if (q.test) { const t = cond(q.test, f); return t === null ? {s: 'unknown', msg: `${q.say || 'Condition'}: not entered`} : {s: t ? 'pass' : 'fail', msg: `${q.say || 'Condition'}: ${t ? 'yes' : 'no'}`}; }
     const v = f[q.fact], lo = bound(q.min, f), hi = bound(q.max, f), u = unit(q.fact), name = F[q.fact] ? F[q.fact].label : q.fact;
     if (q.present) return v != null ? {s: 'pass', msg: `${name}: provided`} : {s: 'fail', msg: `${name}: a guard is required here`};
     if (q.fact === 'has_guard' && 'is' in q) return f[q.fact] == null ? {s: 'unknown', msg: 'Guard: not entered'} : f[q.fact] ? {s: 'pass', msg: 'Guard: provided'} : {s: 'fail', msg: 'A guard is required here'};
@@ -70,6 +73,8 @@
   // ---- compact rule card: the sentence first, the data folded away
   const reqChip = q => {
     if (q.manual) return `<span class="chip man">${esc(q.manual)}</span>`;
+    if (q.site) return `<span class="chip">on site: ${esc(q.site)}</span>`;
+    if (q.test) return `<span class="chip">${esc(q.say || 'a condition on several facts')}</span>`;
     if (q.present || q.fact === 'has_guard') return `<span class="chip">guard required</span>`;
     if ('is' in q) return `<span class="chip">${esc((F[q.fact] ? F[q.fact].label : q.fact) + ': ' + [].concat(q.is).map(yn).join(' or '))}</span>`;
     const name = F[q.fact] ? F[q.fact].label.toLowerCase() : q.fact, u = unit(q.fact);
@@ -226,14 +231,15 @@
 
   // ---- stair checker
   function evaluate(f) {
-    f = derive(f);
+    f = {lands_on_slope: false, glazing_beside_stair: false, ...derive(f)};
     const res = [];
     for (const r of rules.filter(r => CHECKGROUPS.includes(r.group))) {
       const a = applies(r, f);
       if (a === false) continue;
       if ((r.overridden_by || []).find(id => applies(byId[id], f) === true)) continue;
-      const checks = r.require.map(q => checkReq(q, f));
-      const s = a === null ? 'unknown' : checks.some(c => c.s === 'fail') ? 'fail' : checks.some(c => c.s === 'pass') ? 'pass' : checks.some(c => c.s === 'unknown') ? 'unknown' : 'manual';
+      // points confirmed on site don't count here; a requirement with only_if counts only when its conditions hold
+      const checks = r.require.filter(q => !q.site && !(q.only_if && and3(q.only_if.map(c => cond(c, f))) === false)).map(q => checkReq(q, f));
+      const s = a === null ? 'unknown' : !checks.length ? 'pass' : checks.some(c => c.s === 'fail') ? 'fail' : checks.some(c => c.s === 'pass') ? 'pass' : checks.some(c => c.s === 'unknown') ? 'unknown' : 'manual';
       res.push({r, s, checks});
     }
     return res;
