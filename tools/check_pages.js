@@ -16,7 +16,7 @@ for (const f of pages) {
   if (!nav) { bad.push(`${f}: no top menu`); continue; }
   const links = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
   for (const [, href, inner] of links) {
-    const id = (inner.match(/icons\.svg#(i-[a-z-]+)/) || [])[1];
+    const id = (inner.match(/icons\.svg(?:\?v=[0-9a-f]+)?#(i-[a-z-]+)/) || [])[1];
     if (!id) bad.push(`${f}: menu item ${href} has no icon`);
     else if (!icons.has(id)) bad.push(`${f}: menu icon ${id} is not in assets/icons.svg`);
   }
