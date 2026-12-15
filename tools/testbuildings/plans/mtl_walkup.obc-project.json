@@ -7,8 +7,11 @@
   "place": "QC-montreal",
   "cadastre_lot": "1 884 836",
   "existing_building": "Multiplex, 6 dwellings (demolished in this fictional project)",
-  "lot_size_m": null,
-  "lot_size_note": "Estimated from the City map; confirm on Infolot.",
+  "lot_size_m": [
+   13.7,
+   17.5
+  ],
+  "lot_size_note": "Assumed for this test (not surveyed): 13.7 x 17.5 m. Building 13.4 x 12.2 m set 2.6 m back from the street, so the rear yard is 2.7 m. Confirm the real lot on Infolot.",
   "zoning": {
    "bylaw": "01-277",
    "zone": "0390",
@@ -332,14 +335,26 @@
    {
     "check": "dwellings allowed",
     "rule": "zoning-uses",
-    "result": "fail",
-    "why": "Zone 0390 allows H.2-4 (2 to 4 dwellings); the walk-up has 8."
+    "result": "pass",
+    "why": "Zone 0390 allows H.2-4: categories H.2 (2 dwellings), H.3 (3) and H.4 (4 to 8), 01-277 a. 137-139. The walk-up has 8."
    },
    {
     "check": "storeys",
     "rule": "zoning-storeys",
     "result": "pass",
     "why": "3 storeys; the zone requires exactly 3."
+   },
+   {
+    "check": "rear setback",
+    "rule": "zoning-rear-setback",
+    "result": "fail",
+    "why": "Rear yard 2.7 m on the assumed 17.5 m lot; 3.0 m required up to 12.5 m high."
+   },
+   {
+    "check": "lot coverage",
+    "rule": "zoning-coverage",
+    "result": "pass",
+    "why": "163 m2 on 240 m2 (assumed), 68 %, under 70 %"
    }
   ],
   "probes": [
