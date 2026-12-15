@@ -9,7 +9,7 @@
   "copyright": "The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. This file is an independent plain-language summary in our own words. It does not reproduce the NBC text. Values and article numbers are cited so every rule can be checked against the original."
  },
  "scope": "Part 9 (houses and small buildings): which Part applies (Division A 1.3.3.), occupant load (9.9.1.3.), exits, corridors, doors and ways out of suites and apartments (9.9.3., 9.9.6., 9.9.7., 9.9.8.2., 9.9.9.), stairs, handrails and guards (Section 9.8.) and bedroom escape windows (9.9.10.1.). fire separations between uses and suites, floor fire ratings, the garage door and smoke alarms (9.10.8., 9.10.9., 9.10.13.15., 9.10.19.). Not yet covered: the rest of 9.10, spatial separation, spiral stairs, winders, ramps, landings, guard loads and construction.",
- "how_to_read": "A rule applies when every condition in 'when' is true. If a rule listed in 'overridden_by' also applies, that more specific rule wins. 'require' lists what must be true; items marked manual cannot be checked from the facts yet.",
+ "how_to_read": "A rule applies when every condition in 'when' is true. If a rule listed in 'overridden_by' also applies, that more specific rule wins. 'require' lists what must be true. A 'manual' item cannot be decided from facts yet. A 'site' item is checked when the building is inspected, not when the design is reviewed. 'only_if' limits an item to some cases, and 'else_site' sends it to the site inspection when the design does not hold the fact.",
  "groups": [
   {
    "id": "scope",
@@ -330,11 +330,17 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "occupant_load",
+     "present": true
     }
    ],
    "require": [
     {
-     "manual": "Occupant load = 2 × bedrooms."
+     "fact": "occupant_load",
+     "min": 1,
+     "unit": "people"
     }
    ],
    "source": {
@@ -342,7 +348,10 @@
     "sentences": [
      "(2)"
     ]
-   }
+   },
+   "applies_to": [
+    "home"
+   ]
   },
   {
    "id": "occupant-load-other",
@@ -476,11 +485,16 @@
     {
      "fact": "is_house",
      "is": false
+    },
+    {
+     "fact": "public_corridor",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "At least 1 100 mm."
+     "fact": "hallway_width",
+     "min": 1100
     }
    ],
    "source": {
@@ -488,7 +502,10 @@
     "sentences": [
      "(1)"
     ]
-   }
+   },
+   "applies_to": [
+    "hallway"
+   ]
   },
   {
    "id": "door-width",
@@ -499,11 +516,21 @@
     {
      "fact": "is_house",
      "is": false
+    },
+    {
+     "fact": "suite_exit",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "Clear opening at least 800 mm (one leaf) or 1 210 mm (two active leaves)."
+     "fact": "door_width",
+     "min": 800
+    },
+    {
+     "fact": "door_clear_width",
+     "min": 800,
+     "else_site": "The clear opening of at least 800 mm is measured on site: a model gives the door leaf, and the stops and the open door take some of it."
     }
    ],
    "source": {
@@ -514,7 +541,10 @@
      "(3)",
      "(4)"
     ]
-   }
+   },
+   "applies_to": [
+    "door"
+   ]
   },
   {
    "id": "door-height",
@@ -525,11 +555,19 @@
     {
      "fact": "is_house",
      "is": false
+    },
+    {
+     "fact": "suite_exit",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "Clear height at least 2 030 mm (1 980 mm under closers)."
+     "fact": "door_height",
+     "min": 1980
+    },
+    {
+     "site": "Clear height of 2 030 mm, or 1 980 mm under a door closer, is measured on site."
     }
    ],
    "source": {
@@ -539,7 +577,10 @@
      "(2)",
      "(3)"
     ]
-   }
+   },
+   "applies_to": [
+    "door"
+   ]
   },
   {
    "id": "door-swing-type",
@@ -710,13 +751,26 @@
      "is": "C"
     },
     {
-     "fact": "is_house",
-     "is": false
+     "fact": "home_storeys",
+     "gt": 1
     }
    ],
    "require": [
     {
-     "manual": "One storey at most to a way out, or the window or balcony alternative."
+     "test": {
+      "any": [
+       {
+        "fact": "storeys_to_way_out",
+        "max": 1
+       },
+       {
+        "fact": "far_floor_escape",
+        "is": true
+       }
+      ]
+     },
+     "fact": "storeys_to_way_out",
+     "say": "no floor more than one storey from a way out, or a balcony or a large, low, openable window on the far floor"
     }
    ],
    "source": {
@@ -726,7 +780,10 @@
      "(2)",
      "(3)"
     ]
-   }
+   },
+   "applies_to": [
+    "home"
+   ]
   },
   {
    "id": "apartment-two-ways",
@@ -915,11 +972,17 @@
     {
      "fact": "is_house",
      "is": false
+    },
+    {
+     "fact": "separation",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "45 min around each suite; 1 h for a home on 2 or more storeys."
+     "fact": "fire_rating",
+     "min": 45,
+     "unit": "min"
     }
    ],
    "source": {
@@ -928,6 +991,52 @@
      "(1)",
      "(2)",
      "(3)"
+    ]
+   },
+   "applies_to": [
+    "separation"
+   ],
+   "overridden_by": [
+    "separate-residential-suites-storeys"
+   ]
+  },
+  {
+   "id": "separate-residential-suites-storeys",
+   "group": "fire",
+   "title": "Walls around a home on two or more storeys",
+   "plain": "Where a home in a building of several homes has 2 or more storeys (basements count), the walls and floors around it must resist fire for 1 hour.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "is_house",
+     "is": false
+    },
+    {
+     "fact": "separation",
+     "is": true
+    },
+    {
+     "fact": "home_storeys",
+     "min": 2
+    }
+   ],
+   "applies_to": [
+    "separation"
+   ],
+   "require": [
+    {
+     "fact": "fire_rating",
+     "min": 60,
+     "unit": "min"
+    }
+   ],
+   "source": {
+    "article": "9.10.9.16.",
+    "sentences": [
+     "(2)"
     ]
    }
   },
@@ -963,11 +1072,21 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "door_role",
+     "is": "garage"
     }
    ],
    "require": [
     {
-     "manual": "Tight, weather-stripped, self-closing; not into a bedroom."
+     "fact": "opens_into_bedroom",
+     "is": false
+    },
+    {
+     "fact": "self_closing",
+     "is": true,
+     "else_site": "Tight fit, weather-stripping and the self-closer are checked on site."
     }
    ],
    "source": {
@@ -976,7 +1095,10 @@
      "(1)",
      "(2)"
     ]
-   }
+   },
+   "applies_to": [
+    "door"
+   ]
   },
   {
    "id": "smoke-alarms-where",
@@ -1119,7 +1241,7 @@
      "is": true
     },
     {
-     "manual": "Installed to CAN/ULC-S553, a standard that is sold, not free to read."
+     "site": "Installation to CAN/ULC-S553 is checked on site by the installer and the inspector."
     }
    ],
    "source": {
@@ -1468,10 +1590,36 @@
    "require": [
     {
      "fact": "headroom",
-     "min": 1950
+     "min": 1950,
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": false
+      }
+     ]
     },
     {
-     "manual": "Under beams and ducts in a secondary suite, the minimum drops to 1 850 mm."
+     "fact": "headroom",
+     "min": 1850,
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": true
+      }
+     ]
+    },
+    {
+     "manual": "Headroom between 1 850 and 1 950 mm is allowed only under beams and ducts.",
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": true
+      },
+      {
+       "fact": "headroom",
+       "lt": 1950
+      }
+     ]
     }
    ],
    "source": {
@@ -1824,6 +1972,10 @@
     {
      "fact": "exit_stair",
      "is": false
+    },
+    {
+     "fact": "lands_on_slope",
+     "is": true
     }
    ],
    "applies_to": [
@@ -1865,7 +2017,7 @@
      "max": 10
     },
     {
-     "manual": "Tread slope no more than 1 in 50."
+     "site": "Tread slope of no more than 1 in 50 is a building tolerance, measured on site."
     }
    ],
    "source": {
@@ -1886,6 +2038,18 @@
     {
      "fact": "stair",
      "is": true
+    },
+    {
+     "any": [
+      {
+       "fact": "within_home",
+       "is": true
+      },
+      {
+       "fact": "stair_width",
+       "lt": 1100
+      }
+     ]
     }
    ],
    "applies_to": [
@@ -1893,7 +2057,58 @@
    ],
    "require": [
     {
-     "manual": "Count handrails against the rule above (national code Table 9.8.7.1.)."
+     "fact": "handrail_count",
+     "min": 1,
+     "unit": "handrails"
+    }
+   ],
+   "source": {
+    "article": "9.8.7.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.8.7.1."
+   },
+   "overridden_by": [
+    "handrail-exemptions",
+    "handrail-sides-wide"
+   ]
+  },
+  {
+   "id": "handrail-sides-wide",
+   "group": "handrails",
+   "title": "Handrails on both sides of wide or curved shared stairs",
+   "plain": "Outside a home, a stair 1 100 mm or wider, or a curved stair, needs a handrail on both sides.",
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "within_home",
+     "is": false
+    },
+    {
+     "any": [
+      {
+       "fact": "stair_width",
+       "min": 1100
+      },
+      {
+       "fact": "tapered_treads",
+       "is": true
+      }
+     ]
+    }
+   ],
+   "applies_to": [
+    "stair"
+   ],
+   "require": [
+    {
+     "fact": "handrail_count",
+     "min": 2,
+     "unit": "handrails"
     }
    ],
    "source": {
@@ -1966,16 +2181,40 @@
     {
      "fact": "serves_one_home",
      "is": true
+    },
+    {
+     "any": [
+      {
+       "all": [
+        {
+         "fact": "exterior",
+         "is": false
+        },
+        {
+         "fact": "risers",
+         "max": 2
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "fact": "exterior",
+         "is": true
+        },
+        {
+         "fact": "risers",
+         "max": 3
+        }
+       ]
+      }
+     ]
     }
    ],
    "applies_to": [
     "stair"
    ],
-   "require": [
-    {
-     "manual": "Handrails can be omitted or reduced as described."
-    }
-   ],
+   "require": [],
    "source": {
     "article": "9.8.7.1.",
     "sentences": [
@@ -2092,10 +2331,13 @@
     {
      "fact": "occupancy",
      "is": "residential"
+    },
+    {
+     "fact": "drop",
+     "gt": 600
     }
    ],
    "applies_to": [
-    "window",
     "door"
    ],
    "require": [
@@ -2120,6 +2362,10 @@
    "when": [
     {
      "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "glazing_beside_stair",
      "is": true
     }
    ],
@@ -2273,7 +2519,15 @@
      "max": 100
     },
     {
-     "manual": "Triangle under the bottom rail on stairs: no 150 mm ball passes."
+     "fact": "guard_triangle_gap",
+     "max": 150,
+     "only_if": [
+      {
+       "fact": "stair",
+       "present": true
+      }
+     ],
+     "else_site": "The triangle under the bottom rail of a stair guard is tested on site with a 150 mm ball."
     }
    ],
    "source": {
@@ -2339,7 +2593,20 @@
    ],
    "require": [
     {
-     "manual": "Gaps under 100 mm or at least 200 mm."
+     "test": {
+      "any": [
+       {
+        "fact": "guard_gap",
+        "lt": 100
+       },
+       {
+        "fact": "guard_gap",
+        "min": 200
+       }
+      ]
+     },
+     "fact": "guard_gap",
+     "say": "gaps under 100 mm, or at least 200 mm"
     }
    ],
    "source": {
@@ -2403,7 +2670,11 @@
    ],
    "require": [
     {
-     "manual": "Escape window or door in each bedroom."
+     "fact": "has_escape_opening",
+     "is": true
+    },
+    {
+     "site": "That it opens from the inside without keys, tools or special knowledge is checked on site."
     }
    ],
    "source": {
@@ -2625,7 +2896,8 @@
    ],
    "require": [
     {
-     "manual": "2.1 m ceiling over the minimum area listed for each room, joined to the door; 2.0 m clear in unfinished basements."
+     "fact": "ceiling_height",
+     "min": 2100
     }
    ],
    "source": {
@@ -2635,7 +2907,12 @@
      "(4)"
     ],
     "table": "9.5.3.1."
-   }
+   },
+   "applies_to": [
+    "room",
+    "bedroom",
+    "hallway"
+   ]
   },
   {
    "id": "ceiling-heights-suites",
@@ -2650,7 +2927,8 @@
    ],
    "require": [
     {
-     "manual": "Ceiling 1.95 m; under beams and ducts 1.85 m."
+     "fact": "ceiling_height",
+     "min": 1950
     }
    ],
    "source": {
@@ -2660,7 +2938,12 @@
      "(3)",
      "(4)"
     ]
-   }
+   },
+   "applies_to": [
+    "room",
+    "bedroom",
+    "hallway"
+   ]
   },
   {
    "id": "mezzanine-height",
@@ -2724,11 +3007,57 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "public_corridor",
+     "is": false
     }
    ],
    "require": [
     {
-     "manual": "860 mm clear, or 710 mm with only bedrooms and bathrooms beyond and a second way out."
+     "fact": "hallway_width",
+     "min": 860
+    }
+   ],
+   "source": {
+    "article": "9.5.4.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "applies_to": [
+    "hallway"
+   ],
+   "overridden_by": [
+    "hallway-width-bedroom-end"
+   ]
+  },
+  {
+   "id": "hallway-width-bedroom-end",
+   "group": "rooms",
+   "title": "Narrower hallway to bedrooms with a second way out",
+   "plain": "A hallway may be 710 mm wide where only bedrooms and bathrooms sit at its far end and there is a second way out, at that end of the hallway or in each bedroom.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "public_corridor",
+     "is": false
+    },
+    {
+     "fact": "hallway_narrow_ok",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "hallway"
+   ],
+   "require": [
+    {
+     "fact": "hallway_width",
+     "min": 710
     }
    ],
    "source": {
@@ -2747,11 +3076,39 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "door_role",
+     "is": [
+      "room",
+      "outside"
+     ]
     }
    ],
    "require": [
     {
-     "manual": "810, 610 or 760 mm wide by 1 980 mm high, by room (1 890 mm high in a low-ceiling secondary suite)."
+     "fact": "door_width",
+     "min": 760
+    },
+    {
+     "fact": "door_height",
+     "min": 1980,
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": false
+      }
+     ]
+    },
+    {
+     "fact": "door_height",
+     "min": 1890,
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": true
+      }
+     ]
     }
    ],
    "source": {
@@ -2759,6 +3116,86 @@
     "sentences": [
      "(1)",
      "(2)"
+    ],
+    "table": "9.5.5.1."
+   },
+   "applies_to": [
+    "door"
+   ]
+  },
+  {
+   "id": "door-sizes-homes-entrance",
+   "group": "rooms",
+   "title": "The main entrance door",
+   "plain": "The entrance to a home needs a door opening at least 810 mm wide. The checker reads this as: the widest outside door of the home must be at least 810 mm.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "entrance_door_width",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ],
+   "require": [
+    {
+     "fact": "entrance_door_width",
+     "min": 810
+    }
+   ],
+   "source": {
+    "article": "9.5.5.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.5.5.1."
+   },
+   "issues": [
+    "CA-036"
+   ]
+  },
+  {
+   "id": "door-sizes-homes-bathroom",
+   "group": "rooms",
+   "title": "Bathroom doors",
+   "plain": "A door to a bathroom, toilet room or shower room may be as narrow as 610 mm, and must be at least 1 980 mm high.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "door_role",
+     "is": "bathroom"
+    }
+   ],
+   "applies_to": [
+    "door"
+   ],
+   "require": [
+    {
+     "fact": "door_width",
+     "min": 610
+    },
+    {
+     "fact": "door_height",
+     "min": 1980,
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "source": {
+    "article": "9.5.5.1.",
+    "sentences": [
+     "(1)"
     ],
     "table": "9.5.5.1."
    }

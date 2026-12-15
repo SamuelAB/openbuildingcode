@@ -279,6 +279,10 @@
     [0, 1, 2].map(i => G('pop', doc(14 + i * 22, 22 + i * 6, '', 22, 30), { d: i * .5, t: 6 })).join('') + T(46, 82, 'decisions', 'tm sm') +
     doc(112, 22, 'Code', 32, 44) + G('blink', arrow(84, 44, 108, 44, 'b dash'), { t: 2.5 }) + cross(96, 60, 6) + T(128, 82, 'unchanged', 'tb sm')];
 
+  S['CA-036'] = ['One door on a plan. Called a walk-in closet it needs 610 mm, called a room 760 mm, called a utility room 810 mm, and the code defines none of the names.',
+    R(14, 20, 64, 70, 'f', 2) + R(40, 86, 16, 6, 'bs', 1) + G('blink', T(46, 60, '?', 'tb'), { t: 2 }) +
+    [['closet', '610'], ['room', '760'], ['utility', '810']].map(([t, w], i) => G('pop', T(92, 36 + i * 22, t, 'sm', 'start') + T(146, 36 + i * 22, w + ' mm', 'tb sm', 'end'), { d: .4 + i * .5, t: 6 })).join('')];
+
   S['CA-030'] = ['A lobbying return lists meetings and subjects, but the line for money spent on lobbying is blank.',
     R(30, 8, 100, 92, 'f', 4) + T(80, 22, 'Lobbying return') + [['Subject', 'g'], ['Meetings', 'g'], ['Public funding', 'g']].map(([t], i) => T(40, 40 + i * 14, t, 'sm', 'start') + check(118, 37 + i * 14, 4.5)).join('') +
     T(40, 84, 'Spent on lobbying', 'sm', 'start') + G('blink', R(104, 77, 20, 10, 'bs', 2) + T(114, 85, '?', 'tb sm'), { t: 2 })];
@@ -961,6 +965,13 @@
     G('bob', P('M320 62s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z', 'bf') + C(320, 43, 4, 'tk'), { t: 2 }) +
     G('pop', R(452, 100, 140, 26, 'f', 4) + T(522, 117, 'zone RS · 10.5 m high', 'sm'), { d: 1.8, t: 6 }) +
     T(120, 116, 'type an address', 'sm tm')];
+
+  W.models = ['Drawing: three building models side by side, a house, a row of houses and an apartment block. Each has been checked: a tag under each says how many checks pass and how many fail.',
+    R(10, 132, 620, 6, 'ns', 0) +
+    G('pop', P('M40 132V78L100 44L160 78V132Z', 'f') + R(86, 96, 28, 36, 's', 2) + R(52, 92, 22, 20, 's', 2) + R(126, 92, 22, 20, 's', 2), { d: .2, t: 6 }) +
+    G('pop', P('M230 132V70L262 50L294 70L326 50L358 70L390 50L422 70V132Z', 'as') + R(248, 100, 20, 32, 's', 2) + R(312, 100, 20, 32, 's', 2) + R(376, 100, 20, 32, 's', 2), { d: .7, t: 6 }) +
+    G('pop', R(480, 30, 120, 102, 'f', 2) + R(494, 44, 22, 18, 's', 2) + R(529, 44, 22, 18, 's', 2) + R(564, 44, 22, 18, 's', 2) + R(494, 74, 22, 18, 's', 2) + R(529, 74, 22, 18, 's', 2) + R(564, 74, 22, 18, 's', 2) + R(529, 104, 22, 28, 's', 2), { d: 1.2, t: 6 }) +
+    G('pop', T(100, 156, '73 pass', 'sm') + T(326, 156, '3 to fix', 'sm') + T(540, 156, 'turn it in 3D', 'sm tm'), { d: 1.8, t: 6 })];
 
   W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
     // section: slabs (heavy), walls, roof, ground line; level markers on the right
