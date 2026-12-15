@@ -117,8 +117,7 @@
       ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
     return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>
       ${j.nbc ? `<p class="muted">Building code in force: ${esc(j.nbc)}</p>` : ''}<ul class="docs">${p.docs.map(row).join('')}${inherited}</ul>
-      ${sub.length ? `<p class="lbl">Cities and regions</p><ul class="branch">${sub.join('')}</ul>` : ''}
-      <p class="more"><a href="find.html#${c}">How to find and read this code</a></p></article>`;
+      ${sub.length ? `<p class="lbl">Cities and regions</p><ul class="branch">${sub.join('')}</ul>` : ''}</article>`;
   }).join('');
   if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 })();

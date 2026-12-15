@@ -39,7 +39,12 @@ for (const f of pages) { const k = (read(f).match(/<h1[\s\S]*?data-art="([^"]+)"
 // every page must be reachable through a link that carries an icon: the top menu or the home page cards
 const home = read('index.html'), iconLinks = new Set([...home.matchAll(/<a [^>]*href="([^"#]+)[^"]*"[^>]*><svg class="ni"/g)].map(m => m[1]));
 for (const f of pages) if (f !== 'index.html' && !SHARE_OK.has(f) && f !== 'docs/CLEAR-CODE.html' && !iconLinks.has(f)) bad.push(`${f}: no link with an icon leads here (add it to the menu or to the home page cards)`);
+// no filler that describes the page instead of giving facts (Sam, Dec 15)
+const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing)/i;
+for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f), ...fs.readdirSync(path.join(root, 'data')).filter(f => /^(fixes|issues|access-tree|codes-directory|standards)\.json$/.test(f)).map(f => 'data/' + f)]) {
+  const m = read(f).replace(/<!--[\s\S]*?-->|\/\/[^\n]*/g, '').match(FILLER); if (m) bad.push(`${f}: filler text "${m[0]}". Give the fact instead of describing the page`);
+}
 // stylesheet and script links must carry the current version stamp
 try { require('child_process').execFileSync('python3', [path.join(__dirname, 'stamp.py'), '--check'], { stdio: 'pipe' }); } catch (e) { bad.push(String(e.stdout || e.message).trim()); }
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
-console.log(`All ${pages.length} pages have a full menu with icons, a drawing and framed tables.`);
+console.log(`All ${pages.length} pages have a full menu with icons, a drawing, framed tables and no filler text.`);
