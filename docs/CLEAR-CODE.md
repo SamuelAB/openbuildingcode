@@ -4,7 +4,7 @@ Clear Code is our own edition of the National Building Code of Canada (NBC): sho
 
 ## Why
 
-The free national code is a 1,500-page PDF ([CA-003](../index.html#CA-003)). To find a guard height you read a Sentence, its exceptions, a table, the table's footnotes and an appendix note. No computer can check a design against it without someone first re-typing every rule by hand. Clear Code does that re-typing once, in the open, with every rule tied to its source.
+The free national code is a 1,500-page PDF ([CA-003](../bugs.html#CA-003)). To find a guard height you read a Sentence, its exceptions, a table, the table's footnotes and an appendix note. No computer can check a design against it without someone first re-typing every rule by hand. Clear Code does that re-typing once, in the open, with every rule tied to its source.
 
 ## The record
 

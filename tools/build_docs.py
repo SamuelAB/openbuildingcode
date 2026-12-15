@@ -10,7 +10,7 @@ ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. Bug categories', 'cats')]}
 CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Building Code Bug Tracker</title><meta name="description" content="{title}. Part of an open audit of Canada's building codes."><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
+<title>{title} | Building Code Bug Tracker</title><meta name="description" content="{title}. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="{title}"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -18,8 +18,8 @@ TPL = """<!DOCTYPE html>
     <nav class="top-links" aria-label="Site pages">
       <a href="{up}find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-find"/></svg>Find your code</a>
       <a href="{up}tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-tree"/></svg>Code tree</a>
-      <a href="{up}index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
-      <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="{up}bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Compare codes</a>
       <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
       <a href="{up}code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-code"/></svg>Clear Code</a>
       <a href="{up}docs/AUDIT-FRAMEWORK.html"{cur_method}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-method"/></svg>Method</a>
@@ -29,7 +29,7 @@ TPL = """<!DOCTYPE html>
   </div>
 </header>
 <main class="wrap doc">{body}</main>
-<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="{up}about.html">About this site</a>.</p></footer>
 <script src="{up}assets/art.js"></script>
 </body></html>
 """

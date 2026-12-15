@@ -40,7 +40,7 @@
       <p class="lede">${esc(p.plain)}</p>
       ${editions(p.code)}
       <ol class="steps">${steps.join('')}</ol>
-      ${b.length ? `<p class="closes">Known bugs here ${b.map(i => `<a href="index.html#${i.id}" title="${esc(i.title)}">${i.id}</a>`).join('')}</p>` : ''}
+      ${b.length ? `<p class="closes">Known bugs here ${b.map(i => `<a href="bugs.html#${i.id}" title="${esc(i.title)}">${i.id}</a>`).join('')}</p>` : ''}
     </article>`;
   }
   const RULE = { 'provincial': ['Provincial code applies', 'good'], 'own-code': ['Own building code', 'bad'], 'bylaw': ['Code adopted by local by-law', 'warn'], 'adds-standard': ['Adds a local standard', 'warn'], 'partial': ['Local by-law for some buildings', 'warn'] };

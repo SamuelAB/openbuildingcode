@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clear Code: method and style guide | Building Code Bug Tracker</title><meta name="description" content="Clear Code: method and style guide. Part of an open audit of Canada's building codes."><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<title>Clear Code: method and style guide | Building Code Bug Tracker</title><meta name="description" content="Clear Code: method and style guide. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Clear Code: method and style guide"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -8,8 +8,8 @@
     <nav class="top-links" aria-label="Site pages">
       <a href="../find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-find"/></svg>Find your code</a>
       <a href="../tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-tree"/></svg>Code tree</a>
-      <a href="../index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-bug"/></svg>Bugs</a>
-      <a href="../diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="../bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="../diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-diff"/></svg>Compare codes</a>
       <a href="../changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-fix"/></svg>What needs to change</a>
       <a href="../code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-code"/></svg>Clear Code</a>
       <a href="../docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#i-method"/></svg>Method</a>
@@ -22,7 +22,7 @@
 <div data-art="roadmap"></div>
 <p>Clear Code is our own edition of the National Building Code of Canada (NBC): shorter, written in plain language, and published as structured data that software can check. It follows the order you design in (which Part applies, occupant load, exits, then building parts) and starts with NBC 2020 Part 9. See it on the <a href="../code.html">Clear Code page</a>.</p>
 <h2>Why</h2>
-<p>The free national code is a 1,500-page PDF (<a href="../index.html#CA-003">CA-003</a>). To find a guard height you read a Sentence, its exceptions, a table, the table's footnotes and an appendix note. No computer can check a design against it without someone first re-typing every rule by hand. Clear Code does that re-typing once, in the open, with every rule tied to its source.</p>
+<p>The free national code is a 1,500-page PDF (<a href="../bugs.html#CA-003">CA-003</a>). To find a guard height you read a Sentence, its exceptions, a table, the table's footnotes and an appendix note. No computer can check a design against it without someone first re-typing every rule by hand. Clear Code does that re-typing once, in the open, with every rule tied to its source.</p>
 <h2>The record</h2>
 <p>Each rule is one JSON object in <code>data/code/</code>:</p>
 <table>
@@ -90,6 +90,6 @@
 <li>Add provincial variants: the same <code>id</code>, with a <code>jurisdiction</code> override, fed by the <a href="../diff.html">code diffs</a>.</li>
 <li>Feed the rules to the IFC/Revit checker in the <a href="ROADMAP.html">roadmap</a>.</li>
 </ol></main>
-<footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
 <script src="../assets/art.js"></script>
 </body></html>
