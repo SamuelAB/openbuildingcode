@@ -34,7 +34,7 @@
   const money = n => 'CA$' + fmt(Math.round(n));
   const VIEWS = {
     clear: {legend: [['auto', 'Rewritten and checked automatically on 3D models'], ['done', 'Rewritten in plain words'], ['bug', 'Rewritten, and we found a bug in the original'], ['todo', 'Not rewritten yet']]},
-    drawn: {legend: [['dall', 'Every rule of the Article has a drawing'], ['dsome', 'Some of its rules have a drawing'], ['dnone', 'Rewritten, no drawing'], ['todo', 'Not rewritten yet']]},
+    drawn: {legend: [['dall', 'Every rule of the Article is drawn'], ['dsome', 'Some of its rules are drawn'], ['dnone', 'Rewritten, not drawn'], ['todo', 'Not rewritten yet']]},
     paid: {legend: [['spaid', 'Needs at least one standard you have to buy'], ['sview', 'Free to read on screen only (no copy to keep)'], ['sfree', 'Only free standards'], ['sunk', 'Cites a standard whose access we have not checked yet'], ['snone', 'Cites no standard']]},
     town: {legend: [['ttight', 'The by-law sets a stricter or different rule on this subject'], ['trepeat', 'The by-law repeats or adds to the code on this subject'], ['added', 'Only in the by-law: the code has no rule on it'], ['prov', 'Changed by the province, not the town'], ['same', 'Same as the national code']]},
     place: {legend: [['changed', 'Changed by this place'], ['added', 'Added by this place (not in the national code)'], ['removed', 'Removed or revoked by this place'], ['edition', 'Different because it uses another national edition'], ['minor', 'Wording only'], ['same', 'Same as the national code'], ['out', 'Not compared']]}
@@ -132,7 +132,7 @@
         : `<b>${(100 * dw / tw).toFixed(1)}% of the national building code rewritten in plain words: ${fmt(done)} of ${fmt(all)} Articles</b><span>${fmt(counts.auto || 0)} checked automatically on 3D models · ${fmt(counts.bug || 0)} with a bug found in the original · ${fmt(counts.todo || 0)} still to rewrite. ${partProgress()}</span>`;
     } else if (view.id === 'drawn') {
       const ids = new Set(Object.keys(byKey).flatMap(rulesOf)), n = [...ids].filter(id => BKArt.has(id)).length;
-      $('#cm-head').innerHTML = `<b>${fmt(n)} of ${fmt(ids.size)} Clear Code rules have a drawing</b><span>${fmt(counts.dall || 0)} Articles fully drawn · ${fmt(counts.dsome || 0)} partly · ${fmt(counts.dnone || 0)} rewritten with no drawing · ${fmt(counts.todo || 0)} not rewritten. Click a box to see its drawings.</span>`;
+      $('#cm-head').innerHTML = `<b>${fmt(n)} of ${fmt(ids.size)} Clear Code rules drawn</b><span>${fmt(counts.dall || 0)} Articles fully drawn · ${fmt(counts.dsome || 0)} partly · ${fmt(counts.dnone || 0)} rewritten but not drawn · ${fmt(counts.todo || 0)} not rewritten. Click a box to see its drawings.</span>`;
     } else if (view.id === 'paid') {
       const paid = new Set(), view_ = new Set(), unk = new Set(); let nPaid = 0, nView = 0, nFree = 0, nUnk = 0;
       for (const a of M.articles) { const k = `${a.d}|${a.a}`, st = stdStatus(k);
