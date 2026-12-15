@@ -291,7 +291,7 @@
     setBase('secondary_suite', !!ss, ss === undefined ? 'assumed' : 'obc', ss === undefined ? 'Assumed no secondary suite' : 'OpenBuildingCode.secondary_suite');
     setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', 'A house with no secondary suite is one home');
     setBase('homes_served', base.secondary_suite ? 2 : 1, 'derived', 'Homes in a house');
-    const spk = building && prop(bid, ['Pset_BuildingCommon.SprinklerProtection', 'OpenBuildingCode.sprinklered']);
+    const spk = building && prop(bid, ['Pset_BuildingCommon.SprinklerProtection', 'OpenBuildingCode.sprinklered', 'OpenBEP.OB_Sprinklered']);
     setBase('sprinklered', spk ? !!spk.v : false, spk ? 'ifc' : 'assumed', spk ? spk.key + ' on the building' : 'Assumed not sprinklered');
     setBase('service_only', false, 'assumed', 'Assumed the stairs serve living space, not only service rooms');
     const floorish = s => !NOT_FLOOR.test(s.name) && (!spaces.length || spaces.some(x => x.storey === s.id));
@@ -402,7 +402,7 @@
         else if (st && st.elev >= -300) { f.window_in_well = false; note(id, 'window_in_well', 'derived', 'A window on a storey at or above ground does not open into a well'); }
         if (w.well !== undefined) { f.window_well_clearance = w.well; note(id, 'window_well_clearance', 'obc', 'OpenBuildingCode.window_well_clearance'); }
       } else warnings.push(`${b.label}: no window found in this bedroom. Put windows in the room (spatial containment or space boundaries) so its escape window can be checked.`);
-      add('bedroom', b.e, b.label, f, { _space: b.id, _storey: b.storey });
+      add('bedroom', b.e, b.label, f, { _space: b.id, _storey: b.storey, _parts: [b.id, ...ws.map(w => w.id), ...al.map(a => a.id)] });
     }
 
     // ---------- stairs and guards ----------
@@ -486,7 +486,7 @@
       else if (gs.length && f.flight_height) { f.drop = f.flight_height; n('drop', 'derived', 'The stair has a guard, so its open side is taken to drop the full height of the flight'); }
       const st = storeyOf(sid);
       const o = outline(M, flightE || stairE) || (stairE && outline(M, stairE));
-      return add('stair', flightE || stairE, label, f, { _storey: st, _outline: o, _rails: mine.map(r => r.id) });
+      return add('stair', flightE || stairE, label, f, { _storey: st, _outline: o, _rails: mine.map(r => r.id), _parts: [...new Set([sid, ...(flightE ? [flightE.id, ...desc(flightE.id)] : desc(sid)), ...mine.map(r => r.id)])] });
     }
     for (const s of stairs) {
       const fl = desc(s.id).map(x => M.get(x)).filter(x => x && x.type === 'IFCSTAIRFLIGHT');
@@ -506,7 +506,7 @@
       f.exterior = r.ext === true; note(id, 'exterior', r.ext == null ? 'assumed' : 'ifc', r.ext == null ? 'Assumed indoors' : 'Pset_RailingCommon.IsExternal');
       f.within_home = !f.exterior && base.is_house; note(id, 'within_home', 'derived', f.within_home ? 'An indoor guard in a house is inside the home' : 'Outdoors, or not a house');
       const loc = locate(r.e);
-      add('guard', r.e, name(r.e) || 'Guard', f, { _storey: loc.storey, _outline: outline(M, r.e) });
+      add('guard', r.e, name(r.e) || 'Guard', f, { _storey: loc.storey, _outline: outline(M, r.e), _parts: [r.id, ...desc(r.id)] });
     }
 
     // drawing data: storeys with room outlines, alarm points, window points
@@ -516,13 +516,14 @@
       alarms: alarms.filter(a => a.storey === st.id).map(a => ({ id: a.guid, name: a.name, pt: [mm(a.pt[0]), mm(a.pt[1])] })),
       items: elements.filter(e => e._storey === st.id && e._outline).map(e => ({ id: e.id, kind: e.kind, label: e.label, pts: e._outline.pts.map(p => [mm(p[0]), mm(p[1])]) }))
     }));
-    const clean = elements.map(({ _storey, _outline, _rails, _space, ...e }) => e);
+    const parts = {}; for (const e of elements) if (e._parts) parts[e.id] = e._parts.filter(x => typeof x === 'number');
+    const clean = elements.map(({ _storey, _outline, _rails, _space, _parts, ...e }) => e);
     for (const e of clean) for (const k of Object.keys(e.facts)) if (!(prov[e.id] || {})[k] && baseProv[k]) note(e.id, k, baseProv[k].from, baseProv[k].note);
     return {
       reader: { name: 'openbuildingcode IFC reader', version: VERSION }, schema: M.schema, unit_mm: S,
       counts: { entities: M.ents.size, storeys: storeys.length, spaces: spaces.length, stairs: stairs.length, railings: railings.length, alarms: alarms.length, windows: windows.length },
       building: { name: building ? name(building) : '', guid: building ? gid(building) : '' },
-      elements: clean, provenance: prov, plan, warnings, ms: Date.now() - t0
+      elements: clean, provenance: prov, plan, parts, warnings, ms: Date.now() - t0
     };
   }
 

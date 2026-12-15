@@ -53,13 +53,40 @@
     const s = document.createElement('script'); s.src = document.getElementById('vim-lib').getAttribute('href');
     s.onload = ok; s.onerror = () => { vimLib = null; no(new Error('Could not load the VIM reader.')); }; document.head.appendChild(s);
   }));
-  async function load(data, name) { model = isVim(name) ? { buf: data, name } : { text: data, name }; overrides = {}; await run(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  async function load(data, name, ov) { model = isVim(name) ? { buf: data, name } : { text: data, name }; overrides = { ...(ov || {}) }; await run(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', async () => {
     b.disabled = true;
     const r = await fetch(b.dataset.sample); const t = await r.text();
     b.disabled = false;
     load(t, b.dataset.sample.split('/').pop());
   }));
+  // ---------- gallery of tested buildings ----------
+  (async () => {
+    let g; try { g = await (await fetch('data/examples/gallery.json')).json(); } catch (e) { return; }
+    const lic = l => l.url ? `<a href="${esc(l.url)}">${esc(l.name)}</a>` : esc(l.name);
+    for (const box of document.querySelectorAll('.ck-cards')) {
+      box.innerHTML = g.items.filter(it => it.group === box.dataset.group).map(it => `<article class="ck-card">
+        ${it.thumb ? `<img src="${esc(it.thumb)}" alt="${esc(it.title)} in 3D, coloured by result" loading="lazy" width="660" height="412">` : ''}
+        <h4>${esc(it.title)} <span class="tag">${it.kind.toUpperCase()}</span></h4>
+        <p>${esc(it.about)}</p>
+        <p class="fine">${esc(it.by)}${it.home ? ` (<a href="${esc(it.home)}">source</a>)` : ''}. Licence: ${lic(it.licence)}.${it.size_mb ? ` ${it.size_mb} MB.` : ''}</p>
+        <p class="ck-card-go">${it.url ? `<button class="btn primary" data-gal="${esc(it.id)}">Check it</button> <a class="fine" href="${esc(it.url)}" download>Download</a>` : `<a class="btn ghost" href="${esc(it.link)}">Get it from the catalogue</a>`}</p>
+      </article>`).join('');
+    }
+    document.querySelectorAll('[data-gal]').forEach(b => b.addEventListener('click', async () => {
+      const it = g.items.find(x => x.id === b.dataset.gal);
+      const was = b.textContent; b.disabled = true; b.textContent = 'Loading…';
+      try {
+        const r = await fetch(it.url); if (!r.ok) throw new Error('HTTP ' + r.status);
+        const name = decodeURIComponent(it.url.split('/').pop());
+        await load(it.kind === 'vim' ? await r.arrayBuffer() : await r.text(), name, it.overrides);
+      } catch (e) { $('#out').innerHTML = `<div class="box key"><p class="lbl">Could not load ${esc(it.title)}</p><p>${esc(e.message)}</p></div>`; }
+      b.disabled = false; b.textContent = was;
+    }));
+    const want = new URLSearchParams(location.search).get('model');
+    if (want) document.querySelector(`[data-gal="${CSS.escape(want)}"]`)?.click();
+  })();
+
   const file = $('#file'), drop = $('#drop');
   const readFile = f => {
     if (!f) return;
@@ -217,6 +244,7 @@
     if (parsed.warnings.length) h += `<div class="box key"><p class="lbl">Notes on the model</p><ul>${parsed.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
     h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} ${parsed.schema === 'VIM' ? 'Revit elements from the VIM file' : `IFC objects (${esc(parsed.schema)})`}: ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc(parsed.reader.version)}.</p></section>`;
     $('#out').innerHTML = h;
+    show3d(parsed, report);
 
     $('#dl').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' });
@@ -226,6 +254,34 @@
       const k = inp.dataset.ov; overrides[k] = inp.type === 'checkbox' ? inp.checked : (inp.value === '' ? undefined : Number(inp.value)); run();
     }));
     $('#out').querySelectorAll('[data-go]').forEach(g => g.addEventListener('click', () => { const t = document.getElementById('el-' + g.dataset.go); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); } }));
+  }
+
+  // ---------- 3D view, coloured by result ----------
+  let v3d = null, v3dRun = 0;
+  const box3d = document.createElement('section'); box3d.className = 'box ck-3d';
+  const href = id => document.getElementById(id).getAttribute('href');
+  async function show3d(parsed, report) {
+    const run = ++v3dRun;
+    const verdict = $('#out .ck-verdict'); verdict.after(box3d);
+    if (v3d) { v3d.dispose(); v3d = null; }
+    const BTN = [['fail', 'no', 'Not compliant'], ['pass', 'ok', 'Compliant'], ['unclear', 'miss', 'Unclear'], ['all', 'all', 'Show all']];
+    box3d.innerHTML = `<div class="ck-3d-head"><p class="lbl">The model in 3D</p><div class="ck-3d-btns" role="group" aria-label="Show parts by result">${BTN.map(([m, c, t]) => `<button class="b3 ${c}${m === 'all' ? ' on' : ''}" data-m="${m}" aria-pressed="${m === 'all'}">${t}<b data-n="${m}"></b></button>`).join('')}</div></div>
+      <div class="ck-3d-view"><p class="fine ck-3d-wait">Loading the 3D viewer…</p></div>
+      <p class="fine">Drag to turn, right-drag to move, scroll to zoom. Coloured: the stairs, guards, bedrooms, windows and smoke alarms the rules checked. Red: at least one check fails. Green: passes every check a computer can make (some rules still need a person, listed below). Amber: unclear, because a fact is missing from the model or no rule could be checked by computer. Rules about the whole house aren't drawn. ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
+    const view = box3d.querySelector('.ck-3d-view');
+    try {
+      const v = await OBC3D.show(view, { kind: model.buf ? 'vim' : 'ifc', data: model.buf || model.text, parts: parsed.parts, results: report.results, base: { vim: href('vim-web'), ifc: href('ifc-view'), wasm: new URL('assets/vendor/', location.href).href } });
+      if (run !== v3dRun) { v.dispose(); return; }
+      v3d = v;
+      view.querySelector('.ck-3d-wait')?.remove();
+      for (const k of ['fail', 'pass', 'unclear']) box3d.querySelector(`[data-n="${k}"]`).textContent = v.counts[k];
+      box3d.querySelectorAll('.b3').forEach(b => b.addEventListener('click', () => {
+        box3d.querySelectorAll('.b3').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+        v.filter(b.dataset.m);
+      }));
+    } catch (e) {
+      if (run === v3dRun) view.innerHTML = `<p class="fine">The 3D view could not open: ${esc(e.message || String(e))}. The results below don't depend on it.</p>`;
+    }
   }
 
   function provision(r) { const s = r.source || {}; return (s.division === 'A' ? 'Division A, ' : '') + (s.sentences || []).map(x => s.article + x).join(', ') || s.article; }
