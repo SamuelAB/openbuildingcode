@@ -5,7 +5,8 @@
 // Used for the code rules that change when the fire department is slow to arrive (9.10.14.3, 9.10.15.3, 3.2.3.1).
 const json = (body, status = 200, maxAge = 604800) => new Response(JSON.stringify(body, null, 1), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${maxAge}`, 'access-control-allow-origin': '*' } });
 const UA = { 'user-agent': 'openbuildingcode.ca fire station distance (+https://openbuildingcode.ca/docs/ZONING.html)' };
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+// public Overpass servers; any one can be down, so try them in turn
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'];
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r, x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 let TRACE = null;
 
@@ -17,8 +18,10 @@ async function stations(lat, lon, radius) {
       const r = await fetch(host, { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
       const t = await r.text();
       if (TRACE) TRACE.push({ host, status: r.status, body: t.slice(0, 600) });
-      if (!r.ok) { err = new Error(`map data HTTP ${r.status}`); continue; }
-      return JSON.parse(t).elements.map(e => {
+      if (!r.ok || t[0] !== '{') { err = new Error(`map data server ${new URL(host).host} answered ${r.status}${t[0] === '{' ? '' : ' with an error page'}`); continue; }
+      const d = JSON.parse(t);
+      if (d.remark && /error/i.test(d.remark) && !d.elements.length) { err = new Error(d.remark); continue; }
+      return d.elements.map(e => {
         const p = e.type === 'node' ? { lat: e.lat, lon: e.lon } : e.center;
         const g = e.tags || {};
         if (!p) return null;
