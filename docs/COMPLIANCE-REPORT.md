@@ -32,6 +32,10 @@ The report then reaches one decision for the whole design:
 | refer | Nothing fails or is missing, but some part needs a person's judgment, or the place changes an article the rules encode. |
 | approve | Every applicable rule passed by arithmetic alone. |
 
+A result may also carry `site_checks`: points about how something is built or installed, such as "the alarm is installed to the maker's instructions". No drawing shows them, so they do not change the result. An inspector confirms them on site, as today. They are kept apart from "not-automated" on purpose: a point checked on site is not an unclear rule.
+
+Three things can stop a computer from deciding, and the report tells them apart: the design lacks a fact ("missing-info": add the fact), the point belongs to the site inspection (`site_checks`), or the code's own words can be read two ways ("not-automated": fix the code).
+
 **A rule a computer cannot decide is a rule two inspectors can read differently.** So every "not-automated" result is treated as a bug: either in the code's wording or in our encoding. As those bugs get fixed, "refer" turns into "approve" or "reject", and the human step disappears for that rule.
 
 ## What the first rule set shows
@@ -100,3 +104,38 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 - Read facts straight from an IFC model export: started with stairs, guards, smoke alarms and bedroom windows ([Check a house](../check.html)). Next: doors, exits and fire separations.
 - Encode the provincial versions of the stair articles, starting with Ontario, so `changed-here` turns into a rule set of its own.
 - Invite the cities and vendors running pre-checks to publish their results in this format.
+
+## Project parameters a model should carry
+
+Some facts belong to the whole project, not to one stair or door. Most models leave them out, so the checker has to work them out or ask. We propose these as project parameters, named in the OpenBEP style (`OB_` prefix, unit in the name). In Revit they are Project Information parameters; in an IFC file they are properties on the building, the site or the project, in any property set.
+
+"Reads it today" means the [house checker](../check.html) uses the parameter when a model has it.
+
+| Parameter | Type | What it is | Can be filled automatically from | Reads it today |
+|---|---|---|---|---|
+| `OB_SiteAddress` | text | Street address of the site | Typed once by the designer | yes (shown) |
+| `OB_Municipality` | text | City or town that issues the permit | The address | yes (sets the place) |
+| `OB_ProvinceTerritory` | text | Province or territory, name or two-letter code | The address | yes (sets the place) |
+| `OB_Latitude`, `OB_Longitude` | number | Where the site is | The address (IFC also has its own site latitude and longitude) | no |
+| `OB_ApplicableCode` | text | The code in force, for example "NBC 2020 as adopted by New Brunswick" | The place, from this site's "what applies here" files | no |
+| `OB_CodePart` | text | "Part 9" (houses and small buildings) or "Part 3" | Occupancy, building area and storeys | no (worked out) |
+| `OB_MajorOccupancy` | text | Major occupancy group, for example "C" | Room names | yes |
+| `OB_BuildingArea_m2` | number | Footprint: the largest area inside the outside walls, above ground | The model's outside walls | yes |
+| `OB_StoreysAboveGrade` | whole number | Building height in storeys | The model's levels and the ground level | yes |
+| `OB_GradeElevation_mm` | number | Height of the ground at the building | A level named Grade, or the site surface | no (reads a level named Grade) |
+| `OB_DwellingUnits` | whole number | Homes in the building | Kitchens, or spaces named Unit 1, Unit 2 | yes |
+| `OB_SecondarySuite` | yes/no | One of the homes is a secondary suite | No: the designer declares it | yes |
+| `OB_Sprinklered` | yes/no | Sprinklers throughout | Sprinkler heads in the model | yes |
+| `OB_CombustibleConstruction` | yes/no | The structure is wood or another combustible material | Wall and floor types | no |
+| `OB_OccupantLoad` | whole number | People the building is designed for | Two per bedroom in homes | no (worked out) |
+| `OB_SmokeAlarmsModelled` | yes/no | The model shows every smoke alarm, so "none found" means none | No: the designer declares it | yes |
+| `OB_ZoneCode` | text | Zoning zone of the lot | The address, from the city's zoning map | yes (shown) |
+| `OB_ZoningBylaw` | text | Name and number of the zoning by-law | The address | no |
+| `OB_MaxBuildingHeight_m` | number | Height the zone allows | The zone | no |
+| `OB_MaxStoreys` | whole number | Storeys the zone allows | The zone | no (the address lookup checks it) |
+| `OB_FrontSetback_m`, `OB_SideSetback_m`, `OB_RearSetback_m` | number | Distance the zone keeps between the building and each lot line | The zone | no |
+| `OB_MaxLotCoverage_pct` | number | Share of the lot the zone lets a building cover | The zone | no |
+| `OB_LotArea_m2` | number | Area of the lot | The city's parcel map, or a survey | no |
+| `OB_LimitingDistance_m` | number | Shortest distance from an outside wall to the lot line it faces. It sets how many windows that wall may have. | Lot lines drawn in the model | no |
+
+The zoning rows repeat what the [address lookup](ZONING.html) already returns, so a design program could fill them in from the address alone. The rows that only the designer can declare are few: the address, whether there is a secondary suite, and whether the smoke alarms are drawn.

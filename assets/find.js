@@ -119,6 +119,10 @@
     slot.innerHTML = `<article class="box info place zn-card"><p class="lbl">Zoning at ${esc(hit.label)}</p><p class="fine">Asking ${esc(m.town.name)}'s zoning map…</p></article>`;
     $('#result').prepend(slot);
     if (push) slot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const fslot = document.createElement('div'); fslot.id = 'fire-slot';
+    fslot.innerHTML = `<article class="box place zn-card"><p class="lbl">Nearest fire station</p><p class="fine">Finding the nearest fire station and the drive time…</p></article>`;
+    slot.after(fslot);
+    BCZoning.fire(hit.lat, hit.lon).then(f => { fslot.innerHTML = BCZoning.fireCard(f, { address: hit.label }); });
     const z = await BCZoning.lookup(m.town.id, hit.lat, hit.lon);
     slot.innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km });
   }

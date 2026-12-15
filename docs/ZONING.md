@@ -13,13 +13,14 @@ Type an address on [Find your code](../find.html) or [Check a house](../check.ht
 
 | City | Zone from the city's map | Numbers on the map | Rules we have read |
 |---|---|---|---|
-| Toronto | Zoning By-law 569-2013 | height and storeys (height overlay), lot coverage (coverage overlay), lot frontage and area | none yet |
+| Toronto | Zoning By-law 569-2013 | height and storeys (height overlay), floor area, lot coverage, lot frontage and area; link to the zone's section | none yet |
 | Ottawa | Zoning By-law 2026-50 | link to each zone's rules | none yet |
 | Calgary | Land Use Bylaw 1P2007 | height, floor area and homes per hectare where the district sets them | none yet |
-| Edmonton | Zoning Bylaw 20001 | height and floor area written in the zone label | RS, RSF, RSM residential zones |
-| Vancouver | Zoning and Development By-law | none | none yet |
+| Edmonton | Zoning Bylaw 20001 | height and floor area written in the zone label; link to each zone's rules | RS, RSF, RSM residential zones |
+| Vancouver | Zoning and Development By-law | none | R1-1 Residential Inclusive |
+| Regina | The Regina Zoning Bylaw, 2019 | none | none yet |
 
-Another 21 cities have links to their official zoning map or by-law: see [data/zoning/sources.json](../data/zoning/sources.json).
+Another 20 cities have links to their official zoning map or by-law: see [data/zoning/sources.json](../data/zoning/sources.json).
 
 ## For software
 
@@ -30,6 +31,17 @@ Another 21 cities have links to their official zoning map or by-law: see [data/z
 - `layers`: what each city map answered, including every field it holds for the point.
 
 Place ids are the ones in [data/municipalities.json](../data/municipalities.json). `GET /api/geocode?q=...` returns address suggestions. Both answers are cached for a day.
+
+## Nearest fire station
+
+The same address also gives the nearest fire station and the driving time to it. Small buildings and houses (9.10.14.3 and 9.10.15.3) and large buildings (3.2.3.1) must count only half the distance to the property line when the fire department can't arrive within 10 minutes on at least 9 calls in 10, unless the building is sprinklered.
+
+- Stations come from OpenStreetMap (every place tagged as a fire station within 30 km, widening to 200 km), under the Open Database Licence.
+- Road distance and driving time come from OSRM, routing on OpenStreetMap roads at road speeds. Traffic, lights and sirens are not counted.
+- The time from the call to arrival adds about 1.1 minutes to take the call and 1.3 minutes for a full-time crew to get rolling (the targets in NFPA 1710, the United States standard for career fire departments). Volunteer crews first drive to the station, which adds several minutes.
+- More than 10 minutes of driving: the rule applies. More than 10 minutes with the call and turnout added: it probably applies. Otherwise the department's own response records for the area decide it.
+
+`GET /api/fire?lat=45.4215&lon=-75.6972` returns the six nearest stations with straight-line distance, road distance, minutes, and the verdict.
 
 ## Adding a city
 

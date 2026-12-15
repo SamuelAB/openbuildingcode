@@ -20,11 +20,11 @@
   const bugIds = [...new Set(rules.flatMap(r => r.issues || []))].filter(id => issById[id]);
   const pct = Math.round(100 * (1 - st.clear_words / st.original_words));
   $('#code-stats').innerHTML = [
-    ['National code articles rewritten', st.articles],
-    ['Plain-language rules', rules.length],
-    ['Shorter than the original', pct + '%'],
-    ['Bugs found in the original', bugIds.length]
-  ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
+    [fmt(st.articles), 'national code articles rewritten', 'An article is one numbered rule of the code, such as 9.8.4.1 on stair dimensions.'],
+    [fmt(rules.length), 'plain-language rules', 'Articles that say one thing together become one rule here.'],
+    [pct + '%', 'shorter than the original', 'For the same articles, counted in words. The bars below show it.'],
+    [bugIds.length, 'bugs found in the original', 'Places where the national text is unclear or contradicts itself. Each is logged on the Bugs page.']
+  ].map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
   $('#squeeze').style.setProperty('--w', (100 * st.clear_words / st.original_words).toFixed(1) + '%');
   $('#squeeze .orig span').textContent = `National code 2020 text: ${fmt(st.original_words)} words`;
   $('#squeeze .clear span').textContent = `Clear Code: ${fmt(st.clear_words)} words`;
@@ -42,11 +42,13 @@
   function cond(c, f) {
     if (c.any) return or3(c.any.map(x => cond(x, f)));
     if (c.all) return and3(c.all.map(x => cond(x, f)));
+    if (c.not) { const x = cond(c.not, f); return x === null ? null : !x; }
     const v = f[c.fact];
     if ('present' in c) return f.__plan ? null : (v != null) === c.present;  // a plan has no measurements yet
     if (v == null) return null;
     if ('is' in c) return Array.isArray(c.is) ? c.is.includes(v) : v === c.is;
     if ('gt' in c) return v > c.gt;
+    if ('lt' in c) return v < c.lt;
     if ('max' in c) return v <= c.max;
     if ('min' in c) return v >= c.min;
     return null;
@@ -57,6 +59,7 @@
   const yn = x => x === true ? 'yes' : x === false ? 'no' : x;
   function checkReq(q, f) {
     if (q.manual) return {s: 'manual', msg: q.manual};
+    if (q.test) { const t = cond(q.test, f); return t === null ? {s: 'unknown', msg: `${q.say || 'Condition'}: not entered`} : {s: t ? 'pass' : 'fail', msg: `${q.say || 'Condition'}: ${t ? 'yes' : 'no'}`}; }
     const v = f[q.fact], lo = bound(q.min, f), hi = bound(q.max, f), u = unit(q.fact), name = F[q.fact] ? F[q.fact].label : q.fact;
     if (q.present) return v != null ? {s: 'pass', msg: `${name}: provided`} : {s: 'fail', msg: `${name}: a guard is required here`};
     if (q.fact === 'has_guard' && 'is' in q) return f[q.fact] == null ? {s: 'unknown', msg: 'Guard: not entered'} : f[q.fact] ? {s: 'pass', msg: 'Guard: provided'} : {s: 'fail', msg: 'A guard is required here'};
@@ -70,6 +73,8 @@
   // ---- compact rule card: the sentence first, the data folded away
   const reqChip = q => {
     if (q.manual) return `<span class="chip man">${esc(q.manual)}</span>`;
+    if (q.site) return `<span class="chip">on site: ${esc(q.site)}</span>`;
+    if (q.test) return `<span class="chip">${esc(q.say || 'a condition on several facts')}</span>`;
     if (q.present || q.fact === 'has_guard') return `<span class="chip">guard required</span>`;
     if ('is' in q) return `<span class="chip">${esc((F[q.fact] ? F[q.fact].label : q.fact) + ': ' + [].concat(q.is).map(yn).join(' or '))}</span>`;
     const name = F[q.fact] ? F[q.fact].label.toLowerCase() : q.fact, u = unit(q.fact);
@@ -82,7 +87,7 @@
       <h4>${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       <div class="src"><a href="${doc.based_on.url}" title="Open the National Building Code 2020 (free PDF from the National Research Council)">${cite(r)}${r.source.table ? `, Table ${r.source.table}` : ''}</a>
         ${(r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}
-        <details><summary>Data</summary><p>${r.require.map(reqChip).join(' ')}</p><p>id <code>${r.id}</code>${(r.overridden_by || []).map(id => ` · replaced by <a href="#r-${id}">${esc(byId[id].title.toLowerCase())}</a> where it applies`).join('')}</p></details></div>
+        <details><summary>For software: this rule as data</summary><p>${r.require.map(reqChip).join(' ')}</p><p>Rule name in the data: <code>${r.id}</code>${(r.overridden_by || []).map(id => ` · replaced by <a href="#r-${id}">${esc(byId[id].title.toLowerCase())}</a> where it applies`).join('')}</p></details></div>
     </article>`;
 
   // ---- the storyline
@@ -226,14 +231,15 @@
 
   // ---- stair checker
   function evaluate(f) {
-    f = derive(f);
+    f = {lands_on_slope: false, glazing_beside_stair: false, ...derive(f)};
     const res = [];
     for (const r of rules.filter(r => CHECKGROUPS.includes(r.group))) {
       const a = applies(r, f);
       if (a === false) continue;
       if ((r.overridden_by || []).find(id => applies(byId[id], f) === true)) continue;
-      const checks = r.require.map(q => checkReq(q, f));
-      const s = a === null ? 'unknown' : checks.some(c => c.s === 'fail') ? 'fail' : checks.some(c => c.s === 'pass') ? 'pass' : checks.some(c => c.s === 'unknown') ? 'unknown' : 'manual';
+      // points confirmed on site don't count here; a requirement with only_if counts only when its conditions hold
+      const checks = r.require.filter(q => !q.site && !(q.only_if && and3(q.only_if.map(c => cond(c, f))) === false)).map(q => checkReq(q, f));
+      const s = a === null ? 'unknown' : !checks.length ? 'pass' : checks.some(c => c.s === 'fail') ? 'fail' : checks.some(c => c.s === 'pass') ? 'pass' : checks.some(c => c.s === 'unknown') ? 'unknown' : 'manual';
       res.push({r, s, checks});
     }
     return res;

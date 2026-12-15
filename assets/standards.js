@@ -4,8 +4,12 @@
   const { meta, standards } = await (await fetch('data/standards.json')).json();
   const LBL = { paid: 'Paid', view: 'Read online only', free: 'Free' };
   const c = meta.counts;
-  $('#std-sum').innerHTML = [[c.mandatory, 'standards made mandatory by the national code'], [c.mandatory_paid, 'of them are sold'], [c.mandatory_view, 'can be read online only, after signing up'], [c.mandatory_free, 'are free']]
-    .map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#std-sum').innerHTML = [
+    [c.mandatory, 'standards made mandatory by the national code', 'A standard is a document written by an outside body, such as CSA Group. Once the code names it, following it is the law.'],
+    [c.mandatory_paid, 'of them are sold', 'You must buy a copy, usually a PDF for one person, from the publisher.'],
+    [c.mandatory_view, 'can be read online only, after signing up', 'Free to view on screen with an account; no download, no printing.'],
+    [c.mandatory_free, 'are free', 'Posted openly by the publisher or a government.']]
+    .map(([n, l, t]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${t}</small></div>`).join('');
   const k$ = n => 'CA$' + Math.round(n).toLocaleString('en-CA');
   const KL = { design: 'Design or installation rule', product: 'Product specification', test: 'Test method' };
   if (meta.cost) {

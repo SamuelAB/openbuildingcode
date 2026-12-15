@@ -1,7 +1,9 @@
 """Render docs/*.md, CONTRIBUTING.md and tools/README.md to HTML so the site works on any static host
 (Cloudflare Pages does not render Markdown the way GitHub Pages' Jekyll does).
 Run: pip install markdown && python3 tools/build_docs.py"""
-import pathlib, re, markdown
+import pathlib, re, sys, markdown
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_nav import nav_html  # the top menu is defined once, in tools/build_nav.py
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md', 'docs/CLEAR-CODE.md', 'docs/COMPLIANCE-REPORT.md', 'docs/ZONING.md', 'CONTRIBUTING.md', 'tools/README.md']
 # Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
@@ -15,27 +17,13 @@ TPL = """<!DOCTYPE html>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{up}index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
-    <nav class="top-links" aria-label="Site pages">
-      <a href="{up}check.html#gallery"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-cube"/></svg>3D models</a>
-      <a href="{up}find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-find"/></svg>Find your code</a>
-      <a href="{up}tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-tree"/></svg>Code tree</a>
-      <a href="{up}bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bylaw"/></svg>Local by-laws</a>
-      <a href="{up}standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-std"/></svg>Mandatory standards</a>
-      <a href="{up}bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
-      <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Compare codes</a>
-      <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
-      <a href="{up}lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-lobby"/></svg>Who lobbies</a>
-      <a href="{up}book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-code"/></svg>Clear Code</a>
-      <a href="{up}prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-prove"/></svg>Prove it</a>
-      <a href="{up}docs/AUDIT-FRAMEWORK.html"{cur_method}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-method"/></svg>Method</a>
-      <a href="{up}docs/ROADMAP.html"{cur_roadmap}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-roadmap"/></svg>Roadmap</a>
-      <a class="cta" href="{up}report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-flag"/></svg>Report a bug</a>
-    </nav>
+    {nav}
   </div>
 </header>
 <main class="wrap doc">{body}</main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="{up}about.html">About this site</a>.</p></footer>
 <script src="{up}assets/art.js"></script>
+<script src="{up}assets/menu.js"></script>
 </body></html>
 """
 for rel in PAGES:
@@ -54,5 +42,5 @@ for rel in PAGES:
     cur = {k: '' for k in ('cur_method', 'cur_roadmap')}
     if rel in CURRENT:
         cur[CURRENT[rel]] = ' aria-current="page"'
-    (ROOT / rel).with_suffix('.html').write_text(TPL.format(title=title, body=body, up=up, **cur), encoding='utf-8')
+    (ROOT / rel).with_suffix('.html').write_text(TPL.format(title=title, body=body, up=up, nav=nav_html(up, rel[:-3] + '.html'), **cur), encoding='utf-8')
     print('wrote', (ROOT / rel).with_suffix('.html').relative_to(ROOT))

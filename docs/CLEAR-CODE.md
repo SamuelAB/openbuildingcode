@@ -54,14 +54,14 @@ Drawings follow architectural drafting practice:
 
 ## 5. Data format
 
-Rules live in `data/code/nbc2020-part9.json`:
+Rules live in `data/code/nbc2020-part9.json` and, for Part 3, `data/code/nbc2020-part3.json` (same format, plus its own `facts`, `coverage` and data `tables`; built by `tools/build_part3.py`):
 
 | Field | Meaning |
 |---|---|
 | `id` | Stable, readable name (`guard-height-home`) that survives renumbering between editions |
 | `group`, `title`, `plain` | Topic, title and the rule in plain words |
 | `when` | Conditions, all true for the rule to apply. Each tests a fact with `is`, `gt`, `min`, `max` or `present`, and can nest `any` and `all` |
-| `require` | Limits on facts (`min`, `max`, in millimetres unless stated), or `manual` for what software cannot check yet |
+| `require` | Limits on facts (`min`, `max`, in millimetres unless stated); `test` for a condition on several facts; `site` for a point confirmed at the site inspection; `only_if` for a limit that counts only in some cases; `manual` for what software cannot decide because of how the code is worded |
 | `overridden_by` | More specific rules that win when they apply |
 | `applies_to` | The parts of a design the rule is checked on (`stair`, `guard`, `bedroom`, `storey`, `home`, `building`), listed in `facts.json` under `element_kinds`. Without it, the rule is checked on every part |
 | `source` | National code Division, Article, Sentences and table |
@@ -74,7 +74,7 @@ Facts (`data/code/facts.json`) are the shared vocabulary: what a person enters, 
 ## 6. Order of work
 
 1. **Part 9, in story order.** Done: rooms and spaces (9.5), glass (9.6), windows and doors (9.7), stairs and guards (9.8), exits (9.9) and fire protection (9.10). Next: sound (9.11), plumbing, ventilation, heating and electrical (9.31 to 9.35), energy efficiency (9.36), then the construction Sections (foundations, framing, roofing, cladding, finishes). The [coverage map](../code.html#coverage) shows progress live.
-2. **Part 3 basics:** occupancy classification, building size and construction (3.2.2), occupant load and exits (3.4).
+2. **Part 3, large buildings:** done Dec 15, 2026. All 542 Articles of Sections 3.1 to 3.9 are rewritten as 1,742 rules in `data/code/nbc2020-part3.json`, read in the [book](../book.html?part=3). 43 bugs found in the original are logged as CA-301 onward. Still to do: make more Part 3 rules checkable on 3D models, and let the engine treat the building size Articles as alternatives (a building meets one option, not all).
 3. **Provincial versions:** the same rule `id` with a province override, fed by the [code diffs](../diff.html).
 4. **The 2025 national code,** once provinces adopt it.
 

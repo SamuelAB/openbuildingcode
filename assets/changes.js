@@ -8,12 +8,13 @@
   const covered = new Set(fixDoc.fixes.flatMap(f => f.closes));
   const high = issDoc.issues.filter(i => i.severity === 'high');
   const levels = fixDoc.levels || [{ id: 'national', intro: '' }];
+  const nClosed = [...covered].filter(id => byId[id]).length, nLeft = issDoc.issues.length - nClosed;
+  const perLevel = levels.map(l => `${fixDoc.fixes.filter(f => f.level === l.id).length} for ${String(l.title || l.id).toLowerCase().replace(/^national$/, 'the national codes')}`);
   document.querySelector('#fix-stats').innerHTML = [
-    ['Fixes proposed', fixDoc.fixes.length],
-    ...levels.map(l => [`${l.title || l.id}`, fixDoc.fixes.filter(f => f.level === l.id).length]),
-    ['Bugs they would close', `${[...covered].filter(id => byId[id]).length} of ${issDoc.issues.length}`],
-    ['High-severity bugs closed', `${high.filter(i => covered.has(i.id)).length} of ${high.length}`]
-  ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
+    [fixDoc.fixes.length, 'fixes proposed', perLevel.join(', ') + '.'],
+    [`${nClosed} of ${issDoc.issues.length}`, 'bugs these fixes would close', `The other ${nLeft} are narrower; each has its own fix on the Bugs page.`],
+    [`${high.filter(i => covered.has(i.id)).length} of ${high.length}`, 'high-severity bugs closed', 'High severity means it affects most projects or leaves the law unclear.']
+  ].map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
   let n = 0;
   const first = t => { const m = String(t).match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t; };
   for (const l of levels) {
@@ -48,7 +49,7 @@
         ${f.safety.conditions && f.safety.conditions.length ? `<p class="lbl sub">Only with these safeguards</p><ul class="conds">${f.safety.conditions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         ${f.safety.sources && f.safety.sources.length ? `<p class="src">Sources: ${f.safety.sources.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>`).join(' · ')}</p>` : ''}
       </div>` : ''}
-      <p class="closes">Closes ${f.closes.filter(id => byId[id]).map(id => `<a href="bugs.html#${id}" title="${esc(byId[id].title)}">${id}</a>`).join('')}</p>
+      <div class="closes"><b>Bugs this closes:</b><ul>${f.closes.filter(id => byId[id]).map(id => `<li><a href="bugs.html#${id}">${esc(byId[id].title)}</a></li>`).join('')}</ul></div>
       </details>
       </div>
     </article>`).join('');

@@ -279,6 +279,10 @@
     [0, 1, 2].map(i => G('pop', doc(14 + i * 22, 22 + i * 6, '', 22, 30), { d: i * .5, t: 6 })).join('') + T(46, 82, 'decisions', 'tm sm') +
     doc(112, 22, 'Code', 32, 44) + G('blink', arrow(84, 44, 108, 44, 'b dash'), { t: 2.5 }) + cross(96, 60, 6) + T(128, 82, 'unchanged', 'tb sm')];
 
+  S['CA-036'] = ['One door on a plan. Called a walk-in closet it needs 610 mm, called a room 760 mm, called a utility room 810 mm, and the code defines none of the names.',
+    R(14, 20, 64, 70, 'f', 2) + R(40, 86, 16, 6, 'bs', 1) + G('blink', T(46, 60, '?', 'tb'), { t: 2 }) +
+    [['closet', '610'], ['room', '760'], ['utility', '810']].map(([t, w], i) => G('pop', T(92, 36 + i * 22, t, 'sm', 'start') + T(146, 36 + i * 22, w + ' mm', 'tb sm', 'end'), { d: .4 + i * .5, t: 6 })).join('')];
+
   S['CA-030'] = ['A lobbying return lists meetings and subjects, but the line for money spent on lobbying is blank.',
     R(30, 8, 100, 92, 'f', 4) + T(80, 22, 'Lobbying return') + [['Subject', 'g'], ['Meetings', 'g'], ['Public funding', 'g']].map(([t], i) => T(40, 40 + i * 14, t, 'sm', 'start') + check(118, 37 + i * 14, 4.5)).join('') +
     T(40, 84, 'Spent on lobbying', 'sm', 'start') + G('blink', R(104, 77, 20, 10, 'bs', 2) + T(114, 85, '?', 'tb sm'), { t: 2 })];
@@ -433,6 +437,67 @@
   S['F14'] = ['Every town publishes which code it enforces, feeding one national public list.',
     R(22, 10, 116, 78, 'f', 4) + T(80, 23, 'Which code, where') + ['St. John\'s', 'Granby', 'Whistler', 'Iqaluit'].map((t, i) => G('pop', C(32, 34 + i * 14, 2.5, 'bf') + T(40, 37 + i * 14, t, '', 'start') + R(100, 29 + i * 14, 30, 10, i === 3 ? 'bs' : 'as', 5) + T(115, 36.5 + i * 14, ['2025', '2020', '2020', '2015'][i], 'sm'), { d: i * .45, t: 6 })).join('') + T(80, 102, 'one open list for every address', 'tm')];
 
+  // ---------- Prove it cards: the harm, and the simulation that checks it (viewBox 160 x 110) ----------
+  const dot = (x, y, c = 'af') => C(x, y, 2.4, c);
+  const wave = (x, y, r, cls = 'a') => P(`M${x} ${y - r}a${r} ${r} 0 0 1 0 ${2 * r}`, cls);
+  S['pv-escape'] = ['Drawing: a section through a three-storey building. Simulated people walk down the stair and out to the street while smoke fills the top floor from the ceiling down. A bar compares the time to get out with the time before the smoke reaches head height.',
+    R(14, 18, 92, 72, 'f', 0) + L(14, 42, 106, 42, 'm') + L(14, 66, 106, 66, 'm') + R(80, 18, 26, 72, 'ns', 0) + [0, 1, 2].map(i => P(`M83 ${40 + i * 24}l18 -14`, 's')).join('') +
+    G('growy', R(14, 18, 66, 10, 'ws', 0), { t: 5 }) + flame(36, 40) +
+    [0, 1, 2].map(i => G('go', dot(60, 35 + i * 24), { x: 18, t: 2.4, d: i * .5 })).join('') + G('go', dot(92, 38), { y: 48, t: 3, d: .3 }) +
+    P('M106 86h28', 'a') + P('M130 82l5 4l-5 4', 'a') + L(8, 90, 150, 90, 's') +
+    R(116, 22, 34, 6, 'as', 0) + R(116, 32, 26, 6, 'ws', 0) + T(133, 50, 'out vs', 'sm tm') + T(133, 59, 'smoke', 'sm tm') + T(80, 104, 'every person, every exit', 'sm tm')];
+  S['pv-smoke'] = ['Drawing: a room in section with a fire on the floor. The smoke layer under the ceiling grows downward toward a person\'s head height, marked by a dashed line, while a clock counts the seconds.',
+    R(14, 14, 110, 80, 'f', 0) + flame(50, 92) + G('growy', R(14, 14, 110, 34, 'ws', 0), { t: 6 }) + L(14, 60, 124, 60, 'b dash') + T(130, 63, '1.5 m', 'sm', 'start') +
+    person(96, 66) + C(142, 26, 11, 's') + G('spin', L(142, 26, 142, 18, 's'), { t: 6 }) + T(80, 106, 'smoke layer vs head height', 'sm tm')];
+  S['pv-access'] = ['Drawing: a floor plan. A wheelchair route comes in from the street, goes through the front door and along the hall, and stops at a narrow door marked with a cross. The walking route goes on into the room.',
+    P('M16 92V16H144V92Z', 's') + P('M16 54H62M78 54H144M90 54V16M100 92V54', 'm') + L(48, 92, 70, 92, 'ml') +
+    P('M58 104V70H84V54H96V38', 'a dash') + P('M58 104V70H84V60', 'b draw', 'pathLength="100"') + cross(84, 57, 5) + T(112, 74, 'door 760', 'sm') + T(80, 108, 'wheelchair stopped here', 'sm tm')];
+  S['pv-falls'] = ['Drawing: a raised floor with an open edge and no guard. A simulated walker heads toward the edge, and a dashed arrow shows the drop below. A small step in the floor is circled as a trip hazard.',
+    P('M10 44H86V96', 's') + R(10, 44, 76, 6, 'f', 0) + L(86, 96, 150, 96, 's') + P('M30 44v-3h20v3', 's') + C(40, 40, 8, 'b dash') +
+    G('go', person(18, 26), { x: 56, t: 3.4 }) + P('M98 50v40', 'b dash') + P('M94 84l4 6l4-6', 'b') + T(122, 70, 'drop', 'sm', 'start') + T(122, 80, '1.2 m', 'sm', 'start') +
+    T(80, 108, 'no guard: fall hazard', 'sm tm')];
+  S['pv-neighbours'] = ['Drawing: two houses side by side. Fire fills the window of the left house; arcs of heat radiate across the gap toward the right house, with the distance between them marked.',
+    house(8, 92, 52) + R(22, 62, 18, 16, 'ws', 1) + flame(31, 74) + house(104, 92, 50) +
+    [0, 1, 2].map(i => G('pulse', wave(62 + i * 10, 68, 10 + i * 3, 'b'), { d: i * .3 })).join('') + L(60, 100, 104, 100, 's') + T(82, 108, 'gap', 'sm tm')];
+  S['pv-fire-resistance'] = ['Drawing: a wall section with layers of board and studs. Fire burns on one side; a thermometer on the other side rises over time, and the floor beam above sags slightly.',
+    R(64, 14, 6, 80, 'f', 0) + R(70, 14, 20, 80, 'ns', 0) + R(90, 14, 6, 80, 'f', 0) + [24, 44, 64, 84].map(y => L(70, y, 90, y, 'ml')).join('') +
+    flame(40, 80) + flame(30, 60) + G('pulse', P('M30 30c6 4 6 10 0 14', 'b'), {}) +
+    R(118, 26, 6, 50, 's', 3) + G('growy', R(119, 50, 4, 25, 'bf', 2), { t: 6 }) + C(121, 80, 5, 'bf') + T(80, 106, 'minutes before it fails', 'sm tm')];
+  S['pv-ignition'] = ['Drawing: a wood stove with its required clearance drawn as a dashed zone. A shelf that burns sits inside the zone and is flagged.',
+    R(56, 52, 36, 40, 'f', 3) + P('M68 52V20h12v32', 's') + flame(74, 84) + R(34, 30, 80, 70, 'b dash', 4) + R(100, 40, 30, 6, 'ws', 1) + cross(132, 34, 5) + T(80, 108, 'too close to something that burns', 'sm tm')];
+  S['pv-alarm'] = ['Drawing: a bedroom with a sleeping person and a smoke alarm on the ceiling of the hall outside. Sound rings travel through the door, getting fainter, and a meter shows the sound level at the pillow.',
+    R(10, 20, 140, 72, 'f', 0) + L(76, 20, 76, 92, 'm') + C(40, 24, 5, 'af') + [0, 1, 2].map(i => G('pulse', wave(46 + i * 10, 30, 6 + i * 4, 'a'), { d: i * .4 })).join('') +
+    R(96, 70, 46, 12, 'ns', 2) + C(104, 68, 5, 'f') + T(118, 56, 'loud', 'sm') + T(118, 46, 'enough?', 'sm') + T(80, 106, 'heard at the pillow', 'sm tm')];
+  S['pv-moisture'] = ['Drawing: a wall section with rain on the outside and warm moist air on the inside. Arrows show water vapour moving into the wall, and a wet spot forms where it condenses on a cold layer.',
+    R(60, 12, 8, 84, 'f', 0) + R(68, 12, 22, 84, 'ns', 0) + R(90, 12, 6, 84, 'f', 0) + [0, 1, 2, 3].map(i => G('go', L(20 + i * 9, 14, 14 + i * 9, 28, 'a'), { y: 50, t: 1.6, d: i * .3 })).join('') +
+    [0, 1].map(i => G('go', P(`M124 ${40 + i * 24}h-20`, 'w'), { x: -10, t: 2.4, d: i * .6 })).join('') + G('pulse', C(72, 58, 7, 'as'), {}) + T(80, 108, 'where water gets trapped', 'sm tm')];
+  S['pv-air'] = ['Drawing: a room in section with a person. Fresh air flows in from a vent on one side and stale air leaves on the other; a small cloud of stale air fades as the flow sweeps it out.',
+    R(14, 16, 132, 76, 'f', 0) + person(80, 58) + R(14, 30, 6, 12, 'ns', 0) + R(140, 30, 6, 12, 'ns', 0) +
+    [0, 1, 2].map(i => G('go', P(`M24 ${32 + i * 4}h18`, 'a'), { x: 90, t: 3, d: i * .5 })).join('') + G('pulse', C(54, 40, 9, 'ws'), {}) + T(80, 106, 'fresh air reaching each room', 'sm tm')];
+  S['pv-hazards'] = ['Drawing: a child and an adult walking past a hot radiator and an electrical outlet. Shaded reach zones around each person show what they could touch; the hot surface inside the child\'s reach is flagged.',
+    L(8, 92, 152, 92, 's') + R(80, 62, 34, 26, 'ws', 2) + [86, 94, 102, 110].map(x => L(x, 64, x, 86, 'w')).join('') + R(130, 72, 10, 12, 'f', 2) +
+    G('go', C(56, 70, 20, 'as') + person(56, 64), { x: 20, t: 3.6 }) + G('pulse', bolt(135, 58), {}) + T(80, 106, 'what a child can touch', 'sm tm')];
+  S['pv-security'] = ['Drawing: the front of a house with a door and windows. Dashed lines show what someone standing on the ground can reach; the reachable window is flagged and the door shows a lock.',
+    house(36, 96, 88) + R(70, 68, 18, 28, 'f', 1) + lock(84, 82) + R(44, 62, 16, 14, 'f', 1) + R(98, 40, 16, 14, 'f', 1) + person(20, 80) + P('M26 76L44 66', 'b dash') + cross(52, 60, 4) + T(80, 108, 'what an intruder can reach', 'sm tm')];
+  S['pv-sanitation'] = ['Drawing: a sink and a toilet connected by pipes to a drain. Each fixture has a trap drawn under it, and water flows along the pipes to the sewer.',
+    R(24, 30, 30, 12, 'f', 3) + P('M39 42v10a6 6 0 0 0 12 0v-4', 's') + R(94, 36, 22, 26, 'f', 4) + P('M105 62v14', 's') + P('M51 58V80H146', 'a') +
+    [0, 1, 2].map(i => G('go', dot(60, 80, 'af'), { x: 80, t: 2.6, d: i * .8 })).join('') + T(80, 104, 'every fixture trapped and drained', 'sm tm')];
+  S['pv-structure'] = ['Drawing: a frame of beams and columns with snow loading the roof and wind pushing the side. The beam bends under the load, shown exaggerated.',
+    L(30, 94, 30, 40, 's') + L(130, 94, 130, 40, 's') + G('move', P('M30 40Q80 52 130 40', 's'), { y: 3 }) + L(14, 94, 146, 94, 's') +
+    [40, 60, 80, 100, 120].map(x => P(`M${x} 20v12`, 'a') + P(`M${x - 3} 28l3 4l3-4`, 'a')).join('') + P('M6 60h18', 'a') + P('M20 56l4 4l-4 4', 'a') + T(80, 108, 'snow, wind, earthquake', 'sm tm')];
+  S['pv-energy'] = ['Drawing: two houses side by side, the design and the code\'s reference house. Heat leaves each through walls and windows, and two bars compare their yearly energy use.',
+    house(10, 80, 46) + house(66, 80, 46) + G('pulse', P('M33 30c4-4 0-8 4-12', 'b') + P('M89 30c4-4 0-8 4-12', 'b'), {}) + T(33, 94, 'design', 'sm') + T(89, 94, 'reference', 'sm') +
+    R(124, 44, 10, 36, 'as', 0) + R(138, 52, 10, 28, 'gs', 0) + T(80, 108, 'a year of weather', 'sm tm')];
+  S['pv-sound'] = ['Drawing: two apartments side by side sharing a wall. Sound from a speaker on one side passes through the wall and around it through the floor, getting fainter on the other side.',
+    R(10, 24, 140, 66, 'f', 0) + R(76, 24, 8, 66, 'ns', 0) + R(24, 62, 12, 18, 's', 2) + [0, 1, 2].map(i => G('pulse', wave(40 + i * 10, 70, 6 + i * 4, 'a'), { d: i * .3 })).join('') +
+    P('M60 92q20 10 40 0', 'a dash') + person(118, 58) + T(80, 108, 'through the wall and around it', 'sm tm')];
+  S['pv-comfort'] = ['Drawing: a room in winter with a cold window. Cold air falls from the window toward a person, and a thermometer shows the room temperature.',
+    R(14, 16, 132, 76, 'f', 0) + R(20, 28, 6, 36, 'as', 0) + [0, 1].map(i => G('go', P(`M32 ${36 + i * 10}q10 16 30 26`, 'a'), { x: 6, t: 3, d: i * .8 })).join('') + person(96, 60) +
+    R(126, 30, 6, 40, 's', 3) + R(127, 50, 4, 20, 'bf', 2) + T(80, 106, 'warm enough, no drafts', 'sm tm')];
+  S['pv-site'] = ['Drawing: a building under construction next to a sidewalk. A pedestrian walks under a covered walkway while the fall zone below the working level is shaded.',
+    R(30, 30, 60, 64, 'ns', 0) + [46, 62, 78].map(y => L(30, y, 90, y, 'm')).join('') + R(90, 54, 40, 4, 'f', 0) + L(130, 54, 130, 94, 's') + R(92, 30, 60, 22, 'ws', 0) +
+    G('go', person(140, 68), { x: -44, t: 4 }) + L(8, 94, 152, 94, 's') + T(80, 108, 'covered where things can fall', 'sm tm')];
+
   // ---------- page drawings (viewBox 640 x 170) ----------
   const W = {};
   const big = (x, y, s, inner) => `<g class="sc" transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
@@ -584,6 +649,18 @@
       return L(20, y - 4, 600, y - 4, 'ml') + T(30, y + 14, lab, '', 'start') + vals.map((v, i) => G('bob', R(266 + i * 130 - 52, y + 2, 104, 18, cls[i], 9) + T(266 + i * 130, y + 14.5, v, 'sm'), { d: (r * 3 + i) * .25, t: 3.6 })).join(''); }).join('') +
     L(20, 148, 600, 148, 'ml') + T(310, 168, 'one row per subject, one column per town: same subject, different numbers', 'sm tm')];
 
+  W.modelBylaw = ['Drawing: three town by-laws on the left ask for an excavation fence of 1.2 m, 1.5 m and 2 m. An arrow leads to one model by-law page on the right with a single rule, fence 1.8 m, its reason written under it, and a short menu of three local options beside it.',
+    [['Town A', '1.2 m', 'bs', 0], ['Town B', '1.5 m', 'ws', 1], ['Town C', '2 m', 'as', 2]].map(([n, v, c, i]) => G('bob', doc(34 + i * 62, 34 + i * 6, n, 50, 74) + R(40 + i * 62, 82 + i * 6, 38, 16, c, 8) + T(59 + i * 62, 93.5 + i * 6, v, 'sm'), { d: i * .4, t: 3.4 })).join('') +
+    T(121, 24, 'same rule, three numbers', 'sm tm') +
+    arrow(232, 84, 292, 84) + T(262, 74, 'one text', 'sm tm') +
+    P('M306 18h128l12 12v124h-140z', 'f') + P('M434 18v12h12', 's') + T(372, 36, 'Model by-law', 'big') +
+    L(320, 46, 432, 46, 'ml') + T(320, 62, 'D3  Excavation fence', '', 'start') + R(320, 70, 60, 18, 'gs', 9) + T(350, 82.5, '1.8 m', '') + check(394, 79, 7) +
+    T(320, 102, 'Why: people fall into holes', 'sm tm', 'start') + T(320, 114, 'Value: standard fence panel', 'sm tm', 'start') +
+    L(320, 124, 432, 124, 'ml') + L(320, 132, 420, 132, 'ml') + L(320, 140, 400, 140, 'ml') +
+    R(462, 34, 164, 104, 'f', 6) + T(544, 50, 'Menu of local options', '') +
+    [['Sprinklers past fire-truck reach', 0], ['Cool or green flat roofs', 1], ['Electric-car circuit', 2]].map(([t, i]) => G('bob', R(470, 60 + i * 24, 148, 17, 'gs', 8.5) + T(544, 71.8 + i * 24, t, 'sm'), { d: 1 + i * .35, t: 3.8 })).join('') +
+    T(544, 154, 'a town picks only what it can justify', 'sm tm')];
+
   W.clearcode = ['Drawing: one long article of the national code on the left becomes one short rule card on the right, with three parts: when it applies, what it requires, and the article it comes from.',
     R(40, 22, 190, 118, 'f', 4) + T(135, 16, 'The original article', 'tm') +
     Array.from({ length: 12 }, (_, i) => L(52, 36 + i * 8.4, 52 + [166, 150, 160, 120, 166, 140, 158, 166, 96, 150, 164, 110][i], 36 + i * 8.4, 'ml')).join('') +
@@ -630,6 +707,19 @@
     T(390, 128, 'detect', 'sm tm') + T(445, 128, 'start to move', 'sm tm') + T(545, 128, 'walk and queue', 'sm tm') +
     L(370, 40, 370, 112, 'ml') + L(596, 40, 596, 112, 'b dash') + T(600, 36, 'smoke reaches head height', 'sm tb', 'end') + T(440, 156, 'design must be as fast as the benchmark', 'sm ta')];
 
+  W.walk = ['Drawing: a floor plan seen from above. A wheelchair user comes up a ramp from the street, goes through the front door and along the corridor, and is stopped at a narrow door. A person walking takes the front steps and reaches every room. A numbered marker shows an open platform edge where someone could fall.',
+    R(20, 142, 600, 22, 'ns', 0) + T(560, 157, 'street', 'sm tm') +
+    P('M60 134V24H460V134Z', 's') + P('M60 80H200M240 80H460M60 98H120M150 98H290M320 98H460M180 98V24M330 98V24M200 80V134', 'm') +
+    R(220, 106, 60, 28, 'as', 0) + T(250, 124, 'platform', 'sm') +
+    R(470, 120, 140, 14, 'f', 0) + T(540, 116, 'ramp 1 in 12', 'sm tm') +
+    [0, 1, 2].map(i => L(90, 136 + i * 2, 130, 136 + i * 2, 'ml')).join('') + T(110, 134, 'steps', 'sm tm') +
+    P('M600 150V127H470M470 127H340V112H300V89H160', 'b draw', 'pathLength="100"') + G('go', C(160, 89, 4, 'bf'), { x: 0, t: 3 }) +
+    cross(150, 98, 7) + T(150, 116, 'door 760 mm', 'sm tm') +
+    P('M110 150V112H150V89H100V60', 'a dash') + P('M150 89H380V60', 'a dash') +
+    G('pulse', C(220, 120, 9, 'ws') + T(220, 124, '1', 'sm tb'), { d: 1.2 }) +
+    T(560, 40, 'wheelchair route', 'sm', 'end') + L(568, 36, 600, 36, 'b') + T(560, 58, 'walking route', 'sm', 'end') + L(568, 54, 600, 54, 'a dash') +
+    T(560, 76, 'stopped here', 'sm', 'end') + cross(584, 72, 6) + T(560, 94, 'fall hazard', 'sm', 'end') + C(584, 90, 7, 'ws')];
+
   W.about = ['Drawing: this site reads the building codes and logs their bugs in public. It is not affiliated with any government, code body or standards organization.',
     R(232, 30, 176, 104, 'as', 10) + big(256, 48, 1.25, doc(0, 0, 'Code', 46, 56, 'f')) + C(352, 78, 17, 's') + L(364, 91, 378, 106, 's') + bugi(352, 78, 1.1) +
     T(320, 150, 'An independent, open audit') + T(320, 163, 'every finding links to its source', 'sm tm') +
@@ -654,6 +744,13 @@
     G('bob', P('M320 62s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z', 'bf') + C(320, 43, 4, 'tk'), { t: 2 }) +
     G('pop', R(452, 100, 140, 26, 'f', 4) + T(522, 117, 'zone RS · 10.5 m high', 'sm'), { d: 1.8, t: 6 }) +
     T(120, 116, 'type an address', 'sm tm')];
+
+  W.models = ['Drawing: three building models side by side, a house, a row of houses and an apartment block. Each has been checked: a tag under each says how many checks pass and how many fail.',
+    R(10, 132, 620, 6, 'ns', 0) +
+    G('pop', P('M40 132V78L100 44L160 78V132Z', 'f') + R(86, 96, 28, 36, 's', 2) + R(52, 92, 22, 20, 's', 2) + R(126, 92, 22, 20, 's', 2), { d: .2, t: 6 }) +
+    G('pop', P('M230 132V70L262 50L294 70L326 50L358 70L390 50L422 70V132Z', 'as') + R(248, 100, 20, 32, 's', 2) + R(312, 100, 20, 32, 's', 2) + R(376, 100, 20, 32, 's', 2), { d: .7, t: 6 }) +
+    G('pop', R(480, 30, 120, 102, 'f', 2) + R(494, 44, 22, 18, 's', 2) + R(529, 44, 22, 18, 's', 2) + R(564, 44, 22, 18, 's', 2) + R(494, 74, 22, 18, 's', 2) + R(529, 74, 22, 18, 's', 2) + R(564, 74, 22, 18, 's', 2) + R(529, 104, 22, 28, 's', 2), { d: 1.2, t: 6 }) +
+    G('pop', T(100, 156, '73 pass', 'sm') + T(326, 156, '3 to fix', 'sm') + T(540, 156, 'turn it in 3D', 'sm tm'), { d: 1.8, t: 6 })];
 
   W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
     // section: slabs (heavy), walls, roof, ground line; level markers on the right
