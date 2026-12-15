@@ -20,6 +20,10 @@
 #               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
 #   project:  {values}                                  on Project Information
+#   floors:   [{name, level, outline: [[x, y], ...], type, offset_mm, values}]   a slab whose top is at the level (+offset)
+#   roofs:    [{name, level, outline, type, offset_mm, values}]   a flat footprint roof, offset_mm above the level
+#   wall_colour: [r, g, b]   a light material put on every layer of the wall types the walls use
+#   furniture base_mm: the piece's underside this far above its level (a TV on a stand); default 0
 import os, sys, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
 from Autodesk.Revit.DB.Architecture import *
@@ -32,7 +36,12 @@ IRON = sys.platform == 'cli'
 NEW_SPECS = 'SpecTypeId' in globals()          # ForgeTypeId specs (2022+); ParameterType is gone in 2024+
 def nm(e): return Element.Name.GetValue(e) if IRON else e.Name
 def eid(i): return i.IntegerValue if IRON or not hasattr(i, 'Value') else i.Value
+FAM_UP = 'C:/Users/Sam-Beast/Architecture/testbuildings/families%s' % app.VersionNumber
 def load_family(path):
+    # a family saved in an older Revit is upgraded on every load (a progress window each time): load the copy already
+    # upgraded once into testbuildings/families<version>/ when there is one; the originals stay as they are
+    up = os.path.join(FAM_UP, os.path.basename(path))
+    if os.path.exists(up): path = up
     if IRON:
         r = clr.Reference[Family]()
         return (r.Value if d.LoadFamily(path, r) else None)
@@ -92,7 +101,8 @@ try:
     grp = app.OpenSharedParameterFile().Groups.Create('OpenBEP test')
     CAT = {'Rooms': BuiltInCategory.OST_Rooms, 'Windows': BuiltInCategory.OST_Windows, 'Doors': BuiltInCategory.OST_Doors, 'Stairs': BuiltInCategory.OST_Stairs,
            'FireAlarmDevices': BuiltInCategory.OST_FireAlarmDevices, 'ProjectInformation': BuiltInCategory.OST_ProjectInformation,
-           'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels}
+           'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels,
+           'Floors': BuiltInCategory.OST_Floors, 'Roofs': BuiltInCategory.OST_Roofs}
     made = []
     for p in SPEC['parameters']:
         if p.get('defect') == 'not-shared': continue   # made in the family, not here
@@ -153,6 +163,76 @@ try:
         walls[s['id']] = (wa, s)
     d.Regenerate()
 
+    def pick_soft(cat, want, cls):
+        try: return pick(cat, want, cls)
+        except Exception as e:
+            report['notes'].append('%s; used the first' % e); return pick(cat, '', cls)
+    def curves(pts, z=0.0):
+        return [Line.CreateBound(P(pts[i][0], pts[i][1]) + XYZ(0, 0, z), P(pts[(i + 1) % len(pts)][0], pts[(i + 1) % len(pts)][1]) + XYZ(0, 0, z))
+                for i in range(len(pts))]
+
+    # ---------- floor slabs: top at the level (offset_mm moves it), outline on the wall centrelines ----------
+    report['floors'] = []
+    for fl in SPEC.get('floors', []):
+        lv = LV(fl.get('level'))
+        ft, flab = pick_soft(BuiltInCategory.OST_Floors, fl.get('type', ''), FloorType)
+        if hasattr(Floor, 'Create'):
+            cl = CurveLoop()
+            for c in curves(fl['outline']): cl.Append(c)
+            loops = List[CurveLoop](); loops.Add(cl)
+            fe = Floor.Create(d, loops, ft.Id, lv.Id)
+        else:
+            ca = CurveArray()
+            for c in curves(fl['outline'], lv.Elevation): ca.Append(c)
+            fe = d.Create.NewFloor(ca, ft, lv, False)
+        if fl.get('offset_mm'): fe.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).Set(fl['offset_mm'] * MM)
+        mk = fe.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+        if mk and fl.get('name'): mk.Set(fl['name'])
+        fill(fe, fl.get('values', {}), 'floor ' + fl.get('name', ''))
+        report['floors'].append('%s | %s | %s' % (fl.get('name'), fl.get('level'), flab))
+
+    # ---------- roofs: flat footprint roofs, raised offset_mm above their level (to the wall tops) ----------
+    report['roofs'] = []
+    for rf in SPEC.get('roofs', []):
+        lv = LV(rf.get('level'))
+        rt, rlab = pick_soft(BuiltInCategory.OST_Roofs, rf.get('type', ''), RoofType)
+        ca = CurveArray()
+        for c in curves(rf['outline'], lv.Elevation): ca.Append(c)
+        if IRON:
+            mca = ModelCurveArray(); roof = d.Create.NewFootPrintRoof(ca, lv, rt, mca)
+        else:
+            res = d.Create.NewFootPrintRoof(ca, lv, rt, ModelCurveArray())
+            roof, mca = (res[0], res[1]) if isinstance(res, tuple) else (res, None)
+        for mc in (list(mca) if mca is not None else []):
+            try: roof.set_DefinesSlope(mc, False)
+            except Exception:
+                try: roof.DefinesSlope[mc] = False
+                except Exception as e: report['notes'].append('roof slope: %s' % e)
+        if rf.get('offset_mm'): roof.get_Parameter(BuiltInParameter.ROOF_LEVEL_OFFSET_PARAM).Set(rf['offset_mm'] * MM)
+        mk = roof.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+        if mk and rf.get('name'): mk.Set(rf['name'])
+        fill(roof, rf.get('values', {}), 'roof ' + rf.get('name', ''))
+        report['roofs'].append('%s | %s | %s' % (rf.get('name'), rf.get('level'), rlab))
+
+    # ---------- a light wall material (the template's walls render near black in a shaded 3D view) ----------
+    if SPEC.get('wall_colour'):
+        r_, g_, b_ = SPEC['wall_colour']
+        mid = Material.Create(d, 'OBC light wall finish'); mat = d.GetElement(mid)
+        mat.Color = Color(r_, g_, b_)
+        try: mat.UseRenderAppearanceForShading = False
+        except Exception: pass
+        done_t = set()
+        for wa, s in walls.values():
+            wt = d.GetElement(wa.GetTypeId())
+            if eid(wt.Id) in done_t: continue
+            done_t.add(eid(wt.Id))
+            cs = wt.GetCompoundStructure()
+            if cs is None: continue
+            for i in range(cs.LayerCount): cs.SetMaterialId(i, mid)
+            wt.SetCompoundStructure(cs)
+        report['wall_colour'] = '%d wall types' % len(done_t)
+    d.Regenerate()
+
     rooms = {}
     for r in SPEC['rooms']:
         rm = d.Create.NewRoom(LV(r.get('level')), UV(r['x_mm'] * MM, r['y_mm'] * MM))
@@ -203,7 +283,15 @@ try:
             else: x, y = al['x_mm'], al['y_mm']
             fi = d.Create.NewFamilyInstance(P(x, y, 0) + XYZ(0, 0, lv.Elevation), sym, lv, Structure.StructuralType.NonStructural)
             off = fi.get_Parameter(BuiltInParameter.INSTANCE_FREE_HOST_OFFSET_PARAM) or fi.get_Parameter(BuiltInParameter.INSTANCE_ELEVATION_PARAM)
-            if off and not off.IsReadOnly: off.Set(al.get('height_mm', 2400) * MM)
+            if off and not off.IsReadOnly:
+                off.Set(al.get('height_mm', 2400) * MM)
+                # the floor slab above hangs below its level, so a device at the wall top can sit in the slab, outside
+                # every room: lower it in 50 mm steps (up to 600 mm) until its room finds it, i.e. just under the ceiling
+                tgt = rooms.get(al.get('room'))
+                for _ in range(12):
+                    d.Regenerate(); pt = fi.Location.Point
+                    if tgt is None or tgt.IsPointInRoom(pt - XYZ(0, 0, 0.05)): break
+                    off.Set(off.AsDouble() - 50 * MM)
             mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
             if mk and al.get('name'): mk.Set(al['name'])
             fill(fi, al.get('values', {}), 'alarm ' + al.get('name', ''))
@@ -260,6 +348,7 @@ try:
             rr = [r for r in SPEC['rooms'] if r['name'] == f['room']][0]; x, y = rr['x_mm'], rr['y_mm']
         else: x, y = f['x_mm'], f['y_mm']
         T = P(x, y, 0) + XYZ(0, 0, lv.Elevation)
+        base_z = lv.Elevation + f.get('base_mm', 0) * MM   # where the underside goes
         if f.get('face_of'):
             wa, s = walls[f['face_of']]
             crv = wa.Location.Curve; dirv = (crv.GetEndPoint(1) - crv.GetEndPoint(0)).Normalize()
@@ -273,7 +362,7 @@ try:
             fi = d.Create.NewFamilyInstance(ref, q, dirv, sym)
             d.Regenerate()
             bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
-            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv) + XYZ(0, 0, lv.Elevation - bb.Min.Z))
+            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv) + XYZ(0, 0, base_z - bb.Min.Z))
         else:
             if sym.Family.FamilyPlacementType == FamilyPlacementType.WorkPlaneBased:
                 # work-plane-based families ignore the point's Z and the level overload drops them on the ground plane;
@@ -285,7 +374,7 @@ try:
                 ElementTransformUtils.RotateElement(d, fi.Id, Line.CreateBound(T, T + XYZ.BasisZ), f['rotation_deg'] * 3.141592653589793 / 180)
             d.Regenerate()
             bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
-            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, lv.Elevation - bb.Min.Z))
+            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, base_z - bb.Min.Z))
         # (families differ in whether the insertion point's Z is read as absolute or as an offset; this puts every
         # piece's underside on its level)
         if f.get('name'):
@@ -294,7 +383,7 @@ try:
         fill(fi, f.get('values', {}), 'furniture ' + f.get('name', ''))
         d.Regenerate()
         bb = fi.get_BoundingBox(None)
-        dz = lv.Elevation - bb.Min.Z
+        dz = base_z - bb.Min.Z
         if abs(dz) > MM:
             # face-based pieces hosted on an upper storey's wall keep their Z as an offset from the host's base level,
             # so a plain move is undone on regenerate; shift the elevation parameter instead, then fall back to a move

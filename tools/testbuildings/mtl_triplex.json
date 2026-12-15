@@ -1,6 +1,6 @@
 {
  "name": "mtl_triplex",
- "about": "Plateau-Mont-Royal triplex, about 1910, on a 7.62 m (25 ft) row lot: three flats, one per storey, L-shaped plan (living room on the street, a side hall, kitchen behind, two bedrooms in the back wing). Party walls east and west are 1 h. Renovation: the arch of each double parlour was closed to make a third bedroom with no window. Outdoor front stair from the sidewalk to the level 2 landing. Seeded code problems: the closed-off double bedrooms have no window at all; the level 3 Bedroom 2 window is 0.30 m2 and 300 mm clear; no smoke alarm in the level 2 double bedroom; the level 3 Bedroom 1 alarm is not interconnected; the outdoor stair has 203 mm risers, an 800 mm handrail and a guard with 120 mm gaps. Seeded parameter mistakes: French values (Québec, Résidentiel, Chambre, 1 heure) where OpenBEP expects its own codes, OB_DwellingUnits misspelled OB_DwellingUnit with a home-made GUID, and OB_Municipality left at TBD. Fitted out as a lived-in flat: swing doors (813 mm, bathroom 711 mm), a pocket-door opening where the arch was, a bathroom off the hall, and furniture at real sizes (Sam's families).",
+ "about": "Plateau-Mont-Royal triplex, about 1910, on a 7.62 m (25 ft) row lot: three flats, one per storey, L-shaped plan (living room on the street, a side hall, kitchen behind, two bedrooms in the back wing). Party walls east and west are 1 h. Renovation: the arch of each double parlour was closed to make a third bedroom with no window. Outdoor front stair from the sidewalk to the level 2 landing. Seeded code problems: the closed-off double bedrooms have no window at all; the level 3 Bedroom 2 window is 0.30 m2 and 300 mm clear; no smoke alarm in the level 2 double bedroom; the level 3 Bedroom 1 alarm is not interconnected; the outdoor stair has 203 mm risers, an 800 mm handrail and a guard with 120 mm gaps. Seeded parameter mistakes: French values (Québec, Résidentiel, Chambre, 1 heure) where OpenBEP expects its own codes, OB_DwellingUnits misspelled OB_DwellingUnit with a home-made GUID, and OB_Municipality left at TBD. Fitted out as a lived-in flat: swing doors (813 mm, bathroom 711 mm), a pocket-door opening where the arch was, a bathroom off the hall, and furniture at real sizes (Sam's families), including a TV unit, a bookcase and a floor lamp in the living room. Floor slab on each level (the suite-separating ones 1 h, STC 50) and a flat membrane roof.",
  "sources": [
   "A. Kennedy, \"Montreal's Duplexes and Triplexes\", The Fifth Column 10(4), McGill, figs 2-4 (https://fifthcolumn.library.mcgill.ca/article/view/645/633)",
   "J.-C. Marsan, Montreal in Evolution, McGill-Queen's University Press, 1974, pp. 277-278 (via Kennedy)"
@@ -55,7 +55,10 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
    }
   },
   {
@@ -118,7 +121,10 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
    }
   },
   {
@@ -256,7 +262,10 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
    }
   },
   {
@@ -319,7 +328,10 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 heure"
+    "OB_FireResistanceRating": "1 heure",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
    }
   },
   {
@@ -457,7 +469,10 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
    }
   },
   {
@@ -520,7 +535,10 @@
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
     "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
    }
   },
   {
@@ -629,6 +647,155 @@
    "values": {}
   }
  ],
+ "floors": [
+  {
+   "name": "Floor Level 1",
+   "level": "Level 1",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     7620,
+     0
+    ],
+    [
+     7620,
+     10200
+    ],
+    [
+     4600,
+     10200
+    ],
+    [
+     4600,
+     15000
+    ],
+    [
+     0,
+     15000
+    ]
+   ],
+   "values": {}
+  },
+  {
+   "name": "Floor Level 2",
+   "level": "Level 2",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     7620,
+     0
+    ],
+    [
+     7620,
+     10200
+    ],
+    [
+     4600,
+     10200
+    ],
+    [
+     4600,
+     15000
+    ],
+    [
+     0,
+     15000
+    ]
+   ],
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
+   }
+  },
+  {
+   "name": "Floor Level 3",
+   "level": "Level 3",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     7620,
+     0
+    ],
+    [
+     7620,
+     10200
+    ],
+    [
+     4600,
+     10200
+    ],
+    [
+     4600,
+     15000
+    ],
+    [
+     0,
+     15000
+    ]
+   ],
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
+   }
+  }
+ ],
+ "roofs": [
+  {
+   "name": "Roof",
+   "level": "Level 3",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     7620,
+     0
+    ],
+    [
+     7620,
+     10200
+    ],
+    [
+     4600,
+     10200
+    ],
+    [
+     4600,
+     15000
+    ],
+    [
+     0,
+     15000
+    ]
+   ],
+   "offset_mm": 2900,
+   "values": {
+    "OB_RoofingMembraneSystem": "Multi-ply bituminous membrane with gravel (BUR)",
+    "OB_SolarReflectanceIndex": 30
+   }
+  }
+ ],
+ "wall_colour": [
+  205,
+  195,
+  180
+ ],
  "parameters": [
   {
    "name": "OB_MajorOccupancy",
@@ -684,15 +851,65 @@
   },
   {
    "name": "OB_FireCompartmentBoundary",
-   "on": "Walls",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
    "name": "OB_FireResistanceRating",
-   "on": "Walls",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
    "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_FireResistanceRating_min",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "bfeb7680-37fc-51c0-b00b-f85a3f61cde4"
+  },
+  {
+   "name": "OB_STC",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "9886d4d5-7706-5ec7-8a28-125fe7c31aef"
+  },
+  {
+   "name": "OB_ASTC",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "d1ffbccf-01e0-503c-b2ae-3eb461d7140d"
+  },
+  {
+   "name": "OB_RoofingMembraneSystem",
+   "on": "Roofs",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SolarReflectanceIndex",
+   "on": "Roofs",
+   "type": "Number",
    "binding": "instance",
    "guid": "openbep"
   },
@@ -1564,6 +1781,38 @@
    "rotation_deg": 180
   },
   {
+   "name": "F1 TV stand",
+   "level": "Level 1",
+   "x_mm": 2700,
+   "y_mm": 2100,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "F1 TV",
+   "level": "Level 1",
+   "x_mm": 2700,
+   "y_mm": 2100,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "F1 bookcase",
+   "level": "Level 1",
+   "x_mm": 5300,
+   "y_mm": 3930,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "F1 floor lamp",
+   "level": "Level 1",
+   "x_mm": 400,
+   "y_mm": 3700,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
+  },
+  {
    "name": "F1 DB bed",
    "level": "Level 1",
    "x_mm": 1100,
@@ -1780,6 +2029,38 @@
    "rotation_deg": 180
   },
   {
+   "name": "F2 TV stand",
+   "level": "Level 2",
+   "x_mm": 2700,
+   "y_mm": 2100,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "F2 TV",
+   "level": "Level 2",
+   "x_mm": 2700,
+   "y_mm": 2100,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "F2 bookcase",
+   "level": "Level 2",
+   "x_mm": 5300,
+   "y_mm": 3930,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "F2 floor lamp",
+   "level": "Level 2",
+   "x_mm": 400,
+   "y_mm": 3700,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
+  },
+  {
    "name": "F2 DB bed",
    "level": "Level 2",
    "x_mm": 1100,
@@ -1994,6 +2275,38 @@
    "y_mm": 700,
    "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Armchair-Origami.rfa",
    "rotation_deg": 180
+  },
+  {
+   "name": "F3 TV stand",
+   "level": "Level 3",
+   "x_mm": 2700,
+   "y_mm": 2100,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "F3 TV",
+   "level": "Level 3",
+   "x_mm": 2700,
+   "y_mm": 2100,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "F3 bookcase",
+   "level": "Level 3",
+   "x_mm": 5300,
+   "y_mm": 3930,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "F3 floor lamp",
+   "level": "Level 3",
+   "x_mm": 400,
+   "y_mm": 3700,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
   },
   {
    "name": "F3 DB bed",
@@ -2282,7 +2595,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "F3 Bedroom 2",
+    "where_has": "F3 Bedroom 2",
     "result": "fail",
     "why": "Seeded: 0.30 m2 and 300 mm clear",
     "routes": [
@@ -2292,7 +2605,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "F1 Bedroom 1",
+    "where_has": "F1 Bedroom 1",
     "result": "pass",
     "why": "0.45 m2 and 450 mm clear",
     "routes": [
@@ -2302,7 +2615,7 @@
    {
     "check": "bedroom with no window",
     "rule": "bedroom-escape-size",
-    "where": "F1 Double bedroom",
+    "where_has": "F1 Double bedroom",
     "result": "fail or missing-info",
     "why": "The renovation left this bedroom with no window. A pass here would be a checker bug; missing-info means the checker cannot tell \"no window\" from \"window not described\".",
     "routes": [
@@ -2369,7 +2682,7 @@
   "cannot_see": [
    {
     "check": "stairs, railings and smoke alarms on the native route",
-    "why": "Revit 2020's VIM export leaves out stairs and family instances (see house.json)."
+    "why": "Revit 2020's VIM export left out stairs and family instances; Revit 2027's export carries them (see plans/GAPS.md)."
    }
   ],
   "routes": {
