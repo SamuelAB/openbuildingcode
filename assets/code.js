@@ -58,6 +58,7 @@
     if (q.manual) return {s: 'manual', msg: q.manual};
     const v = f[q.fact], lo = bound(q.min, f), hi = bound(q.max, f), u = unit(q.fact), name = F[q.fact] ? F[q.fact].label : q.fact;
     if (q.present) return v != null ? {s: 'pass', msg: `${name}: provided`} : {s: 'fail', msg: `${name}: a guard is required here`};
+    if (q.fact === 'has_guard' && 'is' in q) return f[q.fact] == null ? {s: 'unknown', msg: 'Guard: not entered'} : f[q.fact] ? {s: 'pass', msg: 'Guard: provided'} : {s: 'fail', msg: 'A guard is required here'};
     if ('is' in q) return v == null ? {s: 'unknown', msg: `${name}: not entered`} : (ok => ({s: ok ? 'pass' : 'fail', msg: `${name}: ${yn(v)}${ok ? '' : `, must be ${[].concat(q.is).map(yn).join(' or ')}`}`}))(Array.isArray(q.is) ? q.is.includes(v) : v === q.is);
     if (v == null || lo === undefined || hi === undefined) return {s: 'unknown', msg: `${name}: not entered`};
     const want = lo != null && hi != null ? `${fmt(lo)} to ${fmt(hi)}${u}` : lo != null ? `at least ${fmt(lo)}${u}` : `at most ${fmt(hi)}${u}`;
@@ -68,7 +69,7 @@
   // ---- compact rule card: the sentence first, the data folded away
   const reqChip = q => {
     if (q.manual) return `<span class="chip man">${esc(q.manual)}</span>`;
-    if (q.present) return `<span class="chip">guard required</span>`;
+    if (q.present || q.fact === 'has_guard') return `<span class="chip">guard required</span>`;
     if ('is' in q) return `<span class="chip">${esc((F[q.fact] ? F[q.fact].label : q.fact) + ': ' + [].concat(q.is).map(yn).join(' or '))}</span>`;
     const name = F[q.fact] ? F[q.fact].label.toLowerCase() : q.fact, u = unit(q.fact);
     const b = x => typeof x === 'number' ? fmt(x) + u : x.plus ? `run + ${x.plus} mm` : x.fact;
@@ -233,8 +234,8 @@
   }
   const presets = [
     {name: 'Basement stair in a house', icon: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-4h3v-3h3', f: {stair: true, occupancy: 'residential', serves_one_home: true, within_home: true, service_only: false, exit_stair: false, exterior: false, sprinklered: false, stair_width: 860, headroom: 1900, flight_height: 2600, risers: 13, rise: 200, run: 255, tread_depth: 280, rise_diff_adjacent: 3, rise_diff_flight: 8, handrail_height: 900}},
-    {name: 'Apartment exit stair', icon: 'M5 21V3h14v18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M3 21h18', f: {stair: true, occupancy: 'residential', serves_one_home: false, within_home: false, service_only: false, exit_stair: true, exterior: false, sprinklered: true, stair_width: 1100, headroom: 2050, flight_height: 1440, risers: 8, rise: 180, run: 280, tread_depth: 300, rise_diff_adjacent: 2, rise_diff_flight: 6, handrail_height: 920, drop: 2700, guard_height: 1070, guard_gap: 95}},
-    {name: 'Back deck of a house', icon: 'M3 12h18M5 12v9M19 12v9M3 8h18M7 8V4M11 8V4M15 8V4M19 8V4', f: {stair: true, occupancy: 'residential', serves_one_home: true, within_home: false, service_only: false, exit_stair: false, exterior: true, sprinklered: false, stair_width: 900, flight_height: 950, risers: 5, rise: 190, run: 240, tread_depth: 265, handrail_height: 900, drop: 1500, surface_above_ground: 1500, guard_height: 900, guard_gap: 110}},
+    {name: 'Apartment exit stair', icon: 'M5 21V3h14v18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M3 21h18', f: {stair: true, occupancy: 'residential', serves_one_home: false, within_home: false, service_only: false, exit_stair: true, exterior: false, sprinklered: true, stair_width: 1100, headroom: 2050, flight_height: 1440, risers: 8, rise: 180, run: 280, tread_depth: 300, rise_diff_adjacent: 2, rise_diff_flight: 6, handrail_height: 920, drop: 2700, has_guard: true, guard_height: 1070, guard_gap: 95}},
+    {name: 'Back deck of a house', icon: 'M3 12h18M5 12v9M19 12v9M3 8h18M7 8V4M11 8V4M15 8V4M19 8V4', f: {stair: true, occupancy: 'residential', serves_one_home: true, within_home: false, service_only: false, exit_stair: false, exterior: true, sprinklered: false, stair_width: 900, flight_height: 950, risers: 5, rise: 190, run: 240, tread_depth: 265, handrail_height: 900, drop: 1500, surface_above_ground: 1500, has_guard: true, guard_height: 900, guard_gap: 110}},
     {name: 'Basement bedroom window', icon: 'M4 4h16v12H4zM12 4v12M4 10h16M2 20h20', f: {bedroom: true, occupancy: 'residential', serves_one_home: true, within_home: true, sprinklered: false, window_opening_area: 0.33, window_opening_min_side: 450, window_well_clearance: 760}}
   ];
   const STORY_ONLY = ['group', 'is_house', 'storeys', 'building_area', 'occupant_load'];

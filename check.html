@@ -45,11 +45,11 @@
   </section>
 
   <div class="ck-input">
-    <div class="ck-drop" id="drop" tabindex="0" role="button" aria-label="Choose an IFC file">
+    <div class="ck-drop" id="drop" tabindex="0" role="button" aria-label="Choose an IFC or VIM file">
       <svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=88b0fd55#i-permit"/></svg>
-      <p><b>Drop an IFC file here</b> or <label class="linklike" for="file">choose one</label></p>
-      <p class="fine">IFC is the open file format every design program exports (Revit, Archicad, Vectorworks, FreeCAD). The file is read in your browser and never uploaded.</p>
-      <input type="file" id="file" accept=".ifc" hidden>
+      <p><b>Drop an IFC or VIM file here</b> or <label class="linklike" for="file">choose one</label></p>
+      <p class="fine">IFC is the open file format every design program exports (Revit, Archicad, Vectorworks, FreeCAD). VIM is an <a href="https://github.com/vimaec/vim-format">open format</a> that a Revit add-in exports, carrying every Revit parameter. The file is read in your browser and never uploaded.</p>
+      <input type="file" id="file" accept=".ifc,.vim" hidden>
     </div>
     <div class="ck-samples">
       <p class="lbl">Or try a sample house</p>
@@ -77,13 +77,25 @@
       <div class="box key"><p class="lbl">Still needs a person</p>
         <p>Some rules can't be decided from numbers, such as "the triangle under a stair guard must stop a 150 mm ball" or alarms "installed to" a standard that is sold, not free to read. The checker lists each one instead of guessing. We log them as <a href="bugs.html">bugs</a>: a rule a computer can't decide is a rule two inspectors can read differently.</p></div>
     </div>
+    <h3>Try a real Canadian design</h3>
+    <p>The federal <a href="https://www.housingcatalogue.cmhc-schl.gc.ca/">Housing Design Catalogue</a> (Canada Mortgage and Housing Corporation, 2025) gives away plans for houses, duplexes and small apartment buildings, each with an IFC model exported from Revit. Its <a href="https://www.cmhc-schl.gc.ca/about-us/terms-conditions">terms</a> let you download them but not republish them, so we link to them instead of hosting them. Open a design, download its technical package, unzip it and drop the .ifc file from its BIM folder here. We ran four of them:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Design</th><th>Read in</th><th>Stairs</th><th>What the checker found</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.housingcatalogue.cmhc-schl.gc.ca/designs/bc/duplex">Duplex</a>, British Columbia</td><td>0.1 s</td><td>4 flights, 15 risers of 190 mm, treads 279 mm: pass</td><td>No smoke alarms in the model. Bedroom windows are not placed in their rooms, so escape windows can't be checked.</td></tr>
+        <tr><td><a href="https://www.housingcatalogue.cmhc-schl.gc.ca/designs/on/fourplex-01">Fourplex 01</a>, Ontario</td><td>0.1 s</td><td>6 flights, risers 189 to 190 mm, treads 255 mm: pass, at the shortest tread allowed</td><td>No rooms and no smoke alarms in the model.</td></tr>
+        <tr><td><a href="https://www.housingcatalogue.cmhc-schl.gc.ca/designs/qc/rowhouse-01">Rowhouse 01</a>, Quebec</td><td>0.1 s</td><td>4 flights, 15 risers of 200 mm, treads 279 mm: pass, at the highest riser allowed</td><td>No smoke alarms in the model.</td></tr>
+        <tr><td><a href="https://www.housingcatalogue.cmhc-schl.gc.ca/designs/qc/accessory-dwelling-unit-01">Accessory Dwelling Unit 01</a>, Quebec</td><td>0.04 s</td><td>None in the model</td><td>No smoke alarms in the model.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">In all three models with railings, every railing gives two heights: 1 219 mm on the railing and 900 mm on its type. The checker can't tell which is real, so it asks a person instead of guessing. Stair widths aren't in any of the four models. The stair results assume each stair is inside one home, where 200 mm risers and 255 mm treads are allowed; a stair shared by several homes has tighter limits: untick "A house" under About the building to apply them. Smoke alarms are usually drawn on the electrical plans, not in the model, so a real permit check would need them added to it.</p>
     <h3>Make your own model checkable</h3>
     <ol class="steps">
       <li><b>Name your rooms.</b> Rooms (IFC spaces) named Bedroom, Chambre, Hall or Corridor are recognised. Put each storey's rooms in that storey.</li>
       <li><b>Use the standard properties.</b> Stairs: <code>Pset_StairFlightCommon</code> (NumberOfRiser, RiserHeight, TreadLength, NosingLength), or Revit's "Actual Riser Height" and "Actual Tread Depth". Railings: <code>Pset_RailingCommon.Height</code>, typed as handrail or guardrail and grouped with their stair. Smoke alarms: <code>IfcSensor</code> of type SMOKESENSOR, or any device named smoke alarm.</li>
       <li><b>Add what IFC has no place for</b> in a property set named <code>OpenBuildingCode</code>, using the fact names in <a href="data/code/facts.json">facts.json</a>: <code>stair_width</code>, <code>headroom</code>, <code>guard_gap</code>, <code>drop</code>, <code>window_opening_area</code>, <code>hardwired</code>, <code>battery_backup</code>…</li>
     </ol>
-    <p class="fine">Every result lists where each fact came from: the model, a property you added, a step worked out from the model, or an assumption you can change. The report is written in our <a href="docs/COMPLIANCE-REPORT.html">open format for automatic checks</a>, so any program can produce or reread it. Reader: <a href="assets/ifc.js?v=d5197687">ifc.js</a>. Rules engine: <a href="assets/engine.js?v=42b73752">engine.js</a>. Sample builder: <a href="tools/make_sample_ifc.py">make_sample_ifc.py</a>.</p>
+    <p class="fine">Every result lists where each fact came from: the model, a property you added, a step worked out from the model, or an assumption you can change. The report is written in our <a href="docs/COMPLIANCE-REPORT.html">open format for automatic checks</a>, so any program can produce or reread it. Readers: <a href="assets/vim.js?v=b8a10301">vim.js</a> (with <a id="vim-lib" href="assets/vendor/vim-format.js?v=b944ebdd">vim-format</a>, MIT licence), <a href="assets/ifc.js?v=43f0d4aa">ifc.js</a>. Rules engine: <a href="assets/engine.js?v=42b73752">engine.js</a>. Sample builder: <a href="tools/make_sample_ifc.py">make_sample_ifc.py</a>.</p>
   </section>
   <p class="fine">A demonstration of how permits could work, not a permit and not legal advice. The rules are a draft rewrite that no code official has reviewed. Always confirm with the permit office where you build.</p>
 </main>
@@ -92,7 +104,8 @@
 </footer>
 <script src="assets/art.js?v=e75e3301"></script>
 <script src="assets/engine.js?v=42b73752"></script>
-<script src="assets/ifc.js?v=d5197687"></script>
-<script src="assets/check.js?v=52a6fda0"></script>
+<script src="assets/vim.js?v=b8a10301"></script>
+<script src="assets/ifc.js?v=43f0d4aa"></script>
+<script src="assets/check.js?v=8f937061"></script>
 </body>
 </html>
