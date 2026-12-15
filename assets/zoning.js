@@ -154,6 +154,7 @@
     slow: ['Slow response: the rule applies', 'Driving alone takes more than 10 minutes, so the fire department cannot arrive within 10 minutes. Unless the building is sprinklered, count only half the distance to the property line when sizing windows and walls facing it.'],
     'likely-slow': ['Probably slow', 'Driving takes under 10 minutes, but adding the time to take the call and get the crew rolling brings it past 10. The rule very likely applies unless the department’s own records show 9 in 10 calls here are reached within 10 minutes.'],
     'depends-on-crew': ['Depends on the crew', 'A full-time crew should get here within 10 minutes. A volunteer crew, who first drive to the station, often won’t. The department’s response records for this area decide it.'],
+    unsure: ['Not sure yet', 'The nearest station on our backup list is more than 10 minutes away, but that list misses some stations. The live OpenStreetMap servers did not answer; try again later for a firm answer.'],
     'likely-fast': ['Probably within 10 minutes', 'The station is close. The full distance to the property line counts, unless the department’s records show otherwise.']
   };
   function fireCard(f, opts = {}) {
