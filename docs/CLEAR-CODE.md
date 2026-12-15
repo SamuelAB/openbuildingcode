@@ -1,6 +1,6 @@
 # Clear Code: structure and style guide
 
-Clear Code is our proposal for a better building code: the same safety requirements as the National Building Code of Canada (NBC), organized in the order people design, written in plain language, illustrated, and published as data that software can check. See it working on the [Clear Code page](../code.html).
+Clear Code is our proposal for a better building code: the same safety requirements as the National Building Code of Canada, organized in the order people design, written in plain language, illustrated, and published as data that software can check. See it working on the [Clear Code page](../code.html).
 
 This guide is the rulebook for writing it. Anyone can follow it to rewrite another part of the code.
 
@@ -8,15 +8,15 @@ This guide is the rulebook for writing it. Anyone can follow it to rewrite anoth
 
 Copying would be faster, and we would do it if the law allowed it. It does not, yet:
 
-- The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada (NRC). Its preface says all rights are reserved and commercial reproduction needs the NRC's written consent.
+- The national code is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. Its preface says all rights are reserved and commercial reproduction needs the Council's written consent.
 - Free to read is not free to republish. Republishing the whole text, even reorganized, would need permission.
 - Requirements and numbers are not protected: "a guard must be at least 900 mm high" can be said in anyone's words. So Clear Code rewrites every rule from scratch, cites the Article it comes from, and quotes only numbers and Article references.
 
-We have drafted a request asking the NRC for a licence to publish a structured, reorganized edition, with the official wording next to ours. Until it is granted, Clear Code stays a rewrite. That is not only a constraint: the rewrite is where most of the improvement comes from. (Not legal advice.)
+We have drafted a request asking the National Research Council for a licence to publish a structured, reorganized edition, with the official wording next to ours. Until it is granted, Clear Code stays a rewrite. That is not only a constraint: the rewrite is where most of the improvement comes from. (Not legal advice.)
 
 ## 2. Structure: the order you design in
 
-The NBC is organized by Part, Section and Article. Clear Code is organized by the decisions a designer makes, in the order of the code analysis on permit drawings (for example the Ontario Association of Architects' Building Code Data Matrix):
+The national code is organized by Part, Section and Article. Clear Code is organized by the decisions a designer makes, in the order of the code analysis on permit drawings (for example the Ontario Association of Architects' Building Code Data Matrix):
 
 | Step | Question | What it decides |
 |---|---|---|
@@ -64,18 +64,18 @@ Rules live in `data/code/nbc2020-part9.json`:
 | `require` | Limits on facts (`min`, `max`, in millimetres unless stated), or `manual` for what software cannot check yet |
 | `overridden_by` | More specific rules that win when they apply |
 | `applies_to` | The parts of a design the rule is checked on (`stair`, `guard`, `bedroom`, `storey`, `home`, `building`), listed in `facts.json` under `element_kinds`. Without it, the rule is checked on every part |
-| `source` | NBC Division, Article, Sentences and table |
+| `source` | National code Division, Article, Sentences and table |
 | `issues` | Bugs logged where the original is unclear |
 
 Facts (`data/code/facts.json`) are the shared vocabulary: what a person enters, or what a building model exported from design software to IFC (the open file format for building models) supplies. The rules file also holds the storyline steps. `data/code/coverage.json` counts the Articles done in each Section of Part 9. The checking engine (`assets/engine.js`) reads the rules and writes a [compliance report](COMPLIANCE-REPORT.md).
 
-`tools/code_stats.py` stores word counts only, never the NBC text. Measured on the Articles covered so far, Clear Code is about half the length of the original.
+`tools/code_stats.py` stores word counts only, never the national code text. Measured on the Articles covered so far, Clear Code is about half the length of the original.
 
 ## 6. Order of work
 
 1. **Part 9, in story order:** the rest of means of egress (9.9) and fire protection (9.10), then rooms and spaces (9.5), windows and doors (9.7), ventilation (9.32), heating (9.33), energy efficiency (9.36), and the construction Sections (foundations, framing, roofing, cladding).
 2. **Part 3 basics:** occupancy classification, building size and construction (3.2.2), occupant load and exits (3.4).
 3. **Provincial versions:** the same rule `id` with a province override, fed by the [code diffs](../diff.html).
-4. **NBC 2025,** once provinces adopt it.
+4. **The 2025 national code,** once provinces adopt it.
 
 Each batch is checked against the official text before it is published, and every ambiguity found is logged as a bug.

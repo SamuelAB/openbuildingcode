@@ -603,6 +603,13 @@
     R(506, 44, 70, 48, 'f', 4) + T(541, 74, '$', 'tb big') + T(541, 112, 'Standards bodies') + T(541, 125, 'and code bodies', 'sm tm') + P('M422 70h76', 'm dash') + cross(460, 70, 8) +
     T(170, 62, 'not affiliated', 'sm tm') + T(460, 54, 'not affiliated', 'sm tm')];
 
+  W.notfound = ['Drawing: a link that leads to a page that is not there, next to the pages that do exist: Find your code, Bugs and What needs to change.',
+    big(60, 40, 1.4, doc(0, 0, 'Link', 46, 56, 'f')) + P('M134 80h120', 'm dash') + cross(194, 80, 8) + T(194, 62, 'leads nowhere', 'sm tm') +
+    R(262, 44, 70, 72, 'as', 6) + T(297, 90, '?', 'tb big') + T(297, 134, 'No page here') +
+    P('M352 80h60', 'm') + P('M404 74l8 6-8 6', 'm') +
+    R(424, 30, 170, 30, 'f', 6) + T(509, 50, 'Find your code') + R(424, 68, 170, 30, 'f', 6) + T(509, 88, 'Bugs') + R(424, 106, 170, 30, 'f', 6) + T(509, 126, 'What needs to change') +
+    T(509, 154, 'pages that exist', 'sm tm')];
+
   W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
     // section: slabs (heavy), walls, roof, ground line; level markers on the right
     P('M44 146H236M44 110H236M44 74H236M44 40H236', 's') + P('M48 146V40M232 146V40', 's') + P('M36 40L140 12L244 40', 's') +

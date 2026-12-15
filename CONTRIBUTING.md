@@ -4,9 +4,9 @@ Anyone can report one: designers, contractors, inspectors, owners.
 
 **Easiest:** fill in the [report form](report.html). It takes two minutes and needs no account.
 
-**On GitHub:** open an issue with the "Building code bug" form.
+**On GitHub (project members only, the repository is private):** open an issue with the "Building code bug" form.
 
-**Directly:** add an entry to `data/issues.json` and open a pull request. Fields:
+**Directly (project members):** add an entry to `data/issues.json` and open a pull request. Fields:
 
 - `id`: jurisdiction code + number, e.g. `ON-004`
 - `jurisdiction`: `CA`, `BC`, `AB`, `SK`, `MB`, `ON`, `QC`, `NB`, `NS`, `PE`, `NL`, `YT`, `NT`, `NU`
