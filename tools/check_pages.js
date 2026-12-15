@@ -47,6 +47,10 @@ for (const f of pages) if (f !== 'index.html' && f !== '404.html' && !SHARE_OK.h
 // a page that is not in the top menu must be named here on purpose (Sam, Dec 15: a page reachable only by its URL is lost)
 const OFF_MENU = new Set(['index.html', '404.html', 'CONTRIBUTING.html', 'tools/README.html']);
 for (const f of pages) if (!f.startsWith('docs/') && !OFF_MENU.has(f) && !menu.some(m => m.split('#')[0] === f)) bad.push(`${f}: not in the top menu. Add it to the menu of every page (and tools/build_docs.py), or to OFF_MENU in tools/check_pages.js with a home-page card`);
+// every bug and every fix has its own drawing (Sam's standing rule). A new bug without one fails the publish: add S['<id>'] in assets/art.js
+{ const g = global, keep = [g.window, g.document]; g.window = {}; g.document = { addEventListener() {}, querySelectorAll() { return []; } };
+  require(path.join(root, 'assets/art.js')); const has = g.window.BCArt.has; [g.window, g.document] = keep;
+  for (const x of [...JSON.parse(read('data/issues.json')).issues, ...JSON.parse(read('data/fixes.json')).fixes]) if (!has(x.id)) bad.push(`assets/art.js: no drawing for ${x.id} (${x.title})`); }
 // no filler that describes the page instead of giving facts (Sam, Dec 15)
 const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing|rules? (have|has|carry) (their|its) own|ha(ve|s) (their own |a )?(drawing|table|tables|drawings)\b)/i;
 for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f), ...fs.readdirSync(path.join(root, 'data')).filter(f => /^(fixes|issues|access-tree|codes-directory|standards)\.json$/.test(f)).map(f => 'data/' + f)]) {
