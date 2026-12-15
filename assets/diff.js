@@ -55,9 +55,9 @@
   const stat = list => list.map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
 
   function renderDiff(d) {
-    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
+    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.totals.explained ? ` We read the ${d.totals.explained} largest house-rule changes side by side and explained them in plain words; ${d.totals.reading_errors} of them turned out to be errors in our reading of the PDF, not real changes.` : ''}${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
     const t = d.totals;
-    $('#stats').innerHTML = stat([['Articles identical', t.identical], ['Articles changed', t.changed], ['Substantive changes', t.substantive], ['Articles added', t.added], ['Articles removed', t.removed]]);
+    $('#stats').innerHTML = stat([['Articles identical', t.identical], ['Articles changed', t.changed], ['Substantive changes', t.substantive], ['Articles added', t.added], ['Articles removed', t.removed]].concat(t.explained ? [['Explained in plain words', t.explained]] : []));
     const maxp = Math.max(...Object.values(d.parts).map(v => v.changed + v.added + v.removed));
     $('#detail').innerHTML = `
       <h3>By Part</h3>
@@ -68,12 +68,13 @@
       <p class="legend"><span class="seg ch"></span> changed <span class="seg ad"></span> added <span class="seg rm"></span> removed</p>
       <h3 id="list-h">Articles</h3>
       <div class="filters">
-        <div class="seg-btns" id="k">${[['substantive', 'Substantive changes'], ['all', 'All changes'], ['added', 'Added'], ['removed', 'Removed']].map(([v, l], i) => `<button data-k="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+        <div class="seg-btns" id="k">${[...(d.totals.explained ? [['explained', 'Explained']] : []), ['substantive', 'Substantive changes'], ['all', 'All changes'], ['added', 'Added'], ['removed', 'Removed']].map(([v, l], i) => `<button data-k="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
         <select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(d.parts).map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select>
         <input id="q" type="search" placeholder="Search article titles…">
       </div>
       <div id="list"></div>`;
-    let kind = 'substantive';
+    let kind = d.totals.explained ? 'explained' : 'substantive';
+    const NOTE = {rule: 'Real difference', renumbered: 'Different rule, same number', 'reading-error': 'Our reading error'};
     const list = () => {
       const part = $('#p').value, q = $('#q').value.toLowerCase();
       const inPart = a => !part || `${a.div}-${a.art.split('.')[0]}` === part;
@@ -84,12 +85,13 @@
         $('#list').innerHTML = items.length ? `<div class="table-wrap"><table><thead><tr><th>Article</th><th>Title</th></tr></thead><tbody>${items.map(a => `<tr><td>Division ${a.div}, ${a.art}</td><td>${esc(a.title)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nothing matches.</p>';
         return;
       }
-      const items = d.changed.filter(c => kind === 'all' || c.class === 'substantive').filter(inPart).filter(match).sort((a, b) => b.changed_words - a.changed_words);
+      const items = d.changed.filter(c => kind === 'all' || (kind === 'explained' ? !!c.plain : c.class === 'substantive')).filter(inPart).filter(match).sort((a, b) => b.changed_words - a.changed_words);
       $('#list-h').textContent = `Changed articles (${items.length}), largest first`;
       $('#list').innerHTML = items.map(c => `
         <article class="issue ${c.class === 'substantive' ? 'medium' : 'low'}">
-          <div class="meta"><span>Division ${c.div}, ${c.art}</span><span class="pill">${c.class}</span><span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
-          <h3>${esc(c.title)}</h3>
+          <div class="meta"><span>Division ${c.div}, ${c.art}</span><span class="pill">${c.class === 'reading-error' ? 'not a real change' : c.class}</span>${c.note ? `<span class="pill">${NOTE[c.note] || ''}</span>` : ''}<span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
+          <h3>${esc(c.title)}</h3>${c.plain ? `
+          <p class="note ${c.note === 'reading-error' ? 'err' : 'inf'}">${esc(c.plain)}</p>` : ''}
           <ul>${c.ops.map(o => `<li><span class="muted">${o.op}</span> ${o.from ? `<del>${esc(o.from)}</del>` : ''} ${o.to ? `<ins>${esc(o.to)}</ins>` : ''}</li>`).join('')}</ul>
         </article>`).join('') || '<p class="muted">Nothing matches.</p>';
     };
