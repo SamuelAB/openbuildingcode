@@ -630,6 +630,19 @@
     T(390, 128, 'detect', 'sm tm') + T(445, 128, 'start to move', 'sm tm') + T(545, 128, 'walk and queue', 'sm tm') +
     L(370, 40, 370, 112, 'ml') + L(596, 40, 596, 112, 'b dash') + T(600, 36, 'smoke reaches head height', 'sm tb', 'end') + T(440, 156, 'design must be as fast as the benchmark', 'sm ta')];
 
+  W.walk = ['Drawing: a floor plan seen from above. A wheelchair user comes up a ramp from the street, goes through the front door and along the corridor, and is stopped at a narrow door. A person walking takes the front steps and reaches every room. A numbered marker shows an open platform edge where someone could fall.',
+    R(20, 142, 600, 22, 'ns', 0) + T(560, 157, 'street', 'sm tm') +
+    P('M60 134V24H460V134Z', 's') + P('M60 80H200M240 80H460M60 98H120M150 98H290M320 98H460M180 98V24M330 98V24M200 80V134', 'm') +
+    R(220, 106, 60, 28, 'as', 0) + T(250, 124, 'platform', 'sm') +
+    R(470, 120, 140, 14, 'f', 0) + T(540, 116, 'ramp 1 in 12', 'sm tm') +
+    [0, 1, 2].map(i => L(90, 136 + i * 2, 130, 136 + i * 2, 'ml')).join('') + T(110, 134, 'steps', 'sm tm') +
+    P('M600 150V127H470M470 127H340V112H300V89H160', 'b draw', 'pathLength="100"') + G('go', C(160, 89, 4, 'bf'), { x: 0, t: 3 }) +
+    cross(150, 98, 7) + T(150, 116, 'door 760 mm', 'sm tm') +
+    P('M110 150V112H150V89H100V60', 'a dash') + P('M150 89H380V60', 'a dash') +
+    G('pulse', C(220, 120, 9, 'ws') + T(220, 124, '1', 'sm tb'), { d: 1.2 }) +
+    T(560, 40, 'wheelchair route', 'sm', 'end') + L(568, 36, 600, 36, 'b') + T(560, 58, 'walking route', 'sm', 'end') + L(568, 54, 600, 54, 'a dash') +
+    T(560, 76, 'stopped here', 'sm', 'end') + cross(584, 72, 6) + T(560, 94, 'fall hazard', 'sm', 'end') + C(584, 90, 7, 'ws')];
+
   W.about = ['Drawing: this site reads the building codes and logs their bugs in public. It is not affiliated with any government, code body or standards organization.',
     R(232, 30, 176, 104, 'as', 10) + big(256, 48, 1.25, doc(0, 0, 'Code', 46, 56, 'f')) + C(352, 78, 17, 's') + L(364, 91, 378, 106, 's') + bugi(352, 78, 1.1) +
     T(320, 150, 'An independent, open audit') + T(320, 163, 'every finding links to its source', 'sm tm') +
