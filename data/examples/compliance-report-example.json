@@ -1,6 +1,6 @@
 {
  "format": "open-compliance-report/1",
- "id": "sha256:22d48c3a37322291a3d178a035199023cef614eb5b2c7a36929d819687896b15",
+ "id": "sha256:15a6538d4b2d44fed210b6c6659a7cad3edc5d09b3961faea87cb89cd4835600",
  "created": "2026-12-14T00:00:00Z",
  "engine": {
   "name": "openbuildingcode engine",
@@ -21,7 +21,7 @@
    "based_on": "National Building Code of Canada 2020, Part 9 (pilot)",
    "valid_here": "changed-here",
    "version": "Clear Code pilot 0.1",
-   "digest": "sha256:83df95de76721807d1453a3725335c0c41bcd6f452660a17145e9aa619961cdd",
+   "digest": "sha256:2a1513ffeee4e53a1189987ee84cd5d9c6b4dbbffca60eff3b276f764cd2f8f6",
    "url": "https://openbuildingcode.ca/data/code/nbc2020-part9.json"
   }
  ],
@@ -1228,6 +1228,192 @@
    "status": "not-applicable"
   },
   {
+   "rule": "measure-rooms",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "How to measure a room",
+   "plain": "Measure rooms from finished wall to finished wall, and from finished floor to finished ceiling, unless a rule says otherwise.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.1.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Use finished surfaces for every room dimension."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "combination-room",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Two areas counted as one room",
+   "plain": "Two areas count as one room when the opening between them is at least 3 m² or 40% of the shared wall (seen from the smaller area), whichever is larger. If the smaller area is a bedroom, you must be able to walk straight from one into the other.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.1.2.(1), 9.5.1.2.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Opening at least the larger of 3 m² or 40% of the wall; direct passage if one area is a bedroom."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "barrier-free",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Barrier-free design",
+   "plain": "Every Part 9 building other than a house must meet the national code's barrier-free design rules (Section 3.8), which set paths, ramps, doors and washrooms usable from a wheelchair. Houses, semi-detached homes and row houses are left out by Section 3.8 itself.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.2.1.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "barrier-free-upper-floors",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Barrier-free floors above the first storey",
+   "plain": "If the barrier-free path goes above the first storey, those floors also need the Part 3 protection for people who cannot use stairs in a fire (Article 3.3.1.7: a protected place to wait, or another way out).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.2.2.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "barrier-free-apartments",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Apartment buildings without an elevator",
+   "plain": "An apartment building without an elevator only needs the barrier-free path on its entrance floor. If every home sits more than 600 mm above or below the entrance floor, even that is not needed.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.2.3.(1), 9.5.2.3.(2)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "ceiling-heights-homes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Ceiling heights in homes",
+   "plain": "Rooms in homes need a ceiling of at least 2.1 m over part of the room, starting at the door: living room 10 m², dining room 5.2 m², kitchen 3.2 m², main bedroom 4.9 m², other bedrooms 3.5 m², bathrooms and other rooms 2.2 m, halls and entrances their whole area (or the whole room if smaller). Unfinished basements need 2.0 m clear under beams and where people walk.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.1.(1), 9.5.3.1.(4)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "ceiling-heights-suites",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Ceiling heights in a secondary suite",
+   "plain": "In a secondary suite, ceilings must be at least 1.95 m and the clear height under beams and ducts at least 1.85 m. The area that meets this height must connect to the door.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.1.(2), 9.5.3.1.(3), 9.5.3.1.(4)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "mezzanine-height",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Mezzanines outside homes",
+   "plain": "Outside homes, leave at least 2.1 m of ceiling height both above and below a mezzanine floor.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.2.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "garage-height",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Parking garages",
+   "plain": "A garage for parked cars needs at least 2 m of clear height.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "2 m clear height."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "hallway-width",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Hallways inside a home",
+   "plain": "Hallways inside a home need 860 mm clear. They may shrink to 710 mm if only bedrooms and bathrooms sit at the far end, and there is a second way out at that end of the hallway or in each bedroom.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.4.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "860 mm clear, or 710 mm with only bedrooms and bathrooms beyond and a second way out."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "door-sizes-homes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Door sizes inside a home",
+   "plain": "Size door openings for doors at least 1 980 mm high and this wide: 810 mm for the main entrance, the entrance hall, stairs to a finished floor, one route from outside to the basement, and utility rooms; 610 mm for walk-in closets, bathrooms and rooms off a 710 mm hallway; 760 mm for every other room and balconies. In a secondary suite with a low ceiling, doors may be 1 890 mm high.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.1.(1), 9.5.5.1.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "810, 610 or 760 mm wide by 1 980 mm high, by room (1 890 mm high in a low-ceiling secondary suite)."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "door-public-washroom",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Doors to public washrooms",
+   "plain": "Doorways to public toilet rooms must be at least 810 mm wide and 2 030 mm high.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.2.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "door-bathroom-wide",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "One wider bathroom door",
+   "plain": "Where a hallway at least 860 mm wide leads to the bathrooms, at least one doorway off it must be 760 mm wide and lead to at least one of each kind of fixture there (toilet, tub, shower). This lets someone with a walker or wheelchair reach every kind of fixture.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.3.(1), 9.5.5.3.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "One 760 mm doorway that reaches each kind of fixture (toilet, tub or shower)."
+   ],
+   "status": "not-automated"
+  },
+  {
    "rule": "part9-scope",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
@@ -2185,14 +2371,200 @@
     }
    ],
    "status": "pass"
+  },
+  {
+   "rule": "measure-rooms",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "How to measure a room",
+   "plain": "Measure rooms from finished wall to finished wall, and from finished floor to finished ceiling, unless a rule says otherwise.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.1.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Use finished surfaces for every room dimension."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "combination-room",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Two areas counted as one room",
+   "plain": "Two areas count as one room when the opening between them is at least 3 m² or 40% of the shared wall (seen from the smaller area), whichever is larger. If the smaller area is a bedroom, you must be able to walk straight from one into the other.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.1.2.(1), 9.5.1.2.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Opening at least the larger of 3 m² or 40% of the wall; direct passage if one area is a bedroom."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "barrier-free",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Barrier-free design",
+   "plain": "Every Part 9 building other than a house must meet the national code's barrier-free design rules (Section 3.8), which set paths, ramps, doors and washrooms usable from a wheelchair. Houses, semi-detached homes and row houses are left out by Section 3.8 itself.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.2.1.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "barrier-free-upper-floors",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Barrier-free floors above the first storey",
+   "plain": "If the barrier-free path goes above the first storey, those floors also need the Part 3 protection for people who cannot use stairs in a fire (Article 3.3.1.7: a protected place to wait, or another way out).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.2.2.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "barrier-free-apartments",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Apartment buildings without an elevator",
+   "plain": "An apartment building without an elevator only needs the barrier-free path on its entrance floor. If every home sits more than 600 mm above or below the entrance floor, even that is not needed.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.2.3.(1), 9.5.2.3.(2)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "ceiling-heights-homes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Ceiling heights in homes",
+   "plain": "Rooms in homes need a ceiling of at least 2.1 m over part of the room, starting at the door: living room 10 m², dining room 5.2 m², kitchen 3.2 m², main bedroom 4.9 m², other bedrooms 3.5 m², bathrooms and other rooms 2.2 m, halls and entrances their whole area (or the whole room if smaller). Unfinished basements need 2.0 m clear under beams and where people walk.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.1.(1), 9.5.3.1.(4)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "ceiling-heights-suites",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Ceiling heights in a secondary suite",
+   "plain": "In a secondary suite, ceilings must be at least 1.95 m and the clear height under beams and ducts at least 1.85 m. The area that meets this height must connect to the door.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.1.(2), 9.5.3.1.(3), 9.5.3.1.(4)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "mezzanine-height",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Mezzanines outside homes",
+   "plain": "Outside homes, leave at least 2.1 m of ceiling height both above and below a mezzanine floor.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.2.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "garage-height",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Parking garages",
+   "plain": "A garage for parked cars needs at least 2 m of clear height.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.3.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "2 m clear height."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "hallway-width",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Hallways inside a home",
+   "plain": "Hallways inside a home need 860 mm clear. They may shrink to 710 mm if only bedrooms and bathrooms sit at the far end, and there is a second way out at that end of the hallway or in each bedroom.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.4.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "860 mm clear, or 710 mm with only bedrooms and bathrooms beyond and a second way out."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "door-sizes-homes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Door sizes inside a home",
+   "plain": "Size door openings for doors at least 1 980 mm high and this wide: 810 mm for the main entrance, the entrance hall, stairs to a finished floor, one route from outside to the basement, and utility rooms; 610 mm for walk-in closets, bathrooms and rooms off a 710 mm hallway; 760 mm for every other room and balconies. In a secondary suite with a low ceiling, doors may be 1 890 mm high.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.1.(1), 9.5.5.1.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "810, 610 or 760 mm wide by 1 980 mm high, by room (1 890 mm high in a low-ceiling secondary suite)."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "door-public-washroom",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Doors to public washrooms",
+   "plain": "Doorways to public toilet rooms must be at least 810 mm wide and 2 030 mm high.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.2.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "door-bathroom-wide",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "One wider bathroom door",
+   "plain": "Where a hallway at least 860 mm wide leads to the bathrooms, at least one doorway off it must be 760 mm wide and lead to at least one of each kind of fixture there (toilet, tub, shower). This lets someone with a walker or wheelchair reach every kind of fixture.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.5.5.3.(1), 9.5.5.3.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "One 760 mm doorway that reaches each kind of fixture (toilet, tub or shower)."
+   ],
+   "status": "not-automated"
   }
  ],
  "summary": {
   "pass": 10,
   "fail": 1,
-  "not-applicable": 106,
-  "missing-info": 3,
-  "not-automated": 24
+  "not-applicable": 116,
+  "missing-info": 7,
+  "not-automated": 36
  },
  "decision": {
   "outcome": "reject",

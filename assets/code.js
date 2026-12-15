@@ -12,7 +12,8 @@
   const issById = Object.fromEntries(issDoc.issues.map(i => [i.id, i]));
   const unit = k => F[k] && F[k].type === 'm2' ? ' m²' : (F[k] && F[k].type === 'mm' ? ' mm' : '');
   const fmt = n => typeof n === 'number' ? n.toLocaleString('en-CA').replace(/,/g, ' ') : n;
-  const PARTGROUPS = ['width', 'shape', 'steps', 'handrails', 'guards', 'escape'];
+  const CHECKGROUPS = ['width', 'shape', 'steps', 'handrails', 'guards', 'escape']; // what the stair checker tests
+  const PARTGROUPS = (doc.story.find(s => s.id === 'parts') || {groups: []}).groups;
 
   // ---- stats
   const st = doc.stats;
@@ -140,6 +141,11 @@
     return rs.length ? `<details class="step-rules"><summary>${rs.length} rule${rs.length > 1 ? 's' : ''} behind this step</summary>${rs.map(card).join('')}</details>` : '';
   };
 
+  const groupsIn = (groups, f) => doc.groups.filter(g => groups.includes(g.id)).map(g => {
+    const rs = rules.filter(r => r.group === g.id && visible(r, f));
+    return rs.length ? `<details class="step-rules"><summary>${esc(g.title)} <span class="cnt">${rs.length}</span></summary>${rs.map(card).join('')}</details>` : '';
+  }).join('');
+
   function stepBody(step, f) {
     const u = USES[S.use], p = part(), load = occupantLoad();
     const p3 = p === 3 ? out('warn', 'This building follows <b>Part 3</b>, which Clear Code has not rewritten yet. The steps below show Part 9 only.') : '';
@@ -186,6 +192,7 @@
         }).join('');
         return p3 + `<fieldset><legend>Show rules for</legend><div class="opts multi" data-k="parts">${PARTS.map(([l, gs]) => `<button type="button" data-v="${gs.join(',')}" aria-pressed="${gs.every(g => S.parts.has(g))}">${l}</button>`).join('')}</div></fieldset>${list}`;
       }
+      default: return groupsIn(step.groups, f);
     }
     return '';
   }
@@ -222,7 +229,7 @@
   function evaluate(f) {
     f = derive(f);
     const res = [];
-    for (const r of rules.filter(r => PARTGROUPS.includes(r.group))) {
+    for (const r of rules.filter(r => CHECKGROUPS.includes(r.group))) {
       const a = applies(r, f);
       if (a === false) continue;
       if ((r.overridden_by || []).find(id => applies(byId[id], f) === true)) continue;
