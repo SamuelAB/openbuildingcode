@@ -15,11 +15,11 @@
     r.label = r.name && r.name.startsWith(r.town + ':') ? r.name.slice(r.town.length + 1).trim() : (r.name !== r.town ? r.name : '');
   });
   rows.sort((a, b) => a.prov.localeCompare(b.prov) || a.town.localeCompare(b.town, 'fr'));
-  const ORDER = ['free', 'strings', 'missing', 'paid', 'unchecked'];
+  const ORDER = ['free', 'strings', 'missing', 'paid', 'unchecked', 'none'];
   const n = k => rows.filter(r => r.status === k).length;
   const old = rows.filter(r => r.year && +r.year < 2015).length;
   $('#bl-sum').innerHTML = [
-    [rows.length - n('unchecked'), 'local building by-laws checked', 'Mostly Quebec and Newfoundland and Labrador, where each town writes rules for the houses the provincial code leaves out.'],
+    [rows.length - n('unchecked'), 'local building by-laws checked', 'In every province and territory. In Quebec and Newfoundland and Labrador each town writes the rules for houses; elsewhere towns mostly set permits, fees and inspections, and some add energy or green rules.'],
     [n('free'), 'can be read online, free and in full', 'The town posts the official text.'],
     [n('strings'), 'are free but restricted', 'Only an unofficial copy is posted, or you must ask for it by email.'],
     [n('missing'), 'are not posted online', 'We searched the town\'s website and found no text.'],
