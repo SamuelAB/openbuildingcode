@@ -43,7 +43,7 @@ for (const f of pages) if (f !== 'index.html' && f !== '404.html' && !SHARE_OK.h
 const OFF_MENU = new Set(['index.html', '404.html', 'CONTRIBUTING.html', 'about.html', 'code.html', 'stories.html', 'local-rules.html', 'template.html', 'escape.html', 'walk.html', 'openbep.html', 'tools/README.html']);
 for (const f of pages) if (!f.startsWith('docs/') && !OFF_MENU.has(f) && !menu.some(m => m.split('#')[0] === f)) bad.push(`${f}: not in the top menu. Add it to the menu of every page (and tools/build_docs.py), or to OFF_MENU in tools/check_pages.js with a home-page card`);
 // no filler that describes the page instead of giving facts (Sam, Dec 15)
-const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing)/i;
+const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing|rules? (have|has|carry) (their|its) own|ha(ve|s) (their own |a )?(drawing|table|tables|drawings)\b)/i;
 for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f), ...fs.readdirSync(path.join(root, 'data')).filter(f => /^(fixes|issues|access-tree|codes-directory|standards)\.json$/.test(f)).map(f => 'data/' + f)]) {
   const m = read(f).replace(/<!--[\s\S]*?-->|\/\/[^\n]*/g, '').match(FILLER); if (m) bad.push(`${f}: filler text "${m[0]}". Give the fact instead of describing the page`);
 }
