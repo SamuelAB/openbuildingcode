@@ -1,9 +1,29 @@
 /* Clear Code, read as a book: every rewritten rule in design order, chapter by chapter, with a drawing per chapter.
    Data: data/code/nbc2020-part9.json (rules, groups, story steps), data/code/coverage.json, data/issues.json. */
 (async function () {
-  const PART = new URLSearchParams(location.search).get('part') === '3' ? 3 : 9;
+  // volumes of the rewrite: ?part=<key> picks one; each is a data/code/nbc2020-<file>.json
+  const VOLS = {
+    '9': {file: 'part9', name: 'Part 9', label: 'Part 9: houses and small buildings'},
+    '3': {file: 'part3', name: 'Part 3', label: 'Part 3: large buildings'},
+    'a': {file: 'div-a', name: 'Division A', label: 'Division A: what the code covers and why',
+      lede: 'What the code applies to, which Part governs your building, how to comply, what its key words mean, and the objectives every rule serves.'},
+    'general': {file: 'general', name: 'Division B Part 1 and Division C', label: 'General rules and paperwork',
+      lede: 'The climate and seismic data you design with, the referenced standards, and the paperwork: drawings, professional design and review, alternative solutions.'},
+    '2': {file: 'part2', name: 'Part 2', label: 'Part 2: farm buildings',
+      lede: 'Barns, greenhouses and other farm buildings: how big, how protected from fire, how people get out, and farm hazards like manure gases.'},
+    '4': {file: 'part4', name: 'Part 4', label: 'Part 4: structural design',
+      lede: 'The structural design method for buildings outside Part 9: loads from use, snow, wind and earthquakes, then foundations and materials.'},
+    '5': {file: 'part5', name: 'Part 5', label: 'Part 5: walls, roofs and floors that separate inside from outside',
+      lede: 'How walls, roofs and floors must control heat, air, vapour, rain, ground water and sound in buildings outside Part 9.'},
+    '6': {file: 'part6', name: 'Part 6', label: 'Part 6: heating, ventilating and air-conditioning',
+      lede: 'Heating, ventilation, ducts, piping and cooling in buildings outside Part 9.'},
+    '7-8': {file: 'part7-8', name: 'Parts 7 and 8', label: 'Parts 7 and 8: plumbing and construction sites',
+      lede: 'Plumbing (mostly through the National Plumbing Code) and keeping the public safe around construction and demolition sites.'}
+  };
+  const qp = new URLSearchParams(location.search).get('part');
+  const PKEY = VOLS[qp] ? qp : '9', VOL = VOLS[PKEY], PART = /^\d$/.test(PKEY) ? +PKEY : PKEY;
   const [doc, cov9, issDoc] = await Promise.all([
-    fetch(`data/code/nbc2020-part${PART}.json`).then(r => r.json()),
+    fetch(`data/code/nbc2020-${VOL.file}.json`).then(r => r.json()),
     PART === 9 ? fetch('data/code/coverage.json').then(r => r.json()) : null,
     fetch('data/issues.json').then(r => r.json())
   ]);
@@ -98,16 +118,21 @@
   // ---- progress
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
-    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> Part ${PART} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
+    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> ${VOL.name} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
   $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : FIGS.parts();
   if (PART === 3) {
     FIGS.building = FIGS.building3; delete FIGS.site; delete FIGS.build; delete FIGS.rooms;
     document.title = 'Clear Code, Part 3: large buildings · Open Building Code';
     $('#bk-tag').textContent = 'Draft · Part 3, large and complex buildings';
     $('#bk-lede').textContent = 'The national building code rules for fire protection, occupant safety and accessibility in large buildings, rewritten in plain words and in the order you design: building, people, fire and exits, rooms, parts, systems.';
+  } else if (PART !== 9) {
+    document.title = `Clear Code, ${VOL.label} · Open Building Code`;
+    $('#bk-tag').textContent = `Draft · ${VOL.label}`;
+    $('#bk-lede').textContent = VOL.lede;
+    for (const k of Object.keys(FIGS)) if (!['parts', 'building3'].includes(k)) delete FIGS[k];
   }
-  document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART === 3) a.hidden = true; });
-  document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === String(PART)));
+  document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART !== 9) a.hidden = true; });
+  document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === PKEY));
 
   // ---- chapters
   const groups = Object.fromEntries(doc.groups.map(g => [g.id, g]));
@@ -129,7 +154,7 @@
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
     `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</h2>
-      <p>Part ${PART} has ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. ${cov.rewritten === cov.articles ? 'Every one of them is rewritten in plain words.' : 'Bars show how many of each Section\'s Articles are rewritten.'}</p>
+      <p>${VOL.name} ${PART === 'general' || PART === '7-8' ? 'have' : 'has'} ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. ${cov.rewritten === cov.articles ? 'Every one of them is rewritten in plain words.' : 'Bars show how many of each Section\'s Articles are rewritten.'}</p>
       <div class="table-wrap"><table class="bk-cov"><thead><tr><th>${PART === 3 ? 'Subsection' : 'Section'}</th><th>Title</th><th>Rewritten</th><th></th></tr></thead><tbody>
       ${cov.sections.map(s => `<tr class="${s.rewritten === s.articles ? 'done' : s.rewritten ? 'part' : 'none'}"><td>${s.section}</td><td>${esc(s.title)}</td><td>${s.rewritten} of ${s.articles}</td><td><span class="mini"><span style="width:${Math.round(100 * s.rewritten / s.articles)}%"></span></span></td></tr>`).join('')}
       </tbody></table></div></section>`;

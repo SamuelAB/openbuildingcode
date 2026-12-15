@@ -1,0 +1,2263 @@
+{
+ "edition": "Clear Code pilot 0.1",
+ "status": "draft: not reviewed by a code official",
+ "title": "Part 4: structural design",
+ "based_on": {
+  "code": "National Building Code of Canada 2020",
+  "short": "NBC 2020",
+  "volume": "Division B Part 4 (structural design)",
+  "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en",
+  "copyright": "The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. This file is an independent plain-language summary in our own words. It does not reproduce the NBC text. Values and article numbers are cited so every rule can be checked against the original."
+ },
+ "scope": "Division B Part 4 (structural design)",
+ "how_to_read": "Each rule says in plain words what the cited Articles require. 'also' lists further Articles the same rule covers.",
+ "groups": [
+  {
+   "id": "load-g-basis",
+   "title": "Scope, requirements and load categories"
+  },
+  {
+   "id": "load-g-uls",
+   "title": "Strength and stability"
+  },
+  {
+   "id": "load-g-sls",
+   "title": "Serviceability"
+  },
+  {
+   "id": "load-g-dead-live",
+   "title": "Dead load and floor and roof live loads"
+  },
+  {
+   "id": "load-g-special",
+   "title": "Cranes, machinery and assembly seating"
+  },
+  {
+   "id": "load-g-guards",
+   "title": "Guards, handrails and walls"
+  },
+  {
+   "id": "load-g-snow-basic",
+   "title": "Basic roof snow and rain"
+  },
+  {
+   "id": "load-g-drift",
+   "title": "Drifts, roof shapes and solar panels"
+  },
+  {
+   "id": "load-g-wind-method",
+   "title": "Wind procedures and basic factors"
+  },
+  {
+   "id": "load-g-wind-coeff",
+   "title": "Pressure coefficients"
+  },
+  {
+   "id": "load-g-wind-special",
+   "title": "Load patterns and special elements"
+  },
+  {
+   "id": "quake-basics",
+   "title": "Basic earthquake requirements"
+  },
+  {
+   "id": "quake-site-importance",
+   "title": "Site, importance and Seismic Category"
+  },
+  {
+   "id": "quake-sfrs",
+   "title": "Lateral system selection and limits"
+  },
+  {
+   "id": "quake-methods",
+   "title": "Analysis methods"
+  },
+  {
+   "id": "quake-drift-detail",
+   "title": "Drift, separation and capacity design"
+  },
+  {
+   "id": "quake-foundation-parts",
+   "title": "Foundations and non-structural components"
+  },
+  {
+   "id": "quake-iso-damp",
+   "title": "Isolation and supplemental damping"
+  },
+  {
+   "id": "found-g-scope",
+   "title": "Scope and responsibility"
+  },
+  {
+   "id": "found-g-review",
+   "title": "Field review and changed conditions"
+  },
+  {
+   "id": "found-g-invest",
+   "title": "Subsurface investigation"
+  },
+  {
+   "id": "found-g-special",
+   "title": "Special ground and loading conditions"
+  },
+  {
+   "id": "found-g-basis",
+   "title": "Design basis"
+  },
+  {
+   "id": "found-g-mat",
+   "title": "Foundation materials"
+  },
+  {
+   "id": "found-g-exc",
+   "title": "Excavation design and construction"
+  },
+  {
+   "id": "found-g-shallow",
+   "title": "Shallow foundations"
+  },
+  {
+   "id": "found-g-deep",
+   "title": "Deep foundations"
+  },
+  {
+   "id": "found-g-std",
+   "title": "Material design standards"
+  },
+  {
+   "id": "found-g-specstr",
+   "title": "Special structures"
+  }
+ ],
+ "rules": [
+  {
+   "id": "load-scope",
+   "group": "load-g-basis",
+   "title": "Where these load rules apply",
+   "plain": "Part 4 applies to the buildings set out in Subsection 1.3.3. of Division A. Terms shown in italics are defined in Article 1.4.1.2. of Division A.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Where these load rules apply."
+    }
+   ],
+   "source": {
+    "article": "4.1.1.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.1.2."
+    ]
+   }
+  },
+  {
+   "id": "load-goal",
+   "group": "load-g-basis",
+   "title": "General design requirements",
+   "plain": "Design every structural member and connection, including formwork and falsework, to safely resist all loads and effects reasonably expected over the building's service life, and check serviceability under Articles 4.1.3.4. to 4.1.3.6. During construction, keep members from carrying more than their specified loads unless analysis or test shows no harm, and protect the building from damage or distortion. Design falsework, scaffolding and formwork to CSA S269.1, CSA S269.2 or CAN/CSA-S269.3-M.",
+   "when": [],
+   "require": [
+    {
+     "manual": "General design requirements."
+    }
+   ],
+   "source": {
+    "article": "4.1.1.3.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-basis",
+   "group": "load-g-basis",
+   "title": "Design methods, testing and drawings",
+   "plain": "Use the methods in Part 4. Where a structure cannot be analysed by established theory, a designer specially qualified in the method may instead prove it with a full-scale or prototype load test or with model studies, provided Part 4 safety and performance are shown. Structural drawings and related documents must meet Section 2.2. of Division C.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Design methods, testing and drawings."
+    }
+   ],
+   "source": {
+    "article": "4.1.1.5.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.1.4."
+    ]
+   }
+  },
+  {
+   "id": "load-categories",
+   "group": "load-g-basis",
+   "title": "Load types and importance category",
+   "plain": "Design for dead load (D), earthquake (E), earth and groundwater pressure (H), live load (L, including cranes C and liquids in tanks), prestress (P), snow and rain (S), imposed deformations from temperature, shrinkage, creep or settlement (T), and wind (W), increased for dynamic effects where they occur. Design also for any other effect the building can face, using the best information available. For S, W and E, assign an importance category: Low (little hazard to life), Normal, High (including schools and community centres) or Post-disaster.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Load types and importance category."
+    }
+   ],
+   "source": {
+    "article": "4.1.2.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.2.2."
+    ],
+    "table": "4.1.2.1."
+   }
+  },
+  {
+   "id": "load-limit-states",
+   "group": "load-g-uls",
+   "title": "Limit states and factors",
+   "plain": "Ultimate limit states (ULS) concern safety: exceeding capacity, overturning, sliding and fracture. Serviceability limit states (SLS) concern use: deflection, vibration, permanent deformation and cracking. Fatigue limit states cover failure under repeated load. A factored load is a specified load times its principal-load or companion-load factor. Factored resistance, φR, is the nominal resistance times the resistance factor φ.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Limit states and factors."
+    }
+   ],
+   "source": {
+    "article": "4.1.3.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-uls-combos",
+   "group": "load-g-uls",
+   "title": "Ultimate load combinations",
+   "plain": "Factored resistance φR must meet the worst factored load effect from Table 4.1.3.2.-A (4.1.3.2.-B with cranes), including each principal load alone. Without cranes: 1.4D; 1.25D + 1.5L + (1.0S or 0.4W); 1.25D + 1.5S + (1.0L or 0.4W); 1.25D + 1.4W + (0.5L or 0.5S); 1.0D + 1.0E + 0.5L + 0.25S. Use 0.9D where dead load resists overturning, uplift or sliding. Add H at 1.5, P at 1.0 and T at 1.25. Liquids in tanks may use 1.25L; storage and equipment areas add 0.5 to the companion live factor.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Ultimate load combinations."
+    }
+   ],
+   "source": {
+    "article": "4.1.3.2.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.3.2.-A"
+   }
+  },
+  {
+   "id": "load-stability-fatigue",
+   "group": "load-g-uls",
+   "title": "Stability, sway and fatigue",
+   "plain": "Provide stability for the structure as a whole and lateral, torsional and local stability for every part, and include sway effects of vertical loads acting on the displaced structure (Sentences 4.1.3.2.(11) and (12)). Check members and connections for fatigue under cyclic loads as the Section 4.3 standards require. Do a dynamic analysis where machinery may cause significant resonance or fatigue.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Stability, sway and fatigue."
+    }
+   ],
+   "source": {
+    "article": "4.1.3.3.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-sls-combos",
+   "group": "load-g-sls",
+   "title": "Serviceability load combinations",
+   "plain": "Check serviceability limit states (SLS) under service loads using the worst case in Table 4.1.3.4., and each principal load alone: 1.0D + 1.0L with 0.3W or 0.35S; 1.0D + 1.0W with 0.35L or 0.35S; 1.0D + 1.0S with 0.3W or 0.35L. Use 0.5L instead of 0.35L for storage and equipment areas. Add deflections from P, T and H at 1.0. For materials that creep, split live load into sustained and transitory parts and apply the standard's creep factor. Long-term settlement uses soil properties from a geotechnical engineer.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Serviceability load combinations."
+    }
+   ],
+   "source": {
+    "article": "4.1.3.4.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.3.4."
+   }
+  },
+  {
+   "id": "load-deflection",
+   "group": "load-g-sls",
+   "title": "Deflection and drift limits",
+   "plain": "Limit deflection with regard to the building's use, damage to known non-structural elements and to the structure, and to creep, shrinkage, temperature and prestress. Under service wind and gravity loads, keep drift in each storey at or below 1/500 of storey height unless a Section 4.3 design standard sets another limit. Industrial buildings and sheds may exceed this where experience shows no harm. Earthquake drift follows Article 4.1.8.13.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Deflection and drift limits."
+    }
+   ],
+   "source": {
+    "article": "4.1.3.5.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-vibration",
+   "group": "load-g-sls",
+   "title": "Floor and building vibration",
+   "plain": "Design floors so vibration does not disturb occupants. Do a dynamic analysis where machinery may make a floor resonate, or where a floor for rhythmic activity such as dancing, concerts or gymnastics has a natural frequency below 6 Hz. Buildings prone to wind-induced sway must be designed under Article 4.1.7.1. so motion stays acceptable.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Floor and building vibration."
+    }
+   ],
+   "source": {
+    "article": "4.1.3.6.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-dead",
+   "group": "load-g-dead-live",
+   "title": "Dead load",
+   "plain": "Dead load is the member's own weight plus permanent materials, partitions, fixed equipment, and soil, earth, plants and trees. Use actual partition weights where drawn; otherwise allow for expected partitions but at least 1 kPa, and show these values on the drawings. Leave out the partition allowance and soil load where they would help resist other loads, unless the soil is part of the load-resisting system. For soil and plants the 1.25 dead-load factor becomes 1.5, or 1 + 0.6/hs (not below 1.25) where soil is over 1.2 m deep (Sentence 4.1.3.2.(8)).",
+   "when": [],
+   "require": [
+    {
+     "manual": "Dead load."
+    }
+   ],
+   "source": {
+    "article": "4.1.4.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-live-basis",
+   "group": "load-g-dead-live",
+   "title": "How to set live load",
+   "plain": "Live load on a floor or roof is the worst of the uniform load in Table 4.1.5.3., the load from the actual use, and the concentrated load in Table 4.1.5.9. For a use not in the table, work it out from the probable crowd, equipment, furnishings and stored materials. Where an area serves different uses at different times, take the highest value. Buildings in the Low Importance Category may apply a factor of 0.8 to live load.",
+   "when": [],
+   "require": [
+    {
+     "manual": "How to set live load."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.5.2.",
+     "4.1.5.7."
+    ]
+   }
+  },
+  {
+   "id": "load-live-table",
+   "group": "load-g-dead-live",
+   "title": "Uniform live loads by use",
+   "plain": "Apply the Table 4.1.5.3. load over the whole area or any part, whichever is worse. Key values: assembly areas, corridors, exits, retail and storage 4.8 kPa; offices 2.4 kPa (4.8 kPa in basements and ground-access floors); classrooms 2.4 kPa; residential 1.9 kPa; factories 6.0 kPa; library stacks 7.2 kPa; roofs 1.0 kPa; garages 2.4, 6.0 or 12.0 kPa by vehicle weight. Corridors up to 1 200 mm wide, upper residential corridors and interior balconies not usable for viewing take the occupancy they serve. Converted dining areas up to 100 m2 may use 2.4 kPa.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Uniform live loads by use."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.3.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.5.4.",
+     "4.1.5.6."
+    ],
+    "table": "4.1.5.3."
+   }
+  },
+  {
+   "id": "load-exterior",
+   "group": "load-g-dead-live",
+   "title": "Roofs and exterior areas",
+   "plain": "Design roofs for the worst of the uniform live load, the concentrated load, or snow and rain. Pedestrian-only exterior areas take at least the greater of the assembly load and snow and rain. Vehicle areas and roof parking decks take their intended use, including fire trucks, combined with snow at a companion factor of 0.2, but never less than snow and rain alone. Roof decks for long-term vehicle storage take full snow load with the live load.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Roofs and exterior areas."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.5.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-reduction",
+   "group": "load-g-dead-live",
+   "title": "Live load reduction by tributary area",
+   "plain": "No reduction is allowed for one- and two-way slabs, assembly areas designed for less than 4.8 kPa, or roofs at the minimum load. A member supporting more than 80 m2 of assembly area at 4.8 kPa or more, storage, manufacturing, retail, garage or footbridge, or more than 20 m2 of any other use, may reduce live load using the factors in Sentences 4.1.5.8.(3) and (4). Show on the structural drawings where reductions were applied.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Live load reduction by tributary area."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.8.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-concentrated",
+   "group": "load-g-dead-live",
+   "title": "Concentrated live loads",
+   "plain": "Place concentrated loads for maximum effect: roofs 1.3 kN on 200 × 200 mm; classroom floors 4.5 kN, and office, factory, hospital ward and stage floors 9.0 kN, on 750 × 750 mm; vehicle floors 18 kN (up to 4 000 kg) or 36 kN (up to 9 000 kg) on 120 × 120 mm; heavier vehicles and driveways or sidewalks over areaways 54 kN on 250 × 600 mm. Unlisted uses follow Article 4.1.5.2.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Concentrated live loads."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.9.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.5.9."
+   }
+  },
+  {
+   "id": "load-crane",
+   "group": "load-g-special",
+   "title": "Cranes and machinery impact",
+   "plain": "Impact load is the equipment weight plus its lifting capacity times the Table 4.1.5.11. factor: 1.25 for cab or radio cranes, 1.10 for pendant or hand cranes, 1.20 for light machinery, 1.50 for reciprocating machinery and piston engines. Crane runways take a sideways force of 20% of lifted load plus trolley, split equally between both sides and acting either way, and a lengthwise force of 10% of maximum wheel loads. Combine crane loads using Table 4.1.3.2.-B.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Cranes and machinery impact."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.11.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.5.11."
+   }
+  },
+  {
+   "id": "load-assembly",
+   "group": "load-g-special",
+   "title": "Sway forces and bleachers",
+   "plain": "Floors and supports for fixed seats in grandstands, stadia and theatre balconies must resist 0.3 kN per metre of seats parallel to the rows and 0.15 kN/m at right angles, applied separately. Bleacher seats take 1.75 kN/m or 2.2 kN over 0.75 m, whichever is worse. The erector must confirm all members and bracing are installed, and telescopic bleachers need locking devices.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Sway forces and bleachers."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.10.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.5.12."
+    ]
+   }
+  },
+  {
+   "id": "load-heli",
+   "group": "load-g-special",
+   "title": "Rooftop helicopter landing areas",
+   "plain": "Build rooftop helicopter landing areas to the heliport requirements of TC SOR/96-433, Canadian Aviation Regulations Part III.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Rooftop helicopter landing areas."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.13.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-guards",
+   "group": "load-g-guards",
+   "title": "Guards and handrails",
+   "plain": "Required guards take an outward load at their minimum height of 3.0 kN/m at viewing stands and grandstand exits, 1.0 kN at any point on equipment access ways, and elsewhere the worse of 0.75 kN/m or 1.0 kN; inward load is half. Infill and pickets take 0.5 kN on 100 × 100 mm, and with 0.1 kN pushing pickets apart, openings must still meet Part 3. Tops take 1.5 kN/m downward. Handrails take 0.9 kN at any point, or 0.7 kN/m outside dwelling units. These loads act separately.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Guards and handrails."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.14.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-vehicle-guard",
+   "group": "load-g-guards",
+   "title": "Vehicle guardrails and walls acting as guards",
+   "plain": "Vehicle guardrails take 22 kN horizontally outward at any point 500 mm above the floor, separate from guard loads. A wall, including a shaft wall, with the floor more than 600 mm higher on one side must resist the lateral loads of Subsection 4.1.5. or 0.5 kPa outward, whichever is worse.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Vehicle guardrails and walls acting as guards."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.15.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.5.16."
+    ]
+   }
+  },
+  {
+   "id": "load-firewall",
+   "group": "load-g-guards",
+   "title": "Firewalls",
+   "plain": "Firewalls must resist the worse of the normal lateral design loads and a factored lateral load of 0.5 kPa during a fire. If the structure has a lower fire-resistance rating than the firewall, assume support from one side only, or provide another support system that works with fire on either side.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Firewalls."
+    }
+   ],
+   "source": {
+    "article": "4.1.5.17.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-snow-formula",
+   "group": "load-g-snow-basic",
+   "title": "Snow or rain, and the snow formula",
+   "plain": "Roof load S is the worse of snow (Article 4.1.6.2.) and rain (Article 4.1.6.4.). Compute snow with the formula in Sentence 4.1.6.2.(1) from importance factor Is, the 1-in-50-year ground snow load Ss and associated rain Sr from Subsection 1.1.3. (Sr not above Ss·CbCwCsCa), and factors Cb, Cw, Cs and Ca. For ultimate limit states Is is 0.8 Low, 1.0 Normal, 1.15 High and 1.25 Post-disaster; for serviceability it is 0.9.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Snow or rain, and the snow formula."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.1.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.6.2.-A"
+   }
+  },
+  {
+   "id": "load-snow-factors",
+   "group": "load-g-snow-basic",
+   "title": "Roof snow factors",
+   "plain": "Cb comes from Sentence 4.1.6.2.(2) or Table 4.1.6.2.-B: 0.8 for smaller roofs, more for large roofs, and 1.0 for roofs lower than 1 + Ss/γ m. Cw is 1.0, but Low and Normal buildings fully and permanently exposed with no nearby obstructions or drifting may use 0.75 in rural areas or 0.5 north of the treeline. Cs is 1.0 up to 30° slope, (70° − α)/40° to 70°, then 0; slippery unobstructed roofs use 1.0 to 15°, (60° − α)/45° to 60°. Ca is 1.0 except for drifts, sliding, valleys and roof shapes.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Roof snow factors."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.2.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.6.2.-B"
+   }
+  },
+  {
+   "id": "load-snow-partial",
+   "group": "load-g-snow-basic",
+   "title": "Full and partial snow loading",
+   "plain": "Design for full snow load over the whole surface. Flat, shed, arch and curved roofs and gable roofs of 15° or less must also be checked with the uniform load (Ca = 1.0) on any one part and half of it on the rest, arranged for the worst effect. Snow clearing by any means may not be used to reduce design snow loads.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Full and partial snow loading."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.3.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.6.14."
+    ]
+   }
+  },
+  {
+   "id": "load-rain",
+   "group": "load-g-snow-basic",
+   "title": "Rain load",
+   "plain": "Where a surface can pond, rain load is the one-day rainfall from Subsection 1.1.3. over the horizontal projection of the surface and all areas draining to it, whether or not drains are provided. Where scuppers give secondary drainage, use the lesser of that rainfall and 30 mm of water above the scupper bottoms. Rain need not be added to snow beyond what the snow formula already includes.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Rain load."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.4.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-snow-weight",
+   "group": "load-g-snow-basic",
+   "title": "Snow density and ice",
+   "plain": "For drift calculations take the specific weight of snow γ as the lesser of 4.0 kN/m3 and 0.43Ss + 2.2 kN/m3. For lattice structures and slender attachments, ice weight and the extra wind area from ice follow CAN/CSA-S37.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Snow density and ice."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.13.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.6.15."
+    ]
+   },
+   "issues": [
+    "CA-406"
+   ]
+  },
+  {
+   "id": "load-drift-step",
+   "group": "load-g-drift",
+   "title": "Drifts at roof steps",
+   "plain": "On a lower roof beside a higher roof, the drift is trapezoidal: Ca drops linearly from a peak Ca0 at the step to 1.0 at drift length xd, using the formulas in Sentences 4.1.6.5.(1) to (4). Take Ca0 as the highest of Cases I, II and III, which use the upper roof or the lower roof as the snow source (Table 4.1.6.5.-B). Ignore drifting where the gap a exceeds 5 m or h is 0.8Ss/γ or less; for a higher building within 5 m, apply the drift from x = a outward.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Drifts at roof steps."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.5.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.6.6."
+    ],
+    "table": "4.1.6.5.-A"
+   }
+  },
+  {
+   "id": "load-drift-projection",
+   "group": "load-g-drift",
+   "title": "Drifts at projections and corners",
+   "plain": "Beside penthouses, chimneys and equipment, use the step-drift method with Ca0 from Sentence 4.1.6.7.(1) and drift length the lesser of 3.35h and two-thirds of the projection's longest side. Large projections may use Article 4.1.6.5.; projections under 3 m long need no drift. At outside corners sweep the drift around the corner using the lesser face drift. At inside corners use the higher drift where the two overlap.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Drifts at projections and corners."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.7.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.6.8."
+    ]
+   }
+  },
+  {
+   "id": "load-gable",
+   "group": "load-g-drift",
+   "title": "Gable roofs",
+   "plain": "Check all gable roofs for full and partial loads. Above 15°, also check unbalanced snow: Ca = 0 on the windward side, and on the leeward side 0.25 + α/20 from 15° to 20° or 1.25 above 20°, with Cw = 1.0. Cs follows Sentences 4.1.6.2.(5) and (6).",
+   "when": [],
+   "require": [
+    {
+     "manual": "Gable roofs."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.9.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-arch",
+   "group": "load-g-drift",
+   "title": "Arch roofs, curved roofs and domes",
+   "plain": "Check full and partial loads. Where rise-to-span h/b exceeds 0.05, also check unbalanced snow with Ca = 0 windward and the leeward formulas in Sentences 4.1.6.10.(3) and (4), which depend on whether the edge slope exceeds 30°. A curved roof sloped more than 10° at the peak is treated as a gable at its mean slope. On circular domes, Ca along the wind axis follows the arch case and reduces off-axis per Sentence (7). Take Cw from Table 4.1.6.10.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Arch roofs, curved roofs and domes."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.10.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.6.10."
+   }
+  },
+  {
+   "id": "load-sliding",
+   "group": "load-g-drift",
+   "title": "Sliding snow and valleys",
+   "plain": "Where an upper roof slopes toward a lower roof, add sliding snow equal to half the upper roof's uniform snow (Ca = 1.0), spread on the lower roof from a maximum at the step to zero at xd. This is not needed if a parapet stops sliding or the upper roof is non-slippery and under 20°. Valleys in roofs sloped over 10° must also be checked for unbalanced cases II and III using Sentences 4.1.6.12.(2) and (3).",
+   "when": [],
+   "require": [
+    {
+     "manual": "Sliding snow and valleys."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.11.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.6.12."
+    ]
+   }
+  },
+  {
+   "id": "load-solar-snow",
+   "group": "load-g-drift",
+   "title": "Snow on roofs with solar panels",
+   "plain": "Use the worse of these rules and the bare-roof rules. Panels are Parallel Flush, Parallel Raised or Tilted, measured against snow depth CbCwSs/γ. On sloped roofs Cs = 1.0 within a 45° zone upslope of the panels' lower edge. Flush panels: Ca = 0 on panels and 2.0 on roof just below or between them. Raised panels: Ca = 0 under panels beyond min(2hg, 2wg) from an edge. Tilted panels on flat roofs: Ca = 0 on panels and up to 2.0 near the low edge, per Sentence 4.1.6.16.(6).",
+   "when": [],
+   "require": [
+    {
+     "manual": "Snow on roofs with solar panels."
+    }
+   ],
+   "source": {
+    "article": "4.1.6.16.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-wind-procedure",
+   "group": "load-g-wind-method",
+   "title": "Choosing a wind procedure",
+   "plain": "Not dynamically sensitive buildings may use the Static, Dynamic or Wind Tunnel Procedure. Dynamically sensitive ones (lowest natural frequency between 0.25 and 1 Hz, height over 60 m, or height over 4 times minimum effective width) use Dynamic or Wind Tunnel. Very sensitive ones (frequency 0.25 Hz or less, or occupied and taller than 6 times effective width) and those exposed to buffeting from neighbours need a wind tunnel. Cladding and secondary members use Static or Wind Tunnel. Computational fluid dynamics may not be used.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Choosing a wind procedure."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.7.2."
+    ]
+   }
+  },
+  {
+   "id": "load-wind-static",
+   "group": "load-g-wind-method",
+   "title": "Static Procedure",
+   "plain": "Compute external pressure with the formula in Sentence 4.1.7.3.(1) from importance factor IW (ultimate: 0.8, 1.0, 1.15, 1.25 for Low to Post-disaster; serviceability: 0.75), 1-in-50-year reference velocity pressure q (Subsection 1.1.3.), exposure Ce, topography Ct, gust Cg and pressure coefficient Cp. At reference height h, Ce is (h/10)^0.2, at least 0.9, in open terrain, or 0.7(h/12)^0.3, at least 0.7, in rough terrain. Cg is 2.0 for the main structure and 2.5 for cladding. Combine with internal pressure (Sentence (3)) for the worst net value.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Static Procedure."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.3.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.7.3."
+   }
+  },
+  {
+   "id": "load-topo",
+   "group": "load-g-wind-method",
+   "title": "Hills and escarpments",
+   "plain": "Take Ct = 1.0 unless the building is on a hill or escarpment with slope Hh/(2Lh) over 0.1. Then compute Ct with Sentence 4.1.7.4.(2) and Table 4.1.7.4., where maximum speed-up is 2.2Hh/Lh for 2-dimensional hills, 1.3Hh/Lh for escarpments and 1.6Hh/Lh for 3-dimensional hills, with Hh/Lh capped at 0.5.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Hills and escarpments."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.4.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.7.4."
+   }
+  },
+  {
+   "id": "load-wind-dynamic",
+   "group": "load-g-wind-method",
+   "title": "Dynamic Procedure",
+   "plain": "Follow the Static Procedure, but for the main structure take Ce and Cg from Sentences 4.1.7.8.(2) to (4). Cg accounts for background turbulence, resonance and the along-wind natural frequency. Damping ratio may be found rationally or taken as 0.01 for steel, 0.02 for concrete and 0.015 for composite structures.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Dynamic Procedure."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.8.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-wind-tunnel",
+   "group": "load-g-wind-method",
+   "title": "Wind Tunnel Procedure",
+   "plain": "Run tests to ASCE/SEI 49. Where a nearby building shelters the site, main structure loads must be at least 80% of those tested without it, using base shear if height to effective width is 1.0 or less, else base moment. Cladding loads must not fall below Static Procedure values with Cg = 2.5 and Cp = ±0.72 for taller buildings, or 80% of the Article 4.1.7.6. zone w and r values for low buildings.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Wind Tunnel Procedure."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.14.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-cp",
+   "group": "load-g-wind-coeff",
+   "title": "External pressure coefficients",
+   "plain": "Main structure: windward Cp from 0.6 (H/D under 0.25) to 0.8 (H/D 1.0 or more); leeward −0.3 to −0.5; side walls −0.7; roofs −1.0, or −0.5 beyond distance H from the upwind edge when H/D is under 1.0. Cladding: walls ±0.9, −1.2 near corners (−1.4 with ribs deeper than 1 m); roofs −1.0, −1.5 near edges, −2.3 at corners (−2.0 with parapets over 1 m). Balcony guards: ±0.9, ±1.2 near corners, with Cpi = 0. Parapets follow Sentences 4.1.7.5.(7) to (9).",
+   "when": [],
+   "require": [
+    {
+     "manual": "External pressure coefficients."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.5.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-low-bldg",
+   "group": "load-g-wind-coeff",
+   "title": "Low buildings",
+   "plain": "Buildings up to 20 m high and lower than their smaller plan dimension may use combined CgCp values. Main structure: Table 4.1.7.6., applying Load Cases A and B with each corner in turn as windward; foundations take 70% of the load. Walls and cladding: Figure 4.1.7.6.-B. Roofs by shape and slope: Figures 4.1.7.6.-C to 4.1.7.6.-H. Balcony guards and parapets follow Article 4.1.7.5.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Low buildings."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.6.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.7.6."
+   }
+  },
+  {
+   "id": "load-cpi",
+   "group": "load-g-wind-coeff",
+   "title": "Internal pressure",
+   "plain": "Internal pressure coefficient Cpi is −0.15 to 0.0 for small, evenly spread openings under 0.1% of surface area; −0.45 to +0.30 for uneven openings or significant openings closed in storms; and −0.70 to +0.70 for large openings likely to stay open in storms and for cladding on parapets.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Internal pressure."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.7.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.7.7."
+   }
+  },
+  {
+   "id": "load-wind-partial",
+   "group": "load-g-wind-special",
+   "title": "Partial wind loading and interior walls",
+   "plain": "Unless using Article 4.1.7.6. CgCp values, check full wind on each main axis separately; 75% offset by 15% of the width; 75% on both axes at once; and 56% on both axes with the 15% offset. Interior walls and partitions must resist pressure differences from wind, stack effect and mechanical pressurization.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Partial wind loading and interior walls."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.9.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.7.10."
+    ]
+   }
+  },
+  {
+   "id": "load-appendages",
+   "group": "load-g-wind-special",
+   "title": "Ornaments, equipment and appendages",
+   "plain": "Design connections and the building for wind on exterior ornaments, equipment and appendages, including the extra area from ice per CAN/CSA-S37. Several similar items may be designed on their combined area.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Ornaments, equipment and appendages."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.11.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-canopy",
+   "group": "load-g-wind-special",
+   "title": "Attached canopies",
+   "plain": "For canopies sloped 2% or less on walls of buildings up to 20 m high, compute surface and net pressures with Sentence 4.1.7.12.(2), using coefficients from Figure 4.1.7.12.-A and net coefficients from Figure 4.1.7.12.-B, which depend on canopy height ratio hc/H and area. Design for both upward and downward net loads.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Attached canopies."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.12.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "load-solar-wind",
+   "group": "load-g-wind-special",
+   "title": "Wind on roof-mounted solar panels",
+   "plain": "Use the worse of panel loads and bare-roof loads. Panels within 250 mm of the roof with gaps of at least 6 mm use Sentence 4.1.7.13.(2), with edge factor E of 1.5 within 1.5Lp of an exposed edge and pressure equalization factor γa (1.0 for chords over 2 m or near roof edges). Tilted panels on roofs of 7° or less, with chord up to 2 m, low edge up to 0.6 m, high edge up to 1.2 m and tilt up to 35°, use (CgCp)net from Sentence (7).",
+   "when": [],
+   "require": [
+    {
+     "manual": "Wind on roof-mounted solar panels."
+    }
+   ],
+   "source": {
+    "article": "4.1.7.13.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-general-sfrs",
+   "group": "quake-basics",
+   "title": "Load path and seismic force resisting system",
+   "plain": "Provide a clear seismic force resisting system (SFRS) and a load path that carries earthquake inertia forces to the ground; the SFRS must take 100% of the earthquake load. Framing outside the SFRS must stay elastic or keep carrying gravity load at the calculated earthquake drifts. Stiff walls or panels outside the SFRS must be separated so they do not interact, or made part of it. Model real mass and stiffness, including cracked sections and P-delta sway. Symbols are listed in Article 4.1.8.2.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Load path and seismic force resisting system."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.3.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.1.8.2."
+    ]
+   }
+  },
+  {
+   "id": "quake-simplified",
+   "group": "quake-basics",
+   "title": "Simplified method for low-hazard sites",
+   "plain": "Where IE·Fs·Sa(0.2,X450) is under 0.16 and IE·Fs·Sa(2.0,X450) under 0.03, a simplified method may be used, with site coefficient Fs of 1.0 (rock), 1.6 (stiff soil) or 2.8. Base shear uses the formula in Sentence 4.1.8.1.(7) with Rs = 1.5 (1.0 for a weak storey or unreinforced masonry). Apply ±10% accidental torsion; deflections times Rs/IE must meet the usual drift limits. With Rs = 1.5, raise diaphragm, tie-down and key connection forces by 33%. Unreinforced masonry is barred if IE > 1.0 or height is 30 m or more.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Simplified method for low-hazard sites."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.1.",
+    "sentences": [],
+    "division": "B"
+   },
+   "issues": [
+    "CA-408"
+   ]
+  },
+  {
+   "id": "quake-site-class",
+   "group": "quake-site-importance",
+   "title": "Site designation and design spectrum",
+   "plain": "Take peak ground acceleration (PGA), velocity (PGV) and spectral values Sa(T) from Subsection 1.1.3. (2% in 50 years). Base the site designation on measured shear wave velocity in the top 30 m (Vs30), or else on Site Class A to F from blow counts or shear strength. Class C is 360 to 760 m/s, D 180 to 360 m/s, E 140 to 180 m/s or more than 3 m of soft clay. Class F (140 m/s or less, liquefiable, peat) needs a site-specific study. Build the design spectrum S(T) from Table 4.1.8.4.-C.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Site designation and design spectrum."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.4.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.8.4.-B"
+   }
+  },
+  {
+   "id": "quake-importance-category",
+   "group": "quake-site-importance",
+   "title": "Importance factor and Seismic Category",
+   "plain": "Earthquake importance factor IE is 0.8 for Low, 1.0 for Normal, 1.3 for High and 1.5 for Post-disaster buildings. The Seismic Category comes from IE·S(0.2) and IE·S(1.0), taking the more severe: SC1 below 0.2 and 0.1, SC2 up to 0.35 and 0.2, SC3 up to 0.75 and 0.3, SC4 above those. Post-disaster buildings in SC2 to SC4, and High Importance buildings in SC3 or SC4, need extra elastic and 0.005hs drift checks at more frequent shaking under Article 4.1.8.23.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Importance factor and Seismic Category."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.5.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.8.5.-B"
+   }
+  },
+  {
+   "id": "quake-slope-stability",
+   "group": "quake-site-importance",
+   "title": "Slope stability",
+   "plain": "Check whether slopes on or near the site could slide or displace in an earthquake, using site-specific soil properties and the site's ground motions. Design the building and foundations for the outcome.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Slope stability."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.17.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-irregularity",
+   "group": "quake-sfrs",
+   "title": "Structural irregularities",
+   "plain": "A structure is irregular if it has any of the 10 types in Table 4.1.8.6.: soft storey (stiffness under 70% of a neighbour, or drift ratio over 130%), mass over 150% of an adjacent storey, plan size change over 130%, in-plane or out-of-plane offsets, weak storey, torsional sensitivity (B over 1.7), non-orthogonal system, gravity-induced lateral demand, or columns sloped more than 2°. Otherwise it is regular. In SC3 and SC4, irregular structures must meet the provisions the Table points to. Ignore one-storey penthouses under 10% of the level below.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Structural irregularities."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.6.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.8.6."
+   }
+  },
+  {
+   "id": "quake-rd-ro",
+   "group": "quake-sfrs",
+   "title": "Force reduction factors Rd and Ro",
+   "plain": "Take the ductility factor Rd, overstrength factor Ro and height limits for each seismic force resisting system (SFRS) from Table 4.1.8.9.; for example, steel ductile moment frames 5.0 and 1.5, concrete ductile shear walls 3.5 and 1.6, wood nailed shear walls 3.0 and 1.7. Where systems combine in one direction and storey, use the lowest RdRo. A storey may not use a higher RdRo than any storey above, except small rooftop structures. A tested system shown equivalent may use that system's values.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Force reduction factors Rd and Ro."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.9.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.8.9."
+   }
+  },
+  {
+   "id": "quake-system-restrictions",
+   "group": "quake-sfrs",
+   "title": "Extra restrictions by importance and system",
+   "plain": "Weak storeys are allowed only in SC1, with forces times RdRo. Post-disaster buildings in SC3 or SC4 may not have irregularity types 1, 3, 4, 5, 7, 9 or 10, never type 6, and need Rd of at least 2.0; High Importance buildings have similar limits in SC4 and need Rd 1.5 (2.0 in SC4). Non-wood shear walls must run to the foundation where Ta is 1.0 s or more and IE·S(1.0) exceeds 0.25. Sentences (5) to (10) add limits for tall wood buildings, gravity-induced demand and sloped columns.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Extra restrictions by importance and system."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.10.",
+    "sentences": [],
+    "division": "B"
+   },
+   "issues": [
+    "CA-407"
+   ]
+  },
+  {
+   "id": "quake-method-choice",
+   "group": "quake-methods",
+   "title": "Choosing static or dynamic analysis",
+   "plain": "Use dynamic analysis by default. The simpler equivalent static force method is allowed for SC1 or SC2, for regular structures under 60 m tall with period Ta under 2 s, or for structures with only irregularity types 2, 3, 4, 5, 6 or 8 that are under 20 m tall with Ta under 0.5 s, in both directions.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Choosing static or dynamic analysis."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.7.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-load-direction",
+   "group": "quake-methods",
+   "title": "Direction of earthquake loading",
+   "plain": "Earthquake forces can come from any horizontal direction. If the system lies on two perpendicular axes, analyse each principal axis separately. If not, SC1 and SC2 may use any two perpendicular axes; SC3 and SC4 must apply 100% in one direction plus 30% in the perpendicular one and design for the worse case.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Direction of earthquake loading."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.8.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-static-force",
+   "group": "quake-methods",
+   "title": "Equivalent static force procedure",
+   "plain": "Calculate base shear V with the formula and limits in Sentence 4.1.8.11.(2), using S(Ta), higher mode factor Mv from Table 4.1.8.11., IE, W and RdRo. Empirical periods: 0.085(hn)^3/4 for steel moment frames, 0.075(hn)^3/4 for concrete, 0.1N for others, 0.025hn for braced frames, 0.05(hn)^3/4 for walls; computed periods are capped at 1.5 or 2 times these. Put Ft = 0.07TaV (max 0.25V, zero if Ta is 0.7 s or less) at the top and spread the rest by height. Add ±10% accidental torsion and check torsional sensitivity.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Equivalent static force procedure."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.11.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.8.11."
+   }
+  },
+  {
+   "id": "quake-dynamic",
+   "group": "quake-methods",
+   "title": "Dynamic analysis procedure",
+   "plain": "Use modal response spectrum or linear time history analysis with the design spectrum S(T), or a special non-linear study. Include accidental torsion of ±0.10Dnx, or shift masses ±0.05Dnx in a 3D model when B is under 1.7. Multiply elastic base shear by IE and divide by RdRo to get Vd. Vd must be at least 80% of the static V, or 100% for irregular structures needing dynamic analysis and for some tall wood buildings. Scale all results by the same ratio.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Dynamic analysis procedure."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.12.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-drift-limits",
+   "group": "quake-drift-detail",
+   "title": "Deflections and drift limits",
+   "plain": "Multiply elastic deflections, including torsion, by RdRo/IE to get expected deflections, with any increases for gravity-induced demand and foundation movement. Largest interstorey drift: 0.01hs for post-disaster, 0.02hs for High Importance and 0.025hs for all other buildings. Use these deflections for sway (P-delta) effects. Isolated and damped structures follow Articles 4.1.8.20. and 4.1.8.22.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Deflections and drift limits."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.13.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-separation",
+   "group": "quake-drift-detail",
+   "title": "Separation from adjacent buildings",
+   "plain": "Separate adjacent structures by at least the square root of the sum of the squares of their expected deflections, or connect them. A connection must account for both buildings' mass, stiffness, strength and movement. Rigidly connected buildings use the lowest RdRo among them; flexible or energy-dissipating links need a special study.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Separation from adjacent buildings."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.14.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-capacity-design",
+   "group": "quake-drift-detail",
+   "title": "Diaphragms, transfers and capacity design",
+   "plain": "Diaphragms, collectors, chords, struts and connections must not yield: design them for the SFRS (seismic force resisting system) capacity forces or at least V/N per level, allowing for openings. Ductile wood diaphragms and low steel deck roofs may yield under set minimum forces. In SC3 and SC4, members holding up discontinued walls, columns or braces carry the capacity of what they support. Elements below an RdRo change and columns with two-way yielding need capacity design; these forces need not exceed elastic (RdRo = 1.0) forces.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Diaphragms, transfers and capacity design."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.15.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-foundations",
+   "group": "quake-foundation-parts",
+   "title": "Foundations and liquefaction",
+   "plain": "Foundations normally need shear and overturning resistance above the SFRS (seismic force resisting system) capacity, but this need not exceed elastic forces using 1.5 times bearing strength and 1.3 times other resistances. Rocking foundations may resist 75% of overturning capacity if not restrained. In SC3 and SC4, tie piles and caps in two directions, embed piles 100 mm, anchor them for 0.15 times factored compression, and design basement walls for seismic soil pressure. Ties carry 0.1·IE·S(0.2) times the largest column load. Check liquefaction and ground displacement.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Foundations and liquefaction."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.16.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-nonstructural",
+   "group": "quake-foundation-parts",
+   "title": "Non-structural components and equipment",
+   "plain": "Design walls, parapets, ceilings, equipment, pipes, tanks, racks and similar parts in Table 4.1.8.18., and their connections, for force Vp from the formula in Sentence 4.1.8.18.(1) and for building drift. Use Sp = CpArAx/Rp, kept between 0.7 and 4.0, with Ax = 1 + 2hx/hn. For example, cantilever parapets use Cp 1.00, Ar 2.50, Rp 2.50. Treat equipment as flexible unless its period is 0.06 s or less. In SC1 and SC2, ordinary buildings may skip categories 6 to 22.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Non-structural components and equipment."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.18.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.1.8.18."
+   }
+  },
+  {
+   "id": "quake-isolation-analysis",
+   "group": "quake-iso-damp",
+   "title": "Seismic isolation: analysis",
+   "plain": "A seismically isolated building, with isolator units that make the structure much more flexible sideways, needs a three-dimensional non-linear dynamic analysis. Inherent damping is capped at 2.5% of critical unless justified. Model each isolator's real behaviour and property changes over its life; keep other parts elastic. Ground motions must match the design spectrum, or a site-specific spectrum where Vs30 is 360 m/s or less, scaled over 0.2 to 1.5 times the isolated period.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Seismic isolation: analysis."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.19.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-isolation-design",
+   "group": "quake-iso-damp",
+   "title": "Seismic isolation: design",
+   "plain": "The isolated period must exceed three times the fixed-base period above. The system must self-centre: force at total design displacement (TDD) at least 0.025Wb above that at half the TDD. Use mean plus IE standard deviations, or √IE times the mean, of the analyses. Test two full-size units of each type and sample installed units. Design framing elastically (RdRo = 1.0) with Rd 1.5 detailing, or Rd 2.0 for post-disaster. Height limits do not apply. Limit wind drift across the isolation level.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Seismic isolation: design."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.20.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-damping-analysis",
+   "group": "quake-iso-damp",
+   "title": "Supplemental damping: analysis",
+   "plain": "Buildings with supplemental energy dissipation devices (dampers added to the lateral system) need a three-dimensional non-linear dynamic analysis. Model ductile SFRS (seismic force resisting system) behaviour explicitly when Rd exceeds 1.0, cap inherent damping at 2.5%, and model each device's non-linear response and ageing. Ground motions must match the design spectrum, scaled over 0.2 to 1.5 times the fundamental period. Dampers across an isolation interface follow the isolation rules.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Supplemental damping: analysis."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.21.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "quake-damping-design",
+   "group": "quake-iso-damp",
+   "title": "Supplemental damping: design",
+   "plain": "Use mean plus IE standard deviations, or √IE times the mean, of the analyses, and meet the normal drift limits. Test two full-size dampers of each type and sample installed devices. Device parts other than the dissipating element stay elastic. Design framing for RdRo = 1.0, detailed for Rd 1.5 or the chosen Rd. Account for fatigue, wind cycling, corrosion, temperature and wear. Provide access to inspect and replace every device.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Supplemental damping: design."
+    }
+   ],
+   "source": {
+    "article": "4.1.8.22.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-scope-applies",
+   "group": "found-g-scope",
+   "title": "Scope of the foundation rules",
+   "plain": "Section 4.2 covers all excavations and foundation systems for buildings designed under Part 4. Foundation and excavation drawings must meet the drawing requirements of Section 2.2 of Division C.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Scope of the foundation rules."
+    }
+   ],
+   "source": {
+    "article": "4.2.1.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.2.2."
+    ]
+   }
+  },
+  {
+   "id": "found-objectives",
+   "group": "found-g-scope",
+   "title": "Objectives behind Part 4",
+   "plain": "For compliance through acceptable solutions, Table 4.5.1.1 lists the objectives and functional statements each Part 4 provision serves, such as structural safety (OS2) and protection of property (OP2).",
+   "when": [],
+   "require": [
+    {
+     "manual": "Objectives behind Part 4."
+    }
+   ],
+   "source": {
+    "article": "4.5.1.1.",
+    "sentences": [],
+    "division": "B",
+    "table": "4.5.1.1."
+   }
+  },
+  {
+   "id": "found-field-review",
+   "group": "found-g-review",
+   "title": "Field review during construction",
+   "plain": "The designer or another qualified person must review the work on site to confirm the ground matches the design and the work follows it. Review must be continuous for every deep foundation unit (with records kept for each), for installing and removing retaining structures and their backfill, and for engineered fill that supports foundations. Shallow foundations, excavation and dewatering are reviewed as needed unless the authority having jurisdiction directs otherwise.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Field review during construction."
+    }
+   ],
+   "source": {
+    "article": "4.2.2.3.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-altered-ground",
+   "group": "found-g-review",
+   "title": "Ground differs from the design",
+   "plain": "If the soil, rock or groundwater found during construction differs from what the design and drawings assumed, or weather or other conditions change its properties, the designer must reassess the design.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Ground differs from the design."
+    }
+   ],
+   "source": {
+    "article": "4.2.2.4.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-investigation",
+   "group": "found-g-invest",
+   "title": "Subsurface investigation required",
+   "plain": "A professional engineer with experience in such work must plan and direct a subsurface investigation, including groundwater, suited to the building, its use and the site. It must reach as deep and wide as the building or excavation significantly changes stresses in the ground, or further if needed for design and construction.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Subsurface investigation required."
+    }
+   ],
+   "source": {
+    "article": "4.2.2.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.4.2."
+    ]
+   }
+  },
+  {
+   "id": "found-classify",
+   "group": "found-g-invest",
+   "title": "Classifying soil and rock",
+   "plain": "Describe and classify soil, rock and groundwater, with their engineering and physical properties, using a widely accepted classification system.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Classifying soil and rock."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.3.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-frost-depth",
+   "group": "found-g-special",
+   "title": "Frost and depth of footings",
+   "plain": "Put the bearing surface below the depth of potential damage, including frost, and design against adfreezing and frost jacking. A shallower bearing surface is allowed only if the foundation is designed against frost action or sits on material that is not frost-susceptible.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Frost and depth of footings."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.4.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-slope-loads",
+   "group": "found-g-special",
+   "title": "Slopes, eccentric, inclined and dynamic loads",
+   "plain": "Design for foundations on, in or near sloping ground. Investigate and design for eccentric or inclined loads on foundation units. Where loads are dynamic, assess them with a special investigation and design for them.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Slopes, eccentric, inclined and dynamic loads."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.5.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.4.6.",
+     "4.2.4.7."
+    ]
+   }
+  },
+  {
+   "id": "found-water",
+   "group": "found-g-special",
+   "title": "Uplift and groundwater changes",
+   "plain": "Design for hydrostatic uplift on any foundation or part of the building. If construction will raise or lower the groundwater level, temporarily or permanently, investigate and design for the effect on neighbouring buildings.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Uplift and groundwater changes."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.8.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.4.9."
+    ]
+   }
+  },
+  {
+   "id": "found-permafrost",
+   "group": "found-g-special",
+   "title": "Permafrost",
+   "plain": "Where permafrost is found or known, base the foundation design on an analysis by a person specially qualified in permafrost.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Permafrost."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.10.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-problem-soils",
+   "group": "found-g-special",
+   "title": "Swelling soils and unstable rock",
+   "plain": "Investigate and design for soils that swell or shrink enough with moisture changes to damage the structure, and for rock that expands or breaks down with exposure or stress release.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Swelling soils and unstable rock."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.11.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.4.12."
+    ]
+   }
+  },
+  {
+   "id": "found-fill",
+   "group": "found-g-special",
+   "title": "Building on fill",
+   "plain": "A building may rest on fill only if the subsurface investigation shows the fill can safely carry it (as placed or after improvement), the building and its services will not move harmfully, and explosive gases are absent or controlled.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Building on fill."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.13.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-design-basis",
+   "group": "found-g-basis",
+   "title": "How foundations are designed",
+   "plain": "Base the design of foundations, excavations and retaining structures on the subsurface investigation plus one of: geotechnical engineering by a specially qualified professional engineer; proven local practice with similar ground and similar foundations; or in situ load tests of piles, anchors or footings by a competent person. Foundations must resist all Section 4.1 loads by limit states design (Subsection 4.1.3).",
+   "when": [],
+   "require": [
+    {
+     "manual": "How foundations are designed."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-sls",
+   "group": "found-g-basis",
+   "title": "Limit states, settlement and coordination",
+   "plain": "Under Article 4.2.4.1, a qualified, experienced professional engineer sets the geotechnical load components and factored resistances at ultimate limit states (ULS) and the service loads and reactions at serviceability limit states (SLS). The foundation must keep total and differential settlement, heave, lateral movement, tilt and rotation within what the building can tolerate. The designer and the geotechnical engineer must coordinate as the project requires. Otherwise, structural design follows the rest of this Code.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Limit states, settlement and coordination."
+    }
+   ],
+   "source": {
+    "article": "4.2.4.14.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-wood",
+   "group": "found-g-mat",
+   "title": "Wood in foundations",
+   "plain": "Wood in foundations or retaining soil or rock must meet Subsection 4.3.1. Where exposed to soil, rock or air above the lowest expected groundwater level, it must be preservative-treated to CAN/CSA-O80 Series (O80.1, O80.2 or O80.3) and handled per Clause 4 of CAN/CSA-O80.0.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Wood in foundations."
+    }
+   ],
+   "source": {
+    "article": "4.2.3.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.3.2."
+    ]
+   }
+  },
+  {
+   "id": "found-masonry",
+   "group": "found-g-mat",
+   "title": "Masonry in foundations",
+   "plain": "Plain or reinforced masonry in foundations or retaining soil or rock must meet Subsection 4.3.2 and be protected wherever conditions could cause it to deteriorate.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Masonry in foundations."
+    }
+   ],
+   "source": {
+    "article": "4.2.3.3.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.3.4."
+    ]
+   }
+  },
+  {
+   "id": "found-concrete",
+   "group": "found-g-mat",
+   "title": "Concrete in foundations",
+   "plain": "Plain, reinforced or prestressed concrete in foundations or retaining soil or rock must meet Subsection 4.3.3. Where it may face chemical attack, protect it as required by CSA A23.1.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Concrete in foundations."
+    }
+   ],
+   "source": {
+    "article": "4.2.3.5.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.3.6."
+    ]
+   }
+  },
+  {
+   "id": "found-steel",
+   "group": "found-g-mat",
+   "title": "Steel, steel piles and tendons",
+   "plain": "Steel in foundations must meet Subsection 4.3.3 or 4.3.4. Permanent load-bearing steel piles must meet ASTM A252, A283/A283M, A1008/A1008M, A1011/A1011M or CSA G40.21. High-strength steel tendons in permanent foundation anchors or temporary excavation support must meet CSA A23.1. Protect exposed steel where conditions are corrosive.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Steel, steel piles and tendons."
+    }
+   ],
+   "source": {
+    "article": "4.2.3.7.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.3.8.",
+     "4.2.3.9.",
+     "4.2.3.10."
+    ]
+   }
+  },
+  {
+   "id": "found-exc-design",
+   "group": "found-g-exc",
+   "title": "Excavation design and support",
+   "plain": "Design excavations and their side supports per Subsection 4.2.4. Support the sides with a retaining structure, unless a design shows they can safely stand unsupported.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Excavation design and support."
+    }
+   ],
+   "source": {
+    "article": "4.2.5.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.5.3.",
+     "4.2.5.4."
+    ]
+   }
+  },
+  {
+   "id": "found-exc-construct",
+   "group": "found-g-exc",
+   "title": "Protecting neighbours during excavation",
+   "plain": "Excavate so that no stage causes movement that damages adjacent buildings, and follow Part 8. Do not stockpile material or place or run equipment where it could endanger the excavation or its supports.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Protecting neighbours during excavation."
+    }
+   ],
+   "source": {
+    "article": "4.2.5.2.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-exc-water",
+   "group": "found-g-exc",
+   "title": "Water and loss of ground",
+   "plain": "Keep surface water and all groundwater, including perched and especially artesian water, under control throughout excavation and construction. Prevent loss of ground from water or any other cause.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Water and loss of ground."
+    }
+   ],
+   "source": {
+    "article": "4.2.5.5.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.5.6."
+    ]
+   }
+  },
+  {
+   "id": "found-exc-maintain",
+   "group": "found-g-exc",
+   "title": "Maintaining excavation sides",
+   "plain": "Keep every side of an excavation, supported or not, maintained and protected from damage by construction work, frost, rain and wind.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Maintaining excavation sides."
+    }
+   ],
+   "source": {
+    "article": "4.2.5.7.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-backfill",
+   "group": "found-g-exc",
+   "title": "Backfill and fill",
+   "plain": "Place backfill so it laterally supports the adjacent soil and prevents harmful movement. Backfill or fill under footings, foundations or slabs on grade must not change volume harmfully with moisture or temperature.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Backfill and fill."
+    }
+   ],
+   "source": {
+    "article": "4.2.5.8.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-shallow-design",
+   "group": "found-g-shallow",
+   "title": "Shallow foundation design and bearing",
+   "plain": "Design shallow foundations per Subsection 4.2.4. Clean loose and unsound material from the bearing surface; the soil or rock must carry the design load allowing for temperature, precipitation, construction activity and other causes of change.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Shallow foundation design and bearing."
+    }
+   ],
+   "source": {
+    "article": "4.2.6.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.6.2."
+    ]
+   }
+  },
+  {
+   "id": "found-shallow-errors",
+   "group": "found-g-shallow",
+   "title": "Misplaced or damaged footings",
+   "plain": "If a shallow foundation unit is placed or located differently from the drawings, or is damaged, either fix it or have the designer recalculate it for the actual condition and act as Article 2.2.4.7 of Division C requires.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Misplaced or damaged footings."
+    }
+   ],
+   "source": {
+    "article": "4.2.6.3.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.6.4."
+    ]
+   }
+  },
+  {
+   "id": "found-deep-design",
+   "group": "found-g-deep",
+   "title": "Deep foundation design",
+   "plain": "Deep foundations carry loads by end bearing on a competent layer well below the structure, by side adhesion or friction, or both. Design per Subsection 4.2.4 considering installation method, inspection level, spacing and group effects, and Section 4.1 and Subsections 4.3.1, 4.3.3 and 4.3.4. Any load testing is planned and interpreted by a specially qualified professional engineer.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Deep foundation design."
+    }
+   ],
+   "source": {
+    "article": "4.2.7.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.7.2."
+    ]
+   }
+  },
+  {
+   "id": "found-deep-tolerance",
+   "group": "found-g-deep",
+   "title": "Misplaced or damaged piles",
+   "plain": "Set allowed deviations in alignment and top location of deep foundation units by design analysis and show them on the drawings. Any unit outside these limits, damaged, or not built to the design must be reassessed by the designer, corrected as needed, and handled per Article 2.2.4.7 of Division C.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Misplaced or damaged piles."
+    }
+   ],
+   "source": {
+    "article": "4.2.7.3.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.7.4.",
+     "4.2.7.6."
+    ]
+   }
+  },
+  {
+   "id": "found-deep-install",
+   "group": "found-g-deep",
+   "title": "Pile structure and installation",
+   "plain": "Design the part of a deep foundation unit always in contact with soil or rock as a laterally supported compression member, and any other part as laterally unsupported; prefabricated units must withstand driving, handling and testing. Install units without weakening them or the ground beyond design limits, or harming earlier units or neighbouring buildings.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Pile structure and installation."
+    }
+   ],
+   "source": {
+    "article": "4.2.7.5.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-special-existing",
+   "group": "found-g-deep",
+   "title": "Special systems and existing foundations",
+   "plain": "Special foundation systems must meet Subsection 4.2.4, Sentence 4.1.1.5.(2) and Article 1.2.1.1 of Division A. Existing foundations may support new or altered buildings if they meet all of Section 4.2.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Special systems and existing foundations."
+    }
+   ],
+   "source": {
+    "article": "4.2.8.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.2.8.2."
+    ]
+   }
+  },
+  {
+   "id": "found-std-wood",
+   "group": "found-g-std",
+   "title": "Wood design",
+   "plain": "Design wood buildings and members to CSA O86. Glued-laminated members must come from plants qualified under CSA O177. Where termites are known, apply Articles 9.3.2.9, 9.12.1.1 and 9.15.5.1.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Wood design."
+    }
+   ],
+   "source": {
+    "article": "4.3.1.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.3.1.2.",
+     "4.3.1.3."
+    ]
+   }
+  },
+  {
+   "id": "found-std-masonry-concrete",
+   "group": "found-g-std",
+   "title": "Masonry and concrete design",
+   "plain": "Design plain and reinforced masonry to CSA S304. Design plain, reinforced and prestressed concrete to CSA A23.3.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Masonry and concrete design."
+    }
+   ],
+   "source": {
+    "article": "4.3.2.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.3.3.1."
+    ]
+   }
+  },
+  {
+   "id": "found-std-steel",
+   "group": "found-g-std",
+   "title": "Steel design",
+   "plain": "Design structural steel to CSA S16 and cold-formed steel to CSA S136 (with its Canadian Appendix B provisions). Steel building systems must come from manufacturers certified under CSA A660.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Steel design."
+    }
+   ],
+   "source": {
+    "article": "4.3.4.1.",
+    "sentences": [],
+    "division": "B",
+    "also": [
+     "4.3.4.2.",
+     "4.3.4.3."
+    ]
+   }
+  },
+  {
+   "id": "found-std-aluminum",
+   "group": "found-g-std",
+   "title": "Aluminum design",
+   "plain": "Design aluminum buildings and members to CSA S157/S157.1, using Section 4.1 loads and limit states design per Subsection 4.1.3.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Aluminum design."
+    }
+   ],
+   "source": {
+    "article": "4.3.5.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-std-glass",
+   "group": "found-g-std",
+   "title": "Glass design",
+   "plain": "Design glass to CAN/CGSB-12.20-M with a wind load adjustment factor of at least 0.75, or to ASTM E1300 with a factor of at least 1.0.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Glass design."
+    }
+   ],
+   "source": {
+    "article": "4.3.6.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-membrane",
+   "group": "found-g-specstr",
+   "title": "Membrane structures",
+   "plain": "Design air-, cable- and frame-supported membrane structures to CSA S367, using Section 4.1 loads and limit states design per Subsection 4.1.3.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Membrane structures."
+    }
+   ],
+   "source": {
+    "article": "4.4.1.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-garages",
+   "group": "found-g-specstr",
+   "title": "Parking and repair garages",
+   "plain": "Design storage and repair garages, including ramps and pedestrian areas, to the performance requirements of CSA S413.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Parking and repair garages."
+    }
+   ],
+   "source": {
+    "article": "4.4.2.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  },
+  {
+   "id": "found-racks",
+   "group": "found-g-specstr",
+   "title": "Storage racks",
+   "plain": "Design storage racks and their anchorage for the loads in Part 4.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Storage racks."
+    }
+   ],
+   "source": {
+    "article": "4.4.3.1.",
+    "sentences": [],
+    "division": "B"
+   }
+  }
+ ],
+ "story": [
+  {
+   "id": "load-start",
+   "n": 1,
+   "title": "Scope, design basis and load types",
+   "q": "What must the structure be designed for?",
+   "text": "Part 4 structures must safely carry every load they can reasonably meet. Start by listing the load types and setting the building's importance category.",
+   "groups": [
+    "load-g-basis"
+   ]
+  },
+  {
+   "id": "load-check",
+   "n": 2,
+   "title": "Limit states and load combinations",
+   "q": "How do I combine loads and check strength and serviceability?",
+   "text": "Factored load combinations check strength and stability; unfactored service loads check deflection and vibration.",
+   "groups": [
+    "load-g-uls",
+    "load-g-sls"
+   ]
+  },
+  {
+   "id": "load-gravity",
+   "n": 3,
+   "title": "Dead and live loads",
+   "q": "How much gravity load must floors, roofs, guards and walls carry?",
+   "text": "Dead load is the weight of the building itself. Live load comes from use and occupancy and is set mostly by tables.",
+   "groups": [
+    "load-g-dead-live",
+    "load-g-special",
+    "load-g-guards"
+   ]
+  },
+  {
+   "id": "load-snow",
+   "n": 4,
+   "title": "Snow, ice and rain loads",
+   "q": "What snow and rain load must the roof carry?",
+   "text": "Roof snow starts from the ground snow load and is adjusted for roof size, exposure, slope and drifting. Rain ponding is checked as an alternative.",
+   "groups": [
+    "load-g-snow-basic",
+    "load-g-drift"
+   ]
+  },
+  {
+   "id": "load-wind",
+   "n": 5,
+   "title": "Wind loads",
+   "q": "What wind pressure must the building and its cladding resist?",
+   "text": "Choose a wind procedure from how sensitive the building is to wind, then build up pressures from site, height, gust and shape factors.",
+   "groups": [
+    "load-g-wind-method",
+    "load-g-wind-coeff",
+    "load-g-wind-special"
+   ]
+  },
+  {
+   "id": "quake-scope",
+   "n": 6,
+   "title": "What the earthquake rules require",
+   "q": "Which earthquake rules apply, and what must every building have?",
+   "text": "Every building needs a defined system that carries earthquake forces to the ground. Low-hazard sites may use a short simplified method instead of the full procedure.",
+   "groups": [
+    "quake-basics"
+   ]
+  },
+  {
+   "id": "quake-hazard",
+   "n": 7,
+   "title": "Site shaking and building importance",
+   "q": "How hard will the ground shake here, and how much does this building matter?",
+   "text": "Start by classifying the ground and looking up the site's shaking values. Combine them with the building's importance to get its Seismic Category, which drives most later choices.",
+   "groups": [
+    "quake-site-importance"
+   ]
+  },
+  {
+   "id": "quake-system",
+   "n": 8,
+   "title": "Choosing and laying out the lateral system",
+   "q": "Which structural system may I use, and is its layout allowed?",
+   "text": "Pick a seismic force resisting system and its force reduction factors, then check the layout for irregularities. Some systems and irregularities are limited by height, category or importance.",
+   "groups": [
+    "quake-sfrs"
+   ]
+  },
+  {
+   "id": "quake-analysis",
+   "n": 9,
+   "title": "Calculating earthquake forces",
+   "q": "How do I calculate the earthquake forces on the structure?",
+   "text": "Choose the analysis method allowed for the building, load it in the right directions, and calculate base shear and its spread over the height.",
+   "groups": [
+    "quake-methods"
+   ]
+  },
+  {
+   "id": "quake-check",
+   "n": 10,
+   "title": "Checking drift and detailing for capacity",
+   "q": "Does the structure deflect too much, and are critical parts strong enough?",
+   "text": "Turn analysis deflections into realistic drifts and check the limits. Then size diaphragms, transfer elements and adjacent-building gaps for the real strength of the system.",
+   "groups": [
+    "quake-drift-detail"
+   ]
+  },
+  {
+   "id": "quake-ground-parts",
+   "n": 11,
+   "title": "Foundations, site hazards and attached parts",
+   "q": "What must the foundation, ground and non-structural parts withstand?",
+   "text": "Foundations must pass earthquake forces to the ground safely, ground hazards must be checked, and attached parts and equipment need their own anchorage design.",
+   "groups": [
+    "quake-foundation-parts"
+   ]
+  },
+  {
+   "id": "quake-special",
+   "n": 12,
+   "title": "Base isolation and added damping",
+   "q": "What extra rules apply if I use base isolators or dampers?",
+   "text": "Isolated buildings and buildings with supplemental energy dissipation devices must be designed by non-linear time history analysis, with tested devices and elastic framing.",
+   "groups": [
+    "quake-iso-damp"
+   ]
+  },
+  {
+   "id": "found-scope",
+   "n": 13,
+   "title": "What applies and who is responsible",
+   "q": "When do the foundation rules apply, and who must design and check the work?",
+   "text": "These rules cover every excavation and foundation designed under Part 4. A professional engineer leads the ground work and stays involved through construction.",
+   "groups": [
+    "found-g-scope",
+    "found-g-review"
+   ]
+  },
+  {
+   "id": "found-ground",
+   "n": 14,
+   "title": "Investigating the ground",
+   "q": "What must be known about the soil, rock and water before design?",
+   "text": "Design starts with a subsurface investigation. Problem ground such as frost, slopes, permafrost, swelling clay or fill must be found and designed for.",
+   "groups": [
+    "found-g-invest",
+    "found-g-special"
+   ]
+  },
+  {
+   "id": "found-basis",
+   "n": 15,
+   "title": "Foundation design basis and materials",
+   "q": "What must the foundation resist, and what can it be made of?",
+   "text": "Foundations are designed by limit states for all Part 4 loads, using the material standards for wood, masonry, concrete and steel with protection against decay and corrosion.",
+   "groups": [
+    "found-g-basis",
+    "found-g-mat"
+   ]
+  },
+  {
+   "id": "found-excavation",
+   "n": 16,
+   "title": "Excavations",
+   "q": "How must excavations be designed, supported and backfilled?",
+   "text": "Excavations must not damage neighbours or collapse. Water, loss of ground and backfill all need control.",
+   "groups": [
+    "found-g-exc"
+   ]
+  },
+  {
+   "id": "found-units",
+   "n": 17,
+   "title": "Shallow, deep and special foundations",
+   "q": "How are footings, piles and other foundation units designed and installed?",
+   "text": "Shallow and deep foundations each have their own design and installation rules. Special systems and reused foundations must meet the same Section.",
+   "groups": [
+    "found-g-shallow",
+    "found-g-deep"
+   ]
+  },
+  {
+   "id": "found-structure",
+   "n": 18,
+   "title": "Design standards for materials and special structures",
+   "q": "Which design standard governs each structural material and special structure?",
+   "text": "Each structural material is designed to its CSA or other named standard. Membrane structures, parking garages and storage racks have their own design bases.",
+   "groups": [
+    "found-g-std",
+    "found-g-specstr"
+   ]
+  }
+ ],
+ "coverage": {
+  "code": "NBC 2020 Division B Part 4 (structural design)",
+  "note": "Article counts from the NBC 2020 PDF, by Section; rewritten = Articles with at least one Clear Code rule.",
+  "articles": 146,
+  "rewritten": 146,
+  "sections": [
+   {
+    "section": "4.1",
+    "title": "Structural Loads and Procedures",
+    "articles": 83,
+    "rewritten": 83
+   },
+   {
+    "section": "4.2",
+    "title": "Foundations",
+    "articles": 49,
+    "rewritten": 49
+   },
+   {
+    "section": "4.3",
+    "title": "Design Requirements for Structural",
+    "articles": 10,
+    "rewritten": 10
+   },
+   {
+    "section": "4.4",
+    "title": "Design Requirements for Special",
+    "articles": 3,
+    "rewritten": 3
+   },
+   {
+    "section": "4.5",
+    "title": "Objectives and Functional Statements",
+    "articles": 1,
+    "rewritten": 1
+   }
+  ]
+ },
+ "stats": {
+  "articles": 146,
+  "original_words": 37968,
+  "clear_words": 5824,
+  "note": "Original counts include article titles, sentence and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
+ }
+}
