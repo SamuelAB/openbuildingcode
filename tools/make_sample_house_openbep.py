@@ -176,9 +176,11 @@ partitions = [
     ('G', EXT, 3200 - INT, LX - 2 * EXT, INT), ('G', 6000, 5200 + INT, INT, LY - 5200 - INT - EXT), ('G', 6500, EXT, INT, 3200 - INT - EXT),
     ('U', EXT, 3200 - INT, LX - 2 * EXT, INT), ('U', EXT, 5200, LX - 2 * EXT, INT), ('U', 5000, 5200 + INT, INT, LY - 5200 - INT - EXT),
     ('U', 4000, EXT, INT, 3200 - INT - EXT), ('U', 6500, EXT, INT, 3200 - INT - EXT),
+    ('G', EXT, 5200, 4200 - EXT, INT),   # wall behind the main stair, between the stair and the living room
 ]
+part = {}
 for i, (key, x, y, dx, dy) in enumerate(partitions):
-    wall('Partition %d' % (i + 1), key, x, y, dx, dy, False)
+    part[i] = (wall('Partition %d' % (i + 1), key, x, y, dx, dy, False), x, y)
 
 # ---------- rooms ----------
 # (storey, number, name, x, y, dx, dy): inside faces of walls
@@ -200,6 +202,11 @@ rooms = [
     ('U', '205', 'Bathroom', 4000 + INT, I0, 6500 - 4000 - INT, 3200 - INT - EXT),
     ('U', '206', 'Bedroom 4', 6500 + INT, I0, LX - EXT - 6500 - INT, 3200 - INT - EXT),
 ]
+ROOM_USE = {'Recreation room': 'LIVING', 'Basement hall': 'CIRCULATION', 'Mechanical room': 'MECHANICAL', 'Storage': 'STORAGE',
+            'Living room': 'LIVING', 'Kitchen': 'KITCHEN', 'Entry hall': 'CIRCULATION', 'Dining room': 'DINING', 'Mudroom': 'CIRCULATION',
+            'Bedroom 1': 'BEDROOM', 'Bedroom 2': 'BEDROOM', 'Upper hall': 'CIRCULATION', 'Bedroom 3': 'BEDROOM', 'Bathroom': 'BATHROOM',
+            'Bedroom 4': 'BEDROOM'}
+OCCUPANTS = {'Bedroom 1': 2, 'Bedroom 2': 1, 'Bedroom 3': 1, 'Bedroom 4': 1}   # five people at night
 space, geom = {}, {}
 for key, num, name, x, y, dx, dy in rooms:
     sp = entity('IfcSpace', num)
@@ -211,14 +218,18 @@ for key, num, name, x, y, dx, dy in rooms:
     area = round(dx * dy / 1e6, 2)
     qto(sp, 'Qto_SpaceBaseQuantities', {'Height': float(h), 'NetFloorArea': area, 'NetVolume': round(area * h / 1000, 2)})
     props(sp, 'Pset_SpaceCommon', {'IsExternal': False, 'Reference': num})
+    use = ROOM_USE[name]
     props(sp, 'OpenBEP', {'Name': name, 'Number': num, 'Area': area, 'Unbounded Height': float(h),
-                          'Department': {'B': 'Basement', 'G': 'Living', 'U': 'Sleeping'}[key], 'OB_MajorOccupancy': 'C', 'OB_Sprinklered': False})
+                          'Department': {'B': 'Basement', 'G': 'Living', 'U': 'Sleeping'}[key], 'OB_MajorOccupancy': 'C', 'OB_Sprinklered': False,
+                          # proposed OpenBEP parameters for smoke and escape simulation (not yet in the OpenBEP list)
+                          'OB_RoomUse': use, 'OB_SleepingRoom': use == 'BEDROOM', 'OB_OccupantLoad': OCCUPANTS.get(name, 0)})
     space[name], geom[name] = sp, (key, x, y, dx, dy)
 
 
 # ---------- stairs ----------
-def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_gap):
-    """Straight flight rising along +x from (x, y) on storey key; wall side at y, open side (guard) at y + width."""
+def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_gap, flip=False):
+    """Straight flight rising along +x from (x, y) on storey key; wall side at y, open side (guard) at y + width.
+    With flip, the wall side is at y + width and the open side at y."""
     s = entity('IfcStair', name, predefined_type='STRAIGHT_RUN_STAIR')
     s.Tag = mark
     place(s, x, y, 0, storey[key])
@@ -247,7 +258,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     hr = entity('IfcRailing', name + ' handrail', predefined_type='HANDRAIL')
     hr.Tag = mark + '-HR'
     place(hr, 0, 0, 0, s)
-    shape(hr, [xzsolid([(0, rise + 860), (L, total + 860), (L, total + 900), (0, rise + 900)], 60, 40)])
+    shape(hr, [xzsolid([(0, rise + 860), (L, total + 860), (L, total + 900), (0, rise + 900)], width - 60 if flip else 60, 40)])
     props(hr, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False, 'Diameter': 38.0})
     props(hr, 'OpenBEP', {'Mark': mark + '-HR', 'Assembly Code': 'C2010', 'Type Mark': 'HR1', 'Railing Height': 900.0,
                           'OB_HandrailDiameter': 38.0, 'OB_DesignLineLoad': 0.9, 'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
@@ -255,7 +266,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     g = entity('IfcRailing', name + ' guard (open side)', predefined_type='GUARDRAIL')
     g.Tag = mark + '-G'
     place(g, 0, 0, 0, s)
-    shape(g, [xzsolid([(0, rise), (L, total), (L, total + 900), (0, rise + 900)], width - 20, 40)])
+    shape(g, [xzsolid([(0, rise), (L, total), (L, total + 900), (0, rise + 900)], 20 if flip else width - 20, 40)])
     props(g, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False})
     props(g, 'OpenBuildingCode', {'guard_gap': 95.0, 'drop': total})
     props(g, 'OpenBEP', {'Mark': mark + '-G', 'Assembly Code': 'C2010', 'Type Mark': 'G1', 'Railing Height': 900.0,
@@ -269,11 +280,12 @@ R_B = round(2600 / 14, 1)   # 185.7: basement to ground, 14 risers
 R_U = round(2800 / 15, 1)   # 186.7: ground to second, 15 risers
 RUN, NOSING, WIDTH, HEAD = 255, 25, 1000, 2050
 sb, LB = stair('Basement stair', 'ST-B', 'B', 300, 3200, R_B, 14, RUN, NOSING, WIDTH, HEAD, 95)
-su, LU = stair('Main stair', 'ST-1', 'G', 6200, 3200, R_U, 15, RUN, NOSING, WIDTH, HEAD, 95)
+# the main stair runs along the north side of the hall, so every room on the south side keeps a door to the hall
+su, LU = stair('Main stair', 'ST-1', 'G', 300, 4200, R_U, 15, RUN, NOSING, WIDTH, HEAD, 95, flip=True)
 
 # stairwell openings in the floor above each flight, and guards around them on that floor
 opening(slabs['G'], 300, 3200, -50, LB + RUN, WIDTH, SLAB + 100)
-opening(slabs['U'], 6200, 3200, -50, LU + RUN, WIDTH, SLAB + 100)
+opening(slabs['U'], 300, 4200, -50, LU + RUN, WIDTH, SLAB + 100)
 
 
 def floor_guard(name, mark, key, x, y, length, drop, room):
@@ -289,7 +301,7 @@ def floor_guard(name, mark, key, x, y, length, drop, room):
 
 
 floor_guard('Guard at basement stair opening', 'G-101', 'G', 300, 3200 + WIDTH, LB + RUN, 2600, 'Entry hall')
-floor_guard('Guard at main stair opening', 'G-201', 'U', 6200, 3200 + WIDTH, LU + RUN - 450, 2800, 'Upper hall')
+floor_guard('Guard at main stair opening', 'G-201', 'U', 300, 4200 - 40, LU + RUN, 2800, 'Upper hall')
 
 # ---------- windows ----------
 # (room, wall side, x or y along the wall, width, height, sill, egress opening area m2 / min side mm or None)
@@ -345,7 +357,36 @@ o = opening(ext['G', 'S'], 8000, -10, 0, 915, EXT + 20, 2134)
 api.run('feature.add_filling', f, opening=o, element=door)
 props(door, 'Pset_DoorCommon', {'IsExternal': True, 'FireExit': True, 'ThermalTransmittance': 1.9})
 props(door, 'OpenBEP', {'Mark': 'D-101', 'Assembly Code': 'B2030', 'Type Mark': 'DR-E', 'Width': 915.0, 'Height': 2134.0,
-                        'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': True, 'OB_LeafMaterial': 'Insulated steel'})
+                        'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': True, 'OB_LeafMaterial': 'Insulated steel',
+                        'From Room: Name': 'Mudroom', 'To Room: Name': '', 'OB_ClearOpeningWidth': 865.0, 'OB_NormallyOpen': False})
+
+# ---------- interior doors ----------
+# (mark, partition index, distance along the wall from the storey origin, room, hall, width)
+# Every room has a door to its hall. The living room and kitchen are open to the entry hall and have none.
+idoors = [
+    ('D-B01', 1, 4500, 'Recreation room', 'Basement hall', 810), ('D-B02', 0, 4100, 'Mechanical room', 'Basement hall', 810),
+    ('D-B03', 0, 6000, 'Storage', 'Basement hall', 810),
+    ('D-102', 3, 4500, 'Dining room', 'Entry hall', 860), ('D-103', 3, 7000, 'Mudroom', 'Entry hall', 860),
+    ('D-201', 7, 4170, 'Bedroom 1', 'Upper hall', 810), ('D-202', 7, 5600, 'Bedroom 2', 'Upper hall', 810),
+    ('D-203', 6, 2500, 'Bedroom 3', 'Upper hall', 810), ('D-204', 6, 5000, 'Bathroom', 'Upper hall', 760),
+    ('D-205', 6, 7500, 'Bedroom 4', 'Upper hall', 810),
+]
+for mark, pi, along, room, hall, w in idoors:
+    host, px, py = part[pi]
+    key = geom[room][0]
+    d = entity('IfcDoor', 'Door, ' + room, predefined_type='DOOR')
+    d.OverallWidth, d.OverallHeight, d.Tag = float(w), 2032., mark
+    place(d, along, py, 0, storey[key])
+    shape(d, [boxsolid(w, 40, 2032, y=INT / 2 - 20)])
+    contain(d, storey[key])
+    o = opening(host, along - px, -10, 0, w, INT + 20, 2032)
+    api.run('feature.add_filling', f, opening=o, element=d)
+    props(d, 'Pset_DoorCommon', {'IsExternal': False, 'FireExit': False, 'SelfClosing': False, 'SmokeStop': False})
+    props(d, 'OpenBEP', {'Mark': mark, 'Assembly Code': 'C1020', 'Type Mark': 'DR-I', 'Width': float(w), 'Height': 2032.0,
+                         'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': False, 'OB_SelfClosing': False, 'OB_SmokeStop': False,
+                         'OB_LeafMaterial': 'Hollow-core wood', 'From Room: Name': room, 'To Room: Name': hall,
+                         # proposed OpenBEP parameters (not yet in the OpenBEP list)
+                         'OB_ClearOpeningWidth': float(w - 50), 'OB_NormallyOpen': True})
 
 # ---------- smoke alarms ----------
 alarm_rooms = ['Bedroom 1', 'Bedroom 2', 'Bedroom 3', 'Bedroom 4', 'Upper hall', 'Entry hall', 'Basement hall', 'Recreation room']
