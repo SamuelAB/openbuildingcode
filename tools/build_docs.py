@@ -10,7 +10,7 @@ ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. Bug categories', 'cats')]}
 CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Building Code Bug Tracker</title><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
+<title>{title} | Building Code Bug Tracker</title><meta name="description" content="{title}. Part of an open audit of Canada's building codes."><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}assets/style.css"></head>
 <body>
 <header class="top">
   <div class="wrap">

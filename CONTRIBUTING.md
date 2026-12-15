@@ -17,3 +17,7 @@ Anyone can report one: designers, contractors, inspectors, owners.
 - `title`, `summary`, `evidence` (label + URL), `proposed_fix`
 
 Rules: cite article numbers and link official sources; don't paste large passages of code text (copyright); keep advocacy numbers marked `reported`.
+
+## Every bug needs a drawing
+
+Each bug and each fix has a small drawing in `assets/art.js`, keyed by its id. After adding one to the data, run `node tools/check_art.js`. It lists every bug or fix without a drawing and exits with an error until they all have one. Until then the site shows a placeholder drawing.

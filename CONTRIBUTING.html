@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reporting a building code bug | Building Code Bug Tracker</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head>
+<title>Reporting a building code bug | Building Code Bug Tracker</title><meta name="description" content="Reporting a building code bug. Part of an open audit of Canada's building codes."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -33,7 +33,9 @@
 <li><code>status</code>: <code>verified</code> (official source linked), <code>reported</code> (stakeholder claim), <code>needs-verification</code></li>
 <li><code>title</code>, <code>summary</code>, <code>evidence</code> (label + URL), <code>proposed_fix</code></li>
 </ul>
-<p>Rules: cite article numbers and link official sources; don't paste large passages of code text (copyright); keep advocacy numbers marked <code>reported</code>.</p></main>
+<p>Rules: cite article numbers and link official sources; don't paste large passages of code text (copyright); keep advocacy numbers marked <code>reported</code>.</p>
+<h2>Every bug needs a drawing</h2>
+<p>Each bug and each fix has a small drawing in <code>assets/art.js</code>, keyed by its id. After adding one to the data, run <code>node tools/check_art.js</code>. It lists every bug or fix without a drawing and exits with an error until they all have one. Until then the site shows a placeholder drawing.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with the authority having jurisdiction.</p></footer>
 <script src="assets/art.js"></script>
 </body></html>

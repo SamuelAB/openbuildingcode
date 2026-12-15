@@ -481,3 +481,19 @@ h2 .flag,h3 .flag{height:.72em;vertical-align:0}
 /* Frozen table headers: a long table scrolls inside its frame and the header row stays in view */
 .table-wrap{max-height:78vh;overflow:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch}
 thead th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px 0 var(--line)}
+
+/* Audit fixes, December 2026 */
+.more-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+/* menu: one row. It fits on a wide screen and scrolls sideways on a narrow one instead of stacking four rows deep */
+.top-links{font-size:.9rem;gap:6px 13px}
+@media (max-width:1100px){
+  header.top .wrap{flex-direction:column;align-items:stretch;gap:8px;padding-top:10px;padding-bottom:8px}
+  .top-links{flex-wrap:nowrap;overflow-x:auto;min-width:0;width:100%;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .top-links a{white-space:nowrap;flex:none}
+  .top-links a.cta{order:-1}
+}
+/* nothing may push a phone page sideways */
+select,input,textarea{max-width:100%}
+.doc table{display:block;max-width:100%;overflow-x:auto}
+.doc code{overflow-wrap:anywhere}.doc pre{overflow-x:auto}.doc pre code{overflow-wrap:normal}
+@media (max-width:560px){.stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}}

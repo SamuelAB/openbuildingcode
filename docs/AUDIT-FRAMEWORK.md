@@ -38,10 +38,10 @@ Cost figures from builders' associations are logged as `reported`, never as fact
 ## 4. How the audit proceeds
 
 1. **Inventory (done, v1):** which edition each jurisdiction enforces; see `data/jurisdictions.json`.
-2. **System-level bugs (v1):** access, lag, fragmentation, process. 27 logged so far.
+2. **System-level bugs (v1):** access, lag, fragmentation, process. See the [bug list](../index.html#issues).
 3. **Text-level diff (next):** get each provincial code into structured form and diff it article by article against the national model. Each variation becomes a candidate bug, tagged as justified (climate, seismic, language) or unjustified.
 4. **Static analysis (later):** automated checks on the structured text for dead references, circular references, undefined terms, contradictory numeric limits.
-5. **Field reports:** practitioners submit real-world absurdities through GitHub issue forms.
+5. **Field reports:** practitioners submit real-world absurdities through the [Report a bug](../report.html) form.
 
 ## 5. Copyright note
 
