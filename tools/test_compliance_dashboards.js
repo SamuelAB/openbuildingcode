@@ -116,8 +116,13 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   const rep2 = { ...base.report, results: [...base.report.results, { rule: 'zoning-uses', element: base.parsed.elements[0].id, status: 'pass', title: 'Homes allowed in the zone', checks: [{ fact: 'dwelling_units', test: 'max', required: 8, actual: 8, unit: 'homes' }] }] };
   const Z2 = KEY.zoning(proj, parsed, rep2);
   ok(Z2.filter(z => z.rule === 'zoning-uses').length === 1 && Z2.find(z => z.rule === 'zoning-uses').engine && Z2.find(z => z.rule === 'zoning-storeys').engine === undefined, 'zoning: a result from the zoning ruleset replaces the provisional check for that rule only');
-  const cv = { project: proj, summary: S, key: K, zoning: Z, route: 'native' }, ch = VIEWS.code(cv);
-  ok(ch.includes('Answer key: 1 of 3') && ch.includes('Zoning') && clean(ch), 'the building code dashboard renders');
+  // project values: a tiny model whose project information holds four of the plan's values, one wrong and one in feet
+  const pcols = { catName: ['Project Information'], elCat: [0], pEl: [0, 0, 0, 0], dName: ['OB_Municipality', 'OB_DwellingUnits', 'OB_HeightMax', 'OB_Sprinklered'], dType: ['Text', 'Integer', 'Length', 'YesNo'],
+    pDesc: [0, 1, 2, 3], pVal: ['Montréal|Montréal', '7|7', String(12.5 / 0.3048) + '|12.50 m', '0|No'] };
+  const PV = KEY.projectValues(pcols, { parameters: [{ name: 'OB_Municipality', value: 'Montréal', type: 'text' }, { name: 'OB_DwellingUnits', value: 8, type: 'integer' }, { name: 'OB_HeightMax', value: 12.5, type: 'number', unit: 'm' }, { name: 'OB_Sprinklered', value: false, type: 'yesno' }, { name: 'OB_ZoneCode', value: '0390', type: 'text' }] });
+  ok(PV.map(x => x.state).join() === 'match,differs,match,match,missing', 'project values: plan vs model gives match, differs and missing, with feet read as metres');
+  const cv = { project: proj, summary: S, key: K, zoning: Z, route: 'native', values: PV }, ch = VIEWS.code(cv);
+  ok(ch.includes('1 differ') && ch.includes('Answer key: 1 of 3') && ch.includes('Zoning') && clean(ch), 'the building code dashboard renders');
 
   // 5. versions
   ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');

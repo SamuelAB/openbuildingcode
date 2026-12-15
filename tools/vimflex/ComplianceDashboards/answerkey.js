@@ -102,6 +102,44 @@
     return out;
   }
 
-  const api = { summarize, score, zoning, ORDER };
+  // The project file's values (parameters[]: name, value, type text|number|integer|yesno, unit m|m2|%|degrees) against
+  // the model's project information. Model values are VIM's raw|shown text: lengths in feet and areas in square feet
+  // for a VIM from Revit, in the IFC file's unit (mm) for one from IFC. Returns [{ name, plan, model, state: match|differs|missing, note }].
+  function projectValues(cols, project) {
+    const c = k => cols[k] || [];
+    const catName = c('catName'), elCat = c('elCat'), pEl = c('pEl'), pVal = c('pVal'), pDesc = c('pDesc'), dName = c('dName'), dType = c('dType');
+    const fromIfc = catName.some(x => /^Ifc/.test(x || ''));
+    const isProj = e => /^(project information|ifcproject|ifcbuilding|ifcsite)$/i.test(catName[elCat[e]] || '');
+    const got = new Map();
+    for (let i = 0; i < pEl.length; i++) {
+      if (!isProj(pEl[i])) continue;
+      const nm = dName[pDesc[i]]; if (!nm) continue;
+      const v = String(pVal[i] ?? ''), k = v.indexOf('|'), raw = (k >= 0 ? v.slice(0, k) : v).trim(), shown = (k >= 0 ? v.slice(k + 1) : v).trim();
+      const o = got.get(nm); if (!o || (!o.raw && raw)) got.set(nm, { raw, shown, type: String(dType[pDesc[i]] || '') });
+    }
+    const T = x => String(x ?? '').normalize('NFC').trim().toLowerCase();
+    const out = [];
+    for (const p of (project && project.parameters) || []) {
+      const m = got.get(p.name), row = { name: p.name, plan: p.value, unit: p.unit || null, from: p.from || null };
+      if (!m || (m.raw === '' && m.shown === '')) { out.push({ ...row, model: null, state: 'missing', note: m ? 'empty in the model' : 'not in the model' }); continue; }
+      row.model = m.shown || m.raw;
+      if (p.type === 'yesno') {
+        const yes = /^(1|true|yes|oui)$/i.test(m.raw) || /^(yes|oui|true)$/i.test(m.shown), no = /^(0|false|no|non)$/i.test(m.raw) || /^(no|non|false)$/i.test(m.shown);
+        out.push({ ...row, state: (yes || no) && yes === !!p.value ? 'match' : 'differs', note: yes || no ? '' : 'not a yes or no' }); continue;
+      }
+      if (p.type === 'number' || p.type === 'integer') {
+        let x = parseFloat(m.raw); if (!isFinite(x)) x = parseFloat(m.shown);
+        if (!isFinite(x)) { out.push({ ...row, state: 'differs', note: 'not a number' }); continue; }
+        if (/length|distance/i.test(m.type) || (!m.type && p.unit === 'm' && fromIfc)) x = fromIfc ? x / 1000 : x * 0.3048;
+        else if (/area/i.test(m.type)) x = fromIfc ? x : x * 0.09290304;
+        const tol = Math.max(Math.abs(+p.value) * 0.005, p.type === 'integer' ? 0 : 0.01);
+        out.push({ ...row, modelValue: Math.round(x * 1000) / 1000, state: Math.abs(x - +p.value) <= tol + 1e-9 ? 'match' : 'differs', note: '' }); continue;
+      }
+      out.push({ ...row, state: T(m.shown || m.raw) === T(p.value) || T(m.raw) === T(p.value) ? 'match' : 'differs', note: '' });
+    }
+    return out;
+  }
+
+  const api = { summarize, score, zoning, projectValues, ORDER };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCKey = api;
 })(typeof window !== 'undefined' ? window : globalThis);

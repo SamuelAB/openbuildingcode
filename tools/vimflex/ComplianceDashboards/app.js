@@ -62,7 +62,7 @@ function compute() {
   dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence) };
   dash.code = { summary, project: plan.project, route: base.route,
     key: OBCKey.score(plan.project.expected || {}, base.report, base.parsed, base.quality, base.route),
-    zoning: OBCKey.zoning(plan.project, base.parsed, base.report), notes: base.notes || [] };
+    zoning: OBCKey.zoning(plan.project, base.parsed, base.report), notes: base.notes || [], values: OBCKey.projectValues(base.cols, plan.project) };
   const ver = OBCTrend.parseName(base.name);
   if (ver && plan.id.toLowerCase() === ver.base.toLowerCase()) addRecord(plan.id, OBCTrend.record({ ...ver, file: base.name, route: base.route, checked: new Date().toISOString() }, { openbepByMilestone, code: dash.code, quality: base.quality }));
   const band = (plan.project.targets || {}).openbep_parameters_filled;
@@ -186,7 +186,7 @@ if (VimFlex.mcp?.registerTool) {
     const d = need(), c = d.code;
     return { plan: d.plan && d.plan.id, route: c.route, ruleset: c.project && c.project.ruleset, decision: c.summary.decision, summary: c.summary.summary,
       rules: c.summary.rules.map(g => ({ rule: g.rule, title: g.title, article: g.article, worst: g.worst, counts: g.counts, failing: g.results.filter(x => x.status === "fail").map(x => ({ where: x.where, checks: x.checks })) })),
-      blockingFacts: c.summary.blockingFacts, zoning: c.zoning,
+      blockingFacts: c.summary.blockingFacts, zoning: c.zoning, projectValues: c.values,
       answerKey: c.key && { found: c.key.found, total: c.key.total, code: c.key.code.map(strip), quality: c.key.params.map(strip), unexpected: c.key.unexpected.map(x => ({ rule: x.rule, where: x.where })), offRoute: c.key.offRoute, probes: c.key.probes } };
   });
   void VimFlex.mcp.registerTool({ name: "obc_dashboard_versions" }, (args = {}) => {
