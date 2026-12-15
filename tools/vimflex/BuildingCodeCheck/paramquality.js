@@ -131,7 +131,9 @@
       if (raw === '' && shown === '') { add(e, 'empty', `${n} is empty`, el); continue; }
       const ph = (r.placeholders || []).find(p => p.toLowerCase() === shown.toLowerCase() || p.toLowerCase() === raw.toLowerCase());
       if (ph && !(ph === '0' && r.type === 'YESNO')) { add(e, 'placeholder', `${n} holds a placeholder`, el, shown || raw); continue; }
-      if (r.allowed && r.allowed.length && !r.allowed.some(a => String(a).toLowerCase() === shown.toLowerCase() || String(a).toLowerCase() === raw.toLowerCase()))
+      // IFC writes a Yes/No parameter as an IfcBoolean, which readers give back as True/False (or .T./.F.): that is Yes/No, not a wrong value.
+      const yn = x => r.type === 'YESNO' ? (/^(\.?t\.?|true)$/i.test(x) ? 'Yes' : /^(\.?f\.?|false)$/i.test(x) ? 'No' : x) : x;
+      if (r.allowed && r.allowed.length && !r.allowed.some(a => String(a).toLowerCase() === yn(shown).toLowerCase() || String(a).toLowerCase() === yn(raw).toLowerCase()))
         add(e, 'not-allowed', `${n} must be one of: ${r.allowed.join(', ')}`, el, shown || raw);
       if (r.pattern) { let re; try { re = new RegExp(r.pattern); } catch (_) { re = null; } if (re && !re.test(shown) && !re.test(raw)) add(e, 'bad-pattern', `${n} must match ${r.pattern}`, el, shown || raw); }
       if (r.min != null || r.max != null) {

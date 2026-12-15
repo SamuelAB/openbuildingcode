@@ -23,7 +23,8 @@ const D = [
   ['OB_InfillMaxOpening', 'Length', G('OB_InfillMaxOpening'), true, true],         // 8 instance-type (OpenBEP: type)
   ['Fire Rating', 'Text', '', false, false],                          // 9 built-in, pattern
   ['Obstruction Height', 'Length', '', false, true],                  // 10 not OpenBEP, must be ignored
-  ['Comments', 'Text', '', false, true]                               // 11 Revit's own, ignored
+  ['Comments', 'Text', '', false, true],                              // 11 Revit's own, ignored
+  ['OB_Sprinklered', 'YesNo', G('OB_Sprinklered'), true, true]        // 12 IFC route: booleans read back as True/False
 ];
 const cols = { dName: [], dType: [], dGuid: [], dShared: [], dInst: [], dStorage: [], pEl: [], pVal: [], pDesc: [] };
 for (const [nm, t, g, s, i] of D) { cols.dName.push(nm); cols.dType.push(t); cols.dGuid.push(g); cols.dShared.push(String(s)); cols.dInst.push(String(i)); cols.dStorage.push(''); }
@@ -41,6 +42,9 @@ val(400, 3, 'Bedroom|Bedroom');              // allowed value on a not-shared pa
 val(900, 9, '1 h|1 h');                      // pattern ok
 val(901, 9, '60 minutes|60 minutes');        // bad-pattern
 val(1000, 10, '0|0 mm');                     // ignored parameter, no findings
+val(1200, 12, 'True|True');                  // IfcBoolean True is Yes, not a wrong value
+val(1201, 12, '.F.|.F.');                    // STEP false is No
+val(1202, 12, 'Maybe|Maybe');                // still not allowed
 
 const q = quality(cols, ref);
 const P = name => q.params.find(p => p.name === name) || { problems: [] };
@@ -60,11 +64,12 @@ ok(kinds('OB_OccupantLoad') === 'wrong-guid', 'occupant load wrong-guid: ' + kin
 ok(kinds('OB_Interconnected') === 'renamed', 'renamed: ' + kinds('OB_Interconnected'));
 ok(kinds('OB_ClearOpeningArea') === 'wrong-type', 'wrong-type: ' + kinds('OB_ClearOpeningArea'));
 ok(kinds('OB_InfillMaxOpening') === 'instance-type', 'instance-type: ' + kinds('OB_InfillMaxOpening'));
+ok(kinds('OB_Sprinklered') === 'not-allowed' && prob('OB_Sprinklered', 'not-allowed').elements.join() === '1202', 'IFC booleans accepted as Yes/No: ' + kinds('OB_Sprinklered'));
 ok(kinds('Fire Rating') === 'bad-pattern', 'fire rating: ' + kinds('Fire Rating'));
 ok(prob('Fire Rating', 'bad-pattern').elements.join() === '901', 'bad-pattern element 901');
 ok(!q.params.some(p => /Obstruction|Comments/.test(p.name)), 'non-OpenBEP names ignored');
 ok(q.limits.length === 0, 'no limits when GUIDs and types are present');
-ok(q.summary.setup === 6 && q.summary.values === 6, 'summary ' + JSON.stringify(q.summary));
+ok(q.summary.setup === 6 && q.summary.values === 7, 'summary ' + JSON.stringify(q.summary));
 
 // A file with no GUIDs and one data type (like the IFC-built sample house): say so, do not flag sharing or types.
 const flat = { dName: ['OB_Headroom', 'OB_MajorOccupancy'], dType: ['Text', 'Text'], dGuid: ['', ''], dShared: ['false', 'false'], dInst: ['true', 'true'], dStorage: ['', ''], pEl: [1], pVal: ['2100|2100'], pDesc: [0] };
