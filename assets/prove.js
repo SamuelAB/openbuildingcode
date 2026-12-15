@@ -66,7 +66,7 @@
           <p><b>What it measures.</b> ${esc(sim.measure)} <b>The design passes</b> if it does at least as well as ${esc(sim.benchmark.charAt(0).toLowerCase() + sim.benchmark.slice(1))}</p>
           <p><b>What the building model must say:</b></p><ul class="inputs">${sim.inputs.map(i => `<li>${input(i)}</li>`).join('')}</ul>${obChips(R, a.id)}
         </details>
-        ${a.next ? `<p><b>Where we are.</b> ${esc(a.next)}${a.build ? ` <a href="${esc(a.build)}">${esc(a.build_label || 'Open it')}</a>.` : ''}</p>` : ''}
+        ${a.next ? `<p><b>Where we are.</b> ${esc(a.next)}${a.build ? ` <a href="${esc(a.build)}">${esc(a.build_label || 'Open it')}</a>.` : ''}${(a.links || []).map(l => ` <a href="${esc(l.href)}">${esc(l.label)}</a>.`).join('')}</p>` : ''}
         <details><summary>The goals in the code behind this card</summary>
           <ul class="goals">${goals.map(o => `<li><b>${esc(o.harm)}</b><br>${o.example ? `For example: ${esc(o.example)}` : ''}
             <details class="arts"><summary>See the articles</summary><p class="fine">${artsOf(o.id).map(([n, t]) => `${esc(n)} ${esc(t)}`).join(' · ')}</p></details></li>`).join('')}</ul>
