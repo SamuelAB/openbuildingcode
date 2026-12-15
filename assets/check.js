@@ -53,7 +53,7 @@
     const s = document.createElement('script'); s.src = document.getElementById('vim-lib').getAttribute('href');
     s.onload = ok; s.onerror = () => { vimLib = null; no(new Error('Could not load the VIM reader.')); }; document.head.appendChild(s);
   }));
-  async function load(data, name, ov) { model = isVim(name) ? { buf: data, name } : { text: data, name }; overrides = { ...(ov || {}) }; await run(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  async function load(data, name, ov, to3d) { model = isVim(name) ? { buf: data, name } : { text: data, name }; overrides = { ...(ov || {}) }; await run(); (to3d ? box3d : $('#out')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', async () => {
     b.disabled = true;
     const r = await fetch(b.dataset.sample); const t = await r.text();
@@ -70,7 +70,7 @@
         <h4>${esc(it.title)} <span class="tag">${it.kind.toUpperCase()}</span></h4>
         <p>${esc(it.about)}</p>
         <p class="fine">${esc(it.by)}${it.home ? ` (<a href="${esc(it.home)}">source</a>)` : ''}. Licence: ${lic(it.licence)}.${it.size_mb ? ` ${it.size_mb} MB.` : ''}</p>
-        <p class="ck-card-go">${it.url ? `<button class="btn primary" data-gal="${esc(it.id)}">Check it</button> <a class="fine" href="${esc(it.url)}" download>Download</a>` : `<a class="btn ghost" href="${esc(it.link)}">Get it from the catalogue</a>`}</p>
+        <p class="ck-card-go">${it.url ? `<button class="btn primary" data-gal="${esc(it.id)}">See it in 3D</button> <a class="fine" href="?model=${esc(it.id)}#3d">Link</a> · <a class="fine" href="${esc(it.url)}" download>Download</a>` : `<a class="btn ghost" href="${esc(it.link)}">Get it from the catalogue</a>`}</p>
       </article>`).join('');
     }
     document.querySelectorAll('[data-gal]').forEach(b => b.addEventListener('click', async () => {
@@ -79,7 +79,8 @@
       try {
         const r = await fetch(it.url); if (!r.ok) throw new Error('HTTP ' + r.status);
         const name = decodeURIComponent(it.url.split('/').pop());
-        await load(it.kind === 'vim' ? await r.arrayBuffer() : await r.text(), name, it.overrides);
+        history.replaceState(null, '', `?model=${encodeURIComponent(it.id)}#3d`);
+        await load(it.kind === 'vim' ? await r.arrayBuffer() : await r.text(), name, it.overrides, true);
       } catch (e) { $('#out').innerHTML = `<div class="box key"><p class="lbl">Could not load ${esc(it.title)}</p><p>${esc(e.message)}</p></div>`; }
       b.disabled = false; b.textContent = was;
     }));
@@ -258,7 +259,7 @@
 
   // ---------- 3D view, coloured by result ----------
   let v3d = null, v3dRun = 0;
-  const box3d = document.createElement('section'); box3d.className = 'box ck-3d';
+  const box3d = document.createElement('section'); box3d.className = 'box ck-3d'; box3d.id = '3d';
   const href = id => document.getElementById(id).getAttribute('href');
   async function show3d(parsed, report) {
     const run = ++v3dRun;
