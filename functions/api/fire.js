@@ -6,7 +6,7 @@
 const json = (body, status = 200, maxAge = 604800) => new Response(JSON.stringify(body, null, 1), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${maxAge}`, 'access-control-allow-origin': '*' } });
 const UA = { 'user-agent': 'openbuildingcode.ca fire station distance (+https://openbuildingcode.ca/docs/ZONING.html)' };
 // public Overpass servers; any one can be down, so try them in turn
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'];
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r, x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 let TRACE = null;
 
@@ -15,7 +15,7 @@ async function stations(lat, lon, radius) {
   let err;
   for (const host of OVERPASS) {
     try {
-      const r = await fetch(host, { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+      const r = await fetch(host, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
       const t = await r.text();
       if (TRACE) TRACE.push({ host, status: r.status, body: t.slice(0, 600) });
       if (!r.ok || t[0] !== '{') { err = new Error(`map data server ${new URL(host).host} answered ${r.status}${t[0] === '{' ? '' : ' with an error page'}`); continue; }
@@ -46,7 +46,15 @@ async function drive(from, list) {
   return list.map((_, i) => ({ s: d.durations[i] && d.durations[i][0], m: d.distances && d.distances[i] && d.distances[i][0] }));
 }
 
-export async function onRequestGet({ request, waitUntil }) {
+// when no OpenStreetMap server answers: our copy of Overture Maps fire stations (data/fire/stations-ca.json)
+async function bundled(env, request, here) {
+  const r = await env.ASSETS.fetch(new URL('/data/fire/stations-ca.json', request.url));
+  const d = await r.json();
+  return d.stations.map(([lat, lon, name, vol]) => ({ name, operator: null, lat, lon, crew: vol ? 'volunteer' : null, osm: null, d: km(here, { lat, lon }) }))
+    .filter(s => s.d < 200).sort((a, b) => a.d - b.d).slice(0, 12).map(({ d, ...s }) => s);
+}
+
+export async function onRequestGet({ request, waitUntil, env }) {
   const u = new URL(request.url);
   const lat = +u.searchParams.get('lat'), lon = +u.searchParams.get('lon');
   if (!(lat > 41 && lat < 84) || !(lon > -142 && lon < -52)) return json({ error: 'bad-request', usage: '/api/fire?lat=45.4215&lon=-75.6972' }, 400, 0);
@@ -64,10 +72,16 @@ export async function onRequestGet({ request, waitUntil }) {
       roads: { title: 'OSRM routing on OpenStreetMap roads', url: 'https://project-osrm.org/', note: 'Car driving time at road speeds, with no traffic, lights or sirens' }
     }
   };
-  let list = [];
+  let list = [], from = 'openstreetmap';
   try {
     for (const radius of [30000, 80000, 200000]) { list = await stations(lat, lon, radius); if (list.length) break; }
-  } catch (e) { return json({ ...base, status: 'error', error: String(e.message || e), ...(debug ? { trace: TRACE } : {}) }, 200, 0); }
+  } catch (e) {
+    base.openstreetmap_error = String(e.message || e);
+    try { list = await bundled(env, request, here); from = 'overture'; }
+    catch (e2) { return json({ ...base, status: 'error', error: base.openstreetmap_error, ...(debug ? { trace: TRACE } : {}) }, 200, 0); }
+  }
+  base.stations_from = from;
+  if (from === 'overture') base.sources.stations = { title: 'Overture Maps places (fire stations), release 2026-11-18', url: 'https://docs.overturemaps.org/attribution/', licence: 'Community Data License Agreement Permissive 2.0', note: 'Used because no OpenStreetMap server answered. This list misses some stations, so a slow answer may be too pessimistic.' };
   if (!list.length) return json({ ...base, status: 'none', stations: [], ...(debug ? { trace: TRACE } : {}) }, 200, 86400);
   list.forEach(s => { s.km_straight = +km(here, s).toFixed(2); });
   list.sort((a, b) => a.km_straight - b.km_straight);
@@ -88,6 +102,6 @@ export async function onRequestGet({ request, waitUntil }) {
     base.estimate = { full_time_crew_minutes: +est.toFixed(1), parts: { call_handling: handling, crew_turnout: turnout, drive: n.minutes }, basis: 'Call handling 64 s and crew turnout 80 s are the NFPA 1710 targets for full-time crews; volunteer crews first travel to the station, which adds several minutes.' };
   }
   const res = json({ ...base, status: 'found', routed, verdict, nearest: n, stations: list, rules: ['9.10.14.3', '9.10.15.3', '3.2.3.1'], ...(debug ? { trace: TRACE } : {}) });
-  if (!debug) waitUntil(cache.put(key, res.clone()));
+  if (!debug && from === 'openstreetmap') waitUntil(cache.put(key, res.clone()));
   return res;
 }
