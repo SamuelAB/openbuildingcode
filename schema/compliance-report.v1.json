@@ -276,7 +276,8 @@
                     "min",
                     "max",
                     "present",
-                    "equals"
+                    "equals",
+                    "condition"
                   ]
                 },
                 "required": {},
@@ -319,6 +320,13 @@
               "type": "string"
             },
             "description": "Bug-tracker ids for known problems with this rule, for example CA-022."
+          },
+          "site_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What is confirmed when the building is inspected, not when the design is reviewed (workmanship, tolerances, products). These do not hold up the design decision."
           }
         }
       }

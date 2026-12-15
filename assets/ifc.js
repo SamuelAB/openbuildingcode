@@ -11,7 +11,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCIfc = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '1.0.0';
+  const VERSION = '2.0.0';
 
   // ---------- 1. STEP file: index every entity, parse attributes on demand ----------
   function index(text) {
@@ -143,15 +143,8 @@
         if (item && item.type === 'IFCBOOLEANCLIPPINGRESULT') item = M.deref(item.args[1]);
         if (!item || item.type !== 'IFCEXTRUDEDAREASOLID') continue;
         T2 = mul(T, axisMatrix(M, M.deref(item.args[1])));
-        const prof = M.deref(item.args[0]); let pts = null;
-        if (prof && prof.type === 'IFCRECTANGLEPROFILEDEF') {
-          const P = mul(T2, axisMatrix(M, M.deref(prof.args[2]))); const w = prof.args[3] / 2, h = prof.args[4] / 2;
-          pts = [[-w, -h], [w, -h], [w, h], [-w, h]].map(p => apply(P, p));
-        } else if (prof && prof.type === 'IFCARBITRARYCLOSEDPROFILEDEF') {
-          const c = M.deref(prof.args[2]);
-          if (c && c.type === 'IFCPOLYLINE') pts = c.args[0].map(r => apply(T2, M.deref({ ref: r.ref }).args[0]));
-          else if (c && c.type === 'IFCINDEXEDPOLYCURVE') { const pl = M.deref(c.args[0]); if (pl) pts = pl.args[0].map(p => apply(T2, p)); }
-        }
+        const pp = profilePts(M, M.deref(item.args[0]));
+        const pts = pp && pp.map(p => apply(T2, p));
         if (pts && pts.length >= 3) {
           const zs = pts.map(p => p[2]);
           return { pts: pts.map(p => [p[0], p[1]]), z0: Math.min(...zs), height: item.args[3] || 0 };
@@ -167,6 +160,119 @@
       if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) c = !c;
     }
     return c;
+  }
+
+  // Outline of a profile in its own plane, or null.
+  function profilePts(M, prof) {
+    if (!prof) return null;
+    if (prof.type === 'IFCRECTANGLEPROFILEDEF') {
+      const P = axisMatrix(M, M.deref(prof.args[2])); const w = prof.args[3] / 2, h = prof.args[4] / 2;
+      return [[-w, -h], [w, -h], [w, h], [-w, h]].map(p => apply(P, p));
+    }
+    if (prof.type === 'IFCARBITRARYCLOSEDPROFILEDEF' || prof.type === 'IFCARBITRARYPROFILEDEFWITHVOIDS') return curvePts(M, M.deref(prof.args[2]));
+    return null;
+  }
+  function curvePts(M, c) {
+    if (!c) return null;
+    if (c.type === 'IFCPOLYLINE') return c.args[0].map(r => M.deref(r).args[0]);
+    if (c.type === 'IFCINDEXEDPOLYCURVE') { const pl = M.deref(c.args[0]); return pl ? pl.args[0] : null; }
+    if (c.type === 'IFCCOMPOSITECURVE') {
+      const out = [];
+      for (const sr of c.args[0] || []) { const seg = M.deref(sr); const pc = seg && M.deref(seg.args[2]); const pts = pc && (pc.type === 'IFCTRIMMEDCURVE' ? null : curvePts(M, pc)); if (pts) out.push(...pts); }
+      return out.length >= 3 ? out : null;
+    }
+    return null;
+  }
+  // IfcCartesianTransformationOperator3D as a matrix
+  function opMatrix(M, op) {
+    if (!op) return I4();
+    const ax = i => { const d = M.deref(op.args[i]); return d ? d.args[0] : null; };
+    const x = ax(0) || [1, 0, 0], y = ax(1) || [0, 1, 0], z = (op.args.length > 4 && ax(4)) || [0, 0, 1];
+    const o = M.deref(op.args[2]); const l = o ? o.args[0] : [0, 0, 0]; const k = typeof op.args[3] === 'number' ? op.args[3] : 1;
+    return [x[0] * k, y[0] * k, z[0] * k, l[0] || 0, x[1] * k, y[1] * k, z[1] * k, l[1] || 0, (x[2] || 0) * k, (y[2] || 0) * k, (z[2] === undefined ? 1 : z[2]) * k, l[2] || 0, 0, 0, 0, 1];
+  }
+  // World points (model units) of a product's shape: enough to measure its extent. Reads extrusions, faceted solids,
+  // surface models, triangle sets and mapped (repeated) shapes. Capped so that a huge mesh cannot slow the page.
+  function shapePoints(M, prod, cap = 3000) {
+    const out = [];
+    const pds = M.deref(prod.args[6]);
+    if (!pds) return out;
+    const T0 = placementMatrix(M, M.deref(prod.args[5]));
+    const add = (T, p) => { if (out.length < cap) out.push(apply(T, p)); };
+    const loop = (T, f) => { for (const br of f.args[0] || []) { const b = M.deref(br); const lp = b && M.deref(b.args[0]); if (lp && lp.type === 'IFCPOLYLOOP') for (const pr of lp.args[0]) { const pt = M.deref(pr); if (pt) add(T, pt.args[0]); } } };
+    const shell = (T, sh) => { if (sh) for (const fr of sh.args[0] || []) { if (out.length >= cap) return; const f = M.deref(fr); if (f) loop(T, f); } };
+    function walk(item, T, depth) {
+      if (!item || depth > 8 || out.length >= cap) return;
+      switch (item.type) {
+        case 'IFCMAPPEDITEM': {
+          const src = M.deref(item.args[0]); if (!src) return;
+          const T2 = mul(mul(T, opMatrix(M, M.deref(item.args[1]))), axisMatrix(M, M.deref(src.args[0])));
+          const rep = M.deref(src.args[1]); for (const ir of (rep && rep.args[3]) || []) walk(M.deref(ir), T2, depth + 1);
+          return;
+        }
+        case 'IFCBOOLEANCLIPPINGRESULT': case 'IFCBOOLEANRESULT': return walk(M.deref(item.args[1]), T, depth + 1);
+        case 'IFCEXTRUDEDAREASOLID': {
+          const T2 = mul(T, axisMatrix(M, M.deref(item.args[1]))); const pts = profilePts(M, M.deref(item.args[0])); if (!pts) return;
+          const d = M.deref(item.args[2]); const dir = d ? d.args[0] : [0, 0, 1]; const h = item.args[3] || 0;
+          for (const p of pts) { add(T2, [p[0], p[1], p[2] || 0]); add(T2, [p[0] + dir[0] * h, p[1] + dir[1] * h, (p[2] || 0) + (dir[2] === undefined ? 1 : dir[2]) * h]); }
+          return;
+        }
+        case 'IFCFACETEDBREP': case 'IFCFACETEDBREPWITHVOIDS': return shell(T, M.deref(item.args[0]));
+        case 'IFCFACEBASEDSURFACEMODEL': case 'IFCSHELLBASEDSURFACEMODEL': for (const sr of item.args[0] || []) { const fs = M.deref(sr); if (fs) shell(T, fs); } return;
+        case 'IFCTRIANGULATEDFACESET': case 'IFCPOLYGONALFACESET': { const pl = M.deref(item.args[0]); for (const p of (pl && pl.args[0]) || []) add(T, p); return; }
+        case 'IFCPOLYLINE': for (const pr of item.args[0]) { const pt = M.deref(pr); if (pt) add(T, pt.args[0]); } return;
+      }
+    }
+    for (const rr of pds.args[2] || []) {
+      const rep = M.deref(rr); if (!rep) continue;
+      const idn = str(rep.args[1]); if (idn && !/^(Body|Facetation|Axis|FootPrint)$/i.test(idn)) continue;
+      if (/^Axis$/i.test(idn) && out.length) continue;
+      for (const ir of rep.args[3] || []) walk(M.deref(ir), T0, 0);
+    }
+    return out;
+  }
+  const bboxOf = pts => { if (!pts.length) return null; const b = { x0: Infinity, y0: Infinity, z0: Infinity, x1: -Infinity, y1: -Infinity, z1: -Infinity }; for (const p of pts) { b.x0 = Math.min(b.x0, p[0]); b.x1 = Math.max(b.x1, p[0]); b.y0 = Math.min(b.y0, p[1]); b.y1 = Math.max(b.y1, p[1]); b.z0 = Math.min(b.z0, p[2] || 0); b.z1 = Math.max(b.z1, p[2] || 0); } return b; };
+  const polyArea = pts => { let a = 0; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]); return Math.abs(a) / 2; };
+  const centroid = pts => [pts.reduce((s, q) => s + q[0], 0) / pts.length, pts.reduce((s, q) => s + q[1], 0) / pts.length];
+  // Narrowest clear width of a room outline: the smallest distance between two walls that face each other along at
+  // least `minRun` of their length. A pinch shorter than that (a door frame, a column) is not counted as the width.
+  function clearWidth(raw, minRun) {
+    // drop points that sit on a straight wall (exporters split one wall into several segments)
+    let pts = raw.filter((p, i) => { const q = raw[(i + 1) % raw.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6; });
+    pts = pts.filter((p, i) => { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length]; const cr = (p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0]); return Math.abs(cr) > 1e-3 * Math.hypot(p[0] - a[0], p[1] - a[1]) * Math.hypot(b[0] - p[0], b[1] - p[1]); });
+    let best = null; const n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n]; const ux = b[0] - a[0], uy = b[1] - a[1]; const L = Math.hypot(ux, uy); if (L < minRun) continue;
+      const dx = ux / L, dy = uy / L;
+      for (let j = i + 1; j < n; j++) {
+        const c = pts[j], d = pts[(j + 1) % n]; const vx = d[0] - c[0], vy = d[1] - c[1]; const L2 = Math.hypot(vx, vy); if (L2 < minRun) continue;
+        if ((dx * vx + dy * vy) / L2 > -0.985) continue; // must run the opposite way: two sides of one passage
+        const t0 = (c[0] - a[0]) * dx + (c[1] - a[1]) * dy, t1 = (d[0] - a[0]) * dx + (d[1] - a[1]) * dy;
+        const lo = Math.max(0, Math.min(t0, t1)), hi = Math.min(L, Math.max(t0, t1)); if (hi - lo < minRun) continue;
+        const dist = Math.abs((c[0] - a[0]) * -dy + (c[1] - a[1]) * dx); if (dist < 1e-6) continue;
+        const tm = (lo + hi) / 2, sgn = ((c[0] - a[0]) * -dy + (c[1] - a[1]) * dx) > 0 ? 1 : -1;
+        const mid = [a[0] + dx * tm - dy * sgn * dist / 2, a[1] + dy * tm + dx * sgn * dist / 2];
+        if (!inside(mid, pts)) continue;
+        if (best === null || dist < best) best = dist;
+      }
+    }
+    return best;
+  }
+  // Smallest rectangle around a set of plan points: [long side, short side]. Tries the direction of every hull edge.
+  function minRect(pts2) {
+    const P = pts2.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (P.length < 3) return null;
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = []; for (const p of P) { while (lower.length >= 2 && cr(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); }
+    const upper = []; for (const p of P.slice().reverse()) { while (upper.length >= 2 && cr(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); }
+    const H = lower.slice(0, -1).concat(upper.slice(0, -1)); if (H.length < 3) return null;
+    let best = null;
+    for (let i = 0; i < H.length; i++) {
+      const a = H[i], b = H[(i + 1) % H.length]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-9) continue;
+      const dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L; let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+      for (const p of H) { const u = p[0] * dx + p[1] * dy, v = -p[0] * dy + p[1] * dx; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+      const w = u1 - u0, h = v1 - v0; if (!best || w * h < best.a) best = { a: w * h, w: Math.max(w, h), h: Math.min(w, h) };
+    }
+    return best && [best.w, best.h];
   }
 
   // ---------- 4. Read the model into design facts ----------
@@ -242,32 +348,84 @@
 
     // storeys
     // levels that are datums, not floors people use (Revit exports every level as a storey)
-    const NOT_FLOOR = /roof|toit|parapet|grade|max(imum)? height|hauteur max|datum|sol fini|footing|semelle|fondation|foundation|top of (wall|plate|beam|steel)|\bt[./]o\.? ?(roof|parapet|plate|wall|footing|beam|steel)|\bu[./]s\.? /i;
+    const NOT_FLOOR = /roof|toit|parapet|grade|max(imum)? height|hauteur max|datum|sol fini|footing|semelle|fondation|foundation|top of (wall|plate|beam|steel)|\bt[./]o\.? ?(roof|parapet|plate|wall|footing|beam|steel)|\bu[./]s\.? |wall (stud )?framing|deck beam|ceiling|dormer|ridge|midpoint|(main|second) walls/i;
     const storeys = M.all('IFCBUILDINGSTOREY').map(s => ({ e: s, id: s.id, guid: gid(s), name: name(s) || str(s.args[7]) || 'Storey', elev: mm(typeof s.args[9] === 'number' ? s.args[9] : apply(placementMatrix(M, M.deref(s.args[5])), [0, 0, 0])[2]) })).sort((a, b) => a.elev - b.elev);
-    // spaces
-    const BED = /(bed ?room|bdrm|sleeping|chambre|\bbr ?\d|dormitor)/i, HALL = /(hall|corridor|couloir|passage|landing|palier)/i;
+    // ---------- rooms: what each space is, from its name ----------
+    // Order matters: the first pattern that matches wins ("STAIR / CORRIDOR" is a stair, "WR/LAUNDRY" a bathroom).
+    const ROOM_TYPES = [
+      ['unit', /^\s*(unit|logement|suite|apt\.?|apartment)\s*#?\s*[0-9a-z]{1,3}\s*$|\dplex|\d\s*plex|^row\d|^adu\d|-l\d\s*$/i],
+      ['area', /^\s*(area|room|pi[eè]ce|gross floor.*|level \d+ area|.*\barea)\s*$/i],
+      ['bedroom', /bed ?room|bdrm|sleeping|chambre|\bbr ?\d|dormitor|primary suite|master/i],
+      ['bathroom', /bath|wash ?r(oo)?m|\bw\.?r\.?\b|\bw\.?c\.?\b|powder|toilet|ensuite|salle de bain|shower|douche|salle d'eau/i],
+      ['kitchen', /k[it]{2}chen|kitchenette|cuisine/i],
+      ['stair', /stair|escalier|^exit\b|\bexit$/i],
+      ['entry', /entry|entrance|foyer|vestibule|mud ?room|entr[ée]e|lobby/i],
+      ['hallway', /hall|corr\b|corr\.|corridor|couloir|passage|landing|palier/i],
+      ['living', /living|family|great room|salon|s[ée]jour|multi-? ?purpose|\bden\b|office|study|bureau|\brec\b|recreation|lounge/i],
+      ['dining', /dining|salle [àa] manger|eating|breakfast/i],
+      ['laundry', /la[un]{2}dry|laundry|buanderie|lavage/i],
+      ['garage', /garage|carport|parking/i],
+      ['service', /mech|elec|furnace|utility|water tank|\btanks?\b|sprinkler|boiler|m[ée]canique|chaufferie/i],
+      ['closet', /closet|\bclo\b|w\.?i\.?c\.?|garde-?robe|wardrobe/i],
+      ['storage', /storage|rangement|pantry|locker|garde-manger|cold room/i],
+      ['outdoor', /balcon|porch|deck|terrace|terrasse|patio|veranda/i]
+    ];
+    const ROOM_LABEL = { bedroom: 'bedroom', bathroom: 'bathroom', kitchen: 'kitchen', stair: 'stair', entry: 'entrance', hallway: 'hallway', living: 'living space', dining: 'dining room', laundry: 'laundry', garage: 'garage', service: 'service room', closet: 'closet', storage: 'storage', outdoor: 'balcony or deck', other: 'room' };
+    const roomType = label => { for (const [t, re] of ROOM_TYPES) if (re.test(label)) return t; return 'other'; };
     const spaces = M.all('IFCSPACE').map(s => {
-      const label = str(s.args[7]) || name(s) || str(s.args[4]);
+      const label = (str(s.args[7]) || name(s) || str(s.args[4])).trim();
       const o = outline(M, s);
       const st = storeyOf(s.id);
       const hq = prop(s.id, ['Qto_SpaceBaseQuantities.Height', 'Qto_SpaceBaseQuantities.FinishCeilingHeight', /\.(Unbounded )?Height$/i]);
-      return { e: s, id: s.id, guid: gid(s), label, storey: st, outline: o, height: hq ? mm(hq.v) : o ? mm(o.height) : null, bedroom: BED.test(label), hall: !BED.test(label) && HALL.test(label) };
+      const type = roomType(label);
+      const aq = prop(s.id, ['Qto_SpaceBaseQuantities.NetFloorArea', 'Qto_SpaceBaseQuantities.GrossFloorArea', /\.(Net|Gross)?(Floor)?Area$/i]);
+      return { e: s, id: s.id, guid: gid(s), label, type, storey: st, outline: o, height: hq ? mm(hq.v) : o ? mm(o.height) : null, hkey: hq ? hq.key : o ? 'height of the room shape' : '',
+        area: o ? Math.round(polyArea(o.pts) * S * S / 1e4) / 100 : aq && typeof aq.v === 'number' ? Math.round(aq.v * (aq.t === 'IFCAREAMEASURE' ? S * S / 1e6 : 1) * 100) / 100 : null,
+        bedroom: type === 'bedroom', hall: type === 'hallway' };
     });
     const spaceById = new Map(spaces.map(s => [s.id, s]));
+    const rooms = spaces.filter(s => s.type !== 'unit' && s.type !== 'area');
+    const unitSpaces = spaces.filter(s => s.type === 'unit' && s.outline);
+    // the home (dwelling unit) a point sits in, where the model outlines homes as spaces named UNIT 1, UNIT 2...
+    const unitName = s => (s.label.match(/^\s*(?:unit|logement|suite|apt\.?|apartment)\s*#?\s*([0-9a-z]{1,3})\s*$/i) || [])[1];
+    const namedUnits = unitSpaces.filter(s => unitName(s));
+    const unitAt = (pt, st) => { const u = namedUnits.find(s => (!st || s.storey === st) && inside(pt, s.outline.pts)); return u ? 'Unit ' + unitName(u).toUpperCase() : null; };
+    for (const r of rooms) r.unit = r.outline ? unitAt(centroid(r.outline.pts), r.storey) : null;
+    // the room at a point in plan, on one storey
+    const roomAt = (pt, st) => { const c = rooms.filter(s => s.outline && (!st || s.storey === st) && inside(pt, s.outline.pts)); return c.sort((a, b) => (a.area || 1e9) - (b.area || 1e9))[0] || null; };
     // where a product sits: its space (containment, space boundary, or point in plan outline) and storey
     function locate(e) {
       let sp = spaceOf(e.id), how = sp ? 'contained in the room in the model' : '';
       const pt = apply(placementMatrix(M, M.deref(e.args[5])), [0, 0, 0]);
       let st = storeyOf(e.id);
       if (!sp && boundaries.has(e.id)) { sp = [...boundaries.get(e.id)][0]; how = 'bounds the room in the model'; }
+      if (sp && spaceById.get(sp) && (spaceById.get(sp).type === 'unit' || spaceById.get(sp).type === 'area')) sp = null;
       if (!sp) {
-        const cands = spaces.filter(s => s.outline && (!st || s.storey === st) && inside(pt, s.outline.pts));
+        const cands = rooms.filter(s => s.outline && (!st || s.storey === st) && inside(pt, s.outline.pts));
         const z = mm(pt[2]);
         const hit = cands.find(s => { const st2 = storeys.find(x => x.id === s.storey); const base = st2 ? st2.elev : 0; return z >= base - 50 && z <= base + (s.height || 3000) + 600; }) || cands[0];
         if (hit) { sp = hit.id; how = 'its position falls inside the room outline'; }
       }
       if (!st && sp) st = spaceById.get(sp).storey;
       return { space: sp, storey: st, how, pt, z: mm(pt[2]) };
+    }
+    // A door or window sits in a wall, between two rooms or between a room and the outside. Step a little to each side of
+    // its middle and see which room is there. Returns the rooms on the two sides (null = no room: outside, or not drawn).
+    function sides(e, width) {
+      const T = placementMatrix(M, M.deref(e.args[5]));
+      const st = storeyOf(e.id);
+      const w = typeof width === 'number' ? width : 0;
+      const found = [null, null];
+      for (const step of [350, 700, 1100]) {
+        for (const k of [0, 1]) {
+          if (found[k]) continue;
+          const d = (k ? -1 : 1) * step / S;
+          // the wall's thickness runs along the opening's local Y; some exporters use local Z for the opening direction
+          const p = apply(T, [w / 2, d, 0]);
+          found[k] = roomAt(p, st);
+        }
+      }
+      return { rooms: found, storey: st, mid: apply(T, [w / 2, 0, 0]) };
     }
 
     // ---------- building facts ----------
@@ -276,42 +434,147 @@
     const bid = building ? building.id : 0;
     const base = {}; const baseProv = {};
     const ov = opts.overrides || {};
+    const isSet = v => v !== undefined && v !== null && v !== '';
     const setBase = (k, v, from, text) => {
-      if (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'Set by you under About the building' }; return; }
+      if (isSet(ov[k])) { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'You set this', was: isSet(v) ? { v, from, note: text } : null }; return; }
+      if (!isSet(v)) return;
       base[k] = v; baseProv[k] = { from, note: text };
     };
     const g = building && obc(bid, 'group');
-    if (g) setBase('group', g, 'obc', 'OpenBuildingCode.group on the building');
-    else setBase('group', 'C', 'assumed', 'Assumed residential (Group C): this demo checks houses');
-    setBase('occupancy', 'residential', g && g !== 'C' ? 'derived' : 'assumed', 'Residential, from the major occupancy');
-    if (g && g !== 'C') base.occupancy = 'other';
+    const homeRooms = rooms.filter(r => ['bedroom', 'kitchen', 'living', 'dining', 'bathroom'].includes(r.type));
+    // Project parameters (OpenBEP names, OB_...): facts about the whole project that a model can carry on its
+    // building, site or project, in any property set. See docs/COMPLIANCE-REPORT.md for the list.
+    const projIds = [bid, ...M.all('IFCSITE').map(e => e.id), ...M.all('IFCPROJECT').map(e => e.id)].filter(x => x !== undefined && x !== null);
+    const pp = nm => { for (const id of projIds) { const P = props(id); for (const k in P) if (k.split('.').pop() === nm && P[k].v !== '' && P[k].v !== null && P[k].v !== undefined) return { v: P[k].v, key: k }; } };
+    const yes = v => v === true || v === 1 || /^(true|yes|oui|1|\.t\.)$/i.test(String(v).trim());
+    const ppMO = pp('OB_MajorOccupancy');
+    const ppG = ppMO && (/\b([A-F][1-4]?)\b/.exec(String(ppMO.v).replace(/group|groupe/i, '').trim().toUpperCase()) || /resid/i.test(ppMO.v) && [0, 'C'] || [])[1];
+    if (!g && ppG) setBase('group', ppG, 'obc', ppMO.key + ' on the project');
+    else if (g) setBase('group', g, 'obc', 'OpenBuildingCode.group on the building');
+    else if (homeRooms.length) setBase('group', 'C', 'derived', `Residential (Group C): the rooms are those of homes (${[...new Set(homeRooms.map(r => ROOM_LABEL[r.type]))].join(', ')})`);
+    else setBase('group', 'C', 'assumed', 'Assumed residential (Group C): the model does not name its rooms');
+    setBase('occupancy', base.group === 'C' ? 'residential' : ['F1', 'F2', 'F3'].includes(base.group) ? 'industrial' : 'other', 'derived', 'From the major occupancy group');
+
+    // how many homes: a property, a name that says so (duplex, fourplex...), home outlines, or one kitchen per home
+    const fullName = ((building ? name(building) : '') + ' ' + (fileName || '')).replace(/[_-]+/g, ' ');
+    const KIND = [[/six ?plex|6 ?plex/i, 6, 'sixplex'], [/five ?plex|5 ?plex/i, 5, 'fiveplex'], [/four ?plex|quad(ru)?plex|4 ?plex/i, 4, 'fourplex'], [/tri ?plex|3 ?plex/i, 3, 'triplex'], [/duplex|semi[- ]?detached|jumel/i, 2, 'duplex'],
+      [/row ?house|town ?house|town ?home|maison en rang[ée]e/i, 0, 'row of houses'], [/\badu\b|accessory dwelling|laneway|garden suite|coach house|tiny house/i, 1, 'accessory dwelling'], [/house|maison|bungalow|cottage|chalet/i, 1, 'house']];
+    const kindHit = KIND.find(k => k[0].test(fullName));
+    const unitNames = [...new Set(namedUnits.map(u => unitName(u).toUpperCase()))];
+    const kitchens = rooms.filter(r => r.type === 'kitchen').length;
+    const ppDU = pp('OB_DwellingUnits');
+    const du = building && obc(bid, 'dwelling_units');
+    if (typeof du === 'number') setBase('dwelling_units', du, 'obc', 'OpenBuildingCode.dwelling_units on the building');
+    else if (ppDU && Number(ppDU.v) > 0) setBase('dwelling_units', Number(ppDU.v), 'obc', ppDU.key + ' on the project');
+    else if (kindHit && kindHit[1] > 0) setBase('dwelling_units', kindHit[1], 'derived', `The model is named a ${kindHit[2]}`);
+    else if (kindHit) setBase('dwelling_units', Math.max(2, unitNames.length, kitchens), 'derived', `The model is named a ${kindHit[2]}${Math.max(unitNames.length, kitchens) > 2 ? `, and ${unitNames.length > kitchens ? unitNames.length + ' homes are outlined' : kitchens + ' rooms are kitchens'}` : ': at least 2 homes'}`);
+    else if (unitNames.length) setBase('dwelling_units', unitNames.length, 'derived', `${unitNames.length} home${unitNames.length > 1 ? 's are' : ' is'} outlined in the model (${unitNames.map(u => 'Unit ' + u).join(', ')})`);
+    else if (kitchens) setBase('dwelling_units', kitchens, 'derived', `${kitchens} room${kitchens > 1 ? 's are kitchens' : ' is a kitchen'}: one kitchen per home`);
+    else setBase('dwelling_units', 1, 'assumed', 'Assumed one home: the model does not say how many');
+    const ppSS = pp('OB_SecondarySuite');
+    const ss = building && obc(bid, 'secondary_suite') !== undefined ? obc(bid, 'secondary_suite') : ppSS ? yes(ppSS.v) : undefined;
+    setBase('secondary_suite', ss === undefined ? false : !!ss, ss === undefined ? 'assumed' : 'obc', ss === undefined ? 'Assumed none' : ppSS && !(building && obc(bid, 'secondary_suite') !== undefined) ? ppSS.key + ' on the project' : 'OpenBuildingCode.secondary_suite');
+    if (base.secondary_suite && base.dwelling_units !== 2) { base.dwelling_units = 2; baseProv.dwelling_units = { from: 'derived', note: 'A house with a secondary suite holds two homes' }; }
     const ih = building && obc(bid, 'is_house');
-    setBase('is_house', ih === undefined ? true : !!ih, ih === undefined ? 'assumed' : 'obc', ih === undefined ? 'Assumed a house: change it under About the building' : 'OpenBuildingCode.is_house on the building');
-    const ss = building && obc(bid, 'secondary_suite');
-    setBase('secondary_suite', !!ss, ss === undefined ? 'assumed' : 'obc', ss === undefined ? 'Assumed no secondary suite' : 'OpenBuildingCode.secondary_suite');
-    setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', 'A house with no secondary suite is one home');
-    setBase('homes_served', base.secondary_suite ? 2 : 1, 'derived', 'Homes in a house');
+    if (ih !== undefined) setBase('is_house', !!ih, 'obc', 'OpenBuildingCode.is_house on the building');
+    else setBase('is_house', base.dwelling_units === 1 || (base.dwelling_units === 2 && base.secondary_suite === true), 'derived', base.dwelling_units === 1 ? 'One home' : base.secondary_suite ? 'A house with a secondary suite' : `${base.dwelling_units} homes: not a single house`);
+    setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', base.is_house && !base.secondary_suite ? 'The building is one home' : 'The building holds more than one home');
+    setBase('homes_served', base.is_house ? (base.secondary_suite ? 2 : 1) : base.dwelling_units, 'derived', 'Homes in the building');
     const spk = building && prop(bid, ['Pset_BuildingCommon.SprinklerProtection', 'OpenBuildingCode.sprinklered', 'OpenBEP.OB_Sprinklered']);
-    setBase('sprinklered', spk ? !!spk.v : false, spk ? 'ifc' : 'assumed', spk ? spk.key + ' on the building' : 'Assumed not sprinklered');
+    setBase('sprinklered', spk ? !!spk.v : /sprinkler/i.test(rooms.map(r => r.label).join(' ')) ? true : false, spk ? 'ifc' : /sprinkler/i.test(rooms.map(r => r.label).join(' ')) ? 'derived' : 'assumed', spk ? spk.key + ' on the building' : /sprinkler/i.test(rooms.map(r => r.label).join(' ')) ? 'The model has a sprinkler room' : 'Assumed not sprinklered: the model does not say');
     setBase('service_only', false, 'assumed', 'Assumed the stairs serve living space, not only service rooms');
-    const floorish = s => !NOT_FLOOR.test(s.name) && (!spaces.length || spaces.some(x => x.storey === s.id));
-    const above = storeys.filter(s => s.elev >= -300 && floorish(s)).filter((s, i, a) => i === 0 || s.elev - a[i - 1].elev > 300);
-    const nst = building && prop(bid, ['OpenBuildingCode.storeys']);
+
+    // floors people use: levels that hold rooms, doors, windows or stairs (Revit also exports datum levels as storeys)
+    const holds = new Map();
+    for (const e of [...rooms.map(r => r.e), ...M.all('IFCDOOR', 'IFCWINDOW', 'IFCSTAIR', 'IFCSTAIRFLIGHT', 'IFCDOORSTANDARDCASE', 'IFCWINDOWSTANDARDCASE')]) { const st = storeyOf(e.id); if (st) holds.set(st, (holds.get(st) || 0) + 1); }
+    const floorish = s => !NOT_FLOOR.test(s.name) && (!holds.size || holds.has(s.id));
+    const floors = storeys.filter(floorish).filter((s, i, a) => i === 0 || s.elev - a[i - 1].elev > 300);
+    // ground level: a level named grade, else 0
+    const gradeLvl = storeys.find(s => /grade|sol fini|niveau du sol/i.test(s.name));
+    const grade = gradeLvl ? gradeLvl.elev : null;
+    const firstStorey = floors.filter(s => s.elev <= (grade === null ? 0 : grade) + 2000).pop() || floors[0];
+    const above = floors.filter(s => firstStorey && s.elev >= firstStorey.elev - 1);
+    const nst = (building && prop(bid, ['OpenBuildingCode.storeys'])) || (pp('OB_StoreysAboveGrade') && { v: Number(pp('OB_StoreysAboveGrade').v), key: pp('OB_StoreysAboveGrade').key });
     if (nst) setBase('storeys', nst.v, 'obc', nst.key + ' on the building');
-    else if (above.length) setBase('storeys', above.length, 'derived', `Counted ${above.length} storey${above.length > 1 ? 's' : ''} at or above ground level`);
-    const ba = building && prop(bid, ['OpenBuildingCode.building_area', 'Qto_BuildingBaseQuantities.FootprintArea']);
+    else if (above.length) setBase('storeys', above.length, 'derived', `Counted ${above.length} floor${above.length > 1 ? 's' : ''} from the ${firstStorey.name} up${grade !== null ? ` (ground at ${Math.round(grade)} mm)` : ''}: ${above.map(s => s.name).join(', ')}`);
+    else setBase('storeys', undefined);
+    // footprint: the largest floor slab, else the rectangle the rooms and walls fit in (an upper bound)
+    const ba = (pp('OB_BuildingArea_m2') && { v: Number(pp('OB_BuildingArea_m2').v), key: 'Open: ' + pp('OB_BuildingArea_m2').key }) || (building && prop(bid, ['OpenBuildingCode.building_area', 'Qto_BuildingBaseQuantities.FootprintArea']));
     if (ba) setBase('building_area', ba.v, ba.key.startsWith('Open') ? 'obc' : 'ifc', ba.key + ' on the building');
-    else if (ov.building_area) setBase('building_area', null);
-    if (!('storeys' in base) && ov.storeys) setBase('storeys', null);
+    else {
+      // No footprint in the model: take the rectangle that holds every outside wall above ground. The real footprint
+      // cannot be larger, so a pass against a size limit is safe. If that rectangle is over the limit, fall back on the
+      // floor with the most room area.
+      const floorSet = new Set(above.map(x => x.id));
+      const wl = M.all('IFCWALL', 'IFCWALLSTANDARDCASE').filter(w => floorSet.has(storeyOf(w.id)));
+      const extW = wl.filter(w => (prop(w.id, ['Pset_WallCommon.IsExternal']) || {}).v === true);
+      const pts = (extW.length >= 3 ? extW : wl).flatMap(w => { const o = outline(M, w); return o ? o.pts : shapePoints(M, w, 60); });
+      const bb = pts.length ? bboxOf(pts) : null;
+      let best = bb ? (bb.x1 - bb.x0) * (bb.y1 - bb.y0) * S * S / 1e6 : 0, what = 'The rectangle that holds every outside wall above ground in the model: the real footprint is no larger';
+      if (!best || best > 600) {
+        const byFloor = above.map(st => spaces.filter(x => x.storey === st.id && x.type !== 'unit' && x.type !== 'area' && x.area).reduce((t, x) => t + x.area, 0));
+        const top = Math.max(0, ...byFloor);
+        if (top > 0 && (!best || top * 1.2 < best)) { best = top * 1.2; what = 'The room areas of the largest floor, plus 20% for walls (an estimate)'; }
+      }
+      if (best > 1) setBase('building_area', Math.round(best), 'derived', what); else setBase('building_area', undefined);
+    }
 
     const elements = [];
+    const tidy = {};
     const add = (kind, e, label, facts, extra = {}) => {
+      // Revit names a part "Family:Type:Id". Say what it is and where, and keep the id so it can be found in Revit.
+      const rv = /^([^:]+):([^:]+):(\d{4,})$/.exec(label || '');
+      if (rv && (kind === 'stair' || kind === 'guard')) {
+        tidy[kind] = (tidy[kind] || 0) + 1;
+        const sn = (storeys.find(x => x.id === extra._storey) || {}).name;
+        label = `${kind === 'stair' ? 'Stair' : 'Guard'} ${tidy[kind]}${sn ? ', ' + sn.toLowerCase().replace(/^./, c => c.toUpperCase()) : ''} (Revit id ${rv[3]})`;
+      }
       const id = e ? gid(e) : 'home';
       const f = { ...base, ...facts };
       prov[id] = { ...baseProv, ...(prov[id] || {}) };
       elements.push({ id, kind, label, source: { kind: 'ifc', file: fileName || 'model.ifc', ...(e ? { ifc_guid: id } : {}) }, facts: f, ...extra });
       return id;
     };
+
+    // ---------- doors and windows: their size and the rooms on each side ----------
+    const num = v => typeof v === 'number' ? v : null;
+    const OPERABLE = /casement|awning|slid|hung|operable|ouvrant|battant|coulissant|guillotine|auvent|tilt|hopper/i, FIXED = /fixed|\bfixe\b|\bfb\b|picture/i;
+    // Some exporters mark every door as inside. The IsExternal flag is used only where at least one door has it set.
+    const extTrusted = M.all('IFCDOOR', 'IFCDOORSTANDARDCASE').some(d => (prop(d.id, ['Pset_DoorCommon.IsExternal']) || {}).v === true);
+    const doors = M.all('IFCDOOR', 'IFCDOORSTANDARDCASE').map(d => {
+      const w = num(d.args[9]), h = num(d.args[8]);
+      const sd = sides(d, w);
+      const ext = prop(d.id, ['Pset_DoorCommon.IsExternal']);
+      const roomsHere = rooms.some(r => r.outline && r.storey === sd.storey);
+      const oneSide = !!sd.rooms[0] !== !!sd.rooms[1];
+      const outside = extTrusted ? !!(ext && ext.v === true) : roomsHere && oneSide;
+      return { e: d, id: d.id, guid: gid(d), name: name(d), w: w === null ? null : mm(w), h: h === null ? null : mm(h), rooms: sd.rooms, storey: sd.storey, mid: sd.mid, outside,
+        how: extTrusted ? 'Pset_DoorCommon.IsExternal' : 'a room on one side only', selfClosing: prop(d.id, ['Pset_DoorCommon.SelfClosing', 'OpenBuildingCode.self_closing']) };
+    });
+    const windows = M.all('IFCWINDOW', 'IFCWINDOWSTANDARDCASE').map(w => {
+      const W = num(w.args[9]), H = num(w.args[8]); const sd = sides(w, W); const loc = locate(w);
+      const ty = typeOf.get(w.id) ? M.get(typeOf.get(w.id)) : null; const nm = name(w) + ' ' + str(w.args[4]) + ' ' + (ty ? str(ty.args[2]) : '');
+      return { e: w, id: w.id, name: name(w).replace(/:\d+$/, ''), w: W === null ? null : mm(W), h: H === null ? null : mm(H), rooms: sd.rooms.filter(Boolean), storey: sd.storey || loc.storey, space: loc.space, pt: loc.pt, z: loc.z,
+        operable: FIXED.test(nm) ? false : OPERABLE.test(nm) ? true : null, style: /casement|battant/i.test(nm) ? 'casement' : /slid|coulissant/i.test(nm) ? 'slider' : /hung|guillotine/i.test(nm) ? 'hung' : /awning|auvent|hopper/i.test(nm) ? 'awning' : '' };
+    });
+    const windowsPlaced = windows.some(w => w.rooms.length || w.space);
+    // Clear opening of a window. A property wins. Otherwise an estimate from the frame size and the way it opens, which
+    // the result says is an estimate; or, when even the whole frame is too small, the frame itself (a sure failure).
+    function opening(w) {
+      const a = obc(w.id, 'window_opening_area'), sdim = obc(w.id, 'window_opening_min_side');
+      if (a !== undefined) return { area: a, side: sdim, from: 'obc', note: `${w.name || 'Window'}: OpenBuildingCode.window_opening_area` };
+      if (w.w === null || w.h === null) return null;
+      if (w.operable !== false) {
+        let ow = null, oh = null;
+        if (w.style === 'casement') { ow = w.w - 100; oh = w.h - 100; }
+        else if (w.style === 'slider') { ow = w.w / 2 - 60; oh = w.h - 100; }
+        else if (w.style === 'hung') { ow = w.w - 100; oh = w.h / 2 - 60; }
+        if (ow !== null && ow > 0 && oh > 0) return { area: Math.round(ow * oh / 1e4) / 100, side: Math.round(Math.min(ow, oh)), from: 'derived', note: `Estimate for ${w.name || 'the window'}: a ${w.style} window ${Math.round(w.w)} × ${Math.round(w.h)} mm opens about ${Math.round(ow)} × ${Math.round(oh)} mm (frame less 50 mm a side${w.style === 'casement' ? '' : ', half the sash'}). Put the maker's clear opening in OpenBuildingCode.window_opening_area to replace it` };
+      }
+      const fa = w.w * w.h / 1e6;
+      if (fa < 0.35 || Math.min(w.w, w.h) < 380) return { area: Math.round(fa * 100) / 100, side: Math.round(Math.min(w.w, w.h)), from: 'derived', note: `${w.name || 'Window'}: the whole frame is ${Math.round(w.w)} × ${Math.round(w.h)} mm, so the opening cannot be larger` };
+      return null;
+    }
 
     // ---------- smoke alarms ----------
     const SMOKE = /smoke|fum[ée]e/i;
@@ -334,10 +597,13 @@
     const allTrue = (arr, k) => arr.length && arr.every(a => a[k] === true) ? true : arr.some(a => a[k] === false) ? false : undefined;
 
     // ---------- home element ----------
-    const homeFacts = { home: true, alarm_count: alarms.length };
+    // A model with no smoke alarm at all has most likely left them out of the drawing. Saying "fails" would be a guess, so the alarm questions stay open until the person says the model is complete.
+    const alarmsDrawn = alarms.length > 0 || ov.alarms_drawn === true || !!(pp('OB_SmokeAlarmsModelled') && yes(pp('OB_SmokeAlarmsModelled').v));
+    const homeFacts = { home: true };
+    if (alarmsDrawn) homeFacts.alarm_count = alarms.length;
     const hid = building ? gid(building) : 'home';
     const nh = (f, from, t) => note(hid, f, from, t);
-    nh('alarm_count', 'ifc', `${alarms.length} smoke alarm${alarms.length === 1 ? '' : 's'} found (IfcSensor of type SMOKESENSOR, or a device named smoke alarm)`);
+    if (alarmsDrawn) nh('alarm_count', ov.alarms_drawn === true && !alarms.length ? 'user' : 'ifc', ov.alarms_drawn === true && !alarms.length ? 'You said the model is complete, and it has no smoke alarms' : `${alarms.length} smoke alarm${alarms.length === 1 ? '' : 's'} found (IfcSensor of type SMOKESENSOR, or a device named smoke alarm)`);
     const L = allTrue(alarms, 'listed'); if (L !== undefined) { homeFacts.alarms_listed = L; nh('alarms_listed', 'obc', L ? 'Every alarm names CAN/ULC-S531' : 'At least one alarm names another standard'); }
     const HW = allTrue(alarms, 'hardwired'); if (HW !== undefined) { homeFacts.alarms_hardwired = HW; nh('alarms_hardwired', 'obc', 'OpenBuildingCode.hardwired on each alarm'); }
     const BB = allTrue(alarms, 'battery'); if (BB !== undefined) { homeFacts.alarms_battery_backup = BB; nh('alarms_battery_backup', 'obc', 'OpenBuildingCode.battery_backup on each alarm'); }
@@ -351,17 +617,57 @@
     }
     const og = building ? obc(bid, 'off_grid') : undefined;
     homeFacts.off_grid = !!og; nh('off_grid', og === undefined ? 'assumed' : 'obc', og === undefined ? 'Assumed the building has electricity' : 'OpenBuildingCode.off_grid on the building');
-    add('home', building, 'The whole house', homeFacts);
+    // rooms, people and the way out
+    const beds = rooms.filter(r => r.type === 'bedroom');
+    if (rooms.length) {
+      homeFacts.bedrooms = beds.length; nh('bedrooms', 'derived', beds.length ? `Rooms named as bedrooms: ${beds.length}` : 'No room is named as a bedroom');
+      if (beds.length) { homeFacts.occupant_load = 2 * beds.length; nh('occupant_load', 'derived', `2 people × ${beds.length} bedroom${beds.length > 1 ? 's' : ''}`); }
+    }
+    const entries = doors.filter(d => d.outside && d.w !== null && !d.rooms.some(r => r && (r.type === 'garage' || r.type === 'outdoor')));
+    if (entries.length) { const wd = entries.reduce((a, b) => b.w > a.w ? b : a); homeFacts.entrance_door_width = wd.w; nh('entrance_door_width', 'ifc', `The widest of ${entries.length} outside door${entries.length > 1 ? 's' : ''}: ${wd.name.replace(/:\d+$/, '') || 'door'}`); }
+    // Storeys between each floor of a home and a floor with a way out. A way out is a door with the home on one side only.
+    const floorIdx = new Map(floors.map((s, i) => [s.id, i]));
+    function wayOut(unit) {
+      const mine = r => r && (unit === null ? true : r.unit === unit);
+      const used = [...new Set((unit === null ? (rooms.length ? rooms : spaces) : rooms.filter(mine)).map(r => r.storey).filter(st => floorIdx.has(st)))];
+      if (unit === null && !used.length) floors.forEach(s => used.push(s.id));
+      const exits = doors.filter(d => {
+        if (unit === null) { if (!d.outside) return false; }
+        else if (!(mine(d.rooms[0]) !== mine(d.rooms[1]))) return false;
+        const st = storeys.find(s => s.id === d.storey);
+        const open = !d.rooms[0] || !d.rooms[1]; // leads straight outside: must be within 1.5 m of the ground
+        return floorIdx.has(d.storey) && !(open && st && grade !== null && st.elev - grade > 1500) && !(open && st && grade === null && firstStorey && st.elev - firstStorey.elev > 1500);
+      }).map(d => floorIdx.get(d.storey));
+      if (!used.length) return null;
+      let worst = 0, far = null;
+      if (exits.length) for (const st of used) { const i = floorIdx.get(st); const dmin = Math.min(...exits.map(j => Math.abs(i - j))); if (dmin > worst) { worst = dmin; far = st; } }
+      return { storeys: used.length, worst: exits.length ? worst : null, far, exitNames: [...new Set(exits)].map(j => floors[j].name) };
+    }
+    const scopes = base.is_house && !base.secondary_suite ? [null] : [...new Set(rooms.map(r => r.unit).filter(Boolean))];
+    const ways = scopes.map(u => ({ u, w: wayOut(u) })).filter(x => x.w);
+    if (ways.length && ways.length === scopes.length) {
+      const hs = ways.reduce((a, b) => b.w.storeys > a.w.storeys ? b : a), wo = ways.reduce((a, b) => (b.w.worst || 0) > (a.w.worst || 0) ? b : a);
+      homeFacts.home_storeys = hs.w.storeys; nh('home_storeys', 'derived', hs.u ? `${hs.u} has rooms on ${hs.w.storeys} floor${hs.w.storeys > 1 ? 's' : ''}, the most of any home` : `Rooms on ${hs.w.storeys} floor${hs.w.storeys > 1 ? 's' : ''}, basement included`);
+      if (ways.every(x => x.w.worst !== null)) { homeFacts.storeys_to_way_out = wo.w.worst; nh('storeys_to_way_out', 'derived', `${wo.u ? wo.u + ': ' : ''}way out on ${wo.w.exitNames.join(' and ')}${wo.w.worst ? `; ${storeys.find(s => s.id === wo.w.far).name} is ${wo.w.worst} storey${wo.w.worst > 1 ? 's' : ''} away` : '; every floor with rooms is within one storey'}`); }
+      if (wo.w.worst > 1) {
+        // the alternative: a balcony, or a window at least 1 m high and 0.55 m wide, sill within 1 m of the floor and 7 m of the ground
+        const st = storeys.find(s => s.id === wo.w.far);
+        const balc = rooms.some(r => r.type === 'outdoor' && r.storey === st.id);
+        const win = windows.find(w => w.storey === st.id && w.operable !== false && w.h >= 1000 && w.w >= 550 && w.z - st.elev <= 1000 && w.z - (grade === null ? firstStorey.elev : grade) <= 7000);
+        homeFacts.far_floor_escape = !!(balc || win); nh('far_floor_escape', 'derived', balc ? `${st.name} has a balcony` : win ? `${st.name} has an openable window ${Math.round(win.w)} × ${Math.round(win.h)} mm with its sill ${Math.round(win.z - st.elev)} mm above the floor` : `${st.name} has no balcony and no window that is large, low and openable enough`);
+      }
+    }
+    add('home', building, base.is_house ? 'The whole house' : 'The whole building', homeFacts);
 
     // ---------- storeys ----------
-    const hasSpaces = spaces.length > 0;
-    for (const st of storeys) {
-      const sps = spaces.filter(s => s.storey === st.id);
-      if ((hasSpaces && !sps.length) || NOT_FLOOR.test(st.name)) continue;
+    const hasSpaces = rooms.length > 0;
+    for (const st of floors) {
+      const sps = rooms.filter(s => s.storey === st.id);
+      if (hasSpaces && !sps.length) continue;
       const f = { storey: true }; const id = st.guid;
       const here = alarms.filter(a => a.storey === st.id);
-      f.alarm_on_storey = here.length > 0;
-      note(id, 'alarm_on_storey', 'ifc', here.length ? `${here.length} alarm${here.length > 1 ? 's' : ''} on this storey` : 'No smoke alarm found on this storey');
+      if (alarmsDrawn) f.alarm_on_storey = here.length > 0;
+      if (alarmsDrawn) note(id, 'alarm_on_storey', 'ifc', here.length ? `${here.length} alarm${here.length > 1 ? 's' : ''} on this storey` : 'No smoke alarm found on this storey');
       if (hasSpaces) {
         const beds = sps.filter(s => s.bedroom);
         f.storey_has_bedrooms = beds.length > 0;
@@ -370,8 +676,8 @@
           const halls = sps.filter(s => s.hall);
           if (halls.length) {
             const inHall = here.filter(a => halls.some(h => h.id === a.space));
-            f.alarm_between_bedrooms = inHall.length > 0;
-            note(id, 'alarm_between_bedrooms', 'derived', inHall.length ? `Alarm in ${spaceById.get(inHall[0].space).label}` : `No alarm in the hallway (${halls.map(h => h.label).join(', ')})`);
+            if (alarmsDrawn) f.alarm_between_bedrooms = inHall.length > 0;
+            if (alarmsDrawn) note(id, 'alarm_between_bedrooms', 'derived', inHall.length ? `Alarm in ${spaceById.get(inHall[0].space).label}` : `No alarm in the hallway (${halls.map(h => h.label).join(', ')})`);
           } else {
             const v = obc(st.id, 'alarm_between_bedrooms');
             if (v !== undefined) { f.alarm_between_bedrooms = !!v; note(id, 'alarm_between_bedrooms', 'obc', 'OpenBuildingCode.alarm_between_bedrooms on the storey'); }
@@ -381,29 +687,158 @@
       add('storey', st.e, st.name, f, { _storey: st.id });
     }
 
-    // ---------- bedrooms (smoke alarm, escape window) ----------
-    const windows = M.all('IFCWINDOW', 'IFCWINDOWSTANDARDCASE').map(w => ({ e: w, id: w.id, ...locate(w) }));
-    for (const b of spaces.filter(s => s.bedroom)) {
-      const id = b.guid, f = { bedroom: true, drop: 0 };
-      note(id, 'drop', 'assumed', 'A room floor has no drop beside it');
-      const al = alarms.filter(a => a.space === b.id);
-      f.alarm_in_room = al.length > 0;
-      note(id, 'alarm_in_room', 'derived', al.length ? `${al[0].name || 'Smoke alarm'} (${al[0].how})` : 'No smoke alarm found in this room');
-      const ws = windows.filter(w => w.space === b.id || (boundaries.get(w.id) || new Set()).has(b.id));
-      if (ws.length) {
-        const scored = ws.map(w => ({ w, area: obc(w.id, 'window_opening_area'), side: obc(w.id, 'window_opening_min_side'), well: obc(w.id, 'window_well_clearance'), inwell: obc(w.id, 'window_in_well') }));
-        scored.sort((a, b) => (b.area || 0) - (a.area || 0));
-        const w = scored[0];
-        if (w.area !== undefined) { f.window_opening_area = w.area; note(id, 'window_opening_area', 'obc', `${name(w.w.e) || 'Window'}: OpenBuildingCode.window_opening_area (largest of ${ws.length})`); }
-        if (w.side !== undefined) { f.window_opening_min_side = w.side; note(id, 'window_opening_min_side', 'obc', `${name(w.w.e) || 'Window'}: OpenBuildingCode.window_opening_min_side`); }
-        const st = storeys.find(s => s.id === b.storey);
-        if (w.inwell !== undefined) { f.window_in_well = !!w.inwell; note(id, 'window_in_well', 'obc', 'OpenBuildingCode.window_in_well'); }
-        else if (w.well !== undefined) { f.window_in_well = true; note(id, 'window_in_well', 'derived', 'The window has a window well clearance, so it opens into a well'); }
-        else if (st && st.elev >= -300) { f.window_in_well = false; note(id, 'window_in_well', 'derived', 'A window on a storey at or above ground does not open into a well'); }
-        if (w.well !== undefined) { f.window_well_clearance = w.well; note(id, 'window_well_clearance', 'obc', 'OpenBuildingCode.window_well_clearance'); }
-      } else warnings.push(`${b.label}: no window found in this bedroom. Put windows in the room (spatial containment or space boundaries) so its escape window can be checked.`);
-      add('bedroom', b.e, b.label, f, { _space: b.id, _storey: b.storey, _parts: [b.id, ...ws.map(w => w.id), ...al.map(a => a.id)] });
+    // ---------- rooms: bedrooms (smoke alarm, escape window), hallways (width) and the rest (ceiling height) ----------
+    const publicCorridor = r => {
+      if (base.is_house) return [false, 'derived', 'The building is one house, so every hallway is inside a home'];
+      if (r.unit) return [false, 'derived', `Inside ${r.unit}`];
+      if (namedUnits.length) return [true, 'derived', 'Outside every home outlined in the model, so it is shared'];
+      const near = doors.filter(d => d.rooms.some(x => x && x.id === r.id)).flatMap(d => d.rooms).filter(x => x && x.id !== r.id);
+      const priv = near.find(x => x.type === 'bedroom' || x.type === 'bathroom');
+      if (priv) return [false, 'derived', `A door leads straight to ${priv.label.toLowerCase()}, so this hallway is inside a home`];
+      return [undefined];
+    };
+    const ceilings = M.all('IFCCOVERING').filter(c => { const t = enumOf(c.args[8]); return t === 'CEILING' || (!t || t === 'NOTDEFINED' || t === 'USERDEFINED') && /ceiling|plafond/i.test(name(c) + ' ' + str(c.args[4])); }).filter(c => !/soffit|soffite/i.test(name(c)))
+      .map(c => { const b = bboxOf(shapePoints(M, c, 400).map(p => [mm(p[0]), mm(p[1]), mm(p[2])])); return b && { ...b, name: name(c).replace(/:\d+$/, '') }; }).filter(Boolean);
+    const roomList = [];
+    for (const b of rooms) {
+      const stName = (storeys.find(s => s.id === b.storey) || {}).name || '';
+      roomList.push({ id: b.guid, label: b.label, type: b.type, type_label: ROOM_LABEL[b.type] || b.type, storey: stName, area: b.area, height: b.height, unit: b.unit });
+      if (!['bedroom', 'hallway', 'living', 'dining', 'kitchen', 'bathroom', 'entry', 'laundry', 'other'].includes(b.type)) continue;
+      const id = b.guid, f = { room: true, room_type: b.type };
+      note(id, 'room_type', 'derived', `Named "${b.label}" in the model`);
+      if (b.area !== null) { f.room_area = b.area; note(id, 'room_area', 'derived', 'Area of the room outline'); }
+      // Ceiling height: a property that says so, else the ceiling drawn over the room. The height of the room object
+      // itself is not used: in Revit it is a default (often 8 feet), not the ceiling.
+      const chp = prop(b.id, ['OpenBuildingCode.ceiling_height', 'Qto_SpaceBaseQuantities.FinishCeilingHeight', /\.(Finish ?)?Ceiling ?Height$/i, /\.Clear ?Height$/i]);
+      const bst = storeys.find(s => s.id === b.storey);
+      if (chp && typeof chp.v === 'number' && chp.v > 0) { f.ceiling_height = Math.round(lenOf(chp)); note(id, 'ceiling_height', chp.key.startsWith('Open') ? 'obc' : 'ifc', chp.key); }
+      else if (b.outline && bst && ceilings.length) {
+        const c = centroid(b.outline.pts).map(v => mm(v));
+        const nextUp = storeys.filter(x => x.elev > bst.elev + 1800 && !/ceiling|plafond/i.test(x.name)).map(x => x.elev)[0]; const top = Math.min(bst.elev + 4500, nextUp === undefined ? Infinity : nextUp + 50);
+        const over = ceilings.filter(k => k.x0 <= c[0] && c[0] <= k.x1 && k.y0 <= c[1] && c[1] <= k.y1 && k.z0 > bst.elev + 1500 && k.z0 < top).sort((x, y) => x.z0 - y.z0)[0];
+        if (over) { f.ceiling_height = Math.round(over.z0 - bst.elev); note(id, 'ceiling_height', 'derived', `The ceiling drawn over the middle of the room (${over.name || 'IfcCovering'}) is ${Math.round(over.z0 - bst.elev)} mm above the floor level`); }
+      }
+      let kind = 'room', parts = [b.id];
+      if (b.type === 'hallway') {
+        kind = 'hallway';
+        const cw = b.outline ? clearWidth(b.outline.pts, 900 / S) : null;
+        if (cw !== null) { f.hallway_width = Math.round(mm(cw)); note(id, 'hallway_width', 'derived', 'The narrowest distance between two facing walls of the room outline, where they face each other for at least 900 mm (a shorter pinch, such as a door recess, is not counted)'); }
+        const [pc, from, why] = publicCorridor(b);
+        if (pc !== undefined) { f.public_corridor = pc; b.public = pc; note(id, 'public_corridor', from, why); }
+        const nok = obc(b.id, 'hallway_narrow_ok');
+        f.hallway_narrow_ok = nok === undefined ? false : !!nok; note(id, 'hallway_narrow_ok', nok === undefined ? 'derived' : 'obc', nok === undefined ? 'The model does not mark a second way out at the bedroom end of this hallway, so the full 860 mm applies' : 'OpenBuildingCode.hallway_narrow_ok');
+      }
+      if (b.type === 'bedroom') {
+        kind = 'bedroom'; f.bedroom = true; f.drop = 0;
+        note(id, 'drop', 'assumed', 'A room floor has no drop beside it');
+        const al = alarms.filter(a => a.space === b.id);
+        if (alarmsDrawn) f.alarm_in_room = al.length > 0;
+        if (alarmsDrawn) note(id, 'alarm_in_room', 'derived', al.length ? `${al[0].name || 'Smoke alarm'} (${al[0].how})` : 'No smoke alarm found in this room');
+        const ws = windows.filter(w => w.space === b.id || (boundaries.get(w.id) || new Set()).has(b.id) || w.rooms.some(r => r.id === b.id));
+        const outDoors = doors.filter(d => d.outside && d.rooms.some(r => r && r.id === b.id));
+        const eo = obc(b.id, 'has_escape_opening');
+        if (eo !== undefined) { f.has_escape_opening = !!eo; note(id, 'has_escape_opening', 'obc', 'OpenBuildingCode.has_escape_opening'); }
+        else if (outDoors.length) { f.has_escape_opening = true; note(id, 'has_escape_opening', 'derived', 'A door leads outside from this room'); }
+        else if (ws.some(w => w.operable !== false)) { f.has_escape_opening = true; note(id, 'has_escape_opening', 'derived', `${ws.length} window${ws.length > 1 ? 's' : ''} on this room's outside wall${ws.some(w => w.operable) ? ', at least one that opens' : ''}`); }
+        else if (ws.length) { f.has_escape_opening = false; note(id, 'has_escape_opening', 'derived', 'Every window in this room is fixed shut'); }
+        else if (b.outline && windowsPlaced) { f.has_escape_opening = false; note(id, 'has_escape_opening', 'derived', 'No outside window or door touches this room'); }
+        else warnings.push(`${b.label}: the model does not place its windows in rooms, so this bedroom's escape window can't be found.`);
+        if (ws.length) {
+          const scored = ws.map(w => ({ w, o: opening(w), well: obc(w.id, 'window_well_clearance'), inwell: obc(w.id, 'window_in_well') }));
+          scored.sort((x, y) => ((y.o && y.o.from === 'obc') - (x.o && x.o.from === 'obc')) || ((y.o ? y.o.area : -1) - (x.o ? x.o.area : -1)));
+          const w = scored[0];
+          if (w.o) {
+            f.window_opening_area = w.o.area; note(id, 'window_opening_area', w.o.from, w.o.note + (ws.length > 1 ? ` (the largest of ${ws.length} windows)` : ''));
+            if (w.o.side !== undefined) { f.window_opening_min_side = w.o.side; note(id, 'window_opening_min_side', w.o.from, w.o.from === 'obc' ? 'OpenBuildingCode.window_opening_min_side' : 'From the same estimate'); }
+          }
+          const st = storeys.find(s => s.id === b.storey);
+          if (w.inwell !== undefined) { f.window_in_well = !!w.inwell; note(id, 'window_in_well', 'obc', 'OpenBuildingCode.window_in_well'); }
+          else if (w.well !== undefined) { f.window_in_well = true; note(id, 'window_in_well', 'derived', 'The window has a window well clearance, so it opens into a well'); }
+          else if (st && firstStorey && st.elev >= firstStorey.elev - 1) { f.window_in_well = false; note(id, 'window_in_well', 'derived', 'A window on a storey at or above ground does not open into a well'); }
+          if (w.well !== undefined) { f.window_well_clearance = w.well; note(id, 'window_well_clearance', 'obc', 'OpenBuildingCode.window_well_clearance'); }
+        }
+        parts = [b.id, ...ws.map(w => w.id), ...al.map(a => a.id)];
+      }
+      add(kind, b.e, b.label + (b.unit ? `, ${b.unit}` : '') + (kind !== 'bedroom' && stName ? ` (${stName.toLowerCase()})` : ''), f, { _space: b.id, _storey: b.storey, _parts: parts });
     }
+
+    // ---------- doors ----------
+    let doorsSkipped = 0;
+    const doorSeen = new Map();
+    for (const d of doors) {
+      const [ra, rb] = d.rooms;
+      if ((!ra && !rb) || d.w === null) continue;
+      const types = [ra, rb].filter(Boolean).map(r => r.type);
+      let role;
+      if (types.includes('garage')) role = types.length === 2 && types.some(t => t !== 'garage') ? 'garage' : null;
+      else if (types.includes('bathroom')) role = 'bathroom';
+      else if (types.some(t => ['closet', 'storage', 'service', 'stair'].includes(t))) role = null;
+      else if (d.outside && !types.includes('outdoor')) role = 'outside';
+      else if (!ra || !rb) role = null; // a room on one side only and not an outside door: most often a closet with no room drawn
+      else role = 'room';
+      if (!role) { doorsSkipped++; continue; }
+      const id = d.guid, f = { door: true, door_role: role, door_width: Math.round(d.w) };
+      const sideName = r => r ? r.label.toLowerCase() : 'outside';
+      note(id, 'door_role', 'derived', { garage: 'Between the garage and the home', bathroom: 'A door to a bathroom', outside: `An outside door (${d.how})`, room: 'A door between rooms' }[role]);
+      note(id, 'door_width', 'ifc', 'Door width in the model (IfcDoor OverallWidth): the door leaf, not the clear opening');
+      if (d.h !== null) { f.door_height = Math.round(d.h); note(id, 'door_height', 'ifc', 'Door height in the model (IfcDoor OverallHeight)'); }
+      f.exterior = d.outside; note(id, 'exterior', 'derived', d.outside ? `Outside door (${d.how})` : 'A room on both sides');
+      const shared = [ra, rb].find(r => r && (r.public === true || (namedUnits.length && !r.unit && ['hallway', 'stair', 'entry'].includes(r.type))));
+      f.suite_exit = !base.is_house && !!shared; note(id, 'suite_exit', 'derived', f.suite_exit ? `Opens onto the shared ${ROOM_LABEL[shared.type]}` : base.is_house ? 'Doors in a house are exempt from the exit door sizes' : 'Does not open onto a shared corridor or stair');
+      const dd = obc(d.id, 'drop');
+      f.drop = dd !== undefined ? dd : 0; note(id, 'drop', dd !== undefined ? 'obc' : ra && rb ? 'derived' : 'assumed', dd !== undefined ? 'OpenBuildingCode.drop' : ra && rb ? 'A room on both sides, on the same floor' : 'An outside door is taken to open onto the ground, a landing, a balcony or a deck');
+      const cw = obc(d.id, 'door_clear_width'); if (cw !== undefined) { f.door_clear_width = cw; note(id, 'door_clear_width', 'obc', 'OpenBuildingCode.door_clear_width'); }
+      if (role === 'garage') {
+        f.opens_into_bedroom = types.includes('bedroom'); note(id, 'opens_into_bedroom', 'derived', `The door leads to ${sideName(ra && ra.type === 'garage' ? rb : ra)}`);
+        if (d.selfClosing && typeof d.selfClosing.v === 'boolean') { f.self_closing = d.selfClosing.v; note(id, 'self_closing', 'ifc', d.selfClosing.key); }
+      }
+      // identical doors between the same kinds of room are listed once, with a count
+      const st = (storeys.find(s => s.id === d.storey) || {}).name || '';
+      add('door', d.e, `Door: ${sideName(ra)} / ${sideName(rb)}${st ? ` (${st.toLowerCase()})` : ''}`, f, { _storey: d.storey, _parts: [d.id] });
+    }
+    if (doorsSkipped) warnings.push(`${doorsSkipped} door${doorsSkipped > 1 ? 's' : ''} to closets, storage, service rooms, stairs and garages ${doorsSkipped > 1 ? 'were' : 'was'} not checked for size: the code's door table names "walk-in closets" and "utility rooms" without defining them (bug CA-036).`);
+    if (doors.length && !rooms.some(r => r.outline)) warnings.push(`The model has ${doors.length} doors but no room outlines, so the checker can't tell which room each door serves. Only the main entrance was checked.`);
+
+    // ---------- walls between homes (fire separations) ----------
+    // A fire rating as minutes, from a property ("45MIN", "1", "1 HR") or a wall type name ("Demising Wall - 1 HR FRR").
+    const rating = v => {
+      const t = String(v === null || v === undefined ? '' : v).trim(); if (!t) return null;
+      let m;
+      if ((m = t.match(/(\d+(?:[.,]\d+)?)\s*(?:h\b|hr|hour|heure)/i))) return Math.round(parseFloat(m[1].replace(',', '.')) * 60);
+      if ((m = t.match(/(\d+)\s*min/i))) return +m[1];
+      if (/^\d+(\.\d+)?$/.test(t)) { const n = parseFloat(t); return n === 0 ? null : n <= 4 ? Math.round(n * 60) : n; }
+      return null;
+    };
+    const separations = new Map();
+    if (!base.is_house && namedUnits.length > 0) {
+      for (const w of M.all('IFCWALL', 'IFCWALLSTANDARDCASE')) {
+        const o = outline(M, w); if (!o || o.pts.length < 3) continue;
+        const st = storeyOf(w.id); if (!st || !namedUnits.some(u => u.storey === st)) continue;
+        let L = 0, dir = [1, 0];
+        for (let i = 0; i < o.pts.length; i++) { const a = o.pts[i], b = o.pts[(i + 1) % o.pts.length]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > L) { L = l; dir = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; } }
+        const mr = minRect(o.pts); if (!mr || mm(L) < 600) continue;
+        const c = centroid(o.pts), n = [-dir[1], dir[0]], off = mr[1] / 2 + 250 / S;
+        const A = [c[0] + n[0] * off, c[1] + n[1] * off], B = [c[0] - n[0] * off, c[1] - n[1] * off];
+        const who = pt => { const u = unitAt(pt, st); if (u) return u; const r = roomAt(pt, st); return r && !r.unit && ['hallway', 'stair', 'entry'].includes(r.type) ? 'the shared ' + ROOM_LABEL[r.type] : null; };
+        const ua = who(A), ub = who(B);
+        if (!ua || !ub || ua === ub || (!/^Unit /.test(ua) && !/^Unit /.test(ub))) continue;
+        const tn = (str(w.args[4]) || name(w)).replace(/^Basic Wall:/, '').replace(/:\d+$/, '');
+        const pr = prop(w.id, ['OpenBuildingCode.fire_rating', 'Pset_WallCommon.FireRating']);
+        const fromProp = pr ? rating(pr.v) : null, fromName = rating((tn.match(/\d+(?:[.,]\d+)?\s*(?:h\b|hr|hour|heure|min)[^,;]*/i) || [''])[0]);
+        const key = [ua, ub].sort().join(' and ') + '|' + tn;
+        if (!separations.has(key)) separations.set(key, { e: w, pair: [ua, ub].sort(), tn, ids: [], fromProp, fromName, pkey: pr && pr.key, storey: st });
+        separations.get(key).ids.push(w.id);
+      }
+      const unitStoreys = u => new Set(namedUnits.filter(x => 'Unit ' + unitName(x).toUpperCase() === u).map(x => x.storey)).size;
+      for (const sp of separations.values()) {
+        const id = gid(sp.e), f = { separation: true };
+        const r = sp.fromProp !== null && sp.fromName !== null ? Math.max(sp.fromProp, sp.fromName) : sp.fromProp !== null ? sp.fromProp : sp.fromName;
+        if (r !== null) { f.fire_rating = r; note(id, 'fire_rating', 'ifc', sp.fromName !== null && sp.fromName !== sp.fromProp ? `The wall type is named "${sp.tn}"${sp.pkey ? `; its ${sp.pkey} property says ${sp.fromProp === null ? 'nothing' : sp.fromProp + ' min'}` : ''}` : sp.pkey); }
+        f.home_storeys = Math.max(...sp.pair.filter(u => /^Unit /.test(u)).map(unitStoreys)); note(id, 'home_storeys', 'derived', 'The most floors any home beside this wall is outlined on');
+        add('separation', sp.e, `Wall between ${sp.pair.join(' and ')}: ${sp.tn} (${sp.ids.length} wall${sp.ids.length > 1 ? 's' : ''})`, f, { _storey: sp.storey, _parts: sp.ids });
+      }
+    }
+    if (!base.is_house && !separations.size) warnings.push(namedUnits.length ? 'No wall was found between two of the homes outlined in the model, so fire separations were not checked.' : 'Fire separations between homes were not checked: the model does not outline each home. Add a space named UNIT 1, UNIT 2 and so on around each home.');
 
     // ---------- stairs and guards ----------
     const railConflicts = [];
@@ -424,6 +859,15 @@
     });
     if (railConflicts.length) warnings.push(`${railConflicts.length} railing${railConflicts.length > 1 ? 's give' : ' gives'} two different heights (for example ${railConflicts[0]}), so their heights were not checked. Put the real height in OpenBuildingCode.handrail_height or guard_height.`);
     const railById = new Map(railings.map(r => [r.id, r]));
+    // extent of a product and everything grouped under it, in millimetres
+    const bbCache = new Map();
+    const descAll = id => { const out = [id]; const stk = [id]; while (stk.length) { const x = stk.pop(); for (const k of kids.get(x) || []) { out.push(k); stk.push(k); } } return out; };
+    const extent = id => {
+      if (bbCache.has(id)) return bbCache.get(id);
+      const pts = descAll(id).flatMap(x => { const e = M.get(x); return e && e.args.length > 6 ? shapePoints(M, e, 1500) : []; });
+      const b = bboxOf(pts.map(p => [mm(p[0]), mm(p[1]), mm(p[2])])); bbCache.set(id, b ? { ...b, pts } : null); return bbCache.get(id);
+    };
+    const overlap = (a, b, pad) => a && b && a.x0 - pad < b.x1 && b.x0 - pad < a.x1 && a.y0 - pad < b.y1 && b.y0 - pad < a.y1 && Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0) > 300;
     const STRAIGHT = /^(STRAIGHT_RUN_STAIR|TWO_STRAIGHT_RUN_STAIR|QUARTER_LANDING_STAIR|HALF_LANDING_STAIR|THREE_QUARTER_TURN_STAIR|DOUBLE_RETURN_STAIR|STRAIGHT)$/;
     const TAPER = /(WINDING|SPIRAL|CURVED|FREEFORM)/;
     const stairs = M.all('IFCSTAIR');
@@ -438,13 +882,27 @@
         const o = obc(src.id, fact) ?? (stairE ? obc(stairE.id, fact) : undefined);
         if (o !== undefined) { f[fact] = o; n(fact, 'obc', `OpenBuildingCode.${fact}`); return; }
         const p = prop(src.id, keys) || (stairE && stairE !== src ? prop(stairE.id, keys) : null);
-        if (p && typeof p.v === 'number') { f[fact] = unitless ? p.v : lenOf(p); n(fact, 'ifc', p.key); return; }
+        if (p && typeof p.v === 'number' && p.v > 0) { f[fact] = unitless ? p.v : lenOf(p); n(fact, 'ifc', p.key); return; }
         if (attrIdx !== undefined && flightE && typeof flightE.args[attrIdx] === 'number') { f[fact] = unitless ? flightE.args[attrIdx] : mm(flightE.args[attrIdx]); n(fact, 'ifc', `IfcStairFlight attribute ${['NumberOfRisers', 'NumberOfTreads', 'RiserHeight', 'TreadLength'][attrIdx - 8]}`); }
       };
       pick('risers', ['Pset_StairFlightCommon.NumberOfRiser', 'Pset_StairCommon.NumberOfRiser', /Actual Number of Risers$/i, /NumberOfRisers?$/i], 8, true);
       pick('rise', ['Pset_StairFlightCommon.RiserHeight', 'Pset_StairCommon.RiserHeight', /Actual Riser Height$/i], 10);
       pick('run', ['Pset_StairFlightCommon.TreadLength', 'Pset_StairCommon.TreadLength', /Actual Tread Depth$/i], 11);
       pick('stair_width', [/Actual Run Width$/i, /\.(Clear ?)?Width$/i]);
+      let straightShape = false;
+      if (flightE && f.risers && f.run) {
+        // no width property: measure the flight's own shape. One side of the smallest rectangle around it is the going
+        // (treads × run); the other is the width.
+        const ex = extent(flightE.id); const mr = ex && minRect(ex.pts.map(q => [mm(q[0]), mm(q[1])]));
+        if (mr && f.stair_width !== undefined) { const going = (f.risers - 1) * f.run; straightShape = Math.min(Math.abs(mr[0] - going), Math.abs(mr[1] - going)) < Math.max(150, going * 0.12); }
+        else if (mr) {
+          const going = (f.risers - 1) * f.run; const wd = Math.abs(mr[0] - going) <= Math.abs(mr[1] - going) ? mr[1] : mr[0];
+          const fits = Math.min(Math.abs(mr[0] - going), Math.abs(mr[1] - going)) < Math.max(150, going * 0.12);
+          if (fits) straightShape = true;
+          if (fits && wd >= 500 && wd <= 3000) { f.stair_width = Math.round(wd); n('stair_width', 'derived', `Measured from the flight's shape in the model: ${Math.round(Math.max(mr[0], mr[1]))} × ${Math.round(Math.min(mr[0], mr[1]))} mm in plan, of which ${Math.round(going)} mm is the going`); }
+        }
+      }
+      if (f.stair_width !== undefined && f.stair_width < 300) delete f.stair_width;
       pick('headroom', [/\.Headroom$/i]);
       pick('flight_height', []);
       if (f.flight_height === undefined && f.risers && f.rise) { f.flight_height = Math.round(f.risers * f.rise); n('flight_height', 'derived', `${f.risers} risers × ${f.rise} mm`); }
@@ -461,23 +919,61 @@
       }
       const ext = prop(sid, ['Pset_StairCommon.IsExternal', 'Pset_StairFlightCommon.IsExternal']);
       f.exterior = ext ? !!ext.v : false; n('exterior', ext ? 'ifc' : 'assumed', ext ? ext.key : 'Assumed indoors');
-      f.within_home = !f.exterior && base.is_house; n('within_home', 'derived', f.within_home ? 'An indoor stair in a house is inside the home' : 'Outdoors, or not a house');
+      // does the stair serve one home?
+      let one, oneFrom = 'derived', oneWhy;
+      const sLoc = locate(flightE || stairE); const sRoom = sLoc.space && spaceById.get(sLoc.space);
+      // the home the stair sits in: by the middle of its shape, against the home outlines of its own floor, then of any floor
+      const sEx = extent((flightE || stairE).id); const sMid = sEx ? [(sEx.x0 + sEx.x1) / 2 / S, (sEx.y0 + sEx.y1) / 2 / S] : sLoc.pt;
+      const sUnit = unitAt(sMid, sLoc.storey) || unitAt(sLoc.pt, sLoc.storey) || unitAt(sMid, null) || unitAt(sLoc.pt, null);
+      const unitsOnFloor = namedUnits.some(u => u.storey === sLoc.storey);
+      if (base.is_house) { one = !base.secondary_suite; oneWhy = one ? 'The building is one home' : 'A house with a secondary suite: the stair may serve both homes'; }
+      else if (isSet(ov.stairs_shared)) { one = !ov.stairs_shared; oneFrom = 'user'; oneWhy = 'You set this'; }
+      else if (sUnit) { one = true; oneWhy = `Inside ${sUnit}`; }
+      else if (sRoom && sRoom.unit) { one = true; oneWhy = `Inside ${sRoom.unit}`; }
+      else if (namedUnits.length && unitsOnFloor && unitNames.length >= base.dwelling_units) { one = false; oneWhy = 'Outside every home outlined in the model, so it is shared'; }
+      else if (kindHit && kindHit[2] === 'row of houses') { one = true; oneWhy = 'In a row of houses each stair is inside one home'; }
+      else { one = true; oneFrom = 'assumed'; oneWhy = 'Assumed inside one home: the model does not outline its homes. Change it under About the building'; }
+      f.serves_one_home = one; n('serves_one_home', oneFrom, oneWhy);
+      f.homes_served = one ? 1 : base.dwelling_units; n('homes_served', 'derived', one ? 'One home' : 'Every home in the building');
+      f.within_home = !f.exterior && (base.is_house || one); n('within_home', 'derived', f.within_home ? 'An indoor stair inside a home' : f.exterior ? 'Outdoors' : 'Shared between homes');
       const fe = prop(sid, ['Pset_StairCommon.FireExit']);
       f.exit_stair = fe ? !!fe.v : false; n('exit_stair', fe ? 'ifc' : 'assumed', fe ? fe.key : 'Assumed not a required exit stair (a stair inside a house usually is not)');
-      f.stair_class = base.service_only ? 'service' : base.serves_one_home ? 'private' : 'public'; n('stair_class', 'derived', f.stair_class === 'private' ? 'Private: it serves one home' : 'Public: it serves more than one home');
+      f.stair_class = base.service_only ? 'service' : (base.is_house || one) ? 'private' : 'public'; n('stair_class', 'derived', f.stair_class === 'private' ? (base.is_house && !one ? 'Private: inside a house with a secondary suite' : 'Private: it serves one home') : 'Public: it serves more than one home');
+      const slope = obc(src.id, 'lands_on_slope');
+      f.lands_on_slope = slope === undefined ? false : !!slope; n('lands_on_slope', slope !== undefined ? 'obc' : f.exterior ? 'assumed' : 'derived', slope !== undefined ? 'OpenBuildingCode.lands_on_slope' : f.exterior ? 'Assumed to land on level ground' : 'An indoor stair lands on level floors');
       const tp = stairE ? enumOf(stairE.args[8]) : '';
       const tt = obc(sid, 'tapered_treads');
       if (tt !== undefined) { f.tapered_treads = !!tt; n('tapered_treads', 'obc', 'OpenBuildingCode.tapered_treads'); }
       else if (STRAIGHT.test(tp)) { f.tapered_treads = false; n('tapered_treads', 'ifc', `Stair type ${tp.toLowerCase().replace(/_/g, ' ')}: no tapered treads`); }
       else if (TAPER.test(tp)) { f.tapered_treads = true; n('tapered_treads', 'ifc', `Stair type ${tp.toLowerCase().replace(/_/g, ' ')}`); }
+      else if (straightShape) { f.tapered_treads = false; n('tapered_treads', 'derived', 'The flight is a straight rectangle in plan, as long as its treads: no tapered treads'); }
       // railings that belong to this stair
       const mine = desc(sid).map(x => railById.get(x)).filter(Boolean);
+      // railings drawn beside the stair but not grouped with it (Revit exports them apart): match them by position
+      const sx = extent(sid);
+      const along = (a, b) => { // how much of railing b's plan extent lies over stair a (padded 150 mm)
+        if (!overlap(a, b, 150)) return 0;
+        const w = Math.max(100, b.x1 - b.x0), h = Math.max(100, b.y1 - b.y0);
+        const ox = Math.min(a.x1 + 150, b.x1) - Math.max(a.x0 - 150, b.x0), oy = Math.min(a.y1 + 150, b.y1) - Math.max(a.y0 - 150, b.y0);
+        return Math.max(0, Math.min(w, Math.max(ox, 100))) * Math.max(0, Math.min(h, Math.max(oy, 100))) / (w * h);
+      };
+      if (sx && !mine.length) for (const r of railings) if (!r.used && along(sx, extent(r.id)) >= 0.5) { mine.push(r); r.near = true; }
+      if (mine.length) {
+        f.handrail_count = mine.length;
+        n('handrail_count', 'derived', mine.length ? `${mine.length} railing${mine.length > 1 ? 's' : ''} along the stair in the model${mine.some(r => r.near) ? ' (matched by position)' : ''}. A railing on a stair is taken to carry a handrail` : 'No railing in the model runs along this stair');
+      }
+      const gz = obc(src.id, 'glazing_beside_stair');
+      if (gz !== undefined) { f.glazing_beside_stair = !!gz; n('glazing_beside_stair', 'obc', 'OpenBuildingCode.glazing_beside_stair'); }
+      else if (sx) {
+        const wn = windows.find(w => { const x = mm(w.pt[0]), y = mm(w.pt[1]); return x > sx.x0 - 300 && x < sx.x1 + 300 && y > sx.y0 - 300 && y < sx.y1 + 300 && w.z > sx.z0 - 200 && w.z < sx.z1 + 1070; });
+        f.glazing_beside_stair = !!wn; n('glazing_beside_stair', 'derived', wn ? `${wn.name || 'A window'} sits within 300 mm of the stair` : 'No window in the model is within 300 mm of the stair');
+      }
       mine.forEach(r => { r.used = true; });
       const hr = mine.filter(r => r.kind === 'handrail' && r.height != null).map(r => r.height).sort((a, b) => a - b);
       if (hr.length) { f.handrail_height = hr[0] < 865 ? hr[0] : hr[hr.length - 1]; n('handrail_height', 'ifc', `Handrail height (${mine.find(r => r.kind === 'handrail').hkey})${hr.length > 1 ? `, the worst of ${hr.length}` : ''}`); }
       const gs = mine.filter(r => r.kind === 'guard');
       const gh = gs.filter(r => r.height != null).map(r => r.height);
-      f.has_guard = gs.length > 0; n('has_guard', 'ifc', gs.length ? `${gs.length} guard${gs.length > 1 ? 's' : ''} grouped with the stair` : 'No guard grouped with the stair');
+      f.has_guard = gs.length > 0; n('has_guard', 'ifc', gs.length ? `${gs.length} guard${gs.length > 1 ? 's' : ''} along the stair` : 'No guard along the stair');
       if (gh.length) { f.guard_height = Math.min(...gh); n('guard_height', 'ifc', `Lowest guard along the stair (${gs[0].hkey})`); }
       const gg = gs.map(r => r.gap).filter(v => v != null);
       if (gg.length) { f.guard_gap = Math.max(...gg); n('guard_gap', 'obc', 'OpenBuildingCode.guard_gap on the guard (largest)'); }
@@ -504,15 +1000,16 @@
       if (r.drop != null) { f.drop = r.drop; note(id, 'drop', 'obc', 'OpenBuildingCode.drop'); }
       if (r.above != null) { f.surface_above_ground = r.above; note(id, 'surface_above_ground', 'obc', 'OpenBuildingCode.surface_above_ground'); }
       f.exterior = r.ext === true; note(id, 'exterior', r.ext == null ? 'assumed' : 'ifc', r.ext == null ? 'Assumed indoors' : 'Pset_RailingCommon.IsExternal');
-      f.within_home = !f.exterior && base.is_house; note(id, 'within_home', 'derived', f.within_home ? 'An indoor guard in a house is inside the home' : 'Outdoors, or not a house');
+      const gl = locate(r.e); const gOne = base.is_house || !!unitAt(gl.pt, gl.storey);
+      f.within_home = !f.exterior && gOne; note(id, 'within_home', 'derived', f.within_home ? 'An indoor guard inside a home' : f.exterior ? 'Outdoors' : 'Not inside a home outlined in the model');
       const loc = locate(r.e);
       add('guard', r.e, name(r.e) || 'Guard', f, { _storey: loc.storey, _outline: outline(M, r.e), _parts: [r.id, ...desc(r.id)] });
     }
 
     // drawing data: storeys with room outlines, alarm points, window points
-    const plan = storeys.filter(st => !NOT_FLOOR.test(st.name)).map(st => ({
+    const plan = floors.map(st => ({
       id: st.id, guid: st.guid, name: st.name, elev: st.elev,
-      rooms: spaces.filter(s => s.storey === st.id && s.outline).map(s => ({ id: s.guid, label: s.label, bedroom: s.bedroom, hall: s.hall, pts: s.outline.pts.map(p => [mm(p[0]), mm(p[1])]) })),
+      rooms: (rooms.length ? rooms : spaces).filter(s => s.storey === st.id && s.outline).map(s => ({ id: s.guid, label: s.label, type: s.type, bedroom: s.bedroom, hall: s.hall, pts: s.outline.pts.map(p => [mm(p[0]), mm(p[1])]) })),
       alarms: alarms.filter(a => a.storey === st.id).map(a => ({ id: a.guid, name: a.name, pt: [mm(a.pt[0]), mm(a.pt[1])] })),
       items: elements.filter(e => e._storey === st.id && e._outline).map(e => ({ id: e.id, kind: e.kind, label: e.label, pts: e._outline.pts.map(p => [mm(p[0]), mm(p[1])]) }))
     }));
@@ -521,9 +1018,11 @@
     for (const e of clean) for (const k of Object.keys(e.facts)) if (!(prov[e.id] || {})[k] && baseProv[k]) note(e.id, k, baseProv[k].from, baseProv[k].note);
     return {
       reader: { name: 'openbuildingcode IFC reader', version: VERSION }, schema: M.schema, unit_mm: S,
-      counts: { entities: M.ents.size, storeys: storeys.length, spaces: spaces.length, stairs: stairs.length, railings: railings.length, alarms: alarms.length, windows: windows.length },
+      alarms_drawn: alarmsDrawn,
+      counts: { entities: M.ents.size, storeys: floors.length, spaces: rooms.length, doors: doors.length, homes: base.dwelling_units, stairs: stairs.length, railings: railings.length, alarms: alarms.length, windows: windows.length },
       building: { name: building ? name(building) : '', guid: building ? gid(building) : '' },
-      elements: clean, provenance: prov, plan, parts, warnings, ms: Date.now() - t0
+      project: Object.fromEntries([['address', 'OB_SiteAddress'], ['municipality', 'OB_Municipality'], ['province', 'OB_ProvinceTerritory'], ['zone', 'OB_ZoneCode'], ['code', 'OB_ApplicableCode']].map(([k, nm]) => [k, pp(nm) && String(pp(nm).v)]).filter(x => x[1])),
+      elements: clean, provenance: prov, plan, parts, warnings, rooms: roomList, ms: Date.now() - t0
     };
   }
 

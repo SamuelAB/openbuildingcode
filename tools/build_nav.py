@@ -17,7 +17,7 @@ MENU = [
     ]),
     ('Check a design', 'i-g-check', [
         ('check.html', 'i-permit', 'Check a house'),
-        ('check.html#gallery', 'i-cube', '3D models'),
+        ('models.html', 'i-cube', '3D models'),
         ('code.html', 'i-check', 'Rules for your project'),
         ('prove.html', 'i-prove', 'Prove it'),
         ('walk.html', 'i-walk', 'Walk-through'),
