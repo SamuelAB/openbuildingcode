@@ -20,6 +20,14 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 8. **OB_SeparatesSuites is needed.** Open Building Code PR 14 checks suite separations through a new proposed wall parameter, OB_SeparatesSuites (text naming what the wall separates, for example "U101 / Public corridor"). OpenBEP doesn't have it yet.
    *Fix:* add it to the register and lock list as a wall instance text parameter, and require it in the code-review use from item 1.
 
+9. **Some requirements name no Revit parameter.** These have `revitParameter: null`: lf_rated_voltage, is_external, wall_layers, pf_fixture_units, pf_mounting_height, circ_clear_width, el_voltage, load_bearing (slab, roof, stair) and col_material_grade (marked notCheckable). The file doesn't say whether a model check counts them as failed or leaves them out.
+   *Fix:* give each a Revit parameter, or mark it `notCheckable` with a scoring rule (out of the %).
+10. **Some requirement fields are not one parameter.** ifc_export_class ("Export to IFC As / IFC Predefined Type (names vary by Revit version - verify)") and material ("Material / Structural Material / compound structure") list several candidates. type_name and status (Phase Created) are Revit built-ins. Every model checker has to hand-map them.
+   *Fix:* make `revitParameter` a list of exact names, plus a `builtIn` flag.
+11. **The score rules are written for exported schedules, not models.** scoreRule and tableRule score schedule columns. Scoring model elements means re-implementing them: the wall kind (from the family plus Function), the structural-wall row groups, `noneAllowed` pairs, and `when.structuralMaterialClass`.
+   *Fix:* publish the evaluator as a small library the dashboards call, so every tool scores the same way.
+12. **Categories map to more than one element type.** water_heater claims both Mechanical and Plumbing Equipment; `unresolvedSplits` admits that Mechanical Equipment can't be split. slab and paving_parking both claim Floors.
+
 ## Open Building Code
 
 1. **The project page and the OpenBEP register use different names.** `assets/project.js` writes OB_MaxBuildingHeight, OB_MaxStoreys, OB_SideSetback, OB_RearSetback and OB_MaxLotCoverage, plus OB_Latitude and OB_Longitude. The register (`data/openbep/reference.json`) uses OB_HeightMax, OB_StoreysMax, OB_SetbackSide, OB_SetbackRear and OB_LotCoverageMax, and has no latitude or longitude parameters. As a result, a model filled from project.html fails the OpenBEP check, and the zoning checks can't find their facts.
@@ -28,3 +36,7 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 3. **Montreal zoning isn't connected.** project.html has no zone lookup for Montréal. The City's map (spectrum.montreal.ca) gives the zone number at a point, and the Plateau zone sheets (RU_Zone_XXXX.pdf) give the limits. Neither is open data, so these plans typed the limits by hand.
 4. **No rules check zoning.** The answer keys expect zoning checks: uses (dwellings), storeys, coverage and setbacks. No ruleset encodes them yet.
 5. **Room-level fire separations can't be read from the model.** Walls carry a single rating. There is no way to say which suites a wall separates (OB_SuiteId is proposed, not in OpenBEP).
+
+6. **The answer keys can't all be scored automatically.** The `expected.probes` rows have no `rule`. Code rows locate the element by `where_has` or by `where`, and zoning rows give no location at all. Most seeded code failures exist only on the IFC route (`routes: ["ifc"]`), so on the native .vim only the corridor rows apply. The quality row for U002 Kitchen is the reverse: it exists only on the native route.
+   *Fix:* give each expected row a rule id and one locator field, and list the routes on every row.
+7. **Values need converting before comparison.** parameters[] carries yes/no as `false` and numbers in m, m2 and %. The model stores `raw|display`, with lengths in feet. The file should say the unit of each value, as it already does for some.
