@@ -150,10 +150,29 @@ for c in codes:  # a place on another national edition: that edition's differenc
     if c['how'] == 'amendments' and e:
         c['edition'] = e
         c['status'] = {**{k: 'edition' for k, v in ed[e]['status'].items() if v != 'minor'}, **c['status']}
+# ---- towns: what each read town by-law sets, by subject; subjects map to national Articles (data/local-rules/subject-articles.json).
+# Written to its own file, data/code/codemap-towns.json, loaded only when a town is picked.
+SA = json.load(open('data/local-rules/subject-articles.json'))['subjects']
+subj_names = {x['id']: x['name'] for x in json.load(open('data/local-rules/subjects.json'))['subjects']}
+subjects = {k: {'t': subj_names.get(k, k), 'r': v['relation'], 'why': v['why'],
+                'arts': [k2 for k2 in (f"{v.get('div', 'B')}|{a}" for a in v.get('articles', [])) if tuple(k2.split('|')) in have]} for k, v in SA.items()}
+towns = []
+for tk, t in json.load(open('data/local-rules/towns.json'))['towns'].items():
+    if t['read'] not in ('full', 'part') or not (t['rules'] or t.get('other')): continue
+    sets = {sid: ['; '.join((x.get('v') or '')[:200] for x in vals[:2]), ', '.join(x.get('art', '') for x in vals[:2] if x.get('art'))]
+            for sid, vals in t['rules'].items() if sid not in ('code-edition', 'code-houses')}
+    other = [[(o.get('v') or '')[:200], o.get('art', '')] for o in t.get('other', [])[:15]]
+    ed = (t['rules'].get('code-edition') or [{}])[0].get('v', '')
+    towns.append({'code': 'T-' + tk.replace('|', '-'), 'name': t['town'], 'prov': t['prov'], 'title': t['title'], 'url': t['url'], 'read': t['read'],
+                  'edition': ed[:220], 'sets': sets, 'other': other})
+towns.sort(key=lambda x: (x['prov'], x['name']))
+
 order_names = ['NBC2025', 'NBC2015', 'BC', 'VAN', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU']
 codes.sort(key=lambda c: order_names.index(c['code']) if c['code'] in order_names else 99)
 out = {'base': 'National Building Code of Canada 2020', 'note': 'One box per Article, sized by its word count in the national code. Statuses are from our own comparisons; verify before citing.',
        'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'rules': rules,
-       'bugs': bugs, 'bug_sections': bug_sections, 'standards': standards, 'std': std, 'codes': codes}
+       'bugs': bugs, 'bug_sections': bug_sections, 'standards': standards, 'std': std, 'codes': codes, 'subjects': subjects,
+       'towns': [{k: t[k] for k in ('code', 'name', 'prov')} for t in towns]}
 json.dump(out, open('data/code/codemap.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(art_list), 'articles;', len(clear), 'rewritten;', len(bugs), 'with bugs;', len(std), 'citing', len(standards), 'standards;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))
+json.dump({'as_of': json.load(open('data/local-rules/towns.json')).get('as_of', ''), 'towns': towns}, open('data/code/codemap-towns.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print(len(towns), 'towns;', len(art_list), 'articles;', len(clear), 'rewritten;', len(bugs), 'with bugs;', len(std), 'citing', len(standards), 'standards;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))

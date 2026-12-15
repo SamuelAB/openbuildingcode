@@ -52,12 +52,16 @@
     $('#stats').innerHTML = '';
     $('#detail').innerHTML = `<div class="box info"><p>We have not compared this code yet: ${esc(r.todo || "")}.</p><p>In force: ${esc(r.in_force || 'see Find your code')}. <a href="find.html#${r.code}">Where to read it</a>.</p></div>`;
   }
-  const stat = list => list.map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
+  const stat = list => list.map(([l, n, t]) => `<div class="stat"><b>${n}</b><span>${l}</span>${t ? `<small>${t}</small>` : ''}</div>`).join('');
 
   function renderDiff(d) {
     $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.totals.explained ? ` We read the ${d.totals.explained} largest house-rule changes side by side and explained them in plain words; ${d.totals.reading_errors} of them turned out to be errors in our reading of the PDF, not real changes.` : ''}${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
     const t = d.totals;
-    $('#stats').innerHTML = stat([['Articles identical', t.identical], ['Articles changed', t.changed], ['Substantive changes', t.substantive], ['Articles added', t.added], ['Articles removed', t.removed]].concat(t.explained ? [['Explained in plain words', t.explained]] : []));
+    $('#stats').innerHTML = stat([
+      ['articles word for word the same', t.identical, 'An article is one numbered rule of the code.'],
+      ['articles with different wording', t.changed, `Of these, ${t.substantive} change what the rule requires; the rest are small edits to wording or numbering.`],
+      ['articles added', t.added, `Rules ${d.name} has that the national code does not.`],
+      ['articles removed', t.removed, `National rules ${d.name} left out.`]].concat(t.explained ? [['largest changes explained in plain words', t.explained, 'Read side by side with the national text. Open the list below.']] : []));
     const maxp = Math.max(...Object.values(d.parts).map(v => v.changed + v.added + v.removed));
     $('#detail').innerHTML = `
       <h3>By Part</h3>
@@ -102,8 +106,11 @@
   }
 
   function renderAmend(r, a) {
-    $('#src').innerHTML = `Source: <a href="${esc(a.source_url)}">${esc(a.regulation)}</a>. ${esc(a.method || '')}.`;
-    $('#stats').innerHTML = stat([['Amendments', a.count], ['Provisions named', r.touched], ['Share of the national code', pctText(r)]]);
+    $('#src').innerHTML = `Source: <a href="${esc(a.source_url)}">${esc(a.regulation)}</a>. ${esc((a.method || '').replace(/^amendment (instructions|list) (extracted|read) from/, 'We read the list of changes in').replace(/^adoption rules read from/, 'We read the adoption rules in').replace(/^./, c => c.toUpperCase()))}.`;
+    $('#stats').innerHTML = stat([
+      ['changes listed by the province', a.count, 'Each is one numbered instruction, such as "replace Article 9.8.4.1" or "add Sentence (3)".'],
+      ['national code rules they touch', r.touched, 'Articles, Sentences and Sections named in the changes. One instruction can rewrite a whole Section.'],
+      ['of the national code changed', pctText(r), 'Share of the national code\'s 2,046 articles.']]);
     const items = Array.isArray(a.items) ? a.items : [];
     const partOf = i => { const m = i.ref.match(/(\d+)\./); return m ? `${i.div}-${m[1]}` : `${i.div}-?`; };
     const byPart = {};

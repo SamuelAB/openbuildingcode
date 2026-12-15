@@ -28,7 +28,8 @@
   function goals(article) {
     const a = OBJ && OBJ.articles[article]; if (!a) return '';
     const o = Object.fromEntries(OBJ.objectives.map(x => [x.id, x])), f = Object.fromEntries(OBJ.functions.map(x => [x.id, x.does]));
-    return `Protects people from: ${a.o.map(id => esc(o[id] && o[id].risk) + ` <span class="fine">(${id})</span>`).join('; ')}. How: ${a.f.map(id => esc(f[id]) + ` <span class="fine">(${id})</span>`).join(' ')}`;
+    const low = t => t ? t.charAt(0).toLowerCase() + t.slice(1).replace(/\.$/, '') : '';
+    return `What could go wrong without this rule: ${[...new Set(a.o.map(id => o[id] && o[id].risk).filter(Boolean))].map(t => esc(t)).join('; ')}. What the rule does about it: ${[...new Set(a.f.map(id => f[id]).filter(Boolean))].map(t => esc(low(t))).join('; ')}.`;
   }
 
   // timeline: one bar per case, split into detection, waiting, movement
