@@ -31,5 +31,7 @@ for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f
   const h = read(f); let i = -1;
   while ((i = h.indexOf('<table', i + 1)) >= 0) if (!/class="table-wrap[^"]*">\s*$/.test(h.slice(Math.max(0, i - 80), i))) bad.push(`${f}: a table is not inside <div class="table-wrap">, so its header will not stay frozen`);
 }
+// stylesheet and script links must carry the current version stamp
+try { require('child_process').execFileSync('python3', [path.join(__dirname, 'stamp.py'), '--check'], { stdio: 'pipe' }); } catch (e) { bad.push(String(e.stdout || e.message).trim()); }
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 console.log(`All ${pages.length} pages have a full menu with icons, a drawing and framed tables.`);

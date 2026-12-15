@@ -27,5 +27,6 @@ Each bug and each fix has a small drawing in `assets/art.js`, keyed by its id. A
 Every page needs the full top menu with an icon on each item, a drawing, and tables inside `<div class="table-wrap">` so their header row stays frozen. Check with:
 
 ```
+python3 tools/stamp.py      # after any change to assets
 node tools/check_pages.js
 ```
