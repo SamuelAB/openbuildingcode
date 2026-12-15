@@ -507,3 +507,28 @@ select,input,textarea{max-width:100%}
 .start-card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .start-card:hover{border-color:var(--accent)}.start-card .ni{width:24px;height:24px;color:var(--accent)}
 .start-card b{font:600 1.05rem var(--f-display)}.start-card span{color:var(--muted);font-size:.9rem;line-height:1.4}
+
+/* What needs to change: each fix is a short card that opens for the detail */
+.gist{margin:2px 0 8px;font-size:1rem}
+.fix-more>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.92rem;padding:4px 0}
+.fix-more[open]>summary{margin-bottom:4px}
+.where .flagged{margin-right:12px}.where .count{margin-left:6px}
+
+/* Code tree on a narrow screen: the same tree drawn top to bottom instead of a wide diagram */
+.tree-v{display:none}
+@media (max-width:760px){
+  .tree-scroll{display:none}.tree-v{display:block}
+  .tree-v a{color:inherit;text-decoration:none}
+  .tree-v .vroot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:2px solid var(--c);background:var(--s);border-radius:10px;margin-bottom:8px}
+  .tree-v .vroot small{flex-basis:100%;color:var(--muted);line-height:1.35}
+  .tree-v ul{list-style:none;margin:0;padding:0}
+  .tree-v .vlist{margin-left:14px;border-left:2px solid var(--ink)}
+  .tree-v .vlist>li{position:relative;padding:7px 0 7px 16px}
+  .tree-v .vlist>li::before{content:"";position:absolute;left:0;top:19px;width:12px;border-top:2px solid var(--ink)}
+  .tree-v .vlist ul{margin:4px 0 0 12px;border-left:1px solid var(--line);padding-left:12px;font-size:.9rem}
+  .tree-v .vlist ul li{padding:3px 0}
+  .tree-v .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:28px}
+  .tree-v .vp{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--c);background:var(--s);color:var(--c);border-radius:99px;font:600 .72rem var(--f-body);white-space:nowrap}
+  .tree-v .vp i{font-style:normal}
+  .tree-v .vp.inh{border-style:dashed}
+}

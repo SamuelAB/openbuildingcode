@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roadmap: from audit to automated code checking | Building Code Bug Tracker</title><meta name="description" content="Roadmap: from audit to automated code checking. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Roadmap: from audit to automated code checking"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<title>Roadmap: from a list of bugs to a code you can check automatically | Building Code Bug Tracker</title><meta name="description" content="Roadmap: from a list of bugs to a code you can check automatically. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Roadmap: from a list of bugs to a code you can check automatically"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -19,33 +19,38 @@
     </nav>
   </div>
 </header>
-<main class="wrap doc"><h1>Roadmap: from audit to automated code checking</h1>
+<main class="wrap doc"><h1>Roadmap: from a list of bugs to a code you can check automatically</h1>
 <div data-art="roadmap"></div>
-<h2>Phase 1: Audit site (now)</h2>
-<p>Static site, driven by <code>data/issues.json</code> and <code>data/jurisdictions.json</code>. Contributions through the <a href="../report.html">Report a bug</a> form or by pull request.</p>
-<h2>Phase 2: Structured code corpus</h2>
+<p><strong>In short:</strong> first we find and publish what is wrong. Then we show what a clear, open code looks like. Later, a designer should be able to press one button and learn which rules their building meets and which it does not.</p>
+<h2>Step 1: The audit site (live now)</h2>
+<p>This site. It lists the <a href="../bugs.html">bugs</a>, shows <a href="../find.html">which code applies where</a>, <a href="../tree.html">who can read what</a>, how each province <a href="../diff.html">differs from the national code</a>, and <a href="../changes.html">what needs to change</a>. Anyone can add to it through the <a href="../report.html">Report a bug</a> form.</p>
+<h2>Step 2: A code a computer can read (started)</h2>
 <ul>
-<li>Convert the free NRC PDFs (NBC/NFC/NPC/NECB 2020 and 2025) and provincial codes into structured JSON: one record per article, with ID, parent, text hash, defined terms, cross-references, referenced standards, and edition.</li>
-<li><strong>Blocker to clear first:</strong> NRC permission for a structured derivative (Crown copyright). Until then, store article IDs, structure and references, and link to the official text.</li>
-<li><strong>Started:</strong> <a href="CLEAR-CODE.html">Clear Code</a>, a plain-language, machine-readable rewrite of NBC Part 9 stairs, guards and escape windows, each rule citing its source article. See it on the <a href="../code.html">Clear Code page</a>.</li>
-<li>Output: edition-to-edition and national-to-provincial diffs, which feed new audit bugs automatically.</li>
+<li><strong>Done so far:</strong> <a href="../code.html">Clear Code</a>, our plain-language rewrite of the national rules for houses and small buildings, starting with stairs, guards, escape windows and exits. Every rule names the article it comes from. More on how it works in the <a href="CLEAR-CODE.html">Clear Code notes</a>.</li>
+<li><strong>Next:</strong> one record for every article of the national and provincial codes: its number, where it sits, the terms it defines, the articles and standards it points to, and its edition.</li>
+<li><strong>What stands in the way:</strong> the national codes are Crown copyright. Until the National Research Council gives permission, we store article numbers, structure and references, and link to the official text.</li>
+<li><strong>What it gives:</strong> automatic comparisons between editions and between provinces, which turn up new bugs on their own.</li>
 </ul>
-<h2>Phase 3: Building analysis tool (Revit and beyond)</h2>
-<p><strong>Recommendation: IFC first, Revit plug-in as a front end.</strong> Revit exports IFC; checking IFC (with the open-source IfcOpenShell library) keeps the engine vendor-neutral and works for ArchiCAD and other tools too. A thin Revit add-in (pyRevit or C#) then gives one-click "check my model" inside Revit.</p>
-<p>Start with a narrow, high-value slice where rules are geometric and deterministic:
-- Part 9 stairs, guards, handrails (rise/run, heights, openings)
-- Egress: travel distance, exit count and width, dead-end corridors
-- Fire separations and spatial separation (unprotected openings vs limiting distance)
-- Barrier-free path widths and turning spaces</p>
-<p>Each rule is code (Python), written once per provision and per jurisdiction variant, with unit tests built from worked examples. Output: a report listing each checked article, pass/fail, the elements involved, and what could not be checked because the model lacked data.</p>
-<p>Known hard parts: models are often missing the data a rule needs (occupancy classification, fire ratings, room function); many provisions need judgment. Prior art exists (Solibri rule sets, US UpCodes, Singapore's CORENET X, ÉTS Montréal research on NECB checking with IFC), so the opportunity in Canada is the jurisdiction-aware rule library, not the geometry engine.</p>
-<h2>Phase 4: AI code analyzer</h2>
-<p>Two separate roles, deliberately kept apart:
-1. <strong>Code assistant (low risk, high value now):</strong> question answering over the structured corpus with retrieval, always citing article numbers and the edition that applies in the user's jurisdiction and date. "Which guard height applies to a deck in Laval, permit filed March 2026?"
-2. <strong>Rule author (human-reviewed):</strong> an LLM drafts the Phase 3 rule code from the article text; an engineer reviews and tests it before it ships. Research (e.g. arXiv 2506.20551) shows LLMs can generate Revit checking scripts, but reliability is far too low for unsupervised compliance decisions.</p>
-<p>The AI never issues a pass/fail itself; deterministic, tested rules do. The tool is positioned as a pre-check that cuts review time, not a substitute for a professional or the authority having jurisdiction.</p>
-<h2>Phase 5: Static analysis of the code itself</h2>
-<p>With the corpus structured, run automated "linters" over the law: dead references, references to withdrawn standards, undefined terms, numeric limits that conflict across articles, provisions no building can trigger. Each hit becomes an audit bug.</p></main>
+<h2>Step 3: A tool that checks a building model</h2>
+<p>Designers draw buildings as three-dimensional models. The plan is to check an open, shared model format first, so the checker works with any design software, and then add a button inside Revit, the most common one.</p>
+<p>We start where rules are measurable and have one right answer:</p>
+<ul>
+<li>Stairs, guards and handrails in houses and small buildings</li>
+<li>Exits: travel distance, number and width of exits, dead-end corridors</li>
+<li>Fire separations and distance to the property line</li>
+<li>Accessible routes: path widths and turning spaces</li>
+</ul>
+<p>Each rule is written once for each province's version and tested against worked examples. The result is a report: each article checked, pass or fail, the parts of the building involved, and what could not be checked because the model lacked information.</p>
+<p>The hard parts are known. Models often lack what a rule needs, such as the use of a room or the fire rating of a wall, and many rules need judgment. Others have built checkers (Solibri, UpCodes in the United States, Singapore's CORENET X, research at the École de technologie supérieure in Montréal). What Canada lacks is a set of rules that knows which province and city you are in.</p>
+<h2>Step 4: An assistant that answers questions</h2>
+<p>Two separate jobs, kept apart on purpose:</p>
+<ol>
+<li><strong>Answering questions.</strong> Ask "which guard height applies to a deck in Laval, permit filed in March 2026?" and get an answer that always names the article and the edition in force at that place and date.</li>
+<li><strong>Drafting rules for the checker.</strong> Artificial intelligence writes a first draft of a checking rule from the article. An engineer reviews and tests it before it is used. Research shows these drafts are not reliable enough to use unreviewed.</li>
+</ol>
+<p>The assistant never decides pass or fail. Tested rules do. The tool is a first check that saves review time. It does not replace a professional or the building official.</p>
+<h2>Step 5: Automatic checks on the code itself</h2>
+<p>Once the code is structured, a program can read the law the way a spell checker reads a letter: references that lead nowhere, standards that were withdrawn, undefined terms, numbers that conflict between articles, rules no building can trigger. Each hit becomes a bug on this site.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
 <script src="../assets/art.js"></script>
 </body></html>

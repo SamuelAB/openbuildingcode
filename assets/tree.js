@@ -16,6 +16,7 @@
   const groups = c => tree.groups.filter(g => g.parent === c).map(g => ({ ...g, n: munis.filter(m => m.prov === c && m.rules === g.rules).length })).filter(g => g.n);
   const direct = c => munis.filter(m => m.prov === c && m.rules === 'provincial').length;
   const flag = c => window.BCFlag ? BCFlag(c, 1) : '';
+  const sh = s => (ST[s] && ST[s].short) || { free: 'free', strings: 'restricted', paid: 'paid', missing: 'not found', unchecked: 'not checked' }[s] || s;
   const badge = s => `<span class="st st-${s}"><i aria-hidden="true">${SYM[s]}</i>${esc(ST[s].label)}</span>`;
 
   // ---- summary and legend
@@ -29,7 +30,7 @@
   const W = 1200, X = i => 168 + i * 82, BUS = 138, PAY = 116, FY = 176;
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
   const lines = (t, x, y, n, cls) => `<text class="${cls || ''}" x="${x}" y="${y}">${wrap(t, n).map((l, i) => `<tspan x="${x}" dy="${i ? 11.5 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
-  const pill = (x, y, s, short) => { const t = short || { free: 'free', strings: 'restricted', paid: 'paid', missing: 'not found', unchecked: 'not checked' }[s], w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
+  const pill = (x, y, s, short) => { const t = short || sh(s), w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
   let s = `<svg viewBox="0 0 ${W} 440" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
   // trunk and paywall lines first, so nodes sit on top
   s += `<path class="ln draw" d="M430 86V${BUS}M${X(0)} ${BUS}H${X(12)}${ORDER.map((c, i) => `M${X(i)} ${BUS}V${FY - 14}`).join('')}"/>`;
@@ -54,6 +55,15 @@
   s += `<text class="lvl" x="8" y="48">National</text><text class="lvl" x="8" y="${FY - 2}"><tspan x="8">Provinces and</tspan><tspan x="8" dy="12">territories</tspan></text><text class="lvl" x="8" y="304"><tspan x="8">Cities and</tspan><tspan x="8" dy="12">regions</tspan></text></svg>`;
   $('#tree-svg').innerHTML = s;
 
+  // ---- the same tree drawn top to bottom, for narrow screens
+  const vp = st => `<span class="vp st-${st}"><i aria-hidden="true">${SYM[st]}</i>${esc(sh(st))}</span>`;
+  $('#tree-v').innerHTML = `<a class="vroot st-free" href="#t-CA"><span class="flagged">${flag('CA')}<b>Canada</b></span>${vp('free')}<small>National building, fire, plumbing and energy codes</small></a>
+    <a class="vroot st-paid" href="#t-standards"><b>Mandatory standards</b>${vp('paid')}<small>The national codes make these law. They are sold, and every province and territory inherits the paywall.</small></a>
+    <ul class="vlist">${ORDER.map(c => {
+      const sub = [...kids(c).map(k => ({ t: k.name, st: worst(k.docs) })), ...groups(c).map(g => ({ t: `${g.n} local by-laws`, st: g.status }))];
+      return `<li><a href="#t-${c}" class="vrow"><span class="flagged">${flag(c)}<b>${esc(name(c))}</b></span>${vp(worst(place[c].docs))}<span class="vp st-paid inh" title="Inherits the paid standards"><i aria-hidden="true">$</i>standards</span></a>
+        ${sub.length ? `<ul>${sub.map(k => `<li><a href="#t-${c}" class="vrow"><span>${esc(k.t)}</span>${vp(k.st)}</a></li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ul>`;
+
   // ---- the cards
   const bug = d => d.bug ? ` <a class="pill" href="bugs.html#${d.bug}">${d.bug}</a>` : '';
   const row = d => `<li class="tdoc st-${d.status}"><i class="sym" aria-hidden="true">${SYM[d.status]}</i><div><b>${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name)}</b> ${badge(d.status)}${bug(d)}${d.why ? `<br><small>${esc(d.why)}</small>` : ''}</div></li>`;
@@ -63,7 +73,7 @@
   $('#tree-cards').innerHTML = ORDER.map(c => {
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
-      ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${{ free: 'free', strings: 'restricted', missing: 'not found', paid: 'paid' }[k]}`).join(', ');
+      ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${sh(k)}`).join(', ');
         return `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: ch.length >= g.n ? worst(ch) : g.status, why: ch.length ? `Checked ${ch.length} of ${g.n}, largest first: ${tally}.` : '' })}</ul>${ch.length ? `<details class="checked"><summary>See the ${ch.length} checked by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
       ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
     return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>

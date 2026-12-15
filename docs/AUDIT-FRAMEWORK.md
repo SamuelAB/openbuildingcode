@@ -1,48 +1,65 @@
-# Audit framework: reading the building code like source code
+# Method: how we look for bugs in the building code
 
-The idea: a building code is a program that a country "runs" on every building. Like any large codebase maintained by many teams over decades, it has bugs. This project logs them the way a software team would, one issue per bug, with evidence, severity and a proposed patch.
+**In short:** a building code is a set of instructions a country applies to every building. Like any long set of instructions written by many people over many decades, it has mistakes. We write each mistake down as one "bug", with the evidence, how serious it is and how to fix it, the same way a software team tracks problems in a program.
 
-## 1. What is in scope
+Anyone can check our work. Every bug links to its source, and anyone can [report a bug](../report.html) we missed.
+
+## 1. What we look at
 
 | Layer | What it is | Examples |
 |---|---|---|
-| National model codes | Written by the Canadian Board for Harmonized Construction Codes (CBHCC), published by NRC. Not law until adopted. | NBC, NFC, NPC, NECB (2025 editions released Dec 22, 2025) |
-| Provincial/territorial codes | The actual law. Either adopt the national code with modifications, or publish their own. | Ontario Building Code (O. Reg. 163/24), Quebec Code de construction, BC Building Code, NBC Alberta Edition |
-| Municipal layer | Charter cities and local by-laws, step codes, permit practice. | Vancouver Building By-law, BC Energy Step Code levels, Toronto Green Standard, Quebec small-residential by-laws |
-| Incorporated standards | Third-party documents the codes make mandatory by reference. | CSA (incl. Canadian Electrical Code C22.1), ULC, ASTM, NFPA |
-| Process | How codes are written, costed, adopted, interpreted. | CFTA Reconciliation Agreement, CBHCC committees, alternative-solution approvals |
+| National model codes | Written by a national board of the provinces, territories and federal government (the Canadian Board for Harmonized Construction Codes) and published by the National Research Council. They are models, not law, until a province or territory adopts them. | The national building, fire, plumbing and energy codes. The 2025 editions came out on December 22, 2025. |
+| Provincial and territorial codes | The actual law. A province either adopts the national code with changes or publishes its own. | Ontario Building Code, Quebec Construction Code, British Columbia Building Code, the Alberta edition of the national code |
+| Cities and regions | By-laws and local rules added on top of the provincial code. | Vancouver Building By-law, British Columbia's energy step levels, Toronto Green Standard, Quebec municipal construction by-laws |
+| Mandatory standards | Documents written by private bodies that the codes make mandatory by naming them. Most are sold, not published. | The Canadian Electrical Code, sprinkler and fire alarm standards, material and test standards. See the [full list](../standards.html). |
+| The process | How codes are written, costed, adopted and interpreted. | The agreement between governments to harmonize codes, code committees, approvals of alternative designs |
 
-## 2. Bug categories
+The [code tree](../tree.html) shows all of these layers in one picture.
 
-| Category | Software analogy | Test question |
+## 2. The kinds of bugs
+
+| Kind of bug | The question we ask | In software terms |
 |---|---|---|
-| `access` | Closed-source dependency | Can a citizen read every rule that binds them, for free? |
-| `format` | No API | Is there a structured, linkable, machine-readable version with a clear licence? |
-| `fragmentation` | Forked codebase | Does the same building get different rules across a border, without a documented reason? |
-| `lag` | Running an unsupported version | How many years between national publication and local enforcement? |
-| `layering` | Monkey-patching | Are there local rules stacked on top that are not visible in the main text? |
-| `transition` | Two versions in production | Are two editions legally usable at once? For how long? |
-| `ambiguity` | Undefined behaviour | Would two competent officials reach different answers on the same facts? |
-| `process` | No code review / no tests | Are changes justified, costed, and reviewable in public? |
-| `stale-info` | Outdated docs | Do official sources contradict each other? |
+| Access | Can a person read every rule that binds them, for free? | A part you depend on but cannot open |
+| Format | Is there a version you can search, link to and feed to a computer, with a clear licence? | No way for other programs to use it |
+| Fragmentation | Does the same building get different rules across a border, with no stated reason? | Copies that have drifted apart |
+| Lag | How many years pass between a national edition and local enforcement? | Running an old version |
+| Layering | Are local rules stacked on top that the main text does not show? | Hidden patches |
+| Transition | Can two editions be used legally at the same time, and for how long? | Two versions live at once |
+| Ambiguity | Would two competent officials reach different answers on the same facts? | Instructions with no defined result |
+| Process | Are changes justified, costed and open to public review? | No review, no tests |
+| Stale information | Do official sources contradict each other? | Out-of-date manual |
 
-Future categories to add once we parse the text: `contradiction` (two provisions that cannot both be satisfied), `dead-reference` (a reference to a withdrawn standard or missing article), `unreachable` (a provision that can never apply), `absurd-outcome` (a rule that produces an outcome its own objective would reject, e.g. Granby's pool sprinklers).
+Kinds we plan to add as we read the text more closely: two rules that cannot both be met, a reference to a standard that was withdrawn or an article that does not exist, a rule that can never apply, and a rule whose result defeats its own purpose (the sprinklers required over a public pool in Granby, Quebec are the example).
 
-## 3. Severity and status
+## 3. How serious, and how sure
 
-- **Severity:** `high` affects most projects or creates nationwide legal uncertainty; `medium` affects a building type or one jurisdiction; `low` is narrow or cosmetic.
-- **Status:** `verified` (primary or official source linked), `reported` (credible stakeholder claim, not independently verified; e.g. industry cost estimates), `needs-verification` (believed true, source pending).
+**Severity**
 
-Cost figures from builders' associations are logged as `reported`, never as fact. The bug in those cases is usually the absence of an official cost analysis, not the number itself.
+- **High:** affects most projects, or creates legal uncertainty across the country.
+- **Medium:** affects one type of building or one province or territory.
+- **Low:** narrow or cosmetic.
 
-## 4. How the audit proceeds
+**How sure we are**
 
-1. **Inventory (done, v1):** which edition each jurisdiction enforces; see `data/jurisdictions.json`.
-2. **System-level bugs (v1):** access, lag, fragmentation, process. See the [bug list](../bugs.html).
-3. **Text-level diff (next):** get each provincial code into structured form and diff it article by article against the national model. Each variation becomes a candidate bug, tagged as justified (climate, seismic, language) or unjustified.
-4. **Static analysis (later):** automated checks on the structured text for dead references, circular references, undefined terms, contradictory numeric limits.
-5. **Field reports:** practitioners submit real-world absurdities through the [Report a bug](../report.html) form.
+- **Verified:** an official or primary source is linked.
+- **Reported:** a credible claim from someone affected that we have not checked ourselves, such as an industry cost estimate.
+- **Needs verification:** we believe it is true and are still looking for the source.
 
-## 5. Copyright note
+Cost figures from builders' associations are always logged as reported, never as fact. In those cases the real bug is usually that no official cost analysis exists.
 
-The national codes are Crown copyright and the incorporated standards are privately copyrighted (CSA's copyright in the Electrical Code was upheld by the Federal Court of Appeal in *P.S. Knight Co. v. Canadian Standards Association*, 2018 FCA 222). This site cites article numbers and links to official sources; it does not republish code text in bulk. Any bulk structured copy needs NRC's permission first.
+## 4. Safety comes first
+
+We do not recommend any change without evidence that it does not increase deaths or injuries. Each item on [What needs to change](../changes.html) carries its safety check.
+
+## 5. The steps
+
+1. **Inventory (done).** Which edition each province and territory enforces. See [Find your code](../find.html).
+2. **Bugs in the system (done, ongoing).** Access, lag, fragmentation and process. See the [bug list](../bugs.html).
+3. **Comparing the texts (done for every province and territory, Vancouver still to come).** Each provincial code is compared with the national model, article by article. See [Compare codes](../diff.html). Each difference is a candidate bug, either justified (climate, earthquakes, language) or not.
+4. **Automatic checks (later).** A program reads the structured text and looks for references that lead nowhere, undefined terms and numbers that contradict each other.
+5. **Reports from the field (open now).** People who work with the code send real cases through the [Report a bug](../report.html) form.
+
+## 6. Copyright
+
+The national codes belong to the federal Crown, and the mandatory standards belong to the private bodies that sell them. The Federal Court of Appeal confirmed this for the Canadian Electrical Code in *P.S. Knight Co. v. Canadian Standards Association*, 2018 FCA 222. This site cites article numbers and links to official sources. It does not republish code text. Our [Clear Code](../code.html) rewrite is in our own words.

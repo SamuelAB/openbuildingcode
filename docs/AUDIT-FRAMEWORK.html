@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit framework: reading the building code like source code | Building Code Bug Tracker</title><meta name="description" content="Audit framework: reading the building code like source code. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Audit framework: reading the building code like source code"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<title>Method: how we look for bugs in the building code | Building Code Bug Tracker</title><meta name="description" content="Method: how we look for bugs in the building code. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Method: how we look for bugs in the building code"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -19,10 +19,11 @@
     </nav>
   </div>
 </header>
-<main class="wrap doc"><h1>Audit framework: reading the building code like source code</h1>
+<main class="wrap doc"><h1>Method: how we look for bugs in the building code</h1>
 <div data-art="method"></div>
-<p>The idea: a building code is a program that a country "runs" on every building. Like any large codebase maintained by many teams over decades, it has bugs. This project logs them the way a software team would, one issue per bug, with evidence, severity and a proposed patch.</p>
-<h2>1. What is in scope</h2>
+<p><strong>In short:</strong> a building code is a set of instructions a country applies to every building. Like any long set of instructions written by many people over many decades, it has mistakes. We write each mistake down as one "bug", with the evidence, how serious it is and how to fix it, the same way a software team tracks problems in a program.</p>
+<p>Anyone can check our work. Every bug links to its source, and anyone can <a href="../report.html">report a bug</a> we missed.</p>
+<h2>1. What we look at</h2>
 <table>
 <thead>
 <tr>
@@ -34,106 +35,116 @@
 <tbody>
 <tr>
 <td>National model codes</td>
-<td>Written by the Canadian Board for Harmonized Construction Codes (CBHCC), published by NRC. Not law until adopted.</td>
-<td>NBC, NFC, NPC, NECB (2025 editions released Dec 22, 2025)</td>
+<td>Written by a national board of the provinces, territories and federal government (the Canadian Board for Harmonized Construction Codes) and published by the National Research Council. They are models, not law, until a province or territory adopts them.</td>
+<td>The national building, fire, plumbing and energy codes. The 2025 editions came out on December 22, 2025.</td>
 </tr>
 <tr>
-<td>Provincial/territorial codes</td>
-<td>The actual law. Either adopt the national code with modifications, or publish their own.</td>
-<td>Ontario Building Code (O. Reg. 163/24), Quebec Code de construction, BC Building Code, NBC Alberta Edition</td>
+<td>Provincial and territorial codes</td>
+<td>The actual law. A province either adopts the national code with changes or publishes its own.</td>
+<td>Ontario Building Code, Quebec Construction Code, British Columbia Building Code, the Alberta edition of the national code</td>
 </tr>
 <tr>
-<td>Municipal layer</td>
-<td>Charter cities and local by-laws, step codes, permit practice.</td>
-<td>Vancouver Building By-law, BC Energy Step Code levels, Toronto Green Standard, Quebec small-residential by-laws</td>
+<td>Cities and regions</td>
+<td>By-laws and local rules added on top of the provincial code.</td>
+<td>Vancouver Building By-law, British Columbia's energy step levels, Toronto Green Standard, Quebec municipal construction by-laws</td>
 </tr>
 <tr>
-<td>Incorporated standards</td>
-<td>Third-party documents the codes make mandatory by reference.</td>
-<td>CSA (incl. Canadian Electrical Code C22.1), ULC, ASTM, NFPA</td>
+<td>Mandatory standards</td>
+<td>Documents written by private bodies that the codes make mandatory by naming them. Most are sold, not published.</td>
+<td>The Canadian Electrical Code, sprinkler and fire alarm standards, material and test standards. See the <a href="../standards.html">full list</a>.</td>
 </tr>
 <tr>
-<td>Process</td>
-<td>How codes are written, costed, adopted, interpreted.</td>
-<td>CFTA Reconciliation Agreement, CBHCC committees, alternative-solution approvals</td>
+<td>The process</td>
+<td>How codes are written, costed, adopted and interpreted.</td>
+<td>The agreement between governments to harmonize codes, code committees, approvals of alternative designs</td>
 </tr>
 </tbody>
 </table>
-<h2>2. Bug categories</h2>
-<div data-art="cats"></div>
+<p>The <a href="../tree.html">code tree</a> shows all of these layers in one picture.</p>
+<h2>2. The kinds of bugs</h2>
 <table>
 <thead>
 <tr>
-<th>Category</th>
-<th>Software analogy</th>
-<th>Test question</th>
+<th>Kind of bug</th>
+<th>The question we ask</th>
+<th>In software terms</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>access</code></td>
-<td>Closed-source dependency</td>
-<td>Can a citizen read every rule that binds them, for free?</td>
+<td>Access</td>
+<td>Can a person read every rule that binds them, for free?</td>
+<td>A part you depend on but cannot open</td>
 </tr>
 <tr>
-<td><code>format</code></td>
-<td>No API</td>
-<td>Is there a structured, linkable, machine-readable version with a clear licence?</td>
+<td>Format</td>
+<td>Is there a version you can search, link to and feed to a computer, with a clear licence?</td>
+<td>No way for other programs to use it</td>
 </tr>
 <tr>
-<td><code>fragmentation</code></td>
-<td>Forked codebase</td>
-<td>Does the same building get different rules across a border, without a documented reason?</td>
+<td>Fragmentation</td>
+<td>Does the same building get different rules across a border, with no stated reason?</td>
+<td>Copies that have drifted apart</td>
 </tr>
 <tr>
-<td><code>lag</code></td>
-<td>Running an unsupported version</td>
-<td>How many years between national publication and local enforcement?</td>
+<td>Lag</td>
+<td>How many years pass between a national edition and local enforcement?</td>
+<td>Running an old version</td>
 </tr>
 <tr>
-<td><code>layering</code></td>
-<td>Monkey-patching</td>
-<td>Are there local rules stacked on top that are not visible in the main text?</td>
+<td>Layering</td>
+<td>Are local rules stacked on top that the main text does not show?</td>
+<td>Hidden patches</td>
 </tr>
 <tr>
-<td><code>transition</code></td>
-<td>Two versions in production</td>
-<td>Are two editions legally usable at once? For how long?</td>
+<td>Transition</td>
+<td>Can two editions be used legally at the same time, and for how long?</td>
+<td>Two versions live at once</td>
 </tr>
 <tr>
-<td><code>ambiguity</code></td>
-<td>Undefined behaviour</td>
+<td>Ambiguity</td>
 <td>Would two competent officials reach different answers on the same facts?</td>
+<td>Instructions with no defined result</td>
 </tr>
 <tr>
-<td><code>process</code></td>
-<td>No code review / no tests</td>
-<td>Are changes justified, costed, and reviewable in public?</td>
+<td>Process</td>
+<td>Are changes justified, costed and open to public review?</td>
+<td>No review, no tests</td>
 </tr>
 <tr>
-<td><code>stale-info</code></td>
-<td>Outdated docs</td>
+<td>Stale information</td>
 <td>Do official sources contradict each other?</td>
+<td>Out-of-date manual</td>
 </tr>
 </tbody>
 </table>
-<p>Future categories to add once we parse the text: <code>contradiction</code> (two provisions that cannot both be satisfied), <code>dead-reference</code> (a reference to a withdrawn standard or missing article), <code>unreachable</code> (a provision that can never apply), <code>absurd-outcome</code> (a rule that produces an outcome its own objective would reject, e.g. Granby's pool sprinklers).</p>
-<h2>3. Severity and status</h2>
+<p>Kinds we plan to add as we read the text more closely: two rules that cannot both be met, a reference to a standard that was withdrawn or an article that does not exist, a rule that can never apply, and a rule whose result defeats its own purpose (the sprinklers required over a public pool in Granby, Quebec are the example).</p>
+<h2>3. How serious, and how sure</h2>
+<p><strong>Severity</strong></p>
 <ul>
-<li><strong>Severity:</strong> <code>high</code> affects most projects or creates nationwide legal uncertainty; <code>medium</code> affects a building type or one jurisdiction; <code>low</code> is narrow or cosmetic.</li>
-<li><strong>Status:</strong> <code>verified</code> (primary or official source linked), <code>reported</code> (credible stakeholder claim, not independently verified; e.g. industry cost estimates), <code>needs-verification</code> (believed true, source pending).</li>
+<li><strong>High:</strong> affects most projects, or creates legal uncertainty across the country.</li>
+<li><strong>Medium:</strong> affects one type of building or one province or territory.</li>
+<li><strong>Low:</strong> narrow or cosmetic.</li>
 </ul>
-<p>Cost figures from builders' associations are logged as <code>reported</code>, never as fact. The bug in those cases is usually the absence of an official cost analysis, not the number itself.</p>
-<h2>4. How the audit proceeds</h2>
+<p><strong>How sure we are</strong></p>
+<ul>
+<li><strong>Verified:</strong> an official or primary source is linked.</li>
+<li><strong>Reported:</strong> a credible claim from someone affected that we have not checked ourselves, such as an industry cost estimate.</li>
+<li><strong>Needs verification:</strong> we believe it is true and are still looking for the source.</li>
+</ul>
+<p>Cost figures from builders' associations are always logged as reported, never as fact. In those cases the real bug is usually that no official cost analysis exists.</p>
+<h2>4. Safety comes first</h2>
+<p>We do not recommend any change without evidence that it does not increase deaths or injuries. Each item on <a href="../changes.html">What needs to change</a> carries its safety check.</p>
+<h2>5. The steps</h2>
 <ol>
-<li><strong>Inventory (done, v1):</strong> which edition each jurisdiction enforces; see <code>data/jurisdictions.json</code>.</li>
-<li><strong>System-level bugs (v1):</strong> access, lag, fragmentation, process. See the <a href="../bugs.html">bug list</a>.</li>
-<li><strong>Text-level diff (next):</strong> get each provincial code into structured form and diff it article by article against the national model. Each variation becomes a candidate bug, tagged as justified (climate, seismic, language) or unjustified.</li>
-<li><strong>Static analysis (later):</strong> automated checks on the structured text for dead references, circular references, undefined terms, contradictory numeric limits.</li>
-<li><strong>Field reports:</strong> practitioners submit real-world absurdities through the <a href="../report.html">Report a bug</a> form.</li>
+<li><strong>Inventory (done).</strong> Which edition each province and territory enforces. See <a href="../find.html">Find your code</a>.</li>
+<li><strong>Bugs in the system (done, ongoing).</strong> Access, lag, fragmentation and process. See the <a href="../bugs.html">bug list</a>.</li>
+<li><strong>Comparing the texts (done for every province and territory, Vancouver still to come).</strong> Each provincial code is compared with the national model, article by article. See <a href="../diff.html">Compare codes</a>. Each difference is a candidate bug, either justified (climate, earthquakes, language) or not.</li>
+<li><strong>Automatic checks (later).</strong> A program reads the structured text and looks for references that lead nowhere, undefined terms and numbers that contradict each other.</li>
+<li><strong>Reports from the field (open now).</strong> People who work with the code send real cases through the <a href="../report.html">Report a bug</a> form.</li>
 </ol>
-<h2>5. Copyright note</h2>
-<p>The national codes are Crown copyright and the incorporated standards are privately copyrighted (CSA's copyright in the Electrical Code was upheld by the Federal Court of Appeal in <em>P.S. Knight Co. v. Canadian Standards Association</em>, 2018 FCA 222). This site cites article numbers and links to official sources; it does not republish code text in bulk. Any bulk structured copy needs NRC's permission first.</p></main>
+<h2>6. Copyright</h2>
+<p>The national codes belong to the federal Crown, and the mandatory standards belong to the private bodies that sell them. The Federal Court of Appeal confirmed this for the Canadian Electrical Code in <em>P.S. Knight Co. v. Canadian Standards Association</em>, 2018 FCA 222. This site cites article numbers and links to official sources. It does not republish code text. Our <a href="../code.html">Clear Code</a> rewrite is in our own words.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
 <script src="../assets/art.js"></script>
 </body></html>
