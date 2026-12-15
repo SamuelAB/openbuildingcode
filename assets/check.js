@@ -45,9 +45,15 @@
   }
 
   // ---------- model input ----------
-  let model = null; // { text, name }
+  let model = null; // { text, name } for IFC, { buf, name } for VIM
   let overrides = {};
-  async function load(text, name) { model = { text, name }; overrides = {}; await run(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  const isVim = name => /\.vim$/i.test(name);
+  let vimLib = null; // the VIM reader library is only fetched when a .vim file arrives
+  const needVim = () => vimLib || (vimLib = new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = document.getElementById('vim-lib').getAttribute('href');
+    s.onload = ok; s.onerror = () => { vimLib = null; no(new Error('Could not load the VIM reader.')); }; document.head.appendChild(s);
+  }));
+  async function load(data, name) { model = isVim(name) ? { buf: data, name } : { text: data, name }; overrides = {}; await run(); $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', async () => {
     b.disabled = true;
     const r = await fetch(b.dataset.sample); const t = await r.text();
@@ -55,13 +61,21 @@
     load(t, b.dataset.sample.split('/').pop());
   }));
   const file = $('#file'), drop = $('#drop');
-  const readFile = f => { if (!f) return; const fr = new FileReader(); fr.onload = () => load(fr.result, f.name); fr.readAsText(f); };
+  const readFile = f => {
+    if (!f) return;
+    if (!/\.(ifc|vim)$/i.test(f.name)) { $('#out').innerHTML = `<div class="box key"><p class="lbl">Not a model file</p><p>${esc(f.name)} is not an .ifc or .vim file. Export one from your design program first.</p></div>`; return; }
+    const fr = new FileReader(); fr.onload = () => load(fr.result, f.name);
+    isVim(f.name) ? fr.readAsArrayBuffer(f) : fr.readAsText(f);
+  };
   file.addEventListener('change', () => readFile(file.files[0]));
   drop.addEventListener('click', e => { if (e.target.tagName !== 'LABEL' && e.target.tagName !== 'A') file.click(); });
   drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
+
+  // a model's own name, unless it is a template placeholder; else the file name without version suffixes
+  const modelName = (b, file) => b && !/^(project|building|bâtiment|default|untitled|sans titre|unnamed)?\s*(name|number|#|nom)?\s*$/i.test(b.trim()) ? b : file.replace(/\.(ifc|vim)$/i, '').replace(/\.r20\d\d.*$/i, '').replace(/[_]+/g, ' ');
 
   // ---------- formatting ----------
   const unitOf = k => (FACTS[k] || {}).type;
@@ -92,7 +106,10 @@
     const out = $('#out');
     let parsed;
     const t0 = performance.now();
-    try { parsed = OBCIfc.read(model.text, model.name, { overrides }); }
+    try {
+      if (model.buf) { out.innerHTML = '<p class="fine">Reading the VIM file…</p>'; await needVim(); parsed = await OBCVim.read(model.buf, model.name, { overrides }); }
+      else parsed = OBCIfc.read(model.text, model.name, { overrides });
+    }
     catch (e) { out.innerHTML = `<div class="box key"><p class="lbl">Could not read the file</p><p>${esc(e.message)}</p></div>`; return; }
     const t1 = performance.now();
     const ap = await applies(placeId);
@@ -132,7 +149,7 @@
 
     let h = `<section class="ck-result">
       <div class="box ck-verdict ${head[1]}">
-        <p class="lbl">Result for ${esc(parsed.building.name || model.name)} in ${esc(placeShort)} <span class="tag">demonstration, not a permit</span></p>
+        <p class="lbl">Result for ${esc(modelName(parsed.building.name, model.name))} in ${esc(placeShort)} <span class="tag">demonstration, not a permit</span></p>
         <h2>${esc(head[0])}</h2>
         <p>${sub}</p>
         <div class="ck-tiles">
@@ -198,12 +215,12 @@
         return `<li><b><a href="code.html#r-${esc(id)}">${esc(r.title)}</a></b> <span class="fine">${esc(provision(r))}, on ${at} part${at > 1 ? 's' : ''}</span><br>${esc(man.join(' '))}${(r.issues || []).length ? ` <span class="closes">${r.issues.map(i => `<a href="bugs.html#${esc(i)}">${esc(i)}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ul>`;
     }
     if (parsed.warnings.length) h += `<div class="box key"><p class="lbl">Notes on the model</p><ul>${parsed.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
-    h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} IFC objects (${esc(parsed.schema)}): ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc(parsed.reader.version)}.</p></section>`;
+    h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} ${parsed.schema === 'VIM' ? 'Revit elements from the VIM file' : `IFC objects (${esc(parsed.schema)})`}: ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc(parsed.reader.version)}.</p></section>`;
     $('#out').innerHTML = h;
 
     $('#dl').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (model.name.replace(/\.ifc$/i, '') || 'house') + '-report.json'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (model.name.replace(/\.(ifc|vim)$/i, '') || 'house') + '-report.json'; a.click();
     });
     $('#out').querySelectorAll('[data-ov]').forEach(inp => inp.addEventListener('change', () => {
       const k = inp.dataset.ov; overrides[k] = inp.type === 'checkbox' ? inp.checked : (inp.value === '' ? undefined : Number(inp.value)); run();

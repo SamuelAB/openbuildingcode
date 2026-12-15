@@ -215,6 +215,12 @@
       for (const d of psetsOf.get(id) || []) readSet(d, out);
       propCache.set(id, out); return out;
     }
+    // the type's own value of one property, to catch occurrences that disagree with their type
+    function typeProp(id, key) {
+      const out = {}; const ty = typeOf.get(id); const te = ty && M.get(ty);
+      if (te) for (const d of te.args[5] || []) readSet(d.ref, out);
+      return out[key] ? { key, ...out[key] } : null;
+    }
     const LEN = /LENGTHMEASURE$/;
     // find a property: exact 'Pset.Name' keys, or a regex on 'Pset.Name'
     function prop(id, keys) {
@@ -235,6 +241,8 @@
     const spaceOf = id => { let x = container.get(id) || parentOf.get(id), guard = 0; while (x && guard++ < 20) { const e = M.get(x); if (!e) return null; if (e.type === 'IFCSPACE') return x; if (e.type === 'IFCBUILDINGSTOREY') return null; x = container.get(x) || parentOf.get(x); } return null; };
 
     // storeys
+    // levels that are datums, not floors people use (Revit exports every level as a storey)
+    const NOT_FLOOR = /roof|toit|parapet|grade|max(imum)? height|hauteur max|datum|sol fini|footing|semelle|fondation|foundation|top of (wall|plate|beam|steel)|\bt[./]o\.? ?(roof|parapet|plate|wall|footing|beam|steel)|\bu[./]s\.? /i;
     const storeys = M.all('IFCBUILDINGSTOREY').map(s => ({ e: s, id: s.id, guid: gid(s), name: name(s) || str(s.args[7]) || 'Storey', elev: mm(typeof s.args[9] === 'number' ? s.args[9] : apply(placementMatrix(M, M.deref(s.args[5])), [0, 0, 0])[2]) })).sort((a, b) => a.elev - b.elev);
     // spaces
     const BED = /(bed ?room|bdrm|sleeping|chambre|\bbr ?\d|dormitor)/i, HALL = /(hall|corridor|couloir|passage|landing|palier)/i;
@@ -286,7 +294,8 @@
     const spk = building && prop(bid, ['Pset_BuildingCommon.SprinklerProtection', 'OpenBuildingCode.sprinklered']);
     setBase('sprinklered', spk ? !!spk.v : false, spk ? 'ifc' : 'assumed', spk ? spk.key + ' on the building' : 'Assumed not sprinklered');
     setBase('service_only', false, 'assumed', 'Assumed the stairs serve living space, not only service rooms');
-    const above = storeys.filter(s => s.elev >= -300 && !/roof|toit|top of|t\.o\./i.test(s.name));
+    const floorish = s => !NOT_FLOOR.test(s.name) && (!spaces.length || spaces.some(x => x.storey === s.id));
+    const above = storeys.filter(s => s.elev >= -300 && floorish(s)).filter((s, i, a) => i === 0 || s.elev - a[i - 1].elev > 300);
     const nst = building && prop(bid, ['OpenBuildingCode.storeys']);
     if (nst) setBase('storeys', nst.v, 'obc', nst.key + ' on the building');
     else if (above.length) setBase('storeys', above.length, 'derived', `Counted ${above.length} storey${above.length > 1 ? 's' : ''} at or above ground level`);
@@ -348,7 +357,7 @@
     const hasSpaces = spaces.length > 0;
     for (const st of storeys) {
       const sps = spaces.filter(s => s.storey === st.id);
-      if ((hasSpaces && !sps.length) || /roof|toit|top of|t\.o\./i.test(st.name)) continue;
+      if ((hasSpaces && !sps.length) || NOT_FLOOR.test(st.name)) continue;
       const f = { storey: true }; const id = st.guid;
       const here = alarms.filter(a => a.storey === st.id);
       f.alarm_on_storey = here.length > 0;
@@ -397,13 +406,23 @@
     }
 
     // ---------- stairs and guards ----------
+    const railConflicts = [];
     const railings = M.all('IFCRAILING', 'IFCRAILINGSTANDARDCASE').map(r => {
       const pt = enumOf(r.args[8]); const nm = name(r) + ' ' + str(r.args[4]);
       const kind = pt === 'HANDRAIL' ? 'handrail' : (pt === 'GUARDRAIL' || pt === 'BALUSTRADE') ? 'guard' : /hand ?rail|main courante/i.test(nm) ? 'handrail' : 'guard';
       const h = prop(r.id, ['OpenBuildingCode.guard_height', 'OpenBuildingCode.handrail_height', 'Pset_RailingCommon.Height', /\.(Railing )?Height$/i]);
       const gap = obc(r.id, 'guard_gap') ?? lenOf(prop(r.id, [/baluster spacing|clear (opening|gap)/i]));
-      return { e: r, id: r.id, kind, height: h ? lenOf(h) : null, hkey: h && h.key, gap, drop: obc(r.id, 'drop'), above: obc(r.id, 'surface_above_ground'), ext: (prop(r.id, ['Pset_RailingCommon.IsExternal']) || {}).v, used: false };
+      let height = h ? lenOf(h) : null;
+      if (h && h.key === 'Pset_RailingCommon.Height') {
+        const th = lenOf(typeProp(r.id, h.key));
+        if (th != null && height != null && Math.abs(th - height) > 10) {
+          railConflicts.push(`${Math.round(height)} mm on the railing, ${Math.round(th)} mm on its type`);
+          height = null;
+        }
+      }
+      return { e: r, id: r.id, kind, height, hkey: h && h.key, gap, drop: obc(r.id, 'drop'), above: obc(r.id, 'surface_above_ground'), ext: (prop(r.id, ['Pset_RailingCommon.IsExternal']) || {}).v, used: false };
     });
+    if (railConflicts.length) warnings.push(`${railConflicts.length} railing${railConflicts.length > 1 ? 's give' : ' gives'} two different heights (for example ${railConflicts[0]}), so their heights were not checked. Put the real height in OpenBuildingCode.handrail_height or guard_height.`);
     const railById = new Map(railings.map(r => [r.id, r]));
     const STRAIGHT = /^(STRAIGHT_RUN_STAIR|TWO_STRAIGHT_RUN_STAIR|QUARTER_LANDING_STAIR|HALF_LANDING_STAIR|THREE_QUARTER_TURN_STAIR|DOUBLE_RETURN_STAIR|STRAIGHT)$/;
     const TAPER = /(WINDING|SPIRAL|CURVED|FREEFORM)/;
@@ -458,6 +477,7 @@
       if (hr.length) { f.handrail_height = hr[0] < 865 ? hr[0] : hr[hr.length - 1]; n('handrail_height', 'ifc', `Handrail height (${mine.find(r => r.kind === 'handrail').hkey})${hr.length > 1 ? `, the worst of ${hr.length}` : ''}`); }
       const gs = mine.filter(r => r.kind === 'guard');
       const gh = gs.filter(r => r.height != null).map(r => r.height);
+      f.has_guard = gs.length > 0; n('has_guard', 'ifc', gs.length ? `${gs.length} guard${gs.length > 1 ? 's' : ''} grouped with the stair` : 'No guard grouped with the stair');
       if (gh.length) { f.guard_height = Math.min(...gh); n('guard_height', 'ifc', `Lowest guard along the stair (${gs[0].hkey})`); }
       const gg = gs.map(r => r.gap).filter(v => v != null);
       if (gg.length) { f.guard_gap = Math.max(...gg); n('guard_gap', 'obc', 'OpenBuildingCode.guard_gap on the guard (largest)'); }
@@ -478,6 +498,7 @@
     for (const r of railings.filter(r => !r.used)) {
       if (r.kind === 'handrail') { warnings.push(`${name(r.e) || 'A handrail'} is not linked to a stair in the model, so it was not checked. Group it with its stair (IfcRelAggregates).`); continue; }
       const id = gid(r.e), f = {};
+      f.has_guard = true; note(id, 'has_guard', 'ifc', 'A railing in the model');
       if (r.height != null) { f.guard_height = r.height; note(id, 'guard_height', 'ifc', r.hkey); }
       if (r.gap != null) { f.guard_gap = r.gap; note(id, 'guard_gap', 'obc', 'OpenBuildingCode.guard_gap'); }
       if (r.drop != null) { f.drop = r.drop; note(id, 'drop', 'obc', 'OpenBuildingCode.drop'); }
@@ -489,7 +510,7 @@
     }
 
     // drawing data: storeys with room outlines, alarm points, window points
-    const plan = storeys.filter(st => !/roof|toit|top of|t\.o\./i.test(st.name)).map(st => ({
+    const plan = storeys.filter(st => !NOT_FLOOR.test(st.name)).map(st => ({
       id: st.id, guid: st.guid, name: st.name, elev: st.elev,
       rooms: spaces.filter(s => s.storey === st.id && s.outline).map(s => ({ id: s.guid, label: s.label, bedroom: s.bedroom, hall: s.hall, pts: s.outline.pts.map(p => [mm(p[0]), mm(p[1])]) })),
       alarms: alarms.filter(a => a.storey === st.id).map(a => ({ id: a.guid, name: a.name, pt: [mm(a.pt[0]), mm(a.pt[1])] })),
