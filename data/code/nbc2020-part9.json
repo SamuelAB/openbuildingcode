@@ -82,6 +82,22 @@
   {
    "id": "exit-signs",
    "title": "Exit signs and lighting"
+  },
+  {
+   "id": "fire-basics",
+   "title": "Fire safety basics: ratings, mixed uses, mezzanines"
+  },
+  {
+   "id": "fire-walls",
+   "title": "Building fire separations that work"
+  },
+  {
+   "id": "service-rooms",
+   "title": "Garages, service and storage rooms"
+  },
+  {
+   "id": "fire-doors",
+   "title": "Fire doors, dampers and other closures"
   }
  ],
  "rules": [
@@ -3985,12 +4001,1439 @@
      "(7)"
     ]
    }
+  },
+  {
+   "id": "steep-roof-is-wall",
+   "group": "fire-basics",
+   "title": "A steep roof counts as a wall",
+   "plain": "For fire rules, a roof sloped 60° or more next to a room counts as a wall.",
+   "require": [
+    {
+     "manual": "Treat roofs of 60° or more as walls."
+    }
+   ],
+   "source": {
+    "article": "9.10.1.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "integrated-testing",
+   "group": "fire-basics",
+   "title": "Test linked fire systems together",
+   "plain": "When fire and life safety systems are linked (for example sprinklers that trigger the alarm and release door hold-opens), test them together as one system to the ULC integrated testing standard.",
+   "require": [
+    {
+     "manual": "Integrated test to CAN/ULC-S1001."
+    }
+   ],
+   "source": {
+    "article": "9.10.1.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "part3-items",
+   "group": "fire-basics",
+   "title": "Things that always follow Part 3",
+   "plain": "Even in a small building, these follow the large-building rules (Part 3): tents, air-supported structures, transformer vaults, covered walkways, elevators and escalators; assembly rooms such as halls and restaurants; basements of more than 1 storey or over 600 m²; rooms that store or use hazardous or explosive materials; floor openings not enclosed by a shaft; chutes and shafts outside a single home; sprinklers, standpipes and fire pumps; and fuel-burning equipment on a roof. Fuel dispensing (gas pumps) is not allowed inside buildings.",
+   "require": [
+    {
+     "manual": "Design the listed items to Part 3."
+    }
+   ],
+   "source": {
+    "article": "9.10.1.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "commercial-kitchen",
+   "group": "fire-basics",
+   "title": "Commercial kitchen hoods",
+   "plain": "Commercial cooking that makes greasy vapour needs a hood and exhaust system designed to the mechanical rules (Part 6, which points to the NFPA 96 commercial kitchen standard).",
+   "require": [
+    {
+     "manual": "Design to Article 6.3.1.6."
+    }
+   ],
+   "source": {
+    "article": "9.10.1.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "occupancy-groups",
+   "group": "fire-basics",
+   "title": "Sorting buildings by use",
+   "plain": "Classify every building or part by its main use: home-type care (B4), residential (C), offices and personal services (D), shops (E), medium-hazard industry (F2) or low-hazard industry (F3). Garages for single homes are not counted as F3.",
+   "require": [
+    {
+     "manual": "Pick the group for each main use."
+    }
+   ],
+   "source": {
+    "article": "9.10.2.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.10.2.1."
+   },
+   "when": []
+  },
+  {
+   "id": "home-type-care",
+   "group": "fire-basics",
+   "title": "Small care homes",
+   "plain": "A group home for children, or a convalescent home for people who can walk, living together as one household with 10 or fewer beds, may be classed as residential. Home-type care with 10 or fewer beds follows the house rules and must have home sprinklers (NFPA 13D) with a 30 minute water supply. Sprinklers can be skipped if no more than 4 people receiving care sleep on a ground floor served by 2 barrier-free ways out within 30 m, and the home has a monitored fire warning system (detectors in bedrooms, kitchen and common areas, heat detectors in garage and service rooms, low-pitch alarms, an annunciator panel, automatic call to the fire department), emergency lighting and barrier-free design. A 1-storey home (no basement) or a 2-storey home with residents on the first floor qualifies.",
+   "when": [
+    {
+     "fact": "group",
+     "is": [
+      "B4",
+      "C"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "Home sprinklers, or the listed fire warning package for 4 residents or fewer on the ground floor."
+    }
+   ],
+   "source": {
+    "article": "9.10.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "stacked-uses",
+   "group": "fire-basics",
+   "title": "One use above another",
+   "plain": "When one main use sits wholly above another, rate each part's floors as if the whole building were that use.",
+   "require": [
+    {
+     "manual": "Rate each portion for its own use."
+    }
+   ],
+   "source": {
+    "article": "9.10.2.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "small-uses-ignored",
+   "group": "fire-basics",
+   "title": "Small side uses do not count",
+   "plain": "In a mixed building, a use that takes up 10% or less of a storey's floor area can be ignored when setting floor fire ratings, unless it is medium-hazard industry (F2).",
+   "require": [
+    {
+     "manual": "Ignore uses of 10% or less of the storey, except F2."
+    }
+   ],
+   "source": {
+    "article": "9.10.2.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "how-ratings-proven",
+   "group": "fire-basics",
+   "title": "How to prove a fire rating",
+   "plain": "Prove a fire-resistance or fire-protection rating by a lab test (Part 3 methods), by the calculation method in the national code's Appendix D, or by building one of the listed wall and floor assemblies in Tables 9.10.3.1.-A and -B (for example, wood studs with 15.9 mm Type X drywall).",
+   "require": [
+    {
+     "manual": "Test, Appendix D calculation, or a listed assembly."
+    }
+   ],
+   "source": {
+    "article": "9.10.3.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.10.3.1.-A, 9.10.3.1.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "flame-spread-how",
+   "group": "fire-basics",
+   "title": "How to prove flame spread",
+   "plain": "Prove flame-spread ratings by the Part 3 tests or Appendix D. Unless the rule says 'surface' flame spread, the rating applies to the inside of the material too (any face exposed by cutting it).",
+   "require": [
+    {
+     "manual": "Test or Appendix D; whole material unless 'surface'."
+    }
+   ],
+   "source": {
+    "article": "9.10.3.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-from-which-side",
+   "group": "fire-basics",
+   "title": "Which side the fire comes from",
+   "plain": "Floors, roofs and ceilings are rated for fire from below. Outside walls are rated for fire from inside (if 1.2 m or more from the property line, the heat-rise limit can be relaxed using the Part 3 radiation rules). Inside fire separation walls are rated from both sides.",
+   "require": [
+    {
+     "manual": "Rate floors from below, outside walls from inside, separations both sides."
+    }
+   ],
+   "source": {
+    "article": "9.10.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "ceiling-tile-clips",
+   "group": "fire-basics",
+   "title": "Clip down rated ceiling tiles",
+   "plain": "If lay-in ceiling tiles are part of a fire rating, clip them down so a fire cannot lift them.",
+   "require": [
+    {
+     "manual": "Hold-down clips on rated lay-in ceilings."
+    }
+   ],
+   "source": {
+    "article": "9.10.3.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "mezzanine-not-storey",
+   "group": "fire-basics",
+   "title": "When a mezzanine is not a storey",
+   "plain": "A mezzanine does not add a storey if mezzanines total no more than 10% of the building's floor area (and 10% of each suite), or no more than 40% of the room's open area with the space above left open (no walls over 1 070 mm, except one enclosed room of up to 10% that does not block the view). Add the mezzanine area to the storey below when counting people. Maintenance catwalks are not mezzanines if not used for storage. A second mezzanine level stacked over the first always counts as a storey.",
+   "require": [
+    {
+     "manual": "10% (or 40% open) rule; second level counts as a storey."
+    }
+   ],
+   "source": {
+    "article": "9.10.4.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "stacked-mezzanine",
+   "group": "fire-basics",
+   "title": "Stacked mezzanines are storeys",
+   "plain": "Each mezzanine level built over the first mezzanine counts as a storey.",
+   "require": [
+    {
+     "manual": "Count it as a storey."
+    }
+   ],
+   "source": {
+    "article": "9.10.4.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "basement-garage-separate",
+   "group": "fire-basics",
+   "title": "Basement parking as a separate building",
+   "plain": "A basement used mainly for parking may count as a separate building for fire rules, if the floor above and its outside walls above ground are 2 hour masonry or concrete.",
+   "require": [
+    {
+     "manual": "2 h masonry or concrete above and around."
+    }
+   ],
+   "source": {
+    "article": "9.10.4.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "rooftop-enclosures",
+   "group": "fire-basics",
+   "title": "Rooftop sheds are not storeys",
+   "plain": "Rooftop rooms for elevator machinery, stairs or building services do not count as a storey.",
+   "require": [
+    {
+     "manual": "Do not count them."
+    }
+   ],
+   "source": {
+    "article": "9.10.4.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "membrane-openings",
+   "group": "fire-basics",
+   "title": "Holes in fire-rated drywall",
+   "plain": "Do not cut openings in the drywall or ceiling of a fire-rated assembly unless the assembly was tested with them. Allowed: electrical boxes that meet the outlet box rule, and duct openings in listed rated ceilings as Appendix D allows.",
+   "require": [
+    {
+     "manual": "Only tested openings, outlet boxes, or Appendix D duct openings."
+    }
+   ],
+   "source": {
+    "article": "9.10.5.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "combustible-in-noncombustible",
+   "group": "fire-basics",
+   "title": "Wood in non-combustible buildings",
+   "plain": "Where a building must be non-combustible, the few combustible items allowed (trim, flooring, roofing and so on) follow the Part 3 limits.",
+   "require": [
+    {
+     "manual": "Limit combustibles per Subsection 3.1.5."
+    }
+   ],
+   "source": {
+    "article": "9.10.6.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "heavy-timber",
+   "group": "fire-basics",
+   "title": "Heavy timber counts as 45 minutes",
+   "plain": "Heavy timber built to the Part 3 minimum sizes counts as a 45 minute fire rating.",
+   "require": [
+    {
+     "manual": "Meet the Part 3 heavy timber sizes."
+    }
+   ],
+   "source": {
+    "article": "9.10.6.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "protect-steel",
+   "group": "fire-basics",
+   "title": "Protect steel that needs a rating",
+   "plain": "Steel beams and columns in rated construction must be protected (for example with drywall or spray coating) to reach the rating, except where Part 3 lets steel stay bare.",
+   "require": [
+    {
+     "manual": "Fire protection on rated steel."
+    }
+   ],
+   "source": {
+    "article": "9.10.7.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "sprinkler-roof-waiver",
+   "group": "fire",
+   "title": "Sprinklers can replace a roof rating",
+   "plain": "A roof that would need a fire rating does not, if the building's sprinklers are electrically supervised and automatically alert the fire department.",
+   "when": [
+    {
+     "fact": "sprinklered",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "Supervised sprinklers that call the fire department."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "supports-rating",
+   "group": "fire",
+   "title": "What holds up a rated floor is rated too",
+   "plain": "Walls, columns and arches holding up a rated floor or roof need at least the same rating. In a house with a secondary suite, framing and steel holding up the floor between the units must be covered with at least 12.7 mm drywall.",
+   "require": [
+    {
+     "manual": "Supports rated as the floor; 12.7 mm drywall in houses with a secondary suite."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "noncombustible-support",
+   "group": "fire",
+   "title": "Non-combustible holds up non-combustible",
+   "plain": "A rated assembly that must be non-combustible must sit on non-combustible supports.",
+   "require": [
+    {
+     "manual": "Non-combustible supports."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "service-room-support",
+   "group": "fire",
+   "title": "Supports under service rooms",
+   "plain": "Framing holding up a service room (furnace or electrical room) does not need to match the room's rating.",
+   "require": [
+    {
+     "manual": "No matching rating needed."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "mezzanine-rating",
+   "group": "fire",
+   "title": "Mezzanines that are storeys",
+   "plain": "A mezzanine that counts as a storey is rated like any other floor.",
+   "require": [
+    {
+     "manual": "Rate as a floor."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.6.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "roof-deck-rating",
+   "group": "fire",
+   "title": "Roofs people use",
+   "plain": "The part of a roof that people use (a roof deck or terrace) is rated like a floor.",
+   "require": [
+    {
+     "manual": "Rate as a floor."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "passage-floor-rating",
+   "group": "fire",
+   "title": "Floors of outdoor exit passageways",
+   "plain": "The floor of an outdoor passageway used as a way out needs a 45 minute rating or non-combustible construction. Not needed for offices, shops and industry up to 2 storeys, a house with a secondary suite, or a single home with no suite above or below.",
+   "require": [
+    {
+     "manual": "45 min or non-combustible, unless exempt."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.8.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "crawl-space-basement",
+   "group": "fire",
+   "title": "When a crawl space counts as a basement",
+   "plain": "A crawl space taller than 1.8 m, or used for anything, as an air plenum in a wood building, or for flue pipes, counts as a basement for floor fire ratings.",
+   "require": [
+    {
+     "manual": "Treat as a basement."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.9.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "separations-scope",
+   "group": "fire-walls",
+   "title": "What these rules cover",
+   "plain": "These rules cover fire separations between rooms and spaces, and the smoke-tight drywall barriers in houses with a secondary suite.",
+   "require": [
+    {
+     "manual": "Apply to required separations and barriers."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "separation-continuous",
+   "group": "fire-walls",
+   "title": "No gaps in a fire separation",
+   "plain": "A fire separation must be continuous so fire and smoke cannot get around it; a smoke-tight barrier must stop smoke. Where it meets another separation, a floor, ceiling or roof, seal the joint with a tested firestop (ULC S115) rated at least as long as the separation. Seal floor-to-outside-wall joints with a perimeter firestop tested to ASTM E2307. Tape and finish drywall joints to the drywall application standard. Plain drywall corners and wall-ceiling joints fixed to framing are enough on their own.",
+   "require": [
+    {
+     "manual": "Continuous; tested firestops at joints; finished drywall joints."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "separation-closures",
+   "group": "fire-walls",
+   "title": "Doors and openings in separations",
+   "plain": "Openings in a fire separation need a rated closure (fire door, damper, wired glass) as set out in the closures rules. Doors in a smoke-tight barrier must be solid-core wood at least 45 mm thick with a self-closer.",
+   "require": [
+    {
+     "manual": "Rated closures; 45 mm solid-core self-closing doors in smoke barriers."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "floors-are-separations",
+   "group": "fire-walls",
+   "title": "Floors are fire separations",
+   "plain": "Every floor is a fire separation, except: floors inside one home or a house with a secondary suite; floors that need no fire rating; mezzanines that are not storeys; and floors over crawl spaces that are not counted as basements.",
+   "require": [
+    {
+     "manual": "Build floors as fire separations unless exempt."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "interconnected-floors",
+   "group": "fire-walls",
+   "title": "Open floors connected by stairs or atriums",
+   "plain": "Floors joined by open stairs or atriums (interconnected floor spaces) follow the Part 3 rules.",
+   "require": [
+    {
+     "manual": "Design to Subsection 3.2.8."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "penetrations",
+   "group": "fire-walls",
+   "title": "Pipes and cables through a fire separation",
+   "plain": "Anything passing through a fire separation must be sealed with a tested firestop at least as long as the separation's rating, or be steel, iron, copper, concrete or masonry fitted tight or cast in place. Through a firewall, the firestop must also limit heat (FT rating).",
+   "require": [
+    {
+     "manual": "Tested firestop, or tight-fitted metal or masonry."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "pipe-penetrations",
+   "group": "fire-walls",
+   "title": "Plumbing pipes through fire separations",
+   "plain": "Plastic drain, vent and central vacuum pipes may pass through a rated separation if not in a shaft and sealed with a tested firestop. A toilet drain through a concrete slab: metal pipe sealed, or plastic pipe with a tested firestop. Plastic drain pipes may run along one side of a fire wall (not in a shaft), and in a two-home building along one side of the floor between them. Water pipes: metal sealed, or plastic with a tested firestop and not in a shaft.",
+   "require": [
+    {
+     "manual": "Firestop each pipe; no plastic in shafts."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "outlet-boxes",
+   "group": "fire-walls",
+   "title": "Electrical boxes in rated walls",
+   "plain": "Electrical boxes in a rated wall or ceiling need a tested firestop, except: metal boxes of 0.016 m² or less, no more than 0.065 m² per 9.3 m² of wall, with a gap of 3 mm or less; or plastic boxes inside a small fire-block enclosure or packed in rock-wool insulation. Metal boxes on opposite sides of a rated wall must be 600 mm apart, boxed in, or packed in rock wool. Service equipment through a rated ceiling below a service space needs a tested firestop.",
+   "require": [
+    {
+     "manual": "Firestop, or the small-box limits and 600 mm offset."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.8.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "raceway-sprinkler-damper",
+   "group": "fire-walls",
+   "title": "Conduit, sprinklers and dampers through separations",
+   "plain": "Plastic conduit cast in a rated concrete slab needs at least 50 mm of concrete below it. Enclosed conduit through a separation needs a tested firestop. Sprinkler pipes may pass through if both sides are sprinklered; sprinkler heads need only a metal cover plate. Fire dampers installed to NFPA 80, or with a built-in firestop, need no extra firestop.",
+   "require": [
+    {
+     "manual": "50 mm cover; firestops; escutcheons; dampers to NFPA 80."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.9.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "collapse",
+   "group": "fire-walls",
+   "title": "Wood must not pull down a masonry separation",
+   "plain": "Wood framing that rests on or against a non-combustible fire separation must be built so that when it burns and falls, it does not take the separation down with it.",
+   "require": [
+    {
+     "manual": "Fire-cut or release-type connections."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.10.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "beam-pockets",
+   "group": "fire-walls",
+   "title": "Beam pockets in masonry separations",
+   "plain": "Where joists or beams sit in pockets in a masonry or concrete separation, what is left behind the pocket must still be as thick as Appendix D requires for the rating.",
+   "require": [
+    {
+     "manual": "Remaining thickness per Table D-2.1.1."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.11.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "attic-above-separation",
+   "group": "fire-walls",
+   "title": "Attics and ceilings above a fire wall",
+   "plain": "Carry a fire separation up through the attic or ceiling space above it, or instead make the ceiling below that space a fire separation of the same rating (30 minutes is enough where the wall needs 45 minutes or less). Shafts must always be carried up.",
+   "require": [
+    {
+     "manual": "Continue the wall through the space, or rate the ceiling."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.12.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "public-corridor-separation",
+   "group": "fire-walls",
+   "title": "Walls of public corridors",
+   "plain": "Public corridors need 45 minute walls. Outside homes, with supervised sprinklers that call the fire department, the walls need no rating, and corridors wider than 5 m need no separation at all. In a house with a secondary suite, a smoke-tight 12.7 mm drywall barrier is enough. Washrooms opening off a sprinklered corridor can share its separation.",
+   "require": [
+    {
+     "manual": "45 min, or the listed exceptions."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.17.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "garage-separation",
+   "group": "service-rooms",
+   "title": "Walls between a parking garage and the rest",
+   "plain": "Separate a parking garage from other uses with 1.5 hours, or 1 hour if it holds 5 cars or fewer. A garage serving only its own home counts as part of that home. Where a garage is attached to homes, install a sealed air barrier between them to stop exhaust fumes, and meet the garage door rule.",
+   "require": [
+    {
+     "manual": "1.5 h (1 h up to 5 cars); air barrier against fumes."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.18.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "repair-garage-separation",
+   "group": "service-rooms",
+   "title": "Repair garages",
+   "plain": "Separate a car repair garage from other uses with 2 hours (its own waiting room, office and parts storage can stay open to it). A 1-storey single-suite building shared only with a shop needs 1 hour. If the building also has a home, install a sealed air barrier against fumes.",
+   "require": [
+    {
+     "manual": "2 h (1 h with only a shop); air barrier to homes."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.19.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "shared-exhaust-duct",
+   "group": "service-rooms",
+   "title": "Exhaust ducts shared by several suites",
+   "plain": "A shared exhaust duct in a vertical shaft needs a fan at or near the outlet so the duct is under suction, and the suites may not have fans blowing straight into it.",
+   "require": [
+    {
+     "manual": "Fan at the top; no suite fans into the duct."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.20.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "central-vacuum-one-suite",
+   "group": "service-rooms",
+   "title": "Central vacuum: one per suite",
+   "plain": "A central vacuum system may serve only one suite.",
+   "require": [
+    {
+     "manual": "One suite per system."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.21.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "service-room-scope",
+   "group": "service-rooms",
+   "title": "Which service rooms",
+   "plain": "The service room rules apply everywhere except inside a home. They do not set the rating of the floor under the service room.",
+   "require": [
+    {
+     "manual": "Apply outside homes."
+    }
+   ],
+   "source": {
+    "article": "9.10.10.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "service-room-floor",
+   "group": "service-rooms",
+   "title": "Floor under a service room",
+   "plain": "The service room rules do not set the fire rating of the floor under the room.",
+   "require": [
+    {
+     "manual": "Floor rating comes from the floor rules."
+    }
+   ],
+   "source": {
+    "article": "9.10.10.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "service-room-separation",
+   "group": "service-rooms",
+   "title": "Walls around service rooms",
+   "plain": "In a building without sprinklers, wall off service rooms with 1 hour, unless the room holds only a little equipment that is not a fire hazard.",
+   "when": [
+    {
+     "fact": "sprinklered",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "1 h unless low hazard."
+    }
+   ],
+   "source": {
+    "article": "9.10.10.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "furnace-room",
+   "group": "service-rooms",
+   "title": "Where furnaces and water heaters go",
+   "plain": "Fuel-burning appliances belong in a 1 hour service room, except: heaters, coolers, water heaters and dryers serving one room or suite, or a building of 400 m² or less and 2 storeys or less; or, in a house with a secondary suite, in a room lined with a smoke-tight 12.7 mm drywall barrier. Fireplaces and stoves are exempt. The appliance's own installation standard can still demand more.",
+   "require": [
+    {
+     "manual": "1 h room, or one of the exemptions."
+    }
+   ],
+   "source": {
+    "article": "9.10.10.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "incinerator",
+   "group": "service-rooms",
+   "title": "Incinerators",
+   "plain": "An incinerator needs a 2 hour room of its own (no other fuel-burning appliances), its own chimney flue, and design to the NFPA incinerator standard.",
+   "require": [
+    {
+     "manual": "2 h room, own flue, NFPA 82."
+    }
+   ],
+   "source": {
+    "article": "9.10.10.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "garbage-room",
+   "group": "service-rooms",
+   "title": "Garbage, recycling and locker rooms",
+   "plain": "Rooms for garbage, recycling, or (in residential buildings) shared storage lockers need 1 hour walls, or 45 minutes if the floors need no more than 45 minutes or the room is sprinklered.",
+   "require": [
+    {
+     "manual": "1 h, or 45 min if allowed."
+    }
+   ],
+   "source": {
+    "article": "9.10.10.6.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "party-wall-firewall",
+   "group": "fire-walls",
+   "title": "Walls on a property line are firewalls",
+   "plain": "A shared wall on a property line must be a firewall (a wall that lets each side burn down without spreading), built to Part 3.",
+   "require": [
+    {
+     "manual": "Firewall on the property line, unless exempt."
+    }
+   ],
+   "source": {
+    "article": "9.10.11.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "party-wall-homes",
+   "group": "fire-walls",
+   "title": "Party walls between row houses",
+   "plain": "Between side-by-side homes (no home stacked over another), or houses with a secondary suite, a 1 hour fire separation is enough instead of a firewall. It must run from the top of the footing to the underside of the roof deck, with any gap at the top packed with mineral wool. In a row of more than 2 houses with secondary suites, every second wall must still be a firewall, so each block holds no more than 2 of them.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "1 h, footing to roof deck; firewall every 2 houses with suites."
+    }
+   ],
+   "source": {
+    "article": "9.10.11.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "firewall-construction",
+   "group": "fire-walls",
+   "title": "Building a firewall",
+   "plain": "Firewalls follow the Part 3 rules (concrete or masonry, rating, parapets).",
+   "require": [
+    {
+     "manual": "Design to Part 3."
+    }
+   ],
+   "source": {
+    "article": "9.10.11.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "floor-edges",
+   "group": "fire-walls",
+   "title": "Where a floor ends inside the building",
+   "plain": "A floor that does not end at an outside wall, firewall or shaft must end at a fire separation with the same rating as the floor. Open mezzanines that are not storeys are exempt.",
+   "require": [
+    {
+     "manual": "Floor ends at a matching separation."
+    }
+   ],
+   "source": {
+    "article": "9.10.12.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "skylights-near-walls",
+   "group": "fire-walls",
+   "title": "Skylights near a taller wall",
+   "plain": "If a wall with windows overlooks the roof of another, unsprinklered fire compartment, keep skylights in that roof at least 5 m from the windows.",
+   "require": [
+    {
+     "manual": "5 m from windows."
+    }
+   ],
+   "source": {
+    "article": "9.10.12.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "inside-corners",
+   "group": "fire-walls",
+   "title": "Windows at inside corners",
+   "plain": "Where outside walls meet at 135° or less, windows of different suites (or units in a house with a secondary suite) must be at least 1.2 m apart. The wall within that 1.2 m needs the same rating as the separation between the units, or 12.7 mm drywall inside if the units are not separated.",
+   "require": [
+    {
+     "manual": "1.2 m between windows; rated wall within it."
+    }
+   ],
+   "source": {
+    "article": "9.10.12.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "soffits",
+   "group": "fire-walls",
+   "title": "Soffits above windows",
+   "plain": "Fire can climb out a window into the soffit and spread across suites. Within 2.5 m above and 1.2 m beside a window or door, a soffit over a shared attic spanning more than 2 suites, or over a projecting floor between units, must have no vents and be lined with sheet metal (0.38 mm), 12.7 mm drywall, 11 mm plywood, 12.5 mm OSB or 11 mm lumber. Not needed if fire blocks cut the soffit off from the attic, or all the suites and rooms behind are sprinklered.",
+   "require": [
+    {
+     "manual": "Unvented and lined near openings, unless blocked or sprinklered."
+    }
+   ],
+   "source": {
+    "article": "9.10.12.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "closure-ratings",
+   "group": "fire-doors",
+   "title": "How long a fire door must last",
+   "plain": "Doors, shutters and glass in a fire separation need a fire-protection rating set by the wall: 30 or 45 min wall, 20 min door; 1 h wall, 45 min door; 1.5 h, 1 h; 2 h, 1.5 h; 3 h, 2 h; 4 h, 3 h. Install them to NFPA 80.",
+   "require": [
+    {
+     "manual": "Door rating from the table; installed to NFPA 80."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.10.13.1."
+   },
+   "when": []
+  },
+  {
+   "id": "solid-wood-door",
+   "group": "fire-doors",
+   "title": "A solid wood door as a 20 minute door",
+   "plain": "Where a 20 minute door is enough, or between a public corridor and a suite, a 45 mm solid-core wood door built to the ULC 20 minute wood door standard will do. Gaps: 6 mm at most at the bottom, 3 mm at the sides and top. An untested wood frame must be at least 38 mm thick.",
+   "require": [
+    {
+     "manual": "45 mm solid core, 6/3 mm gaps, 38 mm frame."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "wood-door-frame",
+   "group": "fire-doors",
+   "title": "Frames for 20 minute doors",
+   "plain": "A 20 minute door, or a solid wood door used instead, in an untested wood frame needs a frame at least 38 mm thick.",
+   "require": [
+    {
+     "manual": "38 mm wood frame."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-door-egress",
+   "group": "fire-doors",
+   "title": "Fire doors that are also exit doors",
+   "plain": "A fire door on an exit or public route must also meet the exit door rules.",
+   "require": [
+    {
+     "manual": "Also meet the exit door rules."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "wired-glass-closure",
+   "group": "fire-doors",
+   "title": "Wired glass in a fire wall",
+   "plain": "Untested wired glass may be used in a wall rated 1 hour or less if at least 6 mm thick, in fixed steel frames at least 1.35 mm thick with 20 mm stops, each pane no bigger than 0.8 m² or 1.4 m on a side, and no more than 7.5 m² without mullions.",
+   "require": [
+    {
+     "manual": "6 mm wired glass, steel frame, pane limits."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "steel-door-frames",
+   "group": "fire-doors",
+   "title": "Steel fire door frames",
+   "plain": "Steel frames for fire doors, and their anchors, must meet the ULC fire door frame standard.",
+   "require": [
+    {
+     "manual": "Frames to CAN/ULC-S105."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.6.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "glass-block-closure",
+   "group": "fire-doors",
+   "title": "Glass block in a fire wall",
+   "plain": "Untested glass block may be used in a fire separation rated 1 hour or less.",
+   "require": [
+    {
+     "manual": "Only in walls up to 1 h."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "opening-size",
+   "group": "fire-doors",
+   "title": "How big an opening in a fire wall can be",
+   "plain": "Even with a fire door, an opening in an inside fire separation may be no more than 11 m² and 3.7 m in any direction, or 22 m² and 6 m if both sides are sprinklered.",
+   "require": [
+    {
+     "manual": "11 m² / 3.7 m, or 22 m² / 6 m sprinklered."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.8.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-door-latch",
+   "group": "fire-doors",
+   "title": "Fire doors latch",
+   "plain": "Every swinging fire door must have a latch.",
+   "require": [
+    {
+     "manual": "Latch."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.9.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-door-closer",
+   "group": "fire-doors",
+   "title": "Fire doors close themselves",
+   "plain": "Every fire door must close by itself. Office and service suites may skip the closer on doors to a public corridor, unless the corridor is a dead end.",
+   "require": [
+    {
+     "manual": "Self-closer, except office suite doors on non-dead-end corridors."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.10.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hold-open",
+   "group": "fire-doors",
+   "title": "Holding fire doors open",
+   "plain": "A fire door may be held open only by a device that releases it on smoke detection, installed as Part 3 requires.",
+   "require": [
+    {
+     "manual": "Hold-opens to Article 3.1.8.14."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.11.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "service-room-door-swing",
+   "group": "fire-doors",
+   "title": "Which way furnace room doors swing",
+   "plain": "Doors to rooms with fuel-burning equipment swing into the room when they open onto a public corridor or an assembly room, and out of the room everywhere else.",
+   "require": [
+    {
+     "manual": "In toward the room from corridors and assembly rooms; out otherwise."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.12.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "fire-dampers",
+   "group": "fire-doors",
+   "title": "Fire dampers in ducts",
+   "plain": "A duct through a rated fire separation needs a fire damper, except: small metal branch ducts (under 130 cm²) feeding low air-conditioning units; metal branch ducts carried 500 mm up inside an exhaust riser under suction; metal ducts that each run straight up a shaft to the outside; and commercial kitchen exhaust ducts.",
+   "require": [
+    {
+     "manual": "Fire damper unless one of the exemptions applies."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.13.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "ceiling-flaps",
+   "group": "fire-doors",
+   "title": "Fire flaps in rated ceilings",
+   "plain": "Fire flaps at duct openings in rated ceilings must be tested to the ULC ceiling flap standard and close at about 30°C above the hottest normal duct temperature.",
+   "require": [
+    {
+     "manual": "ULC-S112.2 flaps, set about 30°C above normal."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.14.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "door-stops",
+   "group": "fire-doors",
+   "title": "Door stops protect the wall",
+   "plain": "If a door could swing into and damage a fire separation, add a door stop.",
+   "require": [
+    {
+     "manual": "Door stop where needed."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.16.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
   }
  ],
  "stats": {
-  "articles": 117,
-  "original_words": 14059,
-  "clear_words": 5789,
+  "articles": 190,
+  "original_words": 22221,
+  "clear_words": 8527,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -4108,7 +5551,80 @@
    "9.9.11.5.": 80,
    "9.9.12.1.": 25,
    "9.9.12.2.": 77,
-   "9.9.12.3.": 180
+   "9.9.12.3.": 180,
+   "9.10.1.1.": 36,
+   "9.10.1.2.": 65,
+   "9.10.1.3.": 221,
+   "9.10.1.4.": 33,
+   "9.10.2.1.": 95,
+   "9.10.2.2.": 730,
+   "9.10.2.3.": 63,
+   "9.10.2.4.": 74,
+   "9.10.3.1.": 59,
+   "9.10.3.2.": 82,
+   "9.10.3.3.": 106,
+   "9.10.3.4.": 49,
+   "9.10.4.1.": 320,
+   "9.10.4.2.": 34,
+   "9.10.4.3.": 68,
+   "9.10.4.4.": 36,
+   "9.10.5.1.": 144,
+   "9.10.6.1.": 34,
+   "9.10.6.2.": 33,
+   "9.10.7.1.": 32,
+   "9.10.8.2.": 76,
+   "9.10.8.3.": 94,
+   "9.10.8.4.": 28,
+   "9.10.8.5.": 14,
+   "9.10.8.6.": 32,
+   "9.10.8.7.": 41,
+   "9.10.8.8.": 115,
+   "9.10.8.9.": 46,
+   "9.10.9.1.": 31,
+   "9.10.9.2.": 312,
+   "9.10.9.3.": 54,
+   "9.10.9.4.": 106,
+   "9.10.9.5.": 12,
+   "9.10.9.6.": 168,
+   "9.10.9.7.": 254,
+   "9.10.9.8.": 602,
+   "9.10.9.9.": 237,
+   "9.10.9.10.": 36,
+   "9.10.9.11.": 65,
+   "9.10.9.12.": 137,
+   "9.10.9.17.": 330,
+   "9.10.9.18.": 214,
+   "9.10.9.19.": 211,
+   "9.10.9.20.": 71,
+   "9.10.9.21.": 15,
+   "9.10.10.1.": 18,
+   "9.10.10.2.": 23,
+   "9.10.10.3.": 81,
+   "9.10.10.4.": 202,
+   "9.10.10.5.": 92,
+   "9.10.10.6.": 86,
+   "9.10.11.1.": 25,
+   "9.10.11.2.": 197,
+   "9.10.11.3.": 15,
+   "9.10.12.1.": 93,
+   "9.10.12.2.": 53,
+   "9.10.12.3.": 193,
+   "9.10.12.4.": 407,
+   "9.10.13.1.": 111,
+   "9.10.13.2.": 95,
+   "9.10.13.3.": 46,
+   "9.10.13.4.": 29,
+   "9.10.13.5.": 140,
+   "9.10.13.6.": 35,
+   "9.10.13.7.": 42,
+   "9.10.13.8.": 89,
+   "9.10.13.9.": 17,
+   "9.10.13.10.": 41,
+   "9.10.13.11.": 23,
+   "9.10.13.12.": 37,
+   "9.10.13.13.": 265,
+   "9.10.13.14.": 59,
+   "9.10.13.16.": 33
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -4153,7 +5669,11 @@
     "fire",
     "exit-protection",
     "exit-clear",
-    "exit-signs"
+    "exit-signs",
+    "fire-basics",
+    "fire-walls",
+    "service-rooms",
+    "fire-doors"
    ]
   },
   {
