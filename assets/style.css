@@ -615,3 +615,40 @@ button.bl-key{cursor:pointer}button.bl-key[aria-pressed="false"]{opacity:.45;tex
 @media (max-width:560px){.subj-b{flex-basis:calc(50% - 4px)!important;max-width:none!important;min-height:96px}}
 ul.cols{columns:2 22rem;column-gap:2rem}ul.cols li{break-inside:avoid;margin-bottom:.3rem}
 tr.hit td{background:var(--accent-soft)}
+
+/* Municipal outlines on the maps, and the "what it says about houses" summary */
+.bl-areas path{fill:var(--c);fill-opacity:.42;stroke:var(--c);stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+.bl-areas path.st-missing{fill:var(--bad);fill-opacity:.1;stroke:var(--bad);stroke-dasharray:4 3}
+.bl-areas path.st-unchecked{fill:var(--muted);fill-opacity:.1;stroke:var(--muted)}
+.bl-areas path.direct{fill:var(--muted);fill-opacity:.07;stroke:var(--muted);stroke-width:.8px;stroke-opacity:.7}
+.bl-areas path:hover{fill-opacity:.6}.bl-areas path.direct:hover{fill-opacity:.2}
+.bl-areas path.on{stroke:var(--ink);stroke-width:2.6px;stroke-dasharray:none;fill-opacity:.6}
+.bl-dots circle.tiny,.bl-direct-dots circle.tiny{display:none}
+.bl-names text{font-family:var(--f-body);font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-linejoin:round;pointer-events:none}
+.bl-names text.dir{font-weight:500;fill:var(--muted)}
+.bl-hint{font-size:.85rem;color:var(--muted)}
+.hs{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.hs-h{margin:0 0 6px;font:700 1.02rem var(--f-display)}
+.hs-gap{margin:0 0 10px;font-size:.93rem;color:var(--muted)}
+.hs-dl{margin:0 0 8px}.hs-dl dt{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:8px}.hs-dl dd{margin:2px 0 0}
+.hs-lbl{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.hs-rules{margin:0;padding-left:1.15rem}.hs-rules li{margin:5px 0;line-height:1.45}
+.hs .fine{margin-top:10px}
+tr.hs-row>td{background:var(--sunk);white-space:normal}
+tr.hs-row .hs{margin:0;padding:4px 0;border:0;max-width:60rem}
+button.hs-open{font:inherit;font-size:.86rem;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+button.hs-open:hover{border-color:var(--accent)}
+
+#map-svg{touch-action:none;cursor:grab}
+#map-svg .area{fill:var(--muted);fill-opacity:.14;stroke:var(--muted);stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+#map-svg .area.r-partial,#map-svg .area.r-bylaw{fill:var(--accent);stroke:var(--accent);fill-opacity:.2}
+#map-svg .area.r-own-code,#map-svg .area.r-local{fill:var(--bad);stroke:var(--bad);fill-opacity:.22}
+#map-svg .area.r-adds-standard{fill:var(--good);stroke:var(--good);fill-opacity:.22}
+#map-svg .area:hover{fill-opacity:.4}
+#map-svg .area.on{stroke:var(--ink);stroke-width:2.6px;fill-opacity:.42}
+#map-svg .pin.has-area .pt,#map-svg .pin.has-area .ring{display:none}
+#map-svg .pin.has-area text{text-anchor:middle;transform:translate(0,0)}
+.map-pm{position:absolute;right:10px;top:10px;z-index:3;display:inline-flex;gap:4px}
+.map-pm button{width:36px;height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font:600 1.2rem var(--f-body);cursor:pointer}
+.map-card .hs{margin-top:10px}
+.bl-stage svg.close .bl-land path{stroke-opacity:.22}
