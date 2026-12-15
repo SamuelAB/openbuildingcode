@@ -1,5 +1,8 @@
-/* Clear Code, read as a book: every rewritten rule in design order, chapter by chapter, with a drawing per chapter.
-   Data: data/code/nbc2020-part9.json (rules, groups, story steps), data/code/coverage.json, data/issues.json. */
+/* Clear Code, read as a book: every rewritten rule in design order, chapter by chapter.
+   Clear Code numbers (chapter.section.rule) come first; national code references are behind the switch in the frozen bar.
+   Drawings: one per chapter (FIGS below) and one per rule where it helps (assets/bookart.js).
+   Tables: data/code/clear-tables.json by rule id, or a rule's own "table".
+   Data: data/code/nbc2020-part9.json (rules, groups, story steps), data/code/coverage.json, data/issues.json, data/code/codemap.json. */
 (async function () {
   // volumes of the rewrite: ?part=<key> picks one; each is a data/code/nbc2020-<file>.json
   const VOLS = {
@@ -22,12 +25,16 @@
   };
   const qp = new URLSearchParams(location.search).get('part');
   const PKEY = VOLS[qp] ? qp : '9', VOL = VOLS[PKEY], PART = /^\d$/.test(PKEY) ? +PKEY : PKEY;
-  const [doc, cov9, issDoc] = await Promise.all([
+  const [doc, cov9, issDoc, tabDoc] = await Promise.all([
     fetch(`data/code/nbc2020-${VOL.file}.json`).then(r => r.json()),
     PART === 9 ? fetch('data/code/coverage.json').then(r => r.json()) : null,
-    fetch('data/issues.json').then(r => r.json())
+    fetch('data/issues.json').then(r => r.json()),
+    fetch('data/code/clear-tables.json').then(r => r.json()).catch(() => ({tables: {}}))
   ]);
   const cov = PART === 9 ? cov9 : doc.coverage;
+  // which Articles of the code map belong to this volume
+  const inVol = a => PKEY === 'a' ? a.d === 'A' : PKEY === 'general' ? a.d === 'C' || (a.d === 'B' && a.a.startsWith('1.')) : PKEY === '7-8' ? a.d === 'B' && /^[78]\./.test(a.a) : a.d === 'B' && a.a.startsWith(PKEY + '.');
+  const MAPVOL = !!window.BCTreemap;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = n => n.toLocaleString('en-CA').replace(/,/g, ' ');
@@ -202,30 +209,102 @@
   for (const k in byGroup) byGroup[k].sort((a, b) => cmp(a.source.article, b.source.article));
   const cite = r => `${r.source.division === 'A' ? 'Division A, ' : ''}${r.source.article}${(r.source.sentences || []).join('')}${r.source.table ? `, Table ${r.source.table}` : ''}${(r.source.also || []).length ? `, also ${r.source.also.join(', ')}` : ''}`;
   const chapters = doc.story.map(s => ({...s, secs: s.groups.filter(g => byGroup[g]).map(g => ({...groups[g], rules: byGroup[g]}))})).filter(c => c.secs.length);
-  $('#bk-toc').innerHTML = chapters.map(c => `<li><a href="#ch-${c.id}"><b>${c.n}</b> ${esc(c.title)}</a><ol>${c.secs.map((s, j) => `<li><a href="#s-${s.id}">${c.n}.${j + 1} ${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('') +
-    `<li><a href="#to-do"><b>·</b> ${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</a></li>`;
-  const rule = (r, num) => `<article class="bk-rule" id="r-${r.id}" data-q="${esc((r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
-      <h4><span class="num">${num}</span> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
-      <p class="src"><a href="${doc.based_on.url}" title="National Building Code of Canada 2020, free PDF from the National Research Council">National code ${cite(r)}</a>${(r.issues || []).filter(id => issById[id]).map(id => ` <a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}${r.applies_to ? ' <a class="chip ok" href="check.html" title="The house checker tests this rule on a 3D model">checked automatically</a>' : ''}</p>
+  const numOf = {};
+  chapters.forEach(c => c.secs.forEach((s, j) => s.rules.forEach((r, k) => { numOf[r.id] = `${c.n}.${j + 1}.${k + 1}`; })));
+  $('#bk-toc').innerHTML = chapters.map(c => `<li data-ch="${c.id}"><a href="#ch-${c.id}"><b>${c.n}</b> ${esc(c.title)}</a><ol>${c.secs.map((s, j) => `<li><a href="#s-${s.id}" data-s="${s.id}"><span>${c.n}.${j + 1}</span> ${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('') +
+    `<li><a href="#to-do"><b>·</b> ${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</a></li>`;
+
+  const tableHtml = t => `<figure class="bk-tab">${t.caption ? `<figcaption>${esc(t.caption)}</figcaption>` : ''}<div class="table-wrap"><table><thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row => `<tr>${row.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="bk-tnote">${esc(t.note)}</p>` : ''}</figure>`;
+  const tablesOf = r => [].concat(r.table || [], tabDoc.tables[r.id] || []);
+  const rule = (r, num) => {
+    const art = window.BKArt ? BKArt.rule(r) : '', tabs = tablesOf(r);
+
+    const chips = (r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join(' ') + (r.applies_to ? ' <a class="chip ok" href="check.html" title="The house checker tests this rule on a 3D model">checked automatically</a>' : '');
+    return `<article class="bk-rule${art ? ' has-fig' : ''}" id="r-${r.id}" data-q="${esc((num + ' ' + r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
+      <div class="bk-rt"><h4><a class="num" href="#r-${r.id}" title="Link to rule ${num}">${num}</a> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
+      ${tabs.map(tableHtml).join('')}
+      <p class="src">${chips}<span class="ncr"><a href="${doc.based_on.url}" title="National Building Code of Canada 2020, free from the National Research Council">National code ${cite(r)}</a></span></p></div>
+      ${art ? `<figure class="bk-rf">${art}</figure>` : ''}
     </article>`;
-  $('#bk-body').innerHTML = chapters.map(c => `<section class="bk-ch" id="ch-${c.id}">
-      <p class="bk-kicker">Chapter ${c.n}</p><h2>${esc(c.title)}</h2><p class="bk-q">${esc(c.q)}</p><p>${esc(c.text)}</p>
-      ${FIGS[c.id] ? `<figure>${FIGS[c.id]()}</figure>` : ''}
-      ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}"><h3>${c.n}.${j + 1} ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
+  };
+  $('#bk-body').innerHTML = chapters.map(c => `<section class="bk-ch" id="ch-${c.id}" data-here="${c.n} ${esc(c.title)}">
+      <p class="bk-kicker">Chapter ${c.n}</p><h2>${esc(c.title)}</h2><p class="bk-q">${esc(c.q)}</p><p class="bk-intro">${esc(c.text)}</p>
+      ${FIGS[c.id] ? `<figure class="bk-chfig">${FIGS[c.id]()}</figure>` : ''}
+      ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}" data-here="${c.n}.${j + 1} ${esc(s.title)}"><h3><span class="num">${c.n}.${j + 1}</span> ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
+    (MAPVOL ?
+    `<section class="bk-ch" id="to-do" data-here="${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</h2>
+      <p class="bk-intro">Every box is one article of ${esc(VOL.name)} of the national code, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
+      <div class="cm-panel"><div class="cm-head" id="bk-cm-head"></div><div class="cm-legend" id="bk-cm-legend"></div><div id="cm-map"><p>Loading the map…</p></div><div class="cm-tip" id="bk-cm-tip" hidden></div></div>
+      <p class="fine"><a href="codemap.html">The whole national code on one map</a>, with the changes each province makes.</p></section>` :
     `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</h2>
       <p>${VOL.name} ${PART === 'general' || PART === '7-8' ? 'have' : 'has'} ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. ${cov.rewritten === cov.articles ? 'Every one of them is rewritten in plain words.' : 'Bars show how many of each Section\'s Articles are rewritten.'}</p>
       <div class="table-wrap"><table class="bk-cov"><thead><tr><th>${PART === 3 ? 'Subsection' : 'Section'}</th><th>Title</th><th>Rewritten</th><th></th></tr></thead><tbody>
       ${cov.sections.map(s => `<tr class="${s.rewritten === s.articles ? 'done' : s.rewritten ? 'part' : 'none'}"><td>${s.section}</td><td>${esc(s.title)}</td><td>${s.rewritten} of ${s.articles}</td><td><span class="mini"><span style="width:${Math.round(100 * s.rewritten / s.articles)}%"></span></span></td></tr>`).join('')}
-      </tbody></table></div></section>`;
+      </tbody></table></div></section>`);
+
+  // ---- frozen bar: where you are, search, national code switch
+  const bar = $('#bk-tools'), here = $('#bk-here'), ncr = $('#bk-ncr'), count = $('#bk-count');
+  let saved = null; try { saved = localStorage.getItem('bk-ncr'); } catch (e) {}
+  ncr.checked = saved === '1';
+  const applyNcr = () => { document.body.classList.toggle('show-ncr', ncr.checked); try { localStorage.setItem('bk-ncr', ncr.checked ? '1' : '0'); } catch (e) {} };
+  ncr.addEventListener('change', applyNcr); applyNcr();
+  const marks = [...document.querySelectorAll('.bk-ch, .bk-sec')];
+  let ticking = false;
+  const spy = () => { ticking = false;
+    const line = bar.getBoundingClientRect().bottom + 24; let cur = null;
+    for (const m of marks) { if (m.hidden || m.classList.contains('dim')) continue; if (m.getBoundingClientRect().top <= line) cur = m; else if (cur) break; }
+    bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0.5);
+    here.textContent = cur ? cur.dataset.here : 'Contents';
+    const ch = cur ? (cur.closest('.bk-ch') || cur).id.replace(/^ch-/, '') : '', sid = cur && cur.classList.contains('bk-sec') ? cur.id.slice(2) : '';
+    document.querySelectorAll('#bk-toc > li').forEach(li => li.classList.toggle('open', li.dataset.ch === ch));
+    document.querySelectorAll('#bk-toc a[data-s]').forEach(a => a.classList.toggle('cur', a.dataset.s === sid));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, {passive: true});
 
   // ---- search
   $('#bk-q').addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll('.bk-rule').forEach(a => { a.hidden = q && !a.dataset.q.includes(q); });
-    document.querySelectorAll('.bk-sec').forEach(s => { s.hidden = q && !s.querySelector('.bk-rule:not([hidden])'); });
+    const q = e.target.value.trim().toLowerCase(); let n = 0;
+    document.querySelectorAll('.bk-rule').forEach(a => { a.hidden = !!q && !a.dataset.q.includes(q); if (q && !a.hidden) n++; });
+    document.querySelectorAll('.bk-sec').forEach(s => { s.hidden = !!q && !s.querySelector('.bk-rule:not([hidden])'); });
     document.querySelectorAll('.bk-ch').forEach(c => { if (c.id !== 'to-do') c.classList.toggle('dim', !!q && !c.querySelector('.bk-sec:not([hidden])')); });
+    count.textContent = q ? `${n} rule${n === 1 ? '' : 's'}` : '';
+    if (q) { const first = document.querySelector('.bk-ch:not(.dim)'); if (first && first.id !== 'to-do') window.scrollTo({top: first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 8}); }
+    spy();
   });
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  spy();
+
+  // ---- still to rewrite: the code map graphic, housing part only
+  const M = await fetch('data/code/codemap.json').then(r => r.json());
+  const LEG = [['auto', 'Rewritten and checked automatically on 3D models'], ['done', 'Rewritten in plain words'], ['bug', 'Rewritten, and we found a bug in the original'], ['todo', 'Not rewritten yet']];
+  const secs = {};
+  for (const a of M.articles) if (inVol(a)) (secs[a.d + '|' + a.s] = secs[a.d + '|' + a.s] || {k: a.d + '|' + a.s, arts: []}).arts.push({...a, v: a.w});
+  const list = Object.values(secs).map(s => ({...s, v: s.arts.reduce((t, a) => t + a.w, 0)})).sort((a, b) => b.v - a.v);
+  const W = 1200, H = 640, counts = {}, words = {}; let svg = '';
+  const clip = (t, w) => t.length * 6 > w - 6 ? t.slice(0, Math.max(0, Math.floor((w - 6) / 6) - 1)) + (w > 30 ? '…' : '') : t;
+  for (const s of BCTreemap.squarify(list, 0, 0, W, H)) {
+    const sh = s.h > 30 && s.w > 60 ? 12 : 0, done = s.arts.filter(a => M.clear[`${a.d}|${a.a}`]).length;
+    svg += `<rect class="cm-sbox" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}"/>`;
+    for (const a of BCTreemap.squarify(s.arts.sort((x, y) => cmp(x.a, y.a)), s.x + 1, s.y + 1 + sh, s.w - 2, s.h - 2 - sh)) {
+      const c = M.clear[`${a.d}|${a.a}`], stt = c ? c.s : 'todo'; counts[stt] = (counts[stt] || 0) + 1; words[stt] = (words[stt] || 0) + a.v;
+      svg += `<rect class="cm-a ${stt}" x="${(a.x + .4).toFixed(1)}" y="${(a.y + .4).toFixed(1)}" width="${Math.max(.3, a.w - .8).toFixed(1)}" height="${Math.max(.3, a.h - .8).toFixed(1)}" data-a="${a.a}" data-t="${esc(a.t)}" data-s="${stt}"${c && numOf[c.id] ? ` data-r="${c.id}"` : ''}/>`;
+    }
+    if (sh) svg += `<text class="cm-st" x="${s.x + 3}" y="${s.y + 10}">${esc(clip(`${M.sections[s.k] || ''} · ${done} of ${s.arts.length}`, s.w))}</text>`;
+  }
+  $('#cm-map').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of every article of this part of the national code, coloured by whether Clear Code has rewritten it">${svg}</svg>`;
+  const all = Object.values(counts).reduce((a, b) => a + b, 0), tw = Object.values(words).reduce((a, b) => a + b, 0), left = counts.todo || 0;
+  $('#bk-cm-head').innerHTML = `<b>${left ? `${fmt(left)} of ${fmt(all)} articles still to rewrite` : `All ${fmt(all)} articles are rewritten`}</b><span>${(100 * (tw - (words.todo || 0)) / tw).toFixed(0)}% of the original words are done. ${fmt(counts.auto || 0)} rules are checked automatically on 3D models, and ${fmt(counts.bug || 0)} turned up a bug in the original.</span>`;
+  $('#bk-cm-legend').innerHTML = LEG.map(([k, t]) => `<span><i class="cm-a ${k}"></i>${t} <b>${fmt(counts[k] || 0)}</b></span>`).join('');
+  const tip = $('#bk-cm-tip'), map = $('#cm-map'), SN = Object.fromEntries(LEG);
+  map.addEventListener('mousemove', e => {
+    const r = e.target.closest('.cm-a'); if (!r) { tip.hidden = true; return; }
+    tip.innerHTML = `<b>${r.dataset.r ? 'Clear Code ' + numOf[r.dataset.r] : 'National code ' + r.dataset.a}</b> ${esc(r.dataset.t)}<br><span>${SN[r.dataset.s]}${r.dataset.r ? ' · national code ' + r.dataset.a : ''}</span>${r.dataset.r ? '<br><i>Click to read the rule</i>' : ''}`;
+    tip.hidden = false; const box = map.getBoundingClientRect();
+    tip.style.left = Math.min(e.clientX - box.left + 14, box.width - 260) + 'px'; tip.style.top = (e.clientY - box.top + 60) + 'px';
+  });
+  map.addEventListener('mouseleave', () => { tip.hidden = true; });
+  map.addEventListener('click', e => { const r = e.target.closest('.cm-a[data-r]'); if (!r) return; location.hash = 'r-' + r.dataset.r; });
+  if (location.hash === '#to-do') $('#to-do').scrollIntoView();
 })();

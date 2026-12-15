@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBEP parameters every check needs | Building Code Bug Tracker</title>
+<meta name="description" content="Every OpenBEP parameter the house checker, the walk-through simulation, the planned escape and smoke simulations and the Prove it goals need from a building model, which exist in OpenBEP today, and the list to add.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="OpenBEP parameters every check needs">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=5a1d441c">
+<link rel="stylesheet" href="assets/openbep.css?v=3c686ad6">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-read"/></svg>Read the code<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-code"/></svg>Clear Code</a>
+        <a href="codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-treemap"/></svg>Code map</a>
+        <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-find"/></svg>Find your code</a>
+        <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-diff"/></svg>Compare codes</a>
+        <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-tree"/></svg>Code tree</a>
+      </div></details>
+      <details class="mg cur" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-check"/></svg>Check a design<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="project.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-zone"/></svg>Start a project</a>
+        <a href="check.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-permit"/></svg>Check a house</a>
+        <a href="models.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-cube"/></svg>3D models</a>
+        <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-check"/></svg>Rules for your project</a>
+        <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-prove"/></svg>Prove it</a>
+        <a href="walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-walk"/></svg>Walk-through</a>
+        <a href="fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-prove"/></svg>Fire checks</a>
+        <a href="moisture.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-prove"/></svg>Moisture in walls</a>
+        <a href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-escape"/></svg>Escape calculator</a>
+        <a href="openbep.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-param"/></svg>What a model must say</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-local"/></svg>Local rules<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-bylaw"/></svg>Local by-laws</a>
+        <a href="local-rules.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-grid"/></svg>Local rules database</a>
+        <a href="template.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-model"/></svg>Model by-law</a>
+        <a href="docs/ZONING.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-zone"/></svg>Zoning at an address</a>
+        <a href="stories.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-story"/></svg>Stories</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-wrong"/></svg>What's wrong<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-bug"/></svg>Bugs</a>
+        <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-fix"/></svg>What needs to change</a>
+        <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-std"/></svg>Mandatory standards</a>
+        <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-lobby"/></svg>Who lobbies</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-g-about"/></svg>About<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-chev"/></svg></summary><div class="mg-p">
+        <a href="mission.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-mission"/></svg>Where we're going</a>
+        <a href="about.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-about"/></svg>About this site</a>
+        <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-method"/></svg>Method</a>
+        <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-roadmap"/></svg>Roadmap</a>
+        <a href="docs/VALIDATION-SOFTWARE.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-cube"/></svg>Our validation software</a>
+      </div></details>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=a8a0ee7d#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <h1>What a building model must say</h1>
+  <p class="lede">Every check and simulation on this site reads facts from a building model: a door's clear width, whether a smoke alarm is interconnected, how loud it is, the sound rating of the wall behind it. This page names each fact as an <a href="https://openbep.com/names/">OpenBEP parameter</a>, says how each element must be classified so a program can find it, and lists what OpenBEP still has to add.</p>
+  <div id="ob-flow" class="ob-flow" aria-label="From the model to the checks: element, classification, parameters, check"></div>
+  <div id="ob-counts" class="ob-counts"></div>
+
+  <div class="box fix" id="sound">
+    <p class="lbl">Door and wall sound ratings already exist</p>
+    <p>OpenBEP has <a href="#p-OB_STC"><code>OB_STC</code></a> (sound transmission class) on doors, walls, floors, windows and curtain walls, <a href="#p-OB_ASTC"><code>OB_ASTC</code></a> (apparent STC, flanking included) on walls and floors between homes, and <a href="#p-OB_IIC"><code>OB_IIC</code></a> (impact insulation class) on floors. They were missed because the Prove it page listed a "sound rating" as new. What was truly missing is on the alarm side: how loud the alarm is and what sound it makes (<a href="#p-OB_SoundPressureLevelDBA"><code>OB_SoundPressureLevelDBA</code></a> on alarms, <a href="#p-OB_AudibleSignalPattern"><code>OB_AudibleSignalPattern</code></a>). With both, a simulation can tell whether a sleeper behind a closed STC 30 door hears an 85 dBA alarm in the hallway.</p>
+  </div>
+
+  <h2 id="classify">How to classify each element</h2>
+  <p>A parameter only helps if a program can find the element first. A smoke alarm must be in Revit's Fire Alarm Devices category, use a smoke alarm family, and export to IFC as a smoke sensor; its listing (CAN/ULC-S531) tells it apart from a smoke detector wired to a panel. Families marked <span class="tag new">new family</span> are not in OpenBEP yet.</p>
+  <div id="ob-elements"></div>
+
+  <h2 id="tools">What each check needs</h2>
+  <p>For each check or simulation, the elements it reads and the exact parameters. "Read today" means the site already uses it when a model has it.</p>
+  <div id="ob-tools"></div>
+
+  <h2 id="add">What to add to OpenBEP</h2>
+  <p>Names follow OpenBEP's rules: English, no accents, starting with <code>OB_</code>, general to specific, the unit carried by the data type rather than the name. Download the list in OpenBEP's own columns: <a href="data/openbep/to-add.csv">to-add.csv</a> (GUIDs left for OpenBEP to mint).</p>
+  <div id="ob-add"></div>
+
+  <h2 id="all">Parameters already in OpenBEP</h2>
+  <p><input id="ob-q" type="search" placeholder="Filter, for example door, alarm, OB_STC" aria-label="Filter parameters"></p>
+  <div id="ob-all"></div>
+
+  <h2>How we built this</h2>
+  <p>The needs are written by hand in <a href="data/openbep/needs.json">data/openbep/needs.json</a>, from what each tool reads today and what the house checker, the smoke and escape simulation and the Prove it work proposed. <code>tools/build_openbep_register.py</code> checks every name against OpenBEP's own list (<a href="https://github.com/SamuelAB/openbep/blob/main/names/openbep-parameters.csv">openbep-parameters.csv</a>, version 0.1) and refuses any name that is neither in OpenBEP nor proposed. The result is <a href="data/openbep-register.json">data/openbep-register.json</a>. Checked <span id="ob-date"></span>.</p>
+</main>
+<footer class="wrap">
+  <p>OpenBEP is an open BIM execution plan. Parameter names here that are not yet in OpenBEP are proposals. <a href="about.html">About this site</a>.</p>
+</footer>
+<script src="assets/openbep.js?v=a97abc09"></script>
+<script src="assets/menu.js?v=a99ada46"></script>
+</body>
+</html>

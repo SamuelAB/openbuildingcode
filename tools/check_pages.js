@@ -7,7 +7,7 @@ const icons = new Set([...read('assets/icons.svg').matchAll(/id="(i-[a-z-]+)"/g)
 const art = read('assets/art.js');
 const hasArt = k => art.includes(`W.${k} =`) || art.includes(`S['${k}']`) || art.includes(`S.${k} =`) || new RegExp(`['"]?${k}['"]?\\s*:`).test(art);
 // pages whose drawing is built by their own script, and the element that holds it
-const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js', 'book.html': 'assets/book.js', 'codemap.html': 'assets/codemap.js', 'bylaws.html': 'id="bylaw-map"' };
+const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js', 'book.html': 'assets/book.js', 'codemap.html': 'assets/codemap.js', 'bylaws.html': 'id="bylaw-map"', 'openbep.html': 'id="ob-flow"' };
 const pages = [...fs.readdirSync(root).filter(f => f.endsWith('.html')), ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.html')).map(f => 'docs/' + f)];
 const menu = [...read('index.html').matchAll(/<a (?:class="cta" )?href="([^"]+)"[^>]*><svg class="ni"/g)].map(m => m[1]);
 const bad = [];
@@ -20,6 +20,11 @@ for (const f of pages) {
     if (!id) bad.push(`${f}: menu item ${href} has no icon`);
     else if (!icons.has(id)) bad.push(`${f}: menu icon ${id} is not in assets/icons.svg`);
   }
+  // the menu is grouped: every group heading carries an icon, and every page loads the script that opens and closes the groups
+  const heads = [...nav.matchAll(/<summary>([\s\S]*?)<\/summary>/g)];
+  if (heads.length < 2) bad.push(`${f}: the top menu is not grouped (run python3 tools/build_nav.py)`);
+  for (const [, inner] of heads) { const id = (inner.match(/class="ni"[\s\S]*?#(i-[\w-]+)"/) || [])[1]; if (!id) bad.push(`${f}: a menu group has no icon`); else if (!icons.has(id)) bad.push(`${f}: menu group icon ${id} is not in assets/icons.svg`); }
+  if (!h.includes('assets/menu.js')) bad.push(`${f}: does not load assets/menu.js, so its menu groups will not close`);
   for (const m of menu) if (!links.some(l => l[1] === up + m)) bad.push(`${f}: menu is missing ${m} (menus must match index.html)`);
   const keys = [...h.matchAll(/data-art="([^"]+)"/g)].map(m => m[1]);
   if (!keys.length && !(OWN[f] && h.includes(OWN[f]))) bad.push(`${f}: no drawing (add <div data-art="KEY"> and a drawing in assets/art.js)`);
@@ -40,10 +45,18 @@ for (const f of pages) { const k = (read(f).match(/<h1[\s\S]*?data-art="([^"]+)"
 const home = read('index.html'), iconLinks = new Set([...home.matchAll(/<a [^>]*href="([^"#]+)[^"]*"[^>]*><svg class="ni"/g)].map(m => m[1]));
 for (const f of pages) if (f !== 'index.html' && f !== '404.html' && !SHARE_OK.has(f) && f !== 'docs/CLEAR-CODE.html' && !iconLinks.has(f)) bad.push(`${f}: no link with an icon leads here (add it to the menu or to the home page cards)`);
 // a page that is not in the top menu must be named here on purpose (Sam, Dec 15: a page reachable only by its URL is lost)
-const OFF_MENU = new Set(['index.html', '404.html', 'CONTRIBUTING.html', 'about.html', 'code.html', 'stories.html', 'local-rules.html', 'template.html', 'escape.html', 'walk.html', 'tools/README.html']);
+const OFF_MENU = new Set(['index.html', '404.html', 'CONTRIBUTING.html', 'tools/README.html']);
 for (const f of pages) if (!f.startsWith('docs/') && !OFF_MENU.has(f) && !menu.some(m => m.split('#')[0] === f)) bad.push(`${f}: not in the top menu. Add it to the menu of every page (and tools/build_docs.py), or to OFF_MENU in tools/check_pages.js with a home-page card`);
+// every bug and every fix has its own drawing (Sam's standing rule). A new bug without one fails the publish: add S['<id>'] in assets/art.js
+{ const g = global, keep = [g.window, g.document]; g.window = {}; g.document = { addEventListener() {}, querySelectorAll() { return []; } };
+  require(path.join(root, 'assets/art.js')); const has = g.window.BCArt.has; [g.window, g.document] = keep;
+  for (const x of [...JSON.parse(read('data/issues.json')).issues, ...JSON.parse(read('data/fixes.json')).fixes]) if (!has(x.id)) bad.push(`assets/art.js: no drawing for ${x.id} (${x.title})`); }
+// a failed merge must never be published: no conflict markers in any page, script, style or data file
+for (const dir of ['', 'docs', 'tools', 'assets', 'data']) for (const f of fs.readdirSync(path.join(root, dir)).filter(f => /\.(html|js|css|json|svg|py|md)$/.test(f))) {
+  const rel = dir ? dir + '/' + f : f; if (rel === 'tools/check_pages.js') continue;
+  if (/^(<{7} |>{7} |={7}$)/m.test(read(rel))) bad.push(`${rel}: holds merge conflict markers (<<<<<<< or >>>>>>>). Resolve the merge before publishing`); }
 // no filler that describes the page instead of giving facts (Sam, Dec 15)
-const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing)/i;
+const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing|rules? (have|has|carry) (their|its) own|ha(ve|s) (their own |a )?(drawing|table|tables|drawings)\b)/i;
 for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f), ...fs.readdirSync(path.join(root, 'data')).filter(f => /^(fixes|issues|access-tree|codes-directory|standards)\.json$/.test(f)).map(f => 'data/' + f)]) {
   const m = read(f).replace(/<!--[\s\S]*?-->|\/\/[^\n]*/g, '').match(FILLER); if (m) bad.push(`${f}: filler text "${m[0]}". Give the fact instead of describing the page`);
 }

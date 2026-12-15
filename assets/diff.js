@@ -96,7 +96,7 @@
           <div class="meta"><span>Division ${c.div}, ${c.art}</span><span class="pill">${c.class === 'reading-error' ? 'not a real change' : c.class}</span>${c.note ? `<span class="pill">${NOTE[c.note] || ''}</span>` : ''}<span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
           <h3>${esc(c.title)}</h3>${c.plain ? `
           <p class="note ${c.note === 'reading-error' ? 'err' : 'inf'}">${esc(c.plain)}</p>` : ''}
-          <ul>${c.ops.map(o => `<li><span class="muted">${o.op}</span> ${o.from ? `<del>${esc(o.from)}</del>` : ''} ${o.to ? `<ins>${esc(o.to)}</ins>` : ''}</li>`).join('')}</ul>
+          <p class="muted">Read Article ${esc(c.art)} side by side in the official texts: <a href="${esc(d.base_url)}" rel="noopener">${esc(d.base)}</a> and <a href="${esc(d.other_url)}" rel="noopener">${esc(d.other)}</a>.</p>
         </article>`).join('') || '<p class="muted">Nothing matches.</p>';
     };
     document.querySelectorAll('#k button').forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; document.querySelectorAll('#k button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); list(); }));

@@ -145,5 +145,36 @@
     </article>`;
   }
 
-  window.BCZoning = { attach, matchTown, lookup, links, card, FACTS };
+  // ---------- nearest fire station (via /api/fire: OpenStreetMap stations, OSRM road times) ----------
+  async function fire(lat, lon) {
+    try { const r = await fetch(`/api/fire?lat=${(+lat).toFixed(5)}&lon=${(+lon).toFixed(5)}`); return await r.json(); }
+    catch (e) { return { status: 'error', error: String(e) }; }
+  }
+  const VERDICT = {
+    slow: ['Slow response: the rule applies', 'Driving alone takes more than 10 minutes, so the fire department cannot arrive within 10 minutes. Unless the building is sprinklered, count only half the distance to the property line when sizing windows and walls facing it.'],
+    'likely-slow': ['Probably slow', 'Driving takes under 10 minutes, but adding the time to take the call and get the crew rolling brings it past 10. The rule very likely applies unless the department’s own records show 9 in 10 calls here are reached within 10 minutes.'],
+    'depends-on-crew': ['Depends on the crew', 'A full-time crew should get here within 10 minutes. A volunteer crew, who first drive to the station, often won’t. The department’s response records for this area decide it.'],
+    unsure: ['Not sure yet', 'The nearest station on our backup list is more than 10 minutes away, but that list misses some stations. The live OpenStreetMap servers did not answer; try again later for a firm answer.'],
+    'likely-fast': ['Probably within 10 minutes', 'The station is close. The full distance to the property line counts, unless the department’s records show otherwise.']
+  };
+  function fireCard(f, opts = {}) {
+    const where = esc(opts.address || '');
+    if (!f || f.status !== 'found') return `<article class="box place zn-card" id="fire"><p class="lbl">Nearest fire station${where ? ' to ' + where : ''}</p>
+      <p class="fine">${f && f.status === 'none' ? 'No fire station is mapped within 200 km in OpenStreetMap. Every limiting distance here should be counted at half unless the building is sprinklered.' : 'The open map of fire stations did not answer just now. Try again in a minute.'}</p></article>`;
+    const n = f.nearest, v = VERDICT[f.verdict];
+    const others = f.stations.slice(1, 4).map(s => `<li>${esc(s.name)}: ${s.minutes != null ? `${s.minutes} min, ${s.km_road} km by road` : `${s.km_straight} km in a straight line`}</li>`).join('');
+    return `<article class="box info place zn-card" id="fire">
+      <p class="lbl">Nearest fire station${where ? ' to ' + where : ''}</p>
+      <h2>${n.minutes != null ? `${n.minutes} min drive, ${n.km_road} km` : `${n.km_straight} km away`}</h2>
+      <p class="lede">${n.osm ? `<a href="${esc(n.osm)}" rel="noopener">${esc(n.name)}</a>` : esc(n.name)}${n.crew ? `, ${n.crew} crew on the map` : ''}.</p>
+      ${v ? `<p class="zn-missing"><b>${v[0]}.</b> ${v[1]}</p>` : ''}
+      ${f.estimate ? `<p class="fine">Call to arrival with a full-time crew: about ${f.estimate.full_time_crew_minutes} min (1.1 min to take the call, 1.3 min to get rolling, ${n.minutes} min driving).</p>` : ''}
+      <p class="fine">Rules this decides: <a href="book.html#r-house-spatial-slow-fire-dept">houses far from a fire station</a> (9.10.15.3), <a href="book.html#r-spatial-slow-fire-dept">other small buildings</a> (9.10.14.3) and the same rule for large buildings (3.2.3.1). The test is whether the department arrives within 10 minutes on at least 9 calls in 10.</p>
+      ${others ? `<details><summary class="fine">Next closest stations</summary><ul class="fine">${others}</ul></details>` : ''}
+      ${f.stations_from === 'overture' ? `<p class="fine">The OpenStreetMap servers did not answer, so this uses our copy of Overture Maps fire stations, which misses some stations. A closer station may exist.</p>` : ''}
+      <p class="fine">Stations: ${f.stations_from === 'overture' ? 'Overture Maps Foundation, Community Data License Agreement Permissive 2.0' : 'OpenStreetMap contributors, Open Database Licence'}. Road times: OSRM on OpenStreetMap roads at road speeds, without traffic or sirens. Worked out ${date(f.read_at)}. For software: <a href="/api/fire?lat=${f.lat}&amp;lon=${f.lon}">this answer as data</a>.</p>
+    </article>`;
+  }
+
+  window.BCZoning = { attach, matchTown, lookup, links, card, fire, fireCard, FACTS };
 })();
