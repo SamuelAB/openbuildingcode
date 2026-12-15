@@ -154,6 +154,26 @@
   {
    "id": "garages",
    "title": "Garages and carports"
+  },
+  {
+   "id": "energy-paths",
+   "title": "Choosing an energy path"
+  },
+  {
+   "id": "energy-envelope",
+   "title": "Insulation, windows and airtightness"
+  },
+  {
+   "id": "energy-equipment",
+   "title": "Efficient heating, cooling and hot water"
+  },
+  {
+   "id": "energy-model",
+   "title": "Proving it with an energy model"
+  },
+  {
+   "id": "energy-tiers",
+   "title": "Energy tiers: better than the minimum"
   }
  ],
  "rules": [
@@ -8857,12 +8877,1462 @@
     ]
    },
    "when": []
+  },
+  {
+   "id": "energy-scope",
+   "group": "energy-paths",
+   "title": "What the energy rules cover",
+   "plain": "The energy rules limit energy lost through walls, roofs, windows and air leaks, and used by heating, cooling, ventilation and water heating.",
+   "require": [
+    {
+     "manual": "Envelope and equipment energy use."
+    }
+   ],
+   "source": {
+    "article": "9.36.1.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "energy-words",
+   "group": "energy-paths",
+   "title": "Energy words",
+   "plain": "U-value: how much heat passes through, in W/(m²·K); lower is better. RSI: its inverse, the effective thermal resistance; higher is better (RSI 1 is about R-5.7). Fenestration: anything that lets light in (windows, skylights, glass doors, glass block). Common space: shared conditioned space outside suites. The house energy target is the yearly energy a reference house built exactly to the tables would use.",
+   "require": [
+    {
+     "manual": "Definitions only."
+    }
+   ],
+   "source": {
+    "article": "9.36.1.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "energy-paths",
+   "group": "energy-paths",
+   "title": "Four ways to meet the energy rules",
+   "plain": "Pick one: the tables (prescriptive), with trade-offs if needed; a computer model showing the house uses no more than the reference house (houses only); an energy tier (a percentage better than the reference, by model or by points); or the national energy code for big buildings (NECB). The tables suit homes and small offices, shops and low-hazard industry up to 300 m². Modelling suits houses and buildings of homes with shared space up to 20% of the floor. Offices or shops over 300 m², and medium-hazard industry, must use the NECB. Spaces that need not be heated are exempt.",
+   "require": [
+    {
+     "manual": "Pick one compliance path."
+    }
+   ],
+   "source": {
+    "article": "9.36.1.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "envelope-scope",
+   "group": "energy-envelope",
+   "title": "Which walls and roofs count",
+   "plain": "The envelope rules cover every wall, roof and floor between heated space and the outdoors, the ground or unheated space, including the wall to an attached garage even if the garage is heated. Slopes under 60° count as roofs, 60° or more as walls. Windows also follow the window rules; insulation and air barriers also follow the envelope rules.",
+   "require": [
+    {
+     "manual": "All heated-to-unheated assemblies."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "thermal-values",
+   "group": "energy-envelope",
+   "title": "Where insulation values come from",
+   "plain": "Use product standard values or lab tests (ASTM C177 or C518 at 24°C) for materials; the Canadian (CSA A440.2) or American (NFRC) window ratings for windows and doors; the calculation method or a hot-box test for walls and roofs; and the ICC log method for log walls.",
+   "require": [
+    {
+     "manual": "Tested or calculated by the listed methods."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "envelope-areas",
+   "group": "energy-envelope",
+   "title": "Measuring wall, roof and window areas",
+   "plain": "Ceiling area: inside area of insulated ceilings and roofs plus skylights. Wall area: inside area of everything above ground sloped 60° or more, including rim joists, windows and doors, and below-ground walls where windows or doors are below grade. In buildings with more than 2 homes, each suite's walls may be measured floor to ceiling. Window and door areas include frames; curved glass is measured along the glass.",
+   "require": [
+    {
+     "manual": "Measure as described."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "effective-rsi",
+   "group": "energy-envelope",
+   "title": "Count the studs, not just the batts",
+   "plain": "The required values are effective values: count heat lost through studs, joists, plates and lintels. Small penetrations (pipes, vents, ties) can be ignored. Balconies, beams and columns that cross the wall can be ignored if insulation is tight around them and they total 2% of the wall or less. A wall behind an unheated sunroom, vestibule or garage may be RSI 0.16 lower.",
+   "require": [
+    {
+     "manual": "Effective RSI including framing."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "insulation-continuity",
+   "group": "energy-envelope",
+   "title": "No gaps in the insulation",
+   "plain": "Walls, floors and beams that cut through the insulation must not drop it below the required value. Insulate the penetrating element on both sides for 4 times its thickness, or within the insulation plane to 60% of the requirement (55% for masonry fireplaces, flues and ornaments). Where two insulation layers can't meet, overlap one by 4 times the gap. Ducts and pipes in insulated walls keep the full value (outlet boxes and vents 60%, with insulation behind them); ducts in insulated floors and ceilings keep RSI 2.78. Junctions get the lower of the two adjoining values. Slab-to-foundation breaks, integral slab footings and brick ledges are exempt.",
+   "require": [
+    {
+     "manual": "Continuous insulation with the listed allowances."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "insulation-above-ground",
+   "group": "energy-envelope",
+   "title": "How much insulation above ground",
+   "plain": "Minimum effective RSI by climate zone (heating degree-days: zone 4 under 3 000, 5, 6, 7A, 7B, 8 over 7 000). Without heat recovery ventilation: attic ceilings 6.91, 8.67, 8.67, 10.43, 10.43, 10.43; cathedral ceilings, flat roofs and floors over unheated space 4.67 (zones 4 to 6) or 5.02 (7A to 8); walls 2.78, 3.08, 3.08, 3.08, 3.85, 3.85. With a heat recovery ventilator: attic ceilings 6.91, 6.91, 8.67, 8.67, 10.43, 10.43; walls 2.78, 2.97, 2.97, 2.97, 3.08, 3.08. Rim joists and skylight shafts count as walls. Attic insulation may thin out at the eaves for up to 1 200 mm if at least RSI 3.52 sits over the wall.",
+   "require": [
+    {
+     "manual": "RSI from the table for the zone."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.6.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.36.2.6.-A, 9.36.2.6.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "window-energy",
+   "group": "energy-envelope",
+   "title": "Window and door energy ratings",
+   "plain": "Windows and doors: U-value at most 1.84 (zones 4 and 5), 1.61 (6 and 7A), 1.44 (7B and 8), or an Energy Rating of at least 21, 25, 29. Skylights: 2.92, 2.75, 2.41. Site-built windows can instead follow the listed frame, glazing, low-e and spacer recipes. Glass block: U 2.9, 1.85 m² total. One door may be U 2.6. Storm units are exempt. Garage doors to heated space: RSI 1.1. Attic hatches: RSI 2.6.",
+   "require": [
+    {
+     "manual": "U-value or ER from the table for the zone."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ],
+    "table": "9.36.2.7.-A, -B, -C"
+   },
+   "when": []
+  },
+  {
+   "id": "insulation-below-ground",
+   "group": "energy-envelope",
+   "title": "How much insulation below ground",
+   "plain": "Foundation walls: RSI 1.99 (zone 4), 2.98 (5 and 6), 3.46 (7A, 7B), 3.97 (8); with a heat recovery ventilator, 2.98 is enough in zones 5 to 8. Unheated basement floors: none below the frost line, 1.96 above it. Heated (in-floor heating) slabs: 2.32 or 2.84 under the whole slab and edges. Slabs on grade with an integral footing: 1.96 to 4.59 (with skirt insulation). Floors on permafrost: 4.44 everywhere. A foundation wall less than 600 mm above ground uses these values for its exposed part.",
+   "require": [
+    {
+     "manual": "RSI from the table for the zone."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.8.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)"
+    ],
+    "table": "9.36.2.8.-A, 9.36.2.8.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "airtightness",
+   "group": "energy-envelope",
+   "title": "A continuous air barrier",
+   "plain": "Build a continuous air barrier around heated space: across joints, between materials and around every penetration. Prove it by the detailed sealing rules, or by an assembly tested at 0.20 L/(s·m²) (ULC S742, or ASTM E2357 where wind pressure is 0.65 kPa or less and the barrier is on the warm side). Windows meet the North American air leakage grades. Weatherstrip heated garage doors. Fireplaces need doors or dampers that close when not in use.",
+   "require": [
+    {
+     "manual": "Continuous air barrier, sealed or tested."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.9.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "air-barrier-details",
+   "group": "energy-envelope",
+   "title": "Sealing the air barrier, detail by detail",
+   "plain": "Air barrier materials meet ULC S741, without holes or cracks; seal panel joints; lap sheets 50 mm, seal and support them; use non-hardening or rated foam sealants. Seal: wiring, boxes and pot lights through the barrier; sill plate to foundation, rim joist and subfloor; window, door and skylight frames; cantilevered floors; interior walls and knee walls where they meet the barrier; and chimneys with high-temperature metal and sealant. Not needed if the airtightness is proven by a blower door test under an energy tier.",
+   "require": [
+    {
+     "manual": "Seal each listed junction."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.10.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)",
+     "(13)",
+     "(14)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "envelope-tradeoffs",
+   "group": "energy-envelope",
+   "title": "Trading insulation between parts",
+   "plain": "You may under-insulate one part if another part makes it up, so total heat loss (area divided by RSI, summed) is no worse. Windows may trade with windows on the same side of the house. In one-storey houses with low ceilings (2.34 m), extra attic insulation can offset windows below 17% of the wall. Nothing may drop below 55% (walls, joist roofs) or 60% (other) of the table value, and heated floors, doors and hatches can't be traded.",
+   "require": [
+    {
+     "manual": "Sum of area/RSI no worse; floors at 55% or 60%."
+    }
+   ],
+   "source": {
+    "article": "9.36.2.11.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hvac-energy-scope",
+   "group": "energy-equipment",
+   "title": "Heating and cooling energy rules",
+   "plain": "These rules cover the energy use of heating, ventilation and air conditioning. Systems not described here must follow the national energy code (NECB).",
+   "require": [
+    {
+     "manual": "Use these rules or the NECB."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hvac-ducts-energy",
+   "group": "energy-equipment",
+   "title": "Ducts outside the insulation",
+   "plain": "Size equipment and ducts by the heating and ventilation rules. Ducts carrying heated or cooled air outside the insulation must have every joint sealed with mastic, mastic and fabric, or foil-backed butyl tape (not cloth duct tape) and be insulated like an outside wall. Rectangular ducts under an insulated floor may have RSI 2.11 below if the sides make up for it.",
+   "require": [
+    {
+     "manual": "Sealed and insulated to wall level."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hvac-dampers",
+   "group": "energy-equipment",
+   "title": "Dampers on intakes and exhausts",
+   "plain": "Every exhaust to the outdoors needs a motorized or backdraft damper. Outdoor air intakes need a motorized damper that fails open (not required under 3 500 heating degree-days). Not needed where other rules forbid dampers, or for systems that run continuously.",
+   "require": [
+    {
+     "manual": "Dampers on intakes and exhausts."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hvac-piping-energy",
+   "group": "energy-equipment",
+   "title": "Heating pipes outside the insulation",
+   "plain": "Heating and cooling pipes go inside the insulation, or are insulated to the outside wall value (hot refrigerant lines are exempt).",
+   "require": [
+    {
+     "manual": "Inside, or insulated to wall RSI."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.4.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hvac-equipment-location",
+   "group": "energy-equipment",
+   "title": "Where heating equipment goes",
+   "plain": "Put heating and cooling equipment inside the insulation, or outdoors or in unheated space only if the maker allows it.",
+   "require": [
+    {
+     "manual": "Inside, or rated for outdoors."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "thermostats",
+   "group": "energy-equipment",
+   "title": "Thermostats",
+   "plain": "Each home, suite and common space needs a thermostat holding within 0.5°C (wood stoves exempt). Heating and cooling may not run at the same time, and changing one set point must not start the other. Baseboard thermostats meet CSA C828. Each zone must be adjustable. Heat pumps with backup heaters must not use the backup when the heat pump can cope (except defrost), including after a setback.",
+   "require": [
+    {
+     "manual": "±0.5°C thermostats; no heat-cool fighting; heat pump lockout."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.6.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "humidifier-control",
+   "group": "energy-equipment",
+   "title": "Humidifiers",
+   "plain": "A humidifier on the heating system needs an automatic humidity control.",
+   "require": [
+    {
+     "manual": "Humidistat."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "pool-heat-recovery",
+   "group": "energy-equipment",
+   "title": "Indoor pools and hot tubs",
+   "plain": "Rooms with an indoor pool or hot tub need exhaust with heat recovery (40% of sensible heat by AHRI 1060, or the ventilator efficiency below), or a dehumidifier doing 80% of the work. Pools and tubs under 10 m² with an insulated cover (RSI 2.1) are exempt.",
+   "require": [
+    {
+     "manual": "Heat recovery, dehumidifier or a cover."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.8.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hrv-efficiency",
+   "group": "energy-equipment",
+   "title": "Heat recovery ventilator efficiency",
+   "plain": "A heat recovery ventilator used as the main exhaust must recover at least 60% of the heat at 0°C, and also 55% at −25°C where January design temperature is below −10°C, tested at the required ventilation rate. Combined heating-ventilation units are tested to CSA P.10 and need a performance factor of 0.85.",
+   "require": [
+    {
+     "manual": "60% at 0°C (and 55% at −25°C in cold places)."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.9.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hvac-efficiency",
+   "group": "energy-equipment",
+   "title": "Minimum equipment efficiency",
+   "plain": "Heating and cooling equipment must meet the table's minimum efficiency, for example: central air conditioners and heat pumps SEER 14 to 14.5 and HSPF 7.0 to 7.1; gas furnaces AFUE 95% with an efficient fan motor; oil furnaces 85%; gas boilers 90%, oil boilers 86%; ground-source heat pumps COP 3.1 to 3.6 heating; room air conditioners CEER 8.7 to 11 by type. Bigger equipment uses the NECB tables.",
+   "require": [
+    {
+     "manual": "Efficiency from the table."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.10.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ],
+    "table": "9.36.3.10."
+   },
+   "when": []
+  },
+  {
+   "id": "solar-heating",
+   "group": "energy-equipment",
+   "title": "Solar heating",
+   "plain": "Install solar space heating to the maker's design. Solar water heating follows the plumbing code, with its storage tank inside heated space.",
+   "require": [
+    {
+     "manual": "Maker's design; tank inside."
+    }
+   ],
+   "source": {
+    "article": "9.36.3.11.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heating-energy-scope",
+   "group": "energy-equipment",
+   "title": "Water heating energy rules",
+   "plain": "These rules cover heating water for household use, pools and hot tubs. Other equipment follows the NECB.",
+   "require": [
+    {
+     "manual": "Use these rules or the NECB."
+    }
+   ],
+   "source": {
+    "article": "9.36.4.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heater-efficiency",
+   "group": "energy-equipment",
+   "title": "Water heater efficiency",
+   "plain": "Water heaters, boilers, pool heaters and tanks must meet the table: limits on standby loss for electric tanks by size, energy factor 2.1 for heat pump water heaters, uniform energy factors for gas tanks by size, 0.87 for gas tankless, 82% for gas pool heaters. Other tanks need RSI 1.8 of insulation. Put water heaters inside heated space unless made for outdoors.",
+   "require": [
+    {
+     "manual": "Efficiency from the table; inside heated space."
+    }
+   ],
+   "source": {
+    "article": "9.36.4.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ],
+    "table": "9.36.4.2."
+   },
+   "when": []
+  },
+  {
+   "id": "solar-hot-water",
+   "group": "energy-equipment",
+   "title": "Solar hot water",
+   "plain": "Solar water heating follows the maker's design and the plumbing code, with its tank inside heated space.",
+   "require": [
+    {
+     "manual": "Tank inside."
+    }
+   ],
+   "source": {
+    "article": "9.36.4.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "hot-water-pipes",
+   "group": "energy-equipment",
+   "title": "Insulate hot water pipes",
+   "plain": "Insulate the first 2 m of pipe in and out of the water heater, and all recirculating hot water loops, with at least 12 mm of pipe insulation. Pipes outside the insulation get wall-level insulation.",
+   "require": [
+    {
+     "manual": "12 mm insulation; wall RSI outside."
+    }
+   ],
+   "source": {
+    "article": "9.36.4.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heater-controls",
+   "group": "energy-equipment",
+   "title": "Water heater thermostat",
+   "plain": "Tank water heaters need an adjustable automatic temperature control.",
+   "require": [
+    {
+     "manual": "Adjustable thermostat."
+    }
+   ],
+   "source": {
+    "article": "9.36.4.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "pool-controls",
+   "group": "energy-equipment",
+   "title": "Pool heater and pump controls",
+   "plain": "Indoor pool heaters need a thermostat and a labelled off switch that doesn't change the setting; pumps and heaters need time switches.",
+   "require": [
+    {
+     "manual": "Thermostat, off switch, timers."
+    }
+   ],
+   "source": {
+    "article": "9.36.4.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-scope",
+   "group": "energy-model",
+   "title": "What the energy model covers",
+   "plain": "The modelling path covers the same things as the tables (envelope, heating, ventilation, cooling, hot water) plus set heat gains from people and appliances. Outdoor lighting and unheated spaces are left out.",
+   "require": [
+    {
+     "manual": "Model the table items only."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-words",
+   "group": "energy-model",
+   "title": "Proposed house and reference house",
+   "plain": "The proposed house is a model of what you will build. The reference house is the same house, same fuel, same climate and use, but built exactly to the tables.",
+   "require": [
+    {
+     "manual": "Definitions only."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-compliance",
+   "group": "energy-model",
+   "title": "Pass if you use no more than the reference",
+   "plain": "Model both houses with these rules or with EnerGuide version 15. The proposed house passes if its yearly energy use is no more than the reference house's. You may take credit for anything more efficient than the tables, if it can be measured and does not depend on how people behave. Same weather, soil, schedules and thermostat settings for both.",
+   "require": [
+    {
+     "manual": "Proposed ≤ reference energy."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-method",
+   "group": "energy-model",
+   "title": "How the model must be run",
+   "plain": "Count heating, ventilation, hot water and any cooling, hour by hour. Use the fixed hourly heat gains from people and appliances in the table (about 430 to 1 300 W for a house, less per unit in multi-unit buildings, plus 3.58 W/m² in common spaces). Thermostats: 20°C upstairs, 19°C in basements and common spaces, 15°C in heated crawl spaces, 25°C cooling, ±0.5°C swing. Software must pass the ASHRAE 140 test. Include measured airtightness and heat lost to the ground and unheated space.",
+   "require": [
+    {
+     "manual": "Hourly model with the fixed inputs."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)"
+    ],
+    "table": "9.36.5.4."
+   },
+   "when": []
+  },
+  {
+   "id": "model-climate",
+   "group": "energy-model",
+   "title": "Weather data",
+   "plain": "Use an hourly weather year averaged over at least 10 years from the nearest station (or the best match for the site). Account for snow reflecting sunlight.",
+   "require": [
+    {
+     "manual": "10-year hourly weather file."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-envelope",
+   "group": "energy-model",
+   "title": "Modelling walls, roofs and windows",
+   "plain": "Model heat flow through every wall, roof, floor and window each hour, with thermal bridging, foundation shape, soil and insulation placement. Windows count heat loss and solar gain by orientation, size, U-value and solar heat gain coefficient. Skylights are unshaded; only permanent outdoor shading counts. Furniture is not thermal mass.",
+   "require": [
+    {
+     "manual": "Hourly envelope model."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.6.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-hvac",
+   "group": "energy-model",
+   "title": "Modelling heating and cooling",
+   "plain": "Model each heating and cooling system hour by hour at part load, using the table efficiencies. Heat gains that push the house more than 5.5°C above the set point are vented away. Heat recovery ventilators use 2 test points. Duct losses, if counted, are counted the same way in both houses.",
+   "require": [
+    {
+     "manual": "Hourly HVAC model."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-hot-water",
+   "group": "energy-model",
+   "title": "Modelling hot water",
+   "plain": "Model all water heating at the table efficiencies. Cold water temperature follows the local heating degree-days. Deliver at 55°C; daily use 97 L per house or 65 L per unit, on the fixed hourly schedule, plus one shower at 7 a.m. (15 min per house, 10 per unit) at 41°C and 7.6 L/min.",
+   "require": [
+    {
+     "manual": "Fixed hot water schedule."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.8.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ],
+    "table": "9.36.5.8."
+   },
+   "when": []
+  },
+  {
+   "id": "model-proposed",
+   "group": "energy-model",
+   "title": "The proposed house matches the plans",
+   "plain": "The proposed house model must match the plans: envelope types, insulation values and areas, heating and hot water systems and sizes.",
+   "require": [
+    {
+     "manual": "Model what is specified."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.9.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-proposed-envelope",
+   "group": "energy-model",
+   "title": "Proposed house envelope",
+   "plain": "Model the real walls, roofs, rim joists, foundations, slabs, doors and windows (areas, orientation, U-values, solar gain). Small parts under 2% of an assembly type can be lumped with a neighbour. Airtightness is the blower door result, or a default if not tested.",
+   "require": [
+    {
+     "manual": "Real envelope values."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.10.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-proposed-hvac",
+   "group": "energy-model",
+   "title": "Proposed house heating and ventilation",
+   "plain": "Model the real heating and cooling in their control order, heat pump performance with outdoor temperature and cut-off, and backup heaters. Ventilation runs 8 hours a day at the rate the bedrooms require.",
+   "require": [
+    {
+     "manual": "Real systems; ventilation 8 h/day."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.11.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-proposed-hot-water",
+   "group": "energy-model",
+   "title": "Proposed house hot water",
+   "plain": "Model the real water heater. Drain-water heat recovery counts if tested to CSA B55.1 and it serves all showers (or at least 2 if there are more than 2).",
+   "require": [
+    {
+     "manual": "Real water heater; drain heat recovery rules."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.12.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-reference",
+   "group": "energy-model",
+   "title": "The reference house follows the tables",
+   "plain": "The reference house has the same floor area, volume and rooms, built to the tables.",
+   "require": [
+    {
+     "manual": "Same size; table values."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.13.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-reference-envelope",
+   "group": "energy-model",
+   "title": "Reference house envelope",
+   "plain": "Same foundation, soil, orientation and window-to-door ratio as the proposed house, with the table insulation (no heat recovery ventilator tables), solar heat gain coefficient 0.26, and airtightness of 2.5 air changes per hour at 50 Pa (3.0 for attached units tested unguarded). Window area follows set rules.",
+   "require": [
+    {
+     "manual": "Fixed reference values."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.14.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "model-reference-hvac",
+   "group": "energy-model",
+   "title": "Reference house heating",
+   "plain": "Same fuels and ventilation rate as the proposed house, no heat recovery ventilator, ventilation 8 hours a day, equipment sized to CSA F280 at table efficiencies with set part-load factors.",
+   "require": [
+    {
+     "manual": "Fixed reference HVAC."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.15.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ],
+    "table": "9.36.5.15.-A to -C"
+   },
+   "when": []
+  },
+  {
+   "id": "model-reference-hot-water",
+   "group": "energy-model",
+   "title": "Reference house hot water",
+   "plain": "Same fuel, sized to the plumbing rules, at table efficiency; tankless heaters are compared to a storage tank of the same fuel.",
+   "require": [
+    {
+     "manual": "Fixed reference water heater."
+    }
+   ],
+   "source": {
+    "article": "9.36.5.16.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ],
+    "table": "9.36.5.16."
+   },
+   "when": []
+  },
+  {
+   "id": "airtight-scope",
+   "group": "energy-tiers",
+   "title": "Blower door testing",
+   "plain": "A blower door test measures airtightness, for use in the energy model or to earn an airtightness level.",
+   "require": [
+    {
+     "manual": "Test per these rules."
+    }
+   ],
+   "source": {
+    "article": "9.36.6.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "airtight-words",
+   "group": "energy-tiers",
+   "title": "Airtightness words",
+   "plain": "A zone is a space at one pressure during the test; an attached zone touches another (row house units, apartments). ACH50: air changes per hour at 50 Pa. NLA10: leakage area per m² of envelope at 10 Pa. NLR50: leakage rate per m² at 50 Pa.",
+   "require": [
+    {
+     "manual": "Definitions only."
+    }
+   ],
+   "source": {
+    "article": "9.36.6.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "airtight-test",
+   "group": "energy-tiers",
+   "title": "How to run the test",
+   "plain": "Test to the Canadian fan depressurization standard (CGSB 149.10) with the house as operated. For the energy model, use a multi-point test. For an airtightness level, single, two or multi-point (NLA10 needs more than one point). Attached units may be tested guarded (neighbours pressurized too) or unguarded.",
+   "require": [
+    {
+     "manual": "CGSB 149.10 test."
+    }
+   ],
+   "source": {
+    "article": "9.36.6.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "airtight-levels",
+   "group": "energy-tiers",
+   "title": "Airtightness levels",
+   "plain": "Levels by ACH50 (guarded): AL-1A 2.5, AL-2A 2.0, AL-3A 1.5, AL-4A 1.0, AL-5A 0.6 (with matching NLA10 and NLR50 values). Attached units tested unguarded use the B table. A building with several zones gets the level of its leakiest zone.",
+   "require": [
+    {
+     "manual": "Level from the table."
+    }
+   ],
+   "source": {
+    "article": "9.36.6.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.36.6.4.-A, 9.36.6.4.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "tiers-scope",
+   "group": "energy-tiers",
+   "title": "Energy tiers by modelling",
+   "plain": "Houses (with or without a secondary suite, with their own heating and hot water) and buildings of homes can show they reach an energy tier by modelling.",
+   "require": [
+    {
+     "manual": "Model to reach a tier."
+    }
+   ],
+   "source": {
+    "article": "9.36.7.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "tiers-targets",
+   "group": "energy-tiers",
+   "title": "The five energy tiers",
+   "plain": "Tier 1 is the minimum. For a house over 300 m³: tier 2 needs 5% less heat loss and 10% less energy than the reference (or no more than 90% of its target); tier 3: 10% and 20%; tier 4: 20% and 40%; tier 5: 40% and 70%. Smaller homes (300 m³ or less) have easier targets: tier 3 is 5% and 10%, tier 5 is 25% and 60%. Provinces choose which tier is required.",
+   "require": [
+    {
+     "manual": "Meet the tier's heat-loss and energy targets."
+    }
+   ],
+   "source": {
+    "article": "9.36.7.2.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.36.7.2."
+   },
+   "when": []
+  },
+  {
+   "id": "tiers-calc",
+   "group": "energy-tiers",
+   "title": "Calculating a tier",
+   "plain": "Model both houses as in the modelling path, and also their yearly heat loss and peak cooling. The proposed house's peak cooling may not exceed the reference's (model a cooling system even if none is installed). For tiers 2 and up with a heat pump, the reference uses the backup system type, or electric baseboards.",
+   "require": [
+    {
+     "manual": "Model energy, heat loss and peak cooling."
+    }
+   ],
+   "source": {
+    "article": "9.36.7.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "points-scope",
+   "group": "energy-tiers",
+   "title": "Energy tiers by points",
+   "plain": "Instead of modelling, residential buildings can earn a tier by adding up energy-saving points from a menu.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points path."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "points-compliance",
+   "group": "energy-tiers",
+   "title": "10 points for tier 2",
+   "plain": "Meet the tables, then add up points from the menu: 10 points reaches tier 2. Tiers 3 to 5 have no points total yet (marked 'reserved'), so they can only be reached by modelling.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "10 points for tier 2."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.2.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.36.8.2."
+   }
+  },
+  {
+   "id": "points-definitions",
+   "group": "energy-tiers",
+   "title": "Points path definitions",
+   "plain": "Reserved: the points path has no special definitions yet.",
+   "require": [
+    {
+     "manual": "None."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "points-envelope-general",
+   "group": "energy-tiers",
+   "title": "Points path envelope basics",
+   "plain": "The points path keeps the general envelope rules (areas, effective values, continuity).",
+   "require": [
+    {
+     "manual": "Articles 9.36.2.1 to 9.36.2.5 apply."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "points-walls",
+   "group": "energy-tiers",
+   "title": "Points for better walls and roofs",
+   "plain": "On the points path, start from the heat recovery ventilator insulation table. Walls better than that earn points by zone from the table; with several wall types, the weakest counts unless you trade by area/RSI. Rim joists, foundation walls more than 600 mm out of the ground and skylight shafts must match the walls.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points from the wall table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ],
+    "table": "9.36.8.5."
+   }
+  },
+  {
+   "id": "points-windows",
+   "group": "energy-tiers",
+   "title": "Points for better windows",
+   "plain": "If all windows and doors reach U 1.61 (ER 25), 1.44 (ER 29) or 1.22 (ER 34), earn points by zone (for example 6.9 points in zone 4 at U 1.22). Average or trade within an orientation. If windows are 17% or less of a wall, meeting the Energy Rating is enough.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points from the window table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.6.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.36.8.6."
+   }
+  },
+  {
+   "id": "points-foundations",
+   "group": "energy-tiers",
+   "title": "Points for better foundation walls",
+   "plain": "Start from the heat recovery ventilator foundation table. Foundation walls of RSI 2.98, 3.09, 3.46 or 3.90 earn points by zone (the weakest wall counts).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points from the foundation table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.36.8.7."
+   }
+  },
+  {
+   "id": "points-airtightness",
+   "group": "energy-tiers",
+   "title": "Points for an airtight house",
+   "plain": "A blower door test that reaches an airtightness level earns points by zone, from 2 points (AL-2A in zone 4) to 22.7 (AL-5A in zones 7B and 8). Tested buildings may skip the detailed sealing list. Every unit and common space must reach the level claimed.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points from the airtightness table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.8.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ],
+    "table": "9.36.8.8."
+   },
+   "issues": [
+    "CA-032"
+   ]
+  },
+  {
+   "id": "points-hrv",
+   "group": "energy-tiers",
+   "title": "Points for heat recovery",
+   "plain": "On the points path a heat recovery ventilator is required. Higher efficiency (65% to 84% at 0°C) earns 0.4 to 3.7 points by zone.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "HRV required; points from the table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.9.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.36.8.9."
+   }
+  },
+  {
+   "id": "points-water-heater",
+   "group": "energy-tiers",
+   "title": "Points for an efficient water heater",
+   "plain": "Condensing tankless or high-efficiency gas or oil tanks and heat pump water heaters earn 1.5 to 8.9 points by zone.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points from the water heater table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.10.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ],
+    "table": "9.36.8.10."
+   }
+  },
+  {
+   "id": "points-small-homes",
+   "group": "energy-tiers",
+   "title": "Points for small homes",
+   "plain": "Small homes use less energy, so they earn points: 10 points for buildings where every unit is 230 m³ or less, and 1 to 10 points for buildings of 390 m³ or less (10 at 300 m³ or less).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Points from the volume table."
+    }
+   ],
+   "source": {
+    "article": "9.36.8.11.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ],
+    "table": "9.36.8.11."
+   }
   }
  ],
  "stats": {
-  "articles": 349,
-  "original_words": 44389,
-  "clear_words": 14619,
+  "articles": 414,
+  "original_words": 63625,
+  "clear_words": 17530,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -9212,7 +10682,72 @@
    "9.35.3.4.": 54,
    "9.35.4.1.": 14,
    "9.35.4.2.": 24,
-   "9.35.4.3.": 49
+   "9.35.4.3.": 49,
+   "9.36.1.1.": 51,
+   "9.36.1.2.": 314,
+   "9.36.1.3.": 233,
+   "9.36.2.1.": 185,
+   "9.36.2.2.": 313,
+   "9.36.2.3.": 249,
+   "9.36.2.4.": 271,
+   "9.36.2.5.": 756,
+   "9.36.2.6.": 443,
+   "9.36.2.7.": 540,
+   "9.36.2.8.": 971,
+   "9.36.2.9.": 73,
+   "9.36.2.10.": 1125,
+   "9.36.2.11.": 599,
+   "9.36.3.1.": 58,
+   "9.36.3.2.": 217,
+   "9.36.3.3.": 138,
+   "9.36.3.4.": 84,
+   "9.36.3.5.": 44,
+   "9.36.3.6.": 272,
+   "9.36.3.7.": 27,
+   "9.36.3.8.": 277,
+   "9.36.3.9.": 215,
+   "9.36.3.10.": 1069,
+   "9.36.3.11.": 60,
+   "9.36.4.1.": 67,
+   "9.36.4.2.": 700,
+   "9.36.4.3.": 64,
+   "9.36.4.4.": 106,
+   "9.36.4.5.": 31,
+   "9.36.4.6.": 80,
+   "9.36.5.1.": 91,
+   "9.36.5.2.": 122,
+   "9.36.5.3.": 222,
+   "9.36.5.4.": 712,
+   "9.36.5.5.": 151,
+   "9.36.5.6.": 364,
+   "9.36.5.7.": 276,
+   "9.36.5.8.": 482,
+   "9.36.5.9.": 69,
+   "9.36.5.10.": 592,
+   "9.36.5.11.": 810,
+   "9.36.5.12.": 139,
+   "9.36.5.13.": 107,
+   "9.36.5.14.": 558,
+   "9.36.5.15.": 949,
+   "9.36.5.16.": 217,
+   "9.36.6.1.": 66,
+   "9.36.6.2.": 129,
+   "9.36.6.3.": 138,
+   "9.36.6.4.": 279,
+   "9.36.7.1.": 132,
+   "9.36.7.2.": 213,
+   "9.36.7.3.": 436,
+   "9.36.8.1.": 21,
+   "9.36.8.2.": 147,
+   "9.36.8.3.": 3,
+   "9.36.8.4.": 22,
+   "9.36.8.5.": 574,
+   "9.36.8.6.": 401,
+   "9.36.8.7.": 231,
+   "9.36.8.8.": 293,
+   "9.36.8.9.": 217,
+   "9.36.8.10.": 277,
+   "9.36.8.11.": 164
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -9314,6 +10849,20 @@
     "heating",
     "ducts",
     "electrical"
+   ]
+  },
+  {
+   "id": "energy",
+   "title": "Energy use",
+   "q": "Insulation, airtightness and efficient equipment",
+   "text": "Last comes how much energy the building may use. Pick one path: follow the insulation and equipment tables, trade some values against others, model the house, or pick an energy tier.",
+   "n": 8,
+   "groups": [
+    "energy-paths",
+    "energy-envelope",
+    "energy-equipment",
+    "energy-model",
+    "energy-tiers"
    ]
   }
  ],
