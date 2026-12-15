@@ -567,6 +567,42 @@
     R(204, 139, 9.6, 8, 'bf', 1.5) + T(218, 146, '264 sold', 'tb', 'start') + R(300, 139, 9.6, 8, 'wf', 1.5) + T(314, 146, '12 read on screen only', '', 'start') + R(452, 139, 9.6, 8, 'gf', 1.5) + T(466, 146, '51 free to read', 'tg', 'start') +
     T(204, 164, '327 standards the code makes mandatory, one square each', 'sm tm', 'start')];
 
+  W.bylaws = ['Drawing: the provincial code leaves houses and small buildings out. Each town fills the gap with its own by-law, and each by-law names a different edition of the national code.',
+    big(26, 30, 1.7, doc(0, 0, 'Code', 46, 56, 'as')) + T(65, 146, 'Provincial code') + T(65, 160, 'leaves small buildings out', 'sm tm') +
+    G('pulse', R(46, 86, 40, 22, 'bs', 3) + T(66, 100, 'gap', 'tb'), { t: 3 }) +
+    [0, 1, 2].map(i => P(`M124 82C170 82 170 ${42 + i * 44} 214 ${42 + i * 44}`, 'm dash')).join('') +
+    [['Town A', '1995 edition', 'bs', 'tb'], ['Town B', '2010 edition', 'ws', 'tw2'], ['Town C', '2020 edition', 'gs', 'tg']].map(([n, e, c, tc], i) => { const y = 24 + i * 44;
+      return big(222, y, .95, civic(0, 0)) + T(262, y + 16, n, '', 'start') + T(262, y + 28, 'writes its own by-law', 'sm tm', 'start') +
+        P(`M362 ${y + 18}h40`, 'm') + P(`M397 ${y + 13}l6 5l-6 5`, 'm') + G('bob', R(414, y + 4, 26, 30, 'f', 2) + L(419, y + 12, 435, y + 12, 'ml') + L(419, y + 18, 435, y + 18, 'ml') + L(419, y + 24, 430, y + 24, 'ml'), { d: i * .5, t: 3.4 }) +
+        R(452, y + 8, 78, 20, c, 10) + T(491, y + 21.5, e, tc); }).join('') +
+    big(548, 60, 1.6, house(0, 30, 28)) + T(588, 128, 'Same house,') + T(588, 141, 'three rulebooks')];
+
+  W.clearcode = ['Drawing: one long article of the national code on the left becomes one short rule card on the right, with three parts: when it applies, what it requires, and the article it comes from.',
+    R(40, 22, 190, 118, 'f', 4) + T(135, 16, 'The original article', 'tm') +
+    Array.from({ length: 12 }, (_, i) => L(52, 36 + i * 8.4, 52 + [166, 150, 160, 120, 166, 140, 158, 166, 96, 150, 164, 110][i], 36 + i * 8.4, 'ml')).join('') +
+    P('M250 82h80', 'm dash') + P('M324 76l7 6l-7 6', 'm') + T(290, 70, 'same rule,', 'sm tm') + T(290, 100, 'own words', 'sm tm') +
+    R(352, 30, 248, 104, 'as', 8) + T(476, 22, 'One Clear Code rule', 'ta') +
+    [['When', 'a stair serves one home', 'af'], ['Require', 'one number, one unit', 'gf'], ['Source', 'the article it comes from', 'mf']].map(([k, v, c], i) => { const y = 44 + i * 28;
+      return G('pop', R(364, y, 62, 20, c, 10) + T(395, y + 13.5, k, 'tw'), { d: .3 + i * .35 }) + T(436, y + 13.5, v, '', 'start'); }).join('') +
+    T(320, 160, 'shorter, in order, and readable by a person and by a computer', 'sm tm')];
+
+  W.compliance = ['Drawing: a building design goes into a checker that holds the published rules and comes out as one shared report listing each rule as pass, fail or could not check. The same design and the same rules always give the same answer.',
+    big(40, 44, 2.3, house(0, 30, 28)) + T(72, 136, 'Your design') + T(72, 150, 'a drawing or a model', 'sm tm') +
+    P('M126 84h62', 'm dash') + P('M182 78l7 6l-7 6', 'm') +
+    R(204, 40, 150, 88, 'as', 8) + T(279, 60, 'The checker', 'ta') + [0, 1, 2].map(i => R(218, 70 + i * 17, 122, 12, 'f', 6) + T(279, 79 + i * 17, ['rules for this town', 'same rules for everyone', 'open for anyone to rerun'][i], 'sm')).join('') +
+    P('M370 84h62', 'm dash') + P('M426 78l7 6l-7 6', 'm') + G('go', C(372, 84, 3, 'af'), { x: 54, t: 2.6 }) +
+    R(448, 26, 150, 116, 'f', 4) + T(523, 44, 'One shared report') + L(460, 50, 586, 50, 'm') +
+    [['stair width', 'ok'], ['guard height', 'ok'], ['exit distance', 'no'], ['fire rating', '?']].map(([n, r], i) => { const y = 66 + i * 19;
+      return T(464, y + 3, n, 'sm', 'start') + G('pop', r === 'ok' ? check(574, y, 6) : r === 'no' ? cross(574, y, 6) : C(574, y, 6, 'ws') + T(574, y + 2.8, '?', 'tw2'), { d: .4 + i * .3 }); }).join('') +
+    T(320, 164, 'same design + same rules = same answer, whoever runs the check', 'sm tm')];
+
+  W.about = ['Drawing: this site reads the building codes and logs their bugs in public. It is not affiliated with any government, code body or standards organization.',
+    R(232, 30, 176, 104, 'as', 10) + big(256, 48, 1.25, doc(0, 0, 'Code', 46, 56, 'f')) + C(352, 78, 17, 's') + L(364, 91, 378, 106, 's') + bugi(352, 78, 1.1) +
+    T(320, 150, 'An independent, open audit') + T(320, 163, 'every finding links to its source', 'sm tm') +
+    big(52, 44, 1.5, civic(0, 0)) + T(73, 112, 'Governments') + P('M122 78h96', 'm dash') + cross(170, 78, 8) +
+    R(506, 44, 70, 48, 'f', 4) + T(541, 74, '$', 'tb big') + T(541, 112, 'Standards bodies') + T(541, 125, 'and code bodies', 'sm tm') + P('M422 70h76', 'm dash') + cross(460, 70, 8) +
+    T(170, 62, 'not affiliated', 'sm tm') + T(460, 54, 'not affiliated', 'sm tm')];
+
   function svg(key) {
     const wide = W[key], e = wide || S[key];
     if (!e) return '';
