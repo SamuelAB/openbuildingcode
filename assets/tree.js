@@ -28,19 +28,20 @@
   const all = [...tree.places.flatMap(p => p.docs), ...tree.standards.docs, ...tree.groups];
   const own = ORDER.filter(c => worst([...place[c].docs, ...kids(c).flatMap(k => k.docs)]) !== 'free' || groups(c).length);
   $('#tree-sum').innerHTML = `<p class="big"><b>0 of 13</b> provinces and territories have a building code you can read in full for free.</p>
-    <p>Every one of them inherits standards that are sold, not published. ${own.length} also have a document of their own, or of one of their cities, that is restricted, missing or not yet checked: ${own.map(c => `<a href="#t-${c}">${esc(name(c))}</a>`).join(', ')}.</p>`;
-  $('#tree-legend').innerHTML = Object.keys(ST).map(s => `<span class="lg">${badge(s)}<small>${esc(ST[s].plain)}</small></span>`).join('');
+    <p>Every one of them inherits standards that are sold, not published. ${own.length} also have a document of their own, or of one of their cities, that is sold, restricted or could not be found: ${own.map(c => `<a href="#t-${c}">${esc(name(c))}</a>`).join(', ')}.</p>`;
+  const used = new Set([...tree.places.flatMap(p => p.docs), ...tree.standards.docs].map(d => d.status).concat( tree.groups.flatMap(g => (g.checked || []).map(d => d.status))));
+  $('#tree-legend').innerHTML = Object.keys(ST).filter(s => used.has(s)).map(s => `<span class="lg">${badge(s)}<small>${esc(ST[s].plain)}</small></span>`).join('');
 
   const std = ((stdDoc && stdDoc.standards) || []).filter(d => d.mandatory), paid = std.filter(d => d.access === 'paid');
   const pubs = [...new Set(paid.map(d => d.publisher_name || d.publisher))].map(n => ({ n, list: paid.filter(d => (d.publisher_name || d.publisher) === n).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })) })).sort((a, b) => b.list.length - a.list.length);
-  const paidList = paid.length ? `<div class="paid-all" id="paid-standards"><p class="lbl">All ${paid.length} paid standards the national building code makes mandatory</p>
-    <p class="muted">${std.length} standards are mandatory in all. ${paid.length} are sold, ${std.filter(d => d.access === 'view').length} can only be read on screen, and ${std.filter(d => d.access === 'free').length} are free. Each tile below is one you must buy. Hover or tap for its title. Prices are on the <a href="standards.html">Mandatory standards</a> page.</p>
-    ${pubs.map(p => `<div class="paid-pub"><p><b>${esc(p.n)}</b> <span class="count">${p.list.length}</span></p><ul class="paid-chips">${p.list.map(d => `<li><a href="standards.html?q=${encodeURIComponent(d.number)}" title="${esc(d.title)}${d.price ? '. ' + esc(d.price) : ''}"><i aria-hidden="true">$</i>${esc(d.number)}<span class="vh">: ${esc(d.title)}</span></a></li>`).join('')}</ul></div>`).join('')}</div>` : '';
+  const paidList = paid.length ? `<div class="paid-all">
+    <p class="muted">${std.length} standards are mandatory in all. ${paid.length} are sold, ${std.filter(d => d.access === 'view').length} can only be read on screen, and ${std.filter(d => d.access === 'free').length} are free. Each tile below is one you must buy to read. Prices are on the <a href="standards.html">Mandatory standards</a> page.</p>
+    ${pubs.map(p => `<div class="paid-pub"><p><b>${esc(p.n)}</b> <span class="count">${p.list.length}</span></p><ul class="paid-chips">${p.list.map(d => `<li><a href="standards.html?q=${encodeURIComponent(d.number)}" title="${esc(d.title)}${d.price ? '. ' + esc(d.price) : ''}"><i aria-hidden="true">$</i>${esc(d.title.length > 52 ? d.title.slice(0, 50) + '…' : d.title)} <small>${esc(d.number)}</small></a></li>`).join('')}</ul></div>`).join('')}</div>` : '';
   // ---- the diagram
   const W = 1200, X = i => 168 + i * 82, BUS = 138, PAY = 116, FY = 176;
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
   const lines = (t, x, y, n, cls) => `<text class="${cls || ''}" x="${x}" y="${y}">${wrap(t, n).map((l, i) => `<tspan x="${x}" dy="${i ? 11.5 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
-  const pill = (x, y, s, short) => { const t = short || sh(s), w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
+  const pill = (x, y, s, short) => { const t = short || sh(s), w = t.length * 5.1 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
   let s = `<svg viewBox="0 0 ${W} 480" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
   // trunk and paywall lines first, so nodes sit on top
   s += `<path class="ln draw" d="M430 86V${BUS}M${X(0)} ${BUS}H${X(12)}${ORDER.map((c, i) => `M${X(i)} ${BUS}V${FY - 14}`).join('')}"/>`;
@@ -82,12 +83,13 @@
   const row = d => `<li class="tdoc st-${d.status}"><i class="sym" aria-hidden="true">${SYM[d.status]}</i><div><b>${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name)}</b> ${badge(d.status)}${bug(d)}${d.why ? `<br><small>${esc(d.why)}</small>` : ''}</div></li>`;
   const inherited = `<li class="tdoc st-paid inh"><i class="sym" aria-hidden="true">$</i><div><b><a href="#t-standards">Mandatory standards</a></b> ${badge('paid')}<br><small>Inherited from the national codes.</small></div></li>`;
   $('#tree-top').innerHTML = `<article class="tcard st-free" id="t-CA"><h3><span class="flagged">${flag('CA')}Canada</span></h3><p class="muted">The national codes are models. They become law when a province or territory adopts them.</p><ul class="docs">${place.CA.docs.map(row).join('')}</ul></article>
-    <article class="tcard st-paid" id="t-standards"><h3>${esc(tree.standards.name)}</h3><p class="muted">${esc(tree.standards.plain)}</p><ul class="docs">${tree.standards.docs.map(row).join('')}</ul>${paidList}</article>`;
+    <article class="tcard st-paid" id="t-standards"><h3>${esc(tree.standards.name)}</h3><p class="muted">${esc(tree.standards.plain)}</p><ul class="docs">${tree.standards.docs.map(row).join('')}</ul>${paid.length ? `<p class="more"><a href="#paid-standards">See all ${paid.length} paid standards, by name</a></p>` : ''}</article>`;
+  if ($('#paid-host')) $('#paid-host').innerHTML = paidList;
   $('#tree-cards').innerHTML = ORDER.map(c => {
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
-      ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${sh(k)}`).join(', ');
-        return `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: gworst(g), why: tallyOf(g).map(([k, v]) => `${v} ${sh(k)}`).join(', ') + '.' })}</ul><p class="more"><a href="#bylaws-${c}">See all ${g.n} on the map</a></p>${ch.length ? `<details class="checked"><summary>See the ${ch.length} checked by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
+      ...gs.map(g => { const seen = new Set(), ch = (g.checked || []).filter(d => { const k = norm(d.town || d.name); return seen.has(k) ? false : seen.add(k); });
+        return `<li><p class="grp"><b>${g.n} ${esc(g.label)}</b></p><p class="grp-n">${tallyOf(g).map(([k, v]) => `<span class="st st-${k}"><i aria-hidden="true">${SYM[k]}</i>${v} ${esc(sh(k))}</span>`).join(' ')}</p><p class="more"><a href="#bylaws-${c}">See all ${g.n} on the map</a></p>${ch.length ? `<details class="checked"><summary>List the ${ch.length} by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
       ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
     return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>
       ${j.nbc ? `<p class="muted">Building code in force: ${esc(j.nbc)}</p>` : ''}<ul class="docs">${p.docs.map(row).join('')}${inherited}</ul>

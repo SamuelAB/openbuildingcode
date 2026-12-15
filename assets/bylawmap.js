@@ -63,7 +63,7 @@
   const show = i => {
     const p = pts[i]; dots.forEach(c => c.classList.toggle('on', +c.dataset.i === i)); apply();
     const flag = window.BCFlag ? BCFlag(p.prov, 1) : '';
-    panel.innerHTML = `<h3><span class="flagged">${flag}<span>${esc(p.name)}</span></span></h3><p class="muted">${esc(pname[p.prov] || p.prov)}${p.pop ? `, about ${p.pop.toLocaleString('en-CA')} people` : ''}</p>` +
+    panel.innerHTML = `<h3><span class="flagged">${flag}<span>${esc(p.name)}</span></span></h3><p class="muted">${esc(pname[p.prov] || p.prov)}${p.pop ? `, population ${p.pop.toLocaleString('en-CA')}` : ''}</p>` +
       (p.docs.length ? `<ul class="docs">${p.docs.map(d => `<li class="tdoc st-${d.status}"><i class="sym" aria-hidden="true">${SYM[d.status]}</i><div><b>${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name)}</b> <span class="st st-${d.status}"><i aria-hidden="true">${SYM[d.status]}</i>${esc(ST[d.status].label)}</span>${d.why ? `<br><small>${esc(d.why)}</small>` : ''}</div></li>`).join('')}</ul>`
         : `<p><span class="st st-unchecked"><i aria-hidden="true">…</i>${esc(ST.unchecked.label)}</span></p><p class="muted">This municipality has a building by-law of its own. We have not checked yet whether it is posted.</p>`) +
       `<p class="more"><a href="find.html#${esc(p.prov)}">The codes that apply in ${esc(pname[p.prov] || p.prov)}</a></p>`;
