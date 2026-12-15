@@ -11,16 +11,20 @@
 
   // stats
   const count = f => issues.filter(f).length;
+  const nVer = count(i => i.status === 'verified'), nPlaces = new Set(issues.map(i => i.jurisdiction).filter(c => c !== 'CA')).size;
   $('#stats').innerHTML = [
-    ['Bugs logged', issues.length],
-    ['High severity', count(i => i.severity === 'high')],
-    ['Jurisdictions', new Set(issues.map(i => i.jurisdiction)).size],
-    ['Verified', count(i => i.status === 'verified')]
-  ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
+    [issues.length, 'bugs logged', 'Problems in how the codes are written, published or adopted. Each one has its source and a proposed fix.'],
+    [count(i => i.severity === 'high'), 'are high severity', 'They affect most projects, or leave people unsure what the law says, across Canada.'],
+    [`${nPlaces} of 13`, 'provinces and territories have a bug of their own', `The other ${count(i => i.jurisdiction === 'CA')} bugs are in the national codes, so they reach every province.`],
+    [nVer, 'are checked against an official source', `The other ${issues.length - nVer} were reported by people in the industry, or still need their source added.`]
+  ].map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
+  const CAT = k => (issuesDoc.categories[k] || k).split(':')[0];
+  const SEV = {high: 'High severity', medium: 'Medium severity', low: 'Low severity'};
+  const STATUS = {verified: 'Checked against an official source', reported: 'Reported, not yet checked by us', 'needs-verification': 'Source still to add'};
 
   // filters
   for (const j of jurs) $('#f-jur').insertAdjacentHTML('beforeend', `<option value="${j.code}">${esc(j.name)}</option>`);
-  for (const [k, v] of Object.entries(issuesDoc.categories)) $('#f-cat').insertAdjacentHTML('beforeend', `<option value="${k}" title="${esc(v)}">${k}</option>`);
+  for (const [k, v] of Object.entries(issuesDoc.categories)) $('#f-cat').insertAdjacentHTML('beforeend', `<option value="${k}" title="${esc(v)}">${esc(v.split(':')[0])}</option>`);
 
   const fold = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // the filters live in the address (bugs.html?jur=ON&sev=high), so a filtered list can be shared
@@ -49,7 +53,7 @@
       <article class="issue with-art ${i.severity}" id="${i.id}">
         <div class="art-slot">${window.BCArt ? BCArt.svg(BCArt.has(i.id) ? i.id : 'fallback') : ''}</div>
         <div>
-        <div class="meta"><span>${i.id}</span><span class="pill place">${window.BCFlag ? BCFlag(i.jurisdiction, 1) : ''}${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill">${i.category}</span><span class="pill ${i.severity}">${i.severity}</span><span class="pill">${i.status}</span></div>
+        <div class="meta"><span>${i.id}</span><span class="pill place">${window.BCFlag ? BCFlag(i.jurisdiction, 1) : ''}${esc(jurName[i.jurisdiction] || i.jurisdiction)}</span><span class="pill" title="${esc(issuesDoc.categories[i.category] || '')}">${esc(CAT(i.category))}</span><span class="pill ${i.severity}" title="${esc(issuesDoc.severity_scale[i.severity] || '')}">${SEV[i.severity] || i.severity}</span><span class="pill" title="${esc(issuesDoc.status_scale[i.status] || '')}">${STATUS[i.status] || i.status}</span></div>
         <h3>${esc(i.title)}</h3>
         <p>${esc(i.summary)}</p>
         <ul>${i.evidence.map(e => `<li><a href="${esc(e.url)}" rel="noopener">${esc(e.label)}</a></li>`).join('')}</ul>

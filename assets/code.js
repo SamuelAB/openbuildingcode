@@ -20,11 +20,11 @@
   const bugIds = [...new Set(rules.flatMap(r => r.issues || []))].filter(id => issById[id]);
   const pct = Math.round(100 * (1 - st.clear_words / st.original_words));
   $('#code-stats').innerHTML = [
-    ['National code articles rewritten', st.articles],
-    ['Plain-language rules', rules.length],
-    ['Shorter than the original', pct + '%'],
-    ['Bugs found in the original', bugIds.length]
-  ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
+    [fmt(st.articles), 'national code articles rewritten', 'An article is one numbered rule of the code, such as 9.8.4.1 on stair dimensions.'],
+    [fmt(rules.length), 'plain-language rules', 'Articles that say one thing together become one rule here.'],
+    [pct + '%', 'shorter than the original', 'For the same articles, counted in words. The bars below show it.'],
+    [bugIds.length, 'bugs found in the original', 'Places where the national text is unclear or contradicts itself. Each is logged on the Bugs page.']
+  ].map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
   $('#squeeze').style.setProperty('--w', (100 * st.clear_words / st.original_words).toFixed(1) + '%');
   $('#squeeze .orig span').textContent = `National code 2020 text: ${fmt(st.original_words)} words`;
   $('#squeeze .clear span').textContent = `Clear Code: ${fmt(st.clear_words)} words`;
@@ -82,7 +82,7 @@
       <h4>${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       <div class="src"><a href="${doc.based_on.url}" title="Open the National Building Code 2020 (free PDF from the National Research Council)">${cite(r)}${r.source.table ? `, Table ${r.source.table}` : ''}</a>
         ${(r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}
-        <details><summary>Data</summary><p>${r.require.map(reqChip).join(' ')}</p><p>id <code>${r.id}</code>${(r.overridden_by || []).map(id => ` · replaced by <a href="#r-${id}">${esc(byId[id].title.toLowerCase())}</a> where it applies`).join('')}</p></details></div>
+        <details><summary>For software: this rule as data</summary><p>${r.require.map(reqChip).join(' ')}</p><p>Rule name in the data: <code>${r.id}</code>${(r.overridden_by || []).map(id => ` · replaced by <a href="#r-${id}">${esc(byId[id].title.toLowerCase())}</a> where it applies`).join('')}</p></details></div>
     </article>`;
 
   // ---- the storyline
