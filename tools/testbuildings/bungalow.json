@@ -1,742 +1,1515 @@
 {
-  "name": "bungalow",
-  "about": "One-storey bungalow, one dwelling unit, slab on grade with a hip roof: living, dining and kitchen across the front, a hall to two bedrooms, a bathroom and a laundry at the back. Correctly set-up OpenBEP parameters on rooms, windows, smoke alarms and Project Information, with value mistakes and code problems seeded. Bedroom 1 passes the escape-window check, Bedroom 2's window is big enough but too narrow, Bedroom 2 has no smoke alarm, and the hall alarm is not interconnected. The smoke alarm family carries a non-shared OB_Hardwired parameter.",
-  "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
-  "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/bungalow.rvt",
-  "families": {
-    "smoke_alarm": "C:/Users/Sam-Beast/Architecture/testbuildings/families/Smoke Alarm.rfa"
+ "name": "bungalow-v2",
+ "about": "One-storey bungalow over a full unfinished basement, one dwelling unit, 12.0 x 8.4 m (about 1,080 sq ft). Open living/dining/kitchen at the west end, three bedrooms, bathroom and linen off a hall at the east end, stair to the basement. Hip roof 5/12. Keeps every seeded problem of the first bungalow: Bedroom 2 window big enough but too narrow, Bedroom 2 has no smoke alarm, SA-2 not interconnected, Province written out, Dining OB_RoomUse not allowed, Kitchen OB_RoomUse empty, OB_Hardwired not shared.",
+ "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
+ "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/bungalow-v2.rvt",
+ "families": {
+  "smoke_alarm": "C:/Users/Sam-Beast/Architecture/testbuildings/families/Smoke Alarm.rfa"
+ },
+ "units": "mm; points are wall centrelines; origin = south-west corner of the exterior wall centreline",
+ "levels": [
+  {
+   "name": "Basement",
+   "elev_mm": -2700
   },
-  "levels": [
-    {
-      "name": "Level 1",
-      "elev_mm": 0
-    },
-    {
-      "name": "Roof",
-      "elev_mm": 2700
-    }
-  ],
-  "walls": [
-    {
-      "id": "south",
-      "level": "Level 1",
-      "from": [
-        0,
-        0
-      ],
-      "to": [
-        12000,
-        0
-      ],
-      "height_mm": 2700,
-      "type": "Exterior - Brick on Mtl. Stud"
-    },
-    {
-      "id": "east",
-      "level": "Level 1",
-      "from": [
-        12000,
-        0
-      ],
-      "to": [
-        12000,
-        8500
-      ],
-      "height_mm": 2700,
-      "type": "Exterior - Brick on Mtl. Stud"
-    },
-    {
-      "id": "north",
-      "level": "Level 1",
-      "from": [
-        12000,
-        8500
-      ],
-      "to": [
-        0,
-        8500
-      ],
-      "height_mm": 2700,
-      "type": "Exterior - Brick on Mtl. Stud"
-    },
-    {
-      "id": "west",
-      "level": "Level 1",
-      "from": [
-        0,
-        8500
-      ],
-      "to": [
-        0,
-        0
-      ],
-      "height_mm": 2700,
-      "type": "Exterior - Brick on Mtl. Stud"
-    },
-    {
-      "id": "p-front",
-      "level": "Level 1",
-      "from": [
-        0,
-        4600
-      ],
-      "to": [
-        12000,
-        4600
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    },
-    {
-      "id": "p-ld",
-      "level": "Level 1",
-      "from": [
-        5000,
-        0
-      ],
-      "to": [
-        5000,
-        4600
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    },
-    {
-      "id": "p-dk",
-      "level": "Level 1",
-      "from": [
-        8500,
-        0
-      ],
-      "to": [
-        8500,
-        4600
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    },
-    {
-      "id": "p-b1",
-      "level": "Level 1",
-      "from": [
-        4000,
-        4600
-      ],
-      "to": [
-        4000,
-        8500
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    },
-    {
-      "id": "p-b2",
-      "level": "Level 1",
-      "from": [
-        9000,
-        4600
-      ],
-      "to": [
-        9000,
-        8500
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    },
-    {
-      "id": "p-hall",
-      "level": "Level 1",
-      "from": [
-        4000,
-        5700
-      ],
-      "to": [
-        9000,
-        5700
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    },
-    {
-      "id": "p-bl",
-      "level": "Level 1",
-      "from": [
-        6500,
-        5700
-      ],
-      "to": [
-        6500,
-        8500
-      ],
-      "height_mm": 2700,
-      "type": "Interior - 123mm Partition (1-hr)"
-    }
-  ],
-  "parameters": [
-    {
-      "name": "OB_MajorOccupancy",
-      "on": "Rooms",
-      "type": "Text",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_RoomUse",
-      "on": "Rooms",
-      "type": "Text",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_SleepingRoom",
-      "on": "Rooms",
-      "type": "YesNo",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_ClearOpeningArea",
-      "on": "Windows",
-      "type": "Area",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_ClearOpeningMinDimension",
-      "on": "Windows",
-      "type": "Length",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_Interconnected",
-      "on": "FireAlarmDevices",
-      "type": "YesNo",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_DwellingUnits",
-      "on": "ProjectInformation",
-      "type": "Integer",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_StoreysAboveGrade",
-      "on": "ProjectInformation",
-      "type": "Integer",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_BuildingArea",
-      "on": "ProjectInformation",
-      "type": "Area",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_SecondarySuite",
-      "on": "ProjectInformation",
-      "type": "YesNo",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_ProvinceTerritory",
-      "on": "ProjectInformation",
-      "type": "Text",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_Municipality",
-      "on": "ProjectInformation",
-      "type": "Text",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_ApplicableCode",
-      "on": "ProjectInformation",
-      "type": "Text",
-      "binding": "instance",
-      "guid": "openbep"
-    },
-    {
-      "name": "OB_Hardwired",
-      "on": "FireAlarmDevices",
-      "type": "YesNo",
-      "binding": "instance",
-      "guid": "none",
-      "defect": "not-shared",
-      "why": "Lives in Smoke Alarm.rfa as an ordinary family parameter, so it has no GUID and cannot be scheduled or tagged. OpenBEP has no hardwired parameter yet."
-    }
-  ],
-  "rooms": [
-    {
-      "name": "Bedroom 1",
-      "x_mm": 2000,
-      "y_mm": 6550,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Bedroom",
-        "OB_SleepingRoom": 1
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "Hall",
-      "x_mm": 6500,
-      "y_mm": 5150,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Hallway",
-        "OB_SleepingRoom": 0
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "Bedroom 2",
-      "x_mm": 10500,
-      "y_mm": 6550,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Bedroom",
-        "OB_SleepingRoom": 1
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "Living",
-      "x_mm": 2500,
-      "y_mm": 2300,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Living",
-        "OB_SleepingRoom": 0
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "Dining",
-      "x_mm": 6750,
-      "y_mm": 2300,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Dining Room",
-        "OB_SleepingRoom": 0
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "Kitchen",
-      "x_mm": 10250,
-      "y_mm": 2300,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_SleepingRoom": 0
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "Bathroom",
-      "level": "Level 1",
-      "x_mm": 5250,
-      "y_mm": 7100,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Bathroom",
-        "OB_SleepingRoom": 0
-      }
-    },
-    {
-      "name": "Laundry",
-      "level": "Level 1",
-      "x_mm": 7750,
-      "y_mm": 7100,
-      "values": {
-        "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Laundry",
-        "OB_SleepingRoom": 0
-      }
-    }
-  ],
-  "windows": [
-    {
-      "in_room": "Bedroom 1",
-      "wall": "north",
-      "x_mm": 2000,
-      "sill_mm": 900,
-      "type": "0915 x 1220",
-      "values": {
-        "OB_ClearOpeningArea": 0.45,
-        "OB_ClearOpeningMinDimension": 450
-      }
-    },
-    {
-      "in_room": "Bedroom 2",
-      "wall": "north",
-      "x_mm": 10500,
-      "sill_mm": 800,
-      "type": "0406 x 1830",
-      "values": {
-        "OB_ClearOpeningArea": 0.4,
-        "OB_ClearOpeningMinDimension": 300
-      }
-    },
-    {
-      "in_room": "Living",
-      "wall": "south",
-      "x_mm": 1800,
-      "sill_mm": 600,
-      "type": "0915 x 1830",
-      "values": {}
-    },
-    {
-      "in_room": "Living",
-      "wall": "west",
-      "y_mm": 2300,
-      "sill_mm": 600,
-      "type": "0915 x 1830",
-      "values": {}
-    },
-    {
-      "in_room": "Dining",
-      "wall": "south",
-      "x_mm": 6750,
-      "sill_mm": 600,
-      "type": "0915 x 1830",
-      "values": {}
-    },
-    {
-      "in_room": "Kitchen",
-      "wall": "south",
-      "x_mm": 10250,
-      "sill_mm": 1050,
-      "type": "0915 x 1220",
-      "values": {}
-    },
-    {
-      "in_room": "Bathroom",
-      "wall": "north",
-      "x_mm": 5250,
-      "sill_mm": 1200,
-      "type": "0915 x 1220",
-      "values": {}
-    }
-  ],
-  "doors": [
-    {
-      "name": "Front door",
-      "wall": "south",
-      "x_mm": 4100,
-      "type": "0915 x 2134",
-      "values": {}
-    },
-    {
-      "name": "Side door",
-      "wall": "east",
-      "y_mm": 1500,
-      "type": "0915 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-LD",
-      "wall": "p-ld",
-      "y_mm": 3000,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-DK",
-      "wall": "p-dk",
-      "y_mm": 3000,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-DH",
-      "wall": "p-front",
-      "x_mm": 6750,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-B1",
-      "wall": "p-b1",
-      "y_mm": 5150,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-B2",
-      "wall": "p-b2",
-      "y_mm": 5150,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-BA",
-      "wall": "p-hall",
-      "x_mm": 5250,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    },
-    {
-      "name": "D-LA",
-      "wall": "p-hall",
-      "x_mm": 7750,
-      "type": "M_Single-Flush : 0864 x 2134",
-      "values": {}
-    }
-  ],
-  "floors": [
-    {
-      "level": "Level 1",
-      "type": "160mm Concrete",
-      "outline": [
-        [
-          0,
-          0
-        ],
-        [
-          12000,
-          0
-        ],
-        [
-          12000,
-          8500
-        ],
-        [
-          0,
-          8500
-        ]
-      ]
-    }
-  ],
-  "roof": {
-    "level": "Roof",
-    "type": "Asphalt Shingles",
-    "footprint": [
-      [
-        0,
-        0
-      ],
-      [
-        12000,
-        0
-      ],
-      [
-        12000,
-        8500
-      ],
-      [
-        0,
-        8500
-      ]
-    ],
-    "slope_deg": 25,
-    "overhang_mm": 450,
-    "sloped_edges": [
-      0,
-      1,
-      2,
-      3
-    ]
+  {
+   "name": "Level 1",
+   "elev_mm": 0
   },
-  "ground": {
-    "points": [
-      [
-        -8000,
-        -8000,
-        -150
-      ],
-      [
-        0,
-        -8000,
-        -150
-      ],
-      [
-        12000,
-        -8000,
-        -150
-      ],
-      [
-        20000,
-        -8000,
-        -150
-      ],
-      [
-        -8000,
-        0,
-        -150
-      ],
-      [
-        0,
-        0,
-        -150
-      ],
-      [
-        12000,
-        0,
-        -150
-      ],
-      [
-        20000,
-        0,
-        -150
-      ],
-      [
-        -8000,
-        8500,
-        -150
-      ],
-      [
-        0,
-        8500,
-        -150
-      ],
-      [
-        12000,
-        8500,
-        -150
-      ],
-      [
-        20000,
-        8500,
-        -150
-      ],
-      [
-        -8000,
-        16500,
-        -150
-      ],
-      [
-        0,
-        16500,
-        -150
-      ],
-      [
-        12000,
-        16500,
-        -150
-      ],
-      [
-        20000,
-        16500,
-        -150
-      ]
-    ]
-  },
-  "view3d": {
-    "name": "Bungalow 3D",
-    "from": [
-      1,
-      -1,
-      0.7
-    ]
-  },
-  "alarms": [
-    {
-      "name": "SA-1",
-      "room": "Bedroom 1",
-      "height_mm": 2500,
-      "values": {
-        "OB_Interconnected": 1
-      },
-      "level": "Level 1"
-    },
-    {
-      "name": "SA-2",
-      "room": "Hall",
-      "height_mm": 2500,
-      "values": {
-        "OB_Interconnected": 0
-      },
-      "level": "Level 1"
-    }
-  ],
-  "project": {
-    "name": "Test bungalow",
-    "number": "TB-02",
-    "values": {
-      "OB_DwellingUnits": 1,
-      "OB_StoreysAboveGrade": 1,
-      "OB_BuildingArea": 102,
-      "OB_SecondarySuite": 0,
-      "OB_ProvinceTerritory": "Quebec",
-      "OB_Municipality": "Montréal",
-      "OB_ApplicableCode": "NBC 2020"
-    }
-  },
-  "expected": {
-    "quality": [
-      {
-        "param": "OB_ProvinceTerritory",
-        "kind": "not-allowed",
-        "value": "Quebec"
-      },
-      {
-        "param": "OB_RoomUse",
-        "kind": "not-allowed",
-        "value": "Dining Room"
-      },
-      {
-        "param": "OB_RoomUse",
-        "kind": "empty",
-        "room": "Kitchen",
-        "routes": [
-          "native"
-        ]
-      }
-    ],
-    "code": [
-      {
-        "check": "bedroom window opening",
-        "result": "pass",
-        "where": "Bedroom 1",
-        "why": "0.45 m2 and 450 mm",
-        "rule": "bedroom-escape-size",
-        "routes": [
-          "ifc"
-        ]
-      },
-      {
-        "check": "bedroom window opening",
-        "result": "fail",
-        "where": "Bedroom 2",
-        "why": "OB_ClearOpeningMinDimension 300 mm is under 380 mm",
-        "rule": "bedroom-escape-size",
-        "routes": [
-          "ifc"
-        ]
-      },
-      {
-        "check": "smoke alarms",
-        "result": "fail",
-        "why": "Bedroom 2 has no smoke alarm, and SA-2 is not interconnected",
-        "rule": "smoke-alarms-bedrooms",
-        "routes": [
-          "ifc"
-        ]
-      }
-    ],
-    "cannot_see": [
-      {
-        "param": "OB_Hardwired",
-        "kind": "not-shared",
-        "why": "Family parameter on the alarm. The native export leaves out family instances; the IFC route drops GUIDs, so not-shared cannot be told apart from shared."
-      },
-      {
-        "check": "door widths, corridor width, ceiling height",
-        "why": "No OpenBEP parameter carries these and the checker does not measure geometry from VIM yet."
-      }
-    ],
-    "routes": {
-      "native": "Revit's own VIM export (bungalow.vim).",
-      "ifc": "IFC export with space boundaries, ifc2vim, then vim_room_links.js (bungalow-ifc-rooms.vim)."
-    }
+  {
+   "name": "Roof",
+   "elev_mm": 2440
   }
+ ],
+ "wall_types": {
+  "Ext - 2x6 wood stud 200mm": {
+   "thickness_mm": 200,
+   "make_from": "Generic - 200mm",
+   "function": "Exterior"
+  },
+  "Int - 2x4 partition 120mm": {
+   "thickness_mm": 120,
+   "make_from": "Generic - 150mm",
+   "function": "Interior"
+  },
+  "Foundation - concrete 200mm": {
+   "thickness_mm": 200,
+   "make_from": "Generic - 200mm",
+   "function": "Exterior (foundation)"
+  }
+ },
+ "walls": [
+  {
+   "id": "B-01",
+   "level": "Basement",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    0,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Foundation - concrete 200mm",
+   "values": {},
+   "between": [
+    "outside | Basement",
+    "outside | Mechanical"
+   ]
+  },
+  {
+   "id": "B-02",
+   "level": "Basement",
+   "from": [
+    2800,
+    4800
+   ],
+   "to": [
+    2800,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Mechanical | Laundry"
+   ]
+  },
+  {
+   "id": "B-03",
+   "level": "Basement",
+   "from": [
+    5600,
+    4800
+   ],
+   "to": [
+    5600,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Laundry | Basement stair"
+   ]
+  },
+  {
+   "id": "B-04",
+   "level": "Basement",
+   "from": [
+    12000,
+    8400
+   ],
+   "to": [
+    12000,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Foundation - concrete 200mm",
+   "values": {},
+   "between": [
+    "Basement | outside"
+   ]
+  },
+  {
+   "id": "B-05",
+   "level": "Basement",
+   "from": [
+    12000,
+    0
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "height_mm": 2700,
+   "type": "Foundation - concrete 200mm",
+   "values": {},
+   "between": [
+    "outside | Basement"
+   ]
+  },
+  {
+   "id": "B-06",
+   "level": "Basement",
+   "from": [
+    0,
+    4800
+   ],
+   "to": [
+    5600,
+    4800
+   ],
+   "height_mm": 2700,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Basement | Mechanical",
+    "Basement | Laundry"
+   ]
+  },
+  {
+   "id": "B-07",
+   "level": "Basement",
+   "from": [
+    0,
+    8400
+   ],
+   "to": [
+    12000,
+    8400
+   ],
+   "height_mm": 2700,
+   "type": "Foundation - concrete 200mm",
+   "values": {},
+   "between": [
+    "Mechanical | outside",
+    "Laundry | outside",
+    "Basement stair | outside",
+    "Basement | outside"
+   ]
+  },
+  {
+   "id": "1-01",
+   "level": "Level 1",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    0,
+    8400
+   ],
+   "height_mm": 2440,
+   "type": "Ext - 2x6 wood stud 200mm",
+   "values": {},
+   "between": [
+    "outside | Living",
+    "outside | Kitchen"
+   ]
+  },
+  {
+   "id": "1-02",
+   "level": "Level 1",
+   "from": [
+    5600,
+    0
+   ],
+   "to": [
+    5600,
+    3700
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Living | Bedroom 2"
+   ]
+  },
+  {
+   "id": "1-03",
+   "level": "Level 1",
+   "from": [
+    5600,
+    4800
+   ],
+   "to": [
+    5600,
+    8400
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Dining | Stair"
+   ]
+  },
+  {
+   "id": "1-04",
+   "level": "Level 1",
+   "from": [
+    6700,
+    4800
+   ],
+   "to": [
+    6700,
+    8400
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Stair | Bathroom",
+    "Stair | Walk-in closet"
+   ]
+  },
+  {
+   "id": "1-05",
+   "level": "Level 1",
+   "from": [
+    8600,
+    0
+   ],
+   "to": [
+    8600,
+    3700
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Bedroom 2 | Bedroom 3"
+   ]
+  },
+  {
+   "id": "1-06",
+   "level": "Level 1",
+   "from": [
+    9000,
+    4800
+   ],
+   "to": [
+    9000,
+    8400
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Bathroom | Bedroom 1",
+    "Walk-in closet | Bedroom 1"
+   ]
+  },
+  {
+   "id": "1-07",
+   "level": "Level 1",
+   "from": [
+    10200,
+    3700
+   ],
+   "to": [
+    10200,
+    4800
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Hall | Linen"
+   ]
+  },
+  {
+   "id": "1-08",
+   "level": "Level 1",
+   "from": [
+    12000,
+    8400
+   ],
+   "to": [
+    12000,
+    0
+   ],
+   "height_mm": 2440,
+   "type": "Ext - 2x6 wood stud 200mm",
+   "values": {},
+   "between": [
+    "Bedroom 3 | outside",
+    "Linen | outside",
+    "Bedroom 1 | outside"
+   ]
+  },
+  {
+   "id": "1-09",
+   "level": "Level 1",
+   "from": [
+    12000,
+    0
+   ],
+   "to": [
+    0,
+    0
+   ],
+   "height_mm": 2440,
+   "type": "Ext - 2x6 wood stud 200mm",
+   "values": {},
+   "between": [
+    "outside | Living",
+    "outside | Bedroom 2",
+    "outside | Bedroom 3"
+   ]
+  },
+  {
+   "id": "1-10",
+   "level": "Level 1",
+   "from": [
+    5600,
+    3700
+   ],
+   "to": [
+    12000,
+    3700
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Bedroom 2 | Hall",
+    "Bedroom 3 | Hall",
+    "Bedroom 3 | Linen"
+   ]
+  },
+  {
+   "id": "1-11",
+   "level": "Level 1",
+   "from": [
+    0,
+    4400
+   ],
+   "to": [
+    2800,
+    4400
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Living | Kitchen"
+   ]
+  },
+  {
+   "id": "1-12",
+   "level": "Level 1",
+   "from": [
+    6700,
+    4800
+   ],
+   "to": [
+    12000,
+    4800
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Hall | Bathroom",
+    "Hall | Bedroom 1",
+    "Linen | Bedroom 1"
+   ]
+  },
+  {
+   "id": "1-13",
+   "level": "Level 1",
+   "from": [
+    6700,
+    6600
+   ],
+   "to": [
+    9000,
+    6600
+   ],
+   "height_mm": 2440,
+   "type": "Int - 2x4 partition 120mm",
+   "values": {},
+   "between": [
+    "Bathroom | Walk-in closet"
+   ]
+  },
+  {
+   "id": "1-14",
+   "level": "Level 1",
+   "from": [
+    0,
+    8400
+   ],
+   "to": [
+    12000,
+    8400
+   ],
+   "height_mm": 2440,
+   "type": "Ext - 2x6 wood stud 200mm",
+   "values": {},
+   "between": [
+    "Kitchen | outside",
+    "Dining | outside",
+    "Stair | outside",
+    "Walk-in closet | outside",
+    "Bedroom 1 | outside"
+   ]
+  }
+ ],
+ "room_separations": [
+  {
+   "level": "Basement",
+   "from": [
+    6700,
+    4800
+   ],
+   "to": [
+    6700,
+    8400
+   ]
+  },
+  {
+   "level": "Basement",
+   "from": [
+    5600,
+    4800
+   ],
+   "to": [
+    6700,
+    4800
+   ]
+  },
+  {
+   "level": "Level 1",
+   "from": [
+    2800,
+    4400
+   ],
+   "to": [
+    2800,
+    8400
+   ]
+  },
+  {
+   "level": "Level 1",
+   "from": [
+    5600,
+    3700
+   ],
+   "to": [
+    5600,
+    4800
+   ]
+  },
+  {
+   "level": "Level 1",
+   "from": [
+    2800,
+    4400
+   ],
+   "to": [
+    5600,
+    4400
+   ]
+  },
+  {
+   "level": "Level 1",
+   "from": [
+    5600,
+    4800
+   ],
+   "to": [
+    6700,
+    4800
+   ]
+  }
+ ],
+ "floors": [
+  {
+   "name": "Basement slab",
+   "level": "Basement",
+   "type": "Slab on grade - concrete 100mm",
+   "thickness_mm": 100,
+   "outline": [
+    [
+     -100,
+     -100
+    ],
+    [
+     12100,
+     -100
+    ],
+    [
+     12100,
+     8500
+    ],
+    [
+     -100,
+     8500
+    ]
+   ],
+   "openings": [],
+   "offset_mm": 0,
+   "values": {}
+  },
+  {
+   "name": "Level 1 floor",
+   "level": "Level 1",
+   "type": "Floor - wood joist 2x10 + 19mm subfloor",
+   "thickness_mm": 300,
+   "outline": [
+    [
+     -100,
+     -100
+    ],
+    [
+     12100,
+     -100
+    ],
+    [
+     12100,
+     8500
+    ],
+    [
+     -100,
+     8500
+    ]
+   ],
+   "openings": [
+    [
+     [
+      5600,
+      4800
+     ],
+     [
+      6700,
+      4800
+     ],
+     [
+      6700,
+      8400
+     ],
+     [
+      5600,
+      8400
+     ]
+    ]
+   ],
+   "offset_mm": 0,
+   "values": {}
+  }
+ ],
+ "roof": {
+  "name": "Roof",
+  "level": "Roof",
+  "kind": "hip",
+  "slope": "5/12",
+  "slope_deg": 22.62,
+  "overhang_mm": 450,
+  "type": "Roof - wood truss asphalt shingle",
+  "footprint": [
+   [
+    -100,
+    -100
+   ],
+   [
+    12100,
+    -100
+   ],
+   [
+    12100,
+    8500
+   ],
+   [
+    -100,
+    8500
+   ]
+  ],
+  "ceiling": "Ceiling at 2440 mm in every Level 1 room",
+  "sloped_edges": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "ground": {
+  "points": [
+   [
+    -8000,
+    -8000,
+    -300
+   ],
+   [
+    0,
+    -8000,
+    -300
+   ],
+   [
+    12000,
+    -8000,
+    -300
+   ],
+   [
+    20000,
+    -8000,
+    -300
+   ],
+   [
+    -8000,
+    0,
+    -300
+   ],
+   [
+    0,
+    0,
+    -300
+   ],
+   [
+    12000,
+    0,
+    -300
+   ],
+   [
+    20000,
+    0,
+    -300
+   ],
+   [
+    -8000,
+    8400,
+    -300
+   ],
+   [
+    0,
+    8400,
+    -300
+   ],
+   [
+    12000,
+    8400,
+    -300
+   ],
+   [
+    20000,
+    8400,
+    -300
+   ],
+   [
+    -8000,
+    16400,
+    -300
+   ],
+   [
+    0,
+    16400,
+    -300
+   ],
+   [
+    12000,
+    16400,
+    -300
+   ],
+   [
+    20000,
+    16400,
+    -300
+   ]
+  ],
+  "note": "Flat grade at -300 mm"
+ },
+ "view3d": {
+  "name": "Bungalow 3D",
+  "from": [
+   1,
+   -1,
+   0.7
+  ]
+ },
+ "parameters": [
+  {
+   "name": "OB_MajorOccupancy",
+   "on": "Rooms",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_RoomUse",
+   "on": "Rooms",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SleepingRoom",
+   "on": "Rooms",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ClearOpeningArea",
+   "on": "Windows",
+   "type": "Area",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ClearOpeningMinDimension",
+   "on": "Windows",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Interconnected",
+   "on": "FireAlarmDevices",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_DwellingUnits",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_StoreysAboveGrade",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_BuildingArea",
+   "on": "ProjectInformation",
+   "type": "Area",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SecondarySuite",
+   "on": "ProjectInformation",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ProvinceTerritory",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Municipality",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_ApplicableCode",
+   "on": "ProjectInformation",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Hardwired",
+   "on": "FireAlarmDevices",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "none",
+   "defect": "not-shared",
+   "why": "Lives in Smoke Alarm.rfa as an ordinary family parameter, so it has no GUID and cannot be scheduled or tagged. OpenBEP has no hardwired parameter yet."
+  }
+ ],
+ "rooms": [
+  {
+   "name": "Living",
+   "level": "Level 1",
+   "x_mm": 2800.0,
+   "y_mm": 2200.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Living",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     0,
+     0,
+     5600,
+     4400
+    ]
+   ],
+   "area_m2_centreline": 24.6
+  },
+  {
+   "name": "Kitchen",
+   "level": "Level 1",
+   "x_mm": 1400.0,
+   "y_mm": 6400.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     0,
+     4400,
+     2800,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 11.2,
+   "defect": "Seeded value mistake: OB_RoomUse left empty."
+  },
+  {
+   "name": "Dining",
+   "level": "Level 1",
+   "x_mm": 4200.0,
+   "y_mm": 6400.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Dining Room",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     2800,
+     4400,
+     5600,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 11.2,
+   "defect": "Seeded value mistake: OB_RoomUse \"Dining Room\" is not an allowed value."
+  },
+  {
+   "name": "Hall",
+   "level": "Level 1",
+   "x_mm": 7900.0,
+   "y_mm": 4250.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Hallway",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     5600,
+     3700,
+     10200,
+     4800
+    ]
+   ],
+   "area_m2_centreline": 5.1
+  },
+  {
+   "name": "Bedroom 2",
+   "level": "Level 1",
+   "x_mm": 7100.0,
+   "y_mm": 1850.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1
+   },
+   "outline_rects_mm": [
+    [
+     5600,
+     0,
+     8600,
+     3700
+    ]
+   ],
+   "area_m2_centreline": 11.1,
+   "defect": "Seeded code problem: no smoke alarm in this bedroom (9.10.19.3)."
+  },
+  {
+   "name": "Bedroom 3",
+   "level": "Level 1",
+   "x_mm": 10300.0,
+   "y_mm": 1850.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1
+   },
+   "outline_rects_mm": [
+    [
+     8600,
+     0,
+     12000,
+     3700
+    ]
+   ],
+   "area_m2_centreline": 12.6
+  },
+  {
+   "name": "Bedroom 1",
+   "level": "Level 1",
+   "x_mm": 10500.0,
+   "y_mm": 6600.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bedroom",
+    "OB_SleepingRoom": 1
+   },
+   "outline_rects_mm": [
+    [
+     9000,
+     4800,
+     12000,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 10.8
+  },
+  {
+   "name": "Walk-in closet",
+   "level": "Level 1",
+   "x_mm": 7850.0,
+   "y_mm": 7500.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Closet",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     6700,
+     6600,
+     9000,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 4.1
+  },
+  {
+   "name": "Bathroom",
+   "level": "Level 1",
+   "x_mm": 7850.0,
+   "y_mm": 5700.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Bathroom",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     6700,
+     4800,
+     9000,
+     6600
+    ]
+   ],
+   "area_m2_centreline": 4.1
+  },
+  {
+   "name": "Linen",
+   "level": "Level 1",
+   "x_mm": 11100.0,
+   "y_mm": 4250.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Closet",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     10200,
+     3700,
+     12000,
+     4800
+    ]
+   ],
+   "area_m2_centreline": 2.0
+  },
+  {
+   "name": "Stair",
+   "level": "Level 1",
+   "x_mm": 6150.0,
+   "y_mm": 6600.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Stair",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     5600,
+     4800,
+     6700,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 4.0
+  },
+  {
+   "name": "Basement",
+   "level": "Basement",
+   "x_mm": 6000,
+   "y_mm": 2400,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Storage",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     0,
+     0,
+     12000,
+     4800
+    ],
+    [
+     6700,
+     4800,
+     12000,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 76.7
+  },
+  {
+   "name": "Mechanical",
+   "level": "Basement",
+   "x_mm": 1400.0,
+   "y_mm": 6600.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Mechanical",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     0,
+     4800,
+     2800,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 10.1
+  },
+  {
+   "name": "Laundry",
+   "level": "Basement",
+   "x_mm": 4200.0,
+   "y_mm": 6600.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Laundry",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     2800,
+     4800,
+     5600,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 10.1
+  },
+  {
+   "name": "Basement stair",
+   "level": "Basement",
+   "x_mm": 6150.0,
+   "y_mm": 6600.0,
+   "values": {
+    "OB_MajorOccupancy": "C",
+    "OB_RoomUse": "Stair",
+    "OB_SleepingRoom": 0
+   },
+   "outline_rects_mm": [
+    [
+     5600,
+     4800,
+     6700,
+     8400
+    ]
+   ],
+   "area_m2_centreline": 4.0
+  }
+ ],
+ "windows": [
+  {
+   "name": "W1-01",
+   "in_room": "Living",
+   "wall": "1-09",
+   "x_mm": 2200,
+   "type": "M_Fixed : 2400 x 1500",
+   "sill_mm": 600,
+   "values": {}
+  },
+  {
+   "name": "W1-02",
+   "in_room": "Living",
+   "wall": "1-01",
+   "y_mm": 2200,
+   "type": "M_Fixed : 1200 x 1500",
+   "sill_mm": 600,
+   "values": {}
+  },
+  {
+   "name": "W1-03",
+   "in_room": "Kitchen",
+   "wall": "1-01",
+   "y_mm": 6400,
+   "type": "M_Fixed : 1200 x 1000",
+   "sill_mm": 1050,
+   "values": {}
+  },
+  {
+   "name": "W1-04",
+   "in_room": "Kitchen",
+   "wall": "1-14",
+   "x_mm": 1400,
+   "type": "M_Fixed : 0900 x 1000",
+   "sill_mm": 1050,
+   "values": {}
+  },
+  {
+   "name": "W1-05",
+   "in_room": "Bedroom 2",
+   "wall": "1-09",
+   "x_mm": 7100,
+   "type": "M_Fixed : 0406 x 1830",
+   "sill_mm": 900,
+   "values": {
+    "OB_ClearOpeningArea": 0.4,
+    "OB_ClearOpeningMinDimension": 300
+   },
+   "defect": "Seeded code problem: casement 406 mm wide, clear opening 0.40 m2 but narrowest side 300 mm, under 380 mm (9.9.10.1)."
+  },
+  {
+   "name": "W1-06",
+   "in_room": "Bedroom 3",
+   "wall": "1-09",
+   "x_mm": 10300,
+   "type": "M_Fixed : 0915 x 1220",
+   "sill_mm": 900,
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "name": "W1-07",
+   "in_room": "Bedroom 1",
+   "wall": "1-14",
+   "x_mm": 10500,
+   "type": "M_Fixed : 0915 x 1220",
+   "sill_mm": 900,
+   "values": {
+    "OB_ClearOpeningArea": 0.45,
+    "OB_ClearOpeningMinDimension": 450
+   }
+  },
+  {
+   "name": "W1-08",
+   "in_room": "Bedroom 1",
+   "wall": "1-08",
+   "y_mm": 6600,
+   "type": "M_Fixed : 1200 x 1200",
+   "sill_mm": 900,
+   "values": {
+    "OB_ClearOpeningArea": 0.5,
+    "OB_ClearOpeningMinDimension": 500
+   }
+  },
+  {
+   "name": "WB-09",
+   "in_room": "Basement",
+   "wall": "B-05",
+   "x_mm": 2000,
+   "type": "M_Fixed : 0900 x 0450",
+   "sill_mm": 1900,
+   "values": {}
+  },
+  {
+   "name": "WB-10",
+   "in_room": "Basement",
+   "wall": "B-05",
+   "x_mm": 9000,
+   "type": "M_Fixed : 0900 x 0450",
+   "sill_mm": 1900,
+   "values": {}
+  },
+  {
+   "name": "WB-11",
+   "in_room": "Basement",
+   "wall": "B-04",
+   "y_mm": 2400,
+   "type": "M_Fixed : 0900 x 0450",
+   "sill_mm": 1900,
+   "values": {}
+  },
+  {
+   "name": "WB-12",
+   "in_room": "Basement",
+   "wall": "B-07",
+   "x_mm": 10500,
+   "type": "M_Fixed : 0900 x 0450",
+   "sill_mm": 1900,
+   "values": {}
+  }
+ ],
+ "doors": [
+  {
+   "name": "Front-door",
+   "wall": "1-09",
+   "x_mm": 4200,
+   "type": "M_Single-Flush : 0915 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Patio-door",
+   "wall": "1-14",
+   "x_mm": 4200,
+   "type": "M_Single-Flush : 1800 x 2032",
+   "values": {},
+   "note": "Patio door; a wide single-flush door is fine for the checks"
+  },
+  {
+   "name": "Bedroom-2-door",
+   "wall": "1-10",
+   "x_mm": 6300,
+   "type": "M_Single-Flush : 0762 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Bedroom-3-door",
+   "wall": "1-10",
+   "x_mm": 9400,
+   "type": "M_Single-Flush : 0762 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Bedroom-1-door",
+   "wall": "1-12",
+   "x_mm": 9600,
+   "type": "M_Single-Flush : 0762 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Bathroom-door",
+   "wall": "1-12",
+   "x_mm": 7600,
+   "type": "M_Single-Flush : 0762 x 2032",
+   "values": {}
+  },
+  {
+   "name": "WIC-door",
+   "wall": "1-06",
+   "y_mm": 7500,
+   "type": "M_Single-Flush : 0610 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Linen-door",
+   "wall": "1-07",
+   "y_mm": 4250,
+   "type": "M_Single-Flush : 0610 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Mechanical-door",
+   "wall": "B-06",
+   "x_mm": 1400,
+   "type": "M_Single-Flush : 0813 x 2032",
+   "values": {}
+  },
+  {
+   "name": "Laundry-door",
+   "wall": "B-06",
+   "x_mm": 4200,
+   "type": "M_Single-Flush : 0762 x 2032",
+   "values": {}
+  }
+ ],
+ "alarms": [
+  {
+   "name": "SA-1",
+   "room": "Bedroom 1",
+   "level": "Level 1",
+   "height_mm": 2400,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-2",
+   "room": "Hall",
+   "level": "Level 1",
+   "height_mm": 2400,
+   "values": {
+    "OB_Interconnected": 0
+   },
+   "defect": "Seeded: not interconnected (9.10.19.5)."
+  },
+  {
+   "name": "SA-3",
+   "room": "Bedroom 3",
+   "level": "Level 1",
+   "height_mm": 2400,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  },
+  {
+   "name": "SA-B",
+   "room": "Basement",
+   "level": "Basement",
+   "height_mm": 2300,
+   "values": {
+    "OB_Interconnected": 1
+   }
+  }
+ ],
+ "stairs": [
+  {
+   "name": "ST-1",
+   "base_level": "Basement",
+   "top_level": "Level 1",
+   "start": [
+    6150,
+    8370
+   ],
+   "direction": "-y",
+   "width_mm": 900,
+   "risers": 15,
+   "tread_mm": 255,
+   "values": {},
+   "railings": [
+    {
+     "kind": "Handrail",
+     "height_mm": 900,
+     "values": {}
+    }
+   ],
+   "note": "Bottom at the north end, rises south to the hall. 15 risers of 180 mm, 255 mm treads. Meets 9.8."
+  }
+ ],
+ "railings": [],
+ "project": {
+  "name": "Test bungalow v2",
+  "number": "TB-02",
+  "values": {
+   "OB_DwellingUnits": 1,
+   "OB_StoreysAboveGrade": 1,
+   "OB_BuildingArea": 105,
+   "OB_SecondarySuite": 0,
+   "OB_ProvinceTerritory": "Quebec",
+   "OB_Municipality": "Montréal",
+   "OB_ApplicableCode": "NBC 2020"
+  },
+  "defect": "Seeded value mistake: OB_ProvinceTerritory \"Quebec\" should be the code \"QC\"."
+ },
+ "seeded_defects": [
+  {
+   "id": "BG-1",
+   "kind": "code",
+   "where": "Bedroom 2 window",
+   "what": "Window 406 mm wide: area 0.40 m2 is enough but the narrowest side is 300 mm, under 380 mm",
+   "rule": "bedroom-escape-size (9.9.10.1)"
+  },
+  {
+   "id": "BG-2",
+   "kind": "code",
+   "where": "Bedroom 2",
+   "what": "No smoke alarm in Bedroom 2",
+   "rule": "smoke-alarms-bedrooms (9.10.19.3)"
+  },
+  {
+   "id": "BG-3",
+   "kind": "code",
+   "where": "SA-2 in Hall",
+   "what": "Smoke alarm not interconnected",
+   "rule": "9.10.19.5"
+  },
+  {
+   "id": "BG-4",
+   "kind": "value",
+   "where": "Project Information",
+   "what": "OB_ProvinceTerritory written \"Quebec\" instead of \"QC\""
+  },
+  {
+   "id": "BG-5",
+   "kind": "value",
+   "where": "Dining",
+   "what": "OB_RoomUse \"Dining Room\" is not an allowed value"
+  },
+  {
+   "id": "BG-6",
+   "kind": "value",
+   "where": "Kitchen",
+   "what": "OB_RoomUse empty"
+  },
+  {
+   "id": "BG-7",
+   "kind": "setup",
+   "where": "Smoke Alarm.rfa",
+   "what": "OB_Hardwired is a family parameter, not shared"
+  }
+ ],
+ "expected": {
+  "note": "Same answer key as bungalow.json, plus Bedroom 3 and Bedroom 1 (back) which pass.",
+  "quality": [
+   {
+    "param": "OB_ProvinceTerritory",
+    "kind": "not-allowed",
+    "value": "Quebec"
+   },
+   {
+    "param": "OB_RoomUse",
+    "kind": "not-allowed",
+    "value": "Dining Room"
+   },
+   {
+    "param": "OB_RoomUse",
+    "kind": "empty",
+    "room": "Kitchen",
+    "routes": [
+     "native"
+    ]
+   }
+  ],
+  "code": [
+   {
+    "check": "bedroom window opening",
+    "result": "pass",
+    "where": "Bedroom 1",
+    "rule": "bedroom-escape-size",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "bedroom window opening",
+    "result": "pass",
+    "where": "Bedroom 3",
+    "rule": "bedroom-escape-size",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "bedroom window opening",
+    "result": "fail",
+    "where": "Bedroom 2",
+    "why": "OB_ClearOpeningMinDimension 300 mm is under 380 mm",
+    "rule": "bedroom-escape-size",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "smoke alarms",
+    "result": "fail",
+    "why": "Bedroom 2 has no smoke alarm, and SA-2 is not interconnected",
+    "rule": "smoke-alarms-bedrooms",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "stair rise and run",
+    "result": "pass",
+    "why": "180 mm risers, 255 mm treads",
+    "rule": "rise-private",
+    "routes": [
+     "ifc"
+    ]
+   }
+  ]
+ }
 }
