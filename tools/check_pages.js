@@ -51,6 +51,10 @@ for (const f of pages) if (!f.startsWith('docs/') && !OFF_MENU.has(f) && !menu.s
 { const g = global, keep = [g.window, g.document]; g.window = {}; g.document = { addEventListener() {}, querySelectorAll() { return []; } };
   require(path.join(root, 'assets/art.js')); const has = g.window.BCArt.has; [g.window, g.document] = keep;
   for (const x of [...JSON.parse(read('data/issues.json')).issues, ...JSON.parse(read('data/fixes.json')).fixes]) if (!has(x.id)) bad.push(`assets/art.js: no drawing for ${x.id} (${x.title})`); }
+// a failed merge must never be published: no conflict markers in any page, script, style or data file
+for (const dir of ['', 'docs', 'tools', 'assets', 'data']) for (const f of fs.readdirSync(path.join(root, dir)).filter(f => /\.(html|js|css|json|svg|py|md)$/.test(f))) {
+  const rel = dir ? dir + '/' + f : f; if (rel === 'tools/check_pages.js') continue;
+  if (/^(<{7} |>{7} |={7}$)/m.test(read(rel))) bad.push(`${rel}: holds merge conflict markers (<<<<<<< or >>>>>>>). Resolve the merge before publishing`); }
 // no filler that describes the page instead of giving facts (Sam, Dec 15)
 const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing|rules? (have|has|carry) (their|its) own|ha(ve|s) (their own |a )?(drawing|table|tables|drawings)\b)/i;
 for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f => f.endsWith('.js')).map(f => 'assets/' + f), ...fs.readdirSync(path.join(root, 'data')).filter(f => /^(fixes|issues|access-tree|codes-directory|standards)\.json$/.test(f)).map(f => 'data/' + f)]) {
