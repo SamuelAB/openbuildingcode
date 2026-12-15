@@ -1,10 +1,8 @@
 """Turn a raw diff (from diffcodes.py) into the trimmed JSON the site reads.
-Snippets are cut short on purpose: the site cites article numbers and links to the
-official text; it does not republish the code (Crown copyright)."""
+No code wording is kept: the site cites article numbers, counts the words that
+differ and links to the official texts. It does not republish the codes (copyright)."""
 import json, sys
 from collections import defaultdict
-
-SNIP = 160
 
 def klass(c):
     w = c['changed_words']
@@ -20,8 +18,7 @@ def main(raw, out, code, name, base_label, other_label, base_url, other_url):
         k = klass(c); p = f"{c['div']}-{c['art'].split('.')[0]}"
         parts[p]['changed'] += 1; parts[p]['substantive'] += k == 'substantive'
         changed.append({'div': c['div'], 'art': c['art'], 'title': c['title'], 'class': k,
-                        'changed_words': c['changed_words'], 'similarity': c['similarity'],
-                        'ops': [{'op': o['op'], 'from': o['from'][:SNIP], 'to': o['to'][:SNIP]} for o in c['ops'][:6]]})
+                        'changed_words': c['changed_words'], 'similarity': c['similarity']})
     for a in r['added']: parts[f"{a['div']}-{a['art'].split('.')[0]}"]['added'] += 1
     for a in r['removed']: parts[f"{a['div']}-{a['art'].split('.')[0]}"]['removed'] += 1
     doc = {'code': code, 'name': name, 'base': base_label, 'other': other_label,

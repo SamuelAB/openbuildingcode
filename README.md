@@ -9,6 +9,8 @@ An open audit of Canada's building code system, treated like software: contradic
 - **Roadmap (structured code corpus, Revit/IFC checker, AI analyzer):** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
+Licence: code MIT, our writing and data CC BY 4.0; outside sources keep their own licences. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+
 Run locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 Not legal advice. Always confirm the code in force with the authority having jurisdiction.
