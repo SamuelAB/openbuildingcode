@@ -1,0 +1,870 @@
+{
+ "about": "Escape result of every fire in index.json, from assets/smoke-escape.js. Rebuild with tools/smoke/summarise.js.",
+ "assumptions": {
+  "head_m": 2,
+  "walk_ms": 1.2,
+  "stair_ms": 0.75,
+  "crawl_factor": 0.25,
+  "clear_view_m": 10,
+  "wait_s": {
+   "night": {
+    "fire_room": 60,
+    "elsewhere": 300
+   },
+   "day": {
+    "fire_room": 30,
+    "elsewhere": 60
+   }
+  },
+  "alarm_soot_mgm3": 26,
+  "alarm_layer_m": 0.15,
+  "alarm_floor_s": 30,
+  "dose_limit": 0.3,
+  "dose_overcome": 1,
+  "extinction_m2kg": 8700,
+  "co_ppm_min": 35000,
+  "rise_floor_m": 0.3
+ },
+ "runs": {
+  "R1045-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 411.42,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.08,
+    "worst_view": 0.15,
+    "result": "out"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 98.85,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 11.29,
+    "result": "out"
+   }
+  },
+  "R1045-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 410.39,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.08,
+    "worst_view": 0.13,
+    "result": "out"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 98.85,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 11.31,
+    "result": "out"
+   }
+  },
+  "R1087-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 61.15,
+    "worst_view": 0.08,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 111.24,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.19,
+    "result": "out"
+   }
+  },
+  "R1087-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 1.84,
+    "worst_view": 0.08,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 111.24,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.19,
+    "result": "out"
+   }
+  },
+  "R1128-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 421.42,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.18,
+    "worst_view": 0.13,
+    "result": "out"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 115.1,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.9,
+    "result": "out"
+   }
+  },
+  "R1128-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 421.42,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.2,
+    "worst_view": 0.12,
+    "result": "out"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 115.07,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.91,
+    "result": "out"
+   }
+  },
+  "R1169-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 421.42,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.25,
+    "worst_view": 0.11,
+    "result": "out"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 115.68,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.82,
+    "result": "out"
+   }
+  },
+  "R1169-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 421.42,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.26,
+    "worst_view": 0.1,
+    "result": "out"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 40,
+    "out": 5,
+    "last_out": 115.66,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.82,
+    "result": "out"
+   }
+  },
+  "R1210-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 1.79,
+    "worst_view": 0.17,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 120.21,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.78,
+    "result": "out"
+   }
+  },
+  "R1210-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 2.03,
+    "worst_view": 0.15,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 120.21,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.79,
+    "result": "out"
+   }
+  },
+  "R1252-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 5.02,
+    "worst_view": 0.09,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 125.38,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.68,
+    "result": "out"
+   }
+  },
+  "R1252-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 6.18,
+    "worst_view": 0.08,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 125.38,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.68,
+    "result": "out"
+   }
+  },
+  "R1293-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 5.09,
+    "worst_view": 0.09,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 125.38,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.63,
+    "result": "out"
+   }
+  },
+  "R1293-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 4.38,
+    "worst_view": 0.09,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 125.38,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.63,
+    "result": "out"
+   }
+  },
+  "R1334-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 50,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 8.12,
+    "worst_view": 0.22,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 50,
+    "out": 5,
+    "last_out": 145.38,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.61,
+    "result": "out"
+   }
+  },
+  "R1334-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 50,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 9.03,
+    "worst_view": 0.2,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 50,
+    "out": 5,
+    "last_out": 145.38,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0.01,
+    "worst_view": 0.61,
+    "result": "out"
+   }
+  },
+  "R1375-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 35,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 2.15,
+    "worst_view": 0.11,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 35,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 3403.33,
+    "worst_view": 0.16,
+    "result": "harm"
+   }
+  },
+  "R1375-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 35,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 2.6,
+    "worst_view": 0.08,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 35,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 3029.53,
+    "worst_view": 0.16,
+    "result": "harm"
+   }
+  },
+  "R1416-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 2,
+    "last_out": null,
+    "not_out": 3,
+    "overcome": 3,
+    "over_limit": 5,
+    "worst_dose": 105.56,
+    "worst_view": 0.12,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 101.04,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 4.98,
+    "result": "out"
+   }
+  },
+  "R1416-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 390.63,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 2,
+    "worst_dose": 0.5,
+    "worst_view": 0.23,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 98.85,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 30,
+    "result": "out"
+   }
+  },
+  "R1458-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 1,
+    "last_out": null,
+    "not_out": 4,
+    "overcome": 4,
+    "over_limit": 5,
+    "worst_dose": 106.99,
+    "worst_view": 0.12,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 101.12,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 4.91,
+    "result": "out"
+   }
+  },
+  "R1458-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 390.77,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 1,
+    "worst_dose": 0.49,
+    "worst_view": 0.23,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 98.85,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 30,
+    "result": "out"
+   }
+  },
+  "R1499-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 15.97,
+    "worst_view": 0.07,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 108.96,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.47,
+    "result": "out"
+   }
+  },
+  "R1499-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 136.68,
+    "worst_view": 0.1,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 116.55,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 1.54,
+    "result": "out"
+   }
+  },
+  "R1540-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 1,
+    "last_out": null,
+    "not_out": 4,
+    "overcome": 4,
+    "over_limit": 4,
+    "worst_dose": 112.96,
+    "worst_view": 0.12,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 101.36,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 4.72,
+    "result": "out"
+   }
+  },
+  "R1540-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 391.09,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 1,
+    "worst_dose": 0.38,
+    "worst_view": 0.25,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 98.85,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 30,
+    "result": "out"
+   }
+  },
+  "R1581-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 183.34,
+    "worst_view": 0.1,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 102.7,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 3.74,
+    "result": "out"
+   }
+  },
+  "R1581-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 0,
+    "last_out": null,
+    "not_out": 5,
+    "overcome": 5,
+    "over_limit": 5,
+    "worst_dose": 177.93,
+    "worst_view": 0.1,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 109.17,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 2.19,
+    "result": "out"
+   }
+  },
+  "R1622-open": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 1,
+    "last_out": null,
+    "not_out": 4,
+    "overcome": 4,
+    "over_limit": 5,
+    "worst_dose": 83.34,
+    "worst_view": 0.16,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 101.87,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 4.35,
+    "result": "out"
+   }
+  },
+  "R1622-shut": {
+   "night": {
+    "when": "night",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 379.15,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 1,
+    "worst_dose": 0.57,
+    "worst_view": 0.22,
+    "result": "harm"
+   },
+   "day": {
+    "when": "day",
+    "people": 5,
+    "first_alarm": 30,
+    "out": 5,
+    "last_out": 98.85,
+    "not_out": 0,
+    "overcome": 0,
+    "over_limit": 0,
+    "worst_dose": 0,
+    "worst_view": 30,
+    "result": "out"
+   }
+  }
+ }
+}

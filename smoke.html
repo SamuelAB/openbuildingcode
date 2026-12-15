@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke and escape from a 3D model | Building Code Bug Tracker</title>
+<meta name="description" content="A fire in every room of a house, simulated from its 3D model: smoke spreading on plan, in section and in 3D, each person walking out, and the result weighed by where home fires start in Canada.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="Smoke and escape from a 3D model">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=5a1d441c">
+<link rel="stylesheet" href="assets/smoke.css?v=6bebb6ec">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-read"/></svg>Read the code<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-code"/></svg>Clear Code</a>
+        <a href="codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-treemap"/></svg>Code map</a>
+        <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-find"/></svg>Find your code</a>
+        <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-diff"/></svg>Compare codes</a>
+        <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-tree"/></svg>Code tree</a>
+      </div></details>
+      <details class="mg cur" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-check"/></svg>Check a design<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="project.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-zone"/></svg>Start a project</a>
+        <a href="check.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-permit"/></svg>Check a house</a>
+        <a href="models.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-cube"/></svg>3D models</a>
+        <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-check"/></svg>Rules for your project</a>
+        <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Prove it</a>
+        <a href="walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-walk"/></svg>Walk-through</a>
+        <a href="fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Fire checks</a>
+        <a href="moisture.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-prove"/></svg>Moisture in walls</a>
+        <a href="smoke.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-smoke"/></svg>Smoke and escape</a>
+        <a href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-escape"/></svg>Escape calculator</a>
+        <a href="openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-param"/></svg>What a model must say</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-local"/></svg>Local rules<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-bylaw"/></svg>Local by-laws</a>
+        <a href="local-rules.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-grid"/></svg>Local rules database</a>
+        <a href="template.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-model"/></svg>Model by-law</a>
+        <a href="docs/ZONING.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-zone"/></svg>Zoning at an address</a>
+        <a href="stories.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-story"/></svg>Stories</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-wrong"/></svg>What's wrong<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-bug"/></svg>Bugs</a>
+        <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-fix"/></svg>What needs to change</a>
+        <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-std"/></svg>Mandatory standards</a>
+        <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-lobby"/></svg>Who lobbies</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-g-about"/></svg>About<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-chev"/></svg></summary><div class="mg-p">
+        <a href="mission.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-mission"/></svg>Where we're going</a>
+        <a href="about.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-about"/></svg>About this site</a>
+        <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-method"/></svg>Method</a>
+        <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-roadmap"/></svg>Roadmap</a>
+        <a href="docs/VALIDATION-SOFTWARE.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-cube"/></svg>Our validation software</a>
+      </div></details>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=ac5c855f#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <h1>Smoke and escape, from the 3D model</h1>
+  <p class="lede">A fire is started in every room of a house, one room at a time. The smoke comes from CFAST, the fire model of the United States National Institute of Standards and Technology, run on the rooms, doors, windows and stairs read from the building model. Each person in the house then walks out through that smoke. Nothing is typed in: the model and its OpenBEP parameters are the input.</p>
+  <div class="box key"><p class="lbl">Not an approval</p><p>These are recorded simulations of one sample house, with stated assumptions. A fire protection engineer must check the model, the assumptions and the results, and only the building official can accept a design that departs from the code's rules.</p></div>
+
+  <div id="smoke-app" data-base="data/smoke/sample-house/" data-starts="data/smoke/fire-starts.json" data-ifc="data/examples/sample-house-openbep.ifc" data-lib="assets/vendor/ifc-view.js" data-wasm="assets/vendor/"><p class="note">Loading the simulations…</p></div>
+
+  <h2>Every fire in this house</h2>
+  <div id="smoke-matrix"></div>
+
+  <h2>What came from the model</h2>
+  <p>The house is the <a href="check.html?model=openbep-ifc">OpenBEP sample house</a>, the same file the house checker reads. A reader pulls out what a fire simulation needs.</p>
+  <div id="smoke-inputs"></div>
+  <p>Five parameters used above are not in OpenBEP's list yet: <code>OB_RoomUse</code>, <code>OB_SleepingRoom</code>, <code>OB_ClearOpeningWidth</code>, <code>OB_NormallyOpen</code> on doors, and whether alarms are wired together. Until they are, the reader guesses room use from the room's name and says so.</p>
+
+  <h2>What was assumed</h2>
+  <div class="table-wrap"><table><thead><tr><th>Assumption</th><th>Value</th><th>Where it comes from</th></tr></thead><tbody>
+    <tr><td>How the fire grows</td><td>"Fast": heat output = 0.0469 × (seconds)² kilowatts, so 1 000 kW after about 2½ minutes, up to 2 500 kW or what the air in the room can feed</td><td>New Zealand Verification Method C/VM2, design fire for homes</td></tr>
+    <tr><td>What the fire gives off</td><td>70 g of soot and 40 g of carbon monoxide per kilogram burned; 20 MJ of heat per kilogram</td><td>C/VM2</td></tr>
+    <tr><td>The same fire in every room</td><td>A storage room burns like a living room</td><td>Our simplification. OpenBEP has no parameter for how much there is to burn in a room.</td></tr>
+    <tr><td>Rooms</td><td>Each room is a box with a hot smoky layer above a cooler clear layer</td><td>How CFAST works (a "two-zone" model)</td></tr>
+    <tr><td>When the fire runs short of air</td><td>It keeps burning until the oxygen around it falls to 10%. A few fires are simulated down to 5% or lower, because CFAST cannot get through them otherwise; the page says so on those fires.</td><td>Our choice. CFAST's default is 15%; a lower figure means more burning and more smoke.</td></tr>
+    <tr><td>Stairs</td><td>The air in a stairway is treated as fully mixed from bottom to top</td><td>How CFAST handles shafts. It carries smoke to the storey below a fire sooner than a real stair would.</td></tr>
+    <tr><td>Windows</td><td>Shut, with a 5 mm crack, until the glass reaches 300 °C; then open</td><td>Our choice for ordinary glass</td></tr>
+    <tr><td>Shut doors</td><td>Leak through a 12 mm gap underneath; they stay shut for the whole fire, even after people pass</td><td>Our choice</td></tr>
+    <tr><td>Smoke alarm sounds</td><td>When the smoke under the ceiling is 150 mm deep and holds 26 mg of soot per cubic metre, and never sooner than 30 seconds</td><td>Our choice, slower than CFAST's own alarm</td></tr>
+    <tr><td>Wait before moving</td><td>Asleep: 60 s in the room on fire, 300 s elsewhere. Awake: 30 s and 60 s</td><td>C/VM2, people who know the building</td></tr>
+    <tr><td>Walking speed</td><td>1.2 m/s on the flat (C/VM2), 0.75 m/s on stairs (our choice); slower once you can see less than 10 m, down to a quarter speed</td><td>C/VM2 and our choice</td></tr>
+    <tr><td>Smoke "on you"</td><td>When the underside of the smoke layer is below 2.0 m</td><td>C/VM2</td></tr>
+    <tr><td>Dose of gas and heat</td><td>Carbon monoxide: 35 000 parts per million × minutes makes a dose of 1. Heat: from air temperature and from the hot layer overhead. Limit 0.3</td><td>ISO 13571, simplified: carbon dioxide, low oxygen and other gases are left out</td></tr>
+    <tr><td>People</td><td>Everyone can walk; nobody goes back, hides, or climbs out a window; awake people are in the kitchen and living room</td><td>Our simplification</td></tr>
+  </tbody></table></div>
+
+  <h2>Is the method right?</h2>
+  <div id="smoke-valid" data-src="data/smoke/validation.json"></div>
+
+  <h2>How the simulation is made</h2>
+  <ol>
+    <li><code>tools/smoke/ifc2plan.py</code> reads the IFC model and writes the rooms, doors, windows, stairs, alarms and people.</li>
+    <li><code>tools/smoke/run_cfast.py</code> writes one CFAST input per fire, runs CFAST, and keeps the smoke height, temperature, soot and carbon monoxide of every room every 5 seconds.</li>
+    <li><code>assets/smoke-escape.js</code> walks each person out through those rooms, in your browser, and adds up the dose.</li>
+  </ol>
+  <p>The runs on this page were made ahead of time, because CFAST takes one to three minutes per fire and does not run in a browser. The same three steps work on any IFC model with rooms; a service that runs them on an uploaded model is the next step, with VIM files after that.</p>
+  <p><a class="btn" href="escape.html">Typed calculator, for comparing designs quickly</a> <a class="btn" href="prove.html">Back to Prove it</a></p>
+</main>
+<footer class="wrap">
+  <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
+</footer>
+<script src="assets/smoke-escape.js?v=fb45697c"></script>
+<script src="assets/smoke3d.js?v=a2119950"></script>
+<script src="assets/smoke-ui.js?v=c8cbcacf"></script>
+<script src="assets/menu.js?v=a99ada46"></script>
+</body>
+</html>

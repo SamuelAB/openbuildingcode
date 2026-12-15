@@ -24,6 +24,7 @@ MENU = [
         ('walk.html', 'i-walk', 'Walk-through'),
         ('fire.html', 'i-prove', 'Fire checks'),
         ('moisture.html', 'i-prove', 'Moisture in walls'),
+        ('smoke.html', 'i-smoke', 'Smoke and escape'),
         ('escape.html', 'i-escape', 'Escape calculator'),
         ('openbep.html', 'i-param', 'What a model must say'),
     ]),
