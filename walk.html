@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=0b8b32b7">
+<link rel="stylesheet" href="assets/style.css?v=ab61fc3f">
 </head>
 <body>
 <header class="top">
@@ -38,48 +38,40 @@
 </header>
 <main class="wrap doc">
   <h1>Walk-through: wheelchair access and falls</h1>
-  <p class="lede">A simulated wheelchair user and simulated walkers start on the street and move through every room of a floor plan. The wheelchair user shows where a person in a wheelchair cannot get in, how much farther they travel than everyone else, where they cannot turn around and what they cannot reach. The walkers travel between every pair of rooms and show where people could trip, slip or fall on the routes they actually use.</p>
+  <p class="lede">Open a building model (IFC or VIM). A simulated wheelchair user and simulated walkers start outside and move through every room of the real 3D model: floors, walls, doors, stairs and railings as drawn. It shows where a wheelchair cannot go and why, how much farther it must travel, and where people could trip, fall or hit their head, on a plan of each floor and in 3D.</p>
   <div data-art="walk"></div>
-  <div class="box key"><p class="lbl">This is not an approval</p><p>It checks one floor of a plan against physical limits and the code's numbers. A professional must check the plan and the results, and only the building official can accept a design that departs from the code's rules.</p></div>
+  <div class="box key"><p class="lbl">This is not an approval</p><p>It reads the model as drawn. A professional must check the model and the results, and only the building official can accept a design that departs from the code's rules.</p></div>
 
-  <div class="walk-controls">
-    <label>Plan<select id="walk-sample"><option value="data/examples/walk-clinic.json">Small clinic, with deliberate problems</option></select></label>
-    <label>Or open your own plan (the format is described below)<input id="walk-file" type="file" accept=".json,application/json"></label>
-  </div>
-  <div id="walk-out"></div>
+  <h2>Pick a building</h2>
+  <div class="walk-gallery" id="walk-gallery"></div>
+  <label class="walk-own">Or open your own model (IFC or VIM; it stays on your computer)<input id="walk-file" type="file" accept=".ifc,.vim"></label>
+  <p class="walk-status" id="walk-status" role="status"></p>
+  <div id="walk-out" hidden></div>
 
   <h2>How the simulation works</h2>
-  <p>The plan is laid out on a grid of 50 mm squares. Each square knows its floor height, whether it is wall, and which door it belongs to. Each simulated person finds the shortest route from the street to every square they can reach, the way water spreads through a maze.</p>
-  <div class="table-wrap"><table><thead><tr><th>Check</th><th>What the simulated person can do</th><th>What the code asks for</th><th>Where in the code</th></tr></thead><tbody>
-    <tr><td>Width</td><td>A wheelchair needs a clear width of about 800 mm to roll through (our assumption: a 700 mm chair plus hands on the wheels).</td><td>Paths at least 1 000 mm wide, doors at least 850 mm clear.</td><td>3.8.3.2.(1) and 3.8.3.6. of the National Building Code 2020</td></tr>
-    <tr><td>Changes in floor height</td><td>A wheelchair crosses at most 13 mm without a ramp. A walker climbs one step of up to 200 mm at a time.</td><td>Over 13 mm needs a ramp or sloped floor; thresholds at most 13 mm.</td><td>3.8.3.2.(3)(e) and (f), 3.8.3.6.</td></tr>
-    <tr><td>Ramps</td><td>A wheelchair uses a ramp only if it is no steeper than 1 in 12.</td><td>Ramps no steeper than 1 in 12.</td><td>3.8.3.5.(1)(b)</td></tr>
-    <tr><td>Turning around</td><td>We look for a clear circle 1.7 m across in each room the wheelchair reaches.</td><td>A clear space 1 700 mm across at the end of long narrow paths.</td><td>3.8.3.2.(6)(a)</td></tr>
-    <tr><td>Reach</td><td>A switch or dispenser counts as reachable if the wheelchair gets within 600 mm of it and it is 400 to 1 200 mm above the floor.</td><td>Controls 400 to 1 200 mm high; towel dispensers at most 1 200 mm.</td><td>3.8.3.8.(1)(a) and 3.8.3.16.(1)(h)</td></tr>
-    <tr><td>Trips</td><td>Walkers report a change in floor height between rooms that is not a stair or ramp, and thresholds over 13 mm.</td><td>Level changes over 13 mm need a ramp on accessible routes.</td><td>3.8.3.2.(3)</td></tr>
-    <tr><td>Slips</td><td>Walkers report floors whose finish is not marked slip-resistant.</td><td>Floors on accessible routes must be slip-resistant.</td><td>3.8.3.2.(3)(c)</td></tr>
-    <tr><td>Falls</td><td>We find every open edge with a drop of more than 600 mm that has no guard at least 900 mm high next to it.</td><td>A guard wherever the drop is more than 600 mm.</td><td>9.8.8.1.(1) and 3.3.1.18.</td></tr>
+  <ol>
+    <li>The plan is cut into squares of 5 cm (15 cm for big buildings). In each square, the top of every floor, stair tread, ramp and landing is a place a person could stand.</li>
+    <li>Everything else in the model (walls, furniture, railings, ceilings, the underside of the floor above) is in the way at the heights it fills. A place to stand counts only if nothing is in the way from 25 mm to 1.8 m above it.</li>
+    <li>Walkers move to the next square if the step up or down is 220 mm or less. A wheelchair moves only if the change is 13 mm or less and the slope is no steeper than 1 in 12, never on stairs, and only where there is about 800 mm of clear width.</li>
+    <li>Rooms are the floor areas between doors. Each simulated person finds the shortest route from outside to every room, and walkers also go from every room to every other, so the busiest routes show.</li>
+  </ol>
+  <div class="table-wrap"><table><thead><tr><th>Check</th><th>What counts as a problem</th><th>Where in the code</th></tr></thead><tbody>
+    <tr><td>Wheelchair width</td><td>Less than about 800 mm clear to roll through (our assumption for a manual wheelchair). The code asks for 1 000 mm paths and 850 mm doors.</td><td>3.8.3.2.(1), 3.8.3.6.</td></tr>
+    <tr><td>Steps and thresholds</td><td>A change in floor height over 13 mm on the way, without a ramp.</td><td>3.8.3.2.(3)(e) and (f)</td></tr>
+    <tr><td>Ramps</td><td>Steeper than 1 in 12.</td><td>3.8.3.5.(1)(b)</td></tr>
+    <tr><td>Turning around</td><td>No clear circle 1.7 m across anywhere in a room the wheelchair reaches.</td><td>3.8.3.2.(6)(a)</td></tr>
+    <tr><td>Reach</td><td>A switch or control more than 600 mm from where the wheelchair can get, or outside 400 to 1 200 mm above the floor.</td><td>3.8.3.8.(1)(a)</td></tr>
+    <tr><td>Trips</td><td>A single step or lip in a floor that is not part of a stair.</td><td>3.8.3.2.(3)</td></tr>
+    <tr><td>Falls</td><td>An open edge with a drop of more than 600 mm and no guard at least 900 mm high.</td><td>9.8.8.1.(1), 3.3.1.18.</td></tr>
+    <tr><td>Head bumps</td><td>Less than 1 950 mm of headroom over a place people walk.</td><td>9.8.2.2.</td></tr>
   </tbody></table></div>
-  <p>Each hazard is ranked by how many trips between rooms pass close to it, so a hazard in the main corridor comes before one in a storage room.</p>
 
-  <h2>What the building model must say</h2>
-  <p>The plan file is plain text (JSON) in millimetres: rooms as outlines with a floor height, walls as lines with a thickness, doors with their clear width and threshold height, guards with their height, and switches or dispensers with their mounting height. See <a href="data/examples/walk-clinic.json">the sample clinic</a>. These values come from the building model's OpenBEP parameters where they exist:</p>
+  <h2>What it assumes about the model</h2>
   <ul>
-    <li>Door clear width: <code>Width</code></li>
-    <li>Slip-resistant floor: <code>OB_NonSlipSurface</code></li>
-    <li>Guard height: <code>Railing Height</code></li>
-    <li>Stairs: <code>Actual Riser Height</code> and <code>Actual Tread Depth</code></li>
-    <li>Threshold height at each door: <span class="tag new">new parameter to add</span></li>
-    <li>Mounting height of switches, buttons and dispensers: <span class="tag new">new parameter to add</span></li>
-  </ul>
-  <p>Reading the plan straight from a 3D model file (IFC) uses the same floor-plan grid as the <a href="prove.html#area-smoke">smoke and escape simulation</a>, which is being built alongside this page.</p>
-
-  <h2>What it does not do yet</h2>
-  <ul>
-    <li>One floor at a time; lifts between floors come next.</li>
-    <li>Doors are treated as open. It does not yet check the clear space beside a door for pulling it open.</li>
-    <li>Furniture is not in the plan, so a room can look more open than it will be.</li>
-    <li>Water hazards (pools, ponds) need the water depth in the model; that check comes next.</li>
+    <li>Doors are open. The ground outside is level with the most common outside doorway, because most models leave the ground out.</li>
+    <li>Where a room has no floor in the model, the bottom of the room's own outline is used; where a floor stops at a wall, the doorway gets a floor.</li>
+    <li>OpenBEP parameters are read where the model has them: <code>OB_NonSlipSurface</code> for slippery floors, door <code>Width</code>, <code>Railing Height</code>.</li>
+    <li>Lifts between floors are not followed yet, and furniture counts as an obstacle wherever the model puts it.</li>
   </ul>
   <p><a class="btn" href="prove.html">Back to Prove it</a></p>
 </main>
@@ -87,7 +79,7 @@
   <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
 </footer>
 <script src="assets/art.js?v=6091c982"></script>
-<script src="assets/walk.js?v=30b6d0ac"></script>
-<script src="assets/walk-ui.js?v=f981bcab"></script>
+<script src="assets/walk3d.js?v=3737b0d0"></script>
+<script src="assets/walk-ui.js?v=c019a185"></script>
 </body>
 </html>
