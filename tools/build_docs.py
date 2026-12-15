@@ -18,6 +18,8 @@ TPL = """<!DOCTYPE html>
     <nav class="top-links" aria-label="Site pages">
       <a href="{up}find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-find"/></svg>Find your code</a>
       <a href="{up}tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-tree"/></svg>Code tree</a>
+      <a href="{up}bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bylaw"/></svg>Local by-laws</a>
+      <a href="{up}standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-std"/></svg>Mandatory standards</a>
       <a href="{up}bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-bug"/></svg>Bugs</a>
       <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Compare codes</a>
       <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
