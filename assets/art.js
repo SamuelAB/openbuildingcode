@@ -644,6 +644,17 @@
     R(424, 30, 170, 30, 'f', 6) + T(509, 50, 'Find your code') + R(424, 68, 170, 30, 'f', 6) + T(509, 88, 'Bugs') + R(424, 106, 170, 30, 'f', 6) + T(509, 126, 'What needs to change') +
     T(509, 154, 'pages that exist', 'sm tm')];
 
+  W.zoning = ['Drawing: three lots on a street seen from above. A pin drops on the middle lot; dashed lines show how far the house must stay from the street and the neighbours, and a tag gives the zone and height limit read from the city\'s own map.',
+    R(10, 132, 620, 24, 'ns', 0) + T(320, 148, 'street', 'sm tm') +
+    R(30, 24, 180, 102, 'f', 2) + R(230, 24, 180, 102, 'as', 2) + R(430, 24, 180, 102, 'f', 2) +
+    R(62, 44, 100, 50, 's', 2) + R(470, 40, 96, 56, 's', 2) +
+    P('M248 34V104H392V34', 'm dash') +
+    G('pop', R(262, 44, 116, 52, 's', 2), { d: .6, t: 6 }) +
+    G('pop', L(320, 104, 320, 126, 's') + T(326, 120, 'front 4.5 m', 'sm', 'start') + L(230, 70, 248, 70, 's') + T(239, 64, '1.2 m', 'sm'), { d: 1.2, t: 6 }) +
+    G('bob', P('M320 62s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z', 'bf') + C(320, 43, 4, 'tk'), { t: 2 }) +
+    G('pop', R(452, 100, 140, 26, 'f', 4) + T(522, 117, 'zone RS · 10.5 m high', 'sm'), { d: 1.8, t: 6 }) +
+    T(120, 116, 'type an address', 'sm tm')];
+
   W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
     // section: slabs (heavy), walls, roof, ground line; level markers on the right
     P('M44 146H236M44 110H236M44 74H236M44 40H236', 's') + P('M48 146V40M232 146V40', 's') + P('M36 40L140 12L244 40', 's') +

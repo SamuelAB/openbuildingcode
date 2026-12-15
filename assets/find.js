@@ -85,6 +85,7 @@
       <ul>${a.rulesets.map(r => { const [l, t] = VALID[r.valid_here] || [r.valid_here, 'medium']; return `<li><b>${esc(r.title)}</b> <span class="pill ${t}">${l}</span> <span class="muted">${esc(r.why)}</span></li>`; }).join('')}</ul>
     </article>`;
   }
+  let noZoningLinks = false;
   function showTown(id) {
     const t = townById[id]; if (!t) return false;
     let html = townCard(t);
@@ -92,11 +93,36 @@
     html += card(byCode[t.prov], true);
     $('#result').innerHTML = html + '<div id="for-software"></div>';
     softwareBox(t.id);
+    if (window.BCZoning && !noZoningLinks) BCZoning.links(t.id).then(cfg => {
+      if (!cfg || document.getElementById('zoning-slot') || $('#town').value !== t.name) return;
+      const live = (cfg.layers || []).length;
+      const slot = document.createElement('div'); slot.id = 'zoning-slot';
+      slot.innerHTML = `<article class="box place zn-card"><p class="lbl">Zoning in ${esc(t.name)}</p>
+        <p>${live ? `Type an address above to get the zone, height limit and setbacks at a property, read live from ${esc(t.name)}'s zoning map.` : `${esc(t.name)}'s official zoning sources:`}</p>
+        <ul class="zn-links">${cfg.map ? `<li><a href="${esc(cfg.map.url)}" rel="noopener">${esc(cfg.map.title)}</a> <span class="muted">official map</span></li>` : ''}${cfg.bylaw ? `<li><a href="${esc(cfg.bylaw.url)}" rel="noopener">${esc(cfg.bylaw.title)}</a> <span class="muted">official by-law</span></li>` : ''}</ul></article>`;
+      $('#result').querySelector('#card-town').after(slot);
+    });
     $('#place').value = t.dir || t.prov;
     $('#town').value = t.name;
     return true;
   }
   window.BCFind = { showTown, towns };
+
+  // address -> town -> zoning at that point
+  async function showAddress(hit, push) {
+    const m = window.BCZoning && BCZoning.matchTown(hit, towns);
+    if (!m) { $('#result').innerHTML = '<p class="fine">We could not place that address in a Canadian city or town.</p>'; return; }
+    if (push) history.replaceState(null, '', `#at/${hit.lat},${hit.lon}/${encodeURIComponent(hit.label)}`);
+    noZoningLinks = true; showTown(m.town.id); noZoningLinks = false;
+    $('#addr').value = hit.label;
+    const slot = document.createElement('div'); slot.id = 'zoning-slot';
+    slot.innerHTML = `<article class="box info place zn-card"><p class="lbl">Zoning at ${esc(hit.label)}</p><p class="fine">Asking ${esc(m.town.name)}'s zoning map…</p></article>`;
+    $('#result').prepend(slot);
+    if (push) slot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const z = await BCZoning.lookup(m.town.id, hit.lat, hit.lon);
+    slot.innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km });
+  }
+  if ($('#addr') && window.BCZoning) BCZoning.attach($('#addr'), hit => showAddress(hit, true));
   const dl = $('#towns');
   if (dl) dl.innerHTML = towns.map(t => `<option value="${esc(t.name)}, ${t.prov}"></option>`).join('');
   const townInput = $('#town');
@@ -116,7 +142,7 @@
     if (appliesId) softwareBox(appliesId);
   }
   $('#place').addEventListener('change', e => { history.replaceState(null, '', e.target.value ? '#' + e.target.value : location.pathname); show(e.target.value); });
-  const fromHash = () => { const c = decodeURIComponent(location.hash.slice(1)); if (c.startsWith('town/')) { showTown(c.slice(5)); return; } if (byCode[c]) { $('#place').value = c; if ($('#town')) $('#town').value = ''; show(c); } };
+  const fromHash = () => { const c = decodeURIComponent(location.hash.slice(1)); const at = c.match(/^at\/(-?[\d.]+),(-?[\d.]+)\/(.*)$/); if (at) { showAddress({ lat: +at[1], lon: +at[2], label: at[3] }); return; } if (c.startsWith('town/')) { showTown(c.slice(5)); return; } if (byCode[c]) { $('#place').value = c; if ($('#town')) $('#town').value = ''; show(c); } };
   addEventListener('hashchange', fromHash); fromHash();
   // a place name in the big table changes the answer far above it: bring the answer into view
   $('#all-table').addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(() => $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });

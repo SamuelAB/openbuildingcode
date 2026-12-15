@@ -29,6 +29,34 @@
   $('#place').addEventListener('change', e => { placeId = e.target.value; $('#town').value = ''; run(); });
   $('#town').addEventListener('change', e => { const t = townByLabel[e.target.value.trim().toLowerCase()]; if (t) { placeId = t.id; $('#place').value = t.prov; run(); } });
 
+  // ---------- site address: zoning at the site (assets/zoning.js) ----------
+  let site = null; // { hit, town, z }
+  if (window.BCZoning && $('#addr')) BCZoning.attach($('#addr'), async hit => {
+    const m = BCZoning.matchTown(hit, towns);
+    if (!m) { $('#site').innerHTML = '<p class="fine">We could not place that address in a Canadian city or town.</p>'; return; }
+    placeId = m.town.id; showPlace();
+    $('#site').innerHTML = `<p class="fine">Asking ${esc(m.town.name)}'s zoning map…</p>`;
+    const z = await BCZoning.lookup(m.town.id, hit.lat, hit.lon);
+    site = { hit, m, z };
+    $('#site').innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km });
+    run();
+  });
+  // the zoning facts a model can be compared with today
+  function siteChecks(parsed) {
+    if (!site || site.z.status !== 'found') return '';
+    const f = site.z.facts, home = (parsed.elements || []).find(e => e.kind === 'home') || {}, hf = home.facts || {};
+    const rows = [];
+    if (f.storeys_max) rows.push(hf.storeys != null ? [hf.storeys <= f.storeys_max.value ? 'ok' : 'no', `Storeys: ${hf.storeys} in the model; at most ${f.storeys_max.value} in zone ${esc(f.zone.value)}`] : ['miss', `Storeys: not in the model; at most ${f.storeys_max.value} in zone ${esc(f.zone.value)}`]);
+    if (f.height_max_m) rows.push(['miss', `Height: at most ${f.height_max_m.value} m in zone ${esc(f.zone.value)}. The checker doesn't measure building height yet, so check it on the elevations.`]);
+    const sb = ['front_setback_min_m', 'side_setback_min_m', 'rear_setback_min_m'].filter(k => f[k]);
+    if (sb.length) rows.push(['miss', `Setbacks: ${sb.map(k => `${k.split('_')[0]} ${f[k].value} m`).join(', ')}. The model has no lot lines, so setbacks can't be measured from it.`]);
+    if (f.coverage_max_pct) rows.push(['miss', `Lot coverage: at most ${f.coverage_max_pct.value}%${hf.building_area ? `; the footprint is ${Math.round(hf.building_area)} m², so the lot must be at least ${Math.ceil(hf.building_area / (f.coverage_max_pct.value / 100))} m²` : ''}.`]);
+    if (!rows.length) return '';
+    return `<div class="box info ck-applies"><p class="lbl">Zoning at ${esc(site.hit.label)}</p>
+      <ul class="zn-checks">${rows.map(([s, t]) => `<li class="ck-${s}"><b>${s === 'ok' ? 'Pass' : s === 'no' ? 'Fail' : 'To check'}</b> ${t}</li>`).join('')}</ul>
+      <p class="fine">Zoning is checked against the city's own map and the by-law rules listed above; it is not part of the building code report.</p></div>`;
+  }
+
   async function applies(id) {
     let a = await get(`api/v1/applies/${encodeURIComponent(id)}.json`);
     if (!a && id.includes('-')) a = await get(`api/v1/applies/${encodeURIComponent(id.split('-')[0])}.json`); // a town with no file of its own: its province
@@ -190,6 +218,7 @@
         <button class="linklike" id="dl">Download the report (open format, JSON)</button></p>
       </div>`;
 
+    h += siteChecks(parsed);
     // what applies here
     if (ap) {
       const a = ap.a, rs = ap.rs || {};
