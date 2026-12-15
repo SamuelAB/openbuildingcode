@@ -1,11 +1,12 @@
 // Building code check, as a VIM Flex workflow.
 // 1. Are the OpenBEP parameters the checker reads present in the model, and filled?
-// 2. Where they are, does the design comply with the NBC 2020 Part 9 pilot rules? Same engine and rules as openbuildingcode.ca/check.html.
+// 2. Are they set up the way OpenBEP defines them (shared, right GUID, type) and filled with values OpenBEP accepts?
+// 3. Where they are, does the design comply with the NBC 2020 Part 9 pilot rules? Same engine and rules as openbuildingcode.ca/check.html.
 import * as DS from "vimflex://shell/components/ds/ds.js";
 import * as Widgets from "vimflex://shell/components/widgets.js";
 
 const D = window.OBC_DATA;
-const deps = { OBCVim: window.OBCVim, OBCEngine: window.OBCEngine, OBCPresence: window.OBCPresence, data: D };
+const deps = { OBCVim: window.OBCVim, OBCEngine: window.OBCEngine, OBCPresence: window.OBCPresence, OBCQuality: window.OBCQuality, data: D };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ruleById = Object.fromEntries(D.subset.rules.map(r => [r.id, r]));
 const COLOR = { fail: [220, 60, 60, 255], "missing-info": [235, 170, 40, 255], pass: [70, 180, 100, 255] };
@@ -18,7 +19,7 @@ const layout = Widgets.createLayout(document.body, {
 const panel = DS.createPanel(document.querySelector("#panel"), { title: "Building code check", subtitle: "no model", fill: true });
 const root = document.createElement("div"); root.className = "obc"; panel.body.appendChild(root);
 
-let state = null;   // { viewportId, parsed, report, presence, ms }
+let state = null;   // { viewportId, parsed, report, presence, quality, ms }
 
 async function analyse(vp) {
   const t0 = performance.now();
@@ -57,7 +58,7 @@ async function show(elements) {
 }
 
 function render() {
-  const { report, presence, parsed } = state;
+  const { report, presence, parsed, quality } = state;
   const s = report.summary, dec = report.decision;
   const groupRows = presence.map(g => {
     const need = g.params.filter(p => p.reads);
@@ -78,16 +79,29 @@ function render() {
     return `<div class="row" data-rule="${esc(id)}"><span class="dot s-${w}"></span><span>${esc(rule.title || rule.name || id)}</span><span class="muted">${esc((rule.source || {}).article || "")}</span>
       <span class="sub">${n("fail") ? n("fail") + " fail · " : ""}${n("missing-info") ? n("missing-info") + " missing a fact · " : ""}${n("pass")} pass${missing.length ? " · needs " + esc(missing.join(", ")) : ""}</span></div>`;
   }).join("");
+  const qp = quality ? quality.params.filter(p => p.problems.length) : [];
+  const qrows = qp.map((p, i) => p.problems.map((x, j) => `<div class="row" data-q="${i}" data-qk="${j}">
+      <span class="dot s-${/^(empty|placeholder)$/.test(x.kind) ? "missing-info" : "fail"}"></span><span>${esc(p.name)}${p.status === "proposed" ? '<span class="tag">proposed for OpenBEP</span>' : ""}</span>
+      <span class="muted">${esc(x.title)}${x.elements.length ? " · " + x.elements.length : ""}</span>
+      <span class="sub">${esc(x.text)}${x.values.length ? " · found: " + esc(x.values.slice(0, 4).map(v => v.value + (v.count > 1 ? " ×" + v.count : "")).join(", ")) : ""}</span></div>`).join("")).join("");
+  const qsec = !quality ? "" : `<h3>2. Are they set up and filled the OpenBEP way?</h3>
+    ${quality.limits.length ? `<div class="muted">${quality.limits.map(esc).join("<br>")}</div>` : ""}
+    ${qrows || `<div class="muted">${quality.summary.found} OpenBEP parameters found; none is set up wrongly or holds a value OpenBEP rejects.</div>`}`;
   root.innerHTML = `
     <div class="decision ${esc(dec.outcome)}"><b>${esc(OUTCOME[dec.outcome] || dec.outcome)}</b>${esc(dec.reason)}</div>
     <div class="counts">${["fail", "missing-info", "pass", "not-automated", "not-applicable"].map(k => `<span class="chip">${s[k] || 0} ${k.replace("-", " ")}</span>`).join("")}</div>
     <div class="muted">NBC 2020 Part 9 pilot, ${D.subset.rules.length} rules · ${parsed.elements.length} parts of the design read · ${state.ms} ms. Local amendments are not applied yet. Red fails, amber is missing a fact, green passes.</div>
     ${state.warnings.length ? `<div class="muted">${state.warnings.map(esc).join("<br>")}</div>` : ""}
     <h3>1. OpenBEP parameters in this model</h3>${groupRows}
-    <h3>2. Building code results</h3>${rules || '<div class="muted">No rule could be checked: fill the parameters above first.</div>'}`;
+    ${qsec}
+    <h3>${quality ? 3 : 2}. Building code results</h3>${rules || '<div class="muted">No rule could be checked: fill the parameters above first.</div>'}`;
   root.querySelectorAll("[data-p]").forEach(el => el.addEventListener("click", () => {
     const g = presence.find(x => x.element === el.dataset.g), p = g.params[+el.dataset.p];
     show(p.missingAt.length ? p.missingAt : p.foundAt && p.foundAt.length ? p.foundAt : g.elements);
+  }));
+  root.querySelectorAll("[data-q]").forEach(el => el.addEventListener("click", () => {
+    const x = qp[+el.dataset.q].problems[+el.dataset.qk];
+    if (x.elements.length) show(x.elements);
   }));
   root.querySelectorAll("[data-rule]").forEach(el => el.addEventListener("click", () => {
     const rs = byRule[el.dataset.rule], bad = rs.filter(r => r.status !== "pass");
@@ -120,4 +134,10 @@ if (VimFlex.mcp?.registerTool) {
   });
   void VimFlex.mcp.registerTool({ name: "obc_presence" }, () => need().presence.map(g => ({ part: g.element, categories: g.categories, elements: g.elements.length,
     params: g.params.map(({ missingAt, ...p }) => p) })));
+  void VimFlex.mcp.registerTool({ name: "obc_param_quality" }, () => {
+    const { quality } = need();
+    if (!quality) throw new Error("The parameter quality check is not loaded.");
+    return { openbepVersion: D.referenceVersion, limits: quality.limits, summary: quality.summary,
+      params: quality.params.filter(p => p.problems.length).map(p => ({ ...p, problems: p.problems.map(x => ({ ...x, elementCount: x.elements.length, elements: x.elements.slice(0, 50) })) })) };
+  });
 }

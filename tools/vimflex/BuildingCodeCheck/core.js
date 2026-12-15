@@ -10,10 +10,12 @@
     fiEl: ['FamilyInstances', 'elementIndex'], fiType: ['FamilyInstances', 'familyTypeIndex'], ftEl: ['FamilyTypes', 'elementIndex'],
     pEl: ['Parameters', 'elementIndex'], pVal: ['Parameters', 'value'], pDesc: ['Parameters', 'parameterDescriptorIndex'],
     dName: ['ParameterDescriptors', 'name'], dType: ['ParameterDescriptors', 'parameterType'],
+    dGuid: ['ParameterDescriptors', 'guid'], dShared: ['ParameterDescriptors', 'isShared'], dInst: ['ParameterDescriptors', 'isInstance'], dStorage: ['ParameterDescriptors', 'storageType'],
     sysEl: ['Systems', 'elementIndex'], esSys: ['ElementsInSystem', 'systemIndex'], esEl: ['ElementsInSystem', 'elementIndex']
   };
   const NO_INDEX = new Set(['FamilyInstances', 'Parameters', 'ElementsInSystem']);
-  const TEXT = new Set(['catName', 'elName', 'elUid', 'pVal', 'dName', 'dType']);
+  // read as text so a missing value stays '' (unknown) rather than -1
+  const TEXT = new Set(['catName', 'elName', 'elUid', 'pVal', 'dName', 'dType', 'dGuid', 'dShared', 'dInst', 'dStorage']);
 
   // query(sql) -> Promise of a VIM Flex table ({ rowCount, column(name) -> { get(r) } }). Returns { cols, sql }.
   async function readColumns(query) {
@@ -24,12 +26,17 @@
       const keyed = !NO_INDEX.has(t);
       const q = `SELECT ${keyed ? '"index", ' : ''}${list.map(([, c]) => `"${c}"`).join(', ')} FROM ${t}${keyed ? ' ORDER BY "index"' : ''}`;
       sql.push(q);
-      let tab;
-      try { tab = await query(q); } catch (e) { tab = null; }
       for (const [k] of list) cols[k] = [];
+      // one query per table; if a column this Flex version lacks breaks it, ask for each column on its own
+      let parts;
+      try { parts = [[await query(q), list]]; } catch (e) {
+        parts = [];
+        for (const one of list) { const q1 = `SELECT ${keyed ? '"index", ' : ''}"${one[1]}" FROM ${t}${keyed ? ' ORDER BY "index"' : ''}`; try { parts.push([await query(q1), [one]]); } catch (_) { sql.push('-- not available: ' + t + '.' + one[1]); } }
+      }
+      for (const [tab, got] of parts) {
       if (!tab) continue;
       const ix = keyed ? tab.column('index') : null;
-      for (const [k, c] of list) {
+      for (const [k, c] of got) {
         const col = tab.column(c), out = cols[k], text = TEXT.has(k);
         if (!col) continue;
         for (let r = 0; r < tab.rowCount; r++) {
@@ -39,6 +46,7 @@
           else if (text) v = String(v);
           out[ix ? Number(ix.get(r)) : r] = v;
         }
+      }
       }
     }
     return { cols, sql };
@@ -59,7 +67,8 @@
       created: deps.created
     });
     const presence = OBCPresence.presence(cols, data.groups, data.categories, data.statuses);
-    return { parsed, report, presence };
+    const quality = deps.OBCQuality && data.reference ? deps.OBCQuality.quality(cols, data.reference) : null;
+    return { parsed, report, presence, quality };
   }
 
   const api = { SQL, readColumns, run, rulesetFor };

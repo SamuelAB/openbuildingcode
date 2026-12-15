@@ -15,6 +15,8 @@ const categories = Object.fromEntries(reg.elements.filter(e => e.revit_category)
 const statuses = Object.fromEntries(reg.params.map(p => [p.name, p.status]));
 const labels = Object.fromEntries(reg.params.filter(p => p.label).map(p => [p.name, p.label]));
 const names = Object.fromEntries(reg.elements.map(e => [e.id, e.name]));
-const data = { subset, groups, categories, statuses, labels, names, openbep: reg.openbep || null };
-fs.writeFileSync(path.join(out, 'data.js'), head('data/code/nbc2020-part9.json and data/openbep-register.json') + 'window.OBC_DATA = ' + JSON.stringify(data) + ';\n');
+// what each OpenBEP parameter must look like (tools/openbep_reference.js), for the parameter quality check
+const ref = J('data/openbep/reference.json');
+const data = { subset, groups, categories, statuses, labels, names, openbep: reg.openbep || null, reference: ref.params, referenceVersion: ref.version };
+fs.writeFileSync(path.join(out, 'data.js'), head('data/code/nbc2020-part9.json, data/openbep-register.json and data/openbep/reference.json') + 'window.OBC_DATA = ' + JSON.stringify(data) + ';\n');
 console.log('build_vimflex: wrote', ['engine.js', 'vim.js', 'data.js'].map(f => f + ' ' + Math.round(fs.statSync(path.join(out, f)).size / 1024) + ' KB').join(', '));

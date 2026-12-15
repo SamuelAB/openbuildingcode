@@ -17,6 +17,7 @@
     ['lvEl', 'level', 'ElementIndex'], ['lvElev', 'level', 'Elevation'], ['roomEl', 'room', 'ElementIndex'],
     ['fiEl', 'familyInstance', 'ElementIndex'], ['fiType', 'familyInstance', 'FamilyTypeIndex'], ['ftEl', 'familyType', 'ElementIndex'],
     ['pEl', 'parameter', 'ElementIndex'], ['pVal', 'parameter', 'Value'], ['pDesc', 'parameter', 'ParameterDescriptorIndex'], ['dName', 'parameterDescriptor', 'Name'], ['dType', 'parameterDescriptor', 'ParameterType'],
+    ['dGuid', 'parameterDescriptor', 'Guid'], ['dShared', 'parameterDescriptor', 'IsShared'], ['dInst', 'parameterDescriptor', 'IsInstance'], ['dStorage', 'parameterDescriptor', 'StorageType'],
     ['sysEl', 'system', 'ElementIndex'], ['esSys', 'elementInSystem', 'SystemIndex'], ['esEl', 'elementInSystem', 'ElementIndex']];
 
   async function read(buffer, fileName, opts = {}) {

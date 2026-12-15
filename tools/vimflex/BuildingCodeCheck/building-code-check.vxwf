@@ -10,12 +10,26 @@
     {
       "name": "obc_check",
       "description": "Check the loaded model against the National Building Code of Canada 2020 Part 9 pilot rules (openbuildingcode.ca). Returns the decision (approve, refer, incomplete or reject), the count of results by status (pass, fail, missing-info, not-automated, not-applicable), and, for each failed or undecided result, the rule, the element and the facts it is missing.",
-      "inputSchema": { "type": "object", "properties": {} }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     },
     {
       "name": "obc_presence",
       "description": "For each part of the design the building code check reads (project, room, stair, guard, door, window, smoke alarm, separation), list the OpenBEP parameters it needs and how many model elements have each one filled, empty or absent.",
-      "inputSchema": { "type": "object", "properties": {} }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "obc_param_quality",
+      "description": "Check that the OpenBEP parameters in the loaded model are set up as OpenBEP defines them (shared parameter with OpenBEP's GUID, right data type, instance or type) and hold values OpenBEP accepts (not empty, not a placeholder, in OpenBEP's list, format and range). Returns each OpenBEP parameter with problems, the kind of problem, the values found and the element indices, plus what this file cannot show.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     }
   ]
 }
