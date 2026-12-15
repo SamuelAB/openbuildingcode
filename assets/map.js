@@ -127,7 +127,7 @@
       const [label, text] = RULES[m.rules];
       info.innerHTML = `<div class="box ${HOT.has(m.rules) ? 'key' : special(m) ? 'info' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${window.BCFlag ? BCFlag(m.prov, 1) : ''}${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
         <p>${esc(m.note || text)}</p>${(() => { const d = bylaw[m.prov + '|' + nrm(m.name)]; if (!d || !window.BCHouses) return ''; const lab = d.name && d.name.startsWith(m.name + ':') ? d.name.slice(m.name.length + 1).trim() : d.name; return `<p><b>Its by-law:</b> ${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(lab)}</a>` : esc(lab)}${STL[d.status] ? ` <span class="st st-${d.status}">${esc(STL[d.status].label)}</span>` : ''}</p>` + BCHouses.html(m.prov, m.name, d); })()}${m.approx ? '<p class="fine">Location on the map is approximate.</p>' : ''}${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
-        <p class="fine">Where to read the code and who to ask are just below.</p></div>`;
+        </div>`;
     } else if (code) {
       const here = munis.filter(x => x.prov === code), kind = code === 'YT' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial';
       const groups = Object.keys(RULES).filter(k => k !== 'provincial').map(k => [k, here.filter(x => x.rules === k)]).filter(g => g[1].length);

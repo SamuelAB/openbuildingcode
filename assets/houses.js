@@ -27,7 +27,7 @@
         (h.rules && h.rules.length ? `<p class="hs-lbl">Local rules that touch a house</p><ul class="hs-rules">${h.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<p class="muted">We found no rule of its own for houses beyond the code it names.</p>') +
         `<p class="fine">${h.adopted ? `Adopted in ${esc(h.adopted)}${h.amended && h.amended !== h.adopted ? `, last change we saw: ${esc(h.amended)}` : ''}. ` : ''}${h.read === 'part' ? 'We could read only part of the text. ' : ''}Our own summary, made by a machine reading of the by-law${doc.as_of ? ' on ' + esc(doc.as_of) : ''} and not yet checked by a person. The by-law itself is the law.</p>`;
     } else if (st === 'missing') {
-      out += '<p>We could not find the text of this by-law, so nobody can tell what it asks of a house without calling the town office.</p>';
+      out += '<p>We searched the town site, council minutes, the regional site and web archives and could not find the text of this by-law online, so what it asks of a house is not public.</p>';
     } else if (d) {
       out += (code ? `<dl class="hs-dl"><dt>Building code it names</dt><dd>${esc(code)}</dd></dl>` : '') +
         `<p class="muted">We have not summarised the house rules in this by-law yet.${d.url ? ' You can read it at the link above.' : ''}</p>`;
