@@ -129,3 +129,6 @@ with open(os.path.join(OUT, 'matrix.csv'), 'w', newline='', encoding='utf-8') as
                 row.append('not read')
         w.writerow(row)
 print(json.dumps(counts))
+# refresh the comparison with the model by-law (verdicts per town)
+import subprocess
+subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'build_template_compare.py')], check=True)
