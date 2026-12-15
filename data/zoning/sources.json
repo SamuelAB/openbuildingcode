@@ -1,0 +1,432 @@
+{
+ "as_of": "2026-12-15",
+ "about": "Where each city publishes its zoning: the official map and by-law, and the map layers a computer can ask which zone covers an address. Read by functions/api/zoning.js and assets/zoning.js. Links were found on the cities' own websites on the date above.",
+ "places": {
+  "ON-toronto": {
+   "bylaw": {
+    "title": "Zoning By-law 569-2013",
+    "url": "https://www.toronto.ca/city-government/planning-development/zoning-by-law-preliminary-zoning-reviews/zoning-by-law-569-2013-2/"
+   },
+   "layers": [
+    {
+     "id": "toronto-zone",
+     "role": "zone",
+     "title": "Zoning By-law 569-2013: zone areas",
+     "publisher": "City of Toronto",
+     "kind": "arcgis",
+     "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial11/MapServer/3",
+     "zone": {
+      "code": [
+       "ZN_ZONE",
+       "ZONE"
+      ],
+      "label": [
+       "ZN_STRING",
+       "ZBL_STRING",
+       "ZONE_STRING"
+      ]
+     },
+     "values": [
+      {
+       "key": "lot_width_min_m",
+       "field": [
+        "FRONTAGE"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "lot_area_min_m2",
+       "field": [
+        "ZN_AREA"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "units_max",
+       "field": [
+        "UNITS"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "far_max",
+       "field": [
+        "FSI_TOTAL",
+        "DENSITY"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "coverage_max_pct",
+       "field": [
+        "COVERAGE"
+       ],
+       "number": true,
+       "zero_means_none": true
+      }
+     ]
+    },
+    {
+     "id": "toronto-height",
+     "role": "height",
+     "title": "Zoning By-law 569-2013: height overlay",
+     "publisher": "City of Toronto",
+     "kind": "arcgis",
+     "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial11/MapServer/9",
+     "values": [
+      {
+       "key": "height_max_m",
+       "field": [
+        "HT_HEIGHT"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "storeys_max",
+       "field": [
+        "HT_STORYS",
+        "HT_STOREYS"
+       ],
+       "number": true,
+       "zero_means_none": true
+      }
+     ]
+    },
+    {
+     "id": "toronto-coverage",
+     "role": "coverage",
+     "title": "Zoning By-law 569-2013: lot coverage overlay",
+     "publisher": "City of Toronto",
+     "kind": "arcgis",
+     "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial11/MapServer/10",
+     "values": [
+      {
+       "key": "coverage_max_pct",
+       "field": [
+        "PRCNT_CVER",
+        "COVERAGE"
+       ],
+       "number": true,
+       "zero_means_none": true
+      }
+     ]
+    }
+   ]
+  },
+  "ON-ottawa": {
+   "bylaw": {
+    "title": "Zoning By-law 2026-50",
+    "url": "https://engage.ottawa.ca/zoning"
+   },
+   "map": {
+    "title": "geoOttawa map",
+    "url": "https://ottawa.ca/en/city-hall/get-know-your-city/maps-ottawa/geoottawa"
+   },
+   "layers": [
+    {
+     "id": "ottawa-zone",
+     "role": "zone",
+     "title": "Zoning By-law 2026-50 zones",
+     "publisher": "City of Ottawa",
+     "kind": "arcgis",
+     "url": "https://maps.ottawa.ca/arcgis/rest/services/Zoning_Bylaw_2026_50/MapServer/0",
+     "zone": {
+      "code": [
+       "ZN_CODE2"
+      ],
+      "label": [
+       "Z_SUBZONES2",
+       "ZN_CODE2"
+      ],
+      "name": [
+       "ZNAME_EN"
+      ],
+      "rules_url": [
+       "URL_EN"
+      ]
+     },
+     "date_field": [
+      "CONS_DATE2"
+     ]
+    }
+   ]
+  },
+  "AB-calgary": {
+   "bylaw": {
+    "title": "Land Use Bylaw 1P2007",
+    "url": "https://www.calgary.ca/planning/land-use/districts.html"
+   },
+   "map": {
+    "title": "Calgary's land use bylaw maps",
+    "url": "https://www.calgary.ca/maps/land-use-bylaw.html"
+   },
+   "layers": [
+    {
+     "id": "calgary-landuse",
+     "role": "zone",
+     "title": "Land Use Districts (Land Use Bylaw 1P2007)",
+     "publisher": "City of Calgary",
+     "kind": "arcgis",
+     "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/ArcGIS/rest/services/Calgary_Land_Use/FeatureServer/0",
+     "dataset_url": "https://data.calgary.ca/Base-Maps/Land-Use-Districts/qe6k-p9nh",
+     "licence": "Open Government Licence - City of Calgary",
+     "zone": {
+      "code": [
+       "LU_CODE"
+      ],
+      "label": [
+       "LABEL",
+       "LU_CODE"
+      ],
+      "name": [
+       "DESCRIPTION"
+      ]
+     },
+     "values": [
+      {
+       "key": "height_max_m",
+       "field": [
+        "HEIGHT"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "far_max",
+       "field": [
+        "FAR"
+       ],
+       "number": true,
+       "zero_means_none": true
+      },
+      {
+       "key": "units_per_ha_max",
+       "field": [
+        "DENSITY"
+       ],
+       "number": true,
+       "zero_means_none": true
+      }
+     ]
+    }
+   ]
+  },
+  "AB-edmonton": {
+   "bylaw": {
+    "title": "Zoning Bylaw 20001",
+    "url": "https://zoningbylaw.edmonton.ca"
+   },
+   "map": {
+    "title": "Edmonton's zoning map",
+    "url": "https://zoningbylaw.edmonton.ca/part-1-contents-and-zoning-map"
+   },
+   "zones": "/data/zoning/zones/AB-edmonton.json",
+   "layers": [
+    {
+     "id": "edmonton-zone",
+     "role": "zone",
+     "title": "Zoning Bylaw 20001 zones",
+     "publisher": "City of Edmonton",
+     "kind": "arcgis",
+     "url": "https://gis.edmonton.ca/site1/rest/services/VertiGIS/Zoning/MapServer/0",
+     "label_modifiers": true,
+     "zone": {
+      "code": [
+       "ZONING"
+      ],
+      "label": [
+       "ZONING_STRING",
+       "ZONING"
+      ],
+      "name": [
+       "DESCRIPTION"
+      ],
+      "rules_url": [
+       "DOCUMENT_URL"
+      ]
+     }
+    }
+   ]
+  },
+  "BC-vancouver": {
+   "bylaw": {
+    "title": "Zoning and Development By-law",
+    "url": "https://vancouver.ca/your-government/zoning-development-bylaw.aspx"
+   },
+   "map": {
+    "title": "Vancouver's digital zoning map",
+    "url": "https://maps.vancouver.ca/zoning/"
+   },
+   "layers": [
+    {
+     "id": "vancouver-zone",
+     "role": "zone",
+     "title": "Zoning districts and labels",
+     "publisher": "City of Vancouver",
+     "kind": "ods",
+     "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/zoning-districts-and-labels",
+     "dataset_url": "https://opendata.vancouver.ca/explore/dataset/zoning-districts-and-labels/",
+     "licence": "Open Government Licence - Vancouver",
+     "zone": {
+      "code": [
+       "zoning_district",
+       "zone_name",
+       "zoning"
+      ],
+      "label": [
+       "zoning_district",
+       "zone_name"
+      ],
+      "name": [
+       "zoning_category",
+       "zoning_classification"
+      ]
+     }
+    }
+   ]
+  },
+  "QC-montreal": {
+   "map": {
+    "title": "Montréal's land use planning maps",
+    "url": "https://montreal.ca/en/services/land-use-planning-interactive-maps"
+   }
+  },
+  "QC-quebec": {
+   "bylaw": {
+    "title": "Règlements d'urbanisme harmonisés",
+    "url": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/reglements_urbanisme_harmonises.aspx"
+   },
+   "map": {
+    "title": "Zones on Québec's open data portal",
+    "url": "https://donneesquebec.ca/recherche/dataset/vque_56"
+   }
+  },
+  "QC-gatineau": {
+   "bylaw": {
+    "title": "Règlement de zonage 532-2020",
+    "url": "https://www.gatineau.ca/docs/guichet_municipal/reglements_municipaux/reglements_urbanisme/docs/R-532_zonage/R_532-2020.pdf"
+   },
+   "map": {
+    "title": "Gatineau's zoning and standards map",
+    "url": "https://donneesquebec.ca/recherche/dataset/vgat-zonage-norme-v1/resource/563588a4-61aa-40d1-bd06-6db839c8dd63"
+   }
+  },
+  "QC-laval": {
+   "bylaw": {
+    "title": "Code de l'urbanisme (CDU-1)",
+    "url": "https://www.laval.ca/wp-content/uploads/2026/03/reglement-cdu-1-11.pdf"
+   }
+  },
+  "MB-winnipeg": {
+   "bylaw": {
+    "title": "Winnipeg Zoning By-law 200/2006",
+    "url": "https://www.winnipeg.ca/node/25234"
+   },
+   "map": {
+    "title": "Winnipeg property map",
+    "url": "https://legacy.winnipeg.ca/ppd/Mapping/PropertyMap/"
+   }
+  },
+  "ON-mississauga": {
+   "bylaw": {
+    "title": "Zoning By-law 0225-2007",
+    "url": "https://www.mississauga.ca/portal/residents/zoningbylaw"
+   }
+  },
+  "ON-brampton": {
+   "bylaw": {
+    "title": "Brampton's zoning by-law",
+    "url": "https://www.brampton.ca/zoning"
+   }
+  },
+  "ON-hamilton": {
+   "bylaw": {
+    "title": "Zoning By-law 05-200",
+    "url": "https://www.hamilton.ca/city-planning/official-plan-zoning-by-law/zoning-by-law-no-05-200"
+   }
+  },
+  "BC-surrey": {
+   "bylaw": {
+    "title": "Surrey Zoning By-law",
+    "url": "https://surrey.ca/city-government/bylaws/zoning"
+   },
+   "map": {
+    "title": "COSMOS map",
+    "url": "https://www.surrey.ca/services-payments/online-services/maps-cosmos"
+   }
+  },
+  "NS-halifax": {
+   "bylaw": {
+    "title": "Halifax land use by-laws",
+    "url": "https://www.halifax.ca/city-hall/legislation-by-laws/land-use-by-laws"
+   },
+   "map": {
+    "title": "Halifax mapping applications",
+    "url": "https://data-hrm.hub.arcgis.com/pages/mapping-application"
+   }
+  },
+  "ON-london": {
+   "bylaw": {
+    "title": "Zoning By-law Z.-1",
+    "url": "https://london.ca/by-laws/5111"
+   }
+  },
+  "ON-vaughan": {
+   "bylaw": {
+    "title": "Comprehensive Zoning By-law 001-2021",
+    "url": "https://www.vaughan.ca/residential/building-and-construction/vaughans-planning-process/zoning-law-and-key-maps"
+   }
+  },
+  "SK-saskatoon": {
+   "bylaw": {
+    "title": "Zoning Bylaw",
+    "url": "https://saskatoon.ca/business-development/development-regulation/zoning-bylaw"
+   },
+   "map": {
+    "title": "Zoning address map",
+    "url": "https://saskatoon.ca/business-development/planning/maps/zoning-address-map"
+   }
+  },
+  "SK-regina": {
+   "bylaw": {
+    "title": "The Regina Zoning Bylaw, 2019",
+    "url": "https://open.regina.ca/dataset/bylaw-no-2019-19-the-regina-zoning-bylaw-2019"
+   }
+  },
+  "ON-kitchener": {
+   "bylaw": {
+    "title": "Zoning By-law 2019-051",
+    "url": "https://www.kitchener.ca/development-and-construction/zoning/zoning-bylaw/"
+   }
+  },
+  "BC-burnaby": {
+   "bylaw": {
+    "title": "Burnaby Zoning Bylaw",
+    "url": "https://www.burnaby.ca/our-city/bylaws/zoning-bylaw"
+   }
+  },
+  "BC-victoria": {
+   "bylaw": {
+    "title": "Victoria zoning",
+    "url": "https://www.victoria.ca/building-business/permits-development-construction/zoning"
+   }
+  },
+  "BC-kelowna": {
+   "bylaw": {
+    "title": "Zoning Bylaw 12375",
+    "url": "https://kelowna.ca/zoningbylaw"
+   }
+  },
+  "NL-st-john-s": {
+   "bylaw": {
+    "title": "Envision St. John's Development Regulations",
+    "url": "https://www.stjohns.ca/media-manager/media-pages/plans-reports-guides-resources/envision-st-johns-development-regulations/"
+   }
+  }
+ }
+}
