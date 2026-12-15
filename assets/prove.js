@@ -4,7 +4,8 @@
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const STATUS = {
-    built: { label: 'Simulation on this site', cls: 'st-solved' },
+    built: { label: 'Simulation on this site, runs on 3D models', cls: 'st-solved' },
+    calculator: { label: 'Only a typed calculator here; simulation being built', cls: 'st-calc' },
     solved: { label: 'Already proven with accepted software', cls: 'st-tools' },
     tools: { label: 'Software exists; open version to build', cls: 'st-partial' },
     planned: { label: 'Simulation designed, to build', cls: 'st-gap' }
@@ -64,7 +65,7 @@
           <p><b>What it measures.</b> ${esc(sim.measure)} <b>The design passes</b> if it does at least as well as ${esc(sim.benchmark.charAt(0).toLowerCase() + sim.benchmark.slice(1))}</p>
           <p><b>What the building model must say:</b></p><ul class="inputs">${sim.inputs.map(i => `<li>${input(i)}</li>`).join('')}</ul>${obChips(R, a.id)}
         </details>
-        ${a.next ? `<p><b>Where we are.</b> ${a.build ? `<a href="${esc(a.build)}">${esc(a.next)}</a>` : esc(a.next)}</p>` : ''}
+        ${a.next ? `<p><b>Where we are.</b> ${esc(a.next)}${a.build ? ` <a href="${esc(a.build)}">${esc(a.build_label || 'Open it')}</a>.` : ''}</p>` : ''}
         <details><summary>The goals in the code behind this card</summary>
           <ul class="goals">${goals.map(o => `<li><b>${esc(o.harm)}</b><br>${o.example ? `For example: ${esc(o.example)}` : ''}
             <details class="arts"><summary>See the articles</summary><p class="fine">${artsOf(o.id).map(([n, t]) => `${esc(n)} ${esc(t)}`).join(' · ')}</p></details></li>`).join('')}</ul>
