@@ -104,7 +104,16 @@
 
     // rooms
     const BED = /(bed ?room|bdrm|sleeping|chambre|\bbr ?\d|dormitor)/i, HALL = /(hall|corridor|couloir|passage|landing|palier)/i;
-    const rooms = roomEl.map((e, ri) => ({ ri, e, label: name(e), level: elLevel[e] })).filter(r => r.e >= 0).map(r => ({ ...r, bedroom: BED.test(r.label), hall: !BED.test(r.label) && HALL.test(r.label) }));
+    // OpenBEP first: OB_SleepingRoom (yes/no) and OB_RoomUse (Bedroom, Hallway, ...). The room name is only a fallback.
+    const roomKind = e => {
+      const sp = P(e, 'OB_SleepingRoom'), up = P(e, 'OB_RoomUse'), use = up && up.raw !== '' ? String(up.shown || up.raw) : '';
+      const sleep = sp && sp.raw !== '' ? /^(1|true|yes|oui)$/i.test(String(sp.raw).trim()) : undefined, lbl = name(e);
+      if (sleep !== undefined || use) return { bedroom: sleep ?? /^bedroom$/i.test(use), hall: !sleep && /^(hallway|corridor)$/i.test(use), how: 'OpenBEP' };
+      return { bedroom: BED.test(lbl), hall: !BED.test(lbl) && HALL.test(lbl), how: 'name' };
+    };
+    const rooms = roomEl.map((e, ri) => ({ ri, e, label: name(e), level: elLevel[e] })).filter(r => r.e >= 0).map(r => ({ ...r, ...roomKind(r.e) }));
+    const byName = rooms.filter(r => r.how === 'name').length;
+    if (byName) warnings.push(`${byName} of ${rooms.length} rooms have no OB_RoomUse or OB_SleepingRoom, so bedrooms and hallways in them were guessed from the room name.`);
 
     // smoke alarms
     const SMOKE = /smoke|fum[ée]e|d[ée]tecteur/i;
@@ -140,7 +149,7 @@
       f.alarm_on_storey = here.length > 0; note(id, 'alarm_on_storey', 'ifc', here.length ? `${here.length} alarm(s) on this level` : 'No smoke alarm found on this level');
       if (rooms.length) {
         const beds = rs.filter(r => r.bedroom); f.storey_has_bedrooms = beds.length > 0;
-        note(id, 'storey_has_bedrooms', 'derived', beds.length ? `Rooms named as bedrooms: ${beds.map(b => b.label).join(', ')}` : 'No room on this level is named as a bedroom');
+        note(id, 'storey_has_bedrooms', 'derived', beds.length ? `Bedrooms (${beds.some(b => b.how === 'name') ? 'some guessed from the name' : 'OB_SleepingRoom / OB_RoomUse'}): ${beds.map(b => b.label).join(', ')}` : 'No room on this level is a bedroom');
         const halls = rs.filter(r => r.hall);
         if (beds.length && halls.length) { const inHall = here.filter(a => halls.some(h => h.ri === a.room)); f.alarm_between_bedrooms = inHall.length > 0; note(id, 'alarm_between_bedrooms', 'derived', inHall.length ? 'Alarm in the hallway' : `No alarm in the hallway (${halls.map(h => h.label).join(', ')})`); }
       }

@@ -42,6 +42,15 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
   ok(pv.group && /on the project/.test(pv.group.note), 'Project Information wins over a room that says F2: ' + JSON.stringify(pv.group));
   const home = r.elements.find(x => x.kind === 'home').facts;
   ok(home.group === 'C' && home.dwelling_units === 2 && home.secondary_suite === true && home.storeys === 2 && home.building_area === 120, 'project parameters set the building facts: ' + JSON.stringify(home));
+  // 3. rooms: OB_SleepingRoom and OB_RoomUse win over the room name; the name is only a fallback (with a warning)
+  const rm = {
+    catName: ['Rooms'], elCat: [0, 0, 0], elName: ['Den', 'Bedroom 2', 'Bedroom 3'], elId: [11, 12, 13], elLevel: [-1, -1, -1], elRoom: [-1, -1, -1], elUid: ['d', 'e', 'f'],
+    roomEl: [0, 1, 2], pEl: [0, 1], pDesc: [0, 1], pVal: ['1', 'Office'], dName: ['OB_SleepingRoom', 'OB_RoomUse'], dType: ['YesNo', 'Text']
+  };
+  const rr = OBCVim.build(rm, 'rooms.vim', {});
+  const beds = rr.elements.filter(x => x.facts && x.facts.bedroom).map(x => x.label).sort();
+  ok(JSON.stringify(beds) === '["Bedroom 3","Den"]', 'OB_SleepingRoom makes the Den a bedroom, OB_RoomUse=Office overrides the name "Bedroom 2", and "Bedroom 3" falls back to its name: ' + JSON.stringify(beds));
+  ok(rr.warnings.some(w => /1 of 3 rooms have no OB_RoomUse/.test(w)), 'a room read from its name is flagged: ' + JSON.stringify(rr.warnings));
   // an empty model does not throw
   const e = OBCVim.build({}, 'empty.vim', {});
   ok(e.counts.entities === 0 && e.elements.every(x => x.kind === 'home'), 'an empty model gives only the building itself');

@@ -92,7 +92,7 @@
    "family": "",
    "family_status": "none",
    "ifc": "IfcSpace",
-   "our_reader": "IfcSpace; room use guessed from the name today"
+   "our_reader": "IfcSpace; the VIM reader takes OB_SleepingRoom and OB_RoomUse first and falls back to the room name; the IFC reader still uses the name"
   },
   {
    "id": "door",
@@ -246,18 +246,18 @@
      "params": [
       {
        "name": "Name",
-       "use": "room use, guessed from the name",
+       "use": "room use, guessed from the name when OB_RoomUse and OB_SleepingRoom are blank",
        "reads": true
       },
       {
        "name": "OB_RoomUse",
        "use": "room use, without guessing",
-       "reads": false
+       "reads": true
       },
       {
        "name": "OB_SleepingRoom",
        "use": "bedroom rules",
-       "reads": false
+       "reads": true
       },
       {
        "name": "Area",
