@@ -70,6 +70,18 @@
   {
    "id": "windows",
    "title": "Windows, outside doors and skylights"
+  },
+  {
+   "id": "exit-protection",
+   "title": "Protecting exits from fire"
+  },
+  {
+   "id": "exit-clear",
+   "title": "Keeping exits clear"
+  },
+  {
+   "id": "exit-signs",
+   "title": "Exit signs and lighting"
   }
  ],
  "rules": [
@@ -3025,12 +3037,960 @@
     ]
    },
    "when": []
+  },
+  {
+   "id": "exit-stairs-also",
+   "group": "exits",
+   "title": "Exit stairs follow the stair rules too",
+   "plain": "Stairs, handrails and guards that are part of a way out follow the stair rules in the parts step as well as the exit rules here. Fire ratings and flame spread for exits come from the fire protection rules.",
+   "require": [
+    {
+     "manual": "Apply both the stair rules and the exit rules."
+    }
+   ],
+   "source": {
+    "article": "9.9.1.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-fire-pointer",
+   "group": "exits",
+   "title": "Fire ratings for exits",
+   "plain": "Besides the exit fire protection rules here, exits must meet the fire protection rules for flame spread and fire ratings.",
+   "require": [
+    {
+     "manual": "Also check the fire protection rules."
+    }
+   ],
+   "source": {
+    "article": "9.9.1.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-types",
+   "group": "exits",
+   "title": "What counts as an exit",
+   "plain": "An exit is one of: a door to the outside, an outdoor or indoor passageway, ramp or stair, or a horizontal exit (a door through a fire wall into another part of the building). Fire escapes count only on existing buildings, built to the Part 3 rules. Horizontal exits follow Part 3. Elevators, slides and windows never count as a required way out.",
+   "require": [
+    {
+     "manual": "Use only the listed exit types."
+    }
+   ],
+   "source": {
+    "article": "9.9.2.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-only-for-exiting",
+   "group": "exits",
+   "title": "Exits are only for leaving",
+   "plain": "An exit may only be used to get out, or to get into a floor. No storage, no shop, no other use.",
+   "require": [
+    {
+     "manual": "No other use in an exit."
+    }
+   ],
+   "source": {
+    "article": "9.9.2.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "no-elevator-exit",
+   "group": "exits",
+   "title": "Elevators and windows are not exits",
+   "plain": "Elevators, slide escapes and windows can never be counted as a required way out. (Bedroom escape windows are a separate, extra safety rule.)",
+   "require": [
+    {
+     "manual": "Do not count elevators, slides or windows."
+    }
+   ],
+   "source": {
+    "article": "9.9.2.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "principal-entrance",
+   "group": "exits",
+   "title": "Main entrances built like exits",
+   "plain": "Except in a house, at least one door at every main ground-level entrance must meet the exit door rules.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "One exit-standard door at each main entrance."
+    }
+   ],
+   "source": {
+    "article": "9.9.2.4.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "egress-scope",
+   "group": "exits",
+   "title": "When the exit size rules apply",
+   "plain": "The exit width and height rules apply everywhere except to exits serving only one home (or a house with a secondary suite), and to the routes inside a home.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Apply to shared exits and corridors."
+    }
+   ],
+   "source": {
+    "article": "9.9.3.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-headroom",
+   "group": "exits",
+   "title": "Headroom in exits and corridors",
+   "plain": "Leave at least 2.1 m clear height in exits and corridors (2 m in parking garages). Stairs, ramps, landings and doors have their own headroom rules.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "2.1 m clear (2 m in garages)."
+    }
+   ],
+   "source": {
+    "article": "9.9.3.4.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "exit-fire-scope",
+   "group": "exit-protection",
+   "title": "Which exits need fire protection",
+   "plain": "The exit fire protection rules apply to every exit except one serving a single home.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Apply to shared exits."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-enclosure",
+   "group": "exit-protection",
+   "title": "Fire walls around exit stairs and corridors",
+   "plain": "Wall off every exit (other than a door to the outside) from the floors it serves and from other exits. The walls need the same fire rating as the floor above, or, on the top storey, the floor below's rating and at least 45 minutes. In a house with a secondary suite, a smoke-tight layer of 12.7 mm drywall on both sides of exit walls and under the floor above is enough. Two exits sharing a wall: no openings in it at all. Exit walls may only be pierced for the exit's own wiring and non-combustible pipes, sprinklers, standpipes, exit doors and allowed wired glass. Outdoor passageways at least half open, with an exit stair at each end, need no enclosure.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Fire rating equal to the floor above (or 45 min on the top storey); drywall barrier in a house with a secondary suite."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   }
+  },
+  {
+   "id": "exit-glass",
+   "group": "exit-protection",
+   "title": "Glass in exit doors and sidelights",
+   "plain": "Wired glass or glass block in exit doors and sidelights may total no more than 0.8 m², unless the exit opens into a vestibule or corridor that is itself walled off with 45 minute fire separations.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "0.8 m² of glass at most, unless through a 45 min vestibule."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "exit-stair-outdoor-openings",
+   "group": "exit-protection",
+   "title": "Windows next to an outdoor exit stair",
+   "plain": "If an open outdoor stair or ramp is the only way out of a suite, windows of other suites (or other units in a house with a secondary suite) within 3 m sideways, less than 10 m below or 5 m above the stair, must be wired glass in fixed steel frames or glass block, so a fire cannot trap people on the stair.",
+   "require": [
+    {
+     "manual": "Fire-rated glazing in nearby windows of other suites."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-wall-openings",
+   "group": "exit-protection",
+   "title": "Windows where an exit meets the building wall",
+   "plain": "Where an exit stair's outside wall meets the building's wall at an inside angle under 135°, windows in either wall that are within 3 m sideways and less than 2 m above each other must be wired glass in steel frames or glass block.",
+   "require": [
+    {
+     "manual": "Fire-rated glazing near the corner."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-door-openings",
+   "group": "exit-protection",
+   "title": "Windows next to outside exit doors",
+   "plain": "Where an outside exit door of one suite (or unit of a house with a secondary suite) is within 3 m of another's windows, and the walls meet at less than 135°, those windows must be wired glass in steel frames or glass block.",
+   "require": [
+    {
+     "manual": "Fire-rated glazing near the door."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.6.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "two-storey-shop-stair",
+   "group": "exit-protection",
+   "title": "Inside stair in a two-storey office or shop",
+   "plain": "An office or shop suite on the first and second storeys may use an open inside stair instead of an exit stair if: the building has 2 storeys at most; the suite has a 45 minute separation from others; each storey of the suite is 100 m² or less; no point is more than 25 m from an outside exit; floors are 45 minute rated or non-combustible; and the basement is cut off by a 45 minute separation.",
+   "when": [
+    {
+     "fact": "group",
+     "is": [
+      "D",
+      "E"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "All six conditions met."
+    }
+   ],
+   "source": {
+    "article": "9.9.4.7.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "clear-scope",
+   "group": "exit-clear",
+   "title": "Where the keep-clear rules apply",
+   "plain": "The keep-clear rules apply to every way out except inside one home or serving only one home.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Apply to shared ways out."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "corridor-use",
+   "group": "exit-clear",
+   "title": "Using a corridor for something else",
+   "plain": "A corridor may hold another use (seating, displays) only if the required corridor width stays clear.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Required width stays clear."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "corridor-projections",
+   "group": "exit-clear",
+   "title": "Things sticking out of corridor walls",
+   "plain": "In public corridors, nothing between 680 mm and 1 980 mm above the floor may stick out more than 100 mm from the wall. A blind person's cane would miss it.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "100 mm projection at most between 680 and 1 980 mm."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "exit-projections",
+   "group": "exit-clear",
+   "title": "Nothing in the exit width",
+   "plain": "Nothing may stick into the required width of an exit, except handrails and doors within their limits.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Required width clear except handrails and doors."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.4.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "egress-posts-gates",
+   "group": "exit-clear",
+   "title": "Posts, turnstiles and counter gates",
+   "plain": "Posts and turnstiles may not narrow a required way out below 750 mm, and counter gates may not block it, unless a clear way out is right beside them and easy to see. Shops and offices may put counter gates in areas the public does not use.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "750 mm or a visible open route beside."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "exit-mirrors",
+   "group": "exit-clear",
+   "title": "No confusing mirrors or curtains",
+   "plain": "No mirrors that confuse the way out near an exit, and no mirrors or curtains over exit doors.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "No mirrors or drapes on exit doors."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.6.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-no-appliances",
+   "group": "exit-clear",
+   "title": "No furnaces or heaters in exits",
+   "plain": "Do not put fuel-burning appliances (furnaces, water heaters, fireplaces) in an exit or in a corridor that leads to one.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "No fuel-fired appliances."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.7.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-not-over-boilers",
+   "group": "exit-clear",
+   "title": "No explosive equipment under exits",
+   "plain": "Rooms with equipment that could explode, such as high-pressure boilers (over 100 kPa) or some refrigeration and transformer equipment, may not be under an exit.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Not under exits."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.8.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-no-side-rooms",
+   "group": "exit-clear",
+   "title": "No storage or washrooms opening into exits",
+   "plain": "Storage rooms, washrooms, laundries and service rooms may not open straight into an exit, except in a house with a secondary suite.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "No ancillary room doors into exits."
+    }
+   ],
+   "source": {
+    "article": "9.9.5.9.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "door-obstruction",
+   "group": "doors",
+   "title": "Doors must not block the way",
+   "plain": "Exit doors and doors in public corridors, when fully open, may take no more than 100 mm out of a corridor's required width (50 mm elsewhere). While swinging, they may not shrink the path below the required width in corridors, or below 750 mm on stairs and landings. Doors serving one home are exempt.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "100 mm (corridors) or 50 mm open intrusion; 750 mm left on stairs."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "roof-egress",
+   "group": "exits",
+   "title": "Ways off roofs, terraces and platforms",
+   "plain": "Every roof used by people, and every podium, terrace or platform, needs a way out. A roof used by more than 60 people needs 2 separate ways out to exit stairs, far apart. Terraces and platforms follow the room rules for a second door.",
+   "require": [
+    {
+     "manual": "Way out from each used roof; 2 if over 60 people."
+    }
+   ],
+   "source": {
+    "article": "9.9.7.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "second-door",
+   "group": "exits",
+   "title": "When a room or suite needs 2 doors",
+   "plain": "Outside homes, a room or suite needs 2 doors out when it is bigger, or any point is farther from the door, than: apartment-type residential (not homes) 100 m² / 15 m; offices 200 m² / 25 m; shops 150 m² / 15 m; medium-hazard industry 150 m² / 10 m; low-hazard industry 200 m² / 15 m. Place the 2 doors so one fire cannot block both.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "2 doors, far apart, if over the table area or distance."
+    }
+   ],
+   "source": {
+    "article": "9.9.7.4.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ],
+    "table": "9.9.7.4."
+   }
+  },
+  {
+   "id": "independent-exit",
+   "group": "exits",
+   "title": "Your way out is your own",
+   "plain": "The way out of a suite may not pass through another home, a service room or another business.",
+   "require": [
+    {
+     "manual": "No route through other suites or service rooms."
+    }
+   ],
+   "source": {
+    "article": "9.9.7.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "room-travel-distance",
+   "group": "exits",
+   "title": "Distance to the door in rooms and suites",
+   "plain": "Outside homes, no point in a room or suite may be farther from the nearest door out than the travel distance allowed to an exit.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Within the exit travel distance."
+    }
+   ],
+   "source": {
+    "article": "9.9.7.6.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "travel-measure",
+   "group": "exits",
+   "title": "How to measure travel distance",
+   "plain": "Travel distance is the walking distance from any point on the floor to an exit, along the real path. If a room or suite is walled off with a 45 minute fire separation (or any separation in a sprinklered building), measure from its door instead. Very wide public corridors (9 m or more) may use the Part 3 method.",
+   "require": [
+    {
+     "manual": "Measure along the walking path."
+    }
+   ],
+   "source": {
+    "article": "9.9.8.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-half-width",
+   "group": "exits",
+   "title": "Each exit counts for half",
+   "plain": "When a floor needs more than one exit, no single exit may count for more than half the required exit width. If one is blocked, the other still carries half the people.",
+   "require": [
+    {
+     "manual": "Each exit counts for at most half the required width."
+    }
+   ],
+   "source": {
+    "article": "9.9.8.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exits-apart",
+   "group": "exits",
+   "title": "Two exits must be far apart",
+   "plain": "When a floor needs 2 or more exits, at least 2 must be independent and far apart along the path between them, so one fire cannot block both.",
+   "require": [
+    {
+     "manual": "2 exits remote from each other."
+    }
+   ],
+   "source": {
+    "article": "9.9.8.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "exit-lobby",
+   "group": "exits",
+   "title": "Leaving through the lobby",
+   "plain": "Only one exit from an upper or lower floor may lead through a lobby. The lobby must be no more than 4.5 m above the ground, with no more than 15 m to the outdoors, and built like an exit. Shops and offices may open onto it, but not homes, factories, storage or service rooms. If everything is sprinklered, the walls to those rooms need no fire rating. Elevators may open onto it if their doors stay shut except while loading.",
+   "require": [
+    {
+     "manual": "One exit at most through a lobby: 4.5 m above ground, 15 m to outside, built like an exit."
+    }
+   ],
+   "source": {
+    "article": "9.9.8.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "mezzanine-egress",
+   "group": "exits",
+   "title": "Ways out of a mezzanine",
+   "plain": "A mezzanine needs its own exits like a floor, unless it is open to the room below, holds 60 people or fewer, and stays within the single-door area and distance limits (measured to the room's door, or to a stair down if the room needs 2 doors). A bigger open mezzanine may send one of its ways out through the room below. Travel distance from a mezzanine: 40 m in offices, 45 m if sprinklered (no high-hazard industry), 30 m otherwise.",
+   "require": [
+    {
+     "manual": "Own exits, or within the small-mezzanine limits; 40/45/30 m travel."
+    }
+   ],
+   "source": {
+    "article": "9.9.8.6.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.9.7.4."
+   },
+   "when": []
+  },
+  {
+   "id": "signs-scope",
+   "group": "exit-signs",
+   "title": "Where the sign rules apply",
+   "plain": "The exit sign rules apply to all exits except those serving only one home or a house with a secondary suite.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Apply to shared exits."
+    }
+   ],
+   "source": {
+    "article": "9.9.11.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-visible",
+   "group": "exit-signs",
+   "title": "Exits you can find",
+   "plain": "Exits must be easy to see, or clearly marked. If parked cars or stored goods could block an outside exit door, put a sign or a barrier outside it.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Visible or marked; sign or barrier against parking."
+    }
+   ],
+   "source": {
+    "article": "9.9.11.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "exit-signs",
+   "group": "exit-signs",
+   "title": "Exit signs",
+   "plain": "Put an exit sign at every exit door if the building is 3 storeys, holds more than 150 people, or uses a fire escape. Use the green running-person symbol (international symbols E001, E002 with arrows E005, E006), visible as you approach, lit at all times, powered from the emergency circuit, or self-luminous to the ULC standard. Where no exit can be seen from a public corridor or a main route through a big open floor (over 150 people), add signs with arrows.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    },
+    {
+     "any": [
+      {
+       "fact": "storeys",
+       "min": 3
+      },
+      {
+       "fact": "occupant_load",
+       "gt": 150
+      }
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "Green running-person signs, always lit, on emergency power."
+    }
+   ],
+   "source": {
+    "article": "9.9.11.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   }
+  },
+  {
+   "id": "stair-past-exit",
+   "group": "exit-signs",
+   "title": "Stairs that go past the exit floor",
+   "plain": "In 3-storey buildings, mark any part of an exit stair or ramp that continues past the ground exit floor, if people could mistake it for the way out.",
+   "when": [
+    {
+     "fact": "storeys",
+     "min": 3
+    }
+   ],
+   "require": [
+    {
+     "manual": "Mark 'not an exit' beyond the exit level."
+    }
+   ],
+   "source": {
+    "article": "9.9.11.4.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "floor-numbers",
+   "group": "exit-signs",
+   "title": "Floor numbers in exit stairs",
+   "plain": "Inside each exit stair, put the floor number beside the latch side of the door: ordinary numerals, at least 60 mm high, raised about 0.8 mm so they can be felt, 1 500 mm above the floor, within 300 mm of the door, in a contrasting colour.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "60 mm raised numerals at 1 500 mm, 300 mm from the latch."
+    }
+   ],
+   "source": {
+    "article": "9.9.11.5.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "lighting-scope",
+   "group": "exit-signs",
+   "title": "Where the lighting rules apply",
+   "plain": "The exit lighting rules apply everywhere except inside a home or a house with a secondary suite.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Apply outside homes."
+    }
+   ],
+   "source": {
+    "article": "9.9.12.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "exit-lighting",
+   "group": "exit-signs",
+   "title": "Light in exits and public corridors",
+   "plain": "Light exits and public corridors to an average of at least 50 lux at the floor or treads, and never under 10 lux at any point, including corners and changes of level.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "50 lx average, 10 lx minimum."
+    }
+   ],
+   "source": {
+    "article": "9.9.12.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "emergency-lighting",
+   "group": "exit-signs",
+   "title": "Emergency lighting",
+   "plain": "Exits, main routes through open floors, public corridors and underground walkways need emergency lights on their own power source (battery or generator). They turn on by themselves for at least 30 minutes when the power fails, giving an average of 10 lux and at least 1 lux everywhere. Battery units must meet the Canadian emergency lighting standard.",
+   "when": [
+    {
+     "fact": "serves_one_home",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Separate power, 30 min, 10 lx average, 1 lx minimum."
+    }
+   ],
+   "source": {
+    "article": "9.9.12.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ]
+   }
   }
  ],
  "stats": {
-  "articles": 75,
-  "original_words": 10182,
-  "clear_words": 4135,
+  "articles": 117,
+  "original_words": 14059,
+  "clear_words": 5789,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -3106,7 +4066,49 @@
    "9.7.5.2.": 467,
    "9.7.5.3.": 54,
    "9.7.6.1.": 119,
-   "9.7.6.2.": 112
+   "9.7.6.2.": 112,
+   "9.9.1.1.": 28,
+   "9.9.1.2.": 30,
+   "9.9.2.1.": 104,
+   "9.9.2.2.": 30,
+   "9.9.2.3.": 27,
+   "9.9.2.4.": 51,
+   "9.9.3.1.": 51,
+   "9.9.3.4.": 62,
+   "9.9.4.1.": 29,
+   "9.9.4.2.": 311,
+   "9.9.4.3.": 108,
+   "9.9.4.4.": 121,
+   "9.9.4.5.": 112,
+   "9.9.4.6.": 130,
+   "9.9.4.7.": 154,
+   "9.9.5.1.": 28,
+   "9.9.5.2.": 30,
+   "9.9.5.3.": 90,
+   "9.9.5.4.": 27,
+   "9.9.5.5.": 181,
+   "9.9.5.6.": 36,
+   "9.9.5.7.": 20,
+   "9.9.5.8.": 40,
+   "9.9.5.9.": 31,
+   "9.9.6.1.": 158,
+   "9.9.7.1.": 107,
+   "9.9.7.4.": 159,
+   "9.9.7.5.": 24,
+   "9.9.7.6.": 37,
+   "9.9.8.1.": 136,
+   "9.9.8.3.": 31,
+   "9.9.8.4.": 42,
+   "9.9.8.5.": 172,
+   "9.9.8.6.": 316,
+   "9.9.11.1.": 24,
+   "9.9.11.2.": 65,
+   "9.9.11.3.": 99,
+   "9.9.11.4.": 314,
+   "9.9.11.5.": 80,
+   "9.9.12.1.": 25,
+   "9.9.12.2.": 77,
+   "9.9.12.3.": 180
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -3148,7 +4150,10 @@
    "groups": [
     "exits",
     "doors",
-    "fire"
+    "fire",
+    "exit-protection",
+    "exit-clear",
+    "exit-signs"
    ]
   },
   {
