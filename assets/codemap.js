@@ -34,15 +34,16 @@
   const money = n => 'CA$' + fmt(Math.round(n));
   const VIEWS = {
     clear: {legend: [['auto', 'Rewritten and checked automatically on 3D models'], ['done', 'Rewritten in plain words'], ['bug', 'Rewritten, and we found a bug in the original'], ['todo', 'Not rewritten yet']]},
+    drawn: {legend: [['dall', 'Every rule of the Article is drawn'], ['dsome', 'Some of its rules are drawn'], ['dnone', 'Rewritten, not drawn'], ['todo', 'Not rewritten yet']]},
     paid: {legend: [['spaid', 'Needs at least one standard you have to buy'], ['sview', 'Free to read on screen only (no copy to keep)'], ['sfree', 'Only free standards'], ['sunk', 'Cites a standard whose access we have not checked yet'], ['snone', 'Cites no standard']]},
     town: {legend: [['ttight', 'The by-law sets a stricter or different rule on this subject'], ['trepeat', 'The by-law repeats or adds to the code on this subject'], ['added', 'Only in the by-law: the code has no rule on it'], ['prov', 'Changed by the province, not the town'], ['same', 'Same as the national code']]},
     place: {legend: [['changed', 'Changed by this place'], ['added', 'Added by this place (not in the national code)'], ['removed', 'Removed or revoked by this place'], ['edition', 'Different because it uses another national edition'], ['minor', 'Wording only'], ['same', 'Same as the national code'], ['out', 'Not compared']]}
   };
-  const makeViews = () => [{id: 'clear', name: 'Clear Code rewrite', group: 'Our rewrite'}, {id: 'paid', name: 'Paid standards', group: 'Mandatory standards'},
+  const makeViews = () => [{id: 'clear', name: 'Clear Code rewrite', group: 'Our rewrite'}, ...(Object.keys(M.clear).length && window.BKArt ? [{id: 'drawn', name: 'Clear Code drawings', group: 'Our rewrite'}] : []), {id: 'paid', name: 'Paid standards', group: 'Mandatory standards'},
     ...M.codes.map(c => ({id: c.code, name: c.name, group: c.kind === 'edition' ? 'National editions' : c.kind === 'city' ? 'Cities' : 'Provinces and territories', c})),
     ...(M.towns || []).map(t => ({id: t.code, name: t.name, group: 'Towns', town: t}))];
   let views = makeViews(), code = 'NBC';
-  const vkind = id => id === 'clear' || id === 'paid' ? id : id.startsWith('T-') ? 'town' : 'place';
+  const vkind = id => id === 'clear' || id === 'paid' || id === 'drawn' ? id : id.startsWith('T-') ? 'town' : 'place';
   const ACCESS = {free: 'Free', view: 'Free to view', paid: 'Paid'};
   // the standards an Article makes mandatory, and the worst access among them
   const stdOf = k => (M.std[k] || []).map(n => M.standards[n]);
@@ -79,9 +80,14 @@
     return Object.values(parts).map(p => ({...p, secs: Object.values(p.secs).map(s => ({...s, v: s.arts.reduce((t, a) => t + a.w, 0)})).sort((a, b) => b.v - a.v)}))
       .map(p => ({...p, v: p.secs.reduce((t, s) => t + s.v, 0)})).sort((a, b) => b.v - a.v);
   }
+  // the book volume a rule is read in, from the Article it rewrites
+  const volOf = (id, k) => { const [d, num] = k.split('|'), p = num.split('.')[0]; return id.startsWith('p3-') ? '3' : d === 'A' ? 'a' : d === 'C' || p === '1' ? 'general' : p === '7' || p === '8' ? '7-8' : p; };
+  const bookUrl = (id, k) => { const v = volOf(id, k); return `book.html${v === '9' ? '' : '?part=' + v}#r-${esc(id)}`; };
+  const rulesOf = k => M.rules[k] || (M.clear[k] ? [M.clear[k].id] : []);
   function status(view, a) {
     const k = `${a.d}|${a.a}`;
     if (view.id === 'clear') return M.clear[k] ? M.clear[k].s : 'todo';
+    if (view.id === 'drawn') { const r = rulesOf(k), n = r.filter(id => BKArt.has(id)).length; return !r.length ? 'todo' : n === r.length ? 'dall' : n ? 'dsome' : 'dnone'; }
     if (view.id === 'paid') return a.added ? 'snone' : stdStatus(k);
     if (a.added) return 'added';
     if (view.town) {
@@ -124,6 +130,9 @@
       const done = (counts.auto || 0) + (counts.done || 0) + (counts.bug || 0), dw = (wcount.auto || 0) + (wcount.done || 0) + (wcount.bug || 0), tw = Object.values(wcount).reduce((a, b) => a + b, 0);
       $('#cm-head').innerHTML = code !== 'NBC' ? `<b>${esc(codeName())}: ${fmt(all)} Articles, none rewritten in plain words yet</b><span>We started with the Building Code. This map shows the size of the work ahead, and the standards each Article makes mandatory (pick Paid standards).</span>`
         : `<b>${(100 * dw / tw).toFixed(1)}% of the national building code rewritten in plain words: ${fmt(done)} of ${fmt(all)} Articles</b><span>${fmt(counts.auto || 0)} checked automatically on 3D models · ${fmt(counts.bug || 0)} with a bug found in the original · ${fmt(counts.todo || 0)} still to rewrite. ${partProgress()}</span>`;
+    } else if (view.id === 'drawn') {
+      const ids = new Set(Object.keys(byKey).flatMap(rulesOf)), n = [...ids].filter(id => BKArt.has(id)).length;
+      $('#cm-head').innerHTML = `<b>${fmt(n)} of ${fmt(ids.size)} Clear Code rules drawn</b><span>${fmt(counts.dall || 0)} Articles fully drawn · ${fmt(counts.dsome || 0)} partly · ${fmt(counts.dnone || 0)} rewritten but not drawn · ${fmt(counts.todo || 0)} not rewritten. Click a box to see its drawings.</span>`;
     } else if (view.id === 'paid') {
       const paid = new Set(), view_ = new Set(), unk = new Set(); let nPaid = 0, nView = 0, nFree = 0, nUnk = 0;
       for (const a of M.articles) { const k = `${a.d}|${a.a}`, st = stdStatus(k);
@@ -165,6 +174,7 @@
   function pctOf(p, view) {
     let n = 0, t = 0;
     for (const s of p.secs) for (const a of s.arts) { const st = status(view, a); t++; if (view.id === 'clear' ? st !== 'todo' : ['changed', 'removed', 'added', 'edition', 'ttight', 'trepeat'].includes(st)) n++; }
+    if (view.id === 'drawn') { n = 0; for (const s of p.secs) for (const a of s.arts) if (status(view, a) === 'dall') n++; return `${Math.round(100 * n / t)}% drawn`; }
     if (view.id === 'paid') { n = 0; for (const s of p.secs) for (const a of s.arts) if (status(view, a) === 'spaid') n++; return `${Math.round(100 * n / t)}% need a paid standard`; }
     if (view.town) return n ? `${fmt(n)} touched by the by-law` : 'not touched';
     return view.id === 'clear' ? `${Math.round(100 * n / t)}% rewritten` : st0(view, p) ? 'not compared' : `${Math.round(100 * n / t)}% different`;
@@ -173,7 +183,7 @@
 
   // ---- interaction
   const tip = $('#cm-tip'), det = $('#cm-detail');
-  const SNAME = Object.fromEntries([...VIEWS.clear.legend, ...VIEWS.paid.legend, ...VIEWS.place.legend, ...VIEWS.town.legend]);
+  const SNAME = Object.fromEntries([...VIEWS.clear.legend, ...VIEWS.drawn.legend, ...VIEWS.paid.legend, ...VIEWS.place.legend, ...VIEWS.town.legend]);
   let byKey = Object.fromEntries(M.articles.map(a => [`${a.d}|${a.a}`, a]));
   const inOrder = () => [...M.articles, ...Object.values(added)].sort((x, y) => x.d.localeCompare(y.d) || artCmp(x.a, y.a)).map(a => `${a.d}|${a.a}`);
   const artName = k => { const [d, a] = k.split('|'); return d === 'L' ? 'Town by-law' : `${d === 'B' ? '' : 'Division ' + d + ', '}Article ${a}`; };
@@ -226,9 +236,10 @@
     const view = views.find(v => v.id === cur), st = status(view, a), [d, num] = k.split('|'), pk = `${d}-${num.split('.')[0]}`;
     if (a.town) return openTown(k, a, view, st, focus);
     const secNum = num.split('.').slice(0, 2).join('.'), subNum = num.split('.').slice(0, 3).join('.');
-    const rules = M.rules[k] || (M.clear[k] ? [M.clear[k].id] : []), bugs = M.bugs[k] || [];
+    const rules = rulesOf(k), bugs = M.bugs[k] || [];
     const secBugs = [...new Set([...(M.bug_sections[`${d}|${secNum}`] || []), ...(M.bug_sections[`${d}|${subNum}`] || [])])].filter(b => !bugs.includes(b));
     const stds = a.added ? [] : stdOf(k).slice().sort((x, y) => ['paid', 'view', 'free'].indexOf(x.a) - ['paid', 'view', 'free'].indexOf(y.a) || x.n.localeCompare(y.n));
+    const figs = window.BKArt ? rules.filter(id => BKArt.has(id)) : [];
     const bugList = (ids, t) => ids.map(id => `<li><a href="bugs.html#${esc(id)}">${esc(id)}</a> <span data-bug="${esc(id)}">${esc(t[id] || '')}</span></li>`).join('');
     const where = view.c ? (view.c.kind === 'edition' ? 'diff.html' : `diff.html#${encodeURIComponent(view.c.code)}`) : '';
     det.innerHTML = `<button type="button" class="cm-x" aria-label="Close the details">×</button>
@@ -236,9 +247,10 @@
       <h2 tabindex="-1">${artName(k)} <span>${esc(a.t)}</span></h2>
       <p class="cm-st-now"><i class="cm-a ${st}"></i><b>${esc(view.name)}:</b> ${esc(SNAME[st] || st)}${a.added ? '. This Article is not in the national code.' : ''}</p>
       <div class="cm-cols">
-        <section><h3>Clear Code</h3>${rules.length ? `<ul>${rules.map(id => `<li><a href="book.html${id.startsWith('p3-') ? '?part=3' : ''}#r-${esc(id)}">Read rule <code>${esc(id)}</code></a></li>`).join('')}</ul>` : `<p class="muted">Not rewritten in plain words yet. ${code !== 'NBC' ? 'We started with the Building Code.' : 'Not yet: the rewrite goes Part by Part.'}</p>`}</section>
+        <section><h3>Clear Code</h3>${rules.length ? `<ul>${rules.map(id => `<li><a href="${bookUrl(id, k)}">Read rule <code>${esc(id)}</code></a></li>`).join('')}</ul>` : `<p class="muted">Not rewritten in plain words yet. ${code !== 'NBC' ? 'We started with the Building Code.' : 'Not yet: the rewrite goes Part by Part.'}</p>`}</section>
         <section><h3>Bugs</h3>${bugs.length || secBugs.length ? `${bugs.length ? `<ul>${bugList(bugs, {})}</ul>` : '<p class="muted">None logged on this Article.</p>'}${secBugs.length ? `<p class="cm-sub">About its whole Section or Subsection:</p><ul>${bugList(secBugs, {})}</ul>` : ''}` : '<p class="muted">None logged. <a href="report.html">Report one</a>.</p>'}</section>
         <section class="cm-wide"><h3>Standards it makes mandatory</h3>${stds.length ? `<ul class="cm-stds">${stds.map(s => `<li><span class="cm-acc ${s.a}">${ACCESS[s.a] || 'Not checked'}</span> <b>${esc(s.p)} ${esc(s.n)}</b> ${esc(s.t)}${s.guess ? ' <em>(access judged from the publisher)</em>' : ''}${s.a === 'paid' ? (s.cad != null ? ` <em>about ${money(s.cad)}</em>` : ' <em>price not published</em>') : s.a === 'view' ? ` <em>free to read on screen${s.cad != null ? `, about ${money(s.cad)} for a copy to keep` : ''}</em>` : ''}</li>`).join('')}</ul><p class="cm-sub"><a href="standards.html">How we checked access and prices</a></p>` : `<p class="muted">${a.added || (d !== 'B' && code === 'NBC') ? 'Not counted here: we only read the standards cited in Division B of the national code.' : 'Cites no outside standard.'}</p>`}</section>
+        ${figs.length ? `<section class="cm-wide"><h3>Drawings</h3><div class="cm-figs">${figs.map(id => `<a href="${bookUrl(id, k)}" aria-label="Read rule ${esc(id)}">${BKArt.rule({id, title: a.t})}</a>`).join('')}</div></section>` : ''}
         ${view.town && townMap[k] ? `<section class="cm-wide"><h3>${esc(view.name)} by-law on this subject</h3><ul>${townMap[k].map(x => `<li><b>${esc(x.t)}</b>${x.r === 'tightens' ? ' (towns usually ask more than the code)' : ''}: ${esc(x.v)}${x.art ? ` <span class="muted">(by-law ${esc(x.art)})</span>` : ''}</li>`).join('')}</ul><p class="cm-sub">${esc((M.subjects[townMap[k][0].sid] || {}).why || '')}</p></section>` : ''}
         ${view.c ? `<section class="cm-wide"><h3>${esc(view.c.name)}</h3><p><a href="${where}">Compare ${esc(view.c.name)} with the national code</a>${view.c.how === 'amendments' ? ' (read from its amendment list)' : ''}.</p></section>` : ''}
       </div>`;
