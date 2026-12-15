@@ -495,6 +495,17 @@
 
   // ---------- output ----------
   const escA = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+  W.lobby = ['Drawing: the money loop. Public money pays a private body to write a standard, the building code makes that standard mandatory, and the people who must follow it pay to read it.',
+    big(46, 42, 1.6, civic(0, 0)) + T(70, 128, '1. Public money') + T(70, 143, 'grants to write standards', 'sm tm') +
+    P('M130 82h50', 'm dash') + P('M174 76l7 6l-7 6', 'm') + G('go', coin(132, 82), { x: 44, t: 2.4 }) +
+    big(200, 38, 1.5, doc(0, 0, 'Standard', 46, 56, 'ns')) + T(234, 142, '2. Standard written', '') + T(234, 157, 'by a private body', 'sm tm') +
+    P('M286 82h50', 'm dash') + P('M330 76l7 6l-7 6', 'm') +
+    big(356, 38, 1.5, doc(0, 0, 'Code', 46, 56, 'as')) + G('pulse', check(418, 46, 8), { t: 3 }) + T(390, 142, '3. Code makes it law') + T(390, 157, 'you must comply with it', 'sm tm') +
+    P('M442 82h50', 'm dash') + P('M486 76l7 6l-7 6', 'm') +
+    big(512, 38, 1.5, doc(0, 0, 'Copy', 46, 56, 'bs') + lock(40, 50)) + G('blink', T(604, 66, '$', 'tb big'), { t: 2 }) + T(546, 142, '4. Pay to read it') + T(546, 157, 'sold per copy', 'sm tm') +
+    P('M546 34V16H394', 'm dash') + P('M236 16H70V34', 'm dash') + P('M64 28l6 7l6-7', 'm') + T(315, 20, 'the same public pays again', 'sm tb')];
+
   function svg(key) {
     const wide = W[key], e = wide || S[key];
     if (!e) return '';
