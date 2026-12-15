@@ -22,7 +22,7 @@
 (function (root) {
   'use strict';
   const VERSION = '1.0.0';
-  const BODY = 1800, STEP = 220, WC_STEP = 13, WC_SLOPE = 1 / 12, WC_HALF = 400, TURN_HALF = 850, HEAD = 1950, GUARD = 900, DROP = 600;
+  const BODY = 1800, STEP = 220, WC_STEP = 13, WC_SLOPE = 1 / 12, WC_HALF = 400, TURN_HALF = 850, HEAD = 1950, GUARD = 900, DROP = 600, LEAF_LOSS = 60;
 
   // ---------- loaders ----------
   const IFC_KIND = t => {
@@ -69,6 +69,17 @@
         for (const o of objs) { let r = out.get(o); if (!r) out.set(o, r = {}); if (!(nm in r)) r[nm] = v; }
       }
     }
+    // how each door opens (IfcDoorStyle / IfcDoorType through IfcRelDefinesByType, or the door's own OperationType)
+    const OP = /\.((?:SINGLE|DOUBLE)_[A-Z_]*|[A-Z_]*(?:SWING|SLIDING|FOLDING|REVOLVING|ROLLINGUP)[A-Z_]*)\./;
+    const styles = new Map(), re2 = /#(\d+)\s*=\s*(IFCDOORSTYLE|IFCDOORTYPE|IFCRELDEFINESBYTYPE|IFCDOOR|IFCDOORSTANDARDCASE)\s*\(([\s\S]*?)\);\s*(?=#|ENDSEC)/g;
+    const rels = [];
+    while ((m = re2.exec(text))) {
+      const op = (m[3].match(OP) || [])[1];
+      if (/STYLE|TYPE$/.test(m[2]) && m[2] !== 'IFCRELDEFINESBYTYPE') { if (op) styles.set(+m[1], op); }
+      else if (m[2] === 'IFCRELDEFINESBYTYPE') rels.push(ids(m[3]));
+      else if (op) { let r = out.get(+m[1]); if (!r) out.set(+m[1], r = {}); r._op = op; }
+    }
+    for (const refs of rels) { const t = refs.pop(), op = styles.get(t); if (!op) continue; for (const o of refs) { let r = out.get(o); if (!r) out.set(o, r = {}); if (!r._op) r._op = op; } }
     return out;
   }
 
@@ -103,6 +114,7 @@
           const X = T[0] * x + T[4] * y + T[8] * z + T[12] - tx, Y = T[1] * x + T[5] * y + T[9] * z + T[13] - ty, Z = T[2] * x + T[6] * y + T[10] * z + T[14] - tz;
           out[k * 3] = X * 1000; out[k * 3 + 1] = -Z * 1000; out[k * 3 + 2] = Y * 1000; // web-ifc is y-up in metres; we use z-up millimetres
         }
+        if (e.kind === 'door' && !e.axes) e.axes = { x: [T[0], -T[2]], y: [-T[8], T[10]] }; // the door's own x (along the leaf) and y (the side it swings to) in plan
         e.parts.push(out); g.delete();
       }
     };
@@ -381,7 +393,9 @@
     const groundZ = isFinite(G.groundZ) ? G.groundZ : Math.min(...starts.map(i => G.z[i]));
     const walkOk = (i, j, k) => walkEdge(G, i, j, k);
     const clr = clearance(G); T('clearance');
-    const wcCan = i => clr[i] >= WC_HALF - C * 0.25;
+    // a door whose clear width (leaf less open leaf and stop) is under the wheelchair's width stops it, whatever the map says
+    const tightDoor = new Set(doors.filter(([e]) => e.props.OverallWidth && e.props.OverallWidth - LEAF_LOSS < 2 * WC_HALF).map(([, di]) => di));
+    const wcCan = i => clr[i] >= WC_HALF - C * 0.25 && !(doorAt[i] >= 0 && tightDoor.has(doorAt[i]));
     const wcOk = (i, j, k) => wheelEdge(G, i, j, k) && wcCan(j) && (k < 4 || (G.nb[i * 8 + (G.DIRS[k][0] > 0 ? 0 : 1)] >= 0 && G.nb[i * 8 + (G.DIRS[k][1] > 0 ? 2 : 3)] >= 0));
     const walk = dijkstra(G, starts, walkOk); T('walk');
     // the wheelchair user arrives anywhere on the ground near an outside door where there is room for the chair
@@ -445,7 +459,8 @@
       if (stair !== undefined) r.blocker = { kind: 'stair', text: 'the only way there is by stairs, with no ramp or lift' };
       else if (step) r.blocker = { kind: 'step', text: `${di >= 0 ? `at ${doorName(doorAt[di])}, ` : ''}a ${Math.round(step)} mm step or threshold; a wheelchair can roll over ${WC_STEP} mm at most` };
       else if (steep > WC_SLOPE + 0.01) r.blocker = { kind: 'slope', text: `a slope of 1 in ${Math.round(1 / steep)}; a wheelchair needs 1 in 12 or gentler` };
-      else if (di >= 0) { const e = els[doorAt[di]]; r.blocker = { kind: 'door', text: `${doorName(doorAt[di])} leaves only about ${narrow} mm of clear width; a wheelchair needs about 800 mm and the code asks for 850 mm` }; }
+      else if (di >= 0) { const e = els[doorAt[di]], cw = e.props.OverallWidth ? Math.round((e.props.OverallWidth - LEAF_LOSS) / 10) * 10 : narrow; r.blocker = cw < 2 * WC_HALF ? { kind: 'door', text: `${doorName(doorAt[di])} leaves only about ${cw} mm of clear width; a wheelchair needs about 800 mm and the code asks for 850 mm` }
+        : { kind: 'narrow', text: `the way through ${doorName(doorAt[di])} is only about ${narrow} mm wide once the walls and furniture beside it are counted; a wheelchair needs about 800 mm` }; }
       else r.blocker = { kind: 'narrow', text: `the way in is only about ${narrow} mm wide; a wheelchair needs about 800 mm` };
       r.blockAt = p[k];
     }
@@ -520,7 +535,38 @@
     const levels = []; for (const z of pk) { const l = levels[levels.length - 1]; if (l && z - l.z < 1200) { if ((bins.get(z / 50) || 0) > l.n) { l.z = z; l.n = bins.get(z / 50); } } else levels.push({ z, n: bins.get(z / 50) || 0 }); }
     levels.forEach(l => { l.name = levelName(l.z); });
     return { version: VERSION, G, walk, wc, clr, starts, startNote, sky, doorAt, roomOf, rooms: main, hazards: hz, items, traffic, trips, levels, groundZ, ms: Date.now() - t0,
-      doors: doors.map(([e]) => ({ name: e.name, width: e.props.OverallWidth, outside: extDoors.has(els.indexOf(e)) })) };
+      doors: doors.map(([e, di]) => doorPlan(e, di)) };
+
+    // each door as an architect draws it in plan: the opening, the leaf and its swing
+    function doorPlan(e, di) {
+      const t = e.tris; let ax = e.axes && e.axes.x, ay = e.axes && e.axes.y, guessed = false;
+      const len = v => v ? Math.hypot(v[0], v[1]) : 0;
+      if (!(len(ax) > 0.5 && len(ay) > 0.5 && Math.abs(ax[0] * ay[0] + ax[1] * ay[1]) < 0.3)) {
+        // no usable placement: the long direction of the door in plan is its width
+        let mx = 0, my = 0, n = t.length / 3; for (let i = 0; i < t.length; i += 3) { mx += t[i]; my += t[i + 1]; } mx /= n; my /= n;
+        let sxx = 0, syy = 0, sxy = 0; for (let i = 0; i < t.length; i += 3) { const dx = t[i] - mx, dy = t[i + 1] - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
+        const a = 0.5 * Math.atan2(2 * sxy, sxx - syy); ax = [Math.cos(a), Math.sin(a)]; ay = [-Math.sin(a), Math.cos(a)]; guessed = true;
+      }
+      const lx = len(ax), ly = len(ay); ax = [ax[0] / lx, ax[1] / lx]; ay = [ay[0] / ly, ay[1] / ly];
+      let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+      for (let i = 0; i < t.length; i += 3) { const u = t[i] * ax[0] + t[i + 1] * ax[1], v = t[i] * ay[0] + t[i + 1] * ay[1]; if (u < u0) u0 = u; if (u > u1) u1 = u; if (v < v0) v0 = v; if (v > v1) v1 = v; }
+      const at = (u, v) => [u * ax[0] + v * ay[0], u * ax[1] + v * ay[1]];
+      const op = e.props._op || (guessed ? '' : 'SINGLE_SWING_LEFT'), uc = (u0 + u1) / 2, leafW = Math.min(e.props.OverallWidth || (u1 - u0), u1 - u0);
+      // looking the way the door swings (+y), is the left jamb at the high or the low end of x?
+      const leftHigh = (ax[0] * -ay[1] + ax[1] * ay[0]) > 0;
+      const leaves = [];
+      if (/SLIDING|FOLDING|ROLLING|REVOLVING/.test(op)) { /* drawn as an opening only */ }
+      else if (/^DOUBLE/.test(op)) { leaves.push(-1, 1); }
+      else leaves.push((/RIGHT/.test(op) ? !leftHigh : leftHigh) ? 1 : -1);
+      const legs = leaves.map(side => { const w = leaves.length > 1 ? leafW / 2 : leafW, hu = uc + side * leafW / 2, tipU = hu - side * w;
+        return { hinge: at(hu, v1), closed: at(tipU, v1), open: at(hu, v1 + w), r: w, sweep: side }; });
+      const dn = []; for (let i = 0; i < N; i++) if (doorAt[i] === di) dn.push(i);
+      // clear width: the leaf width less the open leaf and the door stop (our assumption), or else measured on the map
+      const clear = e.props.OverallWidth ? Math.round((e.props.OverallWidth - LEAF_LOSS) / 10) * 10 : dn.length ? Math.round(2 * Math.max(...dn.map(i => clr[i])) / 10) * 10 : null;
+      return { name: e.name, label: doorName(di), width: e.props.OverallWidth || Math.round(u1 - u0), outside: extDoors.has(di), z: e.box ? e.box.zl : 0,
+        jambs: [at(u0, (v0 + v1) / 2), at(u1, (v0 + v1) / 2)], leaves: legs, guessed: guessed || !e.props._op, clear,
+        used: dn.some(i => isFinite(walk.dist[i])), wheelOk: clear == null ? null : clear >= 2 * WC_HALF, codeOk: clear == null ? null : clear >= 850 };
+    }
   }
 
   const api = { VERSION, fromIfc, fromVim, build, run, path, ifcProps };
