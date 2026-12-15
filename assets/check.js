@@ -77,54 +77,94 @@
   }
 
   // ---------- model input ----------
-  let model = null; // { text, name } for IFC, { buf, name } for VIM
+  let model = null; // { text, name } for IFC, { buf, name } for VIM; credit = where a catalogue model came from
   let overrides = {};
+  let fills = {}; // facts the person filled in for every part that lacked them
+  const Q = new URLSearchParams(location.search);
   const isVim = name => /\.vim$/i.test(name);
   let vimLib = null; // the VIM reader library is only fetched when a .vim file arrives
   const needVim = () => vimLib || (vimLib = new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = document.getElementById('vim-lib').getAttribute('href');
     s.onload = ok; s.onerror = () => { vimLib = null; no(new Error('Could not load the VIM reader.')); }; document.head.appendChild(s);
   }));
-  async function load(data, name, ov, to3d) { model = isVim(name) ? { buf: data, name } : { text: data, name }; overrides = { ...(ov || {}) }; await run(); (to3d ? box3d : $('#out')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  async function load(data, name, opt) {
+    const o = opt || {};
+    model = isVim(name) ? { buf: data, name } : { text: data, name };
+    model.title = o.title; model.credit = o.credit;
+    overrides = { ...(o.overrides || {}) }; fills = {};
+    await run();
+    (o.to3d ? box3d : $('#out')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const problem = (title, text) => { $('#out').innerHTML = `<div class="box key"><p class="lbl">${esc(title)}</p><p>${esc(text)}</p></div>`; };
+  const busy = t => { $('#out').innerHTML = `<p class="ck-busy" role="status"><span class="ck-spin" aria-hidden="true"></span>${esc(t)}</p>`; };
   document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', async () => {
     b.disabled = true;
     const r = await fetch(b.dataset.sample); const t = await r.text();
     b.disabled = false;
+    history.replaceState(null, '', '?sample=' + (/mistakes/.test(b.dataset.sample) ? 'mistakes' : 'house'));
     load(t, b.dataset.sample.split('/').pop());
   }));
-  // ---------- gallery of tested buildings ----------
-  (async () => {
-    let g; try { g = await (await fetch('data/examples/gallery.json')).json(); } catch (e) { return; }
-    const lic = l => l.url ? `<a href="${esc(l.url)}">${esc(l.name)}</a>` : esc(l.name);
-    for (const box of document.querySelectorAll('.ck-cards')) {
-      box.innerHTML = g.items.filter(it => it.group === box.dataset.group).map(it => `<article class="ck-card">
-        ${it.thumb ? `<img src="${esc(it.thumb)}" alt="${esc(it.title)} in 3D, coloured by result" loading="lazy" width="660" height="412">` : ''}
-        <h4>${esc(it.title)} <span class="tag">${it.kind.toUpperCase()}</span></h4>
-        <p>${esc(it.about)}</p>
-        <p class="fine">${esc(it.by)}${it.home ? ` (<a href="${esc(it.home)}">source</a>)` : ''}. Licence: ${lic(it.licence)}.${it.size_mb ? ` ${it.size_mb} MB.` : ''}</p>
-        <p class="ck-card-go">${it.url ? `<button class="btn primary" data-gal="${esc(it.id)}">See it in 3D</button> <a class="fine" href="?model=${esc(it.id)}#3d">Link</a> · <a class="fine" href="${esc(it.url)}" download>Download</a>` : `<a class="btn ghost" href="${esc(it.link)}">Get it from the catalogue</a>`}</p>
-      </article>`).join('');
+
+  // ---------- a tested building from the 3D examples page (models.html) ----------
+  async function loadGallery(id) {
+    const g = await get('data/examples/gallery.json');
+    const it = g && g.items.find(x => x.id === id && x.url);
+    if (!it) return problem('Model not found', `There is no example named ${id}. See the 3D examples page.`);
+    busy(`Loading ${it.title}…`);
+    try {
+      const r = await fetch(it.url); if (!r.ok) throw new Error('HTTP ' + r.status);
+      const name = decodeURIComponent(it.url.split('/').pop());
+      await load(it.kind === 'vim' ? await r.arrayBuffer() : await r.text(), name, { overrides: it.overrides, to3d: location.hash === '#3d', title: it.title, credit: `${esc(it.by)}${it.home ? ` (<a href="${esc(it.home)}">source</a>)` : ''}. Licence: ${it.licence.url ? `<a href="${esc(it.licence.url)}">${esc(it.licence.name)}</a>` : esc(it.licence.name)}.` });
+    } catch (e) { problem(`Could not load ${it.title}`, e.message); }
+  }
+
+  // ---------- a design from the federal Housing Design Catalogue, fetched from CMHC's own server ----------
+  const TERMS_KEY = 'obc-cmhc-terms';
+  const cat = await get('data/examples/cmhc-catalogue.json');
+  const catOk = $('#cat-ok'), catGo = $('#cat-go'), catRegion = $('#cat-region'), catDesign = $('#cat-design'), catSay = $('#cat-say');
+  const accepted = () => { try { return localStorage.getItem(TERMS_KEY) === 'yes'; } catch (e) { return false; } };
+  if (cat && catGo) {
+    const regions = [...new Map(cat.items.map(i => [i.region, i.region_name])).entries()];
+    catRegion.innerHTML = regions.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('');
+    const fillDesigns = () => {
+      catDesign.innerHTML = cat.items.filter(i => i.region === catRegion.value).flatMap(i => i.ifc.map((f, n) => `<option value="${esc(i.id)}|${n}">${esc(i.title)}${i.ifc.length > 1 ? ` (${esc(f.name.replace(/\.ifc$/i, '').replace(/^.*?(option[ _]?\d+)$/i, '$1').replace(/_/g, ' ').toLowerCase())})` : ''} · ${f.mb} MB</option>`)).join('');
+    };
+    catRegion.addEventListener('change', fillDesigns); fillDesigns();
+    catOk.checked = accepted();
+    catOk.addEventListener('change', () => { try { catOk.checked ? localStorage.setItem(TERMS_KEY, 'yes') : localStorage.removeItem(TERMS_KEY); } catch (e) { /* private mode: the tick lasts for this visit */ } catSay.textContent = ''; });
+    catGo.addEventListener('click', () => { const [id, n] = catDesign.value.split('|'); loadCmhc(id, Number(n)); });
+  }
+  async function loadCmhc(id, n) {
+    const it = cat && cat.items.find(x => x.id === id);
+    if (!it) return problem('Design not found', `The catalogue has no design named ${id}.`);
+    const f = it.ifc[n] || it.ifc[0];
+    catRegion.value = it.region; catRegion.dispatchEvent(new Event('change')); catDesign.value = `${it.id}|${it.ifc.indexOf(f)}`;
+    if (!catOk.checked) {
+      catSay.textContent = 'Tick the box to accept CMHC\'s terms first, then press the button.'; catSay.className = 'ck-cat-say no';
+      $('#cat').scrollIntoView({ behavior: 'smooth', block: 'center' }); catOk.focus(); return;
     }
-    document.querySelectorAll('[data-gal]').forEach(b => b.addEventListener('click', async () => {
-      const it = g.items.find(x => x.id === b.dataset.gal);
-      const was = b.textContent; b.disabled = true; b.textContent = 'Loading…';
-      try {
-        const r = await fetch(it.url); if (!r.ok) throw new Error('HTTP ' + r.status);
-        const name = decodeURIComponent(it.url.split('/').pop());
-        history.replaceState(null, '', `?model=${encodeURIComponent(it.id)}#3d`);
-        await load(it.kind === 'vim' ? await r.arrayBuffer() : await r.text(), name, it.overrides, true);
-      } catch (e) { $('#out').innerHTML = `<div class="box key"><p class="lbl">Could not load ${esc(it.title)}</p><p>${esc(e.message)}</p></div>`; }
-      b.disabled = false; b.textContent = was;
-    }));
-    const want = new URLSearchParams(location.search).get('model');
-    if (want) document.querySelector(`[data-gal="${CSS.escape(want)}"]`)?.click();
-  })();
+    catGo.disabled = true; catSay.className = 'ck-cat-say';
+    try {
+      const got = await OBCCmhc.load(it.package, { file: f.name, progress: t => { catSay.textContent = t; busy(t); } });
+      catSay.textContent = `Loaded ${got.name} from CMHC (${(got.bytes / 1048576).toFixed(1)} MB fetched).`;
+      history.replaceState(null, '', `?cmhc=${encodeURIComponent(it.id)}${it.ifc.length > 1 ? '&file=' + it.ifc.indexOf(f) : ''}`);
+      if (!Q.get('place') || placeId === 'NB-fredericton') { placeId = it.place; showPlace(); }
+      await load(got.text, got.name, { title: `${it.title}, ${it.region_name}`, credit: `Source: Canada Mortgage and Housing Corporation (CMHC), <a href="${esc(it.page)}">Housing Design Catalogue: ${esc(it.title)}, ${esc(it.region_name)}</a>, 2025. Fetched from CMHC's server by your browser just now and not stored on this site. CMHC has not reviewed or endorsed these results. Under CMHC's terms a catalogue design cannot be used for a permit until qualified local professionals have completed it.` });
+    } catch (e) {
+      catSay.textContent = ''; $('#out').innerHTML = `<div class="box key"><p class="lbl">Could not load the design from CMHC</p><p>${esc(e.message)} You can still <a href="${esc(it.page)}">download its technical package</a>, unzip it and drop the .ifc file from its BIM folder above.</p></div>`;
+    }
+    catGo.disabled = false;
+  }
 
   const file = $('#file'), drop = $('#drop');
   const readFile = f => {
     if (!f) return;
-    if (!/\.(ifc|vim)$/i.test(f.name)) { $('#out').innerHTML = `<div class="box key"><p class="lbl">Not a model file</p><p>${esc(f.name)} is not an .ifc or .vim file. Export one from your design program first.</p></div>`; return; }
-    const fr = new FileReader(); fr.onload = () => load(fr.result, f.name);
+    if (/\.zip$/i.test(f.name)) { // a catalogue package dropped whole: take the model out of it
+      const fr = new FileReader(); fr.onload = async () => { try { const got = await OBCCmhc.fromBuffer(fr.result); history.replaceState(null, '', location.pathname); load(got.text, got.name); } catch (e) { problem('Could not read the zip file', e.message); } };
+      return fr.readAsArrayBuffer(f);
+    }
+    if (!/\.(ifc|vim)$/i.test(f.name)) return problem('Not a model file', `${f.name} is not an .ifc or .vim file. Export one from your design program first.`);
+    const fr = new FileReader(); fr.onload = () => { history.replaceState(null, '', location.pathname); load(fr.result, f.name); };
     isVim(f.name) ? fr.readAsArrayBuffer(f) : fr.readAsText(f);
   };
   file.addEventListener('change', () => readFile(file.files[0]));
@@ -139,25 +179,32 @@
 
   // ---------- formatting ----------
   const unitOf = k => (FACTS[k] || {}).type;
+  const num = (v, d) => Number(v).toLocaleString('en-CA', { maximumFractionDigits: d === undefined ? 2 : d });
   function fmt(k, v) {
     if (v === true) return 'yes'; if (v === false) return 'no'; if (v === null || v === undefined) return 'not given';
     const t = unitOf(k);
-    if (t === 'mm') return `${Number(v).toLocaleString('en-CA')} mm`;
-    if (t === 'm2') return `${Number(v).toLocaleString('en-CA', { maximumFractionDigits: 2 })} m²`;
-    if (k === 'stair_class') return { private: 'private (serves one home)', public: 'public', service: 'service' }[v] || v;
+    if (t === 'mm') return `${num(v, 0)} mm`;
+    if (t === 'm2') return `${num(v)} m²`;
+    if (t === 'minutes') return `${num(v, 0)} min`;
+    if (k === 'stair_class') return { private: 'private (serves one home)', public: 'shared by several homes', service: 'service' }[v] || v;
     if (k === 'group') return { C: 'residential (Group C)' }[v] || 'Group ' + v;
-    return String(v);
+    if (k === 'door_role') return { room: 'room door', outside: 'door to the outside', bathroom: 'bathroom door', garage: 'door to the garage' }[v] || v;
+    return typeof v === 'number' ? num(v) : String(v);
   }
   const label = k => (FACTS[k] || {}).label || k.replace(/_/g, ' ');
   function says(c) {
+    if (c.test === 'condition') return `${c.required || label(c.fact)} (${Object.entries(c.actual || {}).map(([k, v]) => `${label(k).toLowerCase()}: ${fmt(k, v)}`).join('; ')})`;
     if (c.test === 'equals') return `${label(c.fact)}: ${fmt(c.fact, c.actual)}${c.ok ? '' : `, must be ${fmt(c.fact, c.required)}`}`;
     if (c.test === 'present') return `${label(c.fact)}: ${c.actual ? 'present' : 'none'}${c.ok ? '' : `, ${c.required ? 'required' : 'not allowed'}`}`;
     const req = fmt(c.fact, c.required);
     return `${label(c.fact)}: ${fmt(c.fact, c.actual)}; ${c.test === 'min' ? 'at least' : 'at most'} ${req}${c.required_from ? ` (${label(c.required_from.fact)}${c.required_from.plus ? ' + ' + c.required_from.plus + ' mm' : ''})` : ''}`;
   }
-  const STATUS = { pass: ['Pass', 'ok'], fail: ['Fail', 'no'], 'missing-info': ['Missing from the model', 'miss'], 'not-automated': ['Needs a person', 'person'] };
-  const FROM = { ifc: 'from the model', obc: 'from an OpenBuildingCode property', derived: 'worked out', assumed: 'assumed', user: 'set by you' };
+  const STATUS = { pass: ['Pass', 'ok'], fail: ['Fail', 'no'], 'missing-info': ['Not in the model', 'miss'], 'not-automated': ['Unclear rule', 'person'] };
+  const FROM = { ifc: 'read from the model', obc: 'read from the model', derived: 'worked out', assumed: 'assumed', user: 'you set this' };
+  const chip = p => p ? `<span class="ck-from ${p.from === 'obc' ? 'ifc' : p.from}">${FROM[p.from]}</span>` : '';
   const prov = (code) => provName[code] || code;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+  const KINDS = [['home', 'The whole building', 'building'], ['storey', 'Floors', 'floor'], ['room', 'Rooms', 'room'], ['bedroom', 'Bedrooms', 'bedroom'], ['hallway', 'Hallways and corridors', 'hallway'], ['door', 'Doors', 'door'], ['separation', 'Walls between homes', 'wall'], ['stair', 'Stairs', 'stair'], ['guard', 'Guards', 'guard']];
 
   // ---------- run ----------
   let last = null;
@@ -167,19 +214,41 @@
     let parsed;
     const t0 = performance.now();
     try {
-      if (model.buf) { out.innerHTML = '<p class="fine">Reading the VIM file…</p>'; await needVim(); parsed = await OBCVim.read(model.buf, model.name, { overrides }); }
+      if (model.buf) { busy('Reading the VIM file…'); await needVim(); parsed = await OBCVim.read(model.buf, model.name, { overrides }); }
       else parsed = OBCIfc.read(model.text, model.name, { overrides });
     }
-    catch (e) { out.innerHTML = `<div class="box key"><p class="lbl">Could not read the file</p><p>${esc(e.message)}</p></div>`; return; }
+    catch (e) { return problem('Could not read the file', e.message); }
+    // a model that names its town (OpenBEP project parameters) sets the place, once
+    if (!model.placed) {
+      model.placed = true;
+      const pr = parsed.project || {};
+      if (pr.municipality || pr.province) {
+        const pc = pr.province && (Object.keys(provName).find(c => c.toLowerCase() === pr.province.trim().toLowerCase() || provName[c].toLowerCase() === pr.province.trim().toLowerCase()));
+        const t = pr.municipality && towns.find(x => x.name.toLowerCase() === pr.municipality.trim().toLowerCase() && (!pc || x.prov === pc));
+        if (t || pc) { placeId = t ? t.id : pc; showPlace(); model.placedBy = true; }
+      }
+    }
     const t1 = performance.now();
     const ap = await applies(placeId);
     const placeName = ap ? ap.a.place.name + (ap.a.place.kind === 'municipality' ? ', ' + prov(ap.a.place.province) : '') : placeId;
     const t2 = performance.now();
-    const report = await OBCEngine.check({
+    const check = () => OBCEngine.check({
       place: { id: placeId, name: placeName, ruleset_stack: ap ? ap.a.ruleset_stack : 'NBC2020', ...(ap ? { applies_url: `https://openbuildingcode.ca/api/v1/applies/${placeId}.json`, as_of: ap.a.as_of } : {}) },
       rulesets: [{ id: 'clear-code/nbc2020-part9', title: 'Clear Code: Part 9 houses and small buildings (pilot), rules with a named part of the design', code: 'NBC 2020', based_on: 'National Building Code of Canada 2020, Part 9 (pilot)', url: 'https://openbuildingcode.ca/data/code/nbc2020-part9.json', valid_here: ap && ap.rs ? ap.rs.valid_here : 'unknown', amended_articles: ap ? ap.changed : [], doc: subset }],
       elements: parsed.elements
     });
+    let report = await check();
+    // facts the person filled in once, for every part that lacks them
+    const byId = Object.fromEntries(parsed.elements.map(e => [e.id, e]));
+    for (let pass = 0; pass < 4 && Object.keys(fills).length; pass++) {
+      let changed = false;
+      for (const r of report.results) for (const m of (r.missing || [])) {
+        const e = byId[r.element];
+        if (e && fills[m] !== undefined && e.facts[m] === undefined) { e.facts[m] = fills[m]; (parsed.provenance[e.id] = parsed.provenance[e.id] || {})[m] = { from: 'user', note: 'You filled this in for every part that lacked it' }; changed = true; }
+      }
+      if (!changed) break;
+      report = await check();
+    }
     const t3 = performance.now();
     last = { parsed, report, ap, ms: { read: t1 - t0, check: t3 - t2 } };
     render(last);
@@ -190,104 +259,205 @@
     const res = report.results.filter(r => r.status !== 'not-applicable');
     const by = s => res.filter(r => r.status === s);
     const n = { pass: by('pass').length, fail: by('fail').length, miss: by('missing-info').length, person: by('not-automated').length };
+    const elOf = Object.fromEntries(report.elements.map(e => [e.id, e]));
     const personRules = [...new Set(by('not-automated').map(r => r.rule))];
+    const failRules = [...new Set(by('fail').map(r => r.rule))];
     const amended = res.filter(r => r.source.amended_here);
     const placeShort = report.place.name;
     const D = report.decision.outcome;
+    // missing facts, most-wanted first
+    const missing = {};
+    for (const r of by('missing-info')) for (const m of r.missing) { const x = missing[m] = missing[m] || { checks: 0, els: new Set(), rules: new Set() }; x.checks++; x.els.add(r.element); x.rules.add(r.rule); }
+    // smoke alarms left out of the drawing are one question (under About the building), not five
+    const noAlarms = parsed.alarms_drawn === false;
+    const alarmWait = noAlarms ? by('missing-info').filter(r => r.missing.every(m => /^alarm/.test(m))).length : 0;
+    const missKeys = Object.keys(missing).filter(k => !(noAlarms && /^alarm/.test(k))).sort((a, b) => missing[b].checks - missing[a].checks);
     const head = {
-      reject: [`Would be refused: ${n.fail} problem${n.fail > 1 ? 's' : ''} to fix`, 'no'],
-      incomplete: [`Can't decide yet: ${n.miss} check${n.miss > 1 ? 's need' : ' needs'} a fact the model doesn't hold`, 'miss'],
+      reject: [`${plural(failRules.length, 'rule is', 'rules are')} broken`, 'no'],
+      incomplete: [missKeys.length ? `No failures found, but ${plural(missKeys.length + (alarmWait ? 1 : 0), 'fact is', 'facts are')} missing` : 'No failures found, but the smoke alarms are not drawn', 'miss'],
       refer: [amended.length ? 'Passes every national check a computer can make' : 'Passes every check a computer can make', 'ok'],
-      approve: ['Approved by arithmetic alone', 'ok']
+      approve: ['Passes every check', 'ok']
     }[D];
-    const sub = D === 'refer'
-      ? `${personRules.length} rule${personRules.length > 1 ? 's' : ''} still need a person, because the code words ${personRules.length > 1 ? 'them' : 'it'} in a way a computer can't decide${amended.length ? `, and ${amended.length} result${amended.length > 1 ? 's' : ''} rest on articles ${esc(prov(ap.a.place.province || ap.a.place.id))} changes` : ''}. Today, a person would review the whole house.`
-      : D === 'reject' ? 'Each failure below names the rule, the article it comes from and the number that broke it.' : D === 'incomplete' ? 'Add the missing facts to the model (see below) or fill them in under About the building.' : '';
+    const sub = D === 'refer' && !personRules.length ? `No rule failed and no fact is missing. ${amended.length ? `${plural(amended.length, 'result rests', 'results rest')} on articles ${esc(prov(ap.a.place.province || ap.a.place.id))} changes, so read the local text for those.` : 'These rules have not yet been compared line by line with the code in force here, so confirm the local changes.'}`
+      : D === 'refer'
+      ? `${plural(personRules.length, 'rule')} can't be decided by a computer because of how the code words ${personRules.length > 1 ? 'them' : 'it'}${amended.length ? `, and ${plural(amended.length, 'result rests', 'results rest')} on articles ${esc(prov(ap.a.place.province || ap.a.place.id))} changes` : ''}. They are listed at the bottom.`
+      : D === 'reject' ? `${plural(n.fail, 'check')} failed on ${plural(new Set(by('fail').map(r => r.element)).size, 'part')} of the building. Each one names the rule, the article and the number that broke it.`
+      : D === 'incomplete' ? `The model doesn't say, so ${plural(n.miss, 'check')} can't be made. Answer once below and every check that waits on it runs.`
+      : 'Every rule that applies was decided by arithmetic.';
     const time = ms.read + ms.check;
-    const kinds = [['home', 'The whole house'], ['storey', 'Storeys'], ['stair', 'Stairs'], ['guard', 'Guards'], ['bedroom', 'Bedrooms']];
     const elStatus = id => { const rs = res.filter(r => r.element === id); return rs.some(r => r.status === 'fail') ? 'no' : rs.some(r => r.status === 'missing-info') ? 'miss' : rs.length ? 'ok' : 'na'; };
+    const home = report.elements.find(e => e.kind === 'home') || report.elements[0];
+    const f = home ? home.facts : {};
+    const hp = (home && parsed.provenance[home.id]) || {};
+    const units = f.dwelling_units || (f.is_house ? (f.secondary_suite ? 2 : 1) : undefined);
+    const what = f.is_house ? (f.secondary_suite ? 'A house with a secondary suite' : 'A house') : units ? `A building with ${units} homes` : 'A building with several homes';
+    const name = model.title || modelName(parsed.building.name, model.name);
+    const go = (id, t) => `<button class="linklike" data-go="${esc(id)}">${esc(t)}</button>`;
 
     let h = `<section class="ck-result">
       <div class="box ck-verdict ${head[1]}">
-        <p class="lbl">Result for ${esc(modelName(parsed.building.name, model.name))} in ${esc(placeShort)} <span class="tag">demonstration, not a permit</span></p>
+        <p class="lbl">${esc(name)} in ${esc(placeShort)} <span class="tag">demonstration, not a permit</span></p>
         <h2>${esc(head[0])}</h2>
         <p>${sub}</p>
         <div class="ck-tiles">
           <div class="ck-tile ok"><b>${n.pass}</b>checks passed</div>
           <div class="ck-tile no"><b>${n.fail}</b>failed</div>
-          <div class="ck-tile miss"><b>${n.miss}</b>missing from the model</div>
-          <div class="ck-tile person"><b>${n.person}</b>need a person</div>
+          <div class="ck-tile miss"><b>${n.miss}</b>wait on ${plural(missKeys.length + (alarmWait ? 1 : 0), 'missing fact')}</div>
+          <div class="ck-tile person"><b>${n.person}</b>rest on ${plural(personRules.length, 'unclear rule')}</div>
         </div>
-        <p class="fine">Read the model and made ${res.length} check${res.length > 1 ? 's' : ''} on ${report.elements.length} parts of the house in <b>${time < 1000 ? Math.max(1, Math.round(time)) + ' milliseconds' : (time / 1000).toFixed(1) + ' seconds'}</b>, in your browser. Report id <code title="${esc(report.id)}">${esc(report.id.slice(7, 19))}</code>: the same model and the same rules always give this id and these results.
+        <p class="fine">${esc(what)}, ${f.storeys ? plural(f.storeys, 'storey') : 'storeys not known'}${parsed.counts.spaces ? ', ' + plural(parsed.counts.spaces, 'room') : ''}. Read the model and made ${plural(res.length, 'check')} on ${plural(report.elements.length, 'part')} of it in <b>${time < 1000 ? Math.max(1, Math.round(time)) + ' milliseconds' : (time / 1000).toFixed(1) + ' seconds'}</b>, in your browser. Report id <code title="${esc(report.id)}">${esc(report.id.slice(7, 19))}</code>: the same model and the same rules always give the same id.
         <button class="linklike" id="dl">Download the report (open format, JSON)</button></p>
+        ${model.credit ? `<p class="fine ck-credit">${model.credit}</p>` : ''}
       </div>`;
 
     h += siteChecks(parsed);
+
+    // 1. what to fix
+    if (n.fail) {
+      h += `<div class="box ck-sum no"><p class="lbl">What to fix</p><ul class="ck-list">${failRules.map(id => {
+        const rs = by('fail').filter(r => r.rule === id), r0 = rs[0];
+        const items = rs.map(r => { const v = (r.checks || []).filter(c => !c.ok).map(c => c.test === 'condition' ? says(c) : typeof c.actual === 'boolean' ? '' : fmt(c.fact, c.actual)).filter(Boolean).join(', '); return go(r.element, elOf[r.element]?.label || 'part') + (v ? ': ' + esc(v) : ''); });
+        const c0 = (r0.checks || []).find(c => !c.ok);
+        const need = c0 && (c0.test === 'min' || c0.test === 'max') ? `${label(c0.fact)} must be ${c0.test === 'min' ? 'at least' : 'at most'} ${fmt(c0.fact, c0.required)}` : c0 && c0.test === 'equals' ? (typeof c0.required === 'boolean' ? `Required: ${label(c0.fact).replace(/^./, x => x.toLowerCase())}` : `${label(c0.fact)} must be ${fmt(c0.fact, c0.required)}`) : '';
+        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r0.title)}</a></b> <span class="ck-art">${esc(r0.source.provision)}</span>${r0.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br>${need ? esc(need) + '. ' : ''}Fails on ${items.slice(0, 6).join('; ')}${items.length > 6 ? `; and ${items.length - 6} more` : ''}.</li>`;
+      }).join('')}</ul></div>`;
+    }
+
+    // 2. what the model doesn't say: one answer fills every part
+    const filled = Object.keys(fills);
+    if (missKeys.length || filled.length || alarmWait) {
+      const input = k => {
+        const t = unitOf(k), v = fills[k];
+        if (t === 'bool') return `<select data-fill="${esc(k)}"><option value="">choose…</option><option value="true"${v === true ? ' selected' : ''}>yes</option><option value="false"${v === false ? ' selected' : ''}>no</option></select>`;
+        if (t === 'mm' || t === 'm2' || t === 'count' || t === 'minutes' || t === 'number') return `<input type="number" step="any" data-fill="${esc(k)}" value="${v ?? ''}" aria-label="${esc(label(k))}"> <span class="fine">${{ mm: 'mm', m2: 'm²', minutes: 'minutes' }[t] || ''}</span>`;
+        return `<input type="text" data-fill="${esc(k)}" value="${esc(v ?? '')}" aria-label="${esc(label(k))}">`;
+      };
+      h += `<div class="box ck-sum miss"><p class="lbl">What the model doesn't say</p>
+        <p>These facts are not in the file. If one value is true for every part, type it once here. Otherwise add it to the model as a property named <code>OpenBuildingCode.<i>name</i></code> on each part.</p>
+        <div class="table-wrap"><table class="ck-fill"><tbody>${[...missKeys, ...filled.filter(k => !missing[k])].map(k => {
+          const m = missing[k]; const els = m ? [...m.els] : [];
+          return `<tr><th scope="row">${esc(label(k))}${(FACTS[k] || {}).help ? `<br><span class="fine">${esc(FACTS[k].help)}</span>` : ''}<br><code>${esc(k)}</code></th>
+            <td>${input(k)}${fills[k] !== undefined ? ` <button class="linklike" data-unfill="${esc(k)}">clear</button>` : ''}</td>
+            <td class="fine">${m ? `${plural(m.checks, 'check waits', 'checks wait')} on it, on ${els.length <= 3 ? els.map(id => go(id, elOf[id]?.label || 'part')).join(', ') : plural(els.length, 'part') + ` (${els.slice(0, 2).map(id => go(id, elOf[id]?.label || 'part')).join(', ')}…)`}` : 'Filled in by you for every part that lacked it'}</td></tr>`;
+        }).join('')}</tbody></table></div>${alarmWait ? `<p><b>Smoke alarms are not drawn in this model</b>, so ${plural(alarmWait, 'alarm check waits', 'alarm checks wait')}. They are usually on the electrical drawings. If the model is meant to be complete, say so under About the building and the alarm checks will fail instead.</p>` : ''}</div>`;
+    }
+
+    // 3. about the building: every fact, where it came from, and a way to change it
+    const row = (k, text, control, extra) => {
+      const p = hp[k];
+      return `<tr><th scope="row">${text}</th><td>${control}</td><td>${chip(p)} <span class="fine">${p && p.from !== 'user' ? esc(p.note || '') : p && p.was ? `The model gave ${esc(fmt(k, p.was.v))} (${esc(FROM[p.was.from])}).` : ''}${extra || ''}</span>${p && p.from === 'user' ? ` <button class="linklike" data-reset="${esc(k)}">undo</button>` : ''}</td></tr>`;
+    };
+    const cb = (k, v) => `<select data-ov="${k}" data-type="bool" aria-label="${esc(label(k))}"><option value="true"${v ? ' selected' : ''}>yes</option><option value="false"${v ? '' : ' selected'}>no</option></select>`;
+    const nb = (k, v, min, unit) => `<input type="number" min="${min}" step="1" data-ov="${k}" value="${v ?? ''}" aria-label="${esc(label(k))}">${unit ? ` <span class="fine">${unit}</span>` : ''}`;
+    const stairs = report.elements.filter(e => e.kind === 'stair');
+    const sharedN = stairs.filter(e => e.facts.serves_one_home === false).length;
+    const assumedN = ['dwelling_units', 'secondary_suite', 'sprinklered', 'storeys', 'building_area', 'group'].filter(k => hp[k] && hp[k].from === 'assumed').length;
+    h += `<details class="box ck-about" open><summary><b>About the building</b> <span class="fine">${esc(what.toLowerCase())}, ${f.storeys ? plural(f.storeys, 'storey') : 'storeys not known'}, ${f.building_area != null ? 'footprint ' + num(f.building_area, 0) + ' m²' : 'footprint not known'}${assumedN ? `, ${plural(assumedN, 'assumption')}` : ''}</span></summary>
+      <p class="fine">The rules that apply depend on these facts. Each one says where it came from. Change any that is wrong and the checks run again.</p>
+      <div class="table-wrap"><table class="ck-facts-t"><tbody>
+        ${parsed.project && (parsed.project.address || parsed.project.municipality || parsed.project.zone) ? `<tr><th scope="row">Site</th><td colspan="2">${esc([parsed.project.address, parsed.project.municipality, parsed.project.province].filter(Boolean).join(', '))}${parsed.project.zone ? ` · zone ${esc(parsed.project.zone)}` : ''} <span class="ck-from ifc">read from the model</span>${model.placedBy ? ' <span class="fine">The place above was set from it.</span>' : ''}</td></tr>` : ''}
+        ${row('dwelling_units', 'Homes in the building', nb('dwelling_units', units, 1))}
+        ${row('secondary_suite', 'One of them is a secondary suite<br><span class="fine">a second, smaller home inside a house</span>', cb('secondary_suite', f.secondary_suite))}
+        ${units > 1 && stairs.length ? `<tr><th scope="row">Stairs shared by several homes</th><td><select data-ov="stairs_shared" data-type="tri"><option value="">worked out for each stair</option><option value="true"${overrides.stairs_shared === true ? ' selected' : ''}>all shared</option><option value="false"${overrides.stairs_shared === false ? ' selected' : ''}>each inside one home</option></select></td><td>${overrides.stairs_shared === undefined ? '<span class="ck-from derived">worked out</span>' : '<span class="ck-from user">you set this</span>'} <span class="fine">${sharedN} of ${plural(stairs.length, 'stair')} treated as shared. A shared stair has tighter limits on steps and width.</span></td></tr>` : ''}
+        ${row('storeys', 'Storeys above ground', nb('storeys', f.storeys, 1))}
+        ${row('building_area', 'Footprint', nb('building_area', f.building_area, 1, 'm²'), f.building_area > 600 ? ' Over 600 m²: Part 9 does not apply.' : '')}
+        ${row('sprinklered', 'Sprinklers throughout', cb('sprinklered', f.sprinklered))}
+        ${parsed.alarms_drawn === false || overrides.alarms_drawn !== undefined ? `<tr><th scope="row">Smoke alarms</th><td><select data-ov="alarms_drawn" data-type="tri"><option value="">not drawn in this model</option><option value="true"${overrides.alarms_drawn === true ? ' selected' : ''}>the model is complete: there are none</option></select></td><td>${overrides.alarms_drawn === true ? '<span class="ck-from user">you set this</span>' : '<span class="ck-from assumed">assumed</span>'} <span class="fine">The model holds no smoke alarm. They are usually on the electrical drawings, so the alarm checks wait instead of failing.</span></td></tr>` : ''}
+      </tbody></table></div></details>`;
+
     // what applies here
     if (ap) {
       const a = ap.a, rs = ap.rs || {};
-      h += `<div class="box info ck-applies"><p class="lbl">What applies in ${esc(placeShort)}</p>
-        <p><b>${esc(a.ruleset_stack_label || a.ruleset_stack)}</b>.</p>
+      h += `<details class="box info ck-applies"><summary><b>What applies in ${esc(placeShort)}</b> <span class="fine">${esc(a.ruleset_stack_label || a.ruleset_stack)}${rs.valid_here === 'yes' ? '' : amended.length ? `, ${plural(amended.length, 'result')} on changed articles` : ''}</span></summary>
         <ol class="ck-layers">${(a.layers || []).map(l => `<li><span class="ck-lv">${esc(l.level)}</span> ${esc(l.name || (l.code === 'CA' ? 'National Building Code of Canada' : l.code))}${l.edition && !String(l.name || '').includes(l.edition) ? ' ' + esc(l.edition) : ''}${l.building_code_in_force ? `: building code ${esc(l.building_code_in_force)}` : ''}${l.meaning ? `. ${esc(l.meaning)}` : ''}</li>`).join('')}</ol>
         <p>${rs.valid_here === 'yes' ? `The rules checked here match the code in force: ${esc((rs.why || 'no local change to the articles they encode').replace(/\.+$/, ''))}.` : `${esc(rs.why || '')} ${amended.length ? `${amended.length} of the results below rest on a changed article and are marked <span class="ck-amend">changed here</span>: read the local text for those.` : 'None of the results below rest on a changed article.'}`}</p>
-        <p class="fine"><a href="find.html">Find your code</a> for the official sources. For software: <a href="api/v1/applies/${esc(placeId)}.json">api/v1/applies/${esc(placeId)}.json</a>.</p></div>`;
+        <p class="fine"><a href="find.html">Find your code</a> for the official sources. For software: <a href="api/v1/applies/${esc(placeId)}.json">api/v1/applies/${esc(placeId)}.json</a>.</p></details>`;
     }
-
-    // about the building
-    const home = report.elements.find(e => e.kind === 'home') || report.elements[0];
-    const hp = (parsed.provenance[home.id] || {});
-    const f = home ? home.facts : {};
-    h += `<details class="box ck-about"${parsed.elements.length && (f.building_area === undefined || n.miss) ? ' open' : ''}><summary><b>About the building</b> <span class="fine">${esc(fmt('is_house', f.is_house) === 'yes' ? 'a house' : 'not a house')}, ${f.storeys ?? '?'} storey${f.storeys === 1 ? '' : 's'}, ${f.building_area != null ? f.building_area + ' m² footprint' : 'footprint not given'}${f.secondary_suite ? ', with a secondary suite' : ''}${f.sprinklered ? ', sprinklered' : ''}</span></summary>
-      <div class="ck-form">
-        <label><input type="checkbox" data-ov="is_house" ${f.is_house ? 'checked' : ''}> A house</label>
-        <label><input type="checkbox" data-ov="secondary_suite" ${f.secondary_suite ? 'checked' : ''}> With a secondary suite</label>
-        <label><input type="checkbox" data-ov="sprinklered" ${f.sprinklered ? 'checked' : ''}> Sprinklered</label>
-        <label>Storeys above ground <input type="number" min="1" max="20" data-ov="storeys" value="${f.storeys ?? ''}"></label>
-        <label>Footprint (m²) <input type="number" min="1" step="1" data-ov="building_area" value="${f.building_area ?? ''}"></label>
-      </div>
-      <p class="fine">${['is_house', 'secondary_suite', 'sprinklered', 'storeys', 'building_area'].map(k => hp[k] ? `${esc(label(k))}: ${esc(FROM[hp[k].from])}${hp[k].note ? ' (' + esc(hp[k].note) + ')' : ''}` : '').filter(Boolean).join('. ')}.</p></details>`;
 
     // drawing
     h += plans(parsed, res, elStatus);
 
-    // results by part of the house
-    h += `<h2>Every check, by part of the house</h2>`;
-    for (const [k, title] of kinds) {
+    // rooms as the checker understood them
+    if ((parsed.rooms || []).length) {
+      const R = parsed.rooms;
+      const types = {}; for (const r of R) types[r.type_label] = (types[r.type_label] || 0) + 1;
+      const multi = new Set(R.map(r => r.unit).filter(Boolean)).size > 1;
+      h += `<details class="box ck-rooms"><summary><b>How the rooms were read</b> <span class="fine">${Object.entries(types).sort((a, b) => b[1] - a[1]).map(([t, c]) => `${c} ${esc(t.toLowerCase())}`).join(', ')}</span></summary>
+        <p class="fine">The checker sorts rooms by their names, in English or French. Which rules a room gets depends on its kind: bedrooms need a smoke alarm and a way out, hallways a width, every room a ceiling height. ${f.occupant_load ? `Occupant load: <b>${f.occupant_load} people</b> (${esc((hp.occupant_load || {}).note || 'two per bedroom')}).` : ''} A room read wrongly? Rename it in the model.</p>
+        <div class="table-wrap"><table><thead><tr><th>Room</th><th>Read as</th><th>Floor</th>${multi ? '<th>Home</th>' : ''}<th>Area</th><th>Ceiling</th></tr></thead><tbody>${R.map(r => `<tr><td>${elOf[r.id] ? go(r.id, r.label) : esc(r.label)}</td><td>${esc(r.type_label)}</td><td>${esc(r.storey || '')}</td>${multi ? `<td>${esc(r.unit ? 'Unit ' + r.unit : '')}</td>` : ''}<td>${r.area ? num(r.area, 1) + ' m²' : ''}</td><td>${r.height ? num(r.height, 0) + ' mm' : '<span class="fine">not in the model</span>'}</td></tr>`).join('')}</tbody></table></div></details>`;
+    }
+
+    // every check, by part of the building
+    h += `<h2>Every check, by part of the building</h2><p class="fine">Parts with a failure or a missing fact are open. Parts that pass are folded: click one to see its checks and the facts read for it.</p>`;
+    for (const [k, title, one] of KINDS) {
       const els = report.elements.filter(e => e.kind === k);
       if (!els.length) continue;
-      h += `<h3>${title}</h3>`;
+      const sts = els.map(e => elStatus(e.id));
+      const cnt = c => sts.filter(s => s === c).length;
+      h += `<h3>${k === 'home' && f.is_house ? 'The whole house' : title} <span class="fine">${k === 'home' ? '' : `${els.length}: `}${[cnt('no') ? `<span class="ck-no">${cnt('no')} with a failure</span>` : '', cnt('miss') ? `${cnt('miss')} with a missing fact` : '', cnt('ok') ? `${cnt('ok')} pass` : ''].filter(Boolean).join(', ')}</span></h3>`;
       for (const e of els) {
         const rs = res.filter(r => r.element === e.id).sort((a, b) => ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(a.status) - ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(b.status));
         const st = elStatus(e.id);
         const pv = parsed.provenance[e.id] || {};
-        const shown = Object.keys(e.facts).filter(k2 => !['stair', 'bedroom', 'storey', 'home', 'group', 'occupancy', 'is_house', 'secondary_suite', 'serves_one_home', 'homes_served', 'sprinklered', 'service_only', 'storeys', 'building_area', 'off_grid'].includes(k2));
-        h += `<article class="ck-el ${st}" id="el-${esc(e.id)}">
-          <header><span class="ck-dot ${st}"></span><b>${esc(e.label)}</b> <span class="fine">${rs.filter(r => r.status === 'pass').length} passed${rs.some(r => r.status === 'fail') ? `, <span class="ck-no">${rs.filter(r => r.status === 'fail').length} failed</span>` : ''}${rs.some(r => r.status === 'missing-info') ? `, ${rs.filter(r => r.status === 'missing-info').length} missing` : ''}${rs.some(r => r.status === 'not-automated') ? `, ${rs.filter(r => r.status === 'not-automated').length} need a person` : ''}</span></header>
-          <ul class="ck-rows">${rs.map(r => row(r)).join('')}</ul>
-          ${shown.length ? `<details class="ck-facts"><summary>${shown.length} facts read for this ${esc(k === 'home' ? 'house' : k)}</summary><ul>${shown.map(k2 => `<li><span>${esc(label(k2))}</span> <b>${esc(fmt(k2, e.facts[k2]))}</b> <span class="fine">${pv[k2] ? esc(FROM[pv[k2].from]) + ': ' + esc(pv[k2].note) : ''}</span></li>`).join('')}</ul></details>` : ''}
-        </article>`;
+        const shown = Object.keys(e.facts).filter(k2 => k === 'home' ? !['home'].includes(k2) : !(k2 in f && f[k2] === e.facts[k2]) && !['stair', 'bedroom', 'storey', 'room', 'hallway', 'door', 'separation', 'guard'].includes(k2));
+        const c = s => rs.filter(r => r.status === s).length;
+        h += `<details class="ck-el ${st}" id="el-${esc(e.id)}"${st === 'no' || st === 'miss' ? ' open' : ''}>
+          <summary><span class="ck-dot ${st}"></span><b>${esc(e.label)}</b> <span class="fine">${[c('fail') ? `<span class="ck-no">${c('fail')} failed</span>` : '', c('missing-info') ? `${c('missing-info')} waiting on a fact` : '', c('not-automated') ? `${c('not-automated')} unclear` : '', `${c('pass')} passed`].filter(Boolean).join(', ')}</span></summary>
+          <ul class="ck-rows">${rs.map(r => line(r)).join('')}</ul>
+          ${shown.length ? `<details class="ck-facts"><summary>${plural(shown.length, 'fact')} read for this ${one}</summary><ul>${shown.map(k2 => `<li><span>${esc(label(k2))}</span> <b>${esc(fmt(k2, e.facts[k2]))}</b> ${chip(pv[k2])} <span class="fine">${pv[k2] ? esc(pv[k2].note || '') : ''}</span></li>`).join('')}</ul></details>` : ''}
+        </details>`;
       }
     }
-    if (!report.elements.some(e => e.kind === 'stair')) h += `<p class="box key">No stair found. Stairs are read from IfcStair and IfcStairFlight.</p>`;
+    if (!report.elements.some(e => e.kind === 'stair')) h += `<p class="fine">No stair in this model.</p>`;
 
-    // needs a person
-    if (personRules.length) {
-      h += `<h2>What a computer can't decide yet</h2><p>These ${personRules.length} rules are worded so that a person must judge them. Each one is a candidate for a clearer rule: a number, a yes or no, or a free standard.</p><ul class="ck-person">${personRules.map(id => { const r = ruleById[id]; const man = (r.require || []).filter(q => q.manual).map(q => q.manual); const at = by('not-automated').filter(x => x.rule === id).length;
-        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r.title)}</a></b> <span class="fine">${esc(provision(r))}, on ${at} part${at > 1 ? 's' : ''}</span><br>${esc(man.join(' '))}${(r.issues || []).length ? ` <span class="closes">${r.issues.map(i => `<a href="bugs.html#${esc(i)}">${esc(i)}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ul>`;
+    // checked on site
+    const site = {};
+    for (const r of res) for (const s of (r.site_checks || [])) (site[s] = site[s] || { n: 0, r }).n++;
+    if (Object.keys(site).length) {
+      h += `<details class="box ck-site"><summary><b>Left for the site inspection</b> <span class="fine">${plural(Object.keys(site).length, 'point')} a drawing can't show</span></summary>
+        <p class="fine">These are about how the thing is built or installed, not how it is drawn. They don't hold up the result: an inspector confirms them on site, as today.</p>
+        <ul>${Object.entries(site).map(([s, x]) => `<li>${esc(s)} <span class="fine"><a href="code.html#r-${esc(x.r.rule)}">${esc(x.r.title)}</a>, ${esc(x.r.source.provision)}, on ${plural(x.n, 'part')}</span></li>`).join('')}</ul></details>`;
     }
-    if (parsed.warnings.length) h += `<div class="box key"><p class="lbl">Notes on the model</p><ul>${parsed.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
-    h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} ${parsed.schema === 'VIM' ? 'Revit elements from the VIM file' : `IFC objects (${esc(parsed.schema)})`}: ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc(parsed.reader.version)}.</p></section>`;
+
+    // unclear rules
+    if (personRules.length) {
+      h += `<div class="box ck-sum person"><p class="lbl">Rules a computer can't decide</p><p>${plural(personRules.length, 'rule is', 'rules are')} worded so that two people can read ${personRules.length > 1 ? 'them' : 'it'} differently. We log each as a bug in the code, with a clearer wording to fix it.</p><ul class="ck-list">${personRules.map(id => { const r = ruleById[id]; const man = (r.require || []).filter(q => q.manual).map(q => q.manual); const at = by('not-automated').filter(x => x.rule === id).length;
+        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r.title)}</a></b> <span class="ck-art">${esc(provision(r))}</span> <span class="fine">on ${plural(at, 'part')}</span><br>${esc(man.join(' '))}${(r.issues || []).length ? ` <span class="closes">${r.issues.map(i => `<a href="bugs.html#${esc(i)}">${esc(i)}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ul></div>`;
+    }
+
+    // assumptions the result rests on
+    const asm = {};
+    for (const e of report.elements) for (const [k, p] of Object.entries(parsed.provenance[e.id] || {})) if (p.from === 'assumed' && e.facts[k] !== undefined) { const key = k + '|' + p.note; (asm[key] = asm[key] || { k, note: p.note, v: e.facts[k], n: 0 }).n++; }
+    const asmList = Object.values(asm);
+    if (asmList.length) h += `<details class="box ck-asm"><summary><b>What the checker assumed</b> <span class="fine">${plural(asmList.length, 'assumption')} the result rests on</span></summary><p class="fine">Where the model is silent and one answer is by far the usual one, the checker takes it and says so. Change the ones under About the building, or add the fact to the model.</p><ul>${asmList.map(a => `<li>${esc(label(a.k))}: <b>${esc(fmt(a.k, a.v))}</b>. <span class="fine">${esc(a.note || '')}${a.n > 1 ? `, on ${a.n} parts` : ''}</span></li>`).join('')}</ul></details>`;
+
+    if (parsed.warnings.length) h += `<details class="box key ck-notes"><summary><b>Notes on the model</b> <span class="fine">${plural(parsed.warnings.length, 'thing')} the reader skipped or could not tell</span></summary><ul>${parsed.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>`;
+    h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} ${parsed.schema === 'VIM' ? 'Revit elements from the VIM file' : `IFC objects (${esc(parsed.schema)})`}: ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.doors ?? 0} doors, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc((model.buf ? OBCVim : OBCIfc).VERSION)}.</p></section>`;
     $('#out').innerHTML = h;
     show3d(parsed, report);
 
+    const out = $('#out');
     $('#dl').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (model.name.replace(/\.(ifc|vim)$/i, '') || 'house') + '-report.json'; a.click();
     });
-    $('#out').querySelectorAll('[data-ov]').forEach(inp => inp.addEventListener('change', () => {
-      const k = inp.dataset.ov; overrides[k] = inp.type === 'checkbox' ? inp.checked : (inp.value === '' ? undefined : Number(inp.value)); run();
+    out.querySelectorAll('[data-ov]').forEach(inp => inp.addEventListener('change', () => {
+      const k = inp.dataset.ov, v = inp.value;
+      overrides[k] = inp.dataset.type === 'bool' ? v === 'true' : inp.dataset.type === 'tri' ? (v === '' ? undefined : v === 'true') : (v === '' ? undefined : Number(v));
+      if (k === 'dwelling_units' && overrides[k] === 1) overrides.secondary_suite = false;
+      run();
     }));
-    $('#out').querySelectorAll('[data-go]').forEach(g => g.addEventListener('click', () => { const t = document.getElementById('el-' + g.dataset.go); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); } }));
+    out.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => { delete overrides[b.dataset.reset]; run(); }));
+    out.querySelectorAll('[data-fill]').forEach(inp => inp.addEventListener('change', () => {
+      const k = inp.dataset.fill, v = inp.value, t = unitOf(k);
+      if (v === '') delete fills[k]; else fills[k] = t === 'bool' ? v === 'true' : inp.type === 'number' ? Number(v) : v;
+      run();
+    }));
+    out.querySelectorAll('[data-unfill]').forEach(b => b.addEventListener('click', () => { delete fills[b.dataset.unfill]; run(); }));
+    out.querySelectorAll('[data-go]').forEach(g => g.addEventListener('click', ev => {
+      const t = document.getElementById('el-' + g.dataset.go); if (!t) return;
+      ev.preventDefault(); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600);
+    }));
   }
 
   // ---------- 3D view, coloured by result ----------
@@ -296,12 +466,12 @@
   const href = id => document.getElementById(id).getAttribute('href');
   async function show3d(parsed, report) {
     const run = ++v3dRun;
-    const verdict = $('#out .ck-verdict'); verdict.after(box3d);
+    ($('#out .ck-applies') || $('#out .ck-about')).after(box3d);
     if (v3d) { v3d.dispose(); v3d = null; }
     const BTN = [['fail', 'no', 'Not compliant'], ['pass', 'ok', 'Compliant'], ['unclear', 'miss', 'Unclear'], ['all', 'all', 'Show all']];
     box3d.innerHTML = `<div class="ck-3d-head"><p class="lbl">The model in 3D</p><div class="ck-3d-btns" role="group" aria-label="Show parts by result">${BTN.map(([m, c, t]) => `<button class="b3 ${c}${m === 'all' ? ' on' : ''}" data-m="${m}" aria-pressed="${m === 'all'}">${t}<b data-n="${m}"></b></button>`).join('')}</div></div>
       <div class="ck-3d-view"><p class="fine ck-3d-wait">Loading the 3D viewer…</p></div>
-      <p class="fine">Drag to turn, right-drag to move, scroll to zoom. Coloured: the stairs, guards, bedrooms, windows and smoke alarms the rules checked. Red: at least one check fails. Green: passes every check a computer can make (some rules still need a person, listed below). Amber: unclear, because a fact is missing from the model or no rule could be checked by computer. Rules about the whole house aren't drawn. ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
+      <p class="fine">Drag to turn, right-drag to move, scroll to zoom. Coloured: the rooms, doors, stairs, guards, windows and smoke alarms the rules checked. Red: at least one check fails. Green: passes every check a computer can make (some rules still need a person, listed below). Amber: unclear, because a fact is missing from the model or no rule could be checked by computer. Rules about the whole house aren't drawn. ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
     const view = box3d.querySelector('.ck-3d-view');
     try {
       const v = await OBC3D.show(view, { kind: model.buf ? 'vim' : 'ifc', data: model.buf || model.text, parts: parsed.parts, results: report.results, base: { vim: href('vim-web'), ifc: href('ifc-view'), wasm: new URL('assets/vendor/', location.href).href } });
@@ -318,20 +488,20 @@
     }
   }
 
+
   function provision(r) { const s = r.source || {}; return (s.division === 'A' ? 'Division A, ' : '') + (s.sentences || []).map(x => s.article + x).join(', ') || s.article; }
-  function row(r) {
+  function line(r) {
     const [t, c] = STATUS[r.status];
     const fails = (r.checks || []).filter(x => !x.ok), oks = (r.checks || []).filter(x => x.ok);
     let what = '';
-    if (r.status === 'fail') what = fails.map(says).join('. ');
-    else if (r.status === 'pass') what = oks.map(says).join('. ') || 'Applies, nothing more to check';
-    else if (r.status === 'missing-info') what = `Not in the model: ${r.missing.map(m => `${label(m)} (add <code>OpenBuildingCode.${esc(m)}</code>)`).join(', ')}`;
-    else what = (r.not_automated || []).join(' ') + (oks.length ? ` The numbers pass: ${oks.map(says).join('. ')}.` : '');
-    return `<li class="ck-row ${c}"><span class="ck-chip ${c}">${t}</span><span class="ck-rule"><a href="code.html#r-${esc(r.rule)}">${esc(r.title)}</a> <span class="ck-art">${esc(r.source.provision)}</span>${r.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br><span class="ck-what">${r.status === 'missing-info' ? what : esc(what)}</span></span></li>`;
+    if (r.status === 'fail') what = esc(fails.map(says).join('. '));
+    else if (r.status === 'pass') what = esc(oks.map(says).join('. ') || 'Applies, and nothing in it can fail on a drawing');
+    else if (r.status === 'missing-info') what = `Waiting on: ${r.missing.map(m => esc(label(m))).join(', ')}`;
+    else what = esc((r.not_automated || []).join(' ') + (oks.length ? ` The numbers pass: ${oks.map(says).join('. ')}.` : ''));
+    if ((r.site_checks || []).length) what += ` <span class="ck-onsite">On site: ${esc(r.site_checks.join(' '))}</span>`;
+    return `<li class="ck-row ${c}"><span class="ck-chip ${c}">${t}</span><span class="ck-rule"><a href="code.html#r-${esc(r.rule)}">${esc(r.title)}</a> <span class="ck-art">${esc(r.source.provision)}</span>${r.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br><span class="ck-what">${what}</span></span></li>`;
   }
 
-  // Floor plans of every storey, side by side, at one scale. Rooms in thin line, stairs and guards coloured by result,
-  // smoke alarms as the drafting symbol (a circle marked S), and a dashed red circle where an alarm is required but missing.
   function plans(parsed, res, elStatus) {
     const P = parsed.plan.filter(p => p.rooms.length || p.items.length);
     if (!P.length) return '';
@@ -347,8 +517,8 @@
     const svgs = P.map(p => {
       let s = '';
       for (const r of p.rooms) {
-        const st = r.bedroom ? elStatus(r.id) : 'na';
-        s += poly(r.pts, 'pl-room' + (r.bedroom ? ' bed ' + st : ''), r.bedroom ? `data-go="${esc(r.id)}"` : '');
+        const st = elStatus(r.id);
+        s += poly(r.pts, 'pl-room' + (st !== 'na' ? ' bed ' + st : ''), st !== 'na' ? `data-go="${esc(r.id)}"` : '');
       }
       for (const i of p.items) {
         const st = elStatus(i.id);
@@ -379,8 +549,11 @@
     const bar = 2000 * k;
     return `<div class="box ck-plans"><p class="lbl">Floor plans read from the model</p><div class="pl-row">${svgs.join('')}</div>
       <p class="fine pl-key"><svg viewBox="0 0 ${bar + 40} 22" width="${bar + 40}" height="22" aria-hidden="true"><path class="pl-scale" d="M4 14h${bar}M4 9v10M${4 + bar / 2} 11v6M${4 + bar} 9v10"/><text class="pl-sub" x="${bar + 10}" y="18">2 m</text></svg>
-      <span><i class="k ok"></i>passes</span> <span><i class="k no"></i>fails</span> <span><i class="k miss"></i>missing facts</span> <span><b class="ks">S</b> smoke alarm</span> <span><b class="ks km">!</b> alarm required, none found</span> <span>Click a stair, guard or bedroom for its checks.</span></p></div>`;
+      <span><i class="k ok"></i>passes</span> <span><i class="k no"></i>fails</span> <span><i class="k miss"></i>missing facts</span> <span><b class="ks">S</b> smoke alarm</span> <span><b class="ks km">!</b> alarm required, none found</span> <span>Click a room, stair or guard for its checks.</span></p></div>`;
   }
 
-  if (new URLSearchParams(location.search).get('sample')) document.querySelector(`[data-sample$="${new URLSearchParams(location.search).get('sample') === 'mistakes' ? 'mistakes.ifc' : 'sample-house.ifc'}"]`)?.click();
+  // ---------- what the address asks for ----------
+  if (Q.get('cmhc')) loadCmhc(Q.get('cmhc'), Number(Q.get('file') || 0));
+  else if (Q.get('model')) loadGallery(Q.get('model'));
+  else if (Q.get('sample')) document.querySelector(`[data-sample$="${Q.get('sample') === 'mistakes' ? 'mistakes.ifc' : 'sample-house.ifc'}"]`)?.click();
 })();
