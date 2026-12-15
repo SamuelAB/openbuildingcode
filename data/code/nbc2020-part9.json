@@ -174,6 +174,22 @@
   {
    "id": "energy-tiers",
    "title": "Energy tiers: better than the minimum"
+  },
+  {
+   "id": "excavation",
+   "title": "Digging and backfill"
+  },
+  {
+   "id": "dampproofing",
+   "title": "Keeping water and radon out"
+  },
+  {
+   "id": "drainage",
+   "title": "Drains, sumps and grading"
+  },
+  {
+   "id": "footings",
+   "title": "Footings and foundation walls"
   }
  ],
  "rules": [
@@ -10327,12 +10343,1446 @@
     ],
     "table": "9.36.8.11."
    }
+  },
+  {
+   "id": "strip-topsoil",
+   "group": "excavation",
+   "title": "Remove topsoil and roots",
+   "plain": "Strip topsoil and plants from under the building. Where termites are a problem, also remove stumps, roots and wood debris to 300 mm deep. The bottom of every excavation must be free of organic material.",
+   "require": [
+    {
+     "manual": "No topsoil or organics under the building."
+    }
+   ],
+   "source": {
+    "article": "9.12.1.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "no-standing-water",
+   "group": "excavation",
+   "title": "No standing water",
+   "plain": "Keep excavations free of standing water.",
+   "require": [
+    {
+     "manual": "Pump out water."
+    }
+   ],
+   "source": {
+    "article": "9.12.1.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "no-frozen-bottom",
+   "group": "excavation",
+   "title": "Don't let the bottom freeze",
+   "plain": "Keep the bottom of the excavation from freezing during construction.",
+   "require": [
+    {
+     "manual": "Protect from frost."
+    }
+   ],
+   "source": {
+    "article": "9.12.1.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "undisturbed-soil",
+   "group": "excavation",
+   "title": "Dig to undisturbed soil",
+   "plain": "Dig foundations down to undisturbed soil.",
+   "require": [
+    {
+     "manual": "Bear on undisturbed soil."
+    }
+   ],
+   "source": {
+    "article": "9.12.2.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-depth",
+   "group": "excavation",
+   "title": "How deep foundations go",
+   "plain": "Rock: any depth. Gravel and sand: any depth, except below frost where unheated and poorly drained. Silt: any depth if heated; below frost if unheated. Clay or unclear soils: 1.2 m, and below frost if unheated. Footings insulated to keep heat from the soil count as unheated. Shallower is fine where local experience or design shows it works. No minimum for buildings built to the manufactured-home flex test, for small sheds (55 m², 1 storey, floor 600 mm or less above ground, not masonry), or for low decks of 55 m² not attached to anything. Steps with more than 2 risers need foundations; 1 or 2 risers can sit on the ground. Low decks on surface footings need 600 mm crawl access or removable decking for relevelling.",
+   "require": [
+    {
+     "manual": "Depth from the table by soil and heating."
+    }
+   ],
+   "source": {
+    "article": "9.12.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ],
+    "table": "9.12.2.2."
+   },
+   "when": []
+  },
+  {
+   "id": "backfill-placement",
+   "group": "excavation",
+   "title": "Backfill without damage",
+   "plain": "Place backfill so it does not damage the foundation wall, drain tile, outside insulation or dampproofing.",
+   "require": [
+    {
+     "manual": "Careful backfill."
+    }
+   ],
+   "source": {
+    "article": "9.12.3.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "backfill-grading",
+   "group": "excavation",
+   "title": "Slope backfill away",
+   "plain": "Grade backfill so water drains away from the foundation, even after it settles.",
+   "require": [
+    {
+     "manual": "Slope away after settling."
+    }
+   ],
+   "source": {
+    "article": "9.12.3.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "backfill-debris",
+   "group": "excavation",
+   "title": "Clean backfill",
+   "plain": "Within 600 mm of the foundation, no debris and no boulders over 250 mm. No pyrite or frost-heaving soil in damaging amounts, except against poured concrete walls, or block walls insulated outside or behind a slip sheet.",
+   "require": [
+    {
+     "manual": "No debris or 250 mm boulders; limit pyrite."
+    }
+   ],
+   "source": {
+    "article": "9.12.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "trench-under-footing",
+   "group": "excavation",
+   "title": "Pipe trenches under footings",
+   "plain": "Where a sewer or water trench runs under a footing, tamp the soil up to the footing or fill with 10 MPa concrete.",
+   "require": [
+    {
+     "manual": "Compacted or concrete-filled."
+    }
+   ],
+   "source": {
+    "article": "9.12.4.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "damp-scope",
+   "group": "dampproofing",
+   "title": "Water and soil gas rules",
+   "plain": "These rules keep water, moisture and soil gas (radon) out: dampproofing where foundations are drained, waterproofing where groundwater pushes (hydrostatic pressure), and air barriers against soil gas.",
+   "require": [
+    {
+     "manual": "Pick dampproofing or waterproofing; always soil gas protection."
+    }
+   ],
+   "source": {
+    "article": "9.13.1.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "dampproof-where",
+   "group": "dampproofing",
+   "title": "Where to dampproof",
+   "plain": "Dampproof the outside of foundation walls below ground where outside ground is higher than inside, and dampproof floors on ground, except garages, open areas, and floors over 100 mm of clean coarse gravel.",
+   "require": [
+    {
+     "manual": "Dampproof walls and slabs."
+    }
+   ],
+   "source": {
+    "article": "9.13.2.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "dampproof-materials",
+   "group": "dampproofing",
+   "title": "Dampproofing materials",
+   "plain": "Use asphalt emulsion or roof coating, polyethylene sheet or built-up asphalt to the listed standards, or a coating, membrane or emulsion with vapour permeance of 43 ng/(Pa·s·m²) or less. It must suit the soil and last.",
+   "require": [
+    {
+     "manual": "Listed material or 43 ng permeance."
+    }
+   ],
+   "source": {
+    "article": "9.13.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "dampproof-prep",
+   "group": "dampproofing",
+   "title": "Prepare the wall",
+   "plain": "Keep the area dry, follow the maker's prep (and the ICF maker's). Parge block walls with 6 mm of mortar coved over the footing; fill holes in concrete. The surface must be clean, dry and free of frost.",
+   "require": [
+    {
+     "manual": "Parged block; clean dry surface."
+    }
+   ],
+   "source": {
+    "article": "9.13.2.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "dampproof-apply",
+   "group": "dampproofing",
+   "title": "Apply dampproofing",
+   "plain": "Apply from finished grade down to the top of the footing, per the maker's instructions, sealing joints, cracks and penetrations the coating can't bridge.",
+   "require": [
+    {
+     "manual": "Grade to footing, continuous."
+    }
+   ],
+   "source": {
+    "article": "9.13.2.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "basement-finish-moisture",
+   "group": "dampproofing",
+   "title": "Protect basement finishes from damp walls",
+   "plain": "Where finishes or wood strapping go against a basement wall, add a moisture barrier from the floor up to (not above) outside grade. Nothing less permeable than 170 ng/(Pa·s·m²) between insulation and the wall above grade, so the wall can dry. Insulation that is also the vapour barrier must cover the whole wall.",
+   "require": [
+    {
+     "manual": "Moisture barrier up to grade only."
+    }
+   ],
+   "source": {
+    "article": "9.13.2.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "slab-dampproofing",
+   "group": "dampproofing",
+   "title": "Dampproofing under or on slabs",
+   "plain": "Under a slab: 0.15 mm polyethylene or roll roofing lapped 100 mm, or rigid foam strong enough with sealed joints. Between a slab and a finished floor: rigid foam, or 0.05 mm polyethylene lapped 100 mm.",
+   "require": [
+    {
+     "manual": "Poly 0.15 mm under; 0.05 mm on top."
+    }
+   ],
+   "source": {
+    "article": "9.13.2.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "waterproof-where",
+   "group": "dampproofing",
+   "title": "When to waterproof",
+   "plain": "Waterproof walls and floors where groundwater pressure occurs, and roofs of underground structures.",
+   "require": [
+    {
+     "manual": "Waterproof against hydrostatic pressure."
+    }
+   ],
+   "source": {
+    "article": "9.13.3.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "waterproof-materials",
+   "group": "dampproofing",
+   "title": "Waterproofing materials",
+   "plain": "Use one of 14 listed membranes and coatings (reinforced asphalt, EPDM, TPO, PVC, rubberized asphalt, modified bitumen, cold liquid membranes) compatible with neighbouring materials.",
+   "require": [
+    {
+     "manual": "One of the listed products."
+    }
+   ],
+   "source": {
+    "article": "9.13.3.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "waterproof-prep",
+   "group": "dampproofing",
+   "title": "Prepare for waterproofing",
+   "plain": "Follow the maker's prep; parge block walls with 6 mm of mortar; seal holes in concrete; clean, dry, frost-free surface.",
+   "require": [
+    {
+     "manual": "Prepared surface."
+    }
+   ],
+   "source": {
+    "article": "9.13.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "waterproof-apply",
+   "group": "dampproofing",
+   "title": "Apply waterproofing",
+   "plain": "Follow the maker for priming, layers and curing; keep it continuous across joints; protect it before backfilling; keep the area dry while it cures.",
+   "require": [
+    {
+     "manual": "Continuous and protected."
+    }
+   ],
+   "source": {
+    "article": "9.13.3.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "waterproof-floor",
+   "group": "dampproofing",
+   "title": "Waterproof basement floors",
+   "plain": "A waterproofed basement floor is a membrane sandwiched between two 75 mm concrete layers, sealed to the wall membrane.",
+   "require": [
+    {
+     "manual": "Membrane between 2 × 75 mm concrete."
+    }
+   ],
+   "source": {
+    "article": "9.13.3.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "soil-gas-scope",
+   "group": "dampproofing",
+   "title": "Soil gas (radon) rules",
+   "plain": "These rules cover walls, roofs and floors between heated space and the ground, and the rough-in for future radon removal.",
+   "require": [
+    {
+     "manual": "Apply to ground-contact assemblies."
+    }
+   ],
+   "source": {
+    "article": "9.13.4.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "radon-protection",
+   "group": "dampproofing",
+   "title": "Keep radon out",
+   "plain": "Every wall, floor and roof against the ground needs an air barrier. Homes and residential buildings also need a radon rough-in (unless the space under the barrier stays accessible for adding one later). Other buildings use the rough-in or the Part 5 and 6 rules.",
+   "require": [
+    {
+     "manual": "Air barrier; radon rough-in in homes."
+    }
+   ],
+   "source": {
+    "article": "9.13.4.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "radon-rough-in",
+   "group": "dampproofing",
+   "title": "The radon rough-in",
+   "plain": "Under each slab: either a gas-permeable layer with an inlet and a sealed, labelled outlet indoors; or clean gravel with a pipe of at least 100 mm through the slab near the centre, at least 100 mm of gravel beyond its end, an airtight cap, and labels ('radon only') at the cap, every 1.8 m and at each bend. A fan can be added later if a test shows high radon.",
+   "require": [
+    {
+     "manual": "100 mm capped, labelled pipe into gravel, or equivalent."
+    }
+   ],
+   "source": {
+    "article": "9.13.4.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drainage-scope",
+   "group": "drainage",
+   "title": "Drainage rules",
+   "plain": "These rules cover drains around the foundation and grading of the ground. Crawl spaces and slabs have their own drainage rules.",
+   "require": [
+    {
+     "manual": "Foundation and surface drainage."
+    }
+   ],
+   "source": {
+    "article": "9.14.1.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "crawl-drainage-pointer",
+   "group": "drainage",
+   "title": "Crawl space drainage",
+   "plain": "Crawl space drainage follows the crawl space rules.",
+   "require": [
+    {
+     "manual": "Per Section 9.18."
+    }
+   ],
+   "source": {
+    "article": "9.14.1.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "slab-drainage-pointer",
+   "group": "drainage",
+   "title": "Drainage under slabs",
+   "plain": "Drainage under floors on ground follows the slab rules.",
+   "require": [
+    {
+     "manual": "Per Section 9.16."
+    }
+   ],
+   "source": {
+    "article": "9.14.1.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-drains",
+   "group": "drainage",
+   "title": "Drain the bottom of the foundation",
+   "plain": "Unless shown unnecessary, drain the bottom of every outside foundation wall with perforated pipe or a gravel layer. Rock-wool insulation or crushed stone against the wall must go down to the footing, with limited pyrite.",
+   "require": [
+    {
+     "manual": "Drain pipe or gravel at the footing."
+    }
+   ],
+   "source": {
+    "article": "9.14.2.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drain-pipe-materials",
+   "group": "drainage",
+   "title": "Drain pipe products",
+   "plain": "Use clay, concrete, polyethylene, plastic or corrugated steel drain pipe to one of the 7 listed standards.",
+   "require": [
+    {
+     "manual": "Listed pipe."
+    }
+   ],
+   "source": {
+    "article": "9.14.3.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drain-pipe-size",
+   "group": "drainage",
+   "title": "Drain pipe size",
+   "plain": "Foundation drain pipe must be at least 100 mm across.",
+   "require": [
+    {
+     "manual": "100 mm minimum."
+    }
+   ],
+   "source": {
+    "article": "9.14.3.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drain-pipe-install",
+   "group": "drainage",
+   "title": "Laying drain pipe",
+   "plain": "Lay it on firm soil with its top below the slab. Butt-jointed tile: 6 to 10 mm gaps with the top half covered by paper, poly or felt. Cover the top and sides with 150 mm of clean crushed stone.",
+   "require": [
+    {
+     "manual": "Below slab; 150 mm stone cover."
+    }
+   ],
+   "source": {
+    "article": "9.14.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "granular-drainage",
+   "group": "drainage",
+   "title": "Gravel layer instead of pipe",
+   "plain": "Use clean crushed stone (no more than 10% fines, little pyrite) at least 125 mm deep under the footings and 300 mm past them, sloped to a sump. On wet sites, add stone to keep the top 125 mm clean.",
+   "require": [
+    {
+     "manual": "125 mm clean stone to a sump."
+    }
+   ],
+   "source": {
+    "article": "9.14.4.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "granular-install",
+   "group": "drainage",
+   "title": "Placing the gravel layer",
+   "plain": "At least 125 mm deep under the footing and 300 mm beyond its edge, on firm soil.",
+   "require": [
+    {
+     "manual": "125 mm deep, 300 mm wide."
+    }
+   ],
+   "source": {
+    "article": "9.14.4.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "granular-grading",
+   "group": "drainage",
+   "title": "Slope to a sump",
+   "plain": "Grade the excavation under the gravel so it all drains to a sump.",
+   "require": [
+    {
+     "manual": "Drain to a sump."
+    }
+   ],
+   "source": {
+    "article": "9.14.4.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "granular-wet-site",
+   "group": "drainage",
+   "title": "Wet sites",
+   "plain": "If mud mixes into the gravel, add more so the top 125 mm stays clean.",
+   "require": [
+    {
+     "manual": "Clean top 125 mm."
+    }
+   ],
+   "source": {
+    "article": "9.14.4.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drain-disposal",
+   "group": "drainage",
+   "title": "Where foundation drains go",
+   "plain": "Foundation drains discharge to a sewer, ditch or dry well.",
+   "require": [
+    {
+     "manual": "Sewer, ditch or dry well."
+    }
+   ],
+   "source": {
+    "article": "9.14.5.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "sump-pits",
+   "group": "drainage",
+   "title": "Sump pits",
+   "plain": "A sump pit is at least 750 mm deep and 0.25 m², with a child-proof, airtight cover. Add an automatic pump if it can't drain by gravity.",
+   "require": [
+    {
+     "manual": "750 mm, 0.25 m², sealed lid, pump if needed."
+    }
+   ],
+   "source": {
+    "article": "9.14.5.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "dry-wells",
+   "group": "drainage",
+   "title": "Dry wells",
+   "plain": "Use a dry well only where groundwater is below its bottom, at least 5 m from the foundation, draining away from the building.",
+   "require": [
+    {
+     "manual": "5 m away; above groundwater."
+    }
+   ],
+   "source": {
+    "article": "9.14.5.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "site-grading",
+   "group": "drainage",
+   "title": "No water near the building",
+   "plain": "Locate and grade the building so water does not collect at or near it.",
+   "require": [
+    {
+     "manual": "Grade away."
+    }
+   ],
+   "source": {
+    "article": "9.14.6.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drain-away-wells",
+   "group": "drainage",
+   "title": "Away from wells and septic beds",
+   "plain": "Direct surface water away from drinking water wells and septic beds.",
+   "require": [
+    {
+     "manual": "Away from wells and beds."
+    }
+   ],
+   "source": {
+    "article": "9.14.6.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "window-well-drain",
+   "group": "drainage",
+   "title": "Drain window wells",
+   "plain": "Drain every window well to the footing drain or another suitable place.",
+   "require": [
+    {
+     "manual": "Drained window wells."
+    }
+   ],
+   "source": {
+    "article": "9.14.6.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "driveway-catch-basin",
+   "group": "drainage",
+   "title": "Driveway catch basin",
+   "plain": "If driveway runoff could pool or run into the garage (a reverse-slope driveway), install a catch basin.",
+   "require": [
+    {
+     "manual": "Catch basin."
+    }
+   ],
+   "source": {
+    "article": "9.14.6.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "downspouts-pointer",
+   "group": "drainage",
+   "title": "Downspouts",
+   "plain": "Downspouts follow the roofing rule (lead water away from the wall).",
+   "require": [
+    {
+     "manual": "Per Article 9.26.18.2."
+    }
+   ],
+   "source": {
+    "article": "9.14.6.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-scope",
+   "group": "footings",
+   "title": "When the foundation tables can be used",
+   "plain": "Use these foundation rules for concrete, block, wood or flat ICF foundations on stable soil that can carry at least 75 kPa, with no extra load from slopes or nearby buildings, under wood-frame or masonry buildings (ICF: 2 storeys, 3 m floor to floor). Anything else is engineered (Section 9.4).",
+   "require": [
+    {
+     "manual": "Within the limits, or engineered."
+    }
+   ],
+   "source": {
+    "article": "9.15.1.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "permafrost",
+   "group": "footings",
+   "title": "Permafrost",
+   "plain": "On permafrost, foundations must be designed by a qualified engineer to Part 4.",
+   "require": [
+    {
+     "manual": "Engineered design."
+    }
+   ],
+   "source": {
+    "article": "9.15.1.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "manufactured-home-foundations",
+   "group": "footings",
+   "title": "Foundations for flex-tested homes",
+   "plain": "A detached home built to the manufactured-home deformation test may use these rules or the CSA manufactured-home foundation standard (Z240.10.1).",
+   "require": [
+    {
+     "manual": "These rules or CSA Z240.10.1."
+    }
+   ],
+   "source": {
+    "article": "9.15.1.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-concrete",
+   "group": "footings",
+   "title": "Foundation concrete",
+   "plain": "Foundation concrete follows the concrete rules.",
+   "require": [
+    {
+     "manual": "Per Section 9.3."
+    }
+   ],
+   "source": {
+    "article": "9.15.2.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-block",
+   "group": "footings",
+   "title": "Concrete block foundations",
+   "plain": "Concrete block must meet CSA A165.1 with at least 15 MPa strength. Mortar and grout follow the masonry rules; reinforced block walls use Type S mortar and coarse grout placed to CSA A371.",
+   "require": [
+    {
+     "manual": "15 MPa block; Type S mortar if reinforced."
+    }
+   ],
+   "source": {
+    "article": "9.15.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "piers",
+   "group": "footings",
+   "title": "Pier foundations",
+   "plain": "Piers must carry their loads. Under a 1-storey building, place them under the main beams no more than 3.5 m apart (unless designed), no taller than 3 times their base width. Block piers: cores vertical, and for buildings 4.3 m wide or less, long side across the building.",
+   "require": [
+    {
+     "manual": "3.5 m spacing; height 3× base."
+    }
+   ],
+   "source": {
+    "article": "9.15.2.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "wood-foundations",
+   "group": "footings",
+   "title": "Wood foundations",
+   "plain": "Permanent wood foundations follow CSA S406 or are engineered.",
+   "require": [
+    {
+     "manual": "CSA S406 or Part 4."
+    }
+   ],
+   "source": {
+    "article": "9.15.2.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "footings-required",
+   "group": "footings",
+   "title": "Where footings are needed",
+   "plain": "Put footings under walls, pilasters, columns, piers, fireplaces and chimneys on soil or rock, except under piers or poured walls where the soil can carry the load directly.",
+   "require": [
+    {
+     "manual": "Footings under all bearing elements."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "footing-support",
+   "group": "footings",
+   "title": "What footings sit on",
+   "plain": "Footings sit on undisturbed soil, rock or compacted gravel fill with little pyrite.",
+   "require": [
+    {
+     "manual": "Undisturbed or compacted."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "footing-table-limits",
+   "group": "footings",
+   "title": "When the footing table applies",
+   "plain": "The footing size table applies to masonry, concrete or ICF foundations under light wood-frame floors and roofs, with joist spans up to 4.9 m and floor live loads up to 2.4 kPa. Otherwise use the formula or engineer the footings.",
+   "require": [
+    {
+     "manual": "Within limits or engineered."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "footing-sizes",
+   "group": "footings",
+   "title": "Footing sizes",
+   "plain": "Strip footings under outside walls: 250 mm wide for 1 floor, 350 for 2, 450 for 3. Under inside walls: 200, 350, 500. Column pads at 3 m spacing: 0.4, 0.75, 1.0 m². Longer joist spans scale up by formula. If the water table is within a footing width below it in sand, gravel or silt, double the sizes.",
+   "require": [
+    {
+     "manual": "Width or area from the table."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ],
+    "table": "9.15.3.4."
+   },
+   "when": []
+  },
+  {
+   "id": "footing-outside-extra",
+   "group": "footings",
+   "title": "Wider footings for heavy walls",
+   "plain": "Add to outside wall footings: 65 mm per storey of brick veneer, 130 mm per storey of solid masonry, 150 mm per storey of ICF wall.",
+   "require": [
+    {
+     "manual": "Add width per storey."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "footing-inside-extra",
+   "group": "footings",
+   "title": "Footings under inside masonry walls",
+   "plain": "Add 100 mm per storey of masonry for inside bearing walls. Non-bearing masonry walls: 200 mm up to 5.5 m tall, plus 100 mm per extra 2.7 m.",
+   "require": [
+    {
+     "manual": "Add width per storey or height."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "column-pad-spacing",
+   "group": "footings",
+   "title": "Column pads at other spacings",
+   "plain": "Scale column pad area in proportion to the column spacing.",
+   "require": [
+    {
+     "manual": "Proportional to spacing."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.7.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "footing-thickness",
+   "group": "footings",
+   "title": "Footing thickness",
+   "plain": "A footing is at least 100 mm thick, and at least as thick as it sticks out past the wall or column.",
+   "require": [
+    {
+     "manual": "100 mm or the projection."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.8.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "step-footings",
+   "group": "footings",
+   "title": "Stepped footings",
+   "plain": "Each step rises no more than 600 mm, and flat runs between steps are at least 600 mm long.",
+   "require": [
+    {
+     "manual": "600 mm rise max, 600 mm run min."
+    }
+   ],
+   "source": {
+    "article": "9.15.3.9.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "icf-units",
+   "group": "footings",
+   "title": "ICF forms",
+   "plain": "Flat insulating concrete forms must meet the ULC ICF standard (S717.1).",
+   "require": [
+    {
+     "manual": "CAN/ULC-S717.1."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-wall-thickness",
+   "group": "footings",
+   "title": "Foundation wall thickness",
+   "plain": "For walls up to 3 m tall, the table sets thickness by how high the outside ground is above the basement floor and whether the top is braced. For example, a 200 mm, 15 MPa concrete wall braced at the top can hold back 2.15 m of soil; unbraced, 1.2 m. 190 mm plain block braced holds 1.2 m. ICF cores: at least 150 mm and as thick as the wall above. Reinforced block walls follow the bar table: vertical bars at corners, ends, openings and joints, from footing to top (50 mm into the footing if the slab does not brace the base), and a bond beam with a 15M bar at the top, over openings wider than 1.2 m and at floors.",
+   "require": [
+    {
+     "manual": "Thickness and reinforcement from the tables."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ],
+    "table": "9.15.4.2.-A, 9.15.4.2.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "braced-at-top",
+   "group": "footings",
+   "title": "When a wall counts as braced at the top",
+   "plain": "A foundation wall is braced at the top if it carries solid masonry or ICF above, the joists are cast in or bolted to it, or it is at most 300 mm above ground with backfill on both sides within 150 mm. Wall under an opening wider than 1.2 m, or where openings exceed 25% of the wall, is not braced unless reinforced. ICF walls are braced when joists follow the ICF rule.",
+   "require": [
+    {
+     "manual": "Meet one bracing condition."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "braced-at-bottom",
+   "group": "footings",
+   "title": "ICF walls braced at the bottom",
+   "plain": "An ICF foundation wall is braced at the bottom if it holds back 1.2 m of soil or less, has a shear key at the footing, or is doweled with 15M bars at 1.2 m or 10M at 600 mm.",
+   "require": [
+    {
+     "manual": "Key or dowels."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "icf-rebar",
+   "group": "footings",
+   "title": "Rebar in ICF foundation walls",
+   "plain": "Horizontal: a 10M bar within 300 mm of the top and 10M at 600 mm, in the inside half with 30 mm cover. Vertical: from the tables by wall thickness and soil height (for example 10M at 400 mm in a 150 mm wall with 1.35 m of soil), within 600 mm of each opening. Cold joints: 15M at 600 mm, 300 mm each side.",
+   "require": [
+    {
+     "manual": "Bars from the tables."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.15.4.5.-A to -C"
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-above-grade",
+   "group": "footings",
+   "title": "Foundation 150 mm above ground",
+   "plain": "Outside foundation walls rise at least 150 mm above finished ground.",
+   "require": [
+    {
+     "manual": "150 mm above grade."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.6.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-notch",
+   "group": "footings",
+   "title": "Notching the top for joists or brick",
+   "plain": "A notch at the top for joists may be up to 350 mm high, leaving at least 90 mm of wall. A notch for brick facing leaves 90 mm, tied to the brick every 200 mm up and 900 mm across, with the gap filled with mortar.",
+   "require": [
+    {
+     "manual": "90 mm remaining; ties for brick."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "foundation-corbel",
+   "group": "footings",
+   "title": "Corbelling under cavity walls",
+   "plain": "Corbelling of masonry foundation walls under cavity walls follows the masonry rule.",
+   "require": [
+    {
+     "manual": "Per Article 9.20.12.2."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.8.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "crack-control",
+   "group": "footings",
+   "title": "Control joints in long walls",
+   "plain": "Foundation walls longer than 25 m need keyed, waterproof control joints at least every 15 m.",
+   "require": [
+    {
+     "manual": "Joints every 15 m."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.9.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "interior-masonry-foundation",
+   "group": "footings",
+   "title": "Inside masonry foundation walls",
+   "plain": "Inside masonry foundation walls without soil pressure follow the masonry rules.",
+   "require": [
+    {
+     "manual": "Per Section 9.20."
+    }
+   ],
+   "source": {
+    "article": "9.15.4.10.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "block-cap",
+   "group": "footings",
+   "title": "Cap hollow block under joists",
+   "plain": "Hollow block walls carrying joists need a solid top: 50 mm of concrete, solid block, or filled cores. Not needed where there are no termites, the joists sit on a 38 × 89 mm plate and siding laps the wall 12 mm.",
+   "require": [
+    {
+     "manual": "Solid cap, unless exempt."
+    }
+   ],
+   "source": {
+    "article": "9.15.5.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "beam-bearing",
+   "group": "footings",
+   "title": "Beams on masonry",
+   "plain": "Beams on masonry need at least 190 mm of solid masonry under them. Beam ends set below the top of the wall must be protected from the weather.",
+   "require": [
+    {
+     "manual": "190 mm solid under beams."
+    }
+   ],
+   "source": {
+    "article": "9.15.5.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "pilasters",
+   "group": "footings",
+   "title": "Pilasters under beams",
+   "plain": "Under beams framing into block walls 140 mm or thinner, add a pilaster at least 90 × 290 mm, bonded or tied in, with the top 200 mm solid.",
+   "require": [
+    {
+     "manual": "90 × 290 mm pilaster."
+    }
+   ],
+   "source": {
+    "article": "9.15.5.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "block-parging",
+   "group": "footings",
+   "title": "Parge block below ground",
+   "plain": "Parge the outside of block foundation walls below ground as the dampproofing rules require.",
+   "require": [
+    {
+     "manual": "Parged."
+    }
+   ],
+   "source": {
+    "article": "9.15.6.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "block-above-ground",
+   "group": "footings",
+   "title": "Finish block above ground",
+   "plain": "Above ground, block foundation walls need tooled joints, parging or another finish.",
+   "require": [
+    {
+     "manual": "Tooled, parged or finished."
+    }
+   ],
+   "source": {
+    "article": "9.15.6.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "form-ties",
+   "group": "footings",
+   "title": "Snap off form ties",
+   "plain": "Remove form ties at least flush with the concrete.",
+   "require": [
+    {
+     "manual": "Flush or recessed."
+    }
+   ],
+   "source": {
+    "article": "9.15.6.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
   }
  ],
  "stats": {
-  "articles": 414,
-  "original_words": 63625,
-  "clear_words": 17530,
+  "articles": 489,
+  "original_words": 71099,
+  "clear_words": 19606,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -10747,7 +12197,82 @@
    "9.36.8.8.": 293,
    "9.36.8.9.": 217,
    "9.36.8.10.": 277,
-   "9.36.8.11.": 164
+   "9.36.8.11.": 164,
+   "9.12.1.1.": 75,
+   "9.12.1.2.": 11,
+   "9.12.1.3.": 18,
+   "9.12.2.1.": 13,
+   "9.12.2.2.": 562,
+   "9.12.3.1.": 28,
+   "9.12.3.2.": 16,
+   "9.12.3.3.": 124,
+   "9.12.4.1.": 53,
+   "9.13.1.1.": 82,
+   "9.13.2.1.": 57,
+   "9.13.2.2.": 243,
+   "9.13.2.3.": 181,
+   "9.13.2.4.": 85,
+   "9.13.2.5.": 200,
+   "9.13.2.6.": 138,
+   "9.13.3.1.": 51,
+   "9.13.3.2.": 262,
+   "9.13.3.3.": 137,
+   "9.13.3.4.": 115,
+   "9.13.3.5.": 48,
+   "9.13.4.1.": 60,
+   "9.13.4.2.": 127,
+   "9.13.4.3.": 293,
+   "9.14.1.1.": 12,
+   "9.14.1.2.": 12,
+   "9.14.1.3.": 11,
+   "9.14.2.1.": 140,
+   "9.14.3.1.": 92,
+   "9.14.3.2.": 20,
+   "9.14.3.3.": 127,
+   "9.14.4.1.": 75,
+   "9.14.4.2.": 46,
+   "9.14.4.3.": 33,
+   "9.14.4.4.": 36,
+   "9.14.5.1.": 15,
+   "9.14.5.2.": 91,
+   "9.14.5.3.": 50,
+   "9.14.6.1.": 24,
+   "9.14.6.2.": 28,
+   "9.14.6.3.": 17,
+   "9.14.6.4.": 27,
+   "9.14.6.5.": 13,
+   "9.15.1.1.": 175,
+   "9.15.1.2.": 26,
+   "9.15.1.3.": 54,
+   "9.15.2.1.": 8,
+   "9.15.2.2.": 104,
+   "9.15.2.3.": 144,
+   "9.15.2.4.": 30,
+   "9.15.3.1.": 46,
+   "9.15.3.2.": 52,
+   "9.15.3.3.": 147,
+   "9.15.3.4.": 86,
+   "9.15.3.5.": 73,
+   "9.15.3.6.": 76,
+   "9.15.3.7.": 59,
+   "9.15.3.8.": 205,
+   "9.15.3.9.": 34,
+   "9.15.4.1.": 28,
+   "9.15.4.2.": 875,
+   "9.15.4.3.": 264,
+   "9.15.4.4.": 92,
+   "9.15.4.5.": 508,
+   "9.15.4.6.": 19,
+   "9.15.4.7.": 118,
+   "9.15.4.8.": 15,
+   "9.15.4.9.": 55,
+   "9.15.4.10.": 19,
+   "9.15.5.1.": 119,
+   "9.15.5.2.": 50,
+   "9.15.5.3.": 75,
+   "9.15.6.1.": 24,
+   "9.15.6.2.": 27,
+   "9.15.6.3.": 19
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -10863,6 +12388,19 @@
     "energy-equipment",
     "energy-model",
     "energy-tiers"
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Building it, from the ground up",
+   "q": "Excavation, foundations, framing, roof and finishes",
+   "text": "The construction rules, in the order a crew builds: dig, drain, pour the foundation, frame, close in, roof, clad and finish.",
+   "n": 9,
+   "groups": [
+    "excavation",
+    "dampproofing",
+    "drainage",
+    "footings"
    ]
   }
  ],
