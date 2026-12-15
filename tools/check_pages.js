@@ -31,6 +31,14 @@ for (const f of [...pages, ...fs.readdirSync(path.join(root, 'assets')).filter(f
   const h = read(f); let i = -1;
   while ((i = h.indexOf('<table', i + 1)) >= 0) if (!/class="table-wrap[^"]*">\s*$/.test(h.slice(Math.max(0, i - 80), i))) bad.push(`${f}: a table is not inside <div class="table-wrap">, so its header will not stay frozen`);
 }
+// a page's main drawing must be its own, not one borrowed from another page
+const SHARE_OK = new Set(['docs/REFORM-PROPOSALS.html', 'CONTRIBUTING.html']); // a pointer page, and the long form of Report a bug
+const firstArt = {};
+for (const f of pages) { const k = (read(f).match(/<h1[\s\S]*?data-art="([^"]+)"/) || [])[1]; if (!k || SHARE_OK.has(f)) continue;
+  if (firstArt[k]) bad.push(`${f}: its main drawing "${k}" is already the main drawing of ${firstArt[k]}; draw one for this page`); else firstArt[k] = f; }
+// every page must be reachable through a link that carries an icon: the top menu or the home page cards
+const home = read('index.html'), iconLinks = new Set([...home.matchAll(/<a [^>]*href="([^"#]+)[^"]*"[^>]*><svg class="ni"/g)].map(m => m[1]));
+for (const f of pages) if (f !== 'index.html' && !SHARE_OK.has(f) && f !== 'docs/CLEAR-CODE.html' && !iconLinks.has(f)) bad.push(`${f}: no link with an icon leads here (add it to the menu or to the home page cards)`);
 // stylesheet and script links must carry the current version stamp
 try { require('child_process').execFileSync('python3', [path.join(__dirname, 'stamp.py'), '--check'], { stdio: 'pipe' }); } catch (e) { bad.push(String(e.stdout || e.message).trim()); }
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
