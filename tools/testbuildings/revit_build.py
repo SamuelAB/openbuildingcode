@@ -1,4 +1,5 @@
-# Runs inside Revit 2020 through RevitBridge (IronPython 2.7). build.py puts SPEC (the building's JSON) and
+# Runs inside Revit through RevitBridge: Revit 2020 (IronPython 2.7, port 48884) or Revit 2027 (CPython 3.11
+# via pythonnet, port 48885). The compat block below hides the API and language differences. build.py puts SPEC (the building's JSON) and
 # GUIDS (OpenBEP name -> GUID) above this text. It makes a new project from the template, binds the
 # parameters as the spec says (right or deliberately wrong), draws levels, walls, rooms, windows, doors,
 # smoke alarms, stairs and railings, fills values, and saves a copy. It never touches the document that is
@@ -19,17 +20,49 @@
 #               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
 #   project:  {values}                                  on Project Information
-import os, uuid, tempfile, json, clr
+#   floors:   [{name, level, outline: [[x, y], ...], type, offset_mm, values}]   a slab whose top is at the level (+offset)
+#   roofs:    [{name, level, outline, type, offset_mm, values}]   a flat footprint roof, offset_mm above the level
+#   wall_colour: [r, g, b]   a light material put on every layer of the wall types the walls use
+#   furniture base_mm: the piece's underside this far above its level (a TV on a stand); default 0
+import os, sys, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
 from Autodesk.Revit.DB.Architecture import *
+from Autodesk.Revit.DB import Structure
 from System import Guid
 from System.Collections.Generic import List
 
+# ---------- compat: Revit 2020 / IronPython 2.7 and Revit 2022+ / pythonnet ----------
+IRON = sys.platform == 'cli'
+NEW_SPECS = 'SpecTypeId' in globals()          # ForgeTypeId specs (2022+); ParameterType is gone in 2024+
+def nm(e): return Element.Name.GetValue(e) if IRON else e.Name
+def eid(i): return i.IntegerValue if IRON or not hasattr(i, 'Value') else i.Value
+FAM_UP = 'C:/Users/Sam-Beast/Architecture/testbuildings/families%s' % app.VersionNumber
+def load_family(path):
+    # a family saved in an older Revit is upgraded on every load (a progress window each time): load the copy already
+    # upgraded once into testbuildings/families<version>/ when there is one; the originals stay as they are
+    up = os.path.join(FAM_UP, os.path.basename(path))
+    if os.path.exists(up): path = up
+    if IRON:
+        r = clr.Reference[Family]()
+        return (r.Value if d.LoadFamily(path, r) else None)
+    res = d.LoadFamily(path, None)              # pythonnet returns (bool, out Family)
+    return res[1] if res[0] else None
+if NEW_SPECS:
+    PT = {'Text': SpecTypeId.String.Text, 'YesNo': SpecTypeId.Boolean.YesNo, 'Integer': SpecTypeId.Int.Integer,
+          'Number': SpecTypeId.Number, 'Area': SpecTypeId.Area, 'Length': SpecTypeId.Length}
+    DATA_GROUP = GroupTypeId.Data
+    def spec_of(prm): return prm.Definition.GetDataType()
+else:
+    PT = {'Text': ParameterType.Text, 'YesNo': ParameterType.YesNo, 'Integer': ParameterType.Integer,
+          'Number': ParameterType.Number, 'Area': ParameterType.Area, 'Length': ParameterType.Length}
+    DATA_GROUP = BuiltInParameterGroup.PG_DATA
+    def spec_of(prm): return prm.Definition.ParameterType
+
 MM = 1.0 / 304.8
 def P(x, y, z=0.0): return XYZ(x * MM, y * MM, z * MM)
-def nm(e): return Element.Name.GetValue(e)
 
 class Quiet(IFailuresPreprocessor):
+    __namespace__ = 'OBCTestBuildings'          # pythonnet needs a namespace to implement a .NET interface; IronPython ignores it
     # deletes warnings (a seeded too-tall riser is a warning in Revit) so the build does not stop on them
     def PreprocessFailures(self, fa):
         for f in list(fa.GetFailureMessages()):
@@ -66,10 +99,10 @@ try:
     tmp = os.path.join(tempfile.gettempdir(), 'obc_testbuilding_sp.txt'); open(tmp, 'w').close()
     app.SharedParametersFilename = tmp
     grp = app.OpenSharedParameterFile().Groups.Create('OpenBEP test')
-    PT = {'Text': ParameterType.Text, 'YesNo': ParameterType.YesNo, 'Integer': ParameterType.Integer, 'Number': ParameterType.Number, 'Area': ParameterType.Area, 'Length': ParameterType.Length}
     CAT = {'Rooms': BuiltInCategory.OST_Rooms, 'Windows': BuiltInCategory.OST_Windows, 'Doors': BuiltInCategory.OST_Doors, 'Stairs': BuiltInCategory.OST_Stairs,
            'FireAlarmDevices': BuiltInCategory.OST_FireAlarmDevices, 'ProjectInformation': BuiltInCategory.OST_ProjectInformation,
-           'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels}
+           'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels,
+           'Floors': BuiltInCategory.OST_Floors, 'Roofs': BuiltInCategory.OST_Roofs}
     made = []
     for p in SPEC['parameters']:
         if p.get('defect') == 'not-shared': continue   # made in the family, not here
@@ -78,9 +111,9 @@ try:
         o.GUID = Guid(g)
         df = grp.Definitions.Create(o)
         cs = app.Create.NewCategorySet()
-        for c in (p['on'] if isinstance(p['on'], list) else [p['on']]): cs.Insert(d.Settings.Categories.get_Item(CAT[c]))
+        for c in (p['on'] if isinstance(p['on'], list) else [p['on']]): cs.Insert(Category.GetCategory(d, CAT[c]))
         b = app.Create.NewInstanceBinding(cs) if p['binding'] == 'instance' else app.Create.NewTypeBinding(cs)
-        d.ParameterBindings.Insert(df, b, BuiltInParameterGroup.PG_DATA)
+        d.ParameterBindings.Insert(df, b, DATA_GROUP)
         made.append(p['name'] + ' ' + g)
     app.SharedParametersFilename = old or ''
     t.Commit()
@@ -95,8 +128,8 @@ try:
             if prm.IsReadOnly: report['notes'].append('%s: %s is read-only' % (where, k)); continue
             if prm.StorageType == StorageType.String: prm.Set(str(v))
             elif prm.StorageType == StorageType.Integer: prm.Set(int(v))
-            elif prm.Definition.ParameterType == ParameterType.Area: prm.Set(float(v) / 0.09290304)
-            elif prm.Definition.ParameterType == ParameterType.Length: prm.Set(float(v) * MM)
+            elif spec_of(prm) == PT['Area']: prm.Set(float(v) / 0.09290304)
+            elif spec_of(prm) == PT['Length']: prm.Set(float(v) * MM)
             else: prm.Set(float(v))
 
     def pick(cat, want, cls=FamilySymbol):
@@ -128,6 +161,76 @@ try:
         if mk: mk.Set(s['id'])
         fill(wa, s.get('values', {}), 'wall ' + s['id'])
         walls[s['id']] = (wa, s)
+    d.Regenerate()
+
+    def pick_soft(cat, want, cls):
+        try: return pick(cat, want, cls)
+        except Exception as e:
+            report['notes'].append('%s; used the first' % e); return pick(cat, '', cls)
+    def curves(pts, z=0.0):
+        return [Line.CreateBound(P(pts[i][0], pts[i][1]) + XYZ(0, 0, z), P(pts[(i + 1) % len(pts)][0], pts[(i + 1) % len(pts)][1]) + XYZ(0, 0, z))
+                for i in range(len(pts))]
+
+    # ---------- floor slabs: top at the level (offset_mm moves it), outline on the wall centrelines ----------
+    report['floors'] = []
+    for fl in SPEC.get('floors', []):
+        lv = LV(fl.get('level'))
+        ft, flab = pick_soft(BuiltInCategory.OST_Floors, fl.get('type', ''), FloorType)
+        if hasattr(Floor, 'Create'):
+            cl = CurveLoop()
+            for c in curves(fl['outline']): cl.Append(c)
+            loops = List[CurveLoop](); loops.Add(cl)
+            fe = Floor.Create(d, loops, ft.Id, lv.Id)
+        else:
+            ca = CurveArray()
+            for c in curves(fl['outline'], lv.Elevation): ca.Append(c)
+            fe = d.Create.NewFloor(ca, ft, lv, False)
+        if fl.get('offset_mm'): fe.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).Set(fl['offset_mm'] * MM)
+        mk = fe.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+        if mk and fl.get('name'): mk.Set(fl['name'])
+        fill(fe, fl.get('values', {}), 'floor ' + fl.get('name', ''))
+        report['floors'].append('%s | %s | %s' % (fl.get('name'), fl.get('level'), flab))
+
+    # ---------- roofs: flat footprint roofs, raised offset_mm above their level (to the wall tops) ----------
+    report['roofs'] = []
+    for rf in SPEC.get('roofs', []):
+        lv = LV(rf.get('level'))
+        rt, rlab = pick_soft(BuiltInCategory.OST_Roofs, rf.get('type', ''), RoofType)
+        ca = CurveArray()
+        for c in curves(rf['outline'], lv.Elevation): ca.Append(c)
+        if IRON:
+            mca = ModelCurveArray(); roof = d.Create.NewFootPrintRoof(ca, lv, rt, mca)
+        else:
+            res = d.Create.NewFootPrintRoof(ca, lv, rt, ModelCurveArray())
+            roof, mca = (res[0], res[1]) if isinstance(res, tuple) else (res, None)
+        for mc in (list(mca) if mca is not None else []):
+            try: roof.set_DefinesSlope(mc, False)
+            except Exception:
+                try: roof.DefinesSlope[mc] = False
+                except Exception as e: report['notes'].append('roof slope: %s' % e)
+        if rf.get('offset_mm'): roof.get_Parameter(BuiltInParameter.ROOF_LEVEL_OFFSET_PARAM).Set(rf['offset_mm'] * MM)
+        mk = roof.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+        if mk and rf.get('name'): mk.Set(rf['name'])
+        fill(roof, rf.get('values', {}), 'roof ' + rf.get('name', ''))
+        report['roofs'].append('%s | %s | %s' % (rf.get('name'), rf.get('level'), rlab))
+
+    # ---------- a light wall material (the template's walls render near black in a shaded 3D view) ----------
+    if SPEC.get('wall_colour'):
+        r_, g_, b_ = SPEC['wall_colour']
+        mid = Material.Create(d, 'OBC light wall finish'); mat = d.GetElement(mid)
+        mat.Color = Color(r_, g_, b_)
+        try: mat.UseRenderAppearanceForShading = False
+        except Exception: pass
+        done_t = set()
+        for wa, s in walls.values():
+            wt = d.GetElement(wa.GetTypeId())
+            if eid(wt.Id) in done_t: continue
+            done_t.add(eid(wt.Id))
+            cs = wt.GetCompoundStructure()
+            if cs is None: continue
+            for i in range(cs.LayerCount): cs.SetMaterialId(i, mid)
+            wt.SetCompoundStructure(cs)
+        report['wall_colour'] = '%d wall types' % len(done_t)
     d.Regenerate()
 
     rooms = {}
@@ -168,10 +271,10 @@ try:
 
     report['alarms'] = []
     if SPEC.get('alarms'):
-        fam = clr.Reference[Family]()
         path = SPEC['families']['smoke_alarm']
-        if not d.LoadFamily(path, fam): raise Exception('Could not load ' + path)
-        sym = d.GetElement(list(fam.Value.GetFamilySymbolIds())[0])
+        fam = load_family(path)
+        if fam is None: raise Exception('Could not load ' + path)
+        sym = d.GetElement(list(fam.GetFamilySymbolIds())[0])
         if not sym.IsActive: sym.Activate(); d.Regenerate()
         for al in SPEC['alarms']:
             lv = LV(al.get('level'))
@@ -180,7 +283,15 @@ try:
             else: x, y = al['x_mm'], al['y_mm']
             fi = d.Create.NewFamilyInstance(P(x, y, 0) + XYZ(0, 0, lv.Elevation), sym, lv, Structure.StructuralType.NonStructural)
             off = fi.get_Parameter(BuiltInParameter.INSTANCE_FREE_HOST_OFFSET_PARAM) or fi.get_Parameter(BuiltInParameter.INSTANCE_ELEVATION_PARAM)
-            if off and not off.IsReadOnly: off.Set(al.get('height_mm', 2400) * MM)
+            if off and not off.IsReadOnly:
+                off.Set(al.get('height_mm', 2400) * MM)
+                # the floor slab above hangs below its level, so a device at the wall top can sit in the slab, outside
+                # every room: lower it in 50 mm steps (up to 600 mm) until its room finds it, i.e. just under the ceiling
+                tgt = rooms.get(al.get('room'))
+                for _ in range(12):
+                    d.Regenerate(); pt = fi.Location.Point
+                    if tgt is None or tgt.IsPointInRoom(pt - XYZ(0, 0, 0.05)): break
+                    off.Set(off.AsDouble() - 50 * MM)
             mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
             if mk and al.get('name'): mk.Set(al['name'])
             fill(fi, al.get('values', {}), 'alarm ' + al.get('name', ''))
@@ -209,8 +320,8 @@ try:
         if 'family_path' in f:
             path = f['family_path']
             if path not in fams:
-                fam = clr.Reference[Family]()
-                if d.LoadFamily(path, fam): fams[path] = fam.Value
+                fam = load_family(path)
+                if fam is not None: fams[path] = fam
                 else:
                     want = os.path.splitext(os.path.basename(path))[0]
                     hit = [x for x in FilteredElementCollector(d).OfClass(Family).ToElements() if nm(x) == want]
@@ -237,6 +348,7 @@ try:
             rr = [r for r in SPEC['rooms'] if r['name'] == f['room']][0]; x, y = rr['x_mm'], rr['y_mm']
         else: x, y = f['x_mm'], f['y_mm']
         T = P(x, y, 0) + XYZ(0, 0, lv.Elevation)
+        base_z = lv.Elevation + f.get('base_mm', 0) * MM   # where the underside goes
         if f.get('face_of'):
             wa, s = walls[f['face_of']]
             crv = wa.Location.Curve; dirv = (crv.GetEndPoint(1) - crv.GetEndPoint(0)).Normalize()
@@ -250,7 +362,7 @@ try:
             fi = d.Create.NewFamilyInstance(ref, q, dirv, sym)
             d.Regenerate()
             bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
-            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv) + XYZ(0, 0, lv.Elevation - bb.Min.Z))
+            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv) + XYZ(0, 0, base_z - bb.Min.Z))
         else:
             if sym.Family.FamilyPlacementType == FamilyPlacementType.WorkPlaneBased:
                 # work-plane-based families ignore the point's Z and the level overload drops them on the ground plane;
@@ -262,7 +374,7 @@ try:
                 ElementTransformUtils.RotateElement(d, fi.Id, Line.CreateBound(T, T + XYZ.BasisZ), f['rotation_deg'] * 3.141592653589793 / 180)
             d.Regenerate()
             bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
-            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, lv.Elevation - bb.Min.Z))
+            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, base_z - bb.Min.Z))
         # (families differ in whether the insertion point's Z is read as absolute or as an offset; this puts every
         # piece's underside on its level)
         if f.get('name'):
@@ -271,7 +383,7 @@ try:
         fill(fi, f.get('values', {}), 'furniture ' + f.get('name', ''))
         d.Regenerate()
         bb = fi.get_BoundingBox(None)
-        dz = lv.Elevation - bb.Min.Z
+        dz = base_z - bb.Min.Z
         if abs(dz) > MM:
             # face-based pieces hosted on an upper storey's wall keep their Z as an offset from the host's base level,
             # so a plain move is undone on regenerate; shift the elevation parameter instead, then fall back to a move
@@ -361,7 +473,6 @@ try:
         report['stairs'].append({'name': st.get('name'), 'risers': stairs.ActualRisersNumber, 'rise_mm': round(stairs.ActualRiserHeight / MM, 1),
                                  'tread_mm': round(stairs.ActualTreadDepth / MM, 1), 'railings': rails})
 except Exception:
-    import sys
     ei = sys.exc_info()
     for o in reversed(OPEN):
         try:
@@ -371,17 +482,18 @@ except Exception:
         except Exception: pass
     try: d.Close(False)
     except Exception: pass
-    raise ei[0], ei[1], ei[2]
+    if IRON: exec('raise ei[0], ei[1], ei[2]')   # Python 2 syntax, parsed only under IronPython
+    raise ei[1].with_traceback(ei[2])
 
 # ---------- views: a floor plan for every level, all plans/elevations/sections at 1:50 (Sam: smaller text than 1:100) ----------
 SCALE = int(SPEC.get('view_scale', 50))
 t = Transaction(d, 'Views'); t.Start()
 try:
     vft = [v for v in FilteredElementCollector(d).OfClass(ViewFamilyType) if v.ViewFamily == ViewFamily.FloorPlan][0]
-    planned = set(v.GenLevel.Id.IntegerValue for v in FilteredElementCollector(d).OfClass(ViewPlan)
+    planned = set(eid(v.GenLevel.Id) for v in FilteredElementCollector(d).OfClass(ViewPlan)
                   if not v.IsTemplate and v.ViewType == ViewType.FloorPlan and v.GenLevel is not None)
     for lv in levels.values():
-        if lv.Id.IntegerValue not in planned:
+        if eid(lv.Id) not in planned:
             ViewPlan.Create(d, vft.Id, lv.Id)
     scaled = 0
     for v in FilteredElementCollector(d).OfClass(View):

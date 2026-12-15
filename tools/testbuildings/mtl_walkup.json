@@ -1,6 +1,6 @@
 {
  "name": "mtl_walkup",
- "about": "Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on the street, kitchen in the middle, two bedrooms at the back), two per floor on each side of one stair hall that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Renovation: a storage closet built into the level 3 landing. Seeded code problems: the level 3 west hall wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use (Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the room uses \"Public corridor\" and \"Exit stair\", which are not on OpenBEP's OB_RoomUse list. Fitted out as lived-in flats: a bathroom per flat, swing doors (813 mm, bathroom 711 mm), a kitchen window, a balcony door at the back (levels 1-3), and furniture at real sizes (Sam's families).",
+ "about": "Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on the street, kitchen in the middle, two bedrooms at the back), two per floor on each side of one stair hall that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Renovation: a storage closet built into the level 3 landing. Seeded code problems: the level 3 west hall wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use (Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the room uses \"Public corridor\" and \"Exit stair\", which are not on OpenBEP's OB_RoomUse list. The stair enclosure opens on the corridor through a self-closing exit door on every level. Fitted out as lived-in flats: a bathroom per flat, swing doors (813 mm, bathroom 711 mm), a kitchen window, a balcony door at the back (levels 1-3), and furniture at real sizes (Sam's families), including a TV unit, a bookcase and a floor lamp in the living room. Floor slab on each level (the suite-separating ones 1 h, STC 50) and a flat membrane roof.",
  "sources": [
   "Typical post-war Montreal walk-up plan; not one surveyed address."
  ],
@@ -104,6 +104,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U001 / Public corridor"
    }
   },
@@ -123,6 +126,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U002 / Public corridor"
    }
   },
@@ -367,6 +373,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U101 / Public corridor"
    }
   },
@@ -386,6 +395,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U102 / Public corridor"
    }
   },
@@ -630,6 +642,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U201 / Public corridor"
    }
   },
@@ -649,6 +664,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U202 / Public corridor"
    }
   },
@@ -893,6 +911,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "30 min",
+    "OB_FireResistanceRating_min": 30,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U301 / Public corridor"
    }
   },
@@ -912,6 +933,9 @@
    "values": {
     "OB_FireCompartmentBoundary": 1,
     "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47,
     "OB_SeparatesSuites": "U302 / Public corridor"
    }
   },
@@ -1081,6 +1105,147 @@
    "values": {}
   }
  ],
+ "floors": [
+  {
+   "name": "Floor Basement",
+   "level": "Basement",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     13400,
+     0
+    ],
+    [
+     13400,
+     12200
+    ],
+    [
+     0,
+     12200
+    ]
+   ],
+   "values": {}
+  },
+  {
+   "name": "Floor Level 1",
+   "level": "Level 1",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     13400,
+     0
+    ],
+    [
+     13400,
+     12200
+    ],
+    [
+     0,
+     12200
+    ]
+   ],
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
+   }
+  },
+  {
+   "name": "Floor Level 2",
+   "level": "Level 2",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     13400,
+     0
+    ],
+    [
+     13400,
+     12200
+    ],
+    [
+     0,
+     12200
+    ]
+   ],
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
+   }
+  },
+  {
+   "name": "Floor Level 3",
+   "level": "Level 3",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     13400,
+     0
+    ],
+    [
+     13400,
+     12200
+    ],
+    [
+     0,
+     12200
+    ]
+   ],
+   "values": {
+    "OB_FireCompartmentBoundary": 1,
+    "OB_FireResistanceRating": "1 h",
+    "OB_FireResistanceRating_min": 60,
+    "OB_STC": 50,
+    "OB_ASTC": 47
+   }
+  }
+ ],
+ "roofs": [
+  {
+   "name": "Roof",
+   "level": "Level 3",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     13400,
+     0
+    ],
+    [
+     13400,
+     12200
+    ],
+    [
+     0,
+     12200
+    ]
+   ],
+   "offset_mm": 2700,
+   "values": {
+    "OB_RoofingMembraneSystem": "Multi-ply bituminous membrane with gravel (BUR)",
+    "OB_SolarReflectanceIndex": 30
+   }
+  }
+ ],
  "parameters": [
   {
    "name": "OB_MajorOccupancy",
@@ -1151,15 +1316,65 @@
   },
   {
    "name": "OB_FireCompartmentBoundary",
-   "on": "Walls",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
    "name": "OB_FireResistanceRating",
-   "on": "Walls",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
    "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_FireResistanceRating_min",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "bfeb7680-37fc-51c0-b00b-f85a3f61cde4"
+  },
+  {
+   "name": "OB_STC",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "9886d4d5-7706-5ec7-8a28-125fe7c31aef"
+  },
+  {
+   "name": "OB_ASTC",
+   "on": [
+    "Walls",
+    "Floors"
+   ],
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "d1ffbccf-01e0-503c-b2ae-3eb461d7140d"
+  },
+  {
+   "name": "OB_RoofingMembraneSystem",
+   "on": "Roofs",
+   "type": "Text",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SolarReflectanceIndex",
+   "on": "Roofs",
+   "type": "Number",
    "binding": "instance",
    "guid": "openbep"
   },
@@ -1219,6 +1434,20 @@
    "type": "Text",
    "binding": "instance",
    "guid": "7c27bfd0-8f36-5118-adb0-eb301db0e266"
+  },
+  {
+   "name": "OB_FireExit",
+   "on": "Doors",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_SelfClosing",
+   "on": "Doors",
+   "type": "YesNo",
+   "binding": "instance",
+   "guid": "openbep"
   },
   {
    "name": "OB_ZoningBylaw",
@@ -2186,6 +2415,17 @@
  ],
  "doors": [
   {
+   "name": "Stair door 0",
+   "wall": "0-landing",
+   "x_mm": 7050,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820,
+    "OB_FireExit": 1,
+    "OB_SelfClosing": 1
+   }
+  },
+  {
    "name": "U001 entry",
    "wall": "0-hall-w",
    "y_mm": 2300,
@@ -2282,6 +2522,17 @@
     "OB_ClearWidth": 770
    },
    "x_mm": 8400
+  },
+  {
+   "name": "Stair door 1",
+   "wall": "1-landing",
+   "x_mm": 7050,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820,
+    "OB_FireExit": 1,
+    "OB_SelfClosing": 1
+   }
   },
   {
    "name": "U101 entry",
@@ -2402,6 +2653,17 @@
    "x_mm": 12850
   },
   {
+   "name": "Stair door 2",
+   "wall": "2-landing",
+   "x_mm": 7050,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820,
+    "OB_FireExit": 1,
+    "OB_SelfClosing": 1
+   }
+  },
+  {
    "name": "U201 entry",
    "wall": "2-hall-w",
    "y_mm": 2300,
@@ -2518,6 +2780,17 @@
     "OB_ClearWidth": 770
    },
    "x_mm": 12850
+  },
+  {
+   "name": "Stair door 3",
+   "wall": "3-landing",
+   "x_mm": 7050,
+   "type": "0864 x 2032mm",
+   "values": {
+    "OB_ClearWidth": 820,
+    "OB_FireExit": 1,
+    "OB_SelfClosing": 1
+   }
   },
   {
    "name": "U301 entry",
@@ -2882,6 +3155,38 @@
    "rotation_deg": 180
   },
   {
+   "name": "U001 TV stand",
+   "level": "Basement",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U001 TV",
+   "level": "Basement",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U001 bookcase",
+   "level": "Basement",
+   "x_mm": 3000,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U001 floor lamp",
+   "level": "Basement",
+   "x_mm": 400,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
+  },
+  {
    "name": "U001 fridge",
    "level": "Basement",
    "x_mm": 1280,
@@ -3063,6 +3368,38 @@
    "y_mm": 700,
    "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Armchair-Origami.rfa",
    "rotation_deg": 180
+  },
+  {
+   "name": "U002 TV stand",
+   "level": "Basement",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U002 TV",
+   "level": "Basement",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U002 bookcase",
+   "level": "Basement",
+   "x_mm": 10400,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U002 floor lamp",
+   "level": "Basement",
+   "x_mm": 13000,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
   },
   {
    "name": "U002 fridge",
@@ -3248,6 +3585,38 @@
    "rotation_deg": 180
   },
   {
+   "name": "U101 TV stand",
+   "level": "Level 1",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U101 TV",
+   "level": "Level 1",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U101 bookcase",
+   "level": "Level 1",
+   "x_mm": 3000,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U101 floor lamp",
+   "level": "Level 1",
+   "x_mm": 400,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
+  },
+  {
    "name": "U101 fridge",
    "level": "Level 1",
    "x_mm": 1280,
@@ -3429,6 +3798,38 @@
    "y_mm": 700,
    "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Armchair-Origami.rfa",
    "rotation_deg": 180
+  },
+  {
+   "name": "U102 TV stand",
+   "level": "Level 1",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U102 TV",
+   "level": "Level 1",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U102 bookcase",
+   "level": "Level 1",
+   "x_mm": 10400,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U102 floor lamp",
+   "level": "Level 1",
+   "x_mm": 13000,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
   },
   {
    "name": "U102 fridge",
@@ -3614,6 +4015,38 @@
    "rotation_deg": 180
   },
   {
+   "name": "U201 TV stand",
+   "level": "Level 2",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U201 TV",
+   "level": "Level 2",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U201 bookcase",
+   "level": "Level 2",
+   "x_mm": 3000,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U201 floor lamp",
+   "level": "Level 2",
+   "x_mm": 400,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
+  },
+  {
    "name": "U201 fridge",
    "level": "Level 2",
    "x_mm": 1280,
@@ -3795,6 +4228,38 @@
    "y_mm": 700,
    "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Armchair-Origami.rfa",
    "rotation_deg": 180
+  },
+  {
+   "name": "U202 TV stand",
+   "level": "Level 2",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U202 TV",
+   "level": "Level 2",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U202 bookcase",
+   "level": "Level 2",
+   "x_mm": 10400,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U202 floor lamp",
+   "level": "Level 2",
+   "x_mm": 13000,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
   },
   {
    "name": "U202 fridge",
@@ -3980,6 +4445,38 @@
    "rotation_deg": 180
   },
   {
+   "name": "U301 TV stand",
+   "level": "Level 3",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U301 TV",
+   "level": "Level 3",
+   "x_mm": 2700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 270
+  },
+  {
+   "name": "U301 bookcase",
+   "level": "Level 3",
+   "x_mm": 3000,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U301 floor lamp",
+   "level": "Level 3",
+   "x_mm": 400,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
+  },
+  {
    "name": "U301 fridge",
    "level": "Level 3",
    "x_mm": 1280,
@@ -4161,6 +4658,38 @@
    "y_mm": 700,
    "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Armchair-Origami.rfa",
    "rotation_deg": 180
+  },
+  {
+   "name": "U302 TV stand",
+   "level": "Level 3",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Dresser-Low-Black.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U302 TV",
+   "level": "Level 3",
+   "x_mm": 10700,
+   "y_mm": 2300,
+   "base_mm": 750,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-TV-Bedroom-43in.rfa",
+   "rotation_deg": 90
+  },
+  {
+   "name": "U302 bookcase",
+   "level": "Level 3",
+   "x_mm": 10400,
+   "y_mm": 4330,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-KALLAX-4x4.rfa",
+   "rotation_deg": 0
+  },
+  {
+   "name": "U302 floor lamp",
+   "level": "Level 3",
+   "x_mm": 13000,
+   "y_mm": 4000,
+   "family_path": "C:/Users/Sam-Beast/Architecture/families/OR-Light-TallStand.rfa"
   },
   {
    "name": "U302 fridge",
@@ -4489,7 +5018,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "U001 Bedroom 1",
+    "where_has": "U001 Bedroom 1",
     "result": "fail",
     "why": "Seeded basement hopper, 0.30 m2 and 300 mm",
     "routes": [
@@ -4499,7 +5028,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "U002 Bedroom 1",
+    "where_has": "U002 Bedroom 1",
     "result": "pass",
     "why": "0.45 m2 and 450 mm",
     "routes": [
@@ -4538,7 +5067,7 @@
   "cannot_see": [
    {
     "check": "stairs and smoke alarms on the native route",
-    "why": "Revit 2020's VIM export leaves out stairs and family instances (see house.json)."
+    "why": "Revit 2020's VIM export left out stairs and family instances; Revit 2027's export carries them (see plans/GAPS.md)."
    }
   ],
   "routes": {
