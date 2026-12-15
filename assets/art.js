@@ -577,6 +577,13 @@
         R(452, y + 8, 78, 20, c, 10) + T(491, y + 21.5, e, tc); }).join('') +
     big(548, 60, 1.6, house(0, 30, 28)) + T(588, 128, 'Same house,') + T(588, 141, 'three rulebooks')];
 
+  W.localRules = ['Table drawing: four rules from three neighbouring towns west of Montréal. All three ban bulletproof glass. Footing depth differs: Pointe-Claire 1.37 m, Beaconsfield 1.40 m, Hudson 1.45 m. Backwater valves: Pointe-Claire and Beaconsfield require one; Hudson\'s by-law has no such rule.',
+    [['Pointe-Claire', 266], ['Beaconsfield', 396], ['Hudson', 526]].map(([n, x]) => T(x, 26, n, '')).join('') +
+    [['Ban on bulletproof glass', ['banned', 'banned', 'banned'], ['gs', 'gs', 'gs']], ['Minimum footing depth', ['1.37 m', '1.40 m', '1.45 m'], ['bs', 'ws', 'as']],
+     ['Backwater valve', ['required', 'required', 'not in by-law'], ['gs', 'gs', 'f']]].map(([lab, vals, cls], r) => { const y = 46 + r * 34;
+      return L(20, y - 4, 600, y - 4, 'ml') + T(30, y + 14, lab, '', 'start') + vals.map((v, i) => G('bob', R(266 + i * 130 - 52, y + 2, 104, 18, cls[i], 9) + T(266 + i * 130, y + 14.5, v, 'sm'), { d: (r * 3 + i) * .25, t: 3.6 })).join(''); }).join('') +
+    L(20, 148, 600, 148, 'ml') + T(310, 168, 'one row per subject, one column per town: same subject, different numbers', 'sm tm')];
+
   W.clearcode = ['Drawing: one long article of the national code on the left becomes one short rule card on the right, with three parts: when it applies, what it requires, and the article it comes from.',
     R(40, 22, 190, 118, 'f', 4) + T(135, 16, 'The original article', 'tm') +
     Array.from({ length: 12 }, (_, i) => L(52, 36 + i * 8.4, 52 + [166, 150, 160, 120, 166, 140, 158, 166, 96, 150, 164, 110][i], 36 + i * 8.4, 'ml')).join('') +
@@ -629,6 +636,32 @@
     big(52, 44, 1.5, civic(0, 0)) + T(73, 112, 'Governments') + P('M122 78h96', 'm dash') + cross(170, 78, 8) +
     R(506, 44, 70, 48, 'f', 4) + T(541, 74, '$', 'tb big') + T(541, 112, 'Standards bodies') + T(541, 125, 'and code bodies', 'sm tm') + P('M422 70h76', 'm dash') + cross(460, 70, 8) +
     T(170, 62, 'not affiliated', 'sm tm') + T(460, 54, 'not affiliated', 'sm tm')];
+
+  W.notfound = ['Drawing: a link that leads to a page that is not there, next to the pages that do exist: Find your code, Bugs and What needs to change.',
+    big(60, 40, 1.4, doc(0, 0, 'Link', 46, 56, 'f')) + P('M134 80h120', 'm dash') + cross(194, 80, 8) + T(194, 62, 'leads nowhere', 'sm tm') +
+    R(262, 44, 70, 72, 'as', 6) + T(297, 90, '?', 'tb big') + T(297, 134, 'No page here') +
+    P('M352 80h60', 'm') + P('M404 74l8 6-8 6', 'm') +
+    R(424, 30, 170, 30, 'f', 6) + T(509, 50, 'Find your code') + R(424, 68, 170, 30, 'f', 6) + T(509, 88, 'Bugs') + R(424, 106, 170, 30, 'f', 6) + T(509, 126, 'What needs to change') +
+    T(509, 154, 'pages that exist', 'sm tm')];
+
+  W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
+    // section: slabs (heavy), walls, roof, ground line; level markers on the right
+    P('M44 146H236M44 110H236M44 74H236M44 40H236', 's') + P('M48 146V40M232 146V40', 's') + P('M36 40L140 12L244 40', 's') +
+    P('M8 110H44M236 110H262', 'm') + [0, 1, 2, 3, 4].map(i => L(10 + i * 7, 116, 16 + i * 7, 110, 'ml')).join('') +
+    [[74, 'Upper', '+2 660'], [110, 'Ground', '±0'], [146, 'Basement', '−2 660']].map(([y, n, e]) => P(`M240 ${y}l5 -5h-10z`, 'f') + T(250, y - 1, n + ' ' + e, 'sm', 'start')).join('') +
+    // stairs: basement to ground, ground to upper
+    P('M70 146' + Array.from({ length: 6 }, () => 'v-6h8').join(''), 's') + P('M130 110' + Array.from({ length: 6 }, () => 'v-6h8').join(''), 's') +
+    L(178, 74, 178, 62, 's') + L(178, 62, 214, 62, 's') + [184, 190, 196, 202, 208].map(x => L(x, 62, x, 74, 'ml')).join('') +
+    // smoke alarms on the ceilings
+    [[110, 113], [200, 113], [100, 77], [204, 77], [90, 43], [180, 43]].map(([x, y], i) => G('blink', C(x, y + 3, 3.4, 'ws') , { d: i * .25 })).join('') +
+    T(140, 164, 'Section through the model', 'sm tm') +
+    P('M300 84h48', 'm dash') + P('M342 78l7 6l-7 6', 'm') + G('go', C(300, 84, 3, 'af'), { x: 44, t: 1.6 }) +
+    // stopwatch
+    C(386, 86, 22, 'as') + L(386, 64, 386, 58, 's') + R(380, 54, 12, 5, 'f', 1) + G('spin', L(386, 86, 386, 70, 's') + L(386, 86, 386, 102, 'hide'), { t: 2 }) + T(386, 126, 'a few milliseconds', 'sm') +
+    P('M420 84h40', 'm dash') + P('M454 78l7 6l-7 6', 'm') + G('go', C(420, 84, 3, 'af'), { x: 36, t: 1.6, d: .8 }) +
+    R(472, 22, 150, 124, 'f', 4) + T(547, 40, 'Result') + L(484, 46, 610, 46, 'm') +
+    [['Stairs', '9.8.4.', 'ok'], ['Guards', '9.8.8.', 'ok'], ['Smoke alarms', '9.10.19.', 'no'], ['Bedroom windows', '9.9.10.', 'ok']].map(([n, a, r], i) => { const y = 64 + i * 21;
+      return T(484, y + 3, n, 'sm', 'start') + T(484, y + 12, a, 'sm tm', 'start') + G('pop', r === 'ok' ? check(600, y + 2, 6.5) : cross(600, y + 2, 6.5), { d: .5 + i * .35 }); }).join('')];
 
   function svg(key) {
     const wide = W[key], e = wide || S[key];

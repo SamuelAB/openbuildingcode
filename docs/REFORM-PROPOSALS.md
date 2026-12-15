@@ -1,3 +1,3 @@
 # Proposed fixes
 
-The proposed fixes now live on the [What needs to change](../changes.html) page, generated from [data/fixes.json](../data/fixes.json). Edit that file to change them.
+Every proposed fix, with the bugs it would close and who has to act, is on the [What needs to change](../changes.html) page.

@@ -12,7 +12,8 @@
   const issById = Object.fromEntries(issDoc.issues.map(i => [i.id, i]));
   const unit = k => F[k] && F[k].type === 'm2' ? ' m²' : (F[k] && F[k].type === 'mm' ? ' mm' : '');
   const fmt = n => typeof n === 'number' ? n.toLocaleString('en-CA').replace(/,/g, ' ') : n;
-  const PARTGROUPS = ['width', 'shape', 'steps', 'handrails', 'guards', 'escape'];
+  const CHECKGROUPS = ['width', 'shape', 'steps', 'handrails', 'guards', 'escape']; // what the stair checker tests
+  const PARTGROUPS = (doc.story.find(s => s.id === 'parts') || {groups: []}).groups;
 
   // ---- stats
   const st = doc.stats;
@@ -53,20 +54,24 @@
   const applies = (r, f) => and3((r.when || []).map(c => cond(c, f)));
   const visible = (r, f) => applies(r, f) !== false && !(r.overridden_by || []).some(id => applies(byId[id], f) === true);
   const bound = (b, f) => b == null ? null : typeof b === 'number' ? b : (f[b.fact] == null ? undefined : f[b.fact] + (b.plus || 0));
+  const yn = x => x === true ? 'yes' : x === false ? 'no' : x;
   function checkReq(q, f) {
     if (q.manual) return {s: 'manual', msg: q.manual};
     const v = f[q.fact], lo = bound(q.min, f), hi = bound(q.max, f), u = unit(q.fact), name = F[q.fact] ? F[q.fact].label : q.fact;
     if (q.present) return v != null ? {s: 'pass', msg: `${name}: provided`} : {s: 'fail', msg: `${name}: a guard is required here`};
+    if (q.fact === 'has_guard' && 'is' in q) return f[q.fact] == null ? {s: 'unknown', msg: 'Guard: not entered'} : f[q.fact] ? {s: 'pass', msg: 'Guard: provided'} : {s: 'fail', msg: 'A guard is required here'};
+    if ('is' in q) return v == null ? {s: 'unknown', msg: `${name}: not entered`} : (ok => ({s: ok ? 'pass' : 'fail', msg: `${name}: ${yn(v)}${ok ? '' : `, must be ${[].concat(q.is).map(yn).join(' or ')}`}`}))(Array.isArray(q.is) ? q.is.includes(v) : v === q.is);
     if (v == null || lo === undefined || hi === undefined) return {s: 'unknown', msg: `${name}: not entered`};
     const want = lo != null && hi != null ? `${fmt(lo)} to ${fmt(hi)}${u}` : lo != null ? `at least ${fmt(lo)}${u}` : `at most ${fmt(hi)}${u}`;
     const ok = (lo == null || v >= lo) && (hi == null || v <= hi);
-    return {s: ok ? 'pass' : 'fail', msg: `${name}: ${fmt(v)}${u}, ${ok ? 'within' : 'needs'} ${want}`};
+    return {s: ok ? 'pass' : 'fail', msg: ok ? `${name}: ${fmt(v)}${u}. Meets the rule (${want})` : `${name}: ${fmt(v)}${u}, needs ${want}`};
   }
 
   // ---- compact rule card: the sentence first, the data folded away
   const reqChip = q => {
     if (q.manual) return `<span class="chip man">${esc(q.manual)}</span>`;
-    if (q.present) return `<span class="chip">guard required</span>`;
+    if (q.present || q.fact === 'has_guard') return `<span class="chip">guard required</span>`;
+    if ('is' in q) return `<span class="chip">${esc((F[q.fact] ? F[q.fact].label : q.fact) + ': ' + [].concat(q.is).map(yn).join(' or '))}</span>`;
     const name = F[q.fact] ? F[q.fact].label.toLowerCase() : q.fact, u = unit(q.fact);
     const b = x => typeof x === 'number' ? fmt(x) + u : x.plus ? `run + ${x.plus} mm` : x.fact;
     const s = q.min != null && q.max != null ? `${b(q.min)} ≤ ${name} ≤ ${b(q.max)}` : q.min != null ? `${name} ≥ ${b(q.min)}` : `${name} ≤ ${b(q.max)}`;
@@ -127,20 +132,26 @@
     if (S.storeys != null && S.area != null) return 9;
     return null;
   }
+  const WHOLE = ['storeys', 'bedrooms'];
   const btns = (key, opts) => `<div class="opts" data-k="${key}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${String(S[key]) === String(v)}">${esc(l)}</button>`).join('')}</div>`;
-  const num = (key, label, u) => `<label class="field">${esc(label)} <span class="inp"><input type="number" min="0" step="any" data-k="${key}" value="${S[key] ?? ''}">${u ? ` ${u}` : ''}</span></label>`;
+  const num = (key, label, u) => `<label class="field">${esc(label)} <span class="inp"><input type="number" min="${WHOLE.includes(key) ? 1 : 0}" step="${WHOLE.includes(key) ? 1 : 'any'}" data-k="${key}" value="${S[key] ?? ''}">${u ? ` ${u}` : ''}</span></label>`;
   const out = (cls, html) => `<div class="outcome ${cls}">${html}</div>`;
   const rulesIn = (groups, f) => {
     const rs = rules.filter(r => groups.includes(r.group) && visible(r, f));
     return rs.length ? `<details class="step-rules"><summary>${rs.length} rule${rs.length > 1 ? 's' : ''} behind this step</summary>${rs.map(card).join('')}</details>` : '';
   };
 
+  const groupsIn = (groups, f) => doc.groups.filter(g => groups.includes(g.id)).map(g => {
+    const rs = rules.filter(r => r.group === g.id && visible(r, f));
+    return rs.length ? `<details class="step-rules"><summary>${esc(g.title)} <span class="cnt">${rs.length}</span></summary>${rs.map(card).join('')}</details>` : '';
+  }).join('');
+
   function stepBody(step, f) {
     const u = USES[S.use], p = part(), load = occupantLoad();
     const p3 = p === 3 ? out('warn', 'This building follows <b>Part 3</b>, which Clear Code has not rewritten yet. The steps below show Part 9 only.') : '';
     switch (step.id) {
       case 'site':
-        return `<p class="links"><a class="btn ghost sm" href="find.html">Find the code for your province or city</a> <a class="btn ghost sm" href="diff.html">See what your province changed</a></p>`;
+        return `<p class="links"><a class="btn ghost sm" href="find.html">Find the code for your province or city</a> <a class="btn ghost sm" href="diff.html">See what your province changed</a></p>${groupsIn(step.groups, f)}`;
       case 'building': {
         let r = '';
         if (u) r = out(p === 9 ? 'good' : p === 3 ? 'bad' : '', `Major occupancy: <b>${GROUPNAME[u.group]}</b>. ` +
@@ -171,8 +182,7 @@
           ...(u.group === 'C' ? [['45 min', 'fire separation around each apartment (1 h if it has 2 storeys)'], ['Linked', 'hard-wired smoke alarms on every storey and in every bedroom']] :
             u.group === 'D' ? [['45 min', 'fire-resistance rating of floors']] : [['45 min', 'fire separation between suites'], ['45 min', 'fire-resistance rating of floors']])
         ];
-        return p3 + `<ul class="decides">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-          <p class="fine">Still to rewrite in this step: fire alarm systems, spatial separation between buildings and the rest of the national code's Section 9.10 (fire protection).</p>${rulesIn(step.groups, f)}`;
+        return p3 + `<ul class="decides">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>${rulesIn(step.groups, f)}`;
       }
       case 'parts': {
         const list = doc.groups.filter(g => PARTGROUPS.includes(g.id) && S.parts.has(g.id)).map(g => {
@@ -181,6 +191,7 @@
         }).join('');
         return p3 + `<fieldset><legend>Show rules for</legend><div class="opts multi" data-k="parts">${PARTS.map(([l, gs]) => `<button type="button" data-v="${gs.join(',')}" aria-pressed="${gs.every(g => S.parts.has(g))}">${l}</button>`).join('')}</div></fieldset>${list}`;
       }
+      default: return groupsIn(step.groups, f);
     }
     return '';
   }
@@ -205,7 +216,10 @@
   });
   $('#story-steps').addEventListener('change', e => {
     const i = e.target.closest('input[data-k]'); if (!i) return;
-    S[i.dataset.k] = i.value === '' ? null : Number(i.value);
+    let v = i.value === '' ? null : Number(i.value);
+    if (v != null && !(v > 0)) v = null;                       // zero or negative is not a building
+    if (v != null && WHOLE.includes(i.dataset.k)) v = Math.max(1, Math.round(v)); // storeys and bedrooms are whole numbers
+    S[i.dataset.k] = v;
     renderStory();
   });
   renderStory();
@@ -214,7 +228,7 @@
   function evaluate(f) {
     f = derive(f);
     const res = [];
-    for (const r of rules.filter(r => PARTGROUPS.includes(r.group))) {
+    for (const r of rules.filter(r => CHECKGROUPS.includes(r.group))) {
       const a = applies(r, f);
       if (a === false) continue;
       if ((r.overridden_by || []).find(id => applies(byId[id], f) === true)) continue;
@@ -226,8 +240,8 @@
   }
   const presets = [
     {name: 'Basement stair in a house', icon: 'M3 21h18M5 21V10l7-5 7 5v11M9 21v-4h3v-3h3', f: {stair: true, occupancy: 'residential', serves_one_home: true, within_home: true, service_only: false, exit_stair: false, exterior: false, sprinklered: false, stair_width: 860, headroom: 1900, flight_height: 2600, risers: 13, rise: 200, run: 255, tread_depth: 280, rise_diff_adjacent: 3, rise_diff_flight: 8, handrail_height: 900}},
-    {name: 'Apartment exit stair', icon: 'M5 21V3h14v18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M3 21h18', f: {stair: true, occupancy: 'residential', serves_one_home: false, within_home: false, service_only: false, exit_stair: true, exterior: false, sprinklered: true, stair_width: 1100, headroom: 2050, flight_height: 1440, risers: 8, rise: 180, run: 280, tread_depth: 300, rise_diff_adjacent: 2, rise_diff_flight: 6, handrail_height: 920, drop: 2700, guard_height: 1070, guard_gap: 95}},
-    {name: 'Back deck of a house', icon: 'M3 12h18M5 12v9M19 12v9M3 8h18M7 8V4M11 8V4M15 8V4M19 8V4', f: {stair: true, occupancy: 'residential', serves_one_home: true, within_home: false, service_only: false, exit_stair: false, exterior: true, sprinklered: false, stair_width: 900, flight_height: 950, risers: 5, rise: 190, run: 240, tread_depth: 265, handrail_height: 900, drop: 1500, surface_above_ground: 1500, guard_height: 900, guard_gap: 110}},
+    {name: 'Apartment exit stair', icon: 'M5 21V3h14v18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M3 21h18', f: {stair: true, occupancy: 'residential', serves_one_home: false, within_home: false, service_only: false, exit_stair: true, exterior: false, sprinklered: true, stair_width: 1100, headroom: 2050, flight_height: 1440, risers: 8, rise: 180, run: 280, tread_depth: 300, rise_diff_adjacent: 2, rise_diff_flight: 6, handrail_height: 920, drop: 2700, has_guard: true, guard_height: 1070, guard_gap: 95}},
+    {name: 'Back deck of a house', icon: 'M3 12h18M5 12v9M19 12v9M3 8h18M7 8V4M11 8V4M15 8V4M19 8V4', f: {stair: true, occupancy: 'residential', serves_one_home: true, within_home: false, service_only: false, exit_stair: false, exterior: true, sprinklered: false, stair_width: 900, flight_height: 950, risers: 5, rise: 190, run: 240, tread_depth: 265, handrail_height: 900, drop: 1500, surface_above_ground: 1500, has_guard: true, guard_height: 900, guard_gap: 110}},
     {name: 'Basement bedroom window', icon: 'M4 4h16v12H4zM12 4v12M4 10h16M2 20h20', f: {bedroom: true, occupancy: 'residential', serves_one_home: true, within_home: true, sprinklered: false, window_opening_area: 0.33, window_opening_min_side: 450, window_well_clearance: 760}}
   ];
   const STORY_ONLY = ['group', 'is_house', 'storeys', 'building_area', 'occupant_load'];
@@ -244,7 +258,8 @@
     for (const k of keys) {
       const el = form.elements[k];
       if (F[k].type === 'bool') f[k] = el.checked;
-      else if (el.value !== '') f[k] = F[k].type === 'enum' ? el.value : Number(el.value);
+      else if (F[k].type === 'enum') { if (el.value !== '') f[k] = el.value; }
+      else { const bad = el.value !== '' && !(Number(el.value) >= 0); el.setAttribute('aria-invalid', bad); el.title = bad ? 'Enter a number of 0 or more' : (F[k].help || ''); if (el.value !== '' && !bad) f[k] = Number(el.value); }
     }
     return f;
   }
@@ -277,8 +292,20 @@
   const openTo = t => { let d = t.closest('details'); while (d) { d.open = true; d = d.parentElement.closest('details'); } };
   document.addEventListener('click', e => {  // a link to a rule unfolds the list that holds it
     const a = e.target.closest('a[href^="#r-"]'); if (!a) return;
-    const t = document.getElementById(a.getAttribute('href').slice(1));
-    if (t) openTo(t);
+    const id = a.getAttribute('href').slice(1); let t = document.getElementById(id);
+    if (!t) { // the project steps hide this rule: switch its part back on, or show the rule right here
+      const r = byId[id.slice(2)]; if (!r) return;
+      e.preventDefault();
+      const part = PARTS.find(([, gs]) => gs.includes(r.group));
+      if (part && !part[1].every(g => S.parts.has(g))) { part[1].forEach(g => S.parts.add(g)); renderStory(); t = document.getElementById(id); }
+      if (!t) {
+        const li = a.closest('li') || a.parentElement, old = li.querySelector('.rule-here');
+        if (old) old.remove(); else li.insertAdjacentHTML('beforeend', `<div class="rule-here"><p class="fine">The answers in "Your project" hide this rule from the steps above. Here it is:</p>${card(r).replace(` id="r-${r.id}"`, '')}</div>`);
+        return;
+      }
+      openTo(t); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + id); return;
+    }
+    openTo(t);
   });
 
   // ---- coverage of Part 9, Section by Section

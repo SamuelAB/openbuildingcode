@@ -285,7 +285,7 @@ form.report button{font:inherit;cursor:pointer}
 #map-svg .pin .pt{fill:var(--muted);stroke:var(--surface);stroke-width:1.2}
 #map-svg .pin.r-own-code .pt,#map-svg .pin.r-local .pt{fill:var(--bad)}#map-svg .pin.r-adds-standard .pt{fill:var(--good)}#map-svg .pin.r-bylaw .pt{fill:var(--warn)}#map-svg .pin.r-partial .pt{fill:var(--accent)}
 #map-svg .pin .ring{fill:none;stroke:var(--bad);stroke-width:1.5}#map-svg .pin.r-adds-standard .ring{stroke:var(--good)}
-#map-svg .pin text{font:600 13px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+#map-svg .pin text{font:600 13px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:auto}
 #map-svg .pin:hover .pt,#map-svg .pin:focus-visible .pt{stroke:var(--ink);stroke-width:2}
 #map-svg .pin.on .pt{fill:var(--ink)!important;stroke:var(--surface);stroke-width:2;transform:scale(1.7)}
 #map-svg .pin.on text{font-size:15px;font-weight:700;transform:translateX(5px)}
@@ -655,6 +655,30 @@ button.hs-open:hover{border-color:var(--accent)}
 /* Pills never break across lines */
 .pill,.status,.top-links a.cta{display:inline-block;white-space:nowrap}
 
+#result{scroll-margin-top:12px}
+.map-card .to-answer,.to-answer{margin-top:4px}
+[hidden]{display:none!important}
+/* Local rules database */
+.lr-share{white-space:nowrap}
+.lr-bar{display:inline-block;width:70px;height:8px;background:var(--sunk);border-radius:4px;vertical-align:middle;overflow:hidden}
+.lr-bar i{display:block;height:100%;background:var(--accent)}
+.lr-open{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-align:left}
+.lr-open[aria-expanded="true"]::after{content:" ▴"}.lr-open[aria-expanded="false"]::after{content:" ▾"}
+.lr-vals{margin:6px 0;padding-left:1.2rem;font-size:.9rem;columns:2 28rem}
+.lr-vals li{break-inside:avoid;margin-bottom:4px}
+.lr-grid th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:.75rem;font-weight:600}
+.lr-grid td{text-align:center;padding:2px 4px;font-size:.8rem}
+.lr-grid td:first-child{text-align:left;white-space:nowrap}
+.lr-grid td.on{color:var(--accent)}.lr-grid td.off{color:var(--line)}.lr-grid td.unk{color:var(--muted)}
+
+/* home: houses checked in 3D */
+.feat3d{margin:28px 0}
+.feat3d-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 16px}
+.feat3d-grid a{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);padding-bottom:12px}
+.feat3d-grid a:hover{border-color:var(--accent)}
+.feat3d-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--sunk);display:block}
+.feat3d-grid b,.feat3d-grid span{margin:0 14px}
+.feat3d-grid span{color:var(--muted);font-size:.92rem}
 /* ---------- Prove it another way: goals map (prove.html) ---------- */
 .gm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 12px;font-size:.9rem;color:var(--muted)}
 .gm-legend i,.gm-chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}

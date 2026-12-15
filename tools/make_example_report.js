@@ -10,10 +10,10 @@ const rs = applies.rulesets.find(r => r.id === 'clear-code/nbc2020-part9');
 const house = { group: 'C', is_house: true, storeys: 2, building_area: 120, occupant_load: 4, occupancy: 'residential', serves_one_home: true, within_home: true, exit_stair: false, service_only: false, exterior: false, sprinklered: false };
 const elements = [
   { id: '2Hk$9xQ1v0wPZ3b6mT1aAq', kind: 'stair', label: 'Basement stair', source: { kind: 'ifc', file: 'house-a.ifc', ifc_guid: '2Hk$9xQ1v0wPZ3b6mT1aAq' },
-    facts: { ...house, stair: true, bedroom: false, stair_class: 'private', stair_width: 900, headroom: 1980, flight_height: 2700, risers: 13, rise: 208, run: 255, tread_depth: 280,
-             rise_diff_adjacent: 3, rise_diff_flight: 5, run_diff_adjacent: 2, run_diff_flight: 4, handrail_height: 900, drop: 2700, guard_height: 900, guard_gap: 95 } },
+    facts: { ...house, stair: true, bedroom: false, stair_class: 'private', tapered_treads: false, stair_width: 900, headroom: 1980, flight_height: 2700, risers: 13, rise: 208, run: 255, tread_depth: 280,
+             rise_diff_adjacent: 3, rise_diff_flight: 5, run_diff_adjacent: 2, run_diff_flight: 4, handrail_height: 900, drop: 2700, has_guard: true, guard_height: 900, guard_gap: 95 } },
   { id: '0mF7c2Lr95Ae$Y4nQb8kZs', kind: 'bedroom', label: 'Basement bedroom window', source: { kind: 'ifc', file: 'house-a.ifc', ifc_guid: '0mF7c2Lr95Ae$Y4nQb8kZs' },
-    facts: { ...house, stair: false, bedroom: true, drop: 0, window_opening_area: 0.42, window_opening_min_side: 420, window_well_clearance: 800 } }
+    facts: { ...house, stair: false, bedroom: true, drop: 0, window_opening_area: 0.42, window_opening_min_side: 420, window_in_well: true, window_well_clearance: 800 } }
 ];
 engine.check({
   created: '2026-12-14T00:00:00Z',

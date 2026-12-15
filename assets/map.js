@@ -127,13 +127,14 @@
       const [label, text] = RULES[m.rules];
       info.innerHTML = `<div class="box ${HOT.has(m.rules) ? 'key' : special(m) ? 'info' : 'fix'} map-card"><p class="lbl">${esc(label)}</p><h3>${window.BCFlag ? BCFlag(m.prov, 1) : ''}${esc(m.name)}, ${esc(region[m.prov].name)}</h3>
         <p>${esc(m.note || text)}</p>${(() => { const d = bylaw[m.prov + '|' + nrm(m.name)]; if (!d || !window.BCHouses) return ''; const lab = d.name && d.name.startsWith(m.name + ':') ? d.name.slice(m.name.length + 1).trim() : d.name; return `<p><b>Its by-law:</b> ${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(lab)}</a>` : esc(lab)}${STL[d.status] ? ` <span class="st st-${d.status}">${esc(STL[d.status].label)}</span>` : ''}</p>` + BCHouses.html(m.prov, m.name, d); })()}${m.approx ? '<p class="fine">Location on the map is approximate.</p>' : ''}${(m.links || []).length ? `<ul>${m.links.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
-        </div>`;
+        <p><button type="button" class="btn ghost to-answer">Where to read it and who to ask ↓</button></p></div>`;
     } else if (code) {
       const here = munis.filter(x => x.prov === code), kind = code === 'YT' || code === 'NT' || code === 'NU' ? 'territorial' : 'provincial';
       const groups = Object.keys(RULES).filter(k => k !== 'provincial').map(k => [k, here.filter(x => x.rules === k)]).filter(g => g[1].length);
       const names = l => l.sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, 6).map(x => `<button type="button" class="linkish" data-key="${esc(x.key)}">${esc(x.name)}</button>`).join(', ') + (l.length > 6 ? ` and ${l.length - 6} more` : '');
       info.innerHTML = `<p class="map-sum"><b>${esc(region[code].name)}.</b> ${here.length > 5 ? `${here.length} places on the map. ` : ''}${groups.length ? `Local rules to know about:` : `As far as we know, the same ${kind} code applies everywhere here.`}</p>` +
-        (groups.length ? `<ul class="map-groups">${groups.map(([k, l]) => `<li><i class="dot r-${k}"></i><b>${esc(RULES[k][0])}</b> (${l.length}): ${names(l)}</li>`).join('')}</ul>${here.length > groups.reduce((n, g) => n + g[1].length, 0) ? `<p class="fine">Everywhere else, the ${kind} code applies as written.</p>` : ''}` : '');
+        (groups.length ? `<ul class="map-groups">${groups.map(([k, l]) => `<li><i class="dot r-${k}"></i><b>${esc(RULES[k][0])}</b> (${l.length}): ${names(l)}</li>`).join('')}</ul>${here.length > groups.reduce((n, g) => n + g[1].length, 0) ? `<p class="fine">Everywhere else, the ${kind} code applies as written.</p>` : ''}` : '') +
+        `<p><button type="button" class="btn ghost to-answer">Which code, where to read it, who to ask ↓</button></p>`;
     } else info.innerHTML = '<p class="map-sum">Click a province or territory, or type the name of your town.</p>';
   }
 
@@ -172,6 +173,7 @@
   box.addEventListener('click', e => { if (dragged) { dragged = false; return; } if (e.target.closest('.pin,[data-code],[data-key]') && !e.target.closest('#map-hits')) act(e.target); });
   box.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.reg,.pin')) { e.preventDefault(); act(e.target); } if (e.key === 'Escape' && current) pick('', ''); });
   back.addEventListener('click', () => pick('', ''));
+  box.addEventListener('click', e => { if (e.target.closest('.to-answer')) { const r = document.querySelector('#result'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   svg.addEventListener('pointermove', e => {
     const p = e.target.closest('.pin,.area'), r = e.target.closest('.reg');
     const html = p ? `<b>${esc(muniByKey[p.dataset.key].name)}</b>${esc(RULES[muniByKey[p.dataset.key].rules][0])}` : r ? `<b>${esc(region[r.dataset.code].name)}</b>${esc(jur[r.dataset.code]?.nbc ? 'Building code: ' + jur[r.dataset.code].nbc.split(';')[0] : '')}` : '';

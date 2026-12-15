@@ -9,7 +9,7 @@ Both are free to use, with no sign-up.
 
 ## Why a shared format
 
-Toronto, Ottawa, Kingston, Surrey, Burlington and the BC Building Permit Hub all started automated pre-checks in 2025 and 2026. Each one encodes the same Ontario or BC rules privately, and each writes its results in its own format. None of them can be compared, audited or reused. The National Research Council's 2026 grant for compliance checkers asks for the same thing this format provides: deterministic results, traceable to the code, with "pass", "fail", "information not available" and "uncertain" outcomes.
+Toronto, Ottawa, Kingston, Surrey, Burlington and British Columbia's Building Permit Hub all started automated pre-checks in 2025 and 2026. Each one encodes the same Ontario or British Columbia rules privately, and each writes its results in its own format. None of them can be compared, audited or reused. The National Research Council's 2026 grant for compliance checkers asks for the same thing this format provides: deterministic results, traceable to the code, with "pass", "fail", "information not available" and "uncertain" outcomes.
 
 ## How a check is decided
 
@@ -80,7 +80,7 @@ Three rules make a report trustworthy without trusting whoever made it:
 2. **Traceable.** Every result names the code and the provision number it comes from, and flags when the place amends that provision.
 3. **Checkable by hand.** Every comparison is written out (fact, limit, actual value, unit), so a homeowner, a designer or a judge can redo it.
 
-Element ids should be the IFC GlobalId when the facts come from a building model, so a result points to the exact object in Revit or any other BIM tool.
+Element ids should be the IFC GlobalId when the facts come from a building model, so a result points to the exact object in Revit or any other building-model tool.
 
 ## Run it
 
@@ -93,8 +93,10 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 
 `tools/make_example_report.js` builds the example above, and `tools/build_applies.py` rebuilds the "what applies here" files from this site's data.
 
+**Try it on a house model:** [Check a house in a second](../check.html) reads an IFC file in the browser with [assets/ifc.js](../assets/ifc.js), runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by `tools/make_sample_ifc.py`.
+
 ## What comes next
 
-- Read facts straight from an IFC model export, starting with stairs and guards.
+- Read facts straight from an IFC model export: started with stairs, guards, smoke alarms and bedroom windows ([Check a house](../check.html)). Next: doors, exits and fire separations.
 - Encode the provincial versions of the stair articles, starting with Ontario, so `changed-here` turns into a rule set of its own.
 - Invite the cities and vendors running pre-checks to publish their results in this format.

@@ -27,7 +27,7 @@
     document.head.appendChild(s);
   }
   fetch(API).then(r => r.ok ? r.json() : {}).then(j => { enabled = !!j.enabled; if (enabled && j.sitekey) captcha(j.sitekey); }).catch(() => {}).finally(() => {
-    if (!enabled) say('inf', 'Sending from this page is not switched on yet. Fill in the form, press <b>Copy as text</b>, and paste it into a <a href="https://github.com/SamuelAB/building-code-canada/issues/new?template=code-bug.yml">GitHub issue</a>.');
+    if (!enabled) say('inf', 'Sending from this page is not switched on yet. Fill in the form and press <b>Copy as text</b> to keep your report. Nothing is sent or stored until sending is switched on.');
   });
   document.querySelector('#r-copy').addEventListener('click', async () => {
     const d = data();

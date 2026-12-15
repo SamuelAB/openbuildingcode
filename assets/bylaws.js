@@ -18,7 +18,7 @@
   const ORDER = ['free', 'strings', 'missing', 'paid', 'unchecked'];
   const n = k => rows.filter(r => r.status === k).length;
   const old = rows.filter(r => r.year && +r.year < 2015).length;
-  $('#bl-sum').innerHTML = [[rows.length, 'local by-laws checked'], [n('free'), 'free to read in full'], [n('strings'), 'free but restricted'], [n('missing'), 'not posted online'], [old, 'name a code older than 2015']]
+  $('#bl-sum').innerHTML = [[rows.length - n('unchecked'), 'local by-laws checked'], [n('free'), 'free to read in full'], [n('strings'), 'free but restricted'], [n('missing'), 'not posted online'], ...(n('unchecked') ? [[n('unchecked'), 'listed but not checked yet']] : []), [old, 'name a code older than 2015']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   const provs = [...new Set(rows.map(r => r.prov))].sort((a, b) => rows.filter(r => r.prov === b).length - rows.filter(r => r.prov === a).length);
   let P = 'all', S = 'all';
@@ -26,9 +26,10 @@
   $('#bl-st').innerHTML = [['all', 'Any access'], ...ORDER.filter(k => n(k)).map(k => [k, `${ST[k].label} (${n(k)})`]), ['old', `Older than 2015 (${old})`]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === S}">${esc(l)}</button>`).join('');
   $('#bl-note').textContent = (tree.note_checks || '') + ' "Code edition named" is filled in only where the by-law text names one; blank means we did not find an edition in it.';
   const draw = () => {
-    const q = $('#bl-q').value.trim().toLowerCase();
+    const fold = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // "montreal" finds Montréal
+    const q = fold($('#bl-q').value.trim());
     const f = rows.filter(r => (P === 'all' || r.prov === P) && (S === 'all' || (S === 'old' ? r.year && +r.year < 2015 : r.status === S)) &&
-      (!q || [r.town, r.name, r.why, r.edition, pname[r.prov]].join(' ').toLowerCase().includes(q)));
+      (!q || fold([r.town, r.name, r.why, r.edition, pname[r.prov]].join(' ')).includes(q)));
     $('#bl-list').innerHTML = f.length ? `<div class="table-wrap"><table><thead><tr><th>Town</th><th>Province</th><th>By-law</th><th>Code edition named</th><th>Can you read it?</th><th>What we found</th><th>About houses</th></tr></thead><tbody>${f.map(r => `<tr data-r="${rows.indexOf(r)}">
       <td><b>${esc(r.town)}</b></td><td>${esc(pname[r.prov] || r.prov)}</td>
       <td>${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.label || 'Link')}</a>` : esc(r.label)}</td>
