@@ -279,6 +279,9 @@
     [0, 1, 2].map(i => G('pop', doc(14 + i * 22, 22 + i * 6, '', 22, 30), { d: i * .5, t: 6 })).join('') + T(46, 82, 'decisions', 'tm sm') +
     doc(112, 22, 'Code', 32, 44) + G('blink', arrow(84, 44, 108, 44, 'b dash'), { t: 2.5 }) + cross(96, 60, 6) + T(128, 82, 'unchanged', 'tb sm')];
 
+  S['CA-030'] = ['A lobbying return lists meetings and subjects, but the line for money spent on lobbying is blank.',
+    R(30, 8, 100, 92, 'f', 4) + T(80, 22, 'Lobbying return') + [['Subject', 'g'], ['Meetings', 'g'], ['Public funding', 'g']].map(([t], i) => T(40, 40 + i * 14, t, 'sm', 'start') + check(118, 37 + i * 14, 4.5)).join('') +
+    T(40, 84, 'Spent on lobbying', 'sm', 'start') + G('blink', R(104, 77, 20, 10, 'bs', 2) + T(114, 85, '?', 'tb sm'), { t: 2 })];
   S['CA-029'] = ['Greenhouse gas levels added to the code without a published benefit.',
     house(20, 98, 44) + ground() + ['A', 'B', 'C', 'D', 'E', 'F'].map((t, i) => G('pop', R(80 + i * 12, 70 - i * 8, 10, 28 + i * 8, i > 3 ? 'bs' : 'ws', 1), { d: i * .3, t: 6 }) + T(85 + i * 12, 104, t, 'sm tm')).join('') +
     T(112, 18, 'benefit: ?', 'tb')];
