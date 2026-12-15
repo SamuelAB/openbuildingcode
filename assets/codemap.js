@@ -80,7 +80,7 @@
     const all = Object.values(counts).reduce((a, b) => a + b, 0);
     if (view.id === 'clear') {
       const done = (counts.auto || 0) + (counts.done || 0) + (counts.bug || 0), dw = (wcount.auto || 0) + (wcount.done || 0) + (wcount.bug || 0), tw = Object.values(wcount).reduce((a, b) => a + b, 0);
-      $('#cm-head').innerHTML = `<b>${(100 * dw / tw).toFixed(1)}% of the national building code rewritten in plain words: ${fmt(done)} of ${fmt(all)} Articles</b><span>${fmt(counts.auto || 0)} checked automatically on 3D models · ${fmt(counts.bug || 0)} with a bug found in the original · ${fmt(counts.todo || 0)} still to rewrite. Part 9 (houses and small buildings) comes first.</span>`;
+      $('#cm-head').innerHTML = `<b>${(100 * dw / tw).toFixed(1)}% of the national building code rewritten in plain words: ${fmt(done)} of ${fmt(all)} Articles</b><span>${fmt(counts.auto || 0)} checked automatically on 3D models · ${fmt(counts.bug || 0)} with a bug found in the original · ${fmt(counts.todo || 0)} still to rewrite. Part 3 (large buildings) is done; Part 9 (houses and small buildings) is nearly done.</span>`;
     } else {
       const c = view.c, diff = (counts.changed || 0) + (counts.removed || 0), ed = counts.edition || 0;
       $('#cm-head').innerHTML = `<b>${esc(c.name)}: ${fmt(diff)} national Articles changed or removed, ${fmt(counts.added || 0)} added${ed ? `, ${fmt(ed)} different through another national edition` : ''}</b><span>${esc(c.label)}. ${c.how === 'diff' ? 'Compared Article by Article with the national code 2020.' : 'Read from the amendment list; a change to a whole Section counts every Article in it, a change to one Sentence counts its Article.'}${c.scope ? ' Only Part 9 was compared.' : ''} <a href="diff.html">Details in Compare codes</a>.</span>`;
@@ -107,7 +107,7 @@
     tip.style.left = Math.min(e.clientX - box.left + 14, box.width - 260) + 'px'; tip.style.top = (e.clientY - box.top + 14) + 'px';
   });
   $('#cm-map').addEventListener('mouseleave', () => { tip.hidden = true; });
-  $('#cm-map').addEventListener('click', e => { const r = e.target.closest('.cm-a[data-r]'); if (r) location.href = 'book.html#r-' + r.dataset.r; });
+  $('#cm-map').addEventListener('click', e => { const r = e.target.closest('.cm-a[data-r]'); if (r) location.href = 'book.html' + (r.dataset.r.startsWith('p3-') ? '?part=3' : '') + '#r-' + r.dataset.r; });
   $('#cm-views').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; cur = b.dataset.v; history.replaceState(null, '', cur === 'clear' ? location.pathname : '?v=' + cur); render(); });
   render();
 })();

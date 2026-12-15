@@ -1,11 +1,13 @@
 /* Clear Code, read as a book: every rewritten rule in design order, chapter by chapter, with a drawing per chapter.
    Data: data/code/nbc2020-part9.json (rules, groups, story steps), data/code/coverage.json, data/issues.json. */
 (async function () {
-  const [doc, cov, issDoc] = await Promise.all([
-    fetch('data/code/nbc2020-part9.json').then(r => r.json()),
-    fetch('data/code/coverage.json').then(r => r.json()),
+  const PART = new URLSearchParams(location.search).get('part') === '3' ? 3 : 9;
+  const [doc, cov9, issDoc] = await Promise.all([
+    fetch(`data/code/nbc2020-part${PART}.json`).then(r => r.json()),
+    PART === 9 ? fetch('data/code/coverage.json').then(r => r.json()) : null,
     fetch('data/issues.json').then(r => r.json())
   ]);
+  const cov = PART === 9 ? cov9 : doc.coverage;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = n => n.toLocaleString('en-CA').replace(/,/g, ' ');
@@ -23,6 +25,13 @@
   const fig = (title, body, note) => `<svg class="bk-fig" viewBox="0 0 640 274" role="img"><title>${esc(title)}</title>${body}<text class="note" x="16" y="268">${note}</text></svg>`;
   const ground = y => `<path class="grade" d="M10 ${y}H630"/>`;
   const FIGS = {
+    building3: () => fig('Elevation of a large building: its height in storeys, its footprint (building area), sprinklers on every floor and the streets it faces, which together set how it must be built.',
+      `${ground(236)}<rect class="poche" x="250" y="56" width="150" height="180"/>${[86, 116, 146, 176, 206].map(y => `<path class="flr" d="M250 ${y}H400"/>`).join('')}
+       ${[0, 1, 2, 3, 4, 5].map(i => `<text class="lb inv" x="325" y="${226 - i * 30}" text-anchor="middle">${i + 1}</text>`).join('')}
+       <path class="ext" d="M402 56H436M402 236H436"/>${dimV(430, 56, 236, 'BUILDING HEIGHT', 'IN STOREYS', 'start')}
+       <path class="ext" d="M250 52V30M400 52V30"/>${dimH(250, 400, 36, 'BUILDING AREA (FOOTPRINT)')}
+       <text class="lb" x="236" y="140" text-anchor="end">SPRINKLERED</text><text class="lb" x="236" y="154" text-anchor="end">THROUGHOUT?</text>
+       <text class="lb" x="130" y="228" text-anchor="middle">STREET (1 TO 3 FACED)</text>`, 'Elevation. Use, height, area, sprinklers and streets faced pick the construction type and fire ratings.'),
     site: () => fig('Site plan. A house on its lot, with the lot lines, the limiting distance from the house wall to the lot line, and the windows in that wall.',
       `<rect class="lot" x="60" y="20" width="520" height="210"/><text class="lb" x="320" y="16" text-anchor="middle">LOT LINE</text>
        <rect class="poche" x="200" y="70" width="240" height="110"/><text class="lb inv" x="320" y="130" text-anchor="middle">HOUSE</text>
@@ -89,8 +98,16 @@
   // ---- progress
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
-    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> Part 9 Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
-  $('#bk-cover').innerHTML = FIGS.parts();
+    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> Part ${PART} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
+  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : FIGS.parts();
+  if (PART === 3) {
+    FIGS.building = FIGS.building3; delete FIGS.site; delete FIGS.build; delete FIGS.rooms;
+    document.title = 'Clear Code, Part 3: large buildings · Open Building Code';
+    $('#bk-tag').textContent = 'Draft · Part 3, large and complex buildings';
+    $('#bk-lede').textContent = 'The national building code rules for fire protection, occupant safety and accessibility in large buildings, rewritten in plain words and in the order you design: building, people, fire and exits, rooms, parts, systems.';
+  }
+  document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART === 3) a.hidden = true; });
+  document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === String(PART)));
 
   // ---- chapters
   const groups = Object.fromEntries(doc.groups.map(g => [g.id, g]));
@@ -100,7 +117,7 @@
   const cite = r => `${r.source.division === 'A' ? 'Division A, ' : ''}${r.source.article}${(r.source.sentences || []).join('')}${r.source.table ? `, Table ${r.source.table}` : ''}${(r.source.also || []).length ? `, also ${r.source.also.join(', ')}` : ''}`;
   const chapters = doc.story.map(s => ({...s, secs: s.groups.filter(g => byGroup[g]).map(g => ({...groups[g], rules: byGroup[g]}))})).filter(c => c.secs.length);
   $('#bk-toc').innerHTML = chapters.map(c => `<li><a href="#ch-${c.id}"><b>${c.n}</b> ${esc(c.title)}</a><ol>${c.secs.map((s, j) => `<li><a href="#s-${s.id}">${c.n}.${j + 1} ${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('') +
-    `<li><a href="#to-do"><b>·</b> Still to rewrite</a></li>`;
+    `<li><a href="#to-do"><b>·</b> ${cov.rewritten === cov.articles ? 'Coverage' : 'Still to rewrite'}</a></li>`;
   const rule = (r, num) => `<article class="bk-rule" id="r-${r.id}" data-q="${esc((r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
       <h4><span class="num">${num}</span> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       <p class="src"><a href="${doc.based_on.url}" title="National Building Code of Canada 2020, free PDF from the National Research Council">National code ${cite(r)}</a>${(r.issues || []).filter(id => issById[id]).map(id => ` <a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}${r.applies_to ? ' <a class="chip ok" href="check.html" title="The house checker tests this rule on a 3D model">checked automatically</a>' : ''}</p>
@@ -111,9 +128,9 @@
       ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}"><h3>${c.n}.${j + 1} ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
-    `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>Still to rewrite</h2>
-      <p>Part 9 has ${fmt(cov.articles)} Articles in ${cov.sections.length} Sections. Bars show how many of each Section's Articles are rewritten.</p>
-      <div class="table-wrap"><table class="bk-cov"><thead><tr><th>Section</th><th>Title</th><th>Rewritten</th><th></th></tr></thead><tbody>
+    `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage' : 'Still to rewrite'}</h2>
+      <p>Part ${PART} has ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. Bars show how many of each Section's Articles are rewritten.</p>
+      <div class="table-wrap"><table class="bk-cov"><thead><tr><th>${PART === 3 ? 'Subsection' : 'Section'}</th><th>Title</th><th>Rewritten</th><th></th></tr></thead><tbody>
       ${cov.sections.map(s => `<tr class="${s.rewritten === s.articles ? 'done' : s.rewritten ? 'part' : 'none'}"><td>${s.section}</td><td>${esc(s.title)}</td><td>${s.rewritten} of ${s.articles}</td><td><span class="mini"><span style="width:${Math.round(100 * s.rewritten / s.articles)}%"></span></span></td></tr>`).join('')}
       </tbody></table></div></section>`;
 

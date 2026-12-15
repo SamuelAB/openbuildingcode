@@ -35,9 +35,8 @@ for k in keys:
 have = {(x['d'], x['a']) for x in art_list}
 
 # ---- Clear Code status
-doc = json.load(open('data/code/nbc2020-part9.json'))
 cc = {}
-for r in doc['rules']:
+for r in [r for f in ('data/code/nbc2020-part9.json', 'data/code/nbc2020-part3.json') for r in json.load(open(f))['rules']]:
   for art in [r['source']['article'], *r['source'].get('also', [])]:
     k = (r['source'].get('division', 'B'), art)
     st = 'auto' if r.get('applies_to') else 'done'
