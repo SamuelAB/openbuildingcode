@@ -74,8 +74,10 @@ code,kbd{font-family:var(--f-mono);font-size:.9em}
 
 /* Stats */
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;min-width:9rem;color:var(--muted);font-size:.92rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;min-width:9rem;flex:1 1 12rem;color:var(--muted);font-size:.92rem}
 .stat b{display:block;font:700 1.7rem/1.1 var(--f-display);color:var(--ink)}
+.stat small{display:block;margin-top:6px;font-size:.82rem;line-height:1.35;color:var(--muted);max-width:17rem}
+.stat > span{color:var(--ink)}
 
 /* Filters */
 .filters{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:14px 0 18px;font-size:.95rem}
@@ -104,7 +106,7 @@ code,kbd{font-family:var(--f-mono);font-size:.9em}
 .box.fix{border-left:4px solid var(--good)}
 .box.info{border-left:4px solid var(--accent)}
 .closes{font-size:.88rem;color:var(--muted);margin:8px 0 0}
-.closes a{display:inline-block;white-space:nowrap;margin-bottom:4px;font-family:var(--f-mono);font-size:.85rem;text-decoration:none;padding:0 6px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);margin-right:4px;color:var(--ink)}
+.closes ul{margin:4px 0 0;padding-left:1.2em}.closes li{margin:2px 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media (max-width:720px){.pair{grid-template-columns:1fr}}
 .pair .box{margin:8px 0}
@@ -753,6 +755,7 @@ svg.esc-time .sm{stroke:var(--bad);fill:none;stroke-width:1.8}svg.esc-time .zl{s
 .zn-checks{margin:6px 0;padding-left:18px}
 .zn-checks li{margin:4px 0}
 .zn-checks .ck-ok b{color:var(--good)}.zn-checks .ck-no b{color:var(--bad)}.zn-checks .ck-miss b{color:var(--muted)}
+#lr-find li.sub{margin-left:1.4em;list-style:circle}
 a.gm-tile{text-decoration:none;justify-content:flex-end}
 a.gm-tile span{font-size:.82rem;font-weight:600;-webkit-line-clamp:5}
 .area-card{scroll-margin-top:90px}
@@ -764,3 +767,26 @@ a.gm-tile span{font-size:.82rem;font-weight:600;-webkit-line-clamp:5}
 .area-card ul.goals{padding-left:20px}.area-card ul.goals>li{margin:10px 0}
 .area-card details.arts{border:0;padding:0;margin:4px 0}.area-card details.arts summary{font-weight:400;font-size:.9rem}
 .tag.new{border-color:var(--warn);color:var(--warn);font-size:.72rem;padding:0 6px}
+
+/* walk-through (walk.html) */
+.walk-controls{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+.walk-controls label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.walk-draw{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:8px;overflow:auto}
+.walk-plan{width:100%;height:auto;display:block;max-height:80vh}
+.walk-lbl{fill:var(--ink);font-family:var(--f-body);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:60px}
+.walk-route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.walk-route.wheel{stroke:#1c55c9}
+.walk-route.walker{stroke:#b8400e;stroke-dasharray:1 1.6;stroke-dasharray:240 200}
+.walk-block circle{fill:#fff;stroke:#7a2bb5;stroke-width:60}
+.walk-block path{stroke:#7a2bb5}
+.walk-haz circle{fill:#c62828;stroke:#fff;stroke-width:50}
+.walk-haz text{fill:#fff;font-weight:700;font-family:var(--f-body)}
+.walk-start circle{fill:var(--ink)}
+.walk-start text{fill:var(--ink);font-family:var(--f-body);paint-order:stroke;stroke:var(--surface);stroke-width:60px}
+.walk-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.85rem;margin:8px 0}
+.walk-legend .k{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.walk-legend .k.wc{background:rgb(120,170,220)}.walk-legend .k.wk{background:rgb(240,170,90)}.walk-legend .k.no{background:rgb(190,190,190)}
+.walk-legend .k.bl{border:2px solid #7a2bb5;border-radius:50%;background:#fff}.walk-legend .k.hz{background:#c62828;border-radius:50%}
+.walk-rooms tr[data-room]{cursor:pointer}.walk-rooms tr.on td{background:var(--accent-soft,rgba(28,85,201,.08))}
+.walk-hz li{margin:6px 0}
+b.bad{color:var(--warn,#b8400e)}

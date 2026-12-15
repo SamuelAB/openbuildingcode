@@ -20,7 +20,7 @@
   const text = r => r.pct == null ? 'not measured' : r.touched === 0 ? 'no changes' : r.pct < 0.5 ? `${r.touched} ${r.touched === 1 ? 'rule' : 'rules'}` : `${r.minimum ? 'at least ' : ''}${Math.round(r.pct * 10) / 10}%`;
   host.innerHTML = `<div class="books-row">
       <div class="book base">${page(0, false, 0)}<span><span class="flagged">${flag('CA')}<b>National model</b></span><br><small>${esc(ov.base)}</small></span></div>
-      <div class="books-arrow">copied and marked up ${rows.length} times<svg viewBox="0 0 46 16" aria-hidden="true"><path d="M2 8h40M36 3l6 5l-6 5"/></svg></div>
+      <div class="books-arrow">adopted ${rows.length} times, each copy with its own changes<svg viewBox="0 0 46 16" aria-hidden="true"><path d="M2 8h40M36 3l6 5l-6 5"/></svg></div>
       ${rows.map((r, i) => { const n = Math.round(r.pct || 0), dot = !n && r.touched > 0;
         return `<button type="button" class="book${r.pct >= 15 ? ' far' : ''}" data-code="${r.code}" title="See what ${esc(r.name)} changes">${page(n, dot, i + 1)}${flag(r.code)}<b>${esc(r.name)}</b><small>${esc(text(r))}</small></button>`; }).join('')}
     </div>

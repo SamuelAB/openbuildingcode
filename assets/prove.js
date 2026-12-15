@@ -51,7 +51,7 @@
         ${a.next ? `<p><b>Where we are.</b> ${a.build ? `<a href="${esc(a.build)}">${esc(a.next)}</a>` : esc(a.next)}</p>` : ''}
         <details><summary>The goals in the code behind this card</summary>
           <ul class="goals">${goals.map(o => `<li><b>${esc(o.harm)}</b><br>${o.example ? `For example: ${esc(o.example)}` : ''}
-            <details class="arts"><summary>See the articles <span class="fine">(code goal ${esc(o.id)})</span></summary><p class="fine">${artsOf(o.id).map(([n, t]) => `${esc(n)} ${esc(t)}`).join(' · ')}</p></details></li>`).join('')}</ul>
+            <details class="arts"><summary>See the articles</summary><p class="fine">${artsOf(o.id).map(([n, t]) => `${esc(n)} ${esc(t)}`).join(' · ')}</p></details></li>`).join('')}</ul>
           <p class="fine">How the rules go about it: ${a.functions.filter(f => fs[f]).map(f => esc(fs[f]).replace(/\.$/, '')).join('; ')}.</p>
         </details>
         ${a.tools.length ? `<details><summary>Software that exists today</summary><ul>${a.tools.map(t => `<li><b>${t.url ? `<a href="${esc(t.url)}">${esc(t.name)}</a>` : esc(t.name)}</b> <span class="fine">${esc(kind(t.kind))}${t.by ? ', ' + esc(t.by) : ''}</span><br>${esc(t.validation)}</li>`).join('')}</ul>

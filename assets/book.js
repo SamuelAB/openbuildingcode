@@ -117,7 +117,7 @@
   const cite = r => `${r.source.division === 'A' ? 'Division A, ' : ''}${r.source.article}${(r.source.sentences || []).join('')}${r.source.table ? `, Table ${r.source.table}` : ''}${(r.source.also || []).length ? `, also ${r.source.also.join(', ')}` : ''}`;
   const chapters = doc.story.map(s => ({...s, secs: s.groups.filter(g => byGroup[g]).map(g => ({...groups[g], rules: byGroup[g]}))})).filter(c => c.secs.length);
   $('#bk-toc').innerHTML = chapters.map(c => `<li><a href="#ch-${c.id}"><b>${c.n}</b> ${esc(c.title)}</a><ol>${c.secs.map((s, j) => `<li><a href="#s-${s.id}">${c.n}.${j + 1} ${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('') +
-    `<li><a href="#to-do"><b>·</b> ${cov.rewritten === cov.articles ? 'Coverage' : 'Still to rewrite'}</a></li>`;
+    `<li><a href="#to-do"><b>·</b> ${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</a></li>`;
   const rule = (r, num) => `<article class="bk-rule" id="r-${r.id}" data-q="${esc((r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
       <h4><span class="num">${num}</span> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       <p class="src"><a href="${doc.based_on.url}" title="National Building Code of Canada 2020, free PDF from the National Research Council">National code ${cite(r)}</a>${(r.issues || []).filter(id => issById[id]).map(id => ` <a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}${r.applies_to ? ' <a class="chip ok" href="check.html" title="The house checker tests this rule on a 3D model">checked automatically</a>' : ''}</p>
@@ -128,8 +128,8 @@
       ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}"><h3>${c.n}.${j + 1} ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
-    `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage' : 'Still to rewrite'}</h2>
-      <p>Part ${PART} has ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. Bars show how many of each Section's Articles are rewritten.</p>
+    `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</h2>
+      <p>Part ${PART} has ${fmt(cov.articles)} Articles in ${cov.sections.length} ${PART === 3 ? 'Subsections' : 'Sections'}. ${cov.rewritten === cov.articles ? 'Every one of them is rewritten in plain words.' : 'Bars show how many of each Section\'s Articles are rewritten.'}</p>
       <div class="table-wrap"><table class="bk-cov"><thead><tr><th>${PART === 3 ? 'Subsection' : 'Section'}</th><th>Title</th><th>Rewritten</th><th></th></tr></thead><tbody>
       ${cov.sections.map(s => `<tr class="${s.rewritten === s.articles ? 'done' : s.rewritten ? 'part' : 'none'}"><td>${s.section}</td><td>${esc(s.title)}</td><td>${s.rewritten} of ${s.articles}</td><td><span class="mini"><span style="width:${Math.round(100 * s.rewritten / s.articles)}%"></span></span></td></tr>`).join('')}
       </tbody></table></div></section>`;

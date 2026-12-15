@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk-through: wheelchair access and falls | Building Code Bug Tracker</title>
+<meta name="description" content="A simulated wheelchair user and simulated walkers move through every room of a floor plan to find where a wheelchair cannot go, how far it must detour, what it cannot reach, and where people could trip, slip or fall.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="Walk-through: wheelchair access and falls">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=83c0a828">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="check.html#gallery"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-cube"/></svg>3D models</a>
+      <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-find"/></svg>Find your code</a>
+      <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-tree"/></svg>Code tree</a>
+      <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-bylaw"/></svg>Local by-laws</a>
+      <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-std"/></svg>Mandatory standards</a>
+      <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-bug"/></svg>Bugs</a>
+      <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-diff"/></svg>Compare codes</a>
+      <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-fix"/></svg>What needs to change</a>
+      <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-lobby"/></svg>Who lobbies</a>
+      <a href="book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-code"/></svg>Clear Code</a>
+      <a href="codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-treemap"/></svg>Code map</a>
+      <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-prove"/></svg>Prove it</a>
+      <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-method"/></svg>Method</a>
+      <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=f87cd7b7#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <h1>Walk-through: wheelchair access and falls</h1>
+  <p class="lede">A simulated wheelchair user and simulated walkers start on the street and move through every room of a floor plan. The wheelchair user shows where a person in a wheelchair cannot get in, how much farther they travel than everyone else, where they cannot turn around and what they cannot reach. The walkers travel between every pair of rooms and show where people could trip, slip or fall on the routes they actually use.</p>
+  <div data-art="walk"></div>
+  <div class="box key"><p class="lbl">This is not an approval</p><p>It checks one floor of a plan against physical limits and the code's numbers. A professional must check the plan and the results, and only the building official can accept a design that departs from the code's rules.</p></div>
+
+  <div class="walk-controls">
+    <label>Plan<select id="walk-sample"><option value="data/examples/walk-clinic.json">Small clinic, with deliberate problems</option></select></label>
+    <label>Or open your own plan (the format is described below)<input id="walk-file" type="file" accept=".json,application/json"></label>
+  </div>
+  <div id="walk-out"></div>
+
+  <h2>How the simulation works</h2>
+  <p>The plan is laid out on a grid of 50 mm squares. Each square knows its floor height, whether it is wall, and which door it belongs to. Each simulated person finds the shortest route from the street to every square they can reach, the way water spreads through a maze.</p>
+  <div class="table-wrap"><table><thead><tr><th>Check</th><th>What the simulated person can do</th><th>What the code asks for</th><th>Where in the code</th></tr></thead><tbody>
+    <tr><td>Width</td><td>A wheelchair needs a clear width of about 800 mm to roll through (our assumption: a 700 mm chair plus hands on the wheels).</td><td>Paths at least 1 000 mm wide, doors at least 850 mm clear.</td><td>3.8.3.2.(1) and 3.8.3.6. of the National Building Code 2020</td></tr>
+    <tr><td>Changes in floor height</td><td>A wheelchair crosses at most 13 mm without a ramp. A walker climbs one step of up to 200 mm at a time.</td><td>Over 13 mm needs a ramp or sloped floor; thresholds at most 13 mm.</td><td>3.8.3.2.(3)(e) and (f), 3.8.3.6.</td></tr>
+    <tr><td>Ramps</td><td>A wheelchair uses a ramp only if it is no steeper than 1 in 12.</td><td>Ramps no steeper than 1 in 12.</td><td>3.8.3.5.(1)(b)</td></tr>
+    <tr><td>Turning around</td><td>We look for a clear circle 1.7 m across in each room the wheelchair reaches.</td><td>A clear space 1 700 mm across at the end of long narrow paths.</td><td>3.8.3.2.(6)(a)</td></tr>
+    <tr><td>Reach</td><td>A switch or dispenser counts as reachable if the wheelchair gets within 600 mm of it and it is 400 to 1 200 mm above the floor.</td><td>Controls 400 to 1 200 mm high; towel dispensers at most 1 200 mm.</td><td>3.8.3.8.(1)(a) and 3.8.3.16.(1)(h)</td></tr>
+    <tr><td>Trips</td><td>Walkers report a change in floor height between rooms that is not a stair or ramp, and thresholds over 13 mm.</td><td>Level changes over 13 mm need a ramp on accessible routes.</td><td>3.8.3.2.(3)</td></tr>
+    <tr><td>Slips</td><td>Walkers report floors whose finish is not marked slip-resistant.</td><td>Floors on accessible routes must be slip-resistant.</td><td>3.8.3.2.(3)(c)</td></tr>
+    <tr><td>Falls</td><td>We find every open edge with a drop of more than 600 mm that has no guard at least 900 mm high next to it.</td><td>A guard wherever the drop is more than 600 mm.</td><td>9.8.8.1.(1) and 3.3.1.18.</td></tr>
+  </tbody></table></div>
+  <p>Each hazard is ranked by how many trips between rooms pass close to it, so a hazard in the main corridor comes before one in a storage room.</p>
+
+  <h2>What the building model must say</h2>
+  <p>The plan file is plain text (JSON) in millimetres: rooms as outlines with a floor height, walls as lines with a thickness, doors with their clear width and threshold height, guards with their height, and switches or dispensers with their mounting height. See <a href="data/examples/walk-clinic.json">the sample clinic</a>. These values come from the building model's OpenBEP parameters where they exist:</p>
+  <ul>
+    <li>Door clear width: <code>Width</code></li>
+    <li>Slip-resistant floor: <code>OB_NonSlipSurface</code></li>
+    <li>Guard height: <code>Railing Height</code></li>
+    <li>Stairs: <code>Actual Riser Height</code> and <code>Actual Tread Depth</code></li>
+    <li>Threshold height at each door: <span class="tag new">new parameter to add</span></li>
+    <li>Mounting height of switches, buttons and dispensers: <span class="tag new">new parameter to add</span></li>
+  </ul>
+  <p>Reading the plan straight from a 3D model file (IFC) uses the same floor-plan grid as the <a href="prove.html#area-smoke">smoke and escape simulation</a>, which is being built alongside this page.</p>
+
+  <h2>What it does not do yet</h2>
+  <ul>
+    <li>One floor at a time; lifts between floors come next.</li>
+    <li>Doors are treated as open. It does not yet check the clear space beside a door for pulling it open.</li>
+    <li>Furniture is not in the plan, so a room can look more open than it will be.</li>
+    <li>Water hazards (pools, ponds) need the water depth in the model; that check comes next.</li>
+  </ul>
+  <p><a class="btn" href="prove.html">Back to Prove it</a></p>
+</main>
+<footer class="wrap">
+  <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
+</footer>
+<script src="assets/art.js?v=bb660da4"></script>
+<script src="assets/walk.js?v=30b6d0ac"></script>
+<script src="assets/walk-ui.js?v=f981bcab"></script>
+</body>
+</html>

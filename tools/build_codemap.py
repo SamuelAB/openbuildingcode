@@ -36,7 +36,8 @@ have = {(x['d'], x['a']) for x in art_list}
 
 # ---- Clear Code status
 cc = {}
-for r in [r for f in ('data/code/nbc2020-part9.json', 'data/code/nbc2020-part3.json') for r in json.load(open(f))['rules']]:
+all_rules = [r for f in ('data/code/nbc2020-part9.json', 'data/code/nbc2020-part3.json') for r in json.load(open(f))['rules']]
+for r in all_rules:
   for art in [r['source']['article'], *r['source'].get('also', [])]:
     k = (r['source'].get('division', 'B'), art)
     st = 'auto' if r.get('applies_to') else 'done'
@@ -99,9 +100,64 @@ for c in codes:  # a place on another national edition: that edition's differenc
     if c['how'] == 'amendments' and e:
         c['edition'] = e
         c['status'] = {**{k: 'edition' for k, v in ed[e]['status'].items() if v != 'minor'}, **c['status']}
+
+# ---- bugs: national bugs that name an Article, and bugs linked from Clear Code rules
+iss = json.load(open('data/issues.json'))['issues']
+bugs = {}
+for i in iss:
+    if i.get('jurisdiction') != 'CA': continue
+    for a in set(re.findall(r'(?<![\d.A-])(\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,2})\.?', json.dumps(i, ensure_ascii=False))):
+        k = ('B', a + '.')
+        if k in have: bugs.setdefault(f"B|{a}.", set()).add(i['id'])
+for r in all_rules:
+    for a in [r['source']['article'], *r['source'].get('also', [])]:
+        k = (r['source'].get('division', 'B'), a)
+        if k in have:
+            for b in r.get('issues', []): bugs.setdefault(f"{k[0]}|{a}", set()).add(b)
+bugs = {k: sorted(v) for k, v in bugs.items()}
+bug_titles = {i['id']: i['title'] for i in iss if any(i['id'] in v for v in bugs.values())}
+
+# ---- standards the code makes law: worst access per Article (paid > read-only > free)
+RANK = {'free': 0, 'view': 1, 'paid': 2}
+stds = {}
+for sd in json.load(open('data/standards.json'))['standards']:
+    if not sd.get('mandatory'): continue
+    for ref in sd.get('referenced_in', []):
+        m = re.match(r'^(\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,2}\.)', ref)
+        if not m: continue
+        k = f"B|{m.group(1)}"
+        if ('B', m.group(1)) not in have: continue
+        e = stds.setdefault(k, {'s': 'free', 'n': []})
+        if RANK[sd['access']] > RANK[e['s']]: e['s'] = sd['access']
+        e['n'].append(sd['number'])
+
+# ---- towns: what each town's by-law adds on top of its province's code, mapped by subject to national Articles
+SUBJ = {'foundation-type': ['9.15.2.'], 'foundation-depth': ['9.12.2.'], 'foundation-wall': ['9.15.4.2.'], 'block-foundation': ['9.15.2.2.'],
+        'accessory-foundation': ['9.15.1.1.'], 'foundation-exposed': ['9.15.4.6.'], 'sump-pump': ['9.14.5.'], 'downspouts': ['9.26.18.2.'],
+        'sewer-connection': ['9.14.5.'], 'smoke-alarms': ['9.10.19.'], 'co-alarms': ['9.32.4.'], 'party-wall': ['9.10.11.'],
+        'lot-line-wall': ['9.10.14.', '9.10.15.'], 'spark-arrestor': ['9.21.4.'], 'bedroom-window': ['9.9.10.'], 'guards': ['9.8.8.'],
+        'ceiling-height': ['9.5.3.'], 'fire-access': ['9.10.20.'], 'wood-stoves': ['9.22.10.', '9.33.5.'], 'radon': ['9.13.4.'],
+        'insulation': ['9.36.2.'], 'mobile-homes': ['9.15.1.3.'], 'site-fence': ['8.2.1.'], 'excavation-fence': ['8.2.1.']}
+subj_names = {x['id']: x['name'] for x in json.load(open('data/local-rules/subjects.json'))['subjects']}
+towns = []
+for tk, t in json.load(open('data/local-rules/towns.json'))['towns'].items():
+    if t['read'] not in ('full', 'part') or not t['rules']: continue
+    st, extra = {}, []
+    for sid, vals in t['rules'].items():
+        if sid in ('code-edition', 'code-houses'): continue
+        pres = SUBJ.get(sid)
+        if not pres: extra.append({'id': sid, 't': subj_names.get(sid, sid), 'v': (vals[0].get('v') or '')[:160]}); continue
+        for x in art_list:
+            if x['d'] == 'B' and any(x['a'].startswith(pr) for pr in pres):
+                st.setdefault(f"B|{x['a']}", []).append(subj_names.get(sid, sid))
+    ed = t['rules'].get('code-edition', [{}])[0].get('v', '')
+    towns.append({'code': 'T-' + tk.replace('|', '-'), 'name': t['town'], 'prov': t['prov'], 'title': t['title'], 'url': t['url'], 'read': t['read'],
+                  'edition': ed[:200], 'local': st, 'extra': extra})
+towns.sort(key=lambda x: (x['prov'], x['name']))
+
 order_names = ['NBC2025', 'NBC2015', 'BC', 'VAN', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU']
 codes.sort(key=lambda c: order_names.index(c['code']) if c['code'] in order_names else 99)
 out = {'base': 'National Building Code of Canada 2020', 'note': 'One box per Article, sized by its word count in the national code. Statuses are from our own comparisons; verify before citing.',
-       'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'codes': codes}
+       'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'codes': codes, 'bugs': bugs, 'bug_titles': bug_titles, 'standards': stds, 'towns': towns}
 json.dump(out, open('data/code/codemap.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(art_list), 'articles;', len(clear), 'rewritten;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))
+print(len(bugs), 'with bugs;', len(stds), 'citing standards;', len(towns), 'towns;', len(art_list), 'articles;', len(clear), 'rewritten;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))

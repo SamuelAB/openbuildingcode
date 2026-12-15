@@ -11,8 +11,16 @@
   const fmt = n => n == null ? '' : (Math.round(n * 100) / 100).toLocaleString('en-CA');
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
   const c = db.counts;
-  $('#lr-sum').innerHTML = [[c.full, 'by-laws read in full'], [c.part, 'read in part'], [S.length, 'subjects compared'], [c.rules, 'rules recorded'], [c.not_yet + c.none, 'by-laws not read yet']]
-    .map(([v, l]) => `<div class="stat"><b>${v.toLocaleString('en-CA')}</b><span>${l}</span></div>`).join('');
+  $('#lr-sum').innerHTML = [
+    [c.full, 'town by-laws read in full', `Out of the ${c.towns.toLocaleString('en-CA')} towns on our list that write their own construction by-law.`],
+    [c.part, 'read in part', 'Only part of the text was online or readable.'],
+    [S.length, 'subjects compared', 'Topics such as foundation depth or backwater valves, so the towns can be lined up side by side.'],
+    [c.rules, 'rules recorded', 'Each is one requirement a by-law sets, with its value and article number.'],
+    [c.not_yet + c.none, 'by-laws not read yet', `${c.none} have no text we could find online; ${c.not_yet} are still waiting for us to read them.`]]
+    .map(([v, l, t]) => `<div class="stat"><b>${v.toLocaleString('en-CA')}</b><span>${l}</span><small>${t}</small></div>`).join('');
+  const UNIT = { count: '', h: 'hours', year: '' };
+  const unit = u => UNIT[u] ?? u;
+  const ask = x => x.s.ask ? x.s.ask.charAt(0).toLowerCase() + x.s.ask.slice(1).replace(/, in metres$/, '') : '';
 
   // per subject: towns that set it (with the first number found), towns read in full that are silent
   const stat = S.map(s => {
@@ -29,10 +37,11 @@
   const spread = by((a, b) => b.vals.length - a.vals.length).filter(x => x.vals.length >= 3).slice(0, 5);
   const rare = stat.filter(x => x.has.length && x.has.length <= 3);
   $('#lr-find').innerHTML = `
-    <li><b>The same few subjects everywhere.</b> ${top.map(x => `${esc(x.s.name.toLowerCase())} (${x.has.length} towns)`).join(', ')}.</li>
-    <li><b>Same subject, different numbers.</b> ${spread.map(x => `${esc(x.s.name.toLowerCase())}: ${x.vals.length} different values, ${fmt(x.vals[0])} to ${fmt(x.vals[x.vals.length - 1])} ${esc(x.s.unit)}`).join('; ')}.</li>
-    <li><b>Rare local choices</b>, set by 3 towns or fewer: ${rare.map(x => `${esc(x.s.name.toLowerCase())} (${x.has.map(k => esc(T[k].town)).join(', ')})`).join('; ') || 'none yet'}.</li>
-    <li><b>Rules that fit no subject:</b> ${c.other.toLocaleString('en-CA')} more rules, listed under each town below.</li>`;
+    <li><b>The same few subjects everywhere.</b> Of the ${readK.length} by-laws we have read, the most common subjects are ${top.map(x => `${esc(x.s.name.toLowerCase())} (${x.has.length} towns)`).join(', ')}.</li>
+    <li><b>Same subject, different numbers.</b> Where towns set a number for the same thing, they rarely agree:</li>
+    ${spread.map(x => `<li class="sub">${esc(x.s.name)} (${esc(ask(x))}): ${x.has.length} towns set it, using ${x.vals.length} different values, from ${fmt(x.vals[0])} to ${fmt(x.vals[x.vals.length - 1])} ${esc(unit(x.s.unit))}.</li>`).join('')}
+    <li><b>Rare local choices</b>, set by 3 towns or fewer, which builders from elsewhere will not expect: ${rare.map(x => `${esc(x.s.name.toLowerCase())} (${x.has.map(k => esc(T[k].town)).join(', ')})`).join('; ') || 'none yet'}.</li>
+    <li><b>Rules that fit none of these subjects:</b> ${c.other.toLocaleString('en-CA')} more, listed under each town below.</li>`;
 
   // the subject table
   let grp = 'all';
@@ -40,10 +49,10 @@
   const bar = x => `<span class="lr-bar" title="${x.has.length} set it, ${x.silent.length} silent"><i style="width:${x.share}%"></i></span>`;
   const drawSubjects = () => {
     const rows = stat.filter(x => grp === 'all' || x.s.group === grp).sort((a, b) => b.has.length - a.has.length);
-    $('#lr-subjects').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Subject</th><th>What it is for</th><th>Towns that set it</th><th>Silent (read in full)</th><th>Share</th><th>Values found</th><th>What the national code does</th></tr></thead><tbody>${rows.map(x => `
+    $('#lr-subjects').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Subject</th><th>What it is for</th><th>Towns that set it</th><th title="Among the by-laws we read in full">Towns that say nothing about it</th><th title="Towns that set it, out of all towns we read in full or in part that set it or say nothing">Share of towns that set it</th><th>Values the towns chose</th><th>What the national code does</th></tr></thead><tbody>${rows.map(x => `
       <tr><td><button type="button" class="lr-open" data-s="${x.s.id}" aria-expanded="false">${esc(x.s.name)}</button></td><td><small>${esc(x.s.aim)}</small></td>
       <td><b>${x.has.length}</b></td><td>${x.silent.length}</td><td class="lr-share">${bar(x)} ${x.share}%</td>
-      <td>${x.vals.length >= 2 ? `${x.vals.length} values, ${fmt(x.vals[0])} to ${fmt(x.vals[x.vals.length - 1])} ${esc(x.s.unit)}` : x.vals.length ? `${fmt(x.vals[0])} ${esc(x.s.unit)}` : ''}</td>
+      <td>${x.vals.length >= 2 ? `${x.vals.length} different values, from ${fmt(x.vals[0])} to ${fmt(x.vals[x.vals.length - 1])} ${esc(unit(x.s.unit))}` : x.vals.length ? `${fmt(x.vals[0])} ${esc(unit(x.s.unit))}` : ''}</td>
       <td><small>${esc(x.s.national)}</small></td></tr>
       <tr class="lr-detail" id="lr-d-${x.s.id}" hidden><td colspan="7"></td></tr>`).join('')}</tbody></table></div>`;
   };
