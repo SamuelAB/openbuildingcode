@@ -194,6 +194,14 @@
   {
    "id": "slabs",
    "title": "Floors on the ground, columns and crawl spaces"
+  },
+  {
+   "id": "attics",
+   "title": "Attics and roof spaces"
+  },
+  {
+   "id": "masonry",
+   "title": "Masonry and ICF walls above ground"
   }
  ],
  "rules": [
@@ -12233,12 +12241,518 @@
     ]
    },
    "when": []
+  },
+  {
+   "id": "attic-venting",
+   "group": "attics",
+   "title": "Vent the space above ceiling insulation",
+   "plain": "Where insulation sits between a ceiling and the roof sheathing, leave an air space above it and vent that space to the outside, unless shown unnecessary.",
+   "require": [
+    {
+     "manual": "Vent the space above ceiling insulation."
+    }
+   ],
+   "source": {
+    "article": "9.19.1.1.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "attic-vent-area",
+   "group": "attics",
+   "title": "How much attic venting",
+   "plain": "Open vent area: at least 1/300 of the insulated ceiling area, or 1/150 for roofs flatter than 1 in 6 or built with roof joists. Spread vents on opposite sides, with at least 25% high and 25% low. Link joist spaces with 38 × 38 mm purlins unless each is vented. Vents meet the ventilator standard (CSA A93).",
+   "require": [
+    {
+     "manual": "How much attic venting."
+    }
+   ],
+   "source": {
+    "article": "9.19.1.2.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "attic-clearance",
+   "group": "attics",
+   "title": "Space above the insulation",
+   "plain": "Leave at least 63 mm between insulation and roof sheathing. At the eaves, baffles may cut this to 25 mm if they still give the needed vent area and rise 50 mm above the insulation. Insulation must not block vents or airflow.",
+   "require": [
+    {
+     "manual": "Space above the insulation."
+    }
+   ],
+   "source": {
+    "article": "9.19.1.3.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "mansard-vent",
+   "group": "attics",
+   "title": "Mansard and gambrel roofs",
+   "plain": "The steep lower part of a mansard or gambrel roof need not be vented; the upper part is vented like any attic.",
+   "require": [
+    {
+     "manual": "Mansard and gambrel roofs."
+    }
+   ],
+   "source": {
+    "article": "9.19.1.4.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "attic-hatch",
+   "group": "attics",
+   "title": "Attic hatch",
+   "plain": "An attic at least 3 m² in area, 1 m long and wide, and 600 mm high needs a hatch with a cover: 550 × 900 mm, or for one home 0.32 m² with no side under 500 mm.",
+   "require": [
+    {
+     "manual": "Attic hatch."
+    }
+   ],
+   "source": {
+    "article": "9.19.2.1.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-scope",
+   "group": "masonry",
+   "title": "When these masonry rules apply",
+   "plain": "Plain masonry and veneer walls up to 11 m above the foundation, with no concrete floor or roof above the first storey; ICF walls up to 2 storeys, 3 m floor to floor, where the short-period earthquake value Sa(0.2) is 0.4 or less. Anything else is engineered.",
+   "require": [
+    {
+     "manual": "When these masonry rules apply."
+    }
+   ],
+   "source": {
+    "article": "9.20.1.1.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-seismic",
+   "group": "masonry",
+   "title": "Reinforce masonry in earthquake zones",
+   "plain": "Where Sa(0.2) is over 0.55, reinforce loadbearing masonry in buildings over 1 storey; where it is over 0.35 up to 0.55, reinforce it in 3-storey buildings. Reinforcement: steel at least 0.2% of the wall section, at least a third each way, placed to CSA A371.",
+   "require": [
+    {
+     "manual": "Reinforce masonry in earthquake zones."
+    }
+   ],
+   "source": {
+    "article": "9.20.1.2.",
+    "sentences": [],
+    "also": [
+     "9.20.15.1.",
+     "9.20.15.2."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-units",
+   "group": "masonry",
+   "title": "Masonry units",
+   "plain": "Use brick, tile or block that meets one of the listed brick, tile and block standards. Used brick must be clean. Glass block never carries load or builds fireplaces or chimneys. Cellular concrete stays out of soil and weather. Stone is sound and durable. Block in the weather is type A to D. Block strength: 15 MPa in the weather, 10 MPa sheltered; cellular block 5 MPa loadbearing, 2 MPa otherwise, never outdoors.",
+   "require": [
+    {
+     "manual": "Masonry units."
+    }
+   ],
+   "source": {
+    "article": "9.20.2.1.",
+    "sentences": [],
+    "also": [
+     "9.20.2.2.",
+     "9.20.2.3.",
+     "9.20.2.4.",
+     "9.20.2.5.",
+     "9.20.2.6.",
+     "9.20.2.7."
+    ],
+    "table": "9.20.2.7."
+   },
+   "when": []
+  },
+  {
+   "id": "mortar",
+   "group": "masonry",
+   "title": "Mortar and grout",
+   "plain": "Materials to CSA A179, clean water and sand, hydrated lime (putty soaked 12 to 24 h). Type S mortar for loadbearing walls outdoors and foundations; N or S elsewhere as the table says. Mix within the table's proportions, use within 1.5 h at 25 °C or more and 2.5 h below (premixed retarded mortar: per the maker). Grout for reinforced masonry placed to CSA A371.",
+   "require": [
+    {
+     "manual": "Mortar and grout."
+    }
+   ],
+   "source": {
+    "article": "9.20.3.1.",
+    "sentences": [],
+    "also": [
+     "9.20.3.2."
+    ],
+    "table": "9.20.3.2.-A to -C"
+   },
+   "when": []
+  },
+  {
+   "id": "mortar-joints",
+   "group": "masonry",
+   "title": "Laying units",
+   "plain": "Joints are 10 mm, ± 5 mm. Hollow units get mortar on both face shells; webs get full mortar under the first course, in columns and next to grouted cells. Solid units get full joints except weep and vent holes.",
+   "require": [
+    {
+     "manual": "Laying units."
+    }
+   ],
+   "source": {
+    "article": "9.20.4.1.",
+    "sentences": [],
+    "also": [
+     "9.20.4.2."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-support",
+   "group": "masonry",
+   "title": "What masonry sits on",
+   "plain": "Masonry sits on masonry, concrete or steel (veneer may sit on a wood foundation). A wall is at least as thick as the wall it carries, except allowed corbels.",
+   "require": [
+    {
+     "manual": "What masonry sits on."
+    }
+   ],
+   "source": {
+    "article": "9.20.5.1.",
+    "sentences": []
+   },
+   "when": []
+  },
+  {
+   "id": "lintels",
+   "group": "masonry",
+   "title": "Lintels over openings",
+   "plain": "Masonry over openings sits on steel, masonry or concrete lintels or arches. Steel angles under veneer follow the span table (for example 89 × 76 × 6.4 mm spans 2.55 m under 75 mm brick), bear 90 mm and are primed against rust. Other lintels are engineered.",
+   "require": [
+    {
+     "manual": "Lintels over openings."
+    }
+   ],
+   "source": {
+    "article": "9.20.5.2.",
+    "sentences": [],
+    "table": "9.20.5.2."
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-thickness",
+   "group": "masonry",
+   "title": "Wall thickness",
+   "plain": "Outside walls: 140 mm in a 1-storey building or top storey (up to 2.8 m at the eaves, 4.6 m at gable peaks), 190 mm for lower storeys; each wythe 90 mm. Cavity walls: 90 mm units (75 mm if joints not raked), cavity 50 to 150 mm, 230 mm thick for the top 7.6 m and 330 mm below (75 mm units: 6 m high at most). Inside walls: by bracing spacing, never under 65 mm. Veneer: solid units 75 mm thick with a 25 mm air space over wood frame, joints unraked under 90 mm. Parapets: height up to 3 times thickness, solid to 300 mm below the roof. Stone and precast facings are engineered.",
+   "require": [
+    {
+     "manual": "Wall thickness."
+    }
+   ],
+   "source": {
+    "article": "9.20.6.1.",
+    "sentences": [],
+    "also": [
+     "9.20.6.2.",
+     "9.20.6.3.",
+     "9.20.6.4.",
+     "9.20.6.5.",
+     "9.20.6.6."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "chases",
+   "group": "masonry",
+   "title": "Chases and recesses",
+   "plain": "A chase is at most a third of the wall deep and 500 mm wide, none in walls 190 mm or thinner (190 mm walls may take recesses 100 deep, 750 high, 500 wide). Keep them 4 wall-thicknesses apart and 600 mm from bracing pilasters or walls. Bigger ones count as openings with a lintel. Never cut them into hollow units after laying.",
+   "require": [
+    {
+     "manual": "Chases and recesses."
+    }
+   ],
+   "source": {
+    "article": "9.20.7.1.",
+    "sentences": [],
+    "also": [
+     "9.20.7.2.",
+     "9.20.7.3.",
+     "9.20.7.4.",
+     "9.20.7.5."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-bearing",
+   "group": "masonry",
+   "title": "Joists and beams on masonry",
+   "plain": "Cap hollow walls under framing with 50 mm of solid masonry or concrete (or use a 38 × 89 mm plate under roof framing). On cavity walls, joists sit on 57 mm solid units and stay out of the cavity; roof framing bridges both wythes or sits on a 38 mm plate bearing 50 mm on each. Beams bear at least 90 mm, joists 40 mm. Walls under 190 mm need pilasters under beams and columns (concrete 50 × 300, block 100 × 290 mm) with 190 mm of solid masonry under. Veneer overhangs its support by at most a third of its thickness.",
+   "require": [
+    {
+     "manual": "Joists and beams on masonry."
+    }
+   ],
+   "source": {
+    "article": "9.20.8.1.",
+    "sentences": [],
+    "also": [
+     "9.20.8.2.",
+     "9.20.8.3.",
+     "9.20.8.4.",
+     "9.20.8.5."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-ties",
+   "group": "masonry",
+   "title": "Bonding and tying wythes",
+   "plain": "Offset vertical joints, or put 2 rust-proof 3.76 mm wires in joints every 460 mm, lapped 150 mm. Join wythes with header units (4% of the face, every 600 mm for brick, 900 for block, 90 mm into each wythe) or rod ties (17.8 mm², 50 mm bent ends, 25 mm from each face, staggered; solid walls filled with mortar, ties every 900 mm across and 460 mm up and around openings; cavity walls 900 × 400 mm, 600 mm under floors, 900 mm near openings). Glass block gets joint reinforcement every 600 mm (every joint for units over 200 mm).",
+   "require": [
+    {
+     "manual": "Bonding and tying wythes."
+    }
+   ],
+   "source": {
+    "article": "9.20.9.1.",
+    "sentences": [],
+    "also": [
+     "9.20.9.2.",
+     "9.20.9.3.",
+     "9.20.9.4.",
+     "9.20.9.6."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "veneer-ties",
+   "group": "masonry",
+   "title": "Brick veneer ties",
+   "plain": "Veneer 75 mm or thicker is tied to the backing with rust-proof corrugated straps at least 0.76 × 22 mm, bent at the factory, fixed with No. 8 screws 38 mm into wood or 76 mm spiral nails 63 mm into wood. Spacing: 400 mm up and 800 across, 500 and 600, or 600 and 400. Galvanize straps after bending and punching.",
+   "require": [
+    {
+     "manual": "Brick veneer ties."
+    }
+   ],
+   "source": {
+    "article": "9.20.9.5.",
+    "sentences": [],
+    "table": "9.20.9.5."
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-bracing",
+   "group": "masonry",
+   "title": "Bracing masonry walls",
+   "plain": "Brace masonry walls with floors, roofs, cross walls or buttresses at most 20 wall thicknesses apart (36 for inside non-loadbearing walls; cavity walls count two-thirds of both wythes or the thicker one). Anchor walls to each floor and roof every 2 m with 40 × 4.76 mm steel straps keyed into the masonry, across 3 joists when parallel (not needed for floors within 1 m of the ground). Bond half the units of bracing cross walls, or tie them with straps every 800 mm.",
+   "require": [
+    {
+     "manual": "Bracing masonry walls."
+    }
+   ],
+   "source": {
+    "article": "9.20.10.1.",
+    "sentences": [],
+    "also": [
+     "9.20.11.1.",
+     "9.20.11.2."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-anchors",
+   "group": "masonry",
+   "title": "Anchoring framing and trim to masonry",
+   "plain": "Tie wood-frame walls to masonry they meet with 4.76 mm rods every 900 mm up. Bolt wood roofs to outside masonry walls with 12.7 mm bolts every 2.4 m, 90 mm deep, through a 38 mm rafter plate (or nail the wall strapping to the plate). Projecting sills and cornices are 65% embedded (at least 90 mm) or anchored. Piers with anchor bolts get a 200 mm concrete or reinforced cap.",
+   "require": [
+    {
+     "manual": "Anchoring framing and trim to masonry."
+    }
+   ],
+   "source": {
+    "article": "9.20.11.3.",
+    "sentences": [],
+    "also": [
+     "9.20.11.4.",
+     "9.20.11.5.",
+     "9.20.11.6."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "corbelling",
+   "group": "masonry",
+   "title": "Corbelling",
+   "plain": "Corbels use solid units, each stepping out at most 25 mm, in total a third of the wall. Cavity walls thicker than the foundation may overhang it 25 mm; block foundations may corbel out to meet them (each course half its height or a third its thickness, total a third of the wall). Veneer overhangs its support at most 25 mm (12 mm if under 90 mm thick; rough stone a third of the bed).",
+   "require": [
+    {
+     "manual": "Corbelling."
+    }
+   ],
+   "source": {
+    "article": "9.20.12.1.",
+    "sentences": [],
+    "also": [
+     "9.20.12.2.",
+     "9.20.12.3."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-flashing",
+   "group": "masonry",
+   "title": "Flashing, weep holes and drips",
+   "plain": "Flashing materials and thicknesses follow the table, fixings rust-proof and galvanically compatible, aluminum kept off masonry. Flash under jointed sills, over parapets, over glass block, under weep holes, and over openings set lower than a quarter of the eave overhang below the eave, running up behind the sill or lintel. Under weep holes: 25 mm into the inner wythe, 5 mm past the face below, sloped out; over wood frame, 150 mm up the wall behind the sheathing membrane. Joints watertight. Weep holes every 800 mm at the bottom of cavities and over flashed lintels. Unflashed sills get a drip 25 mm out.",
+   "require": [
+    {
+     "manual": "Flashing, weep holes and drips."
+    }
+   ],
+   "source": {
+    "article": "9.20.13.1.",
+    "sentences": [],
+    "also": [
+     "9.20.13.2.",
+     "9.20.13.3.",
+     "9.20.13.4.",
+     "9.20.13.5.",
+     "9.20.13.6.",
+     "9.20.13.7.",
+     "9.20.13.8.",
+     "9.20.13.12."
+    ],
+    "table": "9.20.13.1."
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-moisture",
+   "group": "masonry",
+   "title": "Keep moisture off interior finishes",
+   "plain": "Where the inside finish can be harmed by water, line solid outside masonry walls (not cavity walls or walls under a porch roof) with breather sheathing membrane lapped 100 mm, and flash out any water that collects; not needed with insulation glued watertight to parged masonry. Keep mortar droppings from bridging cavities. Caulk door and window frames to masonry.",
+   "require": [
+    {
+     "manual": "Keep moisture off interior finishes."
+    }
+   ],
+   "source": {
+    "article": "9.20.13.9.",
+    "sentences": [],
+    "also": [
+     "9.20.13.10.",
+     "9.20.13.11."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "masonry-cold",
+   "group": "masonry",
+   "title": "Cold and wet weather",
+   "plain": "Keep mortar and masonry at 5 °C or warmer while laying and for 48 h after; no frozen materials. Cover unfinished wall tops when work stops.",
+   "require": [
+    {
+     "manual": "Cold and wet weather."
+    }
+   ],
+   "source": {
+    "article": "9.20.14.1.",
+    "sentences": [],
+    "also": [
+     "9.20.14.2."
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "galvanizing",
+   "group": "masonry",
+   "title": "Galvanizing connectors",
+   "plain": "Rust-proof steel connectors are hot-dip galvanized to at least the table's coating (for example 458 g/m² on wire ties).",
+   "require": [
+    {
+     "manual": "Galvanizing connectors."
+    }
+   ],
+   "source": {
+    "article": "9.20.16.1.",
+    "sentences": [],
+    "table": "9.20.16.1."
+   },
+   "when": []
+  },
+  {
+   "id": "icf-above-grade",
+   "group": "masonry",
+   "title": "ICF walls above ground",
+   "plain": "Concrete core at least 140 mm, constant full height. Horizontal 10M bars within 300 mm of the top and every 600 mm; vertical 10M every 400 mm and within 600 mm of openings; all in the middle third. No openings within 1.2 m of corners. Non-loadbearing walls: 200 mm of concrete over openings, one 10M bar top and bottom for openings 0.6 to 3 m, two 10M all round above 3 m, bars 600 mm past the edges, openings at most 70% of the wall. Loadbearing walls: lintels over openings wider than 900 mm from the span tables, with stirrups above 1.2 m.",
+   "require": [
+    {
+     "manual": "ICF walls above ground."
+    }
+   ],
+   "source": {
+    "article": "9.20.17.1.",
+    "sentences": [],
+    "also": [
+     "9.20.17.2.",
+     "9.20.17.3.",
+     "9.20.17.4."
+    ],
+    "table": "9.20.17.4.-A to -C"
+   },
+   "when": []
+  },
+  {
+   "id": "icf-framing",
+   "group": "masonry",
+   "title": "Framing on ICF walls",
+   "plain": "Hang side-supported joists on 38 mm ledgers as deep as the joists, bolted 100 mm into the wall at the table spacing (for example 12.7 mm bolts at 450 mm for spans up to 2.44 m). Anchor framing on top as for wood frame. Roof plates: 12.7 mm bolts every 1.2 m, centred, 100 mm deep. Protect walls above ground per the cladding rules.",
+   "require": [
+    {
+     "manual": "Framing on ICF walls."
+    }
+   ],
+   "source": {
+    "article": "9.20.17.5.",
+    "sentences": [],
+    "also": [
+     "9.20.17.6.",
+     "9.20.17.7."
+    ],
+    "table": "9.20.17.5."
+   },
+   "when": []
   }
  ],
  "stats": {
-  "articles": 528,
-  "original_words": 73120,
-  "clear_words": 20384,
+  "articles": 604,
+  "original_words": 79533,
+  "clear_words": 21957,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -12767,7 +13281,83 @@
    "9.18.5.1.": 60,
    "9.18.6.1.": 69,
    "9.18.6.2.": 138,
-   "9.18.7.1.": 101
+   "9.18.7.1.": 101,
+   "9.19.1.1.": 57,
+   "9.19.1.2.": 165,
+   "9.19.1.3.": 143,
+   "9.19.1.4.": 39,
+   "9.19.2.1.": 137,
+   "9.20.1.1.": 163,
+   "9.20.1.2.": 90,
+   "9.20.15.1.": 63,
+   "9.20.15.2.": 32,
+   "9.20.2.1.": 77,
+   "9.20.2.2.": 22,
+   "9.20.2.3.": 20,
+   "9.20.2.4.": 22,
+   "9.20.2.5.": 8,
+   "9.20.2.6.": 37,
+   "9.20.2.7.": 64,
+   "9.20.3.1.": 79,
+   "9.20.3.2.": 366,
+   "9.20.4.1.": 38,
+   "9.20.4.2.": 91,
+   "9.20.5.1.": 57,
+   "9.20.5.2.": 160,
+   "9.20.6.1.": 105,
+   "9.20.6.2.": 109,
+   "9.20.6.3.": 67,
+   "9.20.6.4.": 88,
+   "9.20.6.5.": 67,
+   "9.20.6.6.": 22,
+   "9.20.7.1.": 42,
+   "9.20.7.2.": 56,
+   "9.20.7.3.": 43,
+   "9.20.7.4.": 49,
+   "9.20.7.5.": 27,
+   "9.20.8.1.": 71,
+   "9.20.8.2.": 90,
+   "9.20.8.3.": 64,
+   "9.20.8.4.": 106,
+   "9.20.8.5.": 78,
+   "9.20.9.1.": 72,
+   "9.20.9.2.": 53,
+   "9.20.9.3.": 75,
+   "9.20.9.4.": 339,
+   "9.20.9.6.": 79,
+   "9.20.9.5.": 214,
+   "9.20.10.1.": 132,
+   "9.20.11.1.": 135,
+   "9.20.11.2.": 69,
+   "9.20.11.3.": 125,
+   "9.20.11.4.": 94,
+   "9.20.11.5.": 53,
+   "9.20.11.6.": 44,
+   "9.20.12.1.": 48,
+   "9.20.12.2.": 107,
+   "9.20.12.3.": 79,
+   "9.20.13.1.": 87,
+   "9.20.13.2.": 28,
+   "9.20.13.3.": 9,
+   "9.20.13.4.": 105,
+   "9.20.13.5.": 65,
+   "9.20.13.6.": 140,
+   "9.20.13.7.": 10,
+   "9.20.13.8.": 64,
+   "9.20.13.12.": 30,
+   "9.20.13.9.": 138,
+   "9.20.13.10.": 28,
+   "9.20.13.11.": 24,
+   "9.20.14.1.": 41,
+   "9.20.14.2.": 28,
+   "9.20.16.1.": 127,
+   "9.20.17.1.": 43,
+   "9.20.17.2.": 115,
+   "9.20.17.3.": 170,
+   "9.20.17.4.": 107,
+   "9.20.17.5.": 179,
+   "9.20.17.6.": 111,
+   "9.20.17.7.": 32
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -12896,7 +13486,9 @@
     "dampproofing",
     "drainage",
     "footings",
-    "slabs"
+    "slabs",
+    "attics",
+    "masonry"
    ]
   }
  ],
