@@ -5,7 +5,7 @@ Check only (exit 1 if a page is out of date):                    python3 tools/s
 import glob, hashlib, os, re, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 check = '--check' in sys.argv
-pat = re.compile(r'((?:href|src)=")((?:\.\./)*assets/[\w./-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
+pat = re.compile(r'((?:href|src)=")((?:\.\./)*assets/[\w./-]+\.(?:css|js|svg))(?:\?v=[0-9a-f]+)?((?:#[\w-]+)?")')
 stale = []
 for f in sorted(glob.glob(root + '/*.html') + glob.glob(root + '/docs/*.html') + glob.glob(root + '/tools/*.html')):
     s = open(f, encoding='utf-8').read()
