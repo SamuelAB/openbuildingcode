@@ -250,20 +250,35 @@ try:
             fi = d.Create.NewFamilyInstance(ref, q, dirv, sym)
             d.Regenerate()
             bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
-            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv))
+            ElementTransformUtils.MoveElement(d, fi.Id, dirv * (T - c).DotProduct(dirv) + XYZ(0, 0, lv.Elevation - bb.Min.Z))
         else:
-            fi = d.Create.NewFamilyInstance(T, sym, lv, Structure.StructuralType.NonStructural)
+            if sym.Family.FamilyPlacementType == FamilyPlacementType.WorkPlaneBased:
+                # work-plane-based families ignore the point's Z and the level overload drops them on the ground plane;
+                # hosting them on the level's own plane puts them on the storey
+                fi = d.Create.NewFamilyInstance(lv.GetPlaneReference(), T, XYZ.BasisX, sym)
+            else:
+                fi = d.Create.NewFamilyInstance(T, sym, lv, Structure.StructuralType.NonStructural)
             if f.get('rotation_deg'):
                 ElementTransformUtils.RotateElement(d, fi.Id, Line.CreateBound(T, T + XYZ.BasisZ), f['rotation_deg'] * 3.141592653589793 / 180)
             d.Regenerate()
             bb = fi.get_BoundingBox(None); c = (bb.Min + bb.Max) / 2
-            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, 0))
+            ElementTransformUtils.MoveElement(d, fi.Id, XYZ(T.X - c.X, T.Y - c.Y, lv.Elevation - bb.Min.Z))
+        # (families differ in whether the insertion point's Z is read as absolute or as an offset; this puts every
+        # piece's underside on its level)
         if f.get('name'):
             mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
             if mk: mk.Set(f['name'])
         fill(fi, f.get('values', {}), 'furniture ' + f.get('name', ''))
         d.Regenerate()
         bb = fi.get_BoundingBox(None)
+        dz = lv.Elevation - bb.Min.Z
+        if abs(dz) > MM:
+            # face-based pieces hosted on an upper storey's wall keep their Z as an offset from the host's base level,
+            # so a plain move is undone on regenerate; shift the elevation parameter instead, then fall back to a move
+            ep = fi.get_Parameter(BuiltInParameter.INSTANCE_ELEVATION_PARAM) or fi.LookupParameter('Elevation from Level')
+            if ep and not ep.IsReadOnly: ep.Set(ep.AsDouble() + dz)
+            else: ElementTransformUtils.MoveElement(d, fi.Id, XYZ(0, 0, dz))
+            d.Regenerate(); bb = fi.get_BoundingBox(None)
         report['furniture'].append('%s | %s : %s | %dx%dx%d | base %+d' % (f.get('name', ''), sym.FamilyName, nm(sym),
             round((bb.Max.X - bb.Min.X) / MM), round((bb.Max.Y - bb.Min.Y) / MM), round((bb.Max.Z - bb.Min.Z) / MM), round((bb.Min.Z - lv.Elevation) / MM)))
 

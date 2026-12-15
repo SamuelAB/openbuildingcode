@@ -42,7 +42,7 @@ WC, TUB, BASIN = 'BA-Toilet.rfa', 'BA-Tub.rfa', 'BA-Sink-Pedestal.rfa'
 BACK = {BED: 180}
 DIR = dict(e=0, n=90, w=180, s=270)
 FLIP = dict(e='w', w='e', n='n', s='s')
-DOOR = '0813 x 2032mm'
+DOOR = '0864 x 2032mm'   # duplicated to an 813 mm leaf (width_mm) -- the template has no 0813 x 2032
 DINING = dict(family='M_Desk', type='1525 x 762mm', type_name='Dining table 1100 x 750', type_values={'Width': 1100, 'Depth': 750})
 
 
@@ -100,7 +100,7 @@ def triplex():
         # Interior swing doors, 813 mm (bathroom 711 mm). Bedroom 1 is reached through Bedroom 2, as in the back wing
         # of many plexes (no separate passage modelled).
         def D(n, w, x=None, y=None, **o):
-            d = dict(name=f + ' ' + n, wall=k + '-' + w, type=DOOR, values={'OB_ClearWidth': 770})
+            d = dict(name=f + ' ' + n, wall=k + '-' + w, type=DOOR, width_mm=813, values={'OB_ClearWidth': 770})
             if x is not None: d['x_mm'] = x
             if y is not None: d['y_mm'] = y
             d.update(o); doors.append(d)
@@ -244,7 +244,7 @@ def walkup():
             W(side + '-baths', [X(0), 6800], [X(1700), 6800], 'Generic - 150mm')
             W(side + '-bathx', [X(1700), 6800], [X(1700), 8400], 'Generic - 150mm')
             room(rooms, u + ' Bathroom', lv, X(850), 7600, 'Bathroom', 0, OB_SuiteId=u)
-            iw = lambda n, w, **o: doors.append(dict(dict(name=u + ' ' + n, wall=w, type=DOOR, values={'OB_ClearWidth': 770}), **o))
+            iw = lambda n, w, **o: doors.append(dict(dict(name=u + ' ' + n, wall=w, type=DOOR, width_mm=813, values={'OB_ClearWidth': 770}), **o))
             iw('bathroom', sk + '-bathx', y_mm=7600, type='0762 x 2032mm', width_mm=711, values={'OB_ClearWidth': 670})
             outer, inner = ('Bedroom 1', 'Bedroom 2') if side == 'w' else ('Bedroom 2', 'Bedroom 1')
             iw(outer.lower(), sk + '-back', x_mm=X(2300))
