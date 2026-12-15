@@ -48,13 +48,17 @@
     const warnings = [];
     const ov = opts.overrides || {};
     const base = {}, baseProv = {};
-    const setBase = (k, v, from, t) => { if (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'Set by you under About the building' }; } else if (v !== undefined) { base[k] = v; baseProv[k] = { from, note: t }; } };
+    const setBase = (k, v, from, t) => { if (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'You set this', was: v !== undefined ? { v, from, note: t } : null }; } else if (v !== undefined) { base[k] = v; baseProv[k] = { from, note: t }; } };
     setBase('group', 'C', 'assumed', 'Assumed residential (Group C): this demo checks houses');
     setBase('occupancy', 'residential', 'assumed', 'Residential, from the major occupancy');
-    setBase('is_house', true, 'assumed', 'Assumed a house: change it under About the building');
-    setBase('secondary_suite', false, 'assumed', 'Assumed no secondary suite');
-    setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', 'A house with no secondary suite is one home');
-    setBase('homes_served', base.secondary_suite ? 2 : 1, 'derived', 'Homes in a house');
+    setBase('dwelling_units', 1, 'assumed', 'Assumed one home: a VIM file does not say how many');
+    setBase('secondary_suite', false, 'assumed', 'Assumed none');
+    if (base.secondary_suite && base.dwelling_units !== 2) { base.dwelling_units = 2; baseProv.dwelling_units = { from: 'derived', note: 'A house with a secondary suite holds two homes' }; }
+    base.is_house = base.dwelling_units === 1 || (base.dwelling_units === 2 && base.secondary_suite === true);
+    baseProv.is_house = { from: 'derived', note: base.is_house ? (base.secondary_suite ? 'A house with a secondary suite' : 'One home') : base.dwelling_units + ' homes: not a single house' };
+    if (ov.stairs_shared !== undefined && ov.stairs_shared !== null) { base.serves_one_home = !ov.stairs_shared; baseProv.serves_one_home = { from: 'user', note: 'You set this' }; }
+    else setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', base.is_house && !base.secondary_suite ? 'The building is one home' : 'The building holds more than one home');
+    setBase('homes_served', base.is_house ? (base.secondary_suite ? 2 : 1) : base.dwelling_units, 'derived', 'Homes in the building');
     let spk; for (const [e, ps] of params) if (ps.OB_Sprinklered || ps.sprinklered) { const p = ps.OB_Sprinklered || ps.sprinklered; spk = /^(true|1|yes)$/i.test(String(p.raw)); break; }
     if (spk !== undefined) setBase('sprinklered', spk, 'ifc', 'OpenBEP parameter OB_Sprinklered'); else setBase('sprinklered', false, 'assumed', 'Assumed not sprinklered');
     setBase('service_only', false, 'assumed', 'Assumed the stairs serve living space, not only service rooms');
