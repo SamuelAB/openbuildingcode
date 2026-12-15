@@ -19,13 +19,13 @@
   const bugIds = [...new Set(rules.flatMap(r => r.issues || []))].filter(id => issById[id]);
   const pct = Math.round(100 * (1 - st.clear_words / st.original_words));
   $('#code-stats').innerHTML = [
-    ['NBC articles rewritten', st.articles],
+    ['National code articles rewritten', st.articles],
     ['Plain-language rules', rules.length],
     ['Shorter than the original', pct + '%'],
     ['Bugs found in the original', bugIds.length]
   ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
   $('#squeeze').style.setProperty('--w', (100 * st.clear_words / st.original_words).toFixed(1) + '%');
-  $('#squeeze .orig span').textContent = `NBC 2020 text: ${fmt(st.original_words)} words`;
+  $('#squeeze .orig span').textContent = `National code 2020 text: ${fmt(st.original_words)} words`;
   $('#squeeze .clear span').textContent = `Clear Code: ${fmt(st.clear_words)} words`;
 
   // ---- logic: three-valued (true, false, null = not enough facts yet)
@@ -72,11 +72,11 @@
     const s = q.min != null && q.max != null ? `${b(q.min)} ≤ ${name} ≤ ${b(q.max)}` : q.min != null ? `${name} ≥ ${b(q.min)}` : `${name} ≤ ${b(q.max)}`;
     return `<span class="chip">${esc(s)}</span>`;
   };
-  const cite = r => `NBC ${r.source.division === 'A' ? 'Div. A ' : ''}${r.source.article}${r.source.sentences.join('')}`;
+  const cite = r => `National code ${r.source.division === 'A' ? 'Div. A ' : ''}${r.source.article}${r.source.sentences.join('')}`;
   const card = r => `<article class="rule" id="r-${r.id}">
       <h4>${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       <div class="src"><a href="${doc.based_on.url}" title="Open the National Building Code 2020 (free PDF from the National Research Council)">${cite(r)}${r.source.table ? `, Table ${r.source.table}` : ''}</a>
-        ${(r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="index.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}
+        ${(r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join('')}
         <details><summary>Data</summary><p>${r.require.map(reqChip).join(' ')}</p><p>id <code>${r.id}</code>${(r.overridden_by || []).map(id => ` · replaced by <a href="#r-${id}">${esc(byId[id].title.toLowerCase())}</a> where it applies`).join('')}</p></details></div>
     </article>`;
 
@@ -170,7 +170,7 @@
           ['800 mm', 'minimum clear opening of exit doors']
         ];
         return p3 + `<ul class="decides">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-          <p class="fine">Coming next in this step: fire separations and fire-resistance ratings (NBC Section 9.10).</p>${rulesIn(step.groups, f)}`;
+          <p class="fine">Coming next in this step: fire separations and fire-resistance ratings (national code, Section 9.10).</p>${rulesIn(step.groups, f)}`;
       }
       case 'parts': {
         const list = doc.groups.filter(g => PARTGROUPS.includes(g.id) && S.parts.has(g.id)).map(g => {
@@ -288,6 +288,6 @@
     .replace(/(:\s*|\[\s*|,\s*)(&quot;[^&]*?&quot;)/g, '$1<span class="s">$2</span>')
     .replace(/\b(\d+|true|false)\b(?![^<]*<\/span>)/g, '<span class="n">$1</span>');
   $('#code-bugs').innerHTML = bugIds.map(id => issById[id]).map(i => `<div class="issue ${i.severity}"><div class="meta"><span>${i.id}</span><span class="pill ${i.severity}">${i.severity}</span><span class="pill">${i.category}</span></div>
-    <h3><a href="index.html#${i.id}">${esc(i.title)}</a></h3><p>${esc(i.summary)}</p><p class="fix"><b>Fix:</b> ${esc(i.proposed_fix)}</p></div>`).join('');
+    <h3><a href="bugs.html#${i.id}">${esc(i.title)}</a></h3><p>${esc(i.summary)}</p><p class="fix"><b>Fix:</b> ${esc(i.proposed_fix)}</p></div>`).join('');
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) { openTo(t); t.scrollIntoView(); } }
 })();

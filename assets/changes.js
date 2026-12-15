@@ -44,7 +44,7 @@
         ${f.safety.conditions && f.safety.conditions.length ? `<p class="lbl sub">Only with these safeguards</p><ul class="conds">${f.safety.conditions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         ${f.safety.sources && f.safety.sources.length ? `<p class="src">Sources: ${f.safety.sources.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>`).join(' · ')}</p>` : ''}
       </div>` : ''}
-      <p class="closes">Closes ${f.closes.filter(id => byId[id]).map(id => `<a href="index.html#${id}" title="${esc(byId[id].title)}">${id}</a>`).join('')}</p>
+      <p class="closes">Closes ${f.closes.filter(id => byId[id]).map(id => `<a href="bugs.html#${id}" title="${esc(byId[id].title)}">${id}</a>`).join('')}</p>
       </div>
     </article>`).join('');
     if (window.BCArt) BCArt.watch(box);

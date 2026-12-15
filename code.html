@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clear Code: the national building code, rewritten | Building Code Bug Tracker</title>
 <meta name="description" content="A shorter, plain-language, machine-readable rewrite of the National Building Code of Canada, starting with stairs, handrails, guards and bedroom escape windows. Every rule cites its source article.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="Clear Code: the national building code, rewritten">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/code.css">
@@ -16,8 +21,8 @@
     <nav class="top-links" aria-label="Site pages">
       <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-find"/></svg>Find your code</a>
       <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-tree"/></svg>Code tree</a>
-      <a href="index.html#issues"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>Bugs</a>
-      <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-diff"/></svg>Code diffs</a>
+      <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>Bugs</a>
+      <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-diff"/></svg>Compare codes</a>
       <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-fix"/></svg>What needs to change</a>
       <a href="code.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg>Clear Code</a>
       <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#i-method"/></svg>Method</a>
@@ -31,7 +36,7 @@
     <div>
       <p><span class="tag">Pilot · draft</span></p>
       <h1>Clear Code</h1>
-      <p class="lede">The National Building Code of Canada (NBC), rewritten to be shorter and clearer, and published as data a computer can check.</p>
+      <p class="lede">The National Building Code of Canada, rewritten to be shorter and clearer, and published as data a computer can check.</p>
       <p>It follows the order you design in: the site, what you are building, how many people it holds, what that decides, and only then stairs, guards and windows. Every rule is one or two plain sentences and cites the NBC article it comes from. Where the original is unclear, we log a bug instead of guessing.</p>
       <div class="actions">
         <a class="btn primary" href="#story">Start with your project</a>
@@ -62,13 +67,13 @@
   </section>
 
   <section id="code-stats" class="stats" aria-live="polite"></section>
-  <div class="squeeze" id="squeeze" aria-hidden="true"><div class="bar orig"><span>NBC 2020 text</span></div><div class="bar clear"><span>Clear Code</span></div></div>
+  <div class="squeeze" id="squeeze" aria-hidden="true"><div class="bar orig"><span>National code 2020 text</span></div><div class="bar clear"><span>Clear Code</span></div></div>
 
   <section id="story">
     <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 5H12a3 3 0 0 1 3 3v1.5M7.5 19H12a3 3 0 0 0 3-3v-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Your project, step by step</h2>
     <p>Answer as you go. Each answer hides the rules that cannot apply to you and works out the numbers the next step needs.</p>
     <ol class="story" id="story-steps"></ol>
-    <p class="fine">Why this order: it is the order of the NBC itself (Division A decides which Part applies, then occupancy, occupant load, exits, and the building parts), and of the code analysis sheet that permit drawings carry, such as the <a href="https://oaa.on.ca/Assets/Common/Shared_Documents/Practice%20Tips/PT.03_V05.2_Attach1_2024%20GuideToBuildingCodeDataMatrix_20261203.pdf">Ontario Association of Architects' Building Code Data Matrix</a> (occupancy, building area, storeys, sprinklers, occupant load, fire ratings) and the US code analysis used with the International Building Code.</p>
+    <p class="fine">Why this order: it is the order of the national code itself (Division A decides which Part applies, then occupancy, occupant load, exits, and the building parts), and of the code analysis sheet that permit drawings carry, such as the <a href="https://oaa.on.ca/Assets/Common/Shared_Documents/Practice%20Tips/PT.03_V05.2_Attach1_2024%20GuideToBuildingCodeDataMatrix_20261203.pdf">Ontario Association of Architects' Building Code Data Matrix</a> (occupancy, building area, storeys, sprinklers, occupant load, fire ratings) and the US code analysis used with the International Building Code.</p>
   </section>
 
   <section id="check">
@@ -90,7 +95,7 @@
           <li><code>when</code> lists the conditions, built from a shared set of <a href="data/code/facts.json">facts</a> such as <i>serves one home</i> or <i>drop beside the walking surface</i>.</li>
           <li><code>require</code> gives limits in millimetres. What software cannot check yet is marked <code>manual</code>.</li>
           <li><code>overridden_by</code> names the more specific rule that wins, instead of "except as provided in Sentence (3)".</li>
-          <li><code>source</code> points to the NBC article, sentences and table.</li>
+          <li><code>source</code> points to the national code article, sentences and table.</li>
           <li><code>issues</code> links to bugs we logged where the original is unclear.</li>
         </ul>
         <p><a class="btn ghost" href="data/code/nbc2020-part9.json" download>Download the rules (JSON data)</a></p>
@@ -107,7 +112,7 @@
 
   <section id="bugs">
     <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="5" fill="none" stroke="var(--bad)" stroke-width="2"/><path d="M12 8V5M7 11H3M17 11h4M7 16l-3 2M17 16l3 2M9 5l-1-2M15 5l1-2" stroke="var(--bad)" stroke-width="2" stroke-linecap="round"/></svg>Bugs found while rewriting</h2>
-    <p>Rewriting forces every word to mean one thing. These are the places where the national code does not, logged in the <a href="index.html#issues">bug tracker</a>.</p>
+    <p>Rewriting forces every word to mean one thing. These are the places where the national code does not, logged in the <a href="bugs.html">bug tracker</a>.</p>
     <div id="code-bugs"></div>
   </section>
 
@@ -115,13 +120,13 @@
     <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copyright and limits</h2>
     <div class="box info">
       <p><b>This is not the code.</b> Clear Code is an unofficial, independent summary. The law is the code your province or city adopted, read with its amendments. Confirm with the authority having jurisdiction.</p>
-      <p><b>Copyright.</b> The National Building Code of Canada is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada (NRC). Its preface states that all rights are reserved and that commercial reproduction needs the NRC's written consent. Clear Code does not reproduce the NBC text: the rules are written in our own words, quote only numbers and article references, and the project is non-commercial. We will ask the NRC for explicit permission before going further, and we propose that the NRC publish the codes under an open licence (see <a href="index.html#CA-003">CA-003</a>).</p>
-      <p><b>Status.</b> Draft 0.1, based on NBC 2020, which most provinces enforce today. Not yet reviewed by a building official. Corrections are welcome: <a href="report.html">report a bug</a>.</p>
+      <p><b>Copyright.</b> The National Building Code of Canada is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. Its preface states that all rights are reserved and that commercial reproduction needs the NRC's written consent. Clear Code does not reproduce the NBC text: the rules are written in our own words, quote only numbers and article references, and the project is non-commercial. We will ask the NRC for explicit permission before going further, and we propose that the NRC publish the codes under an open licence (see <a href="bugs.html#CA-003">CA-003</a>).</p>
+      <p><b>Status.</b> Draft 0.1, based on the 2020 National Building Code, which most provinces enforce today. Not yet reviewed by a building official. Corrections are welcome: <a href="report.html">report a bug</a>.</p>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  <p>Not legal advice. Data: <a href="data/code/nbc2020-part9.json">rules</a>, <a href="data/code/facts.json">facts</a>. Method: <a href="docs/CLEAR-CODE.html">docs/CLEAR-CODE</a>.</p>
+  <p>Not legal advice. Data: <a href="data/code/nbc2020-part9.json">rules</a>, <a href="data/code/facts.json">facts</a>. Method: <a href="docs/CLEAR-CODE.html">docs/CLEAR-CODE</a>. <a href="about.html">About this site</a>.</p>
 </footer>
 <script src="assets/code.js"></script>
 </body>

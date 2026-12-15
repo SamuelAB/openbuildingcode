@@ -56,12 +56,4 @@
   render();
   toBug();
   addEventListener('hashchange', toBug);
-
-  // table
-  $('#map-note').innerHTML = `As of ${esc(jurDoc.as_of)}. Source: <a href="${esc(jurDoc.source)}">Canadian Board for Harmonized Construction Codes adoption tracker</a>.`;
-  $('#jur-table tbody').innerHTML = jurs.map(j => {
-    const n = issues.filter(i => i.jurisdiction === j.code).length;
-    return `<tr><td><span class="flagged">${window.BCFlag ? BCFlag(j.code, 1) : ''}<a href="${esc(j.link)}" rel="noopener">${esc(j.name)}</a></span></td><td>${esc(j.model)}</td><td>${esc(j.nbc)}</td><td>${esc(j.nfc)}</td><td>${esc(j.npc)}</td><td>${esc(j.necb)}</td>
-      <td><a href="#jur-${j.code}" onclick="document.querySelector('#f-jur').value='${j.code}';document.querySelector('#f-jur').dispatchEvent(new Event('change'));document.querySelector('#issues').scrollIntoView()">${n}</a></td></tr>`;
-  }).join('');
 })();

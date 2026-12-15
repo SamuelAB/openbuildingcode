@@ -55,7 +55,7 @@
   $('#tree-svg').innerHTML = s;
 
   // ---- the cards
-  const bug = d => d.bug ? ` <a class="pill" href="index.html#${d.bug}">${d.bug}</a>` : '';
+  const bug = d => d.bug ? ` <a class="pill" href="bugs.html#${d.bug}">${d.bug}</a>` : '';
   const row = d => `<li class="tdoc st-${d.status}"><i class="sym" aria-hidden="true">${SYM[d.status]}</i><div><b>${d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.name)}</a>` : esc(d.name)}</b> ${badge(d.status)}${bug(d)}${d.why ? `<br><small>${esc(d.why)}</small>` : ''}</div></li>`;
   const inherited = `<li class="tdoc st-paid inh"><i class="sym" aria-hidden="true">$</i><div><b><a href="#t-standards">Mandatory standards</a></b> ${badge('paid')}<br><small>Inherited from the national codes.</small></div></li>`;
   $('#tree-top').innerHTML = `<article class="tcard st-free" id="t-CA"><h3><span class="flagged">${flag('CA')}Canada</span></h3><p class="muted">The national codes are models. They become law when a province or territory adopts them.</p><ul class="docs">${place.CA.docs.map(row).join('')}</ul></article>
