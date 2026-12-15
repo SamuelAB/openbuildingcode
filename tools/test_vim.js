@@ -51,6 +51,17 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
   const beds = rr.elements.filter(x => x.facts && x.facts.bedroom).map(x => x.label).sort();
   ok(JSON.stringify(beds) === '["Bedroom 3","Den"]', 'OB_SleepingRoom makes the Den a bedroom, OB_RoomUse=Office overrides the name "Bedroom 2", and "Bedroom 3" falls back to its name: ' + JSON.stringify(beds));
   ok(rr.warnings.some(w => /1 of 3 rooms have no OB_RoomUse/.test(w)), 'a room read from its name is flagged: ' + JSON.stringify(rr.warnings));
+  // 4. OpenBEP names win over the older fact names, and a Revit Length (feet) becomes mm
+  const st = {
+    catName: ['Stairs'], elCat: [0, 0], elName: ['Stair A', 'Stair B'], elId: [21, 22], elLevel: [-1, -1], elRoom: [-1, -1], elUid: ['s1', 's2'],
+    pEl: [0, 0, 0, 1, 1], pDesc: [0, 1, 2, 0, 2], pVal: ['14', '6.5|6\' - 6"', '1900', '13', '1950'],
+    dName: ['Actual Number of Risers', 'OB_Headroom', 'headroom'], dType: ['Integer', 'Length', 'Number']
+  };
+  const sr = OBCVim.build(st, 'stairs.vim', {});
+  const hr = sr.elements.filter(x => x.kind === 'stair').map(x => x.facts.headroom);
+  ok(JSON.stringify(hr) === '[1981.2,1950]', 'OB_Headroom (6.5 ft = 1981.2 mm) wins over headroom; the old name still works alone: ' + JSON.stringify(hr));
+  const hp = Object.values(sr.provenance).map(x => x.headroom).filter(Boolean)[0];
+  ok(hp && /OB_Headroom/.test(hp.note), 'the note names the OpenBEP parameter: ' + JSON.stringify(hp));
   // an empty model does not throw
   const e = OBCVim.build({}, 'empty.vim', {});
   ok(e.counts.entities === 0 && e.elements.every(x => x.kind === 'home'), 'an empty model gives only the building itself');

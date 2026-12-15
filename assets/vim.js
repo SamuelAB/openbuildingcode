@@ -4,8 +4,9 @@
    as assets/ifc.js, using Revit's own parameters (Actual Riser Height, Actual Tread Depth, Railing Height...).
    It needs the vim-format library, loaded on demand from assets/vendor/vim-format.js (window.VimFormat).
    Values in a VIM file are Revit's internal units: feet for lengths, square feet for areas.
-   Facts Revit has no parameter for can be added as shared parameters named after the facts in data/code/facts.json
-   (for example stair_width, headroom, guard_gap, drop), in millimetres. */
+   Facts Revit has no parameter for come from OpenBEP shared parameters (OB_Headroom, OB_ClearOpeningArea,
+   OB_ClearOpeningMinDimension, OB_InfillMaxOpening, OB_Interconnected, OB_RoomUse, OB_SleepingRoom...). Older models can
+   still use parameters named after the facts in data/code/facts.json (stair_width, headroom, guard_gap, drop), in mm. */
 (function (root) {
   const VERSION = '1.0.0';
   const FT = 304.8, FT2 = 0.09290304;
@@ -54,7 +55,23 @@
     const P = (e, nm) => (params.get(e) || {})[nm] || (typeEl.has(e) ? (params.get(typeEl.get(e)) || {})[nm] : undefined);
     const num = p => { if (!p) return undefined; const x = parseFloat(p.raw); return isFinite(x) ? x : undefined; };
     const len = (e, nm) => { const p = P(e, nm); const x = num(p); return x === undefined ? undefined : /length|distance/i.test(p.type) || !p.type ? r1(x * FT) : x; };
-    const obc = (e, fact) => { for (const nm of [fact, 'OBC ' + fact, 'OpenBuildingCode.' + fact]) { const p = P(e, nm); if (p) { const x = parseFloat(p.raw); return /^(true|false)$/i.test(p.raw) ? /^true$/i.test(p.raw) : /yes|no/i.test(p.shown) && /bool/.test(p.type) ? p.raw === '1' : isFinite(x) ? x : p.raw; } } return undefined; };
+    // OpenBEP names come first; the older fact-named parameters still work. A Revit Length or Area parameter is stored in
+    // feet or square feet, so it is converted; a number parameter is taken as already in mm or m2.
+    const OB = { headroom: 'OB_Headroom', window_opening_area: 'OB_ClearOpeningArea', window_opening_min_side: 'OB_ClearOpeningMinDimension', guard_gap: 'OB_InfillMaxOpening', interconnected: 'OB_Interconnected' };
+    const obc = (e, fact) => {
+      for (const nm of [OB[fact], fact, 'OBC ' + fact, 'OpenBuildingCode.' + fact]) {
+        if (!nm) continue; const p = P(e, nm); if (!p || p.raw === '') continue;
+        const x = parseFloat(p.raw);
+        if (/^(true|false)$/i.test(p.raw)) return /^true$/i.test(p.raw);
+        if (/^yes\s*\/?\s*no$|bool/i.test(p.type) || (/^(yes|no)$/i.test(p.shown) && /^[01]$/.test(p.raw))) return p.raw === '1';
+        if (!isFinite(x)) return p.raw;
+        if (/area/i.test(p.type)) return Math.round(x * FT2 * 1000) / 1000;
+        if (/length|distance/i.test(p.type)) return r1(x * FT);
+        return x;
+      }
+      return undefined;
+    };
+    const via = fact => OB[fact] ? `Parameter ${OB[fact]} (or the older ${fact})` : 'Parameter ' + fact;
     const typeName = e => typeEl.has(e) ? name(typeEl.get(e)) : '';
 
     const prov = {}; const note = (id, f, from, t) => { (prov[id] = prov[id] || {})[f] = { from, note: t }; };
@@ -167,8 +184,8 @@
       const ws = windows.filter(w => elRoom[w] === b.ri);
       const w = ws.map(i => ({ i, area: obc(i, 'window_opening_area'), side: obc(i, 'window_opening_min_side'), well: obc(i, 'window_well_clearance') })).sort((a, c) => (c.area || 0) - (a.area || 0))[0];
       if (w) {
-        if (w.area !== undefined) { f.window_opening_area = w.area; note(id, 'window_opening_area', 'obc', 'Parameter window_opening_area'); }
-        if (w.side !== undefined) { f.window_opening_min_side = w.side; note(id, 'window_opening_min_side', 'obc', 'Parameter window_opening_min_side'); }
+        if (w.area !== undefined) { f.window_opening_area = w.area; note(id, 'window_opening_area', 'obc', via('window_opening_area')); }
+        if (w.side !== undefined) { f.window_opening_min_side = w.side; note(id, 'window_opening_min_side', 'obc', via('window_opening_min_side')); }
         if (w.well !== undefined) { f.window_well_clearance = w.well; f.window_in_well = true; note(id, 'window_in_well', 'derived', 'The window has a window well clearance'); }
       }
       const st = storeys.find(s => s.li === b.level);
@@ -199,7 +216,7 @@
       set('rise', obc(i, 'rise') ?? len(i, 'Actual Riser Height'), 'ifc', 'Revit: Actual Riser Height');
       set('run', obc(i, 'run') ?? len(i, 'Actual Tread Depth'), 'ifc', 'Revit: Actual Tread Depth (the run)');
       set('stair_width', obc(i, 'stair_width') ?? len(i, 'Actual Run Width') ?? len(i, 'Width'), 'ifc', 'Revit: stair width');
-      set('headroom', obc(i, 'headroom'), 'obc', 'Parameter headroom');
+      set('headroom', obc(i, 'headroom'), 'obc', via('headroom'));
       if (f.risers && f.rise) set('flight_height', Math.round(f.risers * f.rise), 'derived', `${f.risers} risers × ${f.rise} mm (whole stair: Revit gives the total, not each flight)`);
       const nos = len(i, 'Nosing Length') ?? len(i, 'NosingLength');
       if (f.run !== undefined) set('tread_depth', obc(i, 'tread_depth') ?? (nos !== undefined ? r1(f.run + nos) : undefined), 'derived', `Run + nosing (${nos} mm, Revit: Nosing Length)`);
@@ -220,7 +237,7 @@
       const gh = gs.filter(r => r.h != null).map(r => r.h);
       set('has_guard', gs.length > 0, 'derived', gs.length ? 'A guard is hosted on this stair' : 'No guard hosted on this stair');
       if (gh.length) set('guard_height', Math.min(...gh), 'derived', 'Revit: Railing Height of the lowest guard hosted on this stair');
-      const gg = gs.map(r => r.gap).filter(v => v != null); if (gg.length) set('guard_gap', Math.max(...gg), 'obc', 'Parameter guard_gap');
+      const gg = gs.map(r => r.gap).filter(v => v != null); if (gg.length) set('guard_gap', Math.max(...gg), 'obc', via('guard_gap'));
       const dr = [obc(i, 'drop'), ...gs.map(r => r.drop)].filter(v => v != null);
       if (dr.length) set('drop', Math.max(...dr), 'obc', 'Parameter drop');
       else if (gs.length && f.flight_height) set('drop', f.flight_height, 'derived', 'The stair has a guard, so its open side is taken to drop the full height of the stair');
@@ -231,7 +248,7 @@
       const id = gid(r.i), f = {};
       f.has_guard = true; note(id, 'has_guard', 'ifc', 'A railing in the model');
       if (r.h != null) { f.guard_height = r.h; note(id, 'guard_height', 'ifc', 'Revit: Railing Height'); }
-      if (r.gap != null) { f.guard_gap = r.gap; note(id, 'guard_gap', 'obc', 'Parameter guard_gap'); }
+      if (r.gap != null) { f.guard_gap = r.gap; note(id, 'guard_gap', 'obc', via('guard_gap')); }
       if (r.drop != null) { f.drop = r.drop; note(id, 'drop', 'obc', 'Parameter drop'); }
       f.exterior = /exterior|balcon|deck|porch/i.test(name(r.i) + typeName(r.i)); note(id, 'exterior', 'derived', f.exterior ? 'Named as a balcony, deck or exterior railing' : 'Assumed indoors');
       f.within_home = !f.exterior && base.is_house; note(id, 'within_home', 'derived', 'Indoors in a house');
