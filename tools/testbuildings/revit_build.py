@@ -1,4 +1,5 @@
-# Runs inside Revit 2020 through RevitBridge (IronPython 2.7). build.py puts SPEC (the building's JSON) and
+# Runs inside Revit through RevitBridge: Revit 2020 (IronPython 2.7, port 48884) or Revit 2027 (CPython 3.11
+# via pythonnet, port 48885). The compat block below hides the API and language differences. build.py puts SPEC (the building's JSON) and
 # GUIDS (OpenBEP name -> GUID) above this text. It makes a new project from the template, binds the
 # parameters as the spec says (right or deliberately wrong), draws levels, walls, rooms, windows, doors,
 # smoke alarms, stairs and railings, fills values, and saves a copy. It never touches the document that is
@@ -19,17 +20,40 @@
 #               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
 #   project:  {values}                                  on Project Information
-import os, uuid, tempfile, json, clr
+import os, sys, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
 from Autodesk.Revit.DB.Architecture import *
+from Autodesk.Revit.DB import Structure
 from System import Guid
 from System.Collections.Generic import List
 
+# ---------- compat: Revit 2020 / IronPython 2.7 and Revit 2022+ / pythonnet ----------
+IRON = sys.platform == 'cli'
+NEW_SPECS = 'SpecTypeId' in globals()          # ForgeTypeId specs (2022+); ParameterType is gone in 2024+
+def nm(e): return Element.Name.GetValue(e) if IRON else e.Name
+def eid(i): return i.IntegerValue if IRON or not hasattr(i, 'Value') else i.Value
+def load_family(path):
+    if IRON:
+        r = clr.Reference[Family]()
+        return (r.Value if d.LoadFamily(path, r) else None)
+    res = d.LoadFamily(path, None)              # pythonnet returns (bool, out Family)
+    return res[1] if res[0] else None
+if NEW_SPECS:
+    PT = {'Text': SpecTypeId.String.Text, 'YesNo': SpecTypeId.Boolean.YesNo, 'Integer': SpecTypeId.Int.Integer,
+          'Number': SpecTypeId.Number, 'Area': SpecTypeId.Area, 'Length': SpecTypeId.Length}
+    DATA_GROUP = GroupTypeId.Data
+    def spec_of(prm): return prm.Definition.GetDataType()
+else:
+    PT = {'Text': ParameterType.Text, 'YesNo': ParameterType.YesNo, 'Integer': ParameterType.Integer,
+          'Number': ParameterType.Number, 'Area': ParameterType.Area, 'Length': ParameterType.Length}
+    DATA_GROUP = BuiltInParameterGroup.PG_DATA
+    def spec_of(prm): return prm.Definition.ParameterType
+
 MM = 1.0 / 304.8
 def P(x, y, z=0.0): return XYZ(x * MM, y * MM, z * MM)
-def nm(e): return Element.Name.GetValue(e)
 
 class Quiet(IFailuresPreprocessor):
+    __namespace__ = 'OBCTestBuildings'          # pythonnet needs a namespace to implement a .NET interface; IronPython ignores it
     # deletes warnings (a seeded too-tall riser is a warning in Revit) so the build does not stop on them
     def PreprocessFailures(self, fa):
         for f in list(fa.GetFailureMessages()):
@@ -66,7 +90,6 @@ try:
     tmp = os.path.join(tempfile.gettempdir(), 'obc_testbuilding_sp.txt'); open(tmp, 'w').close()
     app.SharedParametersFilename = tmp
     grp = app.OpenSharedParameterFile().Groups.Create('OpenBEP test')
-    PT = {'Text': ParameterType.Text, 'YesNo': ParameterType.YesNo, 'Integer': ParameterType.Integer, 'Number': ParameterType.Number, 'Area': ParameterType.Area, 'Length': ParameterType.Length}
     CAT = {'Rooms': BuiltInCategory.OST_Rooms, 'Windows': BuiltInCategory.OST_Windows, 'Doors': BuiltInCategory.OST_Doors, 'Stairs': BuiltInCategory.OST_Stairs,
            'FireAlarmDevices': BuiltInCategory.OST_FireAlarmDevices, 'ProjectInformation': BuiltInCategory.OST_ProjectInformation,
            'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels}
@@ -78,9 +101,9 @@ try:
         o.GUID = Guid(g)
         df = grp.Definitions.Create(o)
         cs = app.Create.NewCategorySet()
-        for c in (p['on'] if isinstance(p['on'], list) else [p['on']]): cs.Insert(d.Settings.Categories.get_Item(CAT[c]))
+        for c in (p['on'] if isinstance(p['on'], list) else [p['on']]): cs.Insert(Category.GetCategory(d, CAT[c]))
         b = app.Create.NewInstanceBinding(cs) if p['binding'] == 'instance' else app.Create.NewTypeBinding(cs)
-        d.ParameterBindings.Insert(df, b, BuiltInParameterGroup.PG_DATA)
+        d.ParameterBindings.Insert(df, b, DATA_GROUP)
         made.append(p['name'] + ' ' + g)
     app.SharedParametersFilename = old or ''
     t.Commit()
@@ -95,8 +118,8 @@ try:
             if prm.IsReadOnly: report['notes'].append('%s: %s is read-only' % (where, k)); continue
             if prm.StorageType == StorageType.String: prm.Set(str(v))
             elif prm.StorageType == StorageType.Integer: prm.Set(int(v))
-            elif prm.Definition.ParameterType == ParameterType.Area: prm.Set(float(v) / 0.09290304)
-            elif prm.Definition.ParameterType == ParameterType.Length: prm.Set(float(v) * MM)
+            elif spec_of(prm) == PT['Area']: prm.Set(float(v) / 0.09290304)
+            elif spec_of(prm) == PT['Length']: prm.Set(float(v) * MM)
             else: prm.Set(float(v))
 
     def pick(cat, want, cls=FamilySymbol):
@@ -168,10 +191,10 @@ try:
 
     report['alarms'] = []
     if SPEC.get('alarms'):
-        fam = clr.Reference[Family]()
         path = SPEC['families']['smoke_alarm']
-        if not d.LoadFamily(path, fam): raise Exception('Could not load ' + path)
-        sym = d.GetElement(list(fam.Value.GetFamilySymbolIds())[0])
+        fam = load_family(path)
+        if fam is None: raise Exception('Could not load ' + path)
+        sym = d.GetElement(list(fam.GetFamilySymbolIds())[0])
         if not sym.IsActive: sym.Activate(); d.Regenerate()
         for al in SPEC['alarms']:
             lv = LV(al.get('level'))
@@ -209,8 +232,8 @@ try:
         if 'family_path' in f:
             path = f['family_path']
             if path not in fams:
-                fam = clr.Reference[Family]()
-                if d.LoadFamily(path, fam): fams[path] = fam.Value
+                fam = load_family(path)
+                if fam is not None: fams[path] = fam
                 else:
                     want = os.path.splitext(os.path.basename(path))[0]
                     hit = [x for x in FilteredElementCollector(d).OfClass(Family).ToElements() if nm(x) == want]
@@ -361,7 +384,6 @@ try:
         report['stairs'].append({'name': st.get('name'), 'risers': stairs.ActualRisersNumber, 'rise_mm': round(stairs.ActualRiserHeight / MM, 1),
                                  'tread_mm': round(stairs.ActualTreadDepth / MM, 1), 'railings': rails})
 except Exception:
-    import sys
     ei = sys.exc_info()
     for o in reversed(OPEN):
         try:
@@ -371,17 +393,18 @@ except Exception:
         except Exception: pass
     try: d.Close(False)
     except Exception: pass
-    raise ei[0], ei[1], ei[2]
+    if IRON: exec('raise ei[0], ei[1], ei[2]')   # Python 2 syntax, parsed only under IronPython
+    raise ei[1].with_traceback(ei[2])
 
 # ---------- views: a floor plan for every level, all plans/elevations/sections at 1:50 (Sam: smaller text than 1:100) ----------
 SCALE = int(SPEC.get('view_scale', 50))
 t = Transaction(d, 'Views'); t.Start()
 try:
     vft = [v for v in FilteredElementCollector(d).OfClass(ViewFamilyType) if v.ViewFamily == ViewFamily.FloorPlan][0]
-    planned = set(v.GenLevel.Id.IntegerValue for v in FilteredElementCollector(d).OfClass(ViewPlan)
+    planned = set(eid(v.GenLevel.Id) for v in FilteredElementCollector(d).OfClass(ViewPlan)
                   if not v.IsTemplate and v.ViewType == ViewType.FloorPlan and v.GenLevel is not None)
     for lv in levels.values():
-        if lv.Id.IntegerValue not in planned:
+        if eid(lv.Id) not in planned:
             ViewPlan.Create(d, vft.Id, lv.Id)
     scaled = 0
     for v in FilteredElementCollector(d).OfClass(View):
