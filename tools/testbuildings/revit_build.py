@@ -1,74 +1,244 @@
 # Runs inside Revit 2020 through RevitBridge (IronPython 2.7). build.py puts SPEC (the building's JSON) and
 # GUIDS (OpenBEP name -> GUID) above this text. It makes a new project from the template, binds the
-# parameters as the spec says (right or deliberately wrong), draws walls, rooms and windows, fills values,
-# and saves a copy. It never touches the document that is open in Revit.
-import os, uuid, tempfile
+# parameters as the spec says (right or deliberately wrong), draws levels, walls, rooms, windows, doors,
+# smoke alarms, stairs and railings, fills values, and saves a copy. It never touches the document that is
+# open in Revit.
+#
+# Spec shapes (all lengths in mm, points [x, y] in mm):
+#   levels:   [{name, elev_mm}]                        reuses the template's levels in order, then adds more
+#   walls:    {width_mm, depth_mm, height_mm, partitions_x_mm, level}   a rectangle (south/east/north/west)
+#          or [{id, level, from, to, height_mm}]        explicit segments
+#   rooms:    [{name, level, x_mm, y_mm, values}]
+#   windows / doors: [{wall, at_mm | x_mm/y_mm, type, sill_mm, values, in_room}]  type matches "Family : Type"
+#   alarms:   [{name, room | x_mm/y_mm, level, height_mm, values}]   needs families.smoke_alarm (an .rfa)
+#   stairs:   [{name, base_level, top_level, start, direction 'x'|'-x'|'y'|'-y', width_mm, risers, tread_mm,
+#               type, values, railings: [{type, height_mm, kind}]}]
+#   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
+#   project:  {values}                                  on Project Information
+import os, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
+from Autodesk.Revit.DB.Architecture import *
 from System import Guid
+from System.Collections.Generic import List
 
 MM = 1.0 / 304.8
 def P(x, y, z=0.0): return XYZ(x * MM, y * MM, z * MM)
+def nm(e): return Element.Name.GetValue(e)
 
+class Quiet(IFailuresPreprocessor):
+    # deletes warnings (a seeded too-tall riser is a warning in Revit) so the build does not stop on them
+    def PreprocessFailures(self, fa):
+        for f in list(fa.GetFailureMessages()):
+            if f.GetSeverity() == FailureSeverity.Warning: fa.DeleteWarning(f)
+        return FailureProcessingResult.Continue
+
+def tx(d, name):
+    t = Transaction(d, name); o = t.GetFailureHandlingOptions(); o.SetFailuresPreprocessor(Quiet()); t.SetFailureHandlingOptions(o); t.Start(); return t
+
+report = {'notes': []}
 d = app.NewProjectDocument(SPEC['template'])
-t = Transaction(d, 'Build ' + SPEC['name']); t.Start()
 try:
-    lvl = FilteredElementCollector(d).OfClass(Level).FirstElement()
-    W = SPEC['walls']; w, dp, h = W['width_mm'], W['depth_mm'], W['height_mm']
-    walls = {}
-    for side, a, b in [('south', P(0, 0), P(w, 0)), ('east', P(w, 0), P(w, dp)), ('north', P(w, dp), P(0, dp)), ('west', P(0, dp), P(0, 0))]:
-        walls[side] = Wall.Create(d, Line.CreateBound(a, b), lvl.Id, False)
-        walls[side].get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).Set(h * MM)
-    for x in W.get('partitions_x_mm', []):
-        Wall.Create(d, Line.CreateBound(P(x, 0), P(x, dp)), lvl.Id, False).get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).Set(h * MM)
-    d.Regenerate()
+    # ---------- levels ----------
+    t = tx(d, 'Levels')
+    have = sorted(FilteredElementCollector(d).OfClass(Level).ToElements(), key=lambda l: l.Elevation)
+    levels = {}
+    specl = SPEC.get('levels') or [{'name': have[0].Name, 'elev_mm': have[0].Elevation / MM}]
+    # set elevations top-down when lowering would collide, bottom-up otherwise: simplest is set all to temp first
+    for i, L in enumerate(specl):
+        lv = have[i] if i < len(have) else Level.Create(d, L['elev_mm'] * MM)
+        lv.Elevation = L['elev_mm'] * MM
+        if lv.Name != L['name']: lv.Name = L['name']
+        levels[L['name']] = lv
+    if not specl or len(specl) < len(have):
+        for lv in have[len(specl):]: levels.setdefault(lv.Name, lv)
+    lvl0 = levels[specl[0]['name']]
+    def LV(name): return levels[name] if name else lvl0
+    t.Commit()
 
-    # shared parameters: write a temporary file holding each definition with the GUID the spec asks for
+    # ---------- shared parameters ----------
+    t = tx(d, 'Parameters')
     old = app.SharedParametersFilename
     tmp = os.path.join(tempfile.gettempdir(), 'obc_testbuilding_sp.txt'); open(tmp, 'w').close()
     app.SharedParametersFilename = tmp
     grp = app.OpenSharedParameterFile().Groups.Create('OpenBEP test')
     PT = {'Text': ParameterType.Text, 'YesNo': ParameterType.YesNo, 'Integer': ParameterType.Integer, 'Number': ParameterType.Number, 'Area': ParameterType.Area, 'Length': ParameterType.Length}
-    CAT = {'Rooms': BuiltInCategory.OST_Rooms, 'Windows': BuiltInCategory.OST_Windows, 'Doors': BuiltInCategory.OST_Doors, 'Stairs': BuiltInCategory.OST_Stairs}
+    CAT = {'Rooms': BuiltInCategory.OST_Rooms, 'Windows': BuiltInCategory.OST_Windows, 'Doors': BuiltInCategory.OST_Doors, 'Stairs': BuiltInCategory.OST_Stairs,
+           'FireAlarmDevices': BuiltInCategory.OST_FireAlarmDevices, 'ProjectInformation': BuiltInCategory.OST_ProjectInformation,
+           'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels}
     made = []
     for p in SPEC['parameters']:
+        if p.get('defect') == 'not-shared': continue   # made in the family, not here
         o = ExternalDefinitionCreationOptions(p['name'], PT[p['type']])
         g = GUIDS.get(p['name']) if p['guid'] == 'openbep' else (p['guid'] if len(p['guid']) == 36 else str(uuid.uuid4()))
         o.GUID = Guid(g)
         df = grp.Definitions.Create(o)
-        cs = app.Create.NewCategorySet(); cs.Insert(d.Settings.Categories.get_Item(CAT[p['on']]))
+        cs = app.Create.NewCategorySet()
+        for c in (p['on'] if isinstance(p['on'], list) else [p['on']]): cs.Insert(d.Settings.Categories.get_Item(CAT[c]))
         b = app.Create.NewInstanceBinding(cs) if p['binding'] == 'instance' else app.Create.NewTypeBinding(cs)
         d.ParameterBindings.Insert(df, b, BuiltInParameterGroup.PG_DATA)
         made.append(p['name'] + ' ' + g)
     app.SharedParametersFilename = old or ''
+    t.Commit()
 
-    def fill(el, values):
+    def fill(el, values, where):
         for k, v in values.items():
             prm = el.LookupParameter(k)
-            if prm is None: continue
+            if prm is None:
+                et = d.GetElement(el.GetTypeId()) if el.GetTypeId() != ElementId.InvalidElementId else None
+                prm = et.LookupParameter(k) if et else None
+            if prm is None: report['notes'].append('%s: no parameter %s' % (where, k)); continue
+            if prm.IsReadOnly: report['notes'].append('%s: %s is read-only' % (where, k)); continue
             if prm.StorageType == StorageType.String: prm.Set(str(v))
             elif prm.StorageType == StorageType.Integer: prm.Set(int(v))
             elif prm.Definition.ParameterType == ParameterType.Area: prm.Set(float(v) / 0.09290304)
+            elif prm.Definition.ParameterType == ParameterType.Length: prm.Set(float(v) * MM)
             else: prm.Set(float(v))
+
+    def pick(cat, want, cls=FamilySymbol):
+        syms = list(FilteredElementCollector(d).OfCategory(cat).OfClass(cls).ToElements())
+        lab = lambda s: (s.FamilyName + ' : ' + nm(s)) if hasattr(s, 'FamilyName') else nm(s)
+        hit = [s for s in syms if not want or want.lower() in lab(s).lower()]
+        if not hit: raise Exception('No type matching %r; have %s' % (want, [lab(s) for s in syms]))
+        s = hit[0]
+        if isinstance(s, FamilySymbol) and not s.IsActive: s.Activate(); d.Regenerate()
+        return s, lab(s)
+
+    # ---------- walls, rooms, openings, alarms, loose railings, project ----------
+    t = tx(d, 'Build ' + SPEC['name'])
+    W = SPEC['walls']; walls = {}
+    if isinstance(W, dict):
+        w, dp, h = W['width_mm'], W['depth_mm'], W['height_mm']; wl = LV(W.get('level'))
+        segs = [{'id': s, 'from': a, 'to': b, 'height_mm': h, 'level': W.get('level')} for s, a, b in
+                [('south', [0, 0], [w, 0]), ('east', [w, 0], [w, dp]), ('north', [w, dp], [0, dp]), ('west', [0, dp], [0, 0])]]
+        segs += [{'id': 'p%d' % x, 'from': [x, 0], 'to': [x, dp], 'height_mm': h, 'level': W.get('level')} for x in W.get('partitions_x_mm', [])]
+        segs += [{'id': 'q%d' % y, 'from': [0, y], 'to': [w, y], 'height_mm': h, 'level': W.get('level')} for y in W.get('partitions_y_mm', [])]
+    else: segs = W
+    for s in segs:
+        lv = LV(s.get('level'))
+        wa = Wall.Create(d, Line.CreateBound(P(*s['from']), P(*s['to'])), lv.Id, False)
+        wa.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).Set(s['height_mm'] * MM)
+        walls[s['id']] = (wa, s)
+    d.Regenerate()
 
     rooms = {}
     for r in SPEC['rooms']:
-        rm = d.Create.NewRoom(lvl, UV(r['x_mm'] * MM, r['y_mm'] * MM))
-        rm.Name = r['name']; fill(rm, r.get('values', {})); rooms[r['name']] = rm
-    sym = FilteredElementCollector(d).OfCategory(BuiltInCategory.OST_Windows).OfClass(FamilySymbol).FirstElement()
-    if not sym.IsActive: sym.Activate(); d.Regenerate()
-    for wn in SPEC.get('windows', []):
-        host = walls[wn['wall']]
-        loc = host.Location.Curve.Evaluate(0.5, True) if 'x_mm' not in wn else P(wn['x_mm'], 0 if wn['wall'] == 'south' else dp)
-        fi = d.Create.NewFamilyInstance(loc, sym, host, lvl, Structure.StructuralType.NonStructural)
-        fi.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM).Set(wn.get('sill_mm', 900) * MM)
-        fill(fi, wn.get('values', {}))
+        rm = d.Create.NewRoom(LV(r.get('level')), UV(r['x_mm'] * MM, r['y_mm'] * MM))
+        rm.Name = r['name']; fill(rm, r.get('values', {}), r['name']); rooms[r['name']] = rm
+
+    def place_opening(op, cat, what):
+        wa, s = walls[op['wall']]
+        a, b = P(*s['from']), P(*s['to']); dirv = (b - a).Normalize()
+        if 'at_mm' in op: loc = a + dirv * (op['at_mm'] * MM)
+        elif 'x_mm' in op or 'y_mm' in op:
+            loc = wa.Location.Curve.Project(P(op.get('x_mm', s['from'][0]), op.get('y_mm', s['from'][1]))).XYZPoint
+        else: loc = wa.Location.Curve.Evaluate(0.5, True)
+        sym, lab = pick(cat, op.get('type'))
+        fi = d.Create.NewFamilyInstance(loc, sym, wa, LV(s.get('level')), Structure.StructuralType.NonStructural)
+        if 'sill_mm' in op: fi.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM).Set(op['sill_mm'] * MM)
+        fill(fi, op.get('values', {}), what)
+        return lab
+    report['windows'] = [place_opening(o, BuiltInCategory.OST_Windows, 'window in ' + o.get('in_room', '?')) for o in SPEC.get('windows', [])]
+    report['doors'] = [place_opening(o, BuiltInCategory.OST_Doors, 'door ' + o.get('name', '')) for o in SPEC.get('doors', [])]
+
+    report['alarms'] = []
+    if SPEC.get('alarms'):
+        fam = clr.Reference[Family]()
+        path = SPEC['families']['smoke_alarm']
+        if not d.LoadFamily(path, fam): raise Exception('Could not load ' + path)
+        sym = d.GetElement(list(fam.Value.GetFamilySymbolIds())[0])
+        if not sym.IsActive: sym.Activate(); d.Regenerate()
+        for al in SPEC['alarms']:
+            lv = LV(al.get('level'))
+            if 'room' in al:
+                rr = [r for r in SPEC['rooms'] if r['name'] == al['room']][0]; x, y = rr['x_mm'], rr['y_mm']
+            else: x, y = al['x_mm'], al['y_mm']
+            fi = d.Create.NewFamilyInstance(P(x, y, 0) + XYZ(0, 0, lv.Elevation), sym, lv, Structure.StructuralType.NonStructural)
+            off = fi.get_Parameter(BuiltInParameter.INSTANCE_FREE_HOST_OFFSET_PARAM) or fi.get_Parameter(BuiltInParameter.INSTANCE_ELEVATION_PARAM)
+            if off and not off.IsReadOnly: off.Set(al.get('height_mm', 2400) * MM)
+            mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+            if mk and al.get('name'): mk.Set(al['name'])
+            fill(fi, al.get('values', {}), 'alarm ' + al.get('name', ''))
+            report['alarms'].append(al.get('name') or al.get('room'))
+
+    def rail_type(want, height_mm, kind):
+        rt, lab = pick(BuiltInCategory.OST_StairsRailing, want, RailingType) if want else pick(BuiltInCategory.OST_StairsRailing, '', RailingType)
+        if height_mm is None and not kind: return rt
+        newname = '%s %s %dmm' % (kind or 'Railing', lab, height_mm or 0)
+        same = [x for x in FilteredElementCollector(d).OfClass(RailingType).ToElements() if nm(x) == newname]
+        if same: return same[0]
+        nt = rt.Duplicate(newname)
+        if height_mm is not None:
+            done = False
+            for pn in ('Railing Height', 'Top Rail Height', 'Height'):
+                pr = nt.LookupParameter(pn)
+                if pr and not pr.IsReadOnly: pr.Set(height_mm * MM); done = pn; break
+            if not done: report['notes'].append('railing type %s: no settable height parameter' % newname)
+        return nt
+
+    report['railings'] = []
+    for rl in SPEC.get('railings', []):
+        lv = LV(rl.get('level'))
+        cl = CurveLoop()
+        pts = rl['path']
+        for i in range(len(pts) - 1): cl.Append(Line.CreateBound(P(pts[i][0], pts[i][1], 0) + XYZ(0, 0, lv.Elevation), P(pts[i + 1][0], pts[i + 1][1], 0) + XYZ(0, 0, lv.Elevation)))
+        rt = rail_type(rl.get('type'), rl.get('height_mm'), rl.get('kind', 'Guard'))
+        ra = Railing.Create(d, cl, rt.Id, lv.Id)
+        if rl.get('name'): ra.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).Set(rl['name'])
+        fill(ra, rl.get('values', {}), 'railing ' + rl.get('name', ''))
+        report['railings'].append(nm(rt))
+
+    if SPEC.get('project'):
+        fill(d.ProjectInformation, SPEC['project'].get('values', {}), 'Project Information')
+        for k in ('name', 'number', 'address', 'issue_date', 'status'):
+            v = SPEC['project'].get(k)
+            if v is None: continue
+            bip = {'name': BuiltInParameter.PROJECT_NAME, 'number': BuiltInParameter.PROJECT_NUMBER, 'address': BuiltInParameter.PROJECT_ADDRESS,
+                   'issue_date': BuiltInParameter.PROJECT_ISSUE_DATE, 'status': BuiltInParameter.PROJECT_STATUS}[k]
+            d.ProjectInformation.get_Parameter(bip).Set(str(v))
     t.Commit()
+
+    # ---------- stairs: each in its own edit scope ----------
+    report['stairs'] = []
+    for st in SPEC.get('stairs', []):
+        b, tp = LV(st['base_level']), LV(st['top_level'])
+        sc = StairsEditScope(d, 'Stair ' + st.get('name', ''))
+        sid = sc.Start(b.Id, tp.Id)
+        t = tx(d, 'Stair run')
+        stairs = d.GetElement(sid)
+        if st.get('type'):
+            stt, _ = pick(BuiltInCategory.OST_Stairs, st['type'], StairsType); stairs.ChangeTypeId(stt.Id)
+        stairs.DesiredRisersNumber = int(st['risers'])
+        if st.get('tread_mm'): stairs.ActualTreadDepth = st['tread_mm'] * MM
+        dx = {'x': (1, 0), '-x': (-1, 0), 'y': (0, 1), '-y': (0, -1)}[st.get('direction', 'x')]
+        n = int(st['risers']); tread = (st.get('tread_mm') or 280)
+        sx, sy = st['start']; ex, ey = sx + dx[0] * tread * (n - 1), sy + dx[1] * tread * (n - 1)
+        path = Line.CreateBound(P(sx, sy) + XYZ(0, 0, b.Elevation), P(ex, ey) + XYZ(0, 0, b.Elevation))
+        run = StairsRun.CreateStraightRun(d, sid, path, StairsRunJustification.Center)
+        if st.get('width_mm'): run.ActualRunWidth = st['width_mm'] * MM
+        t.Commit()
+        sc.Commit(Quiet())
+        t = tx(d, 'Stair values')
+        stairs = d.GetElement(sid)
+        if st.get('name'): stairs.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).Set(st['name'])
+        fill(stairs, st.get('values', {}), 'stair ' + st.get('name', ''))
+        rails = []
+        for rl in st.get('railings', []):
+            rt = rail_type(rl.get('type'), rl.get('height_mm'), rl.get('kind', 'Handrail'))
+            for ri in Railing.Create(d, sid, rt.Id, RailingPlacementPosition.Treads):
+                ra = d.GetElement(ri); fill(ra, rl.get('values', {}), 'stair railing'); rails.append(nm(rt))
+        t.Commit()
+        report['stairs'].append({'name': st.get('name'), 'risers': stairs.ActualRisersNumber, 'rise_mm': round(stairs.ActualRiserHeight / MM, 1),
+                                 'tread_mm': round(stairs.ActualTreadDepth / MM, 1), 'railings': rails})
 except Exception:
-    t.RollBack(); d.Close(False); raise
+    try: d.Close(False)
+    except Exception: pass
+    raise
 
 out = SPEC['save_as']
 if not os.path.isdir(os.path.dirname(out)): os.makedirs(os.path.dirname(out))
 so = SaveAsOptions(); so.OverwriteExistingFile = True
-OUT = {'saved': out, 'parameters': made, 'rooms': list(rooms.keys()), 'window_family': sym.FamilyName + ' : ' + Element.Name.GetValue(sym)}
+report.update({'saved': out, 'parameters': made, 'rooms': list(rooms.keys()), 'levels': dict((k, round(v.Elevation / MM)) for k, v in levels.items())})
 d.SaveAs(out, so)
-d.Close(False)
+try: d.Close(False)
+except Exception: report['notes'].append('Close raised; the document may still be open')
+OUT = json.dumps(report)

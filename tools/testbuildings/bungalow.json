@@ -1,0 +1,71 @@
+{
+  "name": "bungalow",
+  "about": "One-storey house, one dwelling unit: two bedrooms, hall, dining, living and kitchen. Correctly set-up OpenBEP parameters on rooms, windows, smoke alarms and Project Information, with value mistakes and code problems seeded. Bedroom 1 passes the escape-window check, Bedroom 2's window is big enough but too narrow, Bedroom 2 has no smoke alarm, and the two alarms are not both interconnected. The smoke alarm family carries a non-shared OB_Hardwired parameter.",
+  "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
+  "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/bungalow.rvt",
+  "families": { "smoke_alarm": "C:/Users/Sam-Beast/Architecture/testbuildings/families/Smoke Alarm.rfa" },
+  "walls": { "width_mm": 12000, "depth_mm": 8000, "height_mm": 2700, "partitions_x_mm": [4000, 8000], "partitions_y_mm": [4000] },
+  "parameters": [
+    { "name": "OB_MajorOccupancy", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_RoomUse", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_SleepingRoom", "on": "Rooms", "type": "YesNo", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_ClearOpeningArea", "on": "Windows", "type": "Area", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_ClearOpeningMinDimension", "on": "Windows", "type": "Length", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Interconnected", "on": "FireAlarmDevices", "type": "YesNo", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_DwellingUnits", "on": "ProjectInformation", "type": "Integer", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_StoreysAboveGrade", "on": "ProjectInformation", "type": "Integer", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_BuildingArea", "on": "ProjectInformation", "type": "Area", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_SecondarySuite", "on": "ProjectInformation", "type": "YesNo", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_ProvinceTerritory", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Municipality", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_ApplicableCode", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Hardwired", "on": "FireAlarmDevices", "type": "YesNo", "binding": "instance", "guid": "none", "defect": "not-shared",
+      "why": "Lives in Smoke Alarm.rfa as an ordinary family parameter, so it has no GUID and cannot be scheduled or tagged. OpenBEP has no hardwired parameter yet." }
+  ],
+  "rooms": [
+    { "name": "Bedroom 1", "x_mm": 2000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_RoomUse": "Bedroom", "OB_SleepingRoom": 1 } },
+    { "name": "Hall", "x_mm": 6000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_RoomUse": "Hallway", "OB_SleepingRoom": 0 } },
+    { "name": "Bedroom 2", "x_mm": 10000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_RoomUse": "Bedroom", "OB_SleepingRoom": 1 } },
+    { "name": "Living", "x_mm": 2000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_RoomUse": "Living", "OB_SleepingRoom": 0 } },
+    { "name": "Dining", "x_mm": 6000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_RoomUse": "Dining Room", "OB_SleepingRoom": 0 } },
+    { "name": "Kitchen", "x_mm": 10000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_SleepingRoom": 0 } }
+  ],
+  "windows": [
+    { "in_room": "Bedroom 1", "wall": "south", "x_mm": 2000, "sill_mm": 900, "type": "0915 x 1220", "values": { "OB_ClearOpeningArea": 0.45, "OB_ClearOpeningMinDimension": 450 } },
+    { "in_room": "Bedroom 2", "wall": "south", "x_mm": 10000, "sill_mm": 900, "type": "0406 x 1830", "values": { "OB_ClearOpeningArea": 0.40, "OB_ClearOpeningMinDimension": 300 } },
+    { "in_room": "Living", "wall": "north", "x_mm": 2000, "sill_mm": 600, "type": "0915 x 1830", "values": {} }
+  ],
+  "doors": [
+    { "name": "Front door", "wall": "south", "x_mm": 6000, "values": {} }
+  ],
+  "alarms": [
+    { "name": "SA-1", "room": "Bedroom 1", "height_mm": 2650, "values": { "OB_Interconnected": 1 } },
+    { "name": "SA-2", "room": "Hall", "height_mm": 2650, "values": { "OB_Interconnected": 0 } }
+  ],
+  "project": {
+    "name": "Test bungalow",
+    "number": "TB-02",
+    "values": { "OB_DwellingUnits": 1, "OB_StoreysAboveGrade": 1, "OB_BuildingArea": 96, "OB_SecondarySuite": 0,
+                "OB_ProvinceTerritory": "Quebec", "OB_Municipality": "Montréal", "OB_ApplicableCode": "NBC 2020" }
+  },
+  "expected": {
+    "quality": [
+      { "param": "OB_ProvinceTerritory", "kind": "not-allowed", "value": "Quebec" },
+      { "param": "OB_RoomUse", "kind": "not-allowed", "value": "Dining Room" },
+      { "param": "OB_RoomUse", "kind": "empty", "room": "Kitchen", "routes": ["native"] }
+    ],
+    "code": [
+      { "check": "bedroom window opening", "result": "pass", "where": "Bedroom 1", "why": "0.45 m2 and 450 mm", "rule": "bedroom-escape-size", "routes": ["ifc"] },
+      { "check": "bedroom window opening", "result": "fail", "where": "Bedroom 2", "why": "OB_ClearOpeningMinDimension 300 mm is under 380 mm", "rule": "bedroom-escape-size", "routes": ["ifc"] },
+      { "check": "smoke alarms", "result": "fail", "why": "Bedroom 2 has no smoke alarm, and SA-2 is not interconnected", "rule": "smoke-alarms-bedrooms", "routes": ["ifc"] }
+    ],
+    "cannot_see": [
+      { "param": "OB_Hardwired", "kind": "not-shared", "why": "Family parameter on the alarm. The native export leaves out family instances; the IFC route drops GUIDs, so not-shared cannot be told apart from shared." },
+      { "check": "door widths, corridor width, ceiling height", "why": "No OpenBEP parameter carries these and the checker does not measure geometry from VIM yet." }
+    ],
+    "routes": {
+      "native": "Revit's own VIM export (bungalow.vim).",
+      "ifc": "IFC export with space boundaries, ifc2vim, then vim_room_links.js (bungalow-ifc-rooms.vim)."
+    }
+  }
+}
