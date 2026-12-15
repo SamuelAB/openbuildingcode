@@ -74,7 +74,7 @@
       const s = f.storeys;
       out.push({ rule: 'zoning-storeys', check: 'storeys', expected: want('zoning-storeys'),
         ...(typeof s !== 'number' ? { result: 'missing-info', why: 'The model does not say how many storeys it has.' }
-          : { result: (z.storeys_min == null || s >= z.storeys_min) && (z.storeys_max == null || s <= z.storeys_max) ? 'pass' : 'fail', why: `${s} storeys; zone ${z.zone} allows ${z.storeys_min ?? 0} to ${z.storeys_max ?? 'any'}.` }) });
+          : { result: (z.storeys_min == null || s >= z.storeys_min) && (z.storeys_max == null || s <= z.storeys_max) ? 'pass' : 'fail', why: `${s} storeys; zone ${z.zone} ${z.storeys_min != null && z.storeys_min === z.storeys_max ? 'requires exactly ' + z.storeys_min : 'allows ' + (z.storeys_min ?? 0) + ' to ' + (z.storeys_max ?? 'any')}.` }) });
     }
     if (z.coverage_max_pct != null) {
       const ls = project.site.lot_size_m, a = f.building_area, lot = Array.isArray(ls) && ls.length === 2 ? ls[0] * ls[1] : ls && ls.area_m2;

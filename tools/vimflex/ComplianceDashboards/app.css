@@ -26,7 +26,7 @@
 .obc .row .sub { grid-column: 2 / 4; color: var(--text-400); font-size: var(--ds-fs-small); }
 .obc .row .wide { grid-column: 2 / 4; }
 .obc .num { font-variant-numeric: tabular-nums; color: var(--text-200); }
-.obc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-400); }
+.obc .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--text-400); }
 .obc .s-fail, .obc .s-absent { background: var(--bad); } .obc .s-missing-info, .obc .s-empty { background: var(--warn); }
 .obc .s-pass, .obc .s-filled { background: var(--good); } .obc .s-not-automated { background: var(--vim-violet); }
 .obc .hero.s-below, .obc .hero.s-in, .obc .hero.s-above, .obc .hero.s-none { background: none; }
@@ -37,3 +37,20 @@
 .obc .decision b { font-size: var(--ds-fs-title); display: block; }
 .obc .reject { border-color: var(--bad); } .obc .incomplete { border-color: var(--warn); } .obc .approve { border-color: var(--good); }
 .obc .tag { color: var(--vim-cyan); font-size: var(--ds-fs-micro); margin-left: 4px; }
+.obc .chart { width: 100%; height: auto; display: block; }
+.obc .chart .grid { stroke: var(--hairline); stroke-width: 1; }
+.obc .chart .ax, .obc .chart .lab { fill: var(--text-400); font-size: 9px; }
+.obc .chart .lab { fill: var(--text-200); }
+.obc .chart .ln { fill: none; stroke: var(--vim-cyan); stroke-width: 2; }
+.obc .chart .pt { fill: var(--vim-cyan); stroke: var(--stage-900, #111); stroke-width: 2; }
+.obc .chart .plan { fill: none; stroke: var(--text-300); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.obc .chart .bandr { fill: var(--good); opacity: .12; }
+.obc .chart .br.f-fail { fill: var(--bad); } .obc .chart .br.f-pass { fill: var(--good); }
+.obc .legend { display: flex; gap: var(--ds-space-3); font-size: var(--ds-fs-small); color: var(--text-400); }
+.obc .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 50%; }
+.obc .lg-pt { background: var(--vim-cyan); } .obc .lg-plan { border: 1.5px dashed var(--text-300); } .obc .lg-band { background: var(--good); opacity: .3; border-radius: 2px !important; }
+.obc table { border-collapse: collapse; width: 100%; font-size: var(--ds-fs-small); }
+.obc th { text-align: left; color: var(--text-300); font-weight: 500; padding: 2px 4px; border-bottom: 1px solid var(--hairline); }
+.obc td { padding: 3px 4px; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+.obc .grid-t td { text-align: center; } .obc .grid-t td:first-child { text-align: left; }
+.obc .vt tr.cur td { background: var(--stage-800); }

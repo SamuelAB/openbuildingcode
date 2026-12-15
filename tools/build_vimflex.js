@@ -23,7 +23,8 @@ console.log('build_vimflex: wrote', ['engine.js', 'vim.js', 'data.js'].map(f => 
 
 // The compliance dashboards workflow (tools/vimflex/ComplianceDashboards) runs the same reader, engine, rules and
 // OpenBEP checks, so it gets the same files, plus plans.js: every project plan in tools/testbuildings/plans/, each an
-// Open Building Code project file (<id>.obc-project.json) with the OpenBEP requirement file it names. A requirement
+// Open Building Code project file (<id>.obc-project.json) with the OpenBEP requirement file it names and its
+// planned versions (versions.json, buildings[<id> without mtl_]). A requirement
 // file is cut down to the element types the plan switches on and the fields OpenBEP's evaluator reads.
 const dash = path.join(__dirname, 'vimflex/ComplianceDashboards');
 for (const f of ['engine.js', 'vim.js', 'data.js', 'presence.js', 'paramquality.js', 'core.js']) fs.copyFileSync(path.join(out, f), path.join(dash, f));
@@ -39,6 +40,7 @@ function slimRequirements(F) {
   const groups = (F.requirementGroups || []).map(g => ({ ...g, requirements: g.requirements.map(q => pick(q, REQ_KEYS)) }));
   return { ...pick(F, ['format', 'formatVersion', 'plan', 'scoreRule', 'placeholders', 'tableRule', 'milestones', 'unresolvedSplits', 'uncovered', 'wallKinds', 'modelRules']), elementTypes: types, requirementGroups: groups };
 }
+let versions = {}; try { versions = JSON.parse(fs.readFileSync(path.join(planDir, 'versions.json'), 'utf8')).buildings || {}; } catch (_) { /* no version history yet */ }
 const plans = [];
 if (fs.existsSync(planDir)) for (const f of fs.readdirSync(planDir).filter(f => f.endsWith('.obc-project.json')).sort()) {
   const id = f.replace(/\.obc-project\.json$/, ''), project = JSON.parse(fs.readFileSync(path.join(planDir, f), 'utf8'));
@@ -46,7 +48,7 @@ if (fs.existsSync(planDir)) for (const f of fs.readdirSync(planDir).filter(f => 
   if (!fs.existsSync(path.join(planDir, rf))) { console.log(`build_vimflex: ${f} names ${rf}, which is not in tools/testbuildings/plans; skipped`); continue; }
   const F = JSON.parse(fs.readFileSync(path.join(planDir, rf), 'utf8'));
   const addr = ((project.site || {}).address || '').split(',')[0];
-  plans.push({ id, title: `${id}${addr ? ' · ' + addr : ''}`, keys: [id.replace(/^mtl_/, '')], project, requirementFile: rf, requirements: slimRequirements(F) });
+  plans.push({ id, title: `${id}${addr ? ' · ' + addr : ''}`, keys: [id.replace(/^mtl_/, '')], project, requirementFile: rf, requirements: slimRequirements(F), versions: versions[id.replace(/^mtl_/, '')] || [] });
 }
 fs.writeFileSync(path.join(dash, 'plans.js'), head('tools/testbuildings/plans/*.obc-project.json and the OpenBEP requirement files they name') + 'window.OBC_PLANS = ' + JSON.stringify(plans) + ';\n');
 console.log('build_vimflex: compliance dashboards,', plans.length, 'plan(s):', plans.map(p => p.id).join(', '), '·', 'plans.js ' + Math.round(fs.statSync(path.join(dash, 'plans.js')).size / 1024) + ' KB');

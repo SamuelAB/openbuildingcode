@@ -106,6 +106,65 @@
       ${K && K.cannotSee.length ? `<div class="muted">${K.cannotSee.map(c => esc((c.check || c.param || '') + ': ' + c.why)).join('<br>')}</div>` : ''}`;
   }
 
-  const api = { openbep, code, bar, esc };
+
+  // small line chart, 0-100, one point per version; planned values as hollow markers. pts: [{ x label, y|null, plan|null, tip }]
+  function line(pts, opts = {}) {
+    const W = 300, H = 120, L = 30, R = 8, T = 8, B = 22, n = Math.max(pts.length, 1);
+    const X = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), Y = y => T + (100 - y) * (H - T - B) / 100;
+    const grid = [0, 50, 100].map(g => `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}"/><text class="ax" x="${L - 4}" y="${Y(g) + 3}" text-anchor="end">${g}</text>`).join('');
+    const band = opts.band ? `<rect class="bandr" x="${L}" width="${W - L - R}" y="${Y(opts.band[1])}" height="${Y(opts.band[0]) - Y(opts.band[1])}"><title>Target ${opts.band[0]}–${opts.band[1]} %</title></rect>` : '';
+    const seg = []; let cur = [];
+    pts.forEach((p, i) => { if (p.y == null) { if (cur.length) seg.push(cur); cur = []; } else cur.push(`${X(i)},${Y(p.y)}`); }); if (cur.length) seg.push(cur);
+    const lines = seg.map(s => `<polyline class="ln" points="${s.join(' ')}"/>`).join('');
+    const plan = pts.map((p, i) => p.plan == null ? '' : `<circle class="plan" cx="${X(i)}" cy="${Y(p.plan)}" r="4"><title>${esc(p.x)}: planned ${Math.round(p.plan)} %</title></circle>`).join('');
+    const dots = pts.map((p, i) => p.y == null ? '' : `<circle class="pt" cx="${X(i)}" cy="${Y(p.y)}" r="4"><title>${esc(p.tip || p.x + ': ' + Math.round(p.y) + ' %')}</title></circle><text class="lab" x="${X(i)}" y="${Y(p.y) - 7}" text-anchor="middle">${Math.round(p.y)}</text>`).join('');
+    const xs = pts.map((p, i) => `<text class="ax" x="${X(i)}" y="${H - 6}" text-anchor="middle">${esc(p.x)}</text>`).join('');
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}">${band}${grid}${lines}${plan}${dots}${xs}</svg>`;
+  }
+
+  // bars per version (counts). pts: [{ x, y|null, tip }]
+  function bars(pts, opts = {}) {
+    const W = 300, H = 110, L = 30, R = 8, T = 12, B = 22, n = Math.max(pts.length, 1), max = Math.max(1, ...pts.map(p => p.y || 0));
+    const bw = Math.min(28, (W - L - R) / n - 6), X = i => L + (i + 0.5) * (W - L - R) / n, Y = y => T + (max - y) * (H - T - B) / max;
+    const out = pts.map((p, i) => p.y == null ? `<text class="ax" x="${X(i)}" y="${H - B - 4}" text-anchor="middle">–</text>` : `<rect class="br f-${opts.cls || 'fail'}" x="${X(i) - bw / 2}" y="${Y(p.y)}" width="${bw}" height="${Math.max(0, H - B - Y(p.y))}" rx="3"><title>${esc(p.tip || p.x + ': ' + p.y)}</title></rect><text class="lab" x="${X(i)}" y="${Y(p.y) - 3}" text-anchor="middle">${p.y}</text>`).join('');
+    const xs = pts.map((p, i) => `<text class="ax" x="${X(i)}" y="${H - 6}" text-anchor="middle">${esc(p.x)}</text>`).join('');
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || '')}"><line class="grid" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>${out}${xs}</svg>`;
+  }
+
+  // v = { trend (trend.js), milestone, band: [lo, hi] in %, current: version id }
+  function versions(v) {
+    const { trend: t, milestone: mid } = v, sel = v.sel = {};
+    if (!t.versions.length) return '<div class="muted">No versions yet. Open a version named like mtl_triplex_V1_2027-04-23.vim; each version you open is kept here.</div>';
+    const fillPts = t.versions.map(x => { const f = x.rec && x.rec.fill[mid]; return { x: x.id, y: f && f.percent != null ? f.percent * 100 : null, plan: x.planned && x.planned.openbep_fill != null ? x.planned.openbep_fill * 100 : null, tip: f ? `${x.id} ${x.date}: ${Math.round(f.percent * 100)} % (${f.real}/${f.required}), ${f.wrong} wrong, ${f.empty} empty` : null }; });
+    const failPts = t.versions.map(x => ({ x: x.id, y: x.rec ? x.rec.code.fail : null, tip: x.rec ? `${x.id}: ${x.rec.code.fail} fail, ${x.rec.code.missingInfo} missing a fact, ${x.rec.code.decided} decided` : null }));
+    const decPts = t.versions.map(x => ({ x: x.id, y: x.rec ? x.rec.code.decided : null }));
+    const zrules = [...new Set(t.versions.flatMap(x => x.rec ? x.rec.zoning.map(z => z.rule) : []))];
+    const zcheck = r => { for (const x of t.versions) { const z = x.rec && x.rec.zoning.find(z => z.rule === r); if (z) return z.check; } return r; };
+    const zgrid = zrules.length ? `<table class="grid-t"><tr><th></th>${t.versions.map(x => `<th>${esc(x.id)}</th>`).join('')}</tr>${zrules.map(r => `<tr><td>${esc(zcheck(r))}</td>${t.versions.map(x => { const z = x.rec && x.rec.zoning.find(z => z.rule === r); return `<td>${z ? `<span class="dot s-${z.result}" title="${esc(z.result)}"></span>` : '–'}</td>`; }).join('')}</tr>`).join('')}</table>` : '';
+    const rows = t.versions.map(x => {
+      const r = x.rec, f = r && r.fill[mid], c = x.change;
+      return `<tr${x.id === v.current ? ' class="cur"' : ''}><td><b>${esc(x.id)}</b><div class="muted">${esc(x.date)}${x.milestone ? ' · ' + esc(x.milestone) : ''}</div></td>
+        <td class="num">${f ? Math.round(f.percent * 100) + ' %' : '–'}${x.planned && x.planned.openbep_fill != null ? `<div class="muted">plan ${Math.round(x.planned.openbep_fill * 100)} %</div>` : ''}</td>
+        <td class="num">${r ? r.code.fail : '–'}${c ? `<div class="muted">+${c.newFails} / −${c.fixedFails}</div>` : ''}</td>
+        <td class="num">${r && r.key ? r.key.found + '/' + r.key.total : '–'}</td>
+        <td>${r ? '' : '<span class="muted">not checked yet</span>'}${x.note ? `<div class="muted">${esc(x.note)}</div>` : ''}${x.planned && x.planned.story ? `<div class="muted">${esc(x.planned.story)}</div>` : ''}</td></tr>`;
+    }).join('');
+    const life = (list, kind) => list.slice(0, 40).map((e, i) => `<div class="row"><span class="dot s-${e.open ? 'fail' : 'pass'}"></span>
+      <span>${kind === 'f' ? esc(e.title) + ' <span class="muted">' + esc(e.where) + '</span>' : esc(e.param) + ' <span class="muted">' + esc(e.kind) + (e.values.length ? ' "' + esc(e.values.slice(0, 3).join('", "')) + '"' : '') + '</span>'}</span>
+      <span class="badge ${e.open ? 'no' : 'ok'}">${e.open ? 'open' : 'fixed in ' + esc(e.fixed)}</span>
+      <span class="sub">introduced in ${esc(e.introduced)} · present in ${esc(e.versions.join(', '))}</span></div>`).join('');
+    return `
+      <div class="muted">${t.checked} of ${t.versions.length} versions checked · OpenBEP fill at ${esc(mid)}. Each version you open in VIM Flex is added here.</div>
+      <h3>OpenBEP fill per version</h3>${line(fillPts, { band: v.band, label: 'OpenBEP fill per version' })}
+      <div class="legend"><span><i class="lg-pt"></i>measured</span><span><i class="lg-plan"></i>planned (versions.json)</span>${v.band ? '<span><i class="lg-band"></i>target</span>' : ''}</div>
+      <h3>Code results that fail, per version</h3>${bars(failPts, { label: 'Failing code results per version' })}
+      <h3>Code results decided (pass or fail), per version</h3>${bars(decPts, { cls: 'pass', label: 'Decided code results per version' })}
+      ${zgrid ? `<h3>Zoning per version</h3>${zgrid}` : ''}
+      <h3>Versions</h3><table class="vt"><tr><th>Version</th><th>Fill</th><th>Fails</th><th>Key</th><th></th></tr>${rows}</table>
+      <h3>Code failures: introduced and fixed (${t.fails.length})</h3>${life(t.fails, 'f') || '<div class="muted">None.</div>'}
+      <h3>OpenBEP value problems: introduced and fixed (${t.quality.length})</h3>${life(t.quality, 'q') || '<div class="muted">None.</div>'}`;
+  }
+
+  const api = { openbep, code, versions, bar, line, bars, esc };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCViews = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -10,22 +10,74 @@
     {
       "name": "obc_dashboard_plan",
       "description": "Choose which bundled project plan (OpenBEP requirement file plus Open Building Code project file) and which milestone the compliance dashboards use, and which tab is shown. With no arguments, returns the current choice and the bundled plans.",
-      "inputSchema": { "type": "object", "properties": { "plan": { "type": "string", "description": "Plan id, e.g. mtl_triplex or mtl_walkup" }, "milestone": { "type": "string", "description": "Milestone id from the requirement file, e.g. final90" }, "tab": { "type": "string", "enum": ["openbep", "code"] } } }
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string",
+            "description": "Plan id, e.g. mtl_triplex or mtl_walkup"
+          },
+          "milestone": {
+            "type": "string",
+            "description": "Milestone id from the requirement file, e.g. final90"
+          },
+          "tab": {
+            "type": "string",
+            "enum": [
+              "openbep",
+              "code"
+            ]
+          }
+        }
+      }
     },
     {
       "name": "obc_openbep_compliance",
       "description": "OpenBEP plan compliance of the loaded model at the chosen milestone, scored with OpenBEP's own evaluator: the share of required values that are real, against the project's target; the BEP Builder score and pass per element type; every gap (requirement, element type, empty or wrong counts, values found, element indices); the code-check parameters the plan does not require; plan element types the model lacks.",
-      "inputSchema": { "type": "object", "properties": {} }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     },
     {
       "name": "obc_code_compliance",
       "description": "Building code compliance of the loaded model: decision and counts from the Open Building Code check (NBC 2020 Part 9 pilot), failing rules with the failing facts, facts blocking decisions, the provisional zoning checks from the project file, and the checker scored against the project's answer key (found, missed, unexpected failures, probes).",
-      "inputSchema": { "type": "object", "properties": {} }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "obc_dashboard_versions",
+      "description": "Compliance over versions for a plan: for each version (V1, V2...) checked so far in this workflow, OpenBEP fill per milestone against the planned fill, code results (fail, missing a fact, decided), zoning and answer key, what changed from the version before, and for every code failure and OpenBEP value problem the version that introduced it and the one that fixed it. Opening a version named mtl_<b>_V<n>_<date>.vim records it. records adds saved records (from withRecords) to the history; clear empties it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "withRecords": {
+            "type": "boolean"
+          },
+          "clear": {
+            "type": "boolean"
+          }
+        }
+      }
     },
     {
       "name": "obc_openbep_snapshot",
       "description": "The loaded model as an OpenBEP model snapshot (openbep-model-snapshot 0.1): one entry per element of a category the plan names, with the values its requirements read. Feed it to OpenBEP's compliance/tools/snapshots_to_series.js to add this version to a compliance series.",
-      "inputSchema": { "type": "object", "properties": {} }
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     }
   ]
 }

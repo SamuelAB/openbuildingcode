@@ -3,6 +3,8 @@
 //    scored with OpenBEP's own evaluator, against the project's target (90-95 % at final90 for the Montreal tests).
 // 2. Building code: the Open Building Code check (same engine and rules as openbuildingcode.ca and the Building code
 //    check workflow), the zone limits of the project file, and the checker scored against the project's answer key.
+// 3. Versions: each version opened (mtl_<b>_V<n>_<date>.vim) leaves a record, kept in the page's storage, so the
+//    trend of fill, code and zoning results across versions builds up, with the version that introduced and fixed each failure.
 // The plans come bundled in plans.js (tools/build_vimflex.js, from tools/testbuildings/plans/).
 import * as DS from "vimflex://shell/components/ds/ds.js";
 import * as Widgets from "vimflex://shell/components/widgets.js";
@@ -24,7 +26,12 @@ const root = document.createElement("div"); root.className = "obc dash"; panel.b
 
 let base = null;   // { viewportId, cols, parsed, report, presence, quality, route, name, ms }
 let view = { tab: "openbep", plan: null, milestone: null };
-let dash = null;   // { openbep, code } view models of the current plan
+let dash = null;   // { openbep, code, versions } view models of the current plan
+const STORE = "obc-dash-history-v1";
+const loadHist = () => { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch { return {}; } };
+const saveHist = h => { try { localStorage.setItem(STORE, JSON.stringify(h)); } catch { /* no storage: the trend lasts this session */ } };
+let history = loadHist();   // plan id -> [records]
+function addRecord(planId, rec) { const list = (history[planId] = (history[planId] || []).filter(r => r.version !== rec.version)); list.push(rec); saveHist(history); }
 
 function guessPlan(name) {
   const n = String(name || "").toLowerCase();
@@ -51,10 +58,15 @@ function compute() {
   const snap = OBCPlanCheck.snapshot(base.cols, F, { title: base.name.replace(/\.vim$/, "") });
   const result = OBCPlanCheck.evaluate(F, snap, mid);
   dash.snapshot = snap;
+  const openbepByMilestone = Object.fromEntries(F.milestones.map(m => [m.id, m.id === mid ? result : OBCPlanCheck.evaluate(F, snap, m.id)]));
   dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence) };
   dash.code = { summary, project: plan.project, route: base.route,
     key: OBCKey.score(plan.project.expected || {}, base.report, base.parsed, base.quality, base.route),
     zoning: OBCKey.zoning(plan.project, base.parsed) };
+  const ver = OBCTrend.parseName(base.name);
+  if (ver && plan.id.toLowerCase() === ver.base.toLowerCase()) addRecord(plan.id, OBCTrend.record({ ...ver, file: base.name, route: base.route, checked: new Date().toISOString() }, { openbepByMilestone, code: dash.code, quality: base.quality }));
+  const band = (plan.project.targets || {}).openbep_parameters_filled;
+  dash.versions = { trend: OBCTrend.trend(history[plan.id] || [], plan.versions || []), milestone: mid, band: band ? band.map(x => x * 100) : null, current: ver && ver.version };
 }
 
 function controls() {
@@ -67,13 +79,15 @@ function controls() {
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="openbep" aria-selected="${view.tab === "openbep"}">OpenBEP plan${dash.openbep && dash.openbep.result.overall.percent !== null ? " · " + Math.round(dash.openbep.result.overall.percent * 100) + " %" : ""}</button>
     <button role="tab" data-tab="code" aria-selected="${view.tab === "code"}">Building code · ${base.report.summary.fail || 0} fail</button>
+    ${dash.versions ? `<button role="tab" data-tab="versions" aria-selected="${view.tab === "versions"}">Versions · ${dash.versions.trend.checked}/${dash.versions.trend.versions.length}</button>` : ""}
   </div>`;
 }
 
 function render() {
-  const v = view.tab === "openbep" ? dash.openbep : dash.code;
+  if (view.tab === "versions" && !dash.versions) view.tab = "code";
+  const v = view.tab === "openbep" ? dash.openbep : view.tab === "versions" ? dash.versions : dash.code;
   const body = view.tab === "openbep" && !v ? '<div class="muted">No OpenBEP plan is bundled with this workflow. Run node tools/build_vimflex.js with plans in tools/testbuildings/plans/.</div>'
-    : view.tab === "openbep" ? OBCViews.openbep(v) : OBCViews.code(v);
+    : view.tab === "openbep" ? OBCViews.openbep(v) : view.tab === "versions" ? OBCViews.versions(v) : OBCViews.code(v);
   root.innerHTML = controls() + `<div class="muted">${esc(base.name)} · ${base.route === "ifc" ? "VIM made from IFC" : "VIM from Revit"} · read in ${base.ms} ms</div>` + body;
   root.querySelector("#plan")?.addEventListener("change", e => { view.plan = e.target.value; view.milestone = null; refresh(); });
   root.querySelector("#ms")?.addEventListener("change", e => { view.milestone = e.target.value; refresh(); });
@@ -152,6 +166,16 @@ if (VimFlex.mcp?.registerTool) {
       rules: c.summary.rules.map(g => ({ rule: g.rule, title: g.title, article: g.article, worst: g.worst, counts: g.counts, failing: g.results.filter(x => x.status === "fail").map(x => ({ where: x.where, checks: x.checks })) })),
       blockingFacts: c.summary.blockingFacts, zoning: c.zoning,
       answerKey: c.key && { found: c.key.found, total: c.key.total, code: c.key.code.map(strip), quality: c.key.params.map(strip), unexpected: c.key.unexpected.map(x => ({ rule: x.rule, where: x.where })), offRoute: c.key.offRoute, probes: c.key.probes } };
+  });
+  void VimFlex.mcp.registerTool({ name: "obc_dashboard_versions" }, (args = {}) => {
+    const plan = args.plan || view.plan;
+    if (args.clear) { delete history[plan]; saveHist(history); }
+    for (const r of args.records || []) if (r && r.version) addRecord(plan, r);
+    const p = PLANS.find(x => x.id === plan);
+    const t = OBCTrend.trend(history[plan] || [], (p && p.versions) || []);
+    if (base && plan === view.plan) void refresh();
+    return { plan, checked: t.checked, versions: t.versions.map(x => ({ id: x.id, date: x.date, milestone: x.milestone, planned: x.planned && x.planned.openbep_fill, fill: x.rec && x.rec.fill, code: x.rec && x.rec.code, zoning: x.rec && x.rec.zoning, key: x.rec && x.rec.key, change: x.change, note: x.note })),
+      fails: t.fails, quality: t.quality, records: args.withRecords ? history[plan] || [] : undefined };
   });
   void VimFlex.mcp.registerTool({ name: "obc_openbep_snapshot" }, () => {
     const d = need(); if (!d.snapshot) throw new Error("No OpenBEP plan is bundled.");

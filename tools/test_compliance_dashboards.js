@@ -5,7 +5,8 @@
 //    (per element type, the BEP Builder's percentages), with the cut-down requirement file giving the same answer as the full one;
 // 3. a placeholder written into a required value is counted as wrong, and a blanked one as empty;
 // 4. the answer key scoring finds what is there and misses what is not; the zoning checks read the project file;
-// 5. both dashboards render to HTML with no undefined or NaN in them.
+// 5. the version trend: which version introduced and fixed each failure, and more checkable is not lost progress;
+// 6. all three dashboards render to HTML with no undefined or NaN in them.
 // Run: node tools/test_compliance_dashboards.js
 const fs = require('fs'), path = require('path'), assert = require('assert'), crypto = require('crypto');
 const root = path.join(__dirname, '..'), wf = path.join(__dirname, 'vimflex/ComplianceDashboards'), bcc = path.join(__dirname, 'vimflex/BuildingCodeCheck');
@@ -14,7 +15,7 @@ if (!global.crypto) global.crypto = crypto.webcrypto;
 require(path.join(root, 'assets/vendor/vim-format.js'));
 const OBCVim = require(path.join(wf, 'vim.js')), OBCEngine = require(path.join(wf, 'engine.js')), OBCPresence = require(path.join(wf, 'presence.js')), OBCFlex = require(path.join(wf, 'core.js')), OBCQuality = require(path.join(wf, 'paramquality.js'));
 const OpenBEPEval = global.OpenBEPEval = require(path.join(wf, 'openbep-eval.js'));
-const PC = require(path.join(wf, 'openbepcheck.js')), KEY = require(path.join(wf, 'answerkey.js')), VIEWS = require(path.join(wf, 'views.js'));
+const TR = require(path.join(wf, 'trend.js')), PC = require(path.join(wf, 'openbepcheck.js')), KEY = require(path.join(wf, 'answerkey.js')), VIEWS = require(path.join(wf, 'views.js'));
 require(path.join(wf, 'data.js')); require(path.join(wf, 'plans.js'));
 const D = global.OBC_DATA, PLANS = global.OBC_PLANS;
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
@@ -25,9 +26,9 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   for (const f of ['engine.js', 'vim.js', 'data.js', 'presence.js', 'paramquality.js', 'core.js'])
     ok(fs.readFileSync(path.join(wf, f), 'utf8') === fs.readFileSync(path.join(bcc, f), 'utf8'), `${f} matches the Building code check workflow (run node tools/build_vimflex.js)`);
   const man = JSON.parse(fs.readFileSync(path.join(wf, 'compliance-dashboards.vxwf'), 'utf8'));
-  ok(man.entry === 'index.html' && man.mcpTools.map(t => t.name).join() === 'obc_dashboard_plan,obc_openbep_compliance,obc_code_compliance,obc_openbep_snapshot', 'the manifest names the page and its four tools');
+  ok(man.entry === 'index.html' && man.mcpTools.map(t => t.name).join() === 'obc_dashboard_plan,obc_openbep_compliance,obc_code_compliance,obc_dashboard_versions,obc_openbep_snapshot', 'the manifest names the page and its five tools');
   const html = fs.readFileSync(path.join(wf, 'index.html'), 'utf8'), app = fs.readFileSync(path.join(wf, 'app.js'), 'utf8');
-  ok(['data.js', 'plans.js', 'engine.js', 'vim.js', 'presence.js', 'paramquality.js', 'core.js', 'openbep-eval.js', 'openbepcheck.js', 'answerkey.js', 'views.js', 'app.js'].every(s => html.includes(`src="${s}"`)), 'the page loads every script');
+  ok(['data.js', 'plans.js', 'engine.js', 'vim.js', 'presence.js', 'paramquality.js', 'core.js', 'openbep-eval.js', 'openbepcheck.js', 'answerkey.js', 'trend.js', 'views.js', 'app.js'].every(s => html.includes(`src="${s}"`)), 'the page loads every script');
   ok(man.mcpTools.every(t => app.includes(`name: "${t.name}"`)), 'app.js registers every tool the manifest names');
   const planFiles = fs.readdirSync(path.join(__dirname, 'testbuildings/plans')).filter(f => f.endsWith('.obc-project.json'));
   ok(PLANS.length === planFiles.length && PLANS.length >= 2, `plans.js bundles every project file (${PLANS.map(p => p.id).join(', ')})`);
@@ -109,6 +110,26 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   ok(assumed.find(z => z.rule === 'zoning-uses').result === 'missing-info', 'zoning: a dwelling count the reader only assumed is not used');
   const cv = { project: proj, summary: S, key: K, zoning: Z, route: 'native' }, ch = VIEWS.code(cv);
   ok(ch.includes('Answer key: 1 of 3') && ch.includes('Zoning') && clean(ch), 'the building code dashboard renders');
+
+  // 5. versions
+  ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');
+  const tp = PLANS.find(p => p.id === 'mtl_triplex');
+  ok(tp.versions.length === 5 && tp.versions[0].id === 'V1', 'the triplex plan carries its five planned versions');
+  const F = tp.requirements, byMs = Object.fromEntries(F.milestones.map(m => [m.id, PC.evaluate(F, PC.snapshot(cols, F, {}), m.id)]));
+  const real1 = TR.record({ version: 'V1', n: 1, date: '2027-04-23', checked: 'a' }, { openbepByMilestone: byMs, code: { summary: S, key: K, zoning: Z }, quality: base.quality });
+  ok(Object.keys(real1.fill).length === F.milestones.length && real1.code.decided === (base.report.summary.fail || 0) + (base.report.summary.pass || 0), 'a version record holds fill at every milestone and the code counts');
+  const mk = (v, date, fails, decided, q = []) => ({ version: v, n: +v.slice(1), date, checked: date, fill: { final90: { percent: 0.5 + 0.1 * +v.slice(1), real: 1, required: 2, wrong: 0, empty: 1 } }, code: { fail: fails.length, missingInfo: 0, pass: decided - fails.length, decided, outcome: 'reject' }, zoning: [{ rule: 'zoning-uses', check: 'dwellings', result: 'fail' }], key: { found: 1, total: 2 },
+    fails: fails.map(f => ({ key: f, rule: f.split('@')[0], title: f.split('@')[0], where: f.split('@')[1] })), quality: q.map(k => ({ key: k, param: k.split(':')[0], kind: 'not-allowed', values: [] })) });
+  const recs = [mk('V3', '2027-05-21', ['rise@Stair', 'alarm@F2'], 20, ['OB_RoomUse:not-allowed=Chambre']), mk('V1', '2027-04-23', ['window@F3'], 5), mk('V2', '2027-05-07', ['window@F3', 'rise@Stair', 'alarm@F2'], 20), { ...mk('V1', '2027-04-23', ['window@F3'], 5), checked: '2027-04-22' }];
+  const tr = TR.trend(recs, tp.versions);
+  const life = k => tr.fails.find(f => f.key === k);
+  ok(tr.checked === 3 && tr.versions.length === 5 && tr.versions.map(v => v.id).join() === 'V1,V2,V3,V4,V5', 'versions are ordered by date, with the planned ones not yet checked');
+  ok(life('window@F3').introduced === 'V1' && life('window@F3').fixed === 'V3' && life('rise@Stair').introduced === 'V2' && life('rise@Stair').open, 'each failure knows the version that introduced it and the one that fixed it');
+  ok(tr.quality[0].introduced === 'V3' && tr.quality[0].open, 'OpenBEP value problems are followed across versions too');
+  ok(tr.versions[1].note && /not lost progress/.test(tr.versions[1].note) && tr.versions[1].milestone === 'prelim100' && tr.versions[3].milestone === 'final50', 'V2: more failures with more decided results is reported as more checkable; milestones carry forward');
+  const vv = { trend: tr, milestone: 'final90', band: [90, 95], current: 'V3' }, vh = VIEWS.versions(vv);
+  ok(vh.includes('<svg') && vh.includes('fixed in V3') && vh.includes('not checked yet') && clean(vh), 'the versions dashboard renders');
+  ok(clean(VIEWS.versions({ trend: TR.trend([], []), milestone: 'final90' })), 'the versions dashboard renders with no versions');
 
   console.log(`test_compliance_dashboards: ${n} checks pass`);
 })().catch(e => { console.error(e); process.exitCode = 1; });
