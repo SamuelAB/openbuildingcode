@@ -124,6 +124,14 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   const cv = { project: proj, summary: S, key: K, zoning: Z, route: 'native', values: PV }, ch = VIEWS.code(cv);
   ok(ch.includes('1 differ') && ch.includes('Answer key: 1 of 3') && ch.includes('Zoning') && clean(ch), 'the building code dashboard renders');
 
+  // Revit 2027 writes each room twice (one UniqueId); windows point at the second copy
+  const dcols = { catName: ['Rooms', 'Windows'], elCat: [0, 0, 1], elName: ['Bedroom 1', 'Bedroom 1', 'W1'], elId: [1, 2, 3], elUid: ['u1', 'u1', 'w'], elLevel: [-1, -1, -1], elRoom: [-1, -1, 1], roomEl: [0, 1], fiEl: [2], fiType: [-1], fiFrom: [-1], fiTo: [1], ftEl: [] };
+  const dd = OBCVim.dedupeRooms(dcols);
+  ok(dd.dup === 1 && dd.cols.roomEl.join() === '0,-1' && dd.cols.fiTo.join() === '0' && dd.cols.elRoom[2] === 0 && dcols.fiTo[0] === 1, 'rooms written twice are read once, and their windows point at the room kept');
+  ok(OBCVim.build(dcols, 't.vim').warnings.some(w => /written twice/.test(w)), 'the reader says when it merged rooms written twice');
+  const dsnap = PC.snapshot(dcols, PLANS[0].requirements, {});
+  ok(dsnap.elements.filter(e => e.category === 'Rooms').length === 1, 'a room written twice is one element in the OpenBEP snapshot');
+
   // 5. versions
   ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');
   const tp = PLANS.find(p => p.id === 'mtl_triplex');

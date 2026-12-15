@@ -36,8 +36,24 @@
   }
 
   // cols: one array per entry of COLUMNS, indexed as in the VIM tables (element index, level index...). Missing columns count as empty.
-  function build(cols, fileName, opts = {}) {
+  // Revit 2027's own VIM export writes each room twice: two Room rows (and two room elements) with one UniqueId, and the
+  // windows' and doors' From/To room point at the second. Keep the first row of each UniqueId, point every room
+  // reference (element room, From room, To room) at it, and drop the second row and its element from the rooms.
+  // Returns new columns (the input is not changed) and how many rows were merged.
+  function dedupeRooms(cols) {
+    const roomEl = cols.roomEl || [], elUid = cols.elUid || [];
+    const first = new Map(), dropEl = new Set();
+    const canon = roomEl.map((e, r) => { const u = e !== null && e !== undefined && e >= 0 ? elUid[e] : null; if (!u) return r; if (!first.has(u)) { first.set(u, r); return r; } dropEl.add(e); return first.get(u); });
+    const dup = canon.filter((c, r) => c !== r).length;
+    if (!dup) return { cols, dup: 0 };
+    const re = a => (a || []).map(r => r !== null && r !== undefined && r >= 0 && canon[r] !== undefined ? canon[r] : r);
+    const keptEl = new Map(); canon.forEach((c, r) => { if (c !== r) keptEl.set(roomEl[r], roomEl[c]); });
+    return { dup, dropEl, keptEl, cols: { ...cols, roomEl: roomEl.map((e, r) => canon[r] === r ? e : -1), fiFrom: re(cols.fiFrom), fiTo: re(cols.fiTo), elRoom: re(cols.elRoom) } };
+  }
+
+  function build(colsIn, fileName, opts = {}) {
     const t0 = Date.now();
+    const dd = dedupeRooms(colsIn), cols = dd.cols;
     const { catName, elCat, elName, elId, elLevel, elRoom, elUid, lvEl, lvElev, roomEl, fiEl, fiType, fiFrom, fiTo, ftEl, pEl, pVal, pDesc, dName, dType, sysEl, esSys, esEl } = Object.fromEntries(COLUMNS.map(([k]) => [k, cols[k] || []]));
     const n = elCat.length;
     const cat = i => catName[elCat[i]] || '';
@@ -94,6 +110,7 @@
 
     const prov = {}; const note = (id, f, from, t) => { (prov[id] = prov[id] || {})[f] = { from, note: t }; };
     const warnings = [];
+    if (dd.dup) warnings.push(`${dd.dup} room${dd.dup > 1 ? 's were' : ' was'} written twice in this VIM (as Revit 2027's export does); each is read once, with the windows and doors of both copies.`);
     const ov = opts.overrides || {};
     const base = {}, baseProv = {};
     const setBase = (k, v, from, t) => { if (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'You set this', was: v !== undefined ? { v, from, note: t } : null }; } else if (v !== undefined) { base[k] = v; baseProv[k] = { from, note: t }; } };
@@ -354,6 +371,6 @@
       elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
     };
   }
-  const api = { VERSION, COLUMNS, read, build };
+  const api = { VERSION, COLUMNS, read, build, dedupeRooms };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCVim = api;
 })(typeof self !== 'undefined' ? self : this);
