@@ -587,6 +587,13 @@
     ground(88) + P('M14 88v-62h40v62', 's dash') + L(14, 46, 54, 46, 'm') + L(14, 66, 54, 66, 'm') + L(60, 36, 98, 36, 'm') + L(60, 32, 60, 40, 'm') + L(98, 32, 98, 40, 'm') + T(79, 30, 'over 2 m', 'tm sm') +
     person(118, 69) + G('blink', P('M100 56h38M104 56v32M134 56v32', 'b dash')) + T(120, 50, 'no cover?', 'tb sm') + T(80, 103, 'riskier site, less protection', 'tb')];
 
+  S['CA-410'] = ['A table with rows 50 m² and 100 m². A wall of 52.8 m² points at the 50 m² row in the code\'s example, though it is bigger than 50 m².',
+    R(14, 22, 92, 18, 'ns', 0) + T(34, 35, '50 m²', 'sm') + T(80, 35, '10 % · 57 %', 'sm') + R(14, 44, 92, 18, 'ns', 0) + T(34, 57, '100 m²', 'sm') + T(80, 57, '9 % · 34 %', 'sm') +
+    R(118, 30, 36, 26, 's', 2) + T(136, 47, '52.8', 'sm') + G('blink', P('M116 38H108', 'b')) + P('M116 50H108', 's dash') + T(80, 84, 'example reads 50, table says 100', 'tb sm') + T(80, 103, 'two answers for one wall', 'tb')];
+  S['CA-411'] = ['A wood stud wall with 15.9 mm Type X board: 40 min if it carries load, no value at all if it does not.',
+    R(20, 20, 6, 60, 'f', 0) + R(26, 20, 18, 60, 'ns', 0) + R(44, 20, 6, 60, 'f', 0) + T(35, 92, 'loadbearing', 'sm') + T(35, 14, '40 min', 'sm') +
+    R(110, 20, 6, 60, 'f', 0) + R(116, 20, 18, 60, 'ns', 0) + R(134, 20, 6, 60, 'f', 0) + T(125, 92, 'not loadbearing', 'sm') + G('blink', T(125, 14, 'no value?', 'tb sm')) + T(80, 108, 'the easier case gets nothing', 'tb')];
+
   // shown for a bug or fix that has no drawing of its own yet (tools/check_art.js lists them)
   S.fallback = ['Drawing to come for this item.',
     doc(56, 22, '', 48, 60) + bugi(80, 58, 1.3) + T(80, 100, 'drawing to come', 'tm')];
