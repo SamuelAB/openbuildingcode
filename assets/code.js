@@ -108,8 +108,8 @@
     const u = USES[S.use], f = {__plan: true};
     if (u) {
       f.group = u.group;
-      if (u.group === 'C') { f.is_house = u.house; if (u.house) { f.serves_one_home = true; f.service_only = false; } }
-      else { f.is_house = false; f.serves_one_home = false; f.within_home = false; }
+      if (u.group === 'C') { f.is_house = u.house; f.secondary_suite = S.use === 'suite'; if (u.house) { f.serves_one_home = true; f.service_only = false; } }
+      else { f.is_house = false; f.secondary_suite = false; f.serves_one_home = false; f.within_home = false; }
     }
     if (S.storeys != null) f.storeys = S.storeys;
     if (S.area != null) f.building_area = S.area;
@@ -158,7 +158,7 @@
       }
       case 'exits': {
         if (!u) return out('', 'Pick a use in step 2 first.');
-        if (u.house) return p3 + out('', 'A house has no exit-count or corridor rules here. Its ways out are its doors and, when the house is not sprinklered, a bedroom escape window (step 5). A stair that serves only the house must be at least 860 mm wide.') + rulesIn(step.groups, f);
+        if (u.house) return p3 + out('', 'A house has no exit-count or corridor rules here. Its ways out are its doors and, when the house is not sprinklered, a bedroom escape window (step 5). A stair that serves only the house must be at least 860 mm wide. It needs linked, hard-wired smoke alarms on every storey and in every bedroom' + (S.use === 'suite' ? ', and gypsum board or fire separations between the two homes.' : '.')) + rulesIn(step.groups, f);
         const travel = S.spr === true ? 45 : u.group === 'D' ? 40 : 30;
         const one = load != null && load <= 60 && S.storeys != null && S.storeys <= 2;
         const stairW = u.group === 'C' ? 900 : Math.max(900, load != null ? 8 * load : 900);
@@ -167,10 +167,12 @@
           [`${travel} m`, 'longest walk to the nearest exit' + (S.spr == null ? ' (45 m if sprinklered)' : '')],
           [`${fmt(stairW)} mm`, 'minimum width of exit stairs' + (u.group !== 'C' && load != null && 8 * load > 900 ? ` (8 mm × ${load} people)` : '')],
           ['1 100 mm', 'minimum width of public and exit corridors'],
-          ['800 mm', 'minimum clear opening of exit doors']
+          ['800 mm', 'minimum clear opening of exit doors'],
+          ...(u.group === 'C' ? [['45 min', 'fire separation around each apartment (1 h if it has 2 storeys)'], ['Linked', 'hard-wired smoke alarms on every storey and in every bedroom']] :
+            u.group === 'D' ? [['45 min', 'fire-resistance rating of floors']] : [['45 min', 'fire separation between suites'], ['45 min', 'fire-resistance rating of floors']])
         ];
         return p3 + `<ul class="decides">${items.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-          <p class="fine">Coming next in this step: fire separations and fire-resistance ratings (national code, Section 9.10).</p>${rulesIn(step.groups, f)}`;
+          <p class="fine">Still to rewrite in this step: fire alarm systems, spatial separation between buildings and the rest of the national code's Section 9.10 (fire protection).</p>${rulesIn(step.groups, f)}`;
       }
       case 'parts': {
         const list = doc.groups.filter(g => PARTGROUPS.includes(g.id) && S.parts.has(g.id)).map(g => {
@@ -277,6 +279,14 @@
     const a = e.target.closest('a[href^="#r-"]'); if (!a) return;
     const t = document.getElementById(a.getAttribute('href').slice(1));
     if (t) openTo(t);
+  });
+
+  // ---- coverage of Part 9, Section by Section
+  fetch('data/code/coverage.json').then(r => r.json()).then(cov => {
+    $('#cov-total').textContent = fmt(cov.articles);
+    $('#cov').innerHTML = `<p class="cov-sum"><b>${cov.rewritten} of ${fmt(cov.articles)}</b> Articles rewritten (${(100 * cov.rewritten / cov.articles).toFixed(1)}%)</p>` +
+      cov.sections.map(s => `<div class="cov-row${s.rewritten ? ' on' : ''}"><span class="cov-n">${s.section}</span><span class="cov-t">${esc(s.title)}</span>
+        <span class="cov-bar" title="${s.rewritten} of ${s.articles} Articles"><i style="--p:${(100 * s.rewritten / s.articles).toFixed(1)}%"></i></span><span class="cov-c">${s.rewritten}/${s.articles}</span></div>`).join('');
   });
 
   // ---- example record and bugs

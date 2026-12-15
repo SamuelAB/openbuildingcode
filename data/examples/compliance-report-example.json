@@ -1,6 +1,6 @@
 {
  "format": "open-compliance-report/1",
- "id": "sha256:7d826ede65d4236f0c4c889df2963d4ee7a9d7584e37f28cd3ba23d216f8e430",
+ "id": "sha256:63cc6f8e9e16d354fbbb9f31ab965e3c4555516ba2ca8f48c71aae3997bb94d4",
  "created": "2026-12-14T00:00:00Z",
  "engine": {
   "name": "openbuildingcode engine",
@@ -19,9 +19,9 @@
    "id": "clear-code/nbc2020-part9",
    "title": "Clear Code: Part 9 houses and small buildings (pilot)",
    "based_on": "National Building Code of Canada 2020, Part 9 (pilot)",
-   "valid_here": "yes",
+   "valid_here": "changed-here",
    "version": "Clear Code pilot 0.1",
-   "digest": "sha256:3e9181b0007b0d9e49f9a5ed424bcadd5c1c4fb031db8248adf5fa707d1660c0",
+   "digest": "sha256:0d55986a3483fef2fb0c957c8c1af576228c812d010f1f685137e811b1e63dbe",
    "url": "https://openbuildingcode.ca/data/code/nbc2020-part9.json"
   }
  ],
@@ -236,6 +236,181 @@
     "provision": "9.9.6.3.(1), 9.9.6.3.(2), 9.9.6.3.(3), 9.9.6.3.(4)"
    },
    "status": "not-applicable"
+  },
+  {
+   "rule": "floor-fire-rating",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Floors that must resist fire",
+   "plain": "Floors need a fire-resistance rating of at least 45 minutes, so that a fire below cannot burn through for that long. This does not apply to a home with no other home or other use above or below it. In a house with a secondary suite, 12.7 mm gypsum board on the underside of the floor framing, continuous and smoke-tight, can replace the rating.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.8.1.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "floor-fire-rating-houses",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "When a house needs no fire-rated floors",
+   "plain": "A home with no other home, and no other use, above or below it needs no fire-rated floors. A house with a secondary suite can use 12.7 mm gypsum board on the underside of the floor framing instead of a rating.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.8.10.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No rating, or 12.7 mm gypsum board under floors in a house with a secondary suite."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "separate-homes-from-other-uses",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Homes next to other uses",
+   "plain": "Homes must be separated from any other use in the building by a 1-hour fire separation. Next to shops or medium-hazard industry, the separation is 2 hours, except that a building with a shop and no more than 2 homes needs only 1 hour.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.13.(1), 9.10.9.13.(2), 9.10.9.13.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "1 h, or 2 h next to shops (Group E) or medium-hazard industry (Group F, Division 2)."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "one-home-in-industrial",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Only one home in a medium-hazard industrial building",
+   "plain": "A medium-hazard industrial building (Group F, Division 2) may contain only one residential suite.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.14.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "separate-suites",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Walls and floors between suites",
+   "plain": "Suites (each tenant's or owner's space) must be separated from each other by a 45-minute fire separation. Offices and personal services suites are exempt. In a sprinklered building, shop and office suites off a public corridor that meets Part 3 need no separation from each other.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.15.(1), 9.10.9.15.(2)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "separate-residential-suites",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Walls and floors around apartments",
+   "plain": "Each apartment or other residential suite must be separated from the rooms and suites around it by a 45-minute fire separation, and by 1 hour if the home has 2 or more storeys (basements count). Up to 8 boarders' rooms in the owner's home are exempt if they have no kitchen.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.16.(1), 9.10.9.16.(2), 9.10.9.16.(3)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "separate-secondary-suite",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Separating a secondary suite",
+   "plain": "In a house with a secondary suite, the walls and floors between the two homes, and around shared spaces, can use continuous, smoke-tight 12.7 mm gypsum board on both sides of walls and under the floor framing, instead of a rated fire separation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.16.(4)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "garage-door",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Door from an attached garage into the home",
+   "plain": "A door between an attached or built-in garage and a home must fit tightly, be weather-stripped against fumes, and close by itself. It may not open into a bedroom.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.13.15.(1), 9.10.13.15.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Tight, weather-stripped, self-closing; not into a bedroom."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-where",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Where smoke alarms go",
+   "plain": "Every home needs smoke alarms, and so do sleeping rooms outside homes and the shared spaces of a house with a secondary suite. Use alarms listed to the Canadian standard (CAN/ULC-S531).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Listed smoke alarms (CAN/ULC-S531) in each home."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-placement",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Smoke alarm placement",
+   "plain": "On each storey with bedrooms, put one alarm in each bedroom and one between the bedrooms and the rest of the storey. Every storey, including the basement, has at least one. All go on or near the ceiling.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(1), 9.10.19.3.(2), 9.10.19.3.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "See plain text."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-power",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Smoke alarms are hard-wired with a battery backup",
+   "plain": "Smoke alarms are wired to a circuit with no switch in between, and have a battery that keeps them working for 7 days followed by 4 minutes of alarm. Battery-only alarms are allowed only where the building has no electricity. Apartments may use detectors on the building's fire alarm system instead.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.4.(1), 9.10.19.4.(2), 9.10.19.4.(3), 9.10.19.4.(4)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Permanent wiring, no disconnect switch, 7-day battery backup."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-linked",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Smoke alarms sound together",
+   "plain": "Where a home has more than one smoke alarm, they must be linked so that one going off sets off all of them. In a house with a secondary suite, all the alarms in both homes are linked, by wire or wirelessly.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.5.(1), 9.10.19.5.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Interconnected within the home, and across the whole house with a secondary suite."
+   ],
+   "status": "not-automated"
   },
   {
    "rule": "stair-width-residential",
@@ -1053,6 +1228,181 @@
    "status": "not-applicable"
   },
   {
+   "rule": "floor-fire-rating",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Floors that must resist fire",
+   "plain": "Floors need a fire-resistance rating of at least 45 minutes, so that a fire below cannot burn through for that long. This does not apply to a home with no other home or other use above or below it. In a house with a secondary suite, 12.7 mm gypsum board on the underside of the floor framing, continuous and smoke-tight, can replace the rating.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.8.1.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "floor-fire-rating-houses",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "When a house needs no fire-rated floors",
+   "plain": "A home with no other home, and no other use, above or below it needs no fire-rated floors. A house with a secondary suite can use 12.7 mm gypsum board on the underside of the floor framing instead of a rating.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.8.10.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No rating, or 12.7 mm gypsum board under floors in a house with a secondary suite."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "separate-homes-from-other-uses",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Homes next to other uses",
+   "plain": "Homes must be separated from any other use in the building by a 1-hour fire separation. Next to shops or medium-hazard industry, the separation is 2 hours, except that a building with a shop and no more than 2 homes needs only 1 hour.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.13.(1), 9.10.9.13.(2), 9.10.9.13.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "1 h, or 2 h next to shops (Group E) or medium-hazard industry (Group F, Division 2)."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "one-home-in-industrial",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Only one home in a medium-hazard industrial building",
+   "plain": "A medium-hazard industrial building (Group F, Division 2) may contain only one residential suite.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.14.(1)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "separate-suites",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Walls and floors between suites",
+   "plain": "Suites (each tenant's or owner's space) must be separated from each other by a 45-minute fire separation. Offices and personal services suites are exempt. In a sprinklered building, shop and office suites off a public corridor that meets Part 3 need no separation from each other.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.15.(1), 9.10.9.15.(2)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "separate-residential-suites",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Walls and floors around apartments",
+   "plain": "Each apartment or other residential suite must be separated from the rooms and suites around it by a 45-minute fire separation, and by 1 hour if the home has 2 or more storeys (basements count). Up to 8 boarders' rooms in the owner's home are exempt if they have no kitchen.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.16.(1), 9.10.9.16.(2), 9.10.9.16.(3)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "separate-secondary-suite",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Separating a secondary suite",
+   "plain": "In a house with a secondary suite, the walls and floors between the two homes, and around shared spaces, can use continuous, smoke-tight 12.7 mm gypsum board on both sides of walls and under the floor framing, instead of a rated fire separation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.9.16.(4)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "garage-door",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Door from an attached garage into the home",
+   "plain": "A door between an attached or built-in garage and a home must fit tightly, be weather-stripped against fumes, and close by itself. It may not open into a bedroom.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.13.15.(1), 9.10.13.15.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Tight, weather-stripped, self-closing; not into a bedroom."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-where",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Where smoke alarms go",
+   "plain": "Every home needs smoke alarms, and so do sleeping rooms outside homes and the shared spaces of a house with a secondary suite. Use alarms listed to the Canadian standard (CAN/ULC-S531).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Listed smoke alarms (CAN/ULC-S531) in each home."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-placement",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Smoke alarm placement",
+   "plain": "On each storey with bedrooms, put one alarm in each bedroom and one between the bedrooms and the rest of the storey. Every storey, including the basement, has at least one. All go on or near the ceiling.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(1), 9.10.19.3.(2), 9.10.19.3.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "See plain text."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-power",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Smoke alarms are hard-wired with a battery backup",
+   "plain": "Smoke alarms are wired to a circuit with no switch in between, and have a battery that keeps them working for 7 days followed by 4 minutes of alarm. Battery-only alarms are allowed only where the building has no electricity. Apartments may use detectors on the building's fire alarm system instead.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.4.(1), 9.10.19.4.(2), 9.10.19.4.(3), 9.10.19.4.(4)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Permanent wiring, no disconnect switch, 7-day battery backup."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "smoke-alarms-linked",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Smoke alarms sound together",
+   "plain": "Where a home has more than one smoke alarm, they must be linked so that one going off sets off all of them. In a house with a secondary suite, all the alarms in both homes are linked, by wire or wirelessly.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.5.(1), 9.10.19.5.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Interconnected within the home, and across the whole house with a secondary suite."
+   ],
+   "status": "not-automated"
+  },
+  {
    "rule": "stair-width-residential",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
@@ -1549,9 +1899,9 @@
  "summary": {
   "pass": 12,
   "fail": 1,
-  "not-applicable": 57,
-  "missing-info": 0,
-  "not-automated": 20
+  "not-applicable": 65,
+  "missing-info": 2,
+  "not-automated": 34
  },
  "decision": {
   "outcome": "reject",

@@ -8,7 +8,7 @@
   "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en",
   "copyright": "The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. This file is an independent plain-language summary in our own words. It does not reproduce the NBC text. Values and article numbers are cited so every rule can be checked against the original."
  },
- "scope": "Part 9 (houses and small buildings): which Part applies (Division A 1.3.3.), occupant load (9.9.1.3.), exits, corridors and doors (9.9.3., 9.9.6.3., 9.9.7.4., 9.9.8.2.), stairs, handrails and guards (Section 9.8.) and bedroom escape windows (9.9.10.1.). Not yet covered: fire separations and fire ratings (9.10.), spatial separation, spiral stairs, winders, ramps, landings, guard loads and construction.",
+ "scope": "Part 9 (houses and small buildings): which Part applies (Division A 1.3.3.), occupant load (9.9.1.3.), exits, corridors and doors (9.9.3., 9.9.6.3., 9.9.7.4., 9.9.8.2.), stairs, handrails and guards (Section 9.8.) and bedroom escape windows (9.9.10.1.). fire separations between uses and suites, floor fire ratings, the garage door and smoke alarms (9.10.8., 9.10.9., 9.10.13.15., 9.10.19.). Not yet covered: the rest of 9.10, spatial separation, spiral stairs, winders, ramps, landings, guard loads and construction.",
  "how_to_read": "A rule applies when every condition in 'when' is true. If a rule listed in 'overridden_by' also applies, that more specific rule wins. 'require' lists what must be true; items marked manual cannot be checked from the facts yet.",
  "groups": [
   {
@@ -22,6 +22,10 @@
   {
    "id": "exits",
    "title": "Exits, corridors and doors"
+  },
+  {
+   "id": "fire",
+   "title": "Fire separations and smoke alarms"
   },
   {
    "id": "width",
@@ -298,6 +302,303 @@
      "(2)",
      "(3)",
      "(4)"
+    ]
+   }
+  },
+  {
+   "id": "floor-fire-rating",
+   "group": "fire",
+   "title": "Floors that must resist fire",
+   "plain": "Floors need a fire-resistance rating of at least 45 minutes, so that a fire below cannot burn through for that long. This does not apply to a home with no other home or other use above or below it. In a house with a secondary suite, 12.7 mm gypsum board on the underside of the floor framing, continuous and smoke-tight, can replace the rating.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "45 min floors; mezzanines and roofs as in NBC Table 9.10.8.1."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.1.",
+    "sentences": [
+     "(1)"
+    ],
+    "table": "9.10.8.1."
+   }
+  },
+  {
+   "id": "floor-fire-rating-houses",
+   "group": "fire",
+   "title": "When a house needs no fire-rated floors",
+   "plain": "A home with no other home, and no other use, above or below it needs no fire-rated floors. A house with a secondary suite can use 12.7 mm gypsum board on the underside of the floor framing instead of a rating.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "No rating, or 12.7 mm gypsum board under floors in a house with a secondary suite."
+    }
+   ],
+   "source": {
+    "article": "9.10.8.10.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "separate-homes-from-other-uses",
+   "group": "fire",
+   "title": "Homes next to other uses",
+   "plain": "Homes must be separated from any other use in the building by a 1-hour fire separation. Next to shops or medium-hazard industry, the separation is 2 hours, except that a building with a shop and no more than 2 homes needs only 1 hour.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "1 h, or 2 h next to shops (Group E) or medium-hazard industry (Group F, Division 2)."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.13.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "one-home-in-industrial",
+   "group": "fire",
+   "title": "Only one home in a medium-hazard industrial building",
+   "plain": "A medium-hazard industrial building (Group F, Division 2) may contain only one residential suite.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "F2"
+    }
+   ],
+   "require": [
+    {
+     "manual": "At most one residential suite."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.14.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "separate-suites",
+   "group": "fire",
+   "title": "Walls and floors between suites",
+   "plain": "Suites (each tenant's or owner's space) must be separated from each other by a 45-minute fire separation. Offices and personal services suites are exempt. In a sprinklered building, shop and office suites off a public corridor that meets Part 3 need no separation from each other.",
+   "when": [
+    {
+     "fact": "group",
+     "is": [
+      "E",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "require": [
+    {
+     "manual": "45 min between suites."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.15.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "separate-residential-suites",
+   "group": "fire",
+   "title": "Walls and floors around apartments",
+   "plain": "Each apartment or other residential suite must be separated from the rooms and suites around it by a 45-minute fire separation, and by 1 hour if the home has 2 or more storeys (basements count). Up to 8 boarders' rooms in the owner's home are exempt if they have no kitchen.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "45 min around each suite; 1 h for a home on 2 or more storeys."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.16.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "separate-secondary-suite",
+   "group": "fire",
+   "title": "Separating a secondary suite",
+   "plain": "In a house with a secondary suite, the walls and floors between the two homes, and around shared spaces, can use continuous, smoke-tight 12.7 mm gypsum board on both sides of walls and under the floor framing, instead of a rated fire separation.",
+   "when": [
+    {
+     "fact": "secondary_suite",
+     "is": true
+    }
+   ],
+   "require": [
+    {
+     "manual": "12.7 mm gypsum board, both sides of walls and under floors, or a 45 min fire separation."
+    }
+   ],
+   "source": {
+    "article": "9.10.9.16.",
+    "sentences": [
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "garage-door",
+   "group": "fire",
+   "title": "Door from an attached garage into the home",
+   "plain": "A door between an attached or built-in garage and a home must fit tightly, be weather-stripped against fumes, and close by itself. It may not open into a bedroom.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Tight, weather-stripped, self-closing; not into a bedroom."
+    }
+   ],
+   "source": {
+    "article": "9.10.13.15.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-where",
+   "group": "fire",
+   "title": "Where smoke alarms go",
+   "plain": "Every home needs smoke alarms, and so do sleeping rooms outside homes and the shared spaces of a house with a secondary suite. Use alarms listed to the Canadian standard (CAN/ULC-S531).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Listed smoke alarms (CAN/ULC-S531) in each home."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-placement",
+   "group": "fire",
+   "title": "Smoke alarm placement",
+   "plain": "On each storey with bedrooms, put one alarm in each bedroom and one between the bedrooms and the rest of the storey. Every storey, including the basement, has at least one. All go on or near the ceiling.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "See plain text."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-power",
+   "group": "fire",
+   "title": "Smoke alarms are hard-wired with a battery backup",
+   "plain": "Smoke alarms are wired to a circuit with no switch in between, and have a battery that keeps them working for 7 days followed by 4 minutes of alarm. Battery-only alarms are allowed only where the building has no electricity. Apartments may use detectors on the building's fire alarm system instead.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Permanent wiring, no disconnect switch, 7-day battery backup."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "smoke-alarms-linked",
+   "group": "fire",
+   "title": "Smoke alarms sound together",
+   "plain": "Where a home has more than one smoke alarm, they must be linked so that one going off sets off all of them. In a house with a secondary suite, all the alarms in both homes are linked, by wire or wirelessly.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Interconnected within the home, and across the whole house with a secondary suite."
+    }
+   ],
+   "source": {
+    "article": "9.10.19.5.",
+    "sentences": [
+     "(1)",
+     "(2)"
     ]
    }
   },
@@ -1395,9 +1696,9 @@
   }
  ],
  "stats": {
-  "articles": 23,
-  "original_words": 3127,
-  "clear_words": 1520,
+  "articles": 34,
+  "original_words": 4316,
+  "clear_words": 2014,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -1406,6 +1707,17 @@
    "9.9.3.2.": 35,
    "9.9.3.3.": 34,
    "9.9.6.3.": 186,
+   "9.10.8.1.": 76,
+   "9.10.8.10.": 104,
+   "9.10.9.13.": 117,
+   "9.10.9.14.": 29,
+   "9.10.9.15.": 82,
+   "9.10.9.16.": 213,
+   "9.10.13.15.": 69,
+   "9.10.19.1.": 54,
+   "9.10.19.3.": 129,
+   "9.10.19.4.": 233,
+   "9.10.19.5.": 83,
    "9.8.2.1.": 153,
    "9.8.2.2.": 124,
    "9.8.3.1.": 152,
@@ -1457,11 +1769,12 @@
   {
    "id": "exits",
    "n": 4,
-   "title": "What the number of people decides",
-   "q": "How many exits, and how wide?",
-   "text": "The use and the occupant load set the number of exits, how far people may walk to reach one, and the minimum width of exits, corridors, doors and stairs. Fire separations and fire-resistance ratings also follow from this step; we have not rewritten those yet.",
+   "title": "What the use and the number of people decide",
+   "q": "Exits, widths, fire separations and smoke alarms",
+   "text": "The use and the occupant load set the number of exits, how far people may walk to reach one, the minimum widths of exits, corridors, doors and stairs, and which walls and floors must hold back fire and for how long.",
    "groups": [
-    "exits"
+    "exits",
+    "fire"
    ]
   },
   {

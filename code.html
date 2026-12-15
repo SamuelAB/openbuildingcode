@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=5bbdff72">
-<link rel="stylesheet" href="assets/code.css?v=74500989">
+<link rel="stylesheet" href="assets/code.css?v=5c9a9630">
 </head>
 <body>
 <header class="top">
@@ -87,6 +87,21 @@
     <div id="results" class="results" aria-live="polite"></div>
   </section>
 
+  <section id="coverage">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>How much of Part 9 is rewritten</h2>
+    <p>Part 9 of the national code (houses and small buildings) has <b id="cov-total">1,044</b> Articles in 37 Sections. Each bar shows how many are rewritten so far. We work in the order of the steps above.</p>
+    <div id="cov" class="cov"></div>
+  </section>
+
+  <section id="why-rewrite">
+    <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l3 3" stroke="currentColor" stroke-width="2"/></svg>Why we rewrite instead of copying the code</h2>
+    <div class="pair">
+      <div class="box key"><p class="lbl">Copy and improve</p><p>Fastest, and the official wording stays. But the national code's text belongs to the National Research Council of Canada, all rights reserved. Republishing it, even reorganized, needs their permission.</p></div>
+      <div class="box fix"><p class="lbl">Rewrite, with sources</p><p>Requirements and numbers are not protected, so we restate every rule in our own words and link each one to its Article. It is also where the gain is: half the words, one meaning per sentence, and data a computer can check.</p></div>
+    </div>
+    <p>We are preparing a request to the National Research Council for a licence to show the official wording next to ours. The rules we follow for structure, writing, drawings and data are in the <a href="docs/CLEAR-CODE.html">Clear Code style guide</a>.</p>
+  </section>
+
   <section id="format">
     <h2><svg class="h-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-3 0-2 4-2 6s-2 2-2 2 2 0 2 2-1 6 2 6M16 4c3 0 2 4 2 6s2 2 2 2-2 0-2 2 1 6-2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>How the data works</h2>
     <p>Each rule is a small record in JSON, a common data format. People read <code>plain</code>; software reads <code>when</code> and <code>require</code>; reviewers follow <code>source</code> back to the official text.</p>
@@ -131,6 +146,6 @@
 <footer class="wrap">
   <p>Not legal advice. Data: <a href="data/code/nbc2020-part9.json">rules</a>, <a href="data/code/facts.json">facts</a>. Method: <a href="docs/CLEAR-CODE.html">docs/CLEAR-CODE</a>. <a href="about.html">About this site</a>.</p>
 </footer>
-<script src="assets/code.js?v=21fd5b10"></script>
+<script src="assets/code.js?v=82d0909f"></script>
 </body>
 </html>

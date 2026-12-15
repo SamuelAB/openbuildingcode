@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clear Code: method and style guide | Building Code Bug Tracker</title><meta name="description" content="Clear Code: method and style guide. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Clear Code: method and style guide"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=5bbdff72"></head>
+<title>Clear Code: structure and style guide | Building Code Bug Tracker</title><meta name="description" content="Clear Code: structure and style guide. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Clear Code: structure and style guide"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=5bbdff72"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -21,13 +21,82 @@
     </nav>
   </div>
 </header>
-<main class="wrap doc"><h1>Clear Code: method and style guide</h1>
+<main class="wrap doc"><h1>Clear Code: structure and style guide</h1>
 <div data-art="roadmap"></div>
-<p>Clear Code is our own edition of the National Building Code of Canada (NBC): shorter, written in plain language, and published as structured data that software can check. It follows the order you design in (which Part applies, occupant load, exits, then building parts) and starts with NBC 2020 Part 9. See it on the <a href="../code.html">Clear Code page</a>.</p>
-<h2>Why</h2>
-<p>The free national code is a 1,500-page PDF (<a href="../bugs.html#CA-003">CA-003</a>). To find a guard height you read a Sentence, its exceptions, a table, the table's footnotes and an appendix note. No computer can check a design against it without someone first re-typing every rule by hand. Clear Code does that re-typing once, in the open, with every rule tied to its source.</p>
-<h2>The record</h2>
-<p>Each rule is one JSON object in <code>data/code/</code>:</p>
+<p>Clear Code is our proposal for a better building code: the same safety requirements as the National Building Code of Canada (NBC), organized in the order people design, written in plain language, illustrated, and published as data that software can check. See it working on the <a href="../code.html">Clear Code page</a>.</p>
+<p>This guide is the rulebook for writing it. Anyone can follow it to rewrite another part of the code.</p>
+<h2>1. Why not simply copy the code and improve it?</h2>
+<p>Copying would be faster, and we would do it if the law allowed it. It does not, yet:</p>
+<ul>
+<li>The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada (NRC). Its preface says all rights are reserved and commercial reproduction needs the NRC's written consent.</li>
+<li>Free to read is not free to republish. Republishing the whole text, even reorganized, would need permission.</li>
+<li>Requirements and numbers are not protected: "a guard must be at least 900 mm high" can be said in anyone's words. So Clear Code rewrites every rule from scratch, cites the Article it comes from, and quotes only numbers and Article references.</li>
+</ul>
+<p>We have drafted a request asking the NRC for a licence to publish a structured, reorganized edition, with the official wording next to ours. Until it is granted, Clear Code stays a rewrite. That is not only a constraint: the rewrite is where most of the improvement comes from. (Not legal advice.)</p>
+<h2>2. Structure: the order you design in</h2>
+<p>The NBC is organized by Part, Section and Article. Clear Code is organized by the decisions a designer makes, in the order of the code analysis on permit drawings (for example the Ontario Association of Architects' Building Code Data Matrix):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Question</th>
+<th>What it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Your site</td>
+<td>Where is it, and what does zoning allow?</td>
+<td>Which provincial code and edition applies. Zoning is municipal and not part of the building code.</td>
+</tr>
+<tr>
+<td>2. What you are building</td>
+<td>Use, storeys, footprint, sprinklers</td>
+<td>The major occupancy group, and whether Part 9 (houses and small buildings) or Part 3 (large buildings) applies</td>
+</tr>
+<tr>
+<td>3. How many people</td>
+<td>Bedrooms, or floor area per storey</td>
+<td>The occupant load</td>
+</tr>
+<tr>
+<td>4. What that decides</td>
+<td>Exits, widths, fire separations, alarms</td>
+<td>Number of exits, travel distance, widths of exits, stairs, corridors and doors, fire separations, smoke alarms</td>
+</tr>
+<tr>
+<td>5. The parts of the building</td>
+<td>Stairs, guards, windows, walls, roofs, systems</td>
+<td>The component rules, already filtered to the project</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inside each step: <strong>topic, then rule</strong>. A rule is one requirement and cites its source Article and Sentences, so the official text is one click away.</p>
+<h2>3. Writing rules</h2>
+<ol>
+<li><strong>One requirement per rule</strong>, in one or two sentences of about 25 words or fewer.</li>
+<li><strong>Say who does what</strong>: "A guard must be at least 900 mm high", not "Guards shall be not less than 900 mm high".</li>
+<li><strong>Use "must", "may" and "does not need"</strong>. Never "shall", "deemed", "conforming to" or "except as provided in".</li>
+<li><strong>Numbers carry their unit</strong> (900 mm, 0.35 m², 45 min) and ranges read "125 mm to 200 mm".</li>
+<li><strong>Fold small tables into the sentence.</strong> Keep a table only when it has three or more dimensions, with units in the header.</li>
+<li><strong>Define a term once</strong>, in the shared vocabulary, and use it everywhere. "Serves one home" replaces "a single dwelling unit or a house with a secondary suite including their common spaces".</li>
+<li><strong>Exceptions become their own rule</strong>, named in <code>overridden_by</code>, so the general rule stays short.</li>
+<li><strong>Spell out every acronym</strong> on first use on each page.</li>
+<li><strong>Never guess.</strong> If the original can be read two ways, write the most literal reading and log a <a href="../bugs.html">bug</a> with the category <em>ambiguity</em>.</li>
+<li><strong>Keep the meaning.</strong> Shorter is the goal, never at the cost of changing what is required.</li>
+</ol>
+<h2>4. Illustration rules</h2>
+<p>Drawings follow architectural drafting practice:</p>
+<ul>
+<li>Text reads horizontally. If it must be vertical, it reads from bottom to top.</li>
+<li>No line crosses text. Move the label instead.</li>
+<li>Sections show cut material as a filled shape. Nothing is drawn over the stair or wall it describes.</li>
+<li>Dimensions use dimension lines with tick marks, and extension lines that stand off the object. The value sits next to the line it measures.</li>
+<li>State the units once ("Dimensions in millimetres") and label each drawing with what it shows.</li>
+<li>One drawing per topic, showing the limits from its rules, with alternative text for screen readers.</li>
+</ul>
+<h2>5. Data format</h2>
+<p>Rules live in <code>data/code/nbc2020-part9.json</code>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -38,61 +107,44 @@
 <tbody>
 <tr>
 <td><code>id</code></td>
-<td>Stable, readable name (<code>guard-height-home</code>). It does not change when the NBC renumbers an article between editions.</td>
+<td>Stable, readable name (<code>guard-height-home</code>) that survives renumbering between editions</td>
 </tr>
 <tr>
-<td><code>group</code></td>
-<td>Topic for display.</td>
-</tr>
-<tr>
-<td><code>title</code>, <code>plain</code></td>
-<td>The rule in one or two plain sentences.</td>
+<td><code>group</code>, <code>title</code>, <code>plain</code></td>
+<td>Topic, title and the rule in plain words</td>
 </tr>
 <tr>
 <td><code>when</code></td>
-<td>Conditions, all of which must be true. Each tests a fact from <code>data/code/facts.json</code> with <code>is</code>, <code>gt</code>, <code>min</code>, <code>max</code> or <code>present</code>, and can nest <code>any</code> / <code>all</code>.</td>
+<td>Conditions, all true for the rule to apply. Each tests a fact with <code>is</code>, <code>gt</code>, <code>min</code>, <code>max</code> or <code>present</code>, and can nest <code>any</code> and <code>all</code></td>
 </tr>
 <tr>
 <td><code>require</code></td>
-<td>What must hold: <code>min</code> / <code>max</code> on a fact (in mm unless stated), or <code>manual</code> for what software cannot check yet.</td>
+<td>Limits on facts (<code>min</code>, <code>max</code>, in millimetres unless stated), or <code>manual</code> for what software cannot check yet</td>
 </tr>
 <tr>
 <td><code>overridden_by</code></td>
-<td>More specific rules that win when they apply. Replaces "except as provided in Sentence (3)".</td>
+<td>More specific rules that win when they apply</td>
 </tr>
 <tr>
 <td><code>source</code></td>
-<td>NBC article, Sentences and table. Every rule has one.</td>
+<td>NBC Division, Article, Sentences and table</td>
 </tr>
 <tr>
 <td><code>issues</code></td>
-<td>Bugs we logged because the original is unclear.</td>
+<td>Bugs logged where the original is unclear</td>
 </tr>
 </tbody>
 </table></div>
-<p>Facts (<code>facts.json</code>) are the shared vocabulary: what a person types into the checker, or what a Revit/IFC export would supply. "Serves one home" stands for the NBC's "a single dwelling unit or a house with a secondary suite including their common spaces".</p>
-<h2>Writing rules</h2>
+<p>Facts (<code>data/code/facts.json</code>) are the shared vocabulary: what a person enters, or what a building model exported from design software to IFC (the open file format for building models) supplies. The rules file also holds the storyline steps. <code>data/code/coverage.json</code> counts the Articles done in each Section of Part 9. The checking engine (<code>assets/engine.js</code>) reads the rules and writes a <a href="COMPLIANCE-REPORT.html">compliance report</a>.</p>
+<p><code>tools/code_stats.py</code> stores word counts only, never the NBC text. Measured on the Articles covered so far, Clear Code is about half the length of the original.</p>
+<h2>6. Order of work</h2>
 <ol>
-<li><strong>Fidelity first.</strong> Shorter is the goal, but never at the cost of changing what the rule requires. If a plain version would change the meaning, keep the longer one.</li>
-<li><strong>Our own words, never the NBC's text.</strong> Numbers and article references are cited; sentences are rewritten from scratch.</li>
-<li><strong>One rule per requirement.</strong> Split a Sentence that sets two limits; merge Sentences that say one thing.</li>
-<li><strong>Exceptions sit with the rule</strong>, or become a more specific rule named in <code>overridden_by</code>.</li>
-<li><strong>Fold tables into the rule</strong> ("125 mm to 200 mm").</li>
-<li><strong>Do not guess.</strong> If the original can be read two ways, write the most literal reading, and log a bug with the <code>ambiguity</code> category. Link it in <code>issues</code>.</li>
-<li><strong>Say what is not covered.</strong> Each file lists its scope and the articles still to do.</li>
+<li><strong>Part 9, in story order:</strong> the rest of means of egress (9.9) and fire protection (9.10), then rooms and spaces (9.5), windows and doors (9.7), ventilation (9.32), heating (9.33), energy efficiency (9.36), and the construction Sections (foundations, framing, roofing, cladding).</li>
+<li><strong>Part 3 basics:</strong> occupancy classification, building size and construction (3.2.2), occupant load and exits (3.4).</li>
+<li><strong>Provincial versions:</strong> the same rule <code>id</code> with a province override, fed by the <a href="../diff.html">code diffs</a>.</li>
+<li><strong>NBC 2025,</strong> once provinces adopt it.</li>
 </ol>
-<h2>Shorter by how much</h2>
-<p><code>tools/code_stats.py</code> counts the words of the original articles covered (titles, Sentences and tables, without page headers) and of our plain sentences. Only the counts are stored. The pilot is about half the length of the original: 3,127 words down to about 1,520.</p>
-<h2>Copyright</h2>
-<p>The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. Its preface reserves all rights and requires written consent for commercial reproduction. Clear Code is non-commercial, does not copy the NBC's text, and cites the source of every rule. Values such as "900 mm" and article numbers are facts. Before expanding beyond the pilot we will ask NRC (Codes@nrc-cnrc.gc.ca) for explicit permission for a structured derivative, which is also fix 2 on the <a href="../changes.html">What needs to change</a> page.</p>
-<h2>Next</h2>
-<ol>
-<li>Review the pilot with a building official and fix what they find.</li>
-<li>Ask NRC for permission and comments.</li>
-<li>Extend to the rest of Section 9.8 (ramps, landings, winders, spiral stairs) and Section 9.9 (egress), then NBC 2025.</li>
-<li>Add provincial variants: the same <code>id</code>, with a <code>jurisdiction</code> override, fed by the <a href="../diff.html">code diffs</a>.</li>
-<li>Feed the rules to the IFC/Revit checker in the <a href="ROADMAP.html">roadmap</a>.</li>
-</ol></main>
+<p>Each batch is checked against the official text before it is published, and every ambiguity found is logged as a bug.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
 <script src="../assets/art.js?v=51651230"></script>
 </body></html>
