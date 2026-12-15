@@ -7,7 +7,7 @@ const icons = new Set([...read('assets/icons.svg').matchAll(/id="(i-[a-z-]+)"/g)
 const art = read('assets/art.js');
 const hasArt = k => art.includes(`W.${k} =`) || art.includes(`S['${k}']`) || art.includes(`S.${k} =`) || new RegExp(`['"]?${k}['"]?\\s*:`).test(art);
 // pages whose drawing is built by their own script, and the element that holds it
-const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js', 'book.html': 'assets/book.js', 'codemap.html': 'assets/codemap.js', 'bylaws.html': 'id="bylaw-map"' };
+const OWN = { 'tree.html': 'id="tree-svg"', 'find.html': 'id="map', 'diff.html': 'id="diff-books"', 'code.html': 'assets/code.js', 'book.html': 'assets/book.js', 'codemap.html': 'assets/codemap.js', 'bylaws.html': 'id="bylaw-map"', 'openbep.html': 'id="ob-flow"' };
 const pages = [...fs.readdirSync(root).filter(f => f.endsWith('.html')), ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.html')).map(f => 'docs/' + f)];
 const menu = [...read('index.html').matchAll(/<a (?:class="cta" )?href="([^"]+)"[^>]*><svg class="ni"/g)].map(m => m[1]);
 const bad = [];
@@ -40,7 +40,7 @@ for (const f of pages) { const k = (read(f).match(/<h1[\s\S]*?data-art="([^"]+)"
 const home = read('index.html'), iconLinks = new Set([...home.matchAll(/<a [^>]*href="([^"#]+)[^"]*"[^>]*><svg class="ni"/g)].map(m => m[1]));
 for (const f of pages) if (f !== 'index.html' && f !== '404.html' && !SHARE_OK.has(f) && f !== 'docs/CLEAR-CODE.html' && !iconLinks.has(f)) bad.push(`${f}: no link with an icon leads here (add it to the menu or to the home page cards)`);
 // a page that is not in the top menu must be named here on purpose (Sam, Dec 15: a page reachable only by its URL is lost)
-const OFF_MENU = new Set(['index.html', '404.html', 'CONTRIBUTING.html', 'about.html', 'code.html', 'stories.html', 'local-rules.html', 'escape.html', 'walk.html', 'tools/README.html']);
+const OFF_MENU = new Set(['index.html', '404.html', 'CONTRIBUTING.html', 'about.html', 'code.html', 'stories.html', 'local-rules.html', 'escape.html', 'walk.html', 'openbep.html', 'tools/README.html']);
 for (const f of pages) if (!f.startsWith('docs/') && !OFF_MENU.has(f) && !menu.some(m => m.split('#')[0] === f)) bad.push(`${f}: not in the top menu. Add it to the menu of every page (and tools/build_docs.py), or to OFF_MENU in tools/check_pages.js with a home-page card`);
 // no filler that describes the page instead of giving facts (Sam, Dec 15)
 const FILLER = /(how to (find|read|use) (and read )?this|this page (shows|lists|explains|reads|is about)|this section (shows|lists|explains)|here you (can|will)|in this section|learn more|click here|each one has a drawing)/i;
