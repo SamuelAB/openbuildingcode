@@ -7,7 +7,7 @@
    Facts Revit has no parameter for can be added as shared parameters named after the facts in data/code/facts.json
    (for example stair_width, headroom, guard_gap, drop), in millimetres. */
 (function (root) {
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const FT = 304.8, FT2 = 0.09290304;
   const r1 = v => Math.round(v * 10) / 10;
 
@@ -37,6 +37,18 @@
       let m = params.get(e); if (!m) params.set(e, m = {});
       m[dName[pDesc[i]]] = { raw: k >= 0 ? v.slice(0, k) : v, shown: k >= 0 ? v.slice(k + 1) : v, type: dType[pDesc[i]] || '' };
     }
+    // project parameters: Revit keeps them on Project Information, which a VIM file lists as the document's own element.
+    // "Start a project" (project.html) writes the OpenBEP ones there through its Revit script.
+    const docEl = await all('bimDocument', 'ElementIndex');
+    const projEls = [...new Set(docEl.filter(e => e >= 0))];
+    const pj = (...names) => {
+      for (const nm of names) for (const e of projEls) { const q = (params.get(e) || {})[nm]; if (q && String(q.raw).trim() !== '') return { ...q, name: nm }; }
+      for (const nm of names) if (nm.startsWith('OB_')) for (const [, ps] of params) { const q = ps[nm]; if (q && String(q.raw).trim() !== '') return { ...q, name: nm }; }
+    };
+    const pjText = (...names) => { const q = pj(...names); const v = q && String(q.shown || q.raw).trim(); return v && !/^enter address here$/i.test(v) ? v : undefined; };
+    const pjYes = q => /^(true|1|yes|oui)$/i.test(String(q.raw).trim());
+    const pjNum = (q, unit) => { const x = parseFloat(q.raw); if (!isFinite(x)) return undefined; return /area/i.test(q.type) && unit === 'm2' ? r1(x * FT2) : /length|distance/i.test(q.type) && unit === 'm' ? r1(x * FT / 1000) : x; };
+    const project = { address: pjText('Project Address', 'OB_SiteAddress'), municipality: pjText('OB_Municipality'), province: pjText('OB_ProvinceTerritory'), zone: pjText('OB_ZoneCode'), code: pjText('OB_ApplicableCode') };
     const typeEl = new Map(); for (let i = 0; i < fiEl.length; i++) if (fiType[i] >= 0) typeEl.set(fiEl[i], ftEl[fiType[i]]);
     const P = (e, nm) => (params.get(e) || {})[nm] || (typeEl.has(e) ? (params.get(typeEl.get(e)) || {})[nm] : undefined);
     const num = p => { if (!p) return undefined; const x = parseFloat(p.raw); return isFinite(x) ? x : undefined; };
@@ -49,17 +61,21 @@
     const ov = opts.overrides || {};
     const base = {}, baseProv = {};
     const setBase = (k, v, from, t) => { if (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') { base[k] = ov[k]; baseProv[k] = { from: 'user', note: 'You set this', was: v !== undefined ? { v, from, note: t } : null }; } else if (v !== undefined) { base[k] = v; baseProv[k] = { from, note: t }; } };
-    setBase('group', 'C', 'assumed', 'Assumed residential (Group C): this demo checks houses');
+    const pMO = pj('OB_MajorOccupancy'), pG = pMO && (/\b([A-F][1-4]?)\b/.exec(String(pMO.raw).replace(/group|groupe/i, '').trim().toUpperCase()) || [])[1];
+    if (pG) setBase('group', pG, 'obc', 'OpenBEP parameter OB_MajorOccupancy on the project'); else setBase('group', 'C', 'assumed', 'Assumed residential (Group C): this demo checks houses');
     setBase('occupancy', 'residential', 'assumed', 'Residential, from the major occupancy');
-    setBase('dwelling_units', 1, 'assumed', 'Assumed one home: a VIM file does not say how many');
-    setBase('secondary_suite', false, 'assumed', 'Assumed none');
+    const pDU = pj('OB_DwellingUnits'), nDU = pDU && parseInt(pDU.raw, 10);
+    if (nDU > 0) setBase('dwelling_units', nDU, 'obc', 'OpenBEP parameter OB_DwellingUnits on the project'); else setBase('dwelling_units', 1, 'assumed', 'Assumed one home: this VIM file does not say how many');
+    const pSS = pj('OB_SecondarySuite');
+    if (pSS) setBase('secondary_suite', pjYes(pSS), 'obc', 'OpenBEP parameter OB_SecondarySuite on the project'); else setBase('secondary_suite', false, 'assumed', 'Assumed none');
     if (base.secondary_suite && base.dwelling_units !== 2) { base.dwelling_units = 2; baseProv.dwelling_units = { from: 'derived', note: 'A house with a secondary suite holds two homes' }; }
     base.is_house = base.dwelling_units === 1 || (base.dwelling_units === 2 && base.secondary_suite === true);
     baseProv.is_house = { from: 'derived', note: base.is_house ? (base.secondary_suite ? 'A house with a secondary suite' : 'One home') : base.dwelling_units + ' homes: not a single house' };
     if (ov.stairs_shared !== undefined && ov.stairs_shared !== null) { base.serves_one_home = !ov.stairs_shared; baseProv.serves_one_home = { from: 'user', note: 'You set this' }; }
     else setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', base.is_house && !base.secondary_suite ? 'The building is one home' : 'The building holds more than one home');
     setBase('homes_served', base.is_house ? (base.secondary_suite ? 2 : 1) : base.dwelling_units, 'derived', 'Homes in the building');
-    let spk; for (const [e, ps] of params) if (ps.OB_Sprinklered || ps.sprinklered) { const p = ps.OB_Sprinklered || ps.sprinklered; spk = /^(true|1|yes)$/i.test(String(p.raw)); break; }
+    let spk; const pSp = pj('OB_Sprinklered'); if (pSp) spk = pjYes(pSp);
+    else for (const [e, ps] of params) if (ps.sprinklered) { spk = /^(true|1|yes)$/i.test(String(ps.sprinklered.raw)); break; }
     if (spk !== undefined) setBase('sprinklered', spk, 'ifc', 'OpenBEP parameter OB_Sprinklered'); else setBase('sprinklered', false, 'assumed', 'Assumed not sprinklered');
     setBase('service_only', false, 'assumed', 'Assumed the stairs serve living space, not only service rooms');
 
@@ -68,10 +84,13 @@
     const levels = lvEl.map((e, li) => ({ li, e, name: name(e), elev: r1((lvElev[li] || 0) * FT), story: (P(e, 'Building Story') || {}).raw })).filter(l => l.e >= 0);
     const storeys = levels.filter(l => l.story !== '0' && !ROOF.test(l.name)).sort((a, b) => a.elev - b.elev);
     const above = storeys.filter(l => l.elev >= -300);
-    setBase('storeys', above.length || undefined, 'derived', `Counted ${above.length} building storeys at or above ground level`);
+    const pSt = pj('OB_StoreysAboveGrade'), nSt = pSt && parseInt(pSt.raw, 10);
+    if (nSt > 0) setBase('storeys', nSt, 'obc', 'OpenBEP parameter OB_StoreysAboveGrade on the project'); else setBase('storeys', above.length || undefined, 'derived', `Counted ${above.length} building storeys at or above ground level`);
     // building facts given as parameters on any element (models converted from IFC put them on the building)
     let bArea; for (const [e, ps] of params) if (ps.building_area || ps['OBC building_area']) { bArea = obc(e, 'building_area'); break; }
-    if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
+    const pBA = pj('OB_BuildingArea', 'OB_BuildingArea_m2'), nBA = pBA && pjNum(pBA, 'm2');
+    if (nBA > 0) setBase('building_area', nBA, 'obc', 'OpenBEP parameter ' + pBA.name + ' on the project');
+    else if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
     const levelOf = i => elLevel[i];
 
     // rooms
@@ -207,7 +226,7 @@
     return {
       reader: { name: 'openbuildingcode VIM reader', version: VERSION }, schema: 'VIM',
       counts: { entities: n, storeys: storeys.length, spaces: rooms.length, stairs: stairIdx.length, railings: rails.length, alarms: alarms.length, windows: windows.length },
-      building: { name: '', guid: '' }, elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
+      building: { name: '', guid: '' }, project, elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
     };
   }
   const api = { VERSION, read };
