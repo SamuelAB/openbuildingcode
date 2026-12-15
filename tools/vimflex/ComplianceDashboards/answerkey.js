@@ -73,12 +73,15 @@
     for (const k of ['dwelling_units', 'storeys', 'building_area']) if (prov[k] && prov[k].from === 'assumed') delete f[k];
     const want = id => exp.find(e => e.rule === id);
     const out = [];
-    const m = /H\.(\d+)(?:-(\d+))?/.exec(z.uses || '');
-    if (m) {
-      const lo = +m[1], hi = m[2] ? +m[2] : +m[1], n = f.dwelling_units;
+    // Montréal's dwelling categories (by-law 01-277): H.1 one dwelling, H.2 two, H.3 three, H.4 4 to 8, H.5 8 to 12,
+    // H.6 12 to 36, H.7 36 or more. "H.2-4" is categories H.2 to H.4, so 2 to 8 dwellings.
+    const HCAT = { 1: [1, 1], 2: [2, 2], 3: [3, 3], 4: [4, 8], 5: [8, 12], 6: [12, 36], 7: [36, Infinity] };
+    const m = /H\.(\d)(?:-(\d))?/.exec(z.uses || '');
+    if (m && HCAT[m[1]] && HCAT[m[2] || m[1]]) {
+      const lo = HCAT[m[1]][0], hi = HCAT[m[2] || m[1]][1], n = f.dwelling_units;
       out.push({ rule: 'zoning-uses', check: 'dwellings allowed', expected: want('zoning-uses'),
         ...(typeof n !== 'number' ? { result: 'missing-info', why: `The model does not say how many dwellings it has (OB_DwellingUnits). Zone ${z.zone} allows ${z.uses}.` }
-          : { result: n >= lo && n <= hi ? 'pass' : 'fail', why: `${n} dwelling${n === 1 ? '' : 's'}; zone ${z.zone} allows ${z.uses} (${lo === hi ? lo : lo + ' to ' + hi}).` }) });
+          : { result: n >= lo && n <= hi ? 'pass' : 'fail', why: `${n} dwelling${n === 1 ? '' : 's'}; zone ${z.zone} allows ${z.uses} (${lo === hi ? lo : hi === Infinity ? lo + ' or more' : lo + ' to ' + hi} dwellings).` }) });
     }
     if (z.storeys_min != null || z.storeys_max != null) {
       const s = f.storeys;

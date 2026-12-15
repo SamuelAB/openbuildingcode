@@ -103,14 +103,16 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   ok(K.total === 3 && K.found === 1 && K.code[0].found && !K.code[1].found && !K.params[0].found && K.offRoute === 1, 'the answer key finds what is there, misses what is not, and skips the other route');
   // a fixed zone, so the test does not move when the walk-up's real zone limits are corrected
   const proj = { ...JSON.parse(JSON.stringify(PLANS.find(p => p.id === 'mtl_walkup').project)) };
-  proj.site = { ...proj.site, zoning: { zone: '9999', uses: 'H.2-4', storeys_min: 3, storeys_max: 3, coverage_min_pct: 30, coverage_max_pct: 70 } };
+  proj.site = { ...proj.site, zoning: { zone: '9999', uses: 'H.2-3', storeys_min: 3, storeys_max: 3, coverage_min_pct: 30, coverage_max_pct: 70 } };
   proj.expected = { ...proj.expected, zoning: [{ rule: 'zoning-uses', result: 'fail' }, { rule: 'zoning-storeys', result: 'pass' }] };
   const parsed = { ...base.parsed, elements: base.parsed.elements.map((e, i) => i === 0 ? { ...e, facts: { ...e.facts, dwelling_units: 8, storeys: 3 } } : e), provenance: {} };
   const Z = KEY.zoning(proj, parsed);
   const zu = Z.find(z => z.rule === 'zoning-uses'), zs = Z.find(z => z.rule === 'zoning-storeys');
-  ok(zu && zu.result === 'fail' && zu.matches && zs && zs.result === 'pass' && zs.matches, 'zoning: 8 dwellings in H.2-4 fails and 3 storeys passes, as a zone allowing 2 to 4 homes expects');
+  ok(zu && zu.result === 'fail' && zu.matches && zs && zs.result === 'pass' && zs.matches, 'zoning: 8 dwellings in H.2-4 fails and 3 storeys passes, as a zone allowing 2 to 3 homes (H.2-3) expects');
   const assumed = KEY.zoning(proj, { ...base.parsed, provenance: { [base.parsed.elements[0].id]: { dwelling_units: { from: 'assumed' } } } });
   ok(assumed.find(z => z.rule === 'zoning-uses').result === 'missing-info', 'zoning: a dwelling count the reader only assumed is not used');
+  const wide = KEY.zoning({ ...proj, site: { ...proj.site, zoning: { ...proj.site.zoning, uses: 'H.2-4' } } }, parsed).find(z => z.rule === 'zoning-uses');
+  ok(wide.result === 'pass' && /2 to 8/.test(wide.why), 'zoning: H.2-4 is categories H.2 to H.4, 2 to 8 dwellings, so 8 pass (by-law 01-277)');
   const rep2 = { ...base.report, results: [...base.report.results, { rule: 'zoning-uses', element: base.parsed.elements[0].id, status: 'pass', title: 'Homes allowed in the zone', checks: [{ fact: 'dwelling_units', test: 'max', required: 8, actual: 8, unit: 'homes' }] }] };
   const Z2 = KEY.zoning(proj, parsed, rep2);
   ok(Z2.filter(z => z.rule === 'zoning-uses').length === 1 && Z2.find(z => z.rule === 'zoning-uses').engine && Z2.find(z => z.rule === 'zoning-storeys').engine === undefined, 'zoning: a result from the zoning ruleset replaces the provisional check for that rule only');
