@@ -1,0 +1,586 @@
+{
+ "note": "For each goal of the building code: what software can already prove it, how that software is validated, and what is missing. Value and feasibility are our judgment on a 1 to 5 scale; value weighs how many rules serve the goal and how costly they are, feasibility weighs whether a validated method already exists.",
+ "checked": "2026-12-15",
+ "areas": [
+  {
+   "id": "escape",
+   "name": "Getting everyone out",
+   "objectives": [
+    "OS1.5",
+    "OS3.7"
+   ],
+   "functions": [
+    "F10",
+    "F05"
+   ],
+   "status": "tools",
+   "status_label": "Proven tools exist, but closed and costly",
+   "tools": [
+    {
+     "name": "Pathfinder",
+     "by": "Thunderhead Engineering",
+     "kind": "commercial",
+     "validation": "Publishes a verification and validation report each release, including the International Maritime Organization test cases and the test suite in NIST Technical Note 1822.",
+     "url": "https://files.thunderheadeng.com/support/documents/pathfinder-verification-validation-2024-2.pdf"
+    },
+    {
+     "name": "buildingEXODUS",
+     "by": "University of Greenwich",
+     "kind": "commercial",
+     "validation": "Decades of published comparisons with real evacuation drills.",
+     "url": ""
+    },
+    {
+     "name": "JuPedSim",
+     "by": "Jülich Research Centre",
+     "kind": "open",
+     "validation": "Open source; its developers publish automated tests against standard test cases (arXiv 1809.01862).",
+     "url": "https://pypi.org/project/jupedsim/1.0.0/"
+    },
+    {
+     "name": "Vadere",
+     "by": "Munich University of Applied Sciences",
+     "kind": "open",
+     "validation": "Open source research framework (arXiv 1907.09520).",
+     "url": "https://arxiv.org/pdf/1907.09520"
+    },
+    {
+     "name": "Hand method: hydraulic flow model",
+     "by": "Society of Fire Protection Engineers Handbook (Nelson and Mowrer; Gwynne and Rosenbaum)",
+     "kind": "method",
+     "validation": "Equations fitted to measured crowd flows (Fruin, Pauls, Predtechenskii and Milinskii). Used by engineers worldwide for first estimates.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "ISO 20414:2020, a test protocol for evacuation models",
+   "validation_url": "https://www.iso.org/standard/78348.html",
+   "gap": "No free tool that knows the Canadian code, compares a design with the code's own benchmark and writes the report Division C asks for. The weakest input everywhere is how long people take to start moving.",
+   "value": 5,
+   "feasibility": 5,
+   "rank": 1,
+   "next": "Built: the escape and smoke calculator on this site.",
+   "build": "escape.html"
+  },
+  {
+   "id": "smoke",
+   "name": "Smoke and heat inside",
+   "objectives": [
+    "OS1.2",
+    "OP1.2",
+    "OS1.4",
+    "OP1.4"
+   ],
+   "functions": [
+    "F02",
+    "F03",
+    "F06"
+   ],
+   "status": "tools",
+   "status_label": "Free, well-validated tools exist",
+   "tools": [
+    {
+     "name": "Fire Dynamics Simulator",
+     "by": "United States National Institute of Standards and Technology",
+     "kind": "open",
+     "validation": "Public domain. A separate validation guide compares it with hundreds of full-scale fire experiments.",
+     "url": "https://www.nist.gov/publications/fire-dynamics-simulator-technical-reference-guide-sixth-edition"
+    },
+    {
+     "name": "Consolidated Fire and Smoke Transport model (CFAST)",
+     "by": "National Institute of Standards and Technology",
+     "kind": "open",
+     "validation": "Public domain. Validation in NIST Technical Note 1889, volume 3.",
+     "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1889v3.pdf"
+    },
+    {
+     "name": "Hand method: smoke filling equation",
+     "by": "NFPA 92, Standard for Smoke Control Systems",
+     "kind": "method",
+     "validation": "Empirical equation fitted to large-space fire tests; valid only within stated room shapes (NIST IR 5516).",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf"
+    }
+   ],
+   "validation_standard": "ISO 16730-1, verification and validation of fire calculation methods",
+   "validation_url": "",
+   "gap": "The software is free and strong. What is missing is a shared library of design fires and input rules, so two engineers modelling the same room get the same answer.",
+   "value": 4,
+   "feasibility": 4,
+   "rank": 2,
+   "next": "Built in part: the calculator includes the smoke filling equation for one room. Next: a public design-fire library.",
+   "build": "escape.html"
+  },
+  {
+   "id": "neighbours",
+   "name": "Fire spreading to the house next door",
+   "objectives": [
+    "OP3.1"
+   ],
+   "functions": [
+    "F03"
+   ],
+   "status": "gap",
+   "status_label": "Gap: no open tool",
+   "tools": [
+    {
+     "name": "Hand method: radiation from openings",
+     "by": "Society of Fire Protection Engineers Handbook, view-factor method",
+     "kind": "method",
+     "validation": "The code's own spatial separation tables were derived from this kind of radiation calculation and full-scale burns by the National Research Council.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "The code limits windows near a property line with fixed tables. A designer who wants more glass must do a radiation calculation by hand. No free tool does it against the code's own target, and small infill homes hit this limit often.",
+   "value": 4,
+   "feasibility": 5,
+   "rank": 3,
+   "next": "Next to build: an open window-to-property-line radiation calculator."
+  },
+  {
+   "id": "fire-resistance",
+   "name": "Walls and floors that hold back fire",
+   "objectives": [
+    "OS1.3",
+    "OP1.3",
+    "OS1.2"
+   ],
+   "functions": [
+    "F04",
+    "F03"
+   ],
+   "status": "partial",
+   "status_label": "Partly solved: the code has a calculation, no tool",
+   "tools": [
+    {
+     "name": "Appendix D of the code, component additive method",
+     "by": "National Building Code, Division B, Appendix D",
+     "kind": "method",
+     "validation": "Part of the code: ratings calculated this way are deemed to comply.",
+     "url": ""
+    },
+    {
+     "name": "SAFIR",
+     "by": "University of Liège",
+     "kind": "commercial",
+     "validation": "Research licence; widely benchmarked against furnace tests.",
+     "url": "https://www.software.uliege.be/cms/c_20410932/fr/safir"
+    },
+    {
+     "name": "OpenSees with its fire module",
+     "by": "University of California, Berkeley and others",
+     "kind": "open",
+     "validation": "Open source; validated in research papers, not packaged for permits.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "Furnace test: CAN/ULC-S101",
+   "validation_url": "",
+   "gap": "The code already lets you calculate a fire-resistance rating instead of testing, but nobody has made the calculation into a free tool. Every rated assembly not in a listing costs a test or a manual calculation.",
+   "value": 4,
+   "feasibility": 4,
+   "rank": 4,
+   "next": "Next to build: an Appendix D rating calculator."
+  },
+  {
+   "id": "access",
+   "name": "Access for people with disabilities",
+   "objectives": [
+    "OA1",
+    "OA2"
+   ],
+   "functions": [
+    "F73",
+    "F74"
+   ],
+   "status": "gap",
+   "status_label": "Gap: checking only",
+   "tools": [
+    {
+     "name": "Rule checkers in building model software",
+     "by": "several",
+     "kind": "commercial",
+     "validation": "Check clear widths, turning spaces and slopes.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "No accepted simulation of a wheelchair user or a person with low vision moving through a design. An open model would help, but it would need testing with the people it represents.",
+   "value": 4,
+   "feasibility": 2,
+   "rank": 5
+  },
+  {
+   "id": "moisture",
+   "name": "Moisture, rot and mould",
+   "objectives": [
+    "OH1.3",
+    "OS2.3",
+    "OP2.3"
+   ],
+   "functions": [
+    "F55",
+    "F60",
+    "F61",
+    "F62",
+    "F63",
+    "F80"
+   ],
+   "status": "tools",
+   "status_label": "Commercial tools exist",
+   "tools": [
+    {
+     "name": "WUFI",
+     "by": "Fraunhofer Institute for Building Physics",
+     "kind": "commercial",
+     "validation": "Validated against field tests; follows EN 15026, the European standard for moisture simulation.",
+     "url": "https://www.ibp.fraunhofer.de/en/expertise/hygrothermics/component-simulation.html"
+    },
+    {
+     "name": "THERM",
+     "by": "Lawrence Berkeley National Laboratory",
+     "kind": "free",
+     "validation": "Free heat-flow tool used to check condensation risk at details.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "EN 15026",
+   "validation_url": "",
+   "gap": "Big cost when it goes wrong (leaky condos), but the code has no moisture target to prove against, so a simulation cannot show \"as well as\". Value high, hard to do well.",
+   "value": 4,
+   "feasibility": 2,
+   "rank": 6
+  },
+  {
+   "id": "air",
+   "name": "Fresh air and indoor air quality",
+   "objectives": [
+    "OH1.1"
+   ],
+   "functions": [
+    "F40",
+    "F41",
+    "F50",
+    "F53"
+   ],
+   "status": "tools",
+   "status_label": "Free tools exist",
+   "tools": [
+    {
+     "name": "CONTAM",
+     "by": "National Institute of Standards and Technology",
+     "kind": "open",
+     "validation": "Public domain multizone airflow and contaminant model, validated against field measurements.",
+     "url": "https://pages.nist.gov/CONTAM-apps/software/index.htm"
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "Tools exist; they are rarely used for permits because ventilation follows a standard (CSA F326). Medium gap: no target for air quality the code states as a number.",
+   "value": 3,
+   "feasibility": 2,
+   "rank": 7
+  },
+  {
+   "id": "structure",
+   "name": "Structure and foundations",
+   "objectives": [
+    "OS2.1",
+    "OS2.2",
+    "OS2.3",
+    "OS2.4",
+    "OS2.5",
+    "OS2.6",
+    "OP2.1",
+    "OP2.2",
+    "OP2.3",
+    "OP2.4",
+    "OP2.5",
+    "OP2.6",
+    "OP4.1",
+    "OP4.2",
+    "OP4.3",
+    "OP4.4",
+    "OH4"
+   ],
+   "functions": [
+    "F20",
+    "F21",
+    "F22",
+    "F23"
+   ],
+   "status": "solved",
+   "status_label": "Solved: engineers already prove it with software",
+   "tools": [
+    {
+     "name": "Structural analysis software (S-FRAME, ETABS, SAP2000 and others)",
+     "by": "commercial",
+     "kind": "commercial",
+     "validation": "Checked by the engineer who signs; Part 4 of the code assumes a professional designs the structure.",
+     "url": ""
+    },
+    {
+     "name": "OpenSees",
+     "by": "open source",
+     "kind": "open",
+     "validation": "Research standard for earthquake engineering.",
+     "url": ""
+    },
+    {
+     "name": "Geotechnical software (PLAXIS, GeoStudio, Slide)",
+     "by": "commercial",
+     "kind": "commercial",
+     "validation": "Used under the engineer's seal.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "Already works the way you describe: a licensed engineer proves it with any software and signs. The gap is only for small houses, where span tables are used because hiring an engineer costs more than extra wood.",
+   "value": 2,
+   "feasibility": 3,
+   "rank": 8
+  },
+  {
+   "id": "alarm",
+   "name": "Warning people in time",
+   "objectives": [
+    "OS1.5",
+    "OS3.5"
+   ],
+   "functions": [
+    "F11",
+    "F13",
+    "F33"
+   ],
+   "status": "tools",
+   "status_label": "Proven tools exist",
+   "tools": [
+    {
+     "name": "Detector response in Fire Dynamics Simulator and CFAST",
+     "by": "National Institute of Standards and Technology",
+     "kind": "open",
+     "validation": "Validated detector activation times in the same guides.",
+     "url": ""
+    },
+    {
+     "name": "Room acoustics software (EASE, ODEON)",
+     "by": "commercial",
+     "kind": "commercial",
+     "validation": "Used to show alarms are heard in every room.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "Installation standards CAN/ULC-S524 and S537",
+   "validation_url": "",
+   "gap": "Small gap. Most designs follow the installation standards; proving an alarm layout by calculation is rare.",
+   "value": 2,
+   "feasibility": 3,
+   "rank": 9
+  },
+  {
+   "id": "falls",
+   "name": "Stairs, guards and falls",
+   "objectives": [
+    "OS3.1"
+   ],
+   "functions": [
+    "F30"
+   ],
+   "status": "gap",
+   "status_label": "Gap: can be checked, cannot be proven",
+   "tools": [
+    {
+     "name": "Rule checkers (Solibri, this site's checker)",
+     "by": "several",
+     "kind": "mixed",
+     "validation": "Check the geometry against the rules. They cannot show that a different stair is as safe.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "No validated model predicts falls from a stair's shape. A designer who wants a steeper or narrower stair has no way to prove it is as safe. Closing this needs injury research, not software.",
+   "value": 3,
+   "feasibility": 1,
+   "rank": 10
+  },
+  {
+   "id": "energy",
+   "name": "Energy use",
+   "objectives": [
+    "OE1.1"
+   ],
+   "functions": [
+    "F90",
+    "F91",
+    "F92",
+    "F93",
+    "F95",
+    "F96",
+    "F98",
+    "F99",
+    "F100"
+   ],
+   "status": "solved",
+   "status_label": "Solved: the code itself accepts software",
+   "tools": [
+    {
+     "name": "HOT2000",
+     "by": "Natural Resources Canada",
+     "kind": "free",
+     "validation": "Free federal program used for most house energy ratings in Canada.",
+     "url": "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/tools-industry-professionals"
+    },
+    {
+     "name": "EnergyPlus",
+     "by": "United States Department of Energy",
+     "kind": "open",
+     "validation": "Open source, tested with ASHRAE Standard 140.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "ANSI/ASHRAE 140, named in the code at Sentence 9.36.5.4.(8)",
+   "validation_url": "",
+   "gap": "None for the method. This is the model to copy: the code says any program is acceptable if it passes a published test (ASHRAE Standard 140), then compares the design with a reference house built to the prescriptive rules.",
+   "value": 1,
+   "feasibility": 5,
+   "rank": 11
+  },
+  {
+   "id": "sound",
+   "name": "Noise between homes",
+   "objectives": [
+    "OH3.1"
+   ],
+   "functions": [
+    "F56"
+   ],
+   "status": "solved",
+   "status_label": "Solved: free federal tool",
+   "tools": [
+    {
+     "name": "soundPATHS",
+     "by": "National Research Council of Canada",
+     "kind": "free",
+     "validation": "Implements the calculation method the code itself gives in Article 9.11.1.4. and its notes (based on ISO 15712).",
+     "url": "https://nrc.canada.ca/en/research-development/products-services/software-applications/soundpaths-web-application-predict-sound-transmission-between-rooms"
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "None. Another model to copy: a free government web tool that runs the code's own calculation.",
+   "value": 1,
+   "feasibility": 5,
+   "rank": 12
+  },
+  {
+   "id": "comfort",
+   "name": "Heat, cold and drafts",
+   "objectives": [
+    "OH1.2"
+   ],
+   "functions": [
+    "F51",
+    "F52",
+    "F54"
+   ],
+   "status": "solved",
+   "status_label": "Solved: standard heat loss calculations",
+   "tools": [
+    {
+     "name": "Heat loss and gain calculation (CSA F280) software",
+     "by": "several",
+     "kind": "commercial",
+     "validation": "Follows the standard the code references.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "Small.",
+   "value": 1,
+   "feasibility": 4,
+   "rank": 13
+  },
+  {
+   "id": "ignition",
+   "name": "Fires starting",
+   "objectives": [
+    "OS1.1",
+    "OP1.1"
+   ],
+   "functions": [
+    "F01"
+   ],
+   "status": "na",
+   "status_label": "Not a software question",
+   "tools": [
+    {
+     "name": "Product certification and clearance rules",
+     "by": "testing laboratories",
+     "kind": "test",
+     "validation": "Appliances, chimneys and wiring are tested and listed.",
+     "url": ""
+    }
+   ],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "Proven by testing products, not by software.",
+   "value": 1,
+   "feasibility": 1,
+   "rank": 14
+  },
+  {
+   "id": "other",
+   "name": "Sanitation, hot surfaces, shocks, break-ins, construction sites",
+   "objectives": [
+    "OH2.1",
+    "OH2.2",
+    "OH2.3",
+    "OH2.4",
+    "OH2.5",
+    "OH5",
+    "OS3.2",
+    "OS3.3",
+    "OS3.4",
+    "OS3.6",
+    "OS4.1",
+    "OS4.2",
+    "OS5.1",
+    "OS5.2",
+    "OS5.3",
+    "OS5.4",
+    "OS5.5",
+    "OS5.6",
+    "OS5.7",
+    "OS5.8",
+    "OS5.9"
+   ],
+   "functions": [
+    "F31",
+    "F32",
+    "F34",
+    "F35",
+    "F36",
+    "F42",
+    "F43",
+    "F44",
+    "F46",
+    "F70",
+    "F71",
+    "F72"
+   ],
+   "status": "na",
+   "status_label": "Not a software question",
+   "tools": [],
+   "validation_standard": "",
+   "validation_url": "",
+   "gap": "Handled by product standards, the plumbing code and site practice. Software would add little.",
+   "value": 1,
+   "feasibility": 1,
+   "rank": 15
+  }
+ ]
+}

@@ -603,6 +603,33 @@
       return T(464, y + 3, n, 'sm', 'start') + G('pop', r === 'ok' ? check(574, y, 6) : r === 'no' ? cross(574, y, 6) : C(574, y, 6, 'ws') + T(574, y + 2.8, '?', 'tw2'), { d: .4 + i * .3 }); }).join('') +
     T(320, 164, 'same design + same rules = same answer, whoever runs the check', 'sm tm')];
 
+  W.prove = ['Drawing: two routes to the same level of safety. On the left, the rulebook route: follow every prescriptive rule. On the right, the proof route: a building model is run through validated software, compared with the code\'s own benchmark design, and a licensed professional signs the result for the building official.',
+    T(110, 18, 'Rulebook route') + big(52, 30, 1.6, doc(0, 0, 'Rules', 40, 56)) + [0, 1, 2].map(i => G('pop', check(138, 44 + i * 24, 7), { d: i * .5, t: 6 }) + L(150, 44 + i * 24, 176, 44 + i * 24, 'ml')).join('') +
+    T(110, 150, 'follow each rule as written', 'sm tm') + L(214, 14, 214, 160, 'ml') +
+    T(430, 18, 'Proof route') +
+    bldg(238, 50, 50, 72, 4, 'f') + T(263, 140, 'model', 'sm tm') +
+    P('M300 86h28', 'm dash') + G('go', C(300, 86, 3.5, 'af'), { x: 28, t: 2 }) +
+    R(336, 42, 100, 86, 'as', 5) + T(386, 58, 'validated', 'sm') + T(386, 70, 'software', 'sm') + P('M348 118C366 112 378 92 392 90S414 80 426 74', 'a draw', 'pathLength="100"') + L(348, 104, 426, 104, 'b dash') + T(386, 140, 'tested method', 'sm tm') +
+    P('M444 86h28', 'm dash') + G('go', C(444, 86, 3.5, 'af'), { x: 28, t: 2, d: .7 }) +
+    R(480, 38, 64, 84, 'f', 3) + [0, 1, 2, 3].map(i => L(488, 52 + i * 10, 536, 52 + i * 10, 'ml')).join('') + P('M488 108c6-8 10 4 16-3s8 2 14-2', 's') + T(512, 140, 'signed report', 'sm tm') +
+    P('M552 80h22', 'm dash') + big(580, 62, 1.3, civic(0, 0)) + G('pulse', check(616, 58, 7), { d: 1.5 }) + T(598, 120, 'official', 'sm tm') + T(598, 132, 'decides', 'sm tm') +
+    T(430, 162, 'must perform at least as well as the rulebook design', 'sm ta')];
+
+  W.escape = ['Drawing: a section through a four-storey building. People leave each floor by the stair and reach the street, while smoke fills a room on level 2 from the ceiling down. On the right, two time bars compare the design with the code\'s benchmark design: detection, time before people start to move, and movement.',
+    // section: levels on the left, building with stair at right side of the building
+    [0, 1, 2, 3, 4].map(i => L(20, 30 + i * 32, 60, 30 + i * 32, 'ml') + T(20, 26 + i * 32, ['Roof', 'Level 4', 'Level 3', 'Level 2', 'Level 1'][i], 'sm tm', 'start')).join('') + L(14, 158, 250, 158, 's') +
+    R(64, 30, 150, 128, 'f', 0) + [1, 2, 3].map(i => L(64, 30 + i * 32, 214, 30 + i * 32, 'm')).join('') +
+    R(170, 30, 44, 128, 'ns', 0) + [0, 1, 2, 3].map(i => P(`M174 ${62 + i * 32}l18 -14h18`, 's')).join('') +
+    R(72, 98, 70, 28, 'f', 0) + G('move', R(72, 98, 70, 6, 'ws', 0), { y: 10, t: 4 }) + flame(107, 124) +
+    [0, 1, 2].map(i => G('go', C(146, 58 + i * 32, 3, 'af'), { x: 26, t: 2.4, d: i * .6 })).join('') +
+    [0, 1, 2].map(i => G('go', C(200, 52 + i * 32, 3, 'af'), { y: 100 - i * 32, t: 3.2, d: i * .8 })).join('') + P('M214 150h30', 'a') + P('M238 145l7 5l-7 5', 'a') + T(229, 168, 'street', 'sm tm') +
+    // timeline
+    T(440, 22, 'Time to get everyone out') +
+    [['Your design', [40, 70, 84], 46], ['Code benchmark', [40, 70, 98], 86]].map(([n, w, y]) => T(286, y + 12, n, 'sm', 'start') +
+      G('pop', R(370, y, w[0], 16, 'ws', 0) + R(370 + w[0], y, w[1], 16, 'as', 0) + R(370 + w[0] + w[1], y, w[2], 16, 'gs', 0), { t: 6, d: y > 50 ? .6 : 0 })).join('') +
+    T(390, 128, 'detect', 'sm tm') + T(445, 128, 'start to move', 'sm tm') + T(545, 128, 'walk and queue', 'sm tm') +
+    L(370, 40, 370, 112, 'ml') + L(596, 40, 596, 112, 'b dash') + T(600, 36, 'smoke reaches head height', 'sm tb', 'end') + T(440, 156, 'design must be as fast as the benchmark', 'sm ta')];
+
   W.about = ['Drawing: this site reads the building codes and logs their bugs in public. It is not affiliated with any government, code body or standards organization.',
     R(232, 30, 176, 104, 'as', 10) + big(256, 48, 1.25, doc(0, 0, 'Code', 46, 56, 'f')) + C(352, 78, 17, 's') + L(364, 91, 378, 106, 's') + bugi(352, 78, 1.1) +
     T(320, 150, 'An independent, open audit') + T(320, 163, 'every finding links to its source', 'sm tm') +
