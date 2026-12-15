@@ -60,7 +60,10 @@
     // IFC-sourced VIMs name categories by IFC class (IfcWindow); Revit's IFC export keeps the Revit category as a "Category" parameter.
     const rcat = i => { const c = cat(i); if (!/^Ifc/.test(c)) return c; const p = P(i, 'Category'); return p && p.raw ? String(p.shown || p.raw) : c; };
     const num = p => { if (!p) return undefined; const x = parseFloat(p.raw); return isFinite(x) ? x : undefined; };
-    const len = (e, nm) => { const p = P(e, nm); const x = num(p); return x === undefined ? undefined : /length|distance/i.test(p.type) || !p.type ? r1(x * FT) : x; };
+    // A VIM made from IFC (ifc2vim) keeps IFC property values as they were written, untyped and in the IFC file's
+    // length unit (Revit's IFC export writes mm), so an untyped length there is not in feet.
+    const fromIfc = catName.some(c => /^Ifc/.test(c || ''));
+    const len = (e, nm) => { const p = P(e, nm); const x = num(p); return x === undefined ? undefined : /length|distance/i.test(p.type) ? r1(x * FT) : !p.type ? (fromIfc ? r1(x) : r1(x * FT)) : x; };
     // OpenBEP names come first; the older fact-named parameters still work. A Revit Length or Area parameter is stored in
     // feet or square feet, so it is converted; a number parameter is taken as already in mm or m2.
     const OB = { headroom: 'OB_Headroom', window_opening_area: 'OB_ClearOpeningArea', window_opening_min_side: 'OB_ClearOpeningMinDimension', guard_gap: 'OB_InfillMaxOpening', interconnected: 'OB_Interconnected' };
@@ -240,11 +243,14 @@
       f.exterior = /exterior|ext[ée]rieur/i.test(tn); nt('exterior', 'ifc', f.exterior ? 'Revit type or function says exterior' : 'Assumed indoors: the type does not say exterior');
       f.within_home = !f.exterior && base.is_house; nt('within_home', 'derived', f.within_home ? 'An indoor stair in a house is inside the home' : 'Outdoors, or not a house');
       f.exit_stair = false; nt('exit_stair', 'assumed', 'Assumed not a required exit stair');
-      f.stair_class = base.serves_one_home ? 'private' : 'public'; nt('stair_class', 'derived', f.stair_class === 'private' ? 'Private: it serves one home' : 'Public');
+      f.stair_class = base.service_only ? 'service' : (base.is_house || base.serves_one_home) ? 'private' : 'public'; nt('stair_class', 'derived', f.stair_class === 'service' ? 'Service: it serves only service rooms' : f.stair_class === 'private' ? (base.is_house && !base.serves_one_home ? 'Private: inside a house with a secondary suite' : 'Private: it serves one home') : 'Public: it serves more than one home');
       f.tapered_treads = /spiral|winder|curv|tournant|h[ée]lico/i.test(tn); nt('tapered_treads', f.tapered_treads ? 'ifc' : 'assumed', f.tapered_treads ? 'The stair type names a spiral, curve or winder' : 'Assumed straight: the stair type names no spiral, curve or winder');
       // railings Revit hosts on the stair come right after it; otherwise match railings that name the stair
       const bn = baseName(i);
-      const mine = rails.filter(r => !r.used && ((r.hosted && r.i > i && r.i < next) || (bn.length > 3 && name(r.i).toLowerCase().includes(bn))));
+      // an IFC conversion drops the host link (every railing gets a level): there, a railing on the level of the only
+      // stair on that level is taken to be that stair's
+      const soleOnLevel = fromIfc && stairIdx.filter(j => !skipStair.has(j) && levelOf(j) === levelOf(i)).length === 1;
+      const mine = rails.filter(r => !r.used && ((r.hosted && r.i > i && r.i < next) || (bn.length > 3 && name(r.i).toLowerCase().includes(bn)) || (soleOnLevel && !r.hosted && levelOf(r.i) === levelOf(i))));
       mine.forEach(r => { r.used = true; });
       const hr = mine.filter(r => r.kind === 'handrail' && r.h != null).map(r => r.h).sort((a, b) => a - b);
       if (hr.length) set('handrail_height', hr[0] < 865 ? hr[0] : hr[hr.length - 1], 'derived', 'Revit: Railing Height of the handrail hosted on this stair (matched by its place in the model)');

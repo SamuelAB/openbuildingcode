@@ -12,7 +12,7 @@
 #   windows / doors: [{wall, at_mm | x_mm/y_mm, type, sill_mm, values, in_room}]  type matches "Family : Type"
 #   alarms:   [{name, room | x_mm/y_mm, level, height_mm, values}]   needs families.smoke_alarm (an .rfa)
 #   stairs:   [{name, base_level, top_level, start, direction 'x'|'-x'|'y'|'-y', width_mm, risers, tread_mm,
-#               type, values, railings: [{type, height_mm, kind}]}]
+#               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
 #   project:  {values}                                  on Project Information
 import os, uuid, tempfile, json, clr
@@ -32,8 +32,9 @@ class Quiet(IFailuresPreprocessor):
             if f.GetSeverity() == FailureSeverity.Warning: fa.DeleteWarning(f)
         return FailureProcessingResult.Continue
 
+OPEN = []   # transactions and stair edit scopes, so a failure can roll them back and close the document
 def tx(d, name):
-    t = Transaction(d, name); o = t.GetFailureHandlingOptions(); o.SetFailuresPreprocessor(Quiet()); t.SetFailureHandlingOptions(o); t.Start(); return t
+    t = Transaction(d, name); o = t.GetFailureHandlingOptions(); o.SetFailuresPreprocessor(Quiet()); t.SetFailureHandlingOptions(o); t.Start(); OPEN.append(t); return t
 
 report = {'notes': []}
 d = app.NewProjectDocument(SPEC['template'])
@@ -124,6 +125,10 @@ try:
     for r in SPEC['rooms']:
         rm = d.Create.NewRoom(LV(r.get('level')), UV(r['x_mm'] * MM, r['y_mm'] * MM))
         rm.Name = r['name']; fill(rm, r.get('values', {}), r['name']); rooms[r['name']] = rm
+        # Revit's default room top is 8 ft above the level, below a ceiling-mounted alarm; take the room up to the
+        # tallest wall on its level (or height_mm) so devices on the ceiling are inside the room
+        hs = [s['height_mm'] for s in segs if LV(s.get('level')).Id == LV(r.get('level')).Id]
+        rm.get_Parameter(BuiltInParameter.ROOM_UPPER_OFFSET).Set(r.get('height_mm', max(hs) if hs else 2700) * MM)
 
     def place_opening(op, cat, what):
         wa, s = walls[op['wall']]
@@ -163,13 +168,15 @@ try:
     def rail_type(want, height_mm, kind):
         rt, lab = pick(BuiltInCategory.OST_StairsRailing, want, RailingType) if want else pick(BuiltInCategory.OST_StairsRailing, '', RailingType)
         if height_mm is None and not kind: return rt
-        newname = '%s %s %dmm' % (kind or 'Railing', lab, height_mm or 0)
+        newname = '%s %s %dmm' % (kind or 'Railing', nm(rt), height_mm or 0)
         same = [x for x in FilteredElementCollector(d).OfClass(RailingType).ToElements() if nm(x) == newname]
         if same: return same[0]
         nt = rt.Duplicate(newname)
         if height_mm is not None:
             done = False
-            for pn in ('Railing Height', 'Top Rail Height', 'Height'):
+            try: nt.TopRailHeight = height_mm * MM; done = 'TopRailHeight'   # Revit 2020: 'Railing Height' is read-only, set from the top rail
+            except Exception: pass
+            for pn in ([] if done else ('Railing Height', 'Top Rail Height', 'Height')):
                 pr = nt.LookupParameter(pn)
                 if pr and not pr.IsReadOnly: pr.Set(height_mm * MM); done = pn; break
             if not done: report['notes'].append('railing type %s: no settable height parameter' % newname)
@@ -201,7 +208,7 @@ try:
     report['stairs'] = []
     for st in SPEC.get('stairs', []):
         b, tp = LV(st['base_level']), LV(st['top_level'])
-        sc = StairsEditScope(d, 'Stair ' + st.get('name', ''))
+        sc = StairsEditScope(d, 'Stair ' + st.get('name', '')); OPEN.append(sc)
         sid = sc.Start(b.Id, tp.Id)
         t = tx(d, 'Stair run')
         stairs = d.GetElement(sid)
@@ -222,17 +229,32 @@ try:
         if st.get('name'): stairs.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).Set(st['name'])
         fill(stairs, st.get('values', {}), 'stair ' + st.get('name', ''))
         rails = []
-        for rl in st.get('railings', []):
-            rt = rail_type(rl.get('type'), rl.get('height_mm'), rl.get('kind', 'Handrail'))
-            for ri in Railing.Create(d, sid, rt.Id, RailingPlacementPosition.Treads):
-                ra = d.GetElement(ri); fill(ra, rl.get('values', {}), 'stair railing'); rails.append(nm(rt))
+        RL = st.get('railings', [])
+        if RL:
+            # Revit gives a new stair its default railings; replace them. Railing.Create puts one railing on each
+            # side: with one spec entry both sides get it, with two the first side gets the first, the second the second.
+            for ri in list(stairs.GetAssociatedRailings()): d.Delete(ri)
+            types = [rail_type(rl.get('type'), rl.get('height_mm'), rl.get('kind', 'Handrail')) for rl in RL]
+            made_r = [d.GetElement(ri) for ri in Railing.Create(d, sid, types[0].Id, RailingPlacementPosition.Treads)]
+            for i, ra in enumerate(made_r):
+                k = min(i, len(RL) - 1)
+                if types[k].Id != ra.GetTypeId(): ra.ChangeTypeId(types[k].Id)
+                fill(ra, RL[k].get('values', {}), 'stair railing'); rails.append(nm(types[k]))
         t.Commit()
         report['stairs'].append({'name': st.get('name'), 'risers': stairs.ActualRisersNumber, 'rise_mm': round(stairs.ActualRiserHeight / MM, 1),
                                  'tread_mm': round(stairs.ActualTreadDepth / MM, 1), 'railings': rails})
 except Exception:
+    import sys
+    ei = sys.exc_info()
+    for o in reversed(OPEN):
+        try:
+            if isinstance(o, StairsEditScope):
+                if o.IsActive: o.Cancel()
+            elif o.GetStatus() == TransactionStatus.Started: o.RollBack()
+        except Exception: pass
     try: d.Close(False)
     except Exception: pass
-    raise
+    raise ei[0], ei[1], ei[2]
 
 out = SPEC['save_as']
 if not os.path.isdir(os.path.dirname(out)): os.makedirs(os.path.dirname(out))

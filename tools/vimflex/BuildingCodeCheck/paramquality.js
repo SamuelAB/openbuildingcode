@@ -44,7 +44,10 @@
     return prev[b.length];
   }
   // a raw VIM value (feet, square feet...) in the rule's unit, or undefined when the conversion is not known
-  function inUnit(x, type, unit) {
+  // fileMm: the VIM was made from IFC, whose values stay in the IFC file's unit (Revit writes mm), not in feet
+  function inUnit(x, type, unit, fileMm) {
+    if (type === 'LENGTH' && fileMm) return unit === 'mm' ? x : unit === 'm' ? x / 1000 : undefined;
+    if (type === 'AREA' && fileMm) return unit === 'm²' ? x : undefined;
     if (type === 'LENGTH') return unit === 'mm' ? x * FT : unit === 'm' ? x * FT / 1000 : undefined;
     if (type === 'AREA') return unit === 'm²' ? x * FT2 : undefined;
     if (type === 'VOLUME') return unit === 'm³' ? x * FT3 : undefined;
@@ -75,6 +78,7 @@
     const typed = dType.filter(v => v !== undefined && v !== null && v !== '' && v !== -1).map(String);
     const types = new Set(typed);
     const typesKnown = types.size > 1 && typed.length * 2 >= dName.filter(Boolean).length;
+    const fileMm = c('catName').some(v => /^Ifc/.test(v || ''));
     const distinct = a => new Set(a.filter(v => v !== undefined && v !== '').map(String)).size;
     const storageKnown = sharingKnown || distinct(dStorage) > 1;
     const instKnown = sharingKnown || distinct(dInst) > 1;
@@ -121,7 +125,7 @@
         add(e, 'not-allowed', `${n} must be one of: ${r.allowed.join(', ')}`, el, shown || raw);
       if (r.pattern) { let re; try { re = new RegExp(r.pattern); } catch (_) { re = null; } if (re && !re.test(shown) && !re.test(raw)) add(e, 'bad-pattern', `${n} must match ${r.pattern}`, el, shown || raw); }
       if (r.min != null || r.max != null) {
-        const x = parseFloat(raw), y = isFinite(x) ? inUnit(x, r.type, r.unit) : undefined;
+        const x = parseFloat(raw), y = isFinite(x) ? inUnit(x, r.type, r.unit, fileMm) : undefined;
         if (y !== undefined && ((r.min != null && y < r.min - 1e-9) || (r.max != null && y > r.max + 1e-9)))
           add(e, 'out-of-range', `${n} must be${r.min != null ? ' at least ' + r.min : ''}${r.min != null && r.max != null ? ' and' : ''}${r.max != null ? ' at most ' + r.max : ''}${r.unit ? ' ' + r.unit : ''}`, el, shown || raw);
       }
