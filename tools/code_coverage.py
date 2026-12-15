@@ -18,7 +18,7 @@ for i, l in enumerate(text):
         names[m.group(1)] = t
 names.update({'9.13': 'Dampproofing, Waterproofing and Soil Gas Control', '9.20': 'Masonry and Insulating Concrete Form Walls Not in Contact with the Ground'})  # titles that wrap in the PDF
 rules = json.load(open(sys.argv[2]))['rules']
-done = {r['source']['article'] for r in rules if r['source'].get('division', 'B') == 'B'}
+done = {a for r in rules if r['source'].get('division', 'B') == 'B' for a in [r['source']['article'], *r['source'].get('also', [])]}
 sections = []
 for k in order:
     if k[0] != 'B' or not k[1].startswith('9.'): continue

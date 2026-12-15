@@ -25,7 +25,7 @@ TPL = """<!DOCTYPE html>
       <a href="{up}diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-diff"/></svg>Compare codes</a>
       <a href="{up}changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-fix"/></svg>What needs to change</a>
       <a href="{up}lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-lobby"/></svg>Who lobbies</a>
-      <a href="{up}code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-code"/></svg>Clear Code</a>
+      <a href="{up}book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-code"/></svg>Clear Code</a>
       <a href="{up}prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-prove"/></svg>Prove it</a>
       <a href="{up}docs/AUDIT-FRAMEWORK.html"{cur_method}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-method"/></svg>Method</a>
       <a href="{up}docs/ROADMAP.html"{cur_roadmap}><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="{up}assets/icons.svg#i-roadmap"/></svg>Roadmap</a>

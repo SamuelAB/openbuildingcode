@@ -15,8 +15,9 @@ path = sys.argv[2]
 doc = json.load(open(path))
 counts = {}
 for r in doc['rules']:
-    div, a = r['source'].get('division', 'B'), r['source']['article']
-    if a not in counts:
+    div = r['source'].get('division', 'B')
+    for a in [r['source']['article'], *r['source'].get('also', [])]:  # also = further Articles the same rule covers
+        if a in counts: continue
         body = '\n'.join(l for l in arts[(div, a)].split('\n') if not FOOT.match(l))
         body = re.split(r'\n\d+\.\d+\.\d+\.\n', body)[0]  # drop a following subsection heading
         counts[a] = words(titles[(div, a)] + '\n' + body)
