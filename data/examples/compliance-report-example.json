@@ -1,6 +1,6 @@
 {
  "format": "open-compliance-report/1",
- "id": "sha256:5fb12e898ca89da1285fa5dd4b0dfc4b51d157b3c1b83f8ae36fe544695324fa",
+ "id": "sha256:208c457a3b3e8ff7bf5bbf41303e100c91b77aea3ef9637e6bf2b8e1a9581a47",
  "created": "2026-12-14T00:00:00Z",
  "engine": {
   "name": "openbuildingcode engine",
@@ -21,7 +21,7 @@
    "based_on": "National Building Code of Canada 2020, Part 9 (pilot)",
    "valid_here": "changed-here",
    "version": "Clear Code pilot 0.1",
-   "digest": "sha256:eaaa0afbe9d373689ab7142e54a141c7d5112601eccc7fd4796c30d4a1e7612b",
+   "digest": "sha256:398104f3214a73238cb183f932b623e4dd7b52b2fe3625ce2bc52ae4edd655f9",
    "url": "https://openbuildingcode.ca/data/code/nbc2020-part9.json"
   }
  ],
@@ -4914,6 +4914,1045 @@
    "status": "not-automated"
   },
   {
+   "rule": "heating-scope",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Which heating rules apply",
+   "plain": "These rules cover heating and air conditioning that serve one home, and radiant heating in a house with a secondary suite. Other systems follow Part 6. In a house with a secondary suite, one unit's ducts may not connect to the rest of the house. Energy use follows the energy rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.1.1.(1), 9.33.1.1.(2), 9.33.1.1.(3), 9.33.1.1.(4)"
+   },
+   "checks": [],
+   "not_automated": [
+    "One home here; others per Part 6; no shared ducts between units."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-required",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Homes lived in all winter need heat",
+   "plain": "Residential buildings used through the winter must have heating that meets these rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.2.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Heating system."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "indoor-temps",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "How warm the heating must keep you",
+   "plain": "On the coldest design day, the heating must hold 22°C in living spaces, 18°C in unfinished basements and in shared rooms and exits of a house with a secondary suite, and 15°C in heated crawl spaces. Use the local outdoor design temperatures from the national code's climate table.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.3.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "22 / 18 / 15°C at the outdoor design temperature."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "outdoor-temps",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Outdoor design temperatures",
+   "plain": "Use the climate data in the national code (Appendix C) for heating and cooling design.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.3.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Appendix C values."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-design",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Designing heating and cooling",
+   "plain": "Design heating, cooling, ducts and refrigeration to provincial rules or local by-laws, or else to good practice (ASHRAE, HRAI, the hydronic heating handbooks, SMACNA).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Provincial rules or good practice."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "hydronic",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Hot water heating",
+   "plain": "Install hot water (hydronic) heating to provincial rules, or the Canadian hydronic installation code (CSA B214).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "CSA B214."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-control-units",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Separate thermostats in a house with a suite",
+   "plain": "If one heating system serves a house with a secondary suite, each unit needs its own temperature control.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.3.(1)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "heating-access",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Reach the equipment",
+   "plain": "Keep heating and cooling equipment (not buried pipes or ducts) reachable for inspection, repair and cleaning.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.4.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Access for service."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-freeze",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Protect from freezing",
+   "plain": "Protect heating and cooling parts in unheated areas from freezing.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.5.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Freeze protection."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-expansion",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Room for expansion",
+   "plain": "Design heating and cooling so the fluid can expand and contract, and the pressure stays within every part's rating.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.6.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Expansion tank or equivalent."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-movement",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Building movement and earthquakes",
+   "plain": "Allow for the building's expected movement. In earthquake zones (spectral acceleration over 0.55), fasten fuel-fired and powered equipment so it can't tip or slide.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.7.(1), 9.33.4.7.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Secure equipment in seismic zones."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "no-asbestos",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "No asbestos",
+   "plain": "No asbestos in air distribution systems or equipment.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.8.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No asbestos."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-contaminants",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Keep garage fumes out",
+   "plain": "Systems in or through the garage must not carry garage air into the home; garage heating must not connect to the home's ducts.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.9.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No air path from the garage."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-size",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Sizing the furnace",
+   "plain": "Size heating equipment for one home by the Canadian heat-loss method (CSA F280), using the indoor and outdoor design temperatures above.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "CSA F280 calculation."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-install-codes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Installation codes for equipment",
+   "plain": "Install heating and cooling equipment, with its clearances and air supply, to provincial rules or the matching Canadian code: boilers (CSA B51), refrigeration (B52), oil (B139), gas and propane (B149.1), electrical (C22.1) or ground-source heat pumps (C448).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per the matching installation code."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "wood-stoves",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Wood stoves and solid-fuel appliances",
+   "plain": "Wood, pellet and coal stoves, cookstoves and heaters follow the Canadian solid-fuel installation code (CSA B365), including combustion air.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "CSA B365."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "fireplaces-pointer",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Fireplaces",
+   "plain": "Fireplaces follow the fireplace rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.4.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per Section 9.22."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "ducts-scope",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Which duct rules apply",
+   "plain": "These duct rules cover systems up to 120 kW of heat input. Bigger systems follow Part 6.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.1.(1), 9.33.6.1.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Up to 120 kW."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-materials",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Duct materials",
+   "plain": "Make ducts and plenums of steel, aluminum, copper, clay or similar non-combustible material. Class 1 tested combustible ducts are allowed if not in vertical runs over 2 storeys and not carrying air over 120°C. Flexible connectors: Class 1, 4 m max, horizontal only, never through fire separations. Ventilation-only and return ducts inside one home have no material limit. Sealants: flame spread 25, smoke 50. Ducts in wet places must stay strong wet and resist corrosion.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.2.(1), 9.33.6.2.(2), 9.33.6.2.(3), 9.33.6.2.(4), 9.33.6.2.(5), 9.33.6.2.(6), 9.33.6.2.(7)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Metal or Class 1 within limits."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-tape",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Duct tape",
+   "plain": "Tape on ducts must meet the flame test for fabrics (ULC S109).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "ULC-S109 tape."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-insulation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Duct wraps, linings and foam",
+   "plain": "Duct wraps and linings must be non-combustible where they get hotter than 120°C, otherwise flame spread 25 and smoke 50 (outer wraps inside wood assemblies may be 75). Foam insulation may wrap metal ducts only 3 m or more from the furnace, where air stays under 50°C, with taped joints and a thermal barrier over it. Stop combustible linings at heaters and fire separations, and keep them clear of dampers.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.4.(1), 9.33.6.4.(2), 9.33.6.4.(3), 9.33.6.4.(4), 9.33.6.4.(5), 9.33.6.4.(6), 9.33.6.4.(7), 9.33.6.4.(8), 9.33.6.4.(9)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Flame spread limits; foam only with the listed conditions."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-thickness",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Metal duct thickness",
+   "plain": "Galvanized steel or aluminum supply ducts need at least the table thickness, for example 0.254 mm steel for round ducts up to 125 mm in one home, 0.33 to 0.48 mm for bigger and rectangular ducts. Fittings follow the SMACNA duct standard.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.5.(1), 9.33.6.5.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Thickness from the table."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-construction",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Building ducts",
+   "plain": "Firestop the gap around supply ducts in walls and floors at each end with non-combustible material. Hang ducts on metal straps (wood brackets only where zero clearance is allowed). Lap round joints 25 mm; join rectangular ducts with S and drive cleats. No openings except those the system needs.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.6.(1), 9.33.6.6.(2), 9.33.6.6.(3), 9.33.6.6.(4), 9.33.6.6.(5)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Firestopped, supported, lapped 25 mm."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-installation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Installing ducts",
+   "plain": "Garage ducts stay separate from the home's. Don't nail trunk ducts to wood. Support branches against sagging. Seal every joint in unheated spaces. Plastic ducts under a slab stay 600 mm from the furnace plenum and risers; under-slab ducts must be watertight and rot-proof, drain at low points, and never connect to a sewer.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.7.(1), 9.33.6.7.(2), 9.33.6.7.(3), 9.33.6.7.(4), 9.33.6.7.(5), 9.33.6.7.(6), 9.33.6.7.(7)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Separate garage ducts; sealed in cold spaces; slab ducts watertight."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-clearances",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Duct clearance from wood",
+   "plain": "Keep the furnace plenum as far from wood as its installation code says. Supply ducts near the furnace keep the same clearance for a set distance (450 mm when the plenum clearance is 75 mm or less, 1.8 m when 75 to 150 mm, 1 m then 150 mm when over 150 mm), then 12 mm (25 mm for hot furnaces), and none (or 8 mm) past a bend that blocks the furnace's radiant heat. A floor register over a pipeless furnace needs a double-walled box.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.8.(1), 9.33.6.8.(2), 9.33.6.8.(3), 9.33.6.8.(4), 9.33.6.8.(5)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Clearances by distance from the plenum."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-dampers",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Balancing dampers",
+   "plain": "Each branch supply duct needs an adjustable damper with a position indicator, unless its diffuser has adjustable stops.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.9.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Damper with indicator on each branch."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "grilles",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Grilles small fingers can't pass",
+   "plain": "Registers and returns lower than 2 m in a home need grilles that a 15 mm ball can't pass through. Plastic grilles: flame spread 200 in bathrooms, 150 elsewhere.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.10.(1), 9.33.6.10.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "15 mm ball; flame spread 150/200."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "supply-outlets",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Where warm air comes out",
+   "plain": "Every finished room next to unheated space needs a warm-air outlet, placed to wash an outside wall or window (except bathrooms, kitchens and utility rooms; high or ceiling outlets are fine if the system also ventilates). One outlet per 40 m² of unfinished basement and 80 m² of heated crawl space. Outlets must cover the room's heat loss, at 3 kW each at most, with air no hotter than 70°C, adjustable diffusers, and none on the plenum itself.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.11.(1), 9.33.6.11.(2), 9.33.6.11.(3), 9.33.6.11.(4), 9.33.6.11.(5), 9.33.6.11.(6), 9.33.6.11.(7), 9.33.6.11.(8), 9.33.6.11.(9)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Outlet per room; 40/80 m² in basements and crawls; 3 kW, 70°C."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "return-inlets",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Where air goes back",
+   "plain": "No return grille in a closed room or crawl space that feeds the furnace its combustion air. At least one return on each floor level of a home (split levels within 900 mm may share). Let air get back from every room by door gaps, louvres or return grilles.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.12.(1), 9.33.6.12.(2), 9.33.6.12.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "A return per floor; door gaps."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "return-system",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Return air ducts",
+   "plain": "The return system must handle all the supply air. Return ducts within 600 mm of or exposed to the heat exchanger, and all returns of a wood furnace, must be metal. Line combustible returns with metal under floor registers, at the bottom of risers and under bottom-return furnaces. Block off unused joist or stud bays used as returns. A vertical return may draw from one floor only, and the fan must never pull combustion gases from the furnace or flue.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.13.(1), 9.33.6.13.(2), 9.33.6.13.(3), 9.33.6.13.(4), 9.33.6.13.(5), 9.33.6.13.(6), 9.33.6.13.(7)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Metal near the furnace; one floor per riser; no backdraft."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "filters",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Filters",
+   "plain": "Air filters must be ULC Class 2. Electronic filters must switch off when the access door opens or (in homes) when the furnace fan stops. Carbon odour filters need access for renewal and a dust filter in front.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.14.(1), 9.33.6.14.(2), 9.33.6.14.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Class 2 filters; electronic filters interlocked."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "radiators",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Radiators",
+   "plain": "Radiators and convectors recessed into or mounted on wood walls need a non-combustible backing. Their surface may not exceed 70°C unless guarded against touch.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.7.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Non-combustible backing; 70°C or guarded."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "radiator-temp",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Radiators that are too hot to touch",
+   "plain": "Steam or hot water radiators may not be hotter than 70°C on the surface unless people are kept from touching them.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.7.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "70°C max or guard."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-pipes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Heating pipes",
+   "plain": "Use pipe rated for the system's temperature and pressure, allow for expansion, and support it without overstressing the structure.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.1.(1), 9.33.8.1.(2), 9.33.8.1.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Rated pipe; expansion; supports."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pipe-insulation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Pipe insulation",
+   "plain": "Pipe insulation must suit the temperature and resist mould. Over 120°C: non-combustible or passing the hot-surface test. In service spaces, flame spread 25 (non-combustible buildings) or 75 (wood buildings); elsewhere, the room's ceiling limit; no limit inside walls, slabs or metal conduit. Pipes people can touch: insulate to keep the surface under 70°C.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.2.(1), 9.33.8.2.(2), 9.33.8.2.(3), 9.33.8.2.(4), 9.33.8.2.(5), 9.33.8.2.(6)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Flame spread limits; 70°C touch surface."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pipe-clearance",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Hot pipe clearance from wood",
+   "plain": "Bare steam or hot water pipes: no clearance up to 95°C, 15 mm up to 120°C, 25 mm above that. Pipes above 120°C through wood floors or walls need a metal sleeve 50 mm wider; hot pipes through storage spaces need 25 mm of non-combustible insulation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Clearance from the table; sleeves above 120°C."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pipe-sleeves",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Sleeves and storage areas",
+   "plain": "Steam or hot water pipes over 120°C through combustible floors, ceilings or walls need a non-combustible sleeve 50 mm larger. Bare hot pipes through storage spaces get 25 mm of non-combustible insulation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.4.(1), 9.33.8.4.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Sleeve; 25 mm insulation in storage."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "cooling-coil",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Air conditioner coil with a furnace",
+   "plain": "An air conditioning coil sharing ducts with a gas or oil furnace goes beside it, before it (if the furnace allows), or after it (if the coil can take the heat).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.9.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Parallel, upstream or rated downstream."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "venting-appliances",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Venting fuel appliances",
+   "plain": "Vent oil, gas and wood appliances as their installation code requires. Factory-built chimneys for wood appliances meet the ULC 650°C chimney standard; masonry chimneys follow the chimney rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.10.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per installation code; ULC-S629 or Section 9.21."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "factory-chimneys",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Factory-built chimneys",
+   "plain": "Factory-built chimneys for wood and other solid fuels must meet the ULC 650°C chimney standard (CAN/ULC-S629).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.10.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "ULC-S629."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "masonry-chimneys-pointer",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Masonry chimneys",
+   "plain": "Masonry and concrete chimneys follow the chimney rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.10.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per Section 9.21."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "electrical-code",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Wiring follows the electrical code",
+   "plain": "Electrical service size, circuits and outlets follow provincial or local electrical law, or else the Canadian Electrical Code (CSA C22.1, a paid standard).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per the electrical code."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "electrical-required",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Buildings get electrical service",
+   "plain": "Where power is available, every building must have the electrical facilities in these rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Provide electrical facilities."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "panels-public",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Electrical panels in public areas",
+   "plain": "Keep main switches, meters and panels out of public areas, unless protected from tampering.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Out of public areas or locked."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pot-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Pot lights in insulated ceilings",
+   "plain": "Recessed lights in insulated ceilings must be rated for contact with insulation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.4.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Insulation-contact rated fixtures."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "cable-flame",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Cables that don't spread fire",
+   "plain": "In wood buildings, wires and fibre cables must pass the FT1 vertical flame test, or run in closed metal conduit, masonry, concrete or rated plastic conduit. Data and voice cables in a ceiling plenum must meet the Part 3 plenum cable rule (fire alarm, security and TV cables are exempt).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.5.(1), 9.34.1.5.(2), 9.34.1.5.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "FT1 cables or enclosed; plenum-rated in plenums."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "entrance-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "A light at every entrance",
+   "plain": "Each entrance of a residential building needs an outdoor light with a switch inside.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Switched outdoor light."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "room-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "A switched light in every room",
+   "plain": "In a home, kitchens, bedrooms, living and dining rooms, bathrooms, laundry and utility rooms, entrances and hallways each need a ceiling or wall light controlled by a wall switch. Bedrooms and living rooms may use a switched outlet for a lamp instead.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.2.(1), 9.34.2.2.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Switched light per room."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "stair-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Stair lights switched at both ends",
+   "plain": "Every stair must be lit. In homes, stairs with 4 or more risers need 3-way switches at the top and bottom. An unfinished basement stair of one home with no outside door or garage may have one switch at the top.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.3.(1), 9.34.2.3.(2), 9.34.2.3.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Lit; 3-way switches for 4+ risers."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "basement-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Basement lights",
+   "plain": "Unfinished basements need one light per 30 m² (or part), and the one nearest the stairs switched at the top of the stairs.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.4.(1), 9.34.2.4.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "1 per 30 m²; switch at stair top."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "storage-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Storage room lights",
+   "plain": "Storage rooms need a light.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.5.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "A light."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Garage and carport lights",
+   "plain": "Garages and carports need a light, switched by the door (or a pull-chain light reachable by an adult if wall-mounted or not above a parking spot). A carport lit by the home's entrance light needs no more.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.6.(1), 9.34.2.6.(2), 9.34.2.6.(3), 9.34.2.6.(4)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Light switched near the door."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "public-area-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Light levels in shared areas",
+   "plain": "Light every part of public and service areas from wall switches or a panel: storage rooms, garages and service halls 50 lux; laundries and service rooms 200 lux; public washrooms and recreation rooms 100 lux.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.7.(1), 9.34.2.7.(2), 9.34.2.7.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Lux from the table."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "emergency-lighting-pointer",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Emergency lighting",
+   "plain": "Emergency lighting follows the exit lighting rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.3.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per Subsection 9.9.12."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-scope",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Which garages these rules cover",
+   "plain": "These rules cover garages and carports serving one home. Otherwise they are built like any other Part 9 building, with the exceptions below.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.1.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "One-home garages and carports."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-construction",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Garages are built like other buildings",
+   "plain": "Build garages and carports to the normal Part 9 rules, except where these garage rules say otherwise.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.1.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Part 9 plus these exceptions."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "carport-or-garage",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "When a carport becomes a garage",
+   "plain": "A roofed parking space with more than 60% of its perimeter closed in by walls, doors or windows counts as a garage.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.2.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Over 60% enclosed = garage."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-floor",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Garage floor and fumes",
+   "plain": "If the house floor is less than 50 mm above an attached garage floor, slope the garage floor to the outside, or (garages for up to 3 cars) add an airtight curb at least 50 mm high where it meets the house.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.2.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Slope out, or 50 mm curb."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-foundation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Garage foundations",
+   "plain": "Garages and carports need normal foundations, including under the door. Detached wood garages under 55 m² and 1 storey may sit on wood sills or a 100 mm concrete slab.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.1.(1), 9.35.3.1.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Foundation, or sill or slab for small detached garages."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-soil-movement",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Attached garages on clay",
+   "plain": "On shifting clay soils, attached garage foundations go about as deep as the house's. Put a joint between the house slab and the garage slab. Unheated attached garage foundations go below frost.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.2.(1), 9.35.3.2.(2), 9.35.3.2.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Same depth on clay; slab joint; below frost."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-drainage",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Small garages need no foundation drains",
+   "plain": "Detached wood garages under 55 m² and 1 storey need no foundation drainage if the ground is near floor level and slopes away.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No drains needed in that case."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "carport-piers",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Carport column piers",
+   "plain": "Piers under carport columns rise at least 150 mm above the ground and are at least 190 × 190 mm, 25 mm wider than the column base.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.4.(1), 9.35.3.4.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "150 mm high, 190 × 190 mm."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-finish",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "No inside finish needed",
+   "plain": "Garage and carport walls need no interior finish (the drywall between garage and house is a separate rule).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.4.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "None required."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-columns",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Garage columns",
+   "plain": "Garage and carport columns follow the column rules, but 89 × 89 mm wood posts are allowed.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.4.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "89 × 89 mm minimum wood."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-anchorage",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Hold the garage down",
+   "plain": "Anchor garage walls and carport columns to the foundation against wind uplift; a garage sitting on the ground needs ground anchors.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.4.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Anchored against uplift."
+   ],
+   "status": "not-automated"
+  },
+  {
    "rule": "part9-scope",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
@@ -9557,14 +10596,1053 @@
     "450 mm up, 1 800 mm apart, screened and dampered."
    ],
    "status": "not-automated"
+  },
+  {
+   "rule": "heating-scope",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Which heating rules apply",
+   "plain": "These rules cover heating and air conditioning that serve one home, and radiant heating in a house with a secondary suite. Other systems follow Part 6. In a house with a secondary suite, one unit's ducts may not connect to the rest of the house. Energy use follows the energy rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.1.1.(1), 9.33.1.1.(2), 9.33.1.1.(3), 9.33.1.1.(4)"
+   },
+   "checks": [],
+   "not_automated": [
+    "One home here; others per Part 6; no shared ducts between units."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-required",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Homes lived in all winter need heat",
+   "plain": "Residential buildings used through the winter must have heating that meets these rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.2.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Heating system."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "indoor-temps",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "How warm the heating must keep you",
+   "plain": "On the coldest design day, the heating must hold 22°C in living spaces, 18°C in unfinished basements and in shared rooms and exits of a house with a secondary suite, and 15°C in heated crawl spaces. Use the local outdoor design temperatures from the national code's climate table.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.3.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "22 / 18 / 15°C at the outdoor design temperature."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "outdoor-temps",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Outdoor design temperatures",
+   "plain": "Use the climate data in the national code (Appendix C) for heating and cooling design.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.3.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Appendix C values."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-design",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Designing heating and cooling",
+   "plain": "Design heating, cooling, ducts and refrigeration to provincial rules or local by-laws, or else to good practice (ASHRAE, HRAI, the hydronic heating handbooks, SMACNA).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Provincial rules or good practice."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "hydronic",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Hot water heating",
+   "plain": "Install hot water (hydronic) heating to provincial rules, or the Canadian hydronic installation code (CSA B214).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "CSA B214."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-control-units",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Separate thermostats in a house with a suite",
+   "plain": "If one heating system serves a house with a secondary suite, each unit needs its own temperature control.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.3.(1)"
+   },
+   "status": "missing-info",
+   "missing": [
+    "secondary_suite"
+   ]
+  },
+  {
+   "rule": "heating-access",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Reach the equipment",
+   "plain": "Keep heating and cooling equipment (not buried pipes or ducts) reachable for inspection, repair and cleaning.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.4.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Access for service."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-freeze",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Protect from freezing",
+   "plain": "Protect heating and cooling parts in unheated areas from freezing.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.5.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Freeze protection."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-expansion",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Room for expansion",
+   "plain": "Design heating and cooling so the fluid can expand and contract, and the pressure stays within every part's rating.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.6.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Expansion tank or equivalent."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-movement",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Building movement and earthquakes",
+   "plain": "Allow for the building's expected movement. In earthquake zones (spectral acceleration over 0.55), fasten fuel-fired and powered equipment so it can't tip or slide.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.7.(1), 9.33.4.7.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Secure equipment in seismic zones."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "no-asbestos",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "No asbestos",
+   "plain": "No asbestos in air distribution systems or equipment.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.8.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No asbestos."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-contaminants",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Keep garage fumes out",
+   "plain": "Systems in or through the garage must not carry garage air into the home; garage heating must not connect to the home's ducts.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.4.9.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No air path from the garage."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-size",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Sizing the furnace",
+   "plain": "Size heating equipment for one home by the Canadian heat-loss method (CSA F280), using the indoor and outdoor design temperatures above.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "CSA F280 calculation."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-install-codes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Installation codes for equipment",
+   "plain": "Install heating and cooling equipment, with its clearances and air supply, to provincial rules or the matching Canadian code: boilers (CSA B51), refrigeration (B52), oil (B139), gas and propane (B149.1), electrical (C22.1) or ground-source heat pumps (C448).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per the matching installation code."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "wood-stoves",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Wood stoves and solid-fuel appliances",
+   "plain": "Wood, pellet and coal stoves, cookstoves and heaters follow the Canadian solid-fuel installation code (CSA B365), including combustion air.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "CSA B365."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "fireplaces-pointer",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Fireplaces",
+   "plain": "Fireplaces follow the fireplace rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.5.4.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per Section 9.22."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "ducts-scope",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Which duct rules apply",
+   "plain": "These duct rules cover systems up to 120 kW of heat input. Bigger systems follow Part 6.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.1.(1), 9.33.6.1.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Up to 120 kW."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-materials",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Duct materials",
+   "plain": "Make ducts and plenums of steel, aluminum, copper, clay or similar non-combustible material. Class 1 tested combustible ducts are allowed if not in vertical runs over 2 storeys and not carrying air over 120°C. Flexible connectors: Class 1, 4 m max, horizontal only, never through fire separations. Ventilation-only and return ducts inside one home have no material limit. Sealants: flame spread 25, smoke 50. Ducts in wet places must stay strong wet and resist corrosion.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.2.(1), 9.33.6.2.(2), 9.33.6.2.(3), 9.33.6.2.(4), 9.33.6.2.(5), 9.33.6.2.(6), 9.33.6.2.(7)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Metal or Class 1 within limits."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-tape",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Duct tape",
+   "plain": "Tape on ducts must meet the flame test for fabrics (ULC S109).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "ULC-S109 tape."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-insulation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Duct wraps, linings and foam",
+   "plain": "Duct wraps and linings must be non-combustible where they get hotter than 120°C, otherwise flame spread 25 and smoke 50 (outer wraps inside wood assemblies may be 75). Foam insulation may wrap metal ducts only 3 m or more from the furnace, where air stays under 50°C, with taped joints and a thermal barrier over it. Stop combustible linings at heaters and fire separations, and keep them clear of dampers.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.4.(1), 9.33.6.4.(2), 9.33.6.4.(3), 9.33.6.4.(4), 9.33.6.4.(5), 9.33.6.4.(6), 9.33.6.4.(7), 9.33.6.4.(8), 9.33.6.4.(9)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Flame spread limits; foam only with the listed conditions."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-thickness",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Metal duct thickness",
+   "plain": "Galvanized steel or aluminum supply ducts need at least the table thickness, for example 0.254 mm steel for round ducts up to 125 mm in one home, 0.33 to 0.48 mm for bigger and rectangular ducts. Fittings follow the SMACNA duct standard.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.5.(1), 9.33.6.5.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Thickness from the table."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-construction",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Building ducts",
+   "plain": "Firestop the gap around supply ducts in walls and floors at each end with non-combustible material. Hang ducts on metal straps (wood brackets only where zero clearance is allowed). Lap round joints 25 mm; join rectangular ducts with S and drive cleats. No openings except those the system needs.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.6.(1), 9.33.6.6.(2), 9.33.6.6.(3), 9.33.6.6.(4), 9.33.6.6.(5)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Firestopped, supported, lapped 25 mm."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-installation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Installing ducts",
+   "plain": "Garage ducts stay separate from the home's. Don't nail trunk ducts to wood. Support branches against sagging. Seal every joint in unheated spaces. Plastic ducts under a slab stay 600 mm from the furnace plenum and risers; under-slab ducts must be watertight and rot-proof, drain at low points, and never connect to a sewer.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.7.(1), 9.33.6.7.(2), 9.33.6.7.(3), 9.33.6.7.(4), 9.33.6.7.(5), 9.33.6.7.(6), 9.33.6.7.(7)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Separate garage ducts; sealed in cold spaces; slab ducts watertight."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-clearances",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Duct clearance from wood",
+   "plain": "Keep the furnace plenum as far from wood as its installation code says. Supply ducts near the furnace keep the same clearance for a set distance (450 mm when the plenum clearance is 75 mm or less, 1.8 m when 75 to 150 mm, 1 m then 150 mm when over 150 mm), then 12 mm (25 mm for hot furnaces), and none (or 8 mm) past a bend that blocks the furnace's radiant heat. A floor register over a pipeless furnace needs a double-walled box.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.8.(1), 9.33.6.8.(2), 9.33.6.8.(3), 9.33.6.8.(4), 9.33.6.8.(5)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Clearances by distance from the plenum."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "duct-dampers",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Balancing dampers",
+   "plain": "Each branch supply duct needs an adjustable damper with a position indicator, unless its diffuser has adjustable stops.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.9.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Damper with indicator on each branch."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "grilles",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Grilles small fingers can't pass",
+   "plain": "Registers and returns lower than 2 m in a home need grilles that a 15 mm ball can't pass through. Plastic grilles: flame spread 200 in bathrooms, 150 elsewhere.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.10.(1), 9.33.6.10.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "15 mm ball; flame spread 150/200."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "supply-outlets",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Where warm air comes out",
+   "plain": "Every finished room next to unheated space needs a warm-air outlet, placed to wash an outside wall or window (except bathrooms, kitchens and utility rooms; high or ceiling outlets are fine if the system also ventilates). One outlet per 40 m² of unfinished basement and 80 m² of heated crawl space. Outlets must cover the room's heat loss, at 3 kW each at most, with air no hotter than 70°C, adjustable diffusers, and none on the plenum itself.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.11.(1), 9.33.6.11.(2), 9.33.6.11.(3), 9.33.6.11.(4), 9.33.6.11.(5), 9.33.6.11.(6), 9.33.6.11.(7), 9.33.6.11.(8), 9.33.6.11.(9)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Outlet per room; 40/80 m² in basements and crawls; 3 kW, 70°C."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "return-inlets",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Where air goes back",
+   "plain": "No return grille in a closed room or crawl space that feeds the furnace its combustion air. At least one return on each floor level of a home (split levels within 900 mm may share). Let air get back from every room by door gaps, louvres or return grilles.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.12.(1), 9.33.6.12.(2), 9.33.6.12.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "A return per floor; door gaps."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "return-system",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Return air ducts",
+   "plain": "The return system must handle all the supply air. Return ducts within 600 mm of or exposed to the heat exchanger, and all returns of a wood furnace, must be metal. Line combustible returns with metal under floor registers, at the bottom of risers and under bottom-return furnaces. Block off unused joist or stud bays used as returns. A vertical return may draw from one floor only, and the fan must never pull combustion gases from the furnace or flue.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.13.(1), 9.33.6.13.(2), 9.33.6.13.(3), 9.33.6.13.(4), 9.33.6.13.(5), 9.33.6.13.(6), 9.33.6.13.(7)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Metal near the furnace; one floor per riser; no backdraft."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "filters",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Filters",
+   "plain": "Air filters must be ULC Class 2. Electronic filters must switch off when the access door opens or (in homes) when the furnace fan stops. Carbon odour filters need access for renewal and a dust filter in front.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.6.14.(1), 9.33.6.14.(2), 9.33.6.14.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Class 2 filters; electronic filters interlocked."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "radiators",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Radiators",
+   "plain": "Radiators and convectors recessed into or mounted on wood walls need a non-combustible backing. Their surface may not exceed 70°C unless guarded against touch.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.7.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Non-combustible backing; 70°C or guarded."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "radiator-temp",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Radiators that are too hot to touch",
+   "plain": "Steam or hot water radiators may not be hotter than 70°C on the surface unless people are kept from touching them.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.7.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "70°C max or guard."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "heating-pipes",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Heating pipes",
+   "plain": "Use pipe rated for the system's temperature and pressure, allow for expansion, and support it without overstressing the structure.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.1.(1), 9.33.8.1.(2), 9.33.8.1.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Rated pipe; expansion; supports."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pipe-insulation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Pipe insulation",
+   "plain": "Pipe insulation must suit the temperature and resist mould. Over 120°C: non-combustible or passing the hot-surface test. In service spaces, flame spread 25 (non-combustible buildings) or 75 (wood buildings); elsewhere, the room's ceiling limit; no limit inside walls, slabs or metal conduit. Pipes people can touch: insulate to keep the surface under 70°C.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.2.(1), 9.33.8.2.(2), 9.33.8.2.(3), 9.33.8.2.(4), 9.33.8.2.(5), 9.33.8.2.(6)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Flame spread limits; 70°C touch surface."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pipe-clearance",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Hot pipe clearance from wood",
+   "plain": "Bare steam or hot water pipes: no clearance up to 95°C, 15 mm up to 120°C, 25 mm above that. Pipes above 120°C through wood floors or walls need a metal sleeve 50 mm wider; hot pipes through storage spaces need 25 mm of non-combustible insulation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Clearance from the table; sleeves above 120°C."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pipe-sleeves",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Sleeves and storage areas",
+   "plain": "Steam or hot water pipes over 120°C through combustible floors, ceilings or walls need a non-combustible sleeve 50 mm larger. Bare hot pipes through storage spaces get 25 mm of non-combustible insulation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.8.4.(1), 9.33.8.4.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Sleeve; 25 mm insulation in storage."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "cooling-coil",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Air conditioner coil with a furnace",
+   "plain": "An air conditioning coil sharing ducts with a gas or oil furnace goes beside it, before it (if the furnace allows), or after it (if the coil can take the heat).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.9.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Parallel, upstream or rated downstream."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "venting-appliances",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Venting fuel appliances",
+   "plain": "Vent oil, gas and wood appliances as their installation code requires. Factory-built chimneys for wood appliances meet the ULC 650°C chimney standard; masonry chimneys follow the chimney rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.10.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per installation code; ULC-S629 or Section 9.21."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "factory-chimneys",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Factory-built chimneys",
+   "plain": "Factory-built chimneys for wood and other solid fuels must meet the ULC 650°C chimney standard (CAN/ULC-S629).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.10.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "ULC-S629."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "masonry-chimneys-pointer",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Masonry chimneys",
+   "plain": "Masonry and concrete chimneys follow the chimney rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.33.10.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per Section 9.21."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "electrical-code",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Wiring follows the electrical code",
+   "plain": "Electrical service size, circuits and outlets follow provincial or local electrical law, or else the Canadian Electrical Code (CSA C22.1, a paid standard).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per the electrical code."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "electrical-required",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Buildings get electrical service",
+   "plain": "Where power is available, every building must have the electrical facilities in these rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Provide electrical facilities."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "panels-public",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Electrical panels in public areas",
+   "plain": "Keep main switches, meters and panels out of public areas, unless protected from tampering.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Out of public areas or locked."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "pot-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Pot lights in insulated ceilings",
+   "plain": "Recessed lights in insulated ceilings must be rated for contact with insulation.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.4.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Insulation-contact rated fixtures."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "cable-flame",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Cables that don't spread fire",
+   "plain": "In wood buildings, wires and fibre cables must pass the FT1 vertical flame test, or run in closed metal conduit, masonry, concrete or rated plastic conduit. Data and voice cables in a ceiling plenum must meet the Part 3 plenum cable rule (fire alarm, security and TV cables are exempt).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.1.5.(1), 9.34.1.5.(2), 9.34.1.5.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "FT1 cables or enclosed; plenum-rated in plenums."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "entrance-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "A light at every entrance",
+   "plain": "Each entrance of a residential building needs an outdoor light with a switch inside.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Switched outdoor light."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "room-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "A switched light in every room",
+   "plain": "In a home, kitchens, bedrooms, living and dining rooms, bathrooms, laundry and utility rooms, entrances and hallways each need a ceiling or wall light controlled by a wall switch. Bedrooms and living rooms may use a switched outlet for a lamp instead.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.2.(1), 9.34.2.2.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Switched light per room."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "stair-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Stair lights switched at both ends",
+   "plain": "Every stair must be lit. In homes, stairs with 4 or more risers need 3-way switches at the top and bottom. An unfinished basement stair of one home with no outside door or garage may have one switch at the top.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.3.(1), 9.34.2.3.(2), 9.34.2.3.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Lit; 3-way switches for 4+ risers."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "basement-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Basement lights",
+   "plain": "Unfinished basements need one light per 30 m² (or part), and the one nearest the stairs switched at the top of the stairs.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.4.(1), 9.34.2.4.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "1 per 30 m²; switch at stair top."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "storage-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Storage room lights",
+   "plain": "Storage rooms need a light.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.5.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "A light."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Garage and carport lights",
+   "plain": "Garages and carports need a light, switched by the door (or a pull-chain light reachable by an adult if wall-mounted or not above a parking spot). A carport lit by the home's entrance light needs no more.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.6.(1), 9.34.2.6.(2), 9.34.2.6.(3), 9.34.2.6.(4)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Light switched near the door."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "public-area-lights",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Light levels in shared areas",
+   "plain": "Light every part of public and service areas from wall switches or a panel: storage rooms, garages and service halls 50 lux; laundries and service rooms 200 lux; public washrooms and recreation rooms 100 lux.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.2.7.(1), 9.34.2.7.(2), 9.34.2.7.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Lux from the table."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "emergency-lighting-pointer",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Emergency lighting",
+   "plain": "Emergency lighting follows the exit lighting rules.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.34.3.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Per Subsection 9.9.12."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-scope",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Which garages these rules cover",
+   "plain": "These rules cover garages and carports serving one home. Otherwise they are built like any other Part 9 building, with the exceptions below.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.1.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "One-home garages and carports."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-construction",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Garages are built like other buildings",
+   "plain": "Build garages and carports to the normal Part 9 rules, except where these garage rules say otherwise.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.1.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Part 9 plus these exceptions."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "carport-or-garage",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "When a carport becomes a garage",
+   "plain": "A roofed parking space with more than 60% of its perimeter closed in by walls, doors or windows counts as a garage.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.2.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Over 60% enclosed = garage."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-floor",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Garage floor and fumes",
+   "plain": "If the house floor is less than 50 mm above an attached garage floor, slope the garage floor to the outside, or (garages for up to 3 cars) add an airtight curb at least 50 mm high where it meets the house.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.2.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Slope out, or 50 mm curb."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-foundation",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Garage foundations",
+   "plain": "Garages and carports need normal foundations, including under the door. Detached wood garages under 55 m² and 1 storey may sit on wood sills or a 100 mm concrete slab.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.1.(1), 9.35.3.1.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Foundation, or sill or slab for small detached garages."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-soil-movement",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Attached garages on clay",
+   "plain": "On shifting clay soils, attached garage foundations go about as deep as the house's. Put a joint between the house slab and the garage slab. Unheated attached garage foundations go below frost.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.2.(1), 9.35.3.2.(2), 9.35.3.2.(3)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Same depth on clay; slab joint; below frost."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-drainage",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Small garages need no foundation drains",
+   "plain": "Detached wood garages under 55 m² and 1 storey need no foundation drainage if the ground is near floor level and slopes away.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "No drains needed in that case."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "carport-piers",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Carport column piers",
+   "plain": "Piers under carport columns rise at least 150 mm above the ground and are at least 190 × 190 mm, 25 mm wider than the column base.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.3.4.(1), 9.35.3.4.(2)"
+   },
+   "checks": [],
+   "not_automated": [
+    "150 mm high, 190 × 190 mm."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-finish",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "No inside finish needed",
+   "plain": "Garage and carport walls need no interior finish (the drywall between garage and house is a separate rule).",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.4.1.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "None required."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-columns",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Garage columns",
+   "plain": "Garage and carport columns follow the column rules, but 89 × 89 mm wood posts are allowed.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.4.2.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "89 × 89 mm minimum wood."
+   ],
+   "status": "not-automated"
+  },
+  {
+   "rule": "garage-anchorage",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Hold the garage down",
+   "plain": "Anchor garage walls and carport columns to the foundation against wind uplift; a garage sitting on the ground needs ground anchors.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.35.4.3.(1)"
+   },
+   "checks": [],
+   "not_automated": [
+    "Anchored against uplift."
+   ],
+   "status": "not-automated"
   }
  ],
  "summary": {
   "pass": 10,
   "fail": 1,
   "not-applicable": 182,
-  "missing-info": 7,
-  "not-automated": 424
+  "missing-info": 9,
+  "not-automated": 552
  },
  "decision": {
   "outcome": "reject",
