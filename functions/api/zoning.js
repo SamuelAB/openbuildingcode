@@ -96,7 +96,7 @@ function readLayer(layer, a) {
   if (z.code) out.code = pick(a, z.code);
   if (z.label) out.label = pick(a, z.label);
   if (z.name) out.name = pick(a, z.name);
-  if (z.rules_url) out.rules_url = pick(a, z.rules_url);
+  if (z.rules_url) { out.rules_url = pick(a, z.rules_url); if (out.rules_url && z.rules_url_prefix && !/^https?:/.test(out.rules_url)) out.rules_url = z.rules_url_prefix + out.rules_url; }
   for (const v of layer.values || []) {
     let x = pick(a, v.field);
     if (x === null) continue;
