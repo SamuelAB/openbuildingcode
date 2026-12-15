@@ -47,6 +47,7 @@
       }).join('') + '</div></section>';
     }).join('');
 
+    const firstSentence = t => { const m = String(t).match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : t; };
     // one card per group of goals
     document.getElementById('gap-cards').innerHTML = areas.map(a => {
       const st = STATUS[a.status], sim = a.simulation;
@@ -54,12 +55,15 @@
       return `<article class="box area-card" id="area-${a.id}">
         <p class="lbl"><span class="gm-chip ${st.cls}"></span>${esc(st.label)}</p>
         <h3>${esc(a.name)}</h3>
-        <p class="harm">${esc(a.harm)}</p>
-        <p><b>For example.</b> ${esc(a.example)}</p>
-        <p><b>What the code asks for today.</b> ${esc(a.code_asks)}</p>
-        <p><b>How a simulation proves it.</b> ${esc(sim.how)}</p>
-        <p><b>What it measures.</b> ${esc(sim.measure)} <b>The design passes</b> if it does at least as well as ${esc(sim.benchmark.charAt(0).toLowerCase() + sim.benchmark.slice(1))}</p>
-        <p><b>What the building model must say:</b></p><ul class="inputs">${sim.inputs.map(i => `<li>${input(i)}</li>`).join('')}</ul>${obChips(R, a.id)}
+        <div class="area-top"><div class="area-art" data-art="pv-${esc(a.id)}"></div>
+          <div><p class="harm">${esc(a.harm)}</p><p><b>How a simulation proves it:</b> ${esc(firstSentence(sim.how))}</p></div></div>
+        <details><summary>Example, what the code asks, and what the model must say</summary>
+          <p><b>For example.</b> ${esc(a.example)}</p>
+          <p><b>What the code asks for today.</b> ${esc(a.code_asks)}</p>
+          <p><b>The simulation.</b> ${esc(sim.how)}</p>
+          <p><b>What it measures.</b> ${esc(sim.measure)} <b>The design passes</b> if it does at least as well as ${esc(sim.benchmark.charAt(0).toLowerCase() + sim.benchmark.slice(1))}</p>
+          <p><b>What the building model must say:</b></p><ul class="inputs">${sim.inputs.map(i => `<li>${input(i)}</li>`).join('')}</ul>${obChips(R, a.id)}
+        </details>
         ${a.next ? `<p><b>Where we are.</b> ${a.build ? `<a href="${esc(a.build)}">${esc(a.next)}</a>` : esc(a.next)}</p>` : ''}
         <details><summary>The goals in the code behind this card</summary>
           <ul class="goals">${goals.map(o => `<li><b>${esc(o.harm)}</b><br>${o.example ? `For example: ${esc(o.example)}` : ''}
@@ -71,6 +75,7 @@
       </article>`;
     }).join('');
 
+    if (window.BCArt) BCArt.fill(document.getElementById('gap-cards'));
     document.getElementById('gap-table').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Goal</th><th>Where we are</th><th>Value</th><th>Ease</th></tr></thead><tbody>` +
       areas.map(a => `<tr><td>${a.rank}</td><td><a href="#area-${a.id}"><b>${esc(a.name)}</b></a><br><span class="fine">${esc(a.harm)}</span></td><td><span class="gm-chip ${STATUS[a.status].cls}"></span>${a.build ? `<a href="${esc(a.build)}">${esc(STATUS[a.status].label)}</a>` : esc(STATUS[a.status].label)}</td><td>${dots(a.value)}</td><td>${dots(a.feasibility)}</td></tr>`).join('') + '</tbody></table></div>';
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
