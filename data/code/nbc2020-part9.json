@@ -8,7 +8,7 @@
   "url": "https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&dsl=en",
   "copyright": "The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. This file is an independent plain-language summary in our own words. It does not reproduce the NBC text. Values and article numbers are cited so every rule can be checked against the original."
  },
- "scope": "Part 9 (houses and small buildings): which Part applies (Division A 1.3.3.), occupant load (9.9.1.3.), exits, corridors and doors (9.9.3., 9.9.6.3., 9.9.7.4., 9.9.8.2.), stairs, handrails and guards (Section 9.8.) and bedroom escape windows (9.9.10.1.). fire separations between uses and suites, floor fire ratings, the garage door and smoke alarms (9.10.8., 9.10.9., 9.10.13.15., 9.10.19.). Not yet covered: the rest of 9.10, spatial separation, spiral stairs, winders, ramps, landings, guard loads and construction.",
+ "scope": "Part 9 (houses and small buildings): which Part applies (Division A 1.3.3.), occupant load (9.9.1.3.), exits, corridors, doors and ways out of suites and apartments (9.9.3., 9.9.6., 9.9.7., 9.9.8.2., 9.9.9.), stairs, handrails and guards (Section 9.8.) and bedroom escape windows (9.9.10.1.). fire separations between uses and suites, floor fire ratings, the garage door and smoke alarms (9.10.8., 9.10.9., 9.10.13.15., 9.10.19.). Not yet covered: the rest of 9.10, spatial separation, spiral stairs, winders, ramps, landings, guard loads and construction.",
  "how_to_read": "A rule applies when every condition in 'when' is true. If a rule listed in 'overridden_by' also applies, that more specific rule wins. 'require' lists what must be true; items marked manual cannot be checked from the facts yet.",
  "groups": [
   {
@@ -22,6 +22,10 @@
   {
    "id": "exits",
    "title": "Exits, corridors and doors"
+  },
+  {
+   "id": "doors",
+   "title": "Exit doors"
   },
   {
    "id": "fire",
@@ -302,6 +306,269 @@
      "(2)",
      "(3)",
      "(4)"
+    ]
+   }
+  },
+  {
+   "id": "door-height",
+   "group": "doors",
+   "title": "Height of exit doors",
+   "plain": "Exit doors, and doors in or into a public corridor or other way out of a suite, need a clear height of at least 2 030 mm, or 1 980 mm under a door closer. Doors in a house are exempt.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Clear height at least 2 030 mm (1 980 mm under closers)."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "door-swing-type",
+   "group": "doors",
+   "title": "Exit doors must swing",
+   "plain": "Required exit doors, and doors on a required way out (other than inside a home), must be hinged doors. A breakaway sliding door counts only if it is labelled as a swinging door. Exempt: movable partitions between a corridor and a shop or office if it is not the only way out, doors of accessory buildings and of a garage serving one home, and doors of storage units up to 28 m² in one-storey warehouses that open straight outside.",
+   "when": [],
+   "require": [
+    {
+     "manual": "Swing on a vertical hinge, with the listed exemptions; revolving doors follow NBC 3.4.6.15."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)"
+    ]
+   }
+  },
+  {
+   "id": "door-swing-direction",
+   "group": "doors",
+   "title": "Which way exit doors swing",
+   "plain": "Exit doors swing outward, in the direction people leave, except in a house. So do doors from a room or suite holding more than 60 people, and doors across a shared corridor. A pair of doors across a corridor that leads both ways swings in opposite directions (the right-hand door toward the exit) or both ways.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Swing in the direction of exit travel as described."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "door-near-stair",
+   "group": "doors",
+   "title": "Doors close to stairs",
+   "plain": "A swinging door must stay at least 300 mm from the nearest stair riser, except in a house. Where snow or ice could block it, an exit door (even a house door) may open onto a single step up to 150 mm high.",
+   "when": [],
+   "require": [
+    {
+     "manual": "300 mm clear between the door's swing and the riser; one step of 150 mm or less allowed where snow or ice is a risk."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.6.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "door-hardware",
+   "group": "doors",
+   "title": "Opening doors on the way out",
+   "plain": "Entrance doors, exit doors and suite doors (including a home's outside doors) must open from the inside without a key, tool or special knowledge, unless they use a permitted magnetic lock. Outside houses, the handle must work with one hand and one motion. Handles sit 900 mm to 1 100 mm above the floor. A self-closing door onto a public corridor must not lock automatically, except in hotels and motels.",
+   "when": [],
+   "require": [
+    {
+     "manual": "No key to get out; one hand, one motion (outside houses); hardware 900 to 1 100 mm high."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "door-force",
+   "group": "doors",
+   "title": "How hard an exit door may be to push",
+   "plain": "Once unlatched, an exit door must open with a push of no more than 90 N (about 9 kg) on the handle, except in a house.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Opening force at most 90 N."
+    }
+   ],
+   "source": {
+    "article": "9.9.6.8.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "suite-way-out",
+   "group": "exits",
+   "title": "Way out of each suite",
+   "plain": "Where a floor has more than one suite, each suite needs a door straight outside, onto a public corridor, or onto an exterior passageway. From a corridor or passageway, people must be able to walk in two opposite directions to two separate exits, unless a single exit is allowed or the dead end is short.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Door outside or to a corridor; two exits in opposite directions from it."
+    }
+   ],
+   "source": {
+    "article": "9.9.7.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "dead-end-corridor",
+   "group": "exits",
+   "title": "Dead-end corridors",
+   "plain": "A corridor that leads nowhere may be at most 6 m long, unless it is entirely inside a suite.",
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Dead ends 6 m or less."
+    }
+   ],
+   "source": {
+    "article": "9.9.7.3.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "home-travel-limit",
+   "group": "exits",
+   "title": "Multi-storey homes: never more than one storey from a way out",
+   "plain": "In a home on more than one storey, nobody should have to climb or descend more than one storey to reach a door to a corridor, exit stair or exterior passageway, or an outside door no more than 1.5 m above the ground. A floor may be further away if it has a balcony, or, where no other suite is above or below, an openable window at least 1 m high and 0.55 m wide, with its sill at most 1 m above the floor and 7 m above the ground.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "One storey at most to a way out, or the window or balcony alternative."
+    }
+   ],
+   "source": {
+    "article": "9.9.9.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "apartment-two-ways",
+   "group": "exits",
+   "title": "Two directions from an apartment door",
+   "plain": "Where an apartment door opens onto a public corridor or exterior passageway, people must be able to go in opposite directions to two separate exits, unless the apartment has a second way out or the dead end is short. Houses with a secondary suite are exempt.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "is_house",
+     "is": false
+    }
+   ],
+   "require": [
+    {
+     "manual": "Two exits in opposite directions, or a second way out."
+    }
+   ],
+   "source": {
+    "article": "9.9.9.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "apartment-second-exit",
+   "group": "exits",
+   "title": "When an apartment needs a second way out",
+   "plain": "An apartment needs its own second way out when its door opens onto a shared exit stair, onto a shared corridor with only one exit, or onto a shared passageway or balcony more than 1.5 m above the ground served by only one stair or ramp. In a house with a secondary suite, the upper home needs one when its door opens onto an exterior passageway more than 1.5 m up, served by one stair, with a floor rated less than 45 minutes.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Second and separate way out in the cases listed."
+    }
+   ],
+   "source": {
+    "article": "9.9.9.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
     ]
    }
   },
@@ -1696,9 +1963,9 @@
   }
  ],
  "stats": {
-  "articles": 34,
-  "original_words": 4316,
-  "clear_words": 2014,
+  "articles": 45,
+  "original_words": 5751,
+  "clear_words": 2623,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -1707,6 +1974,17 @@
    "9.9.3.2.": 35,
    "9.9.3.3.": 34,
    "9.9.6.3.": 186,
+   "9.9.6.2.": 116,
+   "9.9.6.4.": 205,
+   "9.9.6.5.": 145,
+   "9.9.6.6.": 92,
+   "9.9.6.7.": 196,
+   "9.9.6.8.": 72,
+   "9.9.7.2.": 89,
+   "9.9.7.3.": 35,
+   "9.9.9.1.": 200,
+   "9.9.9.2.": 77,
+   "9.9.9.3.": 208,
    "9.10.8.1.": 76,
    "9.10.8.10.": 104,
    "9.10.9.13.": 117,
@@ -1774,6 +2052,7 @@
    "text": "The use and the occupant load set the number of exits, how far people may walk to reach one, the minimum widths of exits, corridors, doors and stairs, and which walls and floors must hold back fire and for how long.",
    "groups": [
     "exits",
+    "doors",
     "fire"
    ]
   },
