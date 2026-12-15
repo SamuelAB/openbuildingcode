@@ -84,6 +84,7 @@ function controls() {
 }
 
 function render() {
+  stopTour();
   if (view.tab === "versions" && !dash.versions) view.tab = "code";
   const v = view.tab === "openbep" ? dash.openbep : view.tab === "versions" ? dash.versions : dash.code;
   const body = view.tab === "openbep" && !v ? '<div class="muted">No OpenBEP plan is bundled with this workflow. Run node tools/build_vimflex.js with plans in tools/testbuildings/plans/.</div>'
@@ -92,7 +93,28 @@ function render() {
   root.querySelector("#plan")?.addEventListener("change", e => { view.plan = e.target.value; view.milestone = null; refresh(); });
   root.querySelector("#ms")?.addEventListener("change", e => { view.milestone = e.target.value; refresh(); });
   root.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { view.tab = b.dataset.tab; render(); paint(); }));
+  root.querySelector("[data-tour]")?.addEventListener("click", () => tour ? stopTour() : startTour());
   root.querySelectorAll("[data-sel]").forEach(el => el.addEventListener("click", () => show((v && v.sel && v.sel[el.dataset.sel]) || [])));
+}
+
+// Tour: frame each failing result in turn, a few seconds each, looping until stopped. One stop per failing design part,
+// worst rules first; the caption names the rule and the place. A first step towards showing every danger spot in turn.
+let tour = null;
+function stopTour() { if (tour) { clearTimeout(tour.timer); tour = null; } const b = root.querySelector("[data-tour]"); if (b) b.textContent = `Tour the failures (${base ? base.report.summary.fail || 0 : 0})`; const c = root.querySelector("#tour-caption"); if (c) c.textContent = ""; }
+function startTour() {
+  const stops = [];
+  for (const g of dash.code.summary.rules) for (const r of g.results) if (r.status === "fail") stops.push({ title: g.title, where: r.where, elements: elementsOf([r.element]), checks: r.checks });
+  const list = stops.filter(x => x.elements.length); if (!list.length) return;
+  tour = { i: 0, list };
+  const step = async () => {
+    if (!tour) return;
+    const x = tour.list[tour.i % tour.list.length];
+    const c = root.querySelector("#tour-caption"); if (c) c.textContent = `${(tour.i % tour.list.length) + 1}/${tour.list.length} · ${x.title} · ${x.where}${x.checks.length ? " · " + x.checks.map(k => `${k.fact} ${k.actual}${k.unit ? " " + k.unit : ""}, needs ${k.required}`).join("; ") : ""}`;
+    try { await show(x.elements); } catch { /* keep touring */ }
+    tour.i++; tour.timer = setTimeout(step, 4000);
+  };
+  const b = root.querySelector("[data-tour]"); if (b) b.textContent = "Stop the tour";
+  step();
 }
 
 function elementsOf(ids) { const s = new Set(); for (const id of ids) for (const e of (base.parsed.parts[id] || [])) s.add(e); return [...s]; }

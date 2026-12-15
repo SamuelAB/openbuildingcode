@@ -87,6 +87,7 @@
     const rs = (project || {}).ruleset;
     return `
       <div class="decision ${esc(dec.outcome)}"><b>${esc(DECISION[dec.outcome] || dec.outcome)}</b>${esc(dec.reason)}</div>
+      ${(s.fail || 0) ? `<div class="controls"><button class="tour" data-tour="1">Tour the failures (${s.fail})</button><span class="muted" id="tour-caption"></span></div>` : ''}
       <div class="tiles">
         <div class="tile"><b>${s.fail || 0}</b><span>results fail</span></div>
         <div class="tile"><b>${s['missing-info'] || 0}</b><span>missing a fact</span></div>
