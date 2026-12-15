@@ -1,0 +1,160 @@
+// Compliance dashboards, as a VIM Flex workflow. Two tabs on the open model:
+// 1. OpenBEP plan: how many of the values the project's OpenBEP requirement file asks for are real, per element type,
+//    scored with OpenBEP's own evaluator, against the project's target (90-95 % at final90 for the Montreal tests).
+// 2. Building code: the Open Building Code check (same engine and rules as openbuildingcode.ca and the Building code
+//    check workflow), the zone limits of the project file, and the checker scored against the project's answer key.
+// The plans come bundled in plans.js (tools/build_vimflex.js, from tools/testbuildings/plans/).
+import * as DS from "vimflex://shell/components/ds/ds.js";
+import * as Widgets from "vimflex://shell/components/widgets.js";
+
+const D = window.OBC_DATA, PLANS = window.OBC_PLANS || [];
+const deps = { OBCVim: window.OBCVim, OBCEngine: window.OBCEngine, OBCPresence: window.OBCPresence, OBCQuality: window.OBCQuality, data: D };
+const { esc } = OBCViews;
+const ruleById = Object.fromEntries(D.subset.rules.map(r => [r.id, r]));
+const COLOR = { fail: [220, 60, 60, 255], "missing-info": [235, 170, 40, 255], pass: [70, 180, 100, 255] };
+// Flex's Elements table has the family name; the shared reader does not need it, the OpenBEP snapshot does (walls)
+OBCFlex.SQL.elFamily = ["Elements", "familyName"];
+
+const layout = Widgets.createLayout(document.body, {
+  reserveTitlebar: true,
+  content: Widgets.SplitLeftRight({ min: 300, max: 760, initial: "440px", first: { id: "panel", adopt: "#panel" }, second: { id: "stage", viewport: true } }),
+});
+const panel = DS.createPanel(document.querySelector("#panel"), { title: "Compliance dashboards", subtitle: "no model", fill: true });
+const root = document.createElement("div"); root.className = "obc dash"; panel.body.appendChild(root);
+
+let base = null;   // { viewportId, cols, parsed, report, presence, quality, route, name, ms }
+let view = { tab: "openbep", plan: null, milestone: null };
+let dash = null;   // { openbep, code } view models of the current plan
+
+function guessPlan(name) {
+  const n = String(name || "").toLowerCase();
+  return (PLANS.find(p => n.includes(p.id.toLowerCase())) || PLANS.find(p => p.keys.some(k => n.includes(k))) || PLANS[0] || {}).id || null;
+}
+
+async function analyse(vp) {
+  const t0 = performance.now();
+  const q = sql => VimFlex.data.query(sql, { viewportId: vp.id });
+  const { cols } = await OBCFlex.readColumns(q);
+  const name = (vp.name || vp.title || "model") + ".vim";
+  const out = await OBCFlex.run(cols, name, deps);
+  const route = (cols.catName || []).some(c => /^Ifc/.test(c || "")) ? "ifc" : "native";
+  return { viewportId: vp.id, cols, name, route, ...out, ms: Math.round(performance.now() - t0) };
+}
+
+function compute() {
+  const plan = PLANS.find(p => p.id === view.plan);
+  dash = { plan };
+  const summary = OBCKey.summarize(base.report, base.parsed, ruleById);
+  if (!plan) { dash.code = { summary, key: null, zoning: [], project: null, route: base.route }; return; }
+  const F = plan.requirements, mid = view.milestone || (plan.project.targets || {}).milestone || F.milestones[0].id;
+  view.milestone = mid;
+  const snap = OBCPlanCheck.snapshot(base.cols, F, { title: base.name.replace(/\.vim$/, "") });
+  const result = OBCPlanCheck.evaluate(F, snap, mid);
+  dash.snapshot = snap;
+  dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence) };
+  dash.code = { summary, project: plan.project, route: base.route,
+    key: OBCKey.score(plan.project.expected || {}, base.report, base.parsed, base.quality, base.route),
+    zoning: OBCKey.zoning(plan.project, base.parsed) };
+}
+
+function controls() {
+  const plan = PLANS.find(p => p.id === view.plan);
+  const ms = plan ? plan.requirements.milestones : [];
+  return `<div class="controls">
+    <label>Plan <select id="plan">${PLANS.map(p => `<option value="${esc(p.id)}"${p.id === view.plan ? " selected" : ""}>${esc(p.title)}</option>`).join("")}</select></label>
+    ${ms.length ? `<label>Milestone <select id="ms">${ms.map(m => `<option value="${esc(m.id)}"${m.id === view.milestone ? " selected" : ""}>${esc(m.name)} (${m.targetPercent} %)</option>`).join("")}</select></label>` : ""}
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="openbep" aria-selected="${view.tab === "openbep"}">OpenBEP plan${dash.openbep && dash.openbep.result.overall.percent !== null ? " · " + Math.round(dash.openbep.result.overall.percent * 100) + " %" : ""}</button>
+    <button role="tab" data-tab="code" aria-selected="${view.tab === "code"}">Building code · ${base.report.summary.fail || 0} fail</button>
+  </div>`;
+}
+
+function render() {
+  const v = view.tab === "openbep" ? dash.openbep : dash.code;
+  const body = view.tab === "openbep" && !v ? '<div class="muted">No OpenBEP plan is bundled with this workflow. Run node tools/build_vimflex.js with plans in tools/testbuildings/plans/.</div>'
+    : view.tab === "openbep" ? OBCViews.openbep(v) : OBCViews.code(v);
+  root.innerHTML = controls() + `<div class="muted">${esc(base.name)} · ${base.route === "ifc" ? "VIM made from IFC" : "VIM from Revit"} · read in ${base.ms} ms</div>` + body;
+  root.querySelector("#plan")?.addEventListener("change", e => { view.plan = e.target.value; view.milestone = null; refresh(); });
+  root.querySelector("#ms")?.addEventListener("change", e => { view.milestone = e.target.value; refresh(); });
+  root.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { view.tab = b.dataset.tab; render(); paint(); }));
+  root.querySelectorAll("[data-sel]").forEach(el => el.addEventListener("click", () => show((v && v.sel && v.sel[el.dataset.sel]) || [])));
+}
+
+function elementsOf(ids) { const s = new Set(); for (const id of ids) for (const e of (base.parsed.parts[id] || [])) s.add(e); return [...s]; }
+
+async function show(list) {
+  if (!base || !list.length) return;
+  const elements = typeof list[0] === "string" ? elementsOf(list) : list;   // code results name design parts; OpenBEP rows name elements
+  if (!elements.length) return;
+  await VimFlex.scene.selection.setElements({ viewportId: base.viewportId, elements, gesture: "replace" });
+  await VimFlex.scene.camera.frameElements(elements, { viewportId: base.viewportId });
+}
+
+async function paint() {
+  const opts = { viewportId: base.viewportId, group: "obc-dash" };
+  await VimFlex.scene.colors.clear(opts);
+  const worst = new Map(), rank = { pass: 1, "missing-info": 2, fail: 3 };
+  if (view.tab === "openbep" && dash.openbep) {
+    const t = dash.openbep.result.milestone.targetPercent;
+    for (const e of dash.openbep.result.elements) { const p = e.required ? 100 * e.real / e.required : 100; worst.set(e.element, p >= 100 ? "pass" : p >= t ? "missing-info" : "fail"); }
+  } else {
+    for (const r of base.report.results) { if (!rank[r.status]) continue; for (const e of (base.parsed.parts[r.element] || [])) if ((rank[worst.get(e)] || 0) < rank[r.status]) worst.set(e, r.status); }
+  }
+  const buckets = Object.keys(COLOR).map(s => ({ color: COLOR[s], elements: [...worst].filter(([, v]) => v === s).map(([e]) => e) })).filter(b => b.elements.length);
+  if (buckets.length) await VimFlex.scene.colors.set(buckets, { ...opts, priority: 10 });
+}
+
+function subtitle() {
+  const o = dash.openbep && dash.openbep.result.overall;
+  panel.setSubtitle(`${o && o.percent !== null ? "OpenBEP " + Math.round(o.percent * 100) + " % · " : ""}code ${base.report.summary.fail || 0} fail${dash.code.key ? ` · key ${dash.code.key.found}/${dash.code.key.total}` : ""}`);
+}
+
+async function refresh() { compute(); subtitle(); render(); await paint(); }
+
+const shell = Widgets.createWorkflowShell({
+  viewport: layout.viewport, controlBar: true, contextMenu: true,
+  onModelLoaded: async (vp) => {
+    shell.setStatus("checking…"); root.innerHTML = '<div class="muted">Reading the model and checking it…</div>';
+    try {
+      base = await analyse(vp);
+      if (!view.plan || !PLANS.some(p => p.id === view.plan)) view.plan = guessPlan(base.name);
+      await refresh();
+      shell.setStatus(`checked in ${base.ms} ms`);
+    } catch (e) {
+      base = null; root.innerHTML = `<div class="muted">The check could not run: ${esc(e.message || e)}</div>`; shell.setStatus("check failed");
+    }
+  },
+  onModelEmpty: () => { base = null; dash = null; root.innerHTML = '<div class="muted">Open a .vim of a test building (mtl_triplex, mtl_walkup) to see its dashboards.</div>'; panel.setSubtitle("no model"); shell.setStatus("no model — open a .vim to begin"); },
+});
+
+const need = () => { if (!base || !dash) throw new Error("No model is loaded, or the check has not finished."); return dash; };
+const strip = ({ elements, failing, ...x }) => x;
+if (VimFlex.mcp?.registerTool) {
+  void VimFlex.mcp.registerTool({ name: "obc_dashboard_plan" }, (args = {}) => {
+    if (args.plan) { if (!PLANS.some(p => p.id === args.plan)) throw new Error("Unknown plan. Bundled: " + PLANS.map(p => p.id).join(", ")); view.plan = args.plan; view.milestone = null; }
+    if (args.milestone) view.milestone = args.milestone;
+    if (args.tab) view.tab = args.tab;
+    if (base) void refresh();
+    return { plan: view.plan, milestone: view.milestone, tab: view.tab, plans: PLANS.map(p => ({ id: p.id, title: p.title, milestones: p.requirements.milestones.map(m => m.id) })) };
+  });
+  void VimFlex.mcp.registerTool({ name: "obc_openbep_compliance" }, () => {
+    const d = need(); if (!d.openbep) throw new Error("No OpenBEP plan is bundled.");
+    const r = d.openbep.result;
+    return { plan: d.plan.id, milestone: r.milestone, target: (d.plan.project.targets || {}).openbep_parameters_filled, overall: r.overall,
+      types: r.types.map(t => ({ id: t.id, name: t.name, elements: t.n, fill: t.fill, pass: t.pass, real: t.real, required: t.required })),
+      gaps: r.gaps.map(g => ({ type: g.type, requirement: g.id, label: g.label, parameter: g.param, column: g.col, inModel: g.hasCol, notCheckable: g.notCheckable, ok: g.ok, empty: g.empty, wrong: g.wrong, values: g.values.slice(0, 10), elements: [...g.failing.wrong, ...g.failing.empty].slice(0, 50) })),
+      readByCodeCheckNotInPlan: d.openbep.notInPlan, missingFromModel: r.missingFromModel, notCheckable: r.notCheckable, uncovered: r.uncovered };
+  });
+  void VimFlex.mcp.registerTool({ name: "obc_code_compliance" }, () => {
+    const d = need(), c = d.code;
+    return { plan: d.plan && d.plan.id, route: c.route, ruleset: c.project && c.project.ruleset, decision: c.summary.decision, summary: c.summary.summary,
+      rules: c.summary.rules.map(g => ({ rule: g.rule, title: g.title, article: g.article, worst: g.worst, counts: g.counts, failing: g.results.filter(x => x.status === "fail").map(x => ({ where: x.where, checks: x.checks })) })),
+      blockingFacts: c.summary.blockingFacts, zoning: c.zoning,
+      answerKey: c.key && { found: c.key.found, total: c.key.total, code: c.key.code.map(strip), quality: c.key.params.map(strip), unexpected: c.key.unexpected.map(x => ({ rule: x.rule, where: x.where })), offRoute: c.key.offRoute, probes: c.key.probes } };
+  });
+  void VimFlex.mcp.registerTool({ name: "obc_openbep_snapshot" }, () => {
+    const d = need(); if (!d.snapshot) throw new Error("No OpenBEP plan is bundled.");
+    return { ...d.snapshot, exported: new Date().toISOString(), elements: d.snapshot.elements.map(({ _ix, ...e }) => e) };
+  });
+}

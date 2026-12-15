@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+// Checks the compliance dashboards workflow (tools/vimflex/ComplianceDashboards) without VIM Flex:
+// 1. its files, manifest and bundled plans are in place, and its copies of the shared checker files are current;
+// 2. the OpenBEP tab scores the sample house, read through Flex-style SQL, exactly as OpenBEP's own evaluator does
+//    (per element type, the BEP Builder's percentages), with the cut-down requirement file giving the same answer as the full one;
+// 3. a placeholder written into a required value is counted as wrong, and a blanked one as empty;
+// 4. the answer key scoring finds what is there and misses what is not; the zoning checks read the project file;
+// 5. both dashboards render to HTML with no undefined or NaN in them.
+// Run: node tools/test_compliance_dashboards.js
+const fs = require('fs'), path = require('path'), assert = require('assert'), crypto = require('crypto');
+const root = path.join(__dirname, '..'), wf = path.join(__dirname, 'vimflex/ComplianceDashboards'), bcc = path.join(__dirname, 'vimflex/BuildingCodeCheck');
+global.self = global; global.window = global;
+if (!global.crypto) global.crypto = crypto.webcrypto;
+require(path.join(root, 'assets/vendor/vim-format.js'));
+const OBCVim = require(path.join(wf, 'vim.js')), OBCEngine = require(path.join(wf, 'engine.js')), OBCPresence = require(path.join(wf, 'presence.js')), OBCFlex = require(path.join(wf, 'core.js')), OBCQuality = require(path.join(wf, 'paramquality.js'));
+const OpenBEPEval = global.OpenBEPEval = require(path.join(wf, 'openbep-eval.js'));
+const PC = require(path.join(wf, 'openbepcheck.js')), KEY = require(path.join(wf, 'answerkey.js')), VIEWS = require(path.join(wf, 'views.js'));
+require(path.join(wf, 'data.js')); require(path.join(wf, 'plans.js'));
+const D = global.OBC_DATA, PLANS = global.OBC_PLANS;
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '));
+
+(async () => {
+  // 1. files
+  for (const f of ['engine.js', 'vim.js', 'data.js', 'presence.js', 'paramquality.js', 'core.js'])
+    ok(fs.readFileSync(path.join(wf, f), 'utf8') === fs.readFileSync(path.join(bcc, f), 'utf8'), `${f} matches the Building code check workflow (run node tools/build_vimflex.js)`);
+  const man = JSON.parse(fs.readFileSync(path.join(wf, 'compliance-dashboards.vxwf'), 'utf8'));
+  ok(man.entry === 'index.html' && man.mcpTools.map(t => t.name).join() === 'obc_dashboard_plan,obc_openbep_compliance,obc_code_compliance,obc_openbep_snapshot', 'the manifest names the page and its four tools');
+  const html = fs.readFileSync(path.join(wf, 'index.html'), 'utf8'), app = fs.readFileSync(path.join(wf, 'app.js'), 'utf8');
+  ok(['data.js', 'plans.js', 'engine.js', 'vim.js', 'presence.js', 'paramquality.js', 'core.js', 'openbep-eval.js', 'openbepcheck.js', 'answerkey.js', 'views.js', 'app.js'].every(s => html.includes(`src="${s}"`)), 'the page loads every script');
+  ok(man.mcpTools.every(t => app.includes(`name: "${t.name}"`)), 'app.js registers every tool the manifest names');
+  const planFiles = fs.readdirSync(path.join(__dirname, 'testbuildings/plans')).filter(f => f.endsWith('.obc-project.json'));
+  ok(PLANS.length === planFiles.length && PLANS.length >= 2, `plans.js bundles every project file (${PLANS.map(p => p.id).join(', ')})`);
+  for (const p of PLANS) {
+    ok(p.requirements.elementTypes.length && p.requirements.elementTypes.every(t => t.on !== false), `${p.id}: only switched-on element types are bundled (${p.requirements.elementTypes.length})`);
+    ok(p.requirements.milestones.some(m => m.id === p.project.targets.milestone), `${p.id}: the project's milestone ${p.project.targets.milestone} is in its requirement file`);
+  }
+
+  // 2. a fake Flex answering the workflow's SQL from the sample house's VIM tables (as tools/test_vimflex.js), plus Elements.familyName
+  const b = fs.readFileSync(path.join(root, 'data/examples/sample-house-openbep.vim')), buffer = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  const V = global.VimFormat, vdoc = await V.VimDocument.createFromBfast(new V.BFast({ buffer }));
+  OBCFlex.SQL.elFamily = ['Elements', 'familyName'];
+  const vimCol = {};
+  for (const [k, t, c] of OBCVim.COLUMNS) vimCol[OBCFlex.SQL[k].join('.')] = (vdoc[t] && vdoc[t]['getAll' + c]) ? Array.from((await vdoc[t]['getAll' + c]()) || []) : [];
+  vimCol['Elements.familyName'] = Array.from((await vdoc.element.getAllFamilyName()) || []);
+  const query = async sql => {
+    const m = /^SELECT (.+) FROM (\w+)/.exec(sql), names = m[1].split(', ').map(s => s.replace(/"/g, '')), T = m[2];
+    const data = Object.fromEntries(names.filter(c => c !== 'index').map(c => [c, vimCol[T + '.' + c] || []]));
+    const len = Math.max(0, ...Object.values(data).map(a => a.length));
+    const val = (c, i) => { if (c === 'index') return BigInt(i); const v = data[c][i]; if (v === undefined || v === -1 || v === null) return null; return typeof v === 'number' && Number.isInteger(v) && !/elevation/i.test(c) ? BigInt(v) : v; };
+    return { rowCount: len, column: c => names.includes(c) ? { get: r => val(c, r) } : null };
+  };
+  const { cols } = await OBCFlex.readColumns(query);
+  ok(cols.elFamily.some(Boolean), 'the family name column is read');
+  const base = await OBCFlex.run(cols, 'sample.vim', { OBCVim, OBCEngine, OBCPresence, OBCQuality, data: D, created: '2026-01-01T00:00:00.000Z' });
+
+  for (const p of PLANS) {
+    const F = p.requirements, mid = p.project.targets.milestone;
+    const snap = PC.snapshot(cols, F, { title: 'sample' });
+    ok(snap.format === 'openbep-model-snapshot' && snap.elements.length > 0 && snap.elements.every(e => e.category && typeof e.id === 'number'), `${p.id}: the model becomes an OpenBEP snapshot (${snap.elements.length} elements)`);
+    const r = PC.evaluate(F, snap, mid);
+    // OpenBEP's own percentages, straight from its evaluator, table by table
+    const ref = new Map();
+    for (const { T } of OpenBEPEval.snapshotTables(F, [snap])) for (const t of OpenBEPEval.percentages(F, OpenBEPEval.elementStates(F, T, mid), mid)) (ref.get(t.id) || ref.set(t.id, []).get(t.id)).push(t);
+    let same = 0;
+    for (const t of r.types) { const x = ref.get(t.id); if (x && x.length === 1) { assert.strictEqual(t.fill, x[0].fill, `${p.id} ${t.id}: fill ${t.fill} vs OpenBEP ${x[0].fill}`); assert.strictEqual(t.pass, x[0].pass); same++; } }
+    ok(same > 0 && same === [...ref.values()].filter(x => x.length === 1).length, `${p.id}: per element type, the dashboard's score equals OpenBEP's evaluator (${same} types)`);
+    ok(r.overall.required === r.overall.real + r.overall.wrong + r.overall.empty && r.overall.percent >= 0 && r.overall.percent <= 1, `${p.id}: overall ${Math.round(r.overall.percent * 100)} % (${r.overall.real}/${r.overall.required})`);
+    const full = JSON.parse(fs.readFileSync(path.join(__dirname, 'testbuildings/plans', p.requirementFile), 'utf8'));
+    const rf = PC.evaluate(full, PC.snapshot(cols, full, { title: 'sample' }), mid);
+    ok(JSON.stringify(rf.overall) === JSON.stringify(r.overall) && JSON.stringify(rf.types.map(t => [t.id, t.fill])) === JSON.stringify(r.types.map(t => [t.id, t.fill])), `${p.id}: the cut-down requirement file scores the same as the full one`);
+    ok(r.gaps.every(g => g.failingCount === g.failing.wrong.length + g.failing.empty.length), `${p.id}: every gap lists its failing elements`);
+    const nip = PC.codeParamsNotInPlan(F, mid, base.presence);
+    ok(nip.some(x => x.param === 'OB_RoomUse'), `${p.id}: OB_RoomUse is read by the code check but not required by the plan (plans/GAPS.md OpenBEP #1)`);
+
+    // 3. seed a placeholder and a blank into a required value the model has, and see the score move
+    const g = r.types.flatMap(t => t.rows.filter(x => x.hasCol && x.real > 0 && x.col && !x.grp).map(x => ({ t, x })))[0];
+    if (g) {
+      const victim = snap.elements.find(e => e._ix === g.t.elements.find(ix => !g.x.failing.wrong.includes(ix) && !g.x.failing.empty.includes(ix)));
+      const key = Object.keys(victim.values).find(k => OpenBEPEval.norm(k) === OpenBEPEval.norm(g.x.col));
+      const seeded = { ...snap, elements: snap.elements.map(e => e === victim ? { ...e, values: { ...e.values, [key]: 'TBD' } } : e) };
+      const r2 = PC.evaluate(F, seeded, mid);
+      ok(r2.overall.wrong === r.overall.wrong + 1 && r2.overall.real === r.overall.real - 1, `${p.id}: "TBD" in ${g.x.label} counts as wrong`);
+      const blank = { ...snap, elements: snap.elements.map(e => e === victim ? { ...e, values: { ...e.values, [key]: '' } } : e) };
+      ok(PC.evaluate(F, blank, mid).overall.empty === r.overall.empty + 1, `${p.id}: a blank ${g.x.label} counts as empty`);
+    }
+
+    // 5. render
+    const ov = { plan: p, project: p.project, result: r, notInPlan: nip }, oh = VIEWS.openbep(ov);
+    ok(oh.includes('By element type') && clean(oh) && Object.keys(ov.sel).length > 0, `${p.id}: the OpenBEP dashboard renders`);
+  }
+
+  // 4. answer key and zoning
+  const ruleById = Object.fromEntries(D.subset.rules.map(r => [r.id, r]));
+  const S = KEY.summarize(base.report, base.parsed, ruleById);
+  ok(S.rules.length > 0 && S.rules.every((g, i) => i === 0 || KEY.ORDER[S.rules[i - 1].worst] <= KEY.ORDER[g.worst]), 'code results are grouped by rule, worst first');
+  ok(S.blockingFacts.length > 0 && S.blockingFacts[0].results >= S.blockingFacts[S.blockingFacts.length - 1].results, 'the facts blocking decisions are ranked');
+  const label = new Map(base.parsed.elements.map(e => [e.id, e.label]));
+  const real = base.report.results.find(r => r.status === 'pass');
+  const key = { code: [{ check: 'present', rule: real.rule, where: label.get(real.element), result: 'pass' }, { check: 'absent', rule: 'guard-openings', where: 'Nowhere', result: 'fail' }, { check: 'other route', rule: real.rule, result: 'pass', routes: ['ifc'] }], quality: [{ param: 'OB_NotAParameter', kind: 'empty' }] };
+  const K = KEY.score(key, base.report, base.parsed, base.quality, 'native');
+  ok(K.total === 3 && K.found === 1 && K.code[0].found && !K.code[1].found && !K.params[0].found && K.offRoute === 1, 'the answer key finds what is there, misses what is not, and skips the other route');
+  const proj = JSON.parse(JSON.stringify(PLANS.find(p => p.id === 'mtl_walkup').project));
+  const parsed = { ...base.parsed, elements: base.parsed.elements.map((e, i) => i === 0 ? { ...e, facts: { ...e.facts, dwelling_units: 8, storeys: 3 } } : e), provenance: {} };
+  const Z = KEY.zoning(proj, parsed);
+  const zu = Z.find(z => z.rule === 'zoning-uses'), zs = Z.find(z => z.rule === 'zoning-storeys');
+  ok(zu && zu.result === 'fail' && zu.matches && zs && zs.result === 'pass' && zs.matches, 'zoning: 8 dwellings in H.2-4 fails and 3 storeys passes, as the walk-up answer key expects');
+  const assumed = KEY.zoning(proj, { ...base.parsed, provenance: { [base.parsed.elements[0].id]: { dwelling_units: { from: 'assumed' } } } });
+  ok(assumed.find(z => z.rule === 'zoning-uses').result === 'missing-info', 'zoning: a dwelling count the reader only assumed is not used');
+  const cv = { project: proj, summary: S, key: K, zoning: Z, route: 'native' }, ch = VIEWS.code(cv);
+  ok(ch.includes('Answer key: 1 of 3') && ch.includes('Zoning') && clean(ch), 'the building code dashboard renders');
+
+  console.log(`test_compliance_dashboards: ${n} checks pass`);
+})().catch(e => { console.error(e); process.exitCode = 1; });
