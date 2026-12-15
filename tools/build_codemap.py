@@ -44,7 +44,7 @@ else:  # no PDF text: keep the Articles, titles, sizes and Section names already
 have = {(x['d'], x['a']) for x in art_list}
 
 # ---- Clear Code status, and every rule per Article (any data/code/*.json with a top-level "rules" list, so new Parts join on their own)
-cc, rules_of = {}, {}
+cc, rules_of, rinfo = {}, {}, {}
 rank = {'done': 0, 'auto': 1, 'bug': 2}
 rule_issues = {}
 for f in sorted(glob.glob('data/code/*.json')):
@@ -52,6 +52,17 @@ for f in sorted(glob.glob('data/code/*.json')):
     try: doc = json.load(open(f))
     except ValueError: continue
     if not isinstance(doc, dict) or not isinstance(doc.get('rules'), list): continue
+    # the rule's own Clear Code number, computed as book.html does: chapter (story step) . section (group) . rule (by Article)
+    stem = f.split('/')[-1][:-5].replace('nbc2020-', '')
+    vol = {'div-a': 'a', 'general': 'general'}.get(stem, stem.replace('part', ''))
+    by_group = {}
+    for r in doc['rules']:
+        if isinstance(r, dict) and r.get('source', {}).get('article'): by_group.setdefault(r.get('group'), []).append(r)
+    akey = lambda a: [int(x) for x in a.rstrip('.').split('.') if x.isdigit()]
+    for st_ in doc.get('story', []):
+        for j, g in enumerate([g for g in st_.get('groups', []) if g in by_group]):
+            for n_, r in enumerate(sorted(by_group[g], key=lambda r: akey(r['source']['article']))):
+                rinfo[r['id']] = [f"{st_['n']}.{j + 1}.{n_ + 1}", r.get('title', ''), vol]
     for r in doc['rules']:
         src = r.get('source') if isinstance(r, dict) else None
         if not isinstance(src, dict) or not src.get('article') or not r.get('id'): continue
@@ -179,7 +190,7 @@ towns.sort(key=lambda x: (x['prov'], x['name']))
 order_names = ['NBC2025', 'NBC2015', 'BC', 'VAN', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU']
 codes.sort(key=lambda c: order_names.index(c['code']) if c['code'] in order_names else 99)
 out = {'base': 'National Building Code of Canada 2020', 'note': 'One box per Article, sized by its word count in the national code. Statuses are from our own comparisons; verify before citing.',
-       'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'rules': rules,
+       'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'rules': rules, 'rinfo': rinfo,
        'bugs': bugs, 'bug_sections': bug_sections, 'standards': standards, 'std': std, 'codes': codes, 'subjects': subjects,
        'towns': [{k: t[k] for k in ('code', 'name', 'prov')} for t in towns]}
 files = {'data/code/codemap.json': out, 'data/code/codemap-towns.json': {'as_of': json.load(open('data/local-rules/towns.json')).get('as_of', ''), 'towns': towns}}

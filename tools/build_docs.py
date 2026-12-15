@@ -9,6 +9,7 @@ PAGES = ['docs/AUDIT-FRAMEWORK.md', 'docs/REFORM-PROPOSALS.md', 'docs/ROADMAP.md
 # Drawing shown under each page title (keys are defined in assets/art.js), plus drawings placed after a given heading.
 ART = {'docs/AUDIT-FRAMEWORK.md': 'method', 'docs/COMPLIANCE-REPORT.md': 'compliance', 'docs/REFORM-PROPOSALS.md': 'changes', 'docs/ROADMAP.md': 'roadmap', 'docs/CLEAR-CODE.md': 'clearcode', 'docs/ZONING.md': 'zoning', 'docs/VALIDATION-SOFTWARE.md': 'validation', 'CONTRIBUTING.md': 'report', 'tools/README.md': 'tools'}
 ART_AFTER = {'docs/AUDIT-FRAMEWORK.md': [('2. The kinds of bugs', 'cats')]}
+SCRIPTS = {'docs/ROADMAP.md': ['assets/treemap.js', 'assets/roadmap-map.js']}  # page-specific scripts
 CURRENT = {'docs/AUDIT-FRAMEWORK.md': 'cur_method', 'docs/ROADMAP.md': 'cur_roadmap'}
 TPL = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +23,7 @@ TPL = """<!DOCTYPE html>
 </header>
 <main class="wrap doc">{body}</main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="{up}about.html">About this site</a>.</p></footer>
-<script src="{up}assets/art.js"></script>
+<script src="{up}assets/art.js"></script>{scripts}
 <script src="{up}assets/menu.js"></script>
 </body></html>
 """
@@ -42,5 +43,5 @@ for rel in PAGES:
     cur = {k: '' for k in ('cur_method', 'cur_roadmap')}
     if rel in CURRENT:
         cur[CURRENT[rel]] = ' aria-current="page"'
-    (ROOT / rel).with_suffix('.html').write_text(TPL.format(title=title, body=body, up=up, nav=nav_html(up, rel[:-3] + '.html'), **cur), encoding='utf-8')
+    (ROOT / rel).with_suffix('.html').write_text(TPL.format(title=title, body=body, up=up, scripts=''.join(f'\n<script src="{up}{x}"></script>' for x in SCRIPTS.get(rel, [])), nav=nav_html(up, rel[:-3] + '.html'), **cur), encoding='utf-8')
     print('wrote', (ROOT / rel).with_suffix('.html').relative_to(ROOT))
