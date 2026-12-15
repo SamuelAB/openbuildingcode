@@ -52,7 +52,7 @@ function compute() {
   const plan = PLANS.find(p => p.id === view.plan);
   dash = { plan };
   const summary = OBCKey.summarize(base.report, base.parsed, ruleById);
-  if (!plan) { dash.code = { summary, key: null, zoning: [], project: null, route: base.route }; return; }
+  if (!plan) { dash.code = { summary, key: null, zoning: OBCKey.zoning(null, base.parsed, base.report), project: null, route: base.route, notes: base.notes || [] }; return; }
   const F = plan.requirements, mid = view.milestone || (plan.project.targets || {}).milestone || F.milestones[0].id;
   view.milestone = mid;
   const snap = OBCPlanCheck.snapshot(base.cols, F, { title: base.name.replace(/\.vim$/, "") });
@@ -62,7 +62,7 @@ function compute() {
   dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence) };
   dash.code = { summary, project: plan.project, route: base.route,
     key: OBCKey.score(plan.project.expected || {}, base.report, base.parsed, base.quality, base.route),
-    zoning: OBCKey.zoning(plan.project, base.parsed) };
+    zoning: OBCKey.zoning(plan.project, base.parsed, base.report), notes: base.notes || [] };
   const ver = OBCTrend.parseName(base.name);
   if (ver && plan.id.toLowerCase() === ver.base.toLowerCase()) addRecord(plan.id, OBCTrend.record({ ...ver, file: base.name, route: base.route, checked: new Date().toISOString() }, { openbepByMilestone, code: dash.code, quality: base.quality }));
   const band = (plan.project.targets || {}).openbep_parameters_filled;

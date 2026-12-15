@@ -72,7 +72,7 @@
       const bad = g.results.filter(x => x.status !== 'pass'); sel['r' + i] = (bad.length ? bad : g.results).map(x => x.element);
       const detail = g.results.filter(x => x.status === 'fail').slice(0, 6).map(x => `${esc(x.where)}${x.checks.length ? ': ' + x.checks.map(c => `${esc(c.fact)} ${esc(c.actual)}${c.unit ? ' ' + esc(c.unit) : ''}, needs ${esc(c.required)}`).join('; ') : ''}`).join('<br>');
       const needs = [...new Set(g.results.flatMap(x => x.missing))];
-      return `<div class="row" data-sel="r${i}"><span class="dot s-${g.worst}"></span><span>${esc(g.title)}</span><span class="muted">${esc(g.article)}</span>
+      return `<div class="row" data-sel="r${i}"><span class="dot s-${g.worst}"></span><span>${esc(g.title)}${g.amended ? '<span class="tag">changed here: refer</span>' : ''}</span><span class="muted">${esc(g.article)}</span>
         <span class="sub">${['fail', 'missing-info', 'pass'].filter(k => g.counts[k]).map(k => g.counts[k] + ' ' + STATUS[k].toLowerCase()).join(' · ')}${needs.length ? ' · needs ' + esc(needs.join(', ')) : ''}${detail ? '<br>' + detail : ''}</span></div>`;
     }).join('');
     const facts = S.blockingFacts.slice(0, 12).map(f => `<div class="row"><span class="dot s-missing-info"></span><span>${esc(f.fact)}</span><span class="num">${f.results}</span><span class="sub">${esc(f.rules.join(', '))}</span></div>`).join('');
@@ -83,7 +83,7 @@
       return `<div class="row" data-sel="${kind}${i}"><span class="dot s-${x.found ? 'pass' : 'fail'}"></span><span>${label}</span><span class="badge ${x.found ? 'ok' : 'no'}">${x.found ? 'found' : 'missed'}</span><span class="sub">${esc(x.why || '')}${got}</span></div>`;
     };
     const unexpected = K ? K.unexpected.slice(0, 20).map((x, i) => { sel['u' + i] = [x.element]; return `<div class="row" data-sel="u${i}"><span class="dot s-fail"></span><span>${esc(x.rule)}</span><span class="muted">${esc(x.where)}</span><span class="sub">Fails, and the answer key does not list it: a new finding or a checker bug.</span></div>`; }).join('') : '';
-    const zon = (Z || []).map(z => `<div class="row"><span class="dot s-${z.result}"></span><span>${esc(z.check)}</span><span class="badge ${z.expected ? (z.matches ? 'ok' : 'no') : ''}">${esc(STATUS[z.result] || z.result)}${z.expected ? (z.matches ? ' · as expected' : ' · expected ' + esc(z.expected.result)) : ''}</span><span class="sub">${esc(z.why)}</span></div>`).join('');
+    const zon = (Z || []).map(z => `<div class="row"><span class="dot s-${z.result}"></span><span>${esc(z.check)}${z.engine ? '' : '<span class="tag">provisional</span>'}</span><span class="badge ${z.expected ? (z.matches ? 'ok' : 'no') : ''}">${esc(STATUS[z.result] || z.result)}${z.expected ? (z.matches ? ' · as expected' : ' · expected ' + esc(z.expected.result)) : ''}</span><span class="sub">${esc(z.why)}</span></div>`).join('');
     const rs = (project || {}).ruleset;
     return `
       <div class="decision ${esc(dec.outcome)}"><b>${esc(DECISION[dec.outcome] || dec.outcome)}</b>${esc(dec.reason)}</div>
@@ -93,13 +93,14 @@
         <div class="tile"><b>${s.pass || 0}</b><span>pass</span></div>
         <div class="tile"><b>${pc(S.decidedShare === null ? null : S.decidedShare * 100)}</b><span>of checkable results decided</span></div>
       </div>
+      ${(v.notes || []).length ? `<div class="note">${v.notes.map(esc).join('<br>')}</div>` : ''}
       ${rs ? `<div class="note"><b>${esc(rs.ruleset_stack_label || rs.ruleset_stack)}</b><br>${esc(rs.gap || '')}</div>` : ''}
       ${K ? `<h3>Answer key: ${K.found} of ${K.total} expected results found${v.route ? ' (' + esc(v.route) + ' route)' : ''}</h3>
         <div class="wide">${bar(K.total ? 100 * K.found / K.total : 0, K.found === K.total ? 'pass' : 'fail', { label: 'Answer key found' })}</div>
         ${K.code.map((x, i) => item(x, i, 'k')).join('')}${K.params.map((x, i) => item(x, i, 'q')).join('')}
         ${K.offRoute ? `<div class="muted">${K.offRoute} expected item(s) can only show on the other export route.</div>` : ''}
         ${unexpected ? `<h3>Failures the answer key does not list (${K.unexpected.length})</h3>${unexpected}` : ''}` : ''}
-      ${zon ? `<h3>Zoning (provisional: no ruleset encodes zoning yet)</h3>${zon}` : ''}
+      ${zon ? `<h3>Zoning</h3>${(Z || []).some(z => !z.engine) ? '<div class="muted">Rows marked provisional are the dashboard\'s own checks from the project file\'s zone limits; the others come from the zoning ruleset.</div>' : ''}${zon}` : ''}
       <h3>Rules, worst first</h3>${rules || '<div class="muted">No rule could be checked.</div>'}
       ${facts ? `<h3>Facts that block a decision</h3><div class="muted">Fill these to turn "missing a fact" into pass or fail. Number = results waiting on it.</div>${facts}` : ''}
       ${K && K.probes.length ? `<h3>Probes: read these by hand</h3>${K.probes.map(p => `<div class="row"><span class="dot s-not-automated"></span><span>${esc(p.check)}</span><span></span><span class="sub">${esc(p.why)}</span></div>`).join('')}` : ''}

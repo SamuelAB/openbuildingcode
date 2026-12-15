@@ -108,6 +108,9 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   ok(zu && zu.result === 'fail' && zu.matches && zs && zs.result === 'pass' && zs.matches, 'zoning: 8 dwellings in H.2-4 fails and 3 storeys passes, as the walk-up answer key expects');
   const assumed = KEY.zoning(proj, { ...base.parsed, provenance: { [base.parsed.elements[0].id]: { dwelling_units: { from: 'assumed' } } } });
   ok(assumed.find(z => z.rule === 'zoning-uses').result === 'missing-info', 'zoning: a dwelling count the reader only assumed is not used');
+  const rep2 = { ...base.report, results: [...base.report.results, { rule: 'zoning-uses', element: base.parsed.elements[0].id, status: 'pass', title: 'Homes allowed in the zone', checks: [{ fact: 'dwelling_units', test: 'max', required: 8, actual: 8, unit: 'homes' }] }] };
+  const Z2 = KEY.zoning(proj, parsed, rep2);
+  ok(Z2.filter(z => z.rule === 'zoning-uses').length === 1 && Z2.find(z => z.rule === 'zoning-uses').engine && Z2.find(z => z.rule === 'zoning-storeys').engine === undefined, 'zoning: a result from the zoning ruleset replaces the provisional check for that rule only');
   const cv = { project: proj, summary: S, key: K, zoning: Z, route: 'native' }, ch = VIEWS.code(cv);
   ok(ch.includes('Answer key: 1 of 3') && ch.includes('Zoning') && clean(ch), 'the building code dashboard renders');
 

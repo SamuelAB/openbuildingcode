@@ -14,6 +14,7 @@
       if (r.status === 'not-applicable') continue;
       let g = byRule.get(r.rule); if (!g) byRule.set(r.rule, g = { rule: r.rule, title: r.title || (ruleById[r.rule] || {}).title || r.rule, article: (r.source || {}).provision || (r.source || {}).article || '', counts: {}, results: [] });
       g.counts[r.status] = (g.counts[r.status] || 0) + 1;
+      if (r.source && r.source.amended_here) g.amended = true;
       g.results.push({ element: r.element, where: label.get(r.element) || r.element, status: r.status, missing: r.missing || [], checks: (r.checks || []).filter(c => c.ok === false).map(c => ({ fact: c.fact, required: c.required, actual: c.actual, unit: c.unit })) });
     }
     const rules = [...byRule.values()].map(g => ({ ...g, worst: Object.keys(g.counts).sort((a, b) => ORDER[a] - ORDER[b])[0] }))
@@ -54,8 +55,17 @@
   // Zoning, from the project file's zone limits and the facts the reader found for the whole building. No ruleset
   // encodes zoning yet (plans/GAPS.md, Open Building Code #4), so these are the dashboard's own provisional checks.
   // Returns [{ rule, check, result: pass|fail|missing-info, why, expected }].
-  function zoning(project, parsed) {
-    const z = ((project || {}).site || {}).zoning; if (!z) return [];
+  // When the report already holds zoning results (the clear-code/zoning ruleset, data/code/zoning.json), those are used
+  // and the provisional checks are only a fallback for rules the ruleset does not have.
+  function zoning(project, parsed, report) {
+    const exp0 = (((project || {}).expected || {}).zoning || []);
+    const fromEngine = [];
+    for (const r of (report && report.results) || []) if (/^zoning-/.test(r.rule) && r.status !== 'not-applicable') {
+      const checks = (r.checks || []).map(c => `${c.fact} ${c.actual ?? '?'}${c.unit ? ' ' + c.unit : ''} (${c.test} ${c.required})`).join('; ');
+      fromEngine.push({ rule: r.rule, check: r.title || r.rule, result: r.status, why: checks || (r.missing && r.missing.length ? 'Needs ' + r.missing.join(', ') : r.plain || ''), engine: true, element: r.element, expected: exp0.find(e => e.rule === r.rule) });
+    }
+    const z = ((project || {}).site || {}).zoning;
+    if (!z) { for (const o of fromEngine) if (o.expected) o.matches = String(o.expected.result).split(' or ').includes(o.result); return fromEngine; }
     const home = parsed.elements.find(e => e.kind === 'home' || e.kind === 'building') || parsed.elements[0] || { facts: {} };
     const f = { ...(home.facts || {}) }, exp = ((project.expected || {}).zoning || []);
     // a fact the reader only assumed (one home, when nothing says how many) is not evidence
@@ -82,6 +92,8 @@
         ...(typeof a !== 'number' || !lot ? { result: 'missing-info', why: `Needs the building area (OB_BuildingArea) and the lot area; the zone allows ${z.coverage_min_pct != null ? z.coverage_min_pct + ' to ' : 'up to '}${z.coverage_max_pct} %.` }
           : (() => { const pc = Math.round(100 * a / lot); return { result: pc <= z.coverage_max_pct && (z.coverage_min_pct == null || pc >= z.coverage_min_pct) ? 'pass' : 'fail', why: `${pc} % of the lot; the zone allows ${z.coverage_min_pct ?? 0} to ${z.coverage_max_pct} %.` }; })()) });
     }
+    for (let i = out.length - 1; i >= 0; i--) if (fromEngine.some(o => o.rule === out[i].rule)) out.splice(i, 1);
+    out.unshift(...fromEngine);
     for (const e of exp) if (!out.some(o => o.rule === e.rule)) out.push({ rule: e.rule, check: e.check, result: 'not-automated', why: 'No check for this yet.', expected: e });
     for (const o of out) if (o.expected) o.matches = String(o.expected.result).split(' or ').includes(o.result);
     return out;
