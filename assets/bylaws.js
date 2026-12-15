@@ -18,7 +18,7 @@
   const ORDER = ['free', 'strings', 'missing', 'paid', 'unchecked'];
   const n = k => rows.filter(r => r.status === k).length;
   const old = rows.filter(r => r.year && +r.year < 2015).length;
-  $('#bl-sum').innerHTML = [[rows.length, 'local by-laws checked'], [n('free'), 'free to read in full'], [n('strings'), 'free but restricted'], [n('missing'), 'not posted online'], [old, 'name a code older than 2015']]
+  $('#bl-sum').innerHTML = [[rows.length - n('unchecked'), 'local by-laws checked'], [n('free'), 'free to read in full'], [n('strings'), 'free but restricted'], [n('missing'), 'not posted online'], ...(n('unchecked') ? [[n('unchecked'), 'listed but not checked yet']] : []), [old, 'name a code older than 2015']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   const provs = [...new Set(rows.map(r => r.prov))].sort((a, b) => rows.filter(r => r.prov === b).length - rows.filter(r => r.prov === a).length);
   let P = 'all', S = 'all';
