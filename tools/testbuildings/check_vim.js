@@ -53,7 +53,7 @@ async function columns(file) {
     console.log('\nAll results that are not pass or not-applicable');
     for (const r of results) if (!['pass', 'not-applicable'].includes(r.status)) console.log(`  ${r.status.padEnd(13)} ${r.rule} (${r.where})${r.missing ? ' needs ' + r.missing.join(', ') : ''}`);
     console.log('\nAll parameter problems');
-    for (const p of problems) console.log(`  ${p.param} ${p.kind}: ${p.text}`);
+    for (const p of problems) console.log(`  ${p.param} ${p.kind}: ${p.text}${p.values.length ? " (" + [...new Set(p.values)].slice(0, 6).join(", ") + ")" : ""}`);
   }
   console.log(`\n${missed ? missed + ' expected item(s) not found' : 'everything expected was found'}`);
   process.exitCode = missed ? 1 : 0;

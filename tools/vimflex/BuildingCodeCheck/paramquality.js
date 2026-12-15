@@ -113,10 +113,20 @@
         add(e, 'instance-type', `${n} is a ${yes(dInst[d]) ? 'instance' : 'type'} parameter here; OpenBEP binds it to ${r.instance === 'type' ? 'types' : 'instances'}.`);
     }
 
-    // 2. values
+    // 2. values. A built-in Revit parameter means something else outside OpenBEP's categories (a floor's
+    // "Height Offset From Level" of 0 is normal; OpenBEP only rules on the ceiling's), so values are
+    // judged only on elements of a listed category, when the element's category is known.
+    const catName = c('catName'), elCat = c('elCat');
+    const IFC = { ifcslab: ['floors', 'roofs', 'structural foundations'], ifcroof: ['roofs'], ifccovering: ['ceilings'], ifcwall: ['walls'], ifcwallstandardcase: ['walls'],
+      ifcdoor: ['doors'], ifcwindow: ['windows'], ifcspace: ['rooms', 'spaces', 'areas'], ifcstair: ['stairs'], ifcstairflight: ['stairs'], ifcrailing: ['railings'],
+      ifcbeam: ['structural framing'], ifccolumn: ['structural columns', 'columns'], ifcfooting: ['structural foundations'], ifcramp: ['ramps'] };
+    const catsOf = el => { const cn = String(catName[elCat[el]] || '').toLowerCase(); if (!cn) return null; return IFC[cn] || (/^ifc/.test(cn) ? null : [cn]); };
+    const outside = (r, el) => { if (!r.categories || !r.categories.length || el === undefined || el < 0) return false; const cs = catsOf(el); if (!cs) return false;
+      const want = r.categories.map(x => x.toLowerCase()); return !cs.some(x => want.includes(x)); };
     for (let i = 0; i < pEl.length; i++) {
       const n = target[pDesc[i]]; if (!n) continue;
       const r = ref[n], e = out.get(n), v = pVal[i] ?? '', k = v.indexOf('|');
+      if (!r.shared && outside(r, pEl[i])) continue;
       const raw = (k >= 0 ? v.slice(0, k) : v).trim(), shown = (k >= 0 ? v.slice(k + 1) : v).trim(), el = pEl[i];
       if (raw === '' && shown === '') { add(e, 'empty', `${n} is empty`, el); continue; }
       const ph = (r.placeholders || []).find(p => p.toLowerCase() === shown.toLowerCase() || p.toLowerCase() === raw.toLowerCase());

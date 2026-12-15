@@ -15,6 +15,11 @@
 #               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
 #   project:  {values}                                  on Project Information
+#   floors:   [{level, outline: [[x, y], ...], type, offset_mm, openings: [[[x, y], ...]], values}]   slab or joist floor
+#   roof:     {level, footprint: [[x, y], ...], type, slope_deg, overhang_mm, sloped_edges: [i, ...]}   edge i = point i to i+1
+#   ground:   {points: [[x, y, z], ...]}                toposurface
+#   view3d:   {name, from: [dx, dy, dz]}                shaded isometric with levels hidden, eye toward 'from'
+#   plans:    made automatically, one per level with walls, cropped to the building, rooms tagged
 import os, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
 from Autodesk.Revit.DB.Architecture import *
@@ -210,6 +215,86 @@ try:
             bip = {'name': BuiltInParameter.PROJECT_NAME, 'number': BuiltInParameter.PROJECT_NUMBER, 'address': BuiltInParameter.PROJECT_ADDRESS,
                    'issue_date': BuiltInParameter.PROJECT_ISSUE_DATE, 'status': BuiltInParameter.PROJECT_STATUS}[k]
             d.ProjectInformation.get_Parameter(bip).Set(str(v))
+    t.Commit()
+
+    # ---------- floors, roof, ground, 3D view ----------
+    def loop(pts, z=0.0):
+        ca = CurveArray()
+        for i in range(len(pts)):
+            a, b = pts[i], pts[(i + 1) % len(pts)]
+            ca.Append(Line.CreateBound(P(a[0], a[1], z), P(b[0], b[1], z)))
+        return ca
+    t = tx(d, 'Envelope')
+    report['floors'] = []
+    for f in SPEC.get('floors', []):
+        lv = LV(f.get('level'))
+        ft, flab = pick(BuiltInCategory.OST_Floors, f.get('type', ''), FloorType)
+        fl = d.Create.NewFloor(loop(f['outline'], lv.Elevation / MM), ft, lv, bool(f.get('structural', False)))
+        if f.get('offset_mm'): fl.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).Set(f['offset_mm'] * MM)
+        d.Regenerate()
+        for o in f.get('openings', []): d.Create.NewOpening(fl, loop(o, lv.Elevation / MM), True)
+        fill(fl, f.get('values', {}), 'floor ' + f.get('name', lv.Name))
+        report['floors'].append('%s: %s' % (lv.Name, flab))
+    R = SPEC.get('roof')
+    if R:
+        # footprint roof; sloped_edges are indexes into the footprint's edges (edge i runs from point i to point i+1)
+        lv = LV(R['level']); rt, rlab = pick(BuiltInCategory.OST_Roofs, R.get('type', ''), RoofType)
+        import clr
+        mref = clr.Reference[ModelCurveArray](ModelCurveArray())
+        # overhang: Revit only offsets pick-wall roofs, so push a convex footprint's points outward instead
+        oh = R.get('overhang_mm', 0); fp = R['footprint']
+        cx = sum(p[0] for p in fp) / float(len(fp)); cy = sum(p[1] for p in fp) / float(len(fp))
+        fp = [[p[0] + (oh if p[0] > cx else -oh), p[1] + (oh if p[1] > cy else -oh)] for p in fp]
+        roof = d.Create.NewFootPrintRoof(loop(fp, lv.Elevation / MM), lv, rt, mref)
+        mca = mref.Value
+        import math
+        sl = set(R.get('sloped_edges', range(len(R['footprint']))))
+        for i, mc in enumerate(mca or []):
+            roof.set_DefinesSlope(mc, i in sl)
+            if i in sl: roof.set_SlopeAngle(mc, math.tan(math.radians(R.get('slope_deg', 30))))
+        report['roof'] = rlab
+    G = SPEC.get('ground')
+    if G:
+        pts = List[XYZ]([P(*p) for p in G['points']])
+        TopographySurface.Create(d, pts); report['ground'] = len(G['points'])
+    t.Commit()
+
+    V = SPEC.get('view3d')
+    if V:
+        t = tx(d, '3D view')
+        vft = [x for x in FilteredElementCollector(d).OfClass(ViewFamilyType).ToElements() if x.ViewFamily == ViewFamily.ThreeDimensional][0]
+        v = View3D.CreateIsometric(d, vft.Id)
+        v.Name = V.get('name', SPEC['name'] + ' 3D')
+        fr = V.get('from', [-1, -1, 0.8])   # where the eye is, relative to the model: default south-west, above
+        fwd = XYZ(-fr[0], -fr[1], -fr[2]).Normalize(); right = fwd.CrossProduct(XYZ.BasisZ).Normalize(); up = right.CrossProduct(fwd)
+        v.SetOrientation(ViewOrientation3D(XYZ(0, 0, 0), up, fwd))
+        v.DisplayStyle = DisplayStyle.ShadingWithEdges
+        for c in (BuiltInCategory.OST_Levels, BuiltInCategory.OST_Grids):
+            try: v.SetCategoryHidden(ElementId(c), True)
+            except Exception: pass
+        t.Commit(); report['view3d'] = v.Name
+
+    # ---------- floor plans: one per level, cropped to the building, rooms tagged ----------
+    t = tx(d, 'Plans')
+    xs = [p[0] for s in segs for p in (s['from'], s['to'])]; ys = [p[1] for s in segs for p in (s['from'], s['to'])]
+    pad = 1500
+    lo, hi = P(min(xs) - pad, min(ys) - pad), P(max(xs) + pad, max(ys) + pad)
+    pft = [x for x in FilteredElementCollector(d).OfClass(ViewFamilyType).ToElements() if x.ViewFamily == ViewFamily.FloorPlan][0]
+    plans = {}   # a level can have several plans (the template's "Site" is on Level 1): prefer the one named after it
+    for v in FilteredElementCollector(d).OfClass(ViewPlan).ToElements():
+        if v.IsTemplate or v.ViewType != ViewType.FloorPlan or not v.GenLevel: continue
+        if v.GenLevel.Id not in plans or v.Name == v.GenLevel.Name: plans[v.GenLevel.Id] = v
+    report['plans'] = []
+    for name, lv in levels.items():
+        if not any(LV(s.get('level')).Id == lv.Id for s in segs): continue   # a roof level has no walls
+        vp = plans.get(lv.Id) or ViewPlan.Create(d, pft.Id, lv.Id)
+        bb = BoundingBoxXYZ(); bb.Min = XYZ(lo.X, lo.Y, -100); bb.Max = XYZ(hi.X, hi.Y, 100)
+        vp.CropBox = bb; vp.CropBoxActive = True; vp.CropBoxVisible = False
+        for rn, rm in rooms.items():
+            if rm.LevelId == lv.Id:
+                pt = rm.Location.Point
+                d.Create.NewRoomTag(LinkElementId(rm.Id), UV(pt.X, pt.Y), vp.Id)
+        report['plans'].append(vp.Name)
     t.Commit()
 
     # ---------- stairs: each in its own edit scope ----------
