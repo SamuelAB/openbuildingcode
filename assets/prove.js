@@ -14,7 +14,19 @@
   const NEW = ' (new parameter to add)';
   const input = s => s.endsWith(NEW) ? `${esc(s.slice(0, -NEW.length))} <span class="tag new">new parameter to add</span>` : esc(s);
 
-  Promise.all([fetch('data/code/objectives.json').then(r => r.json()), fetch('data/proof-tools.json').then(r => r.json())]).then(([O, T]) => {
+  // OpenBEP parameters each goal needs, from the register (openbep.html); the page still works without it
+  const obReg = fetch('data/openbep-register.json').then(r => r.json()).catch(() => null);
+  const obSt = { new: 'new, to add to OpenBEP', extend: 'in OpenBEP, to extend to more elements', builtin_to_add: 'Revit built-in, to list in OpenBEP', exists: 'in OpenBEP', builtin: 'Revit built-in, in OpenBEP' };
+  const obChips = (R, id) => {
+    const names = R && R.goals[id];
+    if (!names || !names.length) return '';
+    const P = Object.fromEntries(R.params.map(p => [p.name, p]));
+    const nNew = names.filter(n => P[n] && P[n].status === 'new').length;
+    return `<p class="ob-goal"><b>Exact OpenBEP parameters</b> <span class="fine">(${names.length}, ${nNew ? nNew + ' still to add' : 'all in OpenBEP or proposed as extensions'}; <a href="openbep.html#add">full list</a>)</span><br>` +
+      names.map(n => { const p = P[n] || { status: 'exists', label: n }; return `<a class="ob-p ${p.status}" href="openbep.html#p-${n.replace(/[^A-Za-z0-9_]+/g, '-')}" title="${esc(p.label + ': ' + obSt[p.status])}">${esc(n)}</a>`; }).join('') + '</p>';
+  };
+
+  Promise.all([fetch('data/code/objectives.json').then(r => r.json()), fetch('data/proof-tools.json').then(r => r.json()), obReg]).then(([O, T, R]) => {
     const areas = T.areas.slice().sort((a, b) => a.rank - b.rank);
     const areaOf = {};
     areas.forEach(a => a.objectives.forEach(o => { if (!areaOf[o]) areaOf[o] = a; }));
@@ -47,7 +59,7 @@
         <p><b>What the code asks for today.</b> ${esc(a.code_asks)}</p>
         <p><b>How a simulation proves it.</b> ${esc(sim.how)}</p>
         <p><b>What it measures.</b> ${esc(sim.measure)} <b>The design passes</b> if it does at least as well as ${esc(sim.benchmark.charAt(0).toLowerCase() + sim.benchmark.slice(1))}</p>
-        <p><b>What the building model must say:</b></p><ul class="inputs">${sim.inputs.map(i => `<li>${input(i)}</li>`).join('')}</ul>
+        <p><b>What the building model must say:</b></p><ul class="inputs">${sim.inputs.map(i => `<li>${input(i)}</li>`).join('')}</ul>${obChips(R, a.id)}
         ${a.next ? `<p><b>Where we are.</b> ${a.build ? `<a href="${esc(a.build)}">${esc(a.next)}</a>` : esc(a.next)}</p>` : ''}
         <details><summary>The goals in the code behind this card</summary>
           <ul class="goals">${goals.map(o => `<li><b>${esc(o.harm)}</b><br>${o.example ? `For example: ${esc(o.example)}` : ''}

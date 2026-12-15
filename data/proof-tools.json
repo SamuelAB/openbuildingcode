@@ -18,8 +18,8 @@
    "simulation": {
     "how": "Put the expected number of people in every room (from the use of each space), start them moving after a realistic delay, and walk each one to the nearest exit along real paths, queueing at doors and stairs. Repeat with each exit blocked in turn. Compare the time with the same building laid out to the minimum rules.",
     "inputs": [
-     "room outlines and uses (OB_MajorOccupancy, Department)",
-     "door clear widths (Width)",
+     "room outlines and uses (OB_MajorOccupancy, OB_RoomUse)",
+     "door clear widths (OB_ClearOpeningWidth (new parameter to add))",
      "stair geometry (Actual Riser Height, Actual Tread Depth, Actual Run Width)",
      "which doors are exits (OB_FireExit)",
      "sprinklers (OB_Sprinklered)"
@@ -85,7 +85,7 @@
      "door types and whether they close by themselves (OB_OperationType)",
      "separations and their ratings (Fire Rating, OB_FireCompartmentBoundary)",
      "sprinklers (OB_Sprinklered)",
-     "wall and ceiling finishes (flame-spread rating (new parameter to add))"
+     "wall and ceiling finishes (OB_SurfaceFlameSpreadRating)"
     ],
     "measure": "Time until smoke reaches head height on every escape path, compared with the time people pass.",
     "benchmark": "The same building with the minimum separations and closures the code requires."
@@ -141,11 +141,11 @@
     "how": "Drive a wheelchair agent of standard size from the entrance to every room. It can only pass where the clear width fits it, cannot climb a step or a threshold over 13 mm, uses ramps up to 1 in 12 and lifts. Measure which rooms it reaches, how much further it travels than a walking person, whether it can turn around in each room, and whether every control is within its reach range.",
     "inputs": [
      "room outlines and floor levels",
-     "door clear widths and thresholds (Width, threshold (new parameter to add))",
+     "door clear widths and thresholds (OB_ClearOpeningWidth, OB_ThresholdHeight (new parameter to add))",
      "ramps and their slope",
      "lifts",
      "barrier-free features (OB_BarrierFreeFeatures)",
-     "control and counter heights (mounting height (new parameter to add))"
+     "control and counter heights (Elevation from Level)"
     ],
     "measure": "Share of rooms reached; detour compared with walking; turning space in each room; controls within reach.",
     "benchmark": "Barrier-free rules: 1 000 mm paths, 850 mm doors, 13 mm thresholds, ramps up to 1 in 12, controls 400 to 1 200 mm high (Articles 3.8.3.2., 3.8.3.5., 3.8.3.6., 3.8.3.8.)."
@@ -188,7 +188,7 @@
      "stair geometry (Actual Riser Height, Actual Tread Depth)",
      "guards (Railing Height, OB_InfillType)",
      "floor slip resistance (OB_NonSlipSurface, OB_SlipResistance (new parameter to add))",
-     "threshold heights (new parameter to add)",
+     "threshold heights (OB_ThresholdHeight (new parameter to add))",
      "headroom (OB_Headroom)",
      "pools and water"
     ],
@@ -332,7 +332,7 @@
     "how": "For every heat source in the model, draw its required clearance zone and find every combustible element inside it; read each product's certification from its data and flag uncertified equipment.",
     "inputs": [
      "appliance and chimney positions",
-     "clearance to combustibles (new parameter to add)",
+     "clearance to combustibles (OB_ClearanceToCombustibles (new parameter to add))",
      "certification (OB_ListingCertification)",
      "combustible elements (OB_CombustibleConstruction)"
     ],
@@ -375,10 +375,10 @@
    "simulation": {
     "how": "Grow a fire in each room and calculate when the nearest detector activates (ceiling jet), then trace the alarm sound from each sounder through walls and closed doors to every bed and compare it with the level needed to wake a sleeper.",
     "inputs": [
-     "detector and sounder positions and types (OB_ListingCertification)",
+     "detector and sounder positions and types (OB_ListingCertification, OB_DetectorType, OB_Interconnected)",
      "ceiling heights",
-     "door and wall sound reduction (sound rating (new parameter to add))",
-     "bedroom locations (Department)"
+     "door and wall sound reduction (OB_STC), and how loud the alarm is (sound output (new parameter to add))",
+     "bedroom locations (OB_SleepingRoom)"
     ],
     "measure": "Detection time per room; sound level at every pillow.",
     "benchmark": "A layout that meets the alarm placement rules."
@@ -432,8 +432,8 @@
     "inputs": [
      "assembly layers in order (Structure)",
      "insulation (Thermal Resistance (R) - analytical properties)",
-     "vapour permeance of each layer (new parameter to add)",
-     "air leakage (OB_AirLeakageRate_Lsm2)",
+     "vapour permeance of each layer (OB_VapourPermeance (new parameter to add))",
+     "air leakage (OB_AirLeakageRate)",
      "place (climate)"
     ],
     "measure": "Hours each layer stays above the moisture level where mould grows.",
@@ -484,8 +484,8 @@
     "inputs": [
      "room volumes and uses",
      "fans and their flow",
-     "air leakage (OB_AirLeakageRate_Lsm2)",
-     "soil gas barrier (new parameter to add)"
+     "air leakage (OB_AirLeakageRate)",
+     "soil gas barrier (OB_SoilGasBarrier (new parameter to add))"
     ],
     "measure": "Fresh air per person in each room; peak carbon dioxide.",
     "benchmark": "The ventilation rates in the code and CSA F326."
@@ -530,9 +530,9 @@
    "simulation": {
     "how": "Move a child-sized and an adult reach zone along every path and flag hot or live surfaces inside it; trace air from garages and storage rooms into living spaces with an airflow model.",
     "inputs": [
-     "surface temperatures of chimneys and appliances (new parameter to add)",
+     "surface temperatures of chimneys and appliances (OB_SurfaceTemperatureMax (new parameter to add))",
      "positions of electrical equipment",
-     "air sealing between garage and house (OB_AirLeakageRate_Lsm2)",
+     "air sealing between garage and house (OB_AirLeakageRate)",
      "storage rooms and what they hold"
     ],
     "measure": "Hot or live surfaces within reach; gas reaching bedrooms.",
@@ -576,7 +576,7 @@
     "how": "Mark every door and window an intruder can reach from the ground or a balcony and check its hardware data; check each entrance door has a viewer or sidelight; walk an agent into every enclosed space and check it can open the way out from inside.",
     "inputs": [
      "door and window positions and heights above grade",
-     "hardware and strike plates (new parameter to add)",
+     "hardware and strike plates (OB_ForcedEntryResistant (new parameter to add))",
      "viewers and sidelights",
      "door operation (OB_OperationType)"
     ],
@@ -675,7 +675,7 @@
     "inputs": [
      "members, sizes and materials (Structure)",
      "connections",
-     "design loads (OB_DesignLoad_kNm)",
+     "design loads (OB_DesignLiveLoad, OB_DesignLineLoad on guards)",
      "place (for climate and earthquake data)"
     ],
     "measure": "Ratio of load to capacity for every member; deflection and vibration.",
@@ -819,7 +819,7 @@
     "inputs": [
      "assemblies (Thermal Resistance (R) - analytical properties)",
      "windows (Heat Transfer Coefficient (U) - analytical properties)",
-     "air leakage (OB_AirLeakageRate_Lsm2)",
+     "air leakage (OB_AirLeakageRate)",
      "place (design temperature)"
     ],
     "measure": "Room temperature on the coldest day.",
