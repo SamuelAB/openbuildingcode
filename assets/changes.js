@@ -15,6 +15,7 @@
     ['High-severity bugs closed', `${high.filter(i => covered.has(i.id)).length} of ${high.length}`]
   ].map(([l, n]) => `<div class="stat"><b>${n}</b>${l}</div>`).join('');
   let n = 0;
+  const first = t => { const m = String(t).match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t; };
   for (const l of levels) {
     const intro = document.querySelector(`[data-level-intro="${l.id}"]`);
     if (intro) intro.textContent = l.intro || '';
@@ -25,7 +26,8 @@
       let codes = (f.level || 'national') === 'national' ? ['CA'] : [...new Set((f.closes || []).map(c => c.split('-')[0]).filter(c => c !== 'CA'))];
       if (!codes.length) codes = ['CA'];
       const fl = c => window.BCFlag ? BCFlag(c, 1) : '';
-      return codes.length === 1 ? fl(codes[0]) + esc(NAMES[codes[0]] || codes[0]) : codes.map(c => `<span title="${esc(NAMES[c] || c)}">${fl(c).replace('alt=""', `alt="${esc(NAMES[c] || c)}"`)}</span>`).join('');
+      if (codes.length <= 3) return codes.map(c => `<span class="flagged">${fl(c)}${esc(NAMES[c] || c)}</span>`).join('');
+      return codes.map(c => `<span title="${esc(NAMES[c] || c)}">${fl(c).replace('alt=""', `alt="${esc(NAMES[c] || c)}"`)}</span>`).join('') + `<span class="count">${codes.length} provinces and territories</span>`;
     };
     box.innerHTML = fixDoc.fixes.filter(f => (f.level || 'national') === l.id).map(f => `
     <article class="fixcard with-art" id="${f.id}">
@@ -33,6 +35,8 @@
       <div>
       <p class="where">${flagsFor(f)}</p>
       <h3>${++n}. ${esc(f.title)}</h3>
+      <p class="gist">${esc(first(f.fix))}</p>
+      <details class="fix-more"><summary>The problem, the full fix${f.safety ? ', the safety check' : ''} and the ${f.closes.filter(id => byId[id]).length} bugs it closes</summary>
       <div class="pair">
         <div class="box key"><p class="lbl">The problem</p><p>${esc(f.problem)}</p></div>
         <div class="box fix"><p class="lbl">The fix</p><p>${esc(f.fix)}</p></div>
@@ -45,8 +49,14 @@
         ${f.safety.sources && f.safety.sources.length ? `<p class="src">Sources: ${f.safety.sources.map(x => `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>`).join(' · ')}</p>` : ''}
       </div>` : ''}
       <p class="closes">Closes ${f.closes.filter(id => byId[id]).map(id => `<a href="bugs.html#${id}" title="${esc(byId[id].title)}">${id}</a>`).join('')}</p>
+      </details>
       </div>
     </article>`).join('');
     if (window.BCArt) BCArt.watch(box);
   }
+  // open the card a link points at, and one button to open or close them all
+  const openHash = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); const d = el && el.querySelector('details.fix-more'); if (d) { d.open = true; el.scrollIntoView(); } };
+  openHash(); addEventListener('hashchange', openHash);
+  const all = document.querySelector('#fix-all');
+  if (all) all.onclick = () => { const ds = [...document.querySelectorAll('details.fix-more')], open = ds.some(d => !d.open); ds.forEach(d => d.open = open); all.textContent = open ? 'Close all details' : 'Open all details'; };
 })();
