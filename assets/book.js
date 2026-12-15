@@ -216,10 +216,9 @@
 
   const tableHtml = t => `<figure class="bk-tab">${t.caption ? `<figcaption>${esc(t.caption)}</figcaption>` : ''}<div class="table-wrap"><table><thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row => `<tr>${row.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="bk-tnote">${esc(t.note)}</p>` : ''}</figure>`;
   const tablesOf = r => [].concat(r.table || [], tabDoc.tables[r.id] || []);
-  let nFig = 0, nTab = 0;
   const rule = (r, num) => {
     const art = window.BKArt ? BKArt.rule(r) : '', tabs = tablesOf(r);
-    if (art) nFig++; if (tabs.length) nTab++;
+
     const chips = (r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join(' ') + (r.applies_to ? ' <a class="chip ok" href="check.html" title="The house checker tests this rule on a 3D model">checked automatically</a>' : '');
     return `<article class="bk-rule${art ? ' has-fig' : ''}" id="r-${r.id}" data-q="${esc((num + ' ' + r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
       <div class="bk-rt"><h4><a class="num" href="#r-${r.id}" title="Link to rule ${num}">${num}</a> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
@@ -274,7 +273,6 @@
     if (q) { const first = document.querySelector('.bk-ch:not(.dim)'); if (first && first.id !== 'to-do') window.scrollTo({top: first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 8}); }
     spy();
   });
-  $('#bk-stats').textContent = `${fmt(nFig)} rules have their own drawing and ${nTab} have a table.`;
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   spy();
 

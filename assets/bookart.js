@@ -49,6 +49,11 @@
   const clrV = (v, below, above, lb = 'AT LEAST') => R(40, 112, 110, 16, 'equip') + T(158, 124, below, 'start') + R(40, 14, 110, 18, 'wood') + T(158, 27, above, 'start') + dV(95, 32, 112, lb, v);
   // wall and property line in plan
   const lot = (v, lb, name = 'HOUSE') => R(24, 36, 76, 80, 'poche') + T(62, 80, name) + P('M216 12V140', 'lot') + TV(232, 76, 'PROPERTY LINE') + dH(100, 216, 84, lb, v);
+  // site plan far from a fire station: the drive from the station, then the limiting distance counted at half
+  const far = name => R(8, 20, 34, 22, 'poche') + T(25, 54, ['FIRE', 'STATION']) + ext('M42 18V8M110 26V8') + dH(42, 110, 14, 'ROAD DISTANCE', '') +
+    P('M42 31H110V100H118', 'flow') + P('M112 96L118 100L112 104', 'flow') + T(102, 80, ['ARRIVES IN', 'OVER 10 MIN', 'ON 1 CALL', 'IN 10'], 'end') +
+    R(120, 76, 64, 48, 'poche') + T(152, 92, [name, 'NOT', 'SPRINKLERED']) + P('M236 30V146', 'lot') + TV(248, 88, 'PROPERTY LINE') +
+    ext('M184 72V52M236 52V52') + dH(184, 236, 58, 'REAL', '') + ext('M184 126V138M210 126V138') + dHb(184, 210, 132, 'COUNTS AS HALF', '');
   // two things in plan with a distance between them
   const apart = (v, a, b, lb = 'AT LEAST') => R(24, 40, 46, 52, 'poche') + T(47, 108, a) + R(190, 40, 46, 52, 'poche') + T(213, 108, b) + dH(70, 190, 70, lb, v);
   // layers of an assembly, cut through; each row {n: label, c: class, h: height}
@@ -375,8 +380,8 @@
     // ---- second pass: rules that had no drawing yet
     'spatial-scope': () => [30, 96, 162].map(x => R(x, 40, 62, 60, 'poche') + T(x + 31, 74, 'HOME')).join('') + T(130, 124, 'HOMES SIDE BY SIDE, NONE STACKED:') + T(130, 137, 'THE HOUSE SPACING RULES APPLY'),
     'house-spatial-scope': () => R(40, 40, 86, 60, 'poche') + R(134, 40, 86, 60, 'poche') + T(83, 74, 'HOME') + T(177, 74, 'HOME') + T(130, 126, 'DETACHED, SEMI-DETACHED OR ROW HOUSES'),
-    'spatial-slow-fire-dept': () => lot('HALF THE DISTANCE', 'COUNT ONLY', 'BUILDING'),
-    'house-spatial-slow-fire-dept': () => lot('HALF THE DISTANCE', 'COUNT ONLY'),
+    'spatial-slow-fire-dept': () => far('BUILDING'),
+    'house-spatial-slow-fire-dept': () => far('HOUSE'),
     'spatial-walls': () => lot('SHARE OF OPENINGS', 'WALL RATED BY ITS', 'BUILDING'),
     'house-spatial-face': () => P('M24 20H90V76H130V132H24Z', 'poche') + T(60, 80, 'HOUSE') + P('M216 12V140', 'lot') + TV(232, 76, 'PROPERTY LINE') + dH(90, 216, 50, 'PORTION 1', '') + dH(130, 216, 108, 'PORTION 2', ''),
     'part3-scope': () => P('M20 134H240', 'grade') + R(90, 14, 80, 120, 'poche') + P('M90 44H170M90 74H170M90 104H170', 'flr') + ext('M174 14H200M174 134H200') + dV(194, 14, 134, 'MORE THAN', '3 STOREYS') + T(50, 70, ['LARGE-', 'BUILDING', 'RULES']),

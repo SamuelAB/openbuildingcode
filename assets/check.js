@@ -35,26 +35,30 @@
     const m = BCZoning.matchTown(hit, towns);
     if (!m) { $('#site').innerHTML = '<p class="fine">We could not place that address in a Canadian city or town.</p>'; return; }
     placeId = m.town.id; showPlace();
-    $('#site').innerHTML = `<p class="fine">Asking ${esc(m.town.name)}'s zoning map…</p>`;
-    const z = await BCZoning.lookup(m.town.id, hit.lat, hit.lon);
-    site = { hit, m, z };
-    $('#site').innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km });
+    $('#site').innerHTML = `<p class="fine">Asking ${esc(m.town.name)}'s zoning map and finding the nearest fire station…</p>`;
+    const [z, f] = await Promise.all([BCZoning.lookup(m.town.id, hit.lat, hit.lon), BCZoning.fire(hit.lat, hit.lon)]);
+    site = { hit, m, z, f };
+    $('#site').innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km }) + BCZoning.fireCard(f, { address: hit.label });
     run();
   });
   // the zoning facts a model can be compared with today
   function siteChecks(parsed) {
-    if (!site || site.z.status !== 'found') return '';
-    const f = site.z.facts, home = (parsed.elements || []).find(e => e.kind === 'home') || {}, hf = home.facts || {};
-    const rows = [];
+    if (!site) return '';
+    const f = site.z.status === 'found' ? site.z.facts : {}, home = (parsed.elements || []).find(e => e.kind === 'home') || {}, hf = home.facts || {};
+    const rows = [], fs = site.f;
+    if (fs && fs.status === 'found' && fs.nearest.minutes != null) {
+      const spr = hf.sprinklered === true, slow = fs.verdict === 'slow' || fs.verdict === 'likely-slow';
+      rows.push([spr || !slow ? 'ok' : 'miss', `Fire department: nearest station ${esc(fs.nearest.name)}, ${fs.nearest.minutes} min drive. ${spr ? 'The model is sprinklered, so the full limiting distance counts.' : slow ? 'Probably over 10 minutes from the call, so count half the distance to the property line when sizing windows and walls facing it (9.10.15.3), or sprinkler the house.' : 'Probably within 10 minutes, so the full distance to the property line counts.'}`]);
+    }
     if (f.storeys_max) rows.push(hf.storeys != null ? [hf.storeys <= f.storeys_max.value ? 'ok' : 'no', `Storeys: ${hf.storeys} in the model; at most ${f.storeys_max.value} in zone ${esc(f.zone.value)}`] : ['miss', `Storeys: not in the model; at most ${f.storeys_max.value} in zone ${esc(f.zone.value)}`]);
     if (f.height_max_m) rows.push(['miss', `Height: at most ${f.height_max_m.value} m in zone ${esc(f.zone.value)}. The checker doesn't measure building height yet, so check it on the elevations.`]);
     const sb = ['front_setback_min_m', 'side_setback_min_m', 'rear_setback_min_m'].filter(k => f[k]);
     if (sb.length) rows.push(['miss', `Setbacks: ${sb.map(k => `${k.split('_')[0]} ${f[k].value} m`).join(', ')}. The model has no lot lines, so setbacks can't be measured from it.`]);
     if (f.coverage_max_pct) rows.push(['miss', `Lot coverage: at most ${f.coverage_max_pct.value}%${hf.building_area ? `; the footprint is ${Math.round(hf.building_area)} m², so the lot must be at least ${Math.ceil(hf.building_area / (f.coverage_max_pct.value / 100))} m²` : ''}.`]);
     if (!rows.length) return '';
-    return `<div class="box info ck-applies"><p class="lbl">Zoning at ${esc(site.hit.label)}</p>
+    return `<div class="box info ck-applies"><p class="lbl">Site facts at ${esc(site.hit.label)}</p>
       <ul class="zn-checks">${rows.map(([s, t]) => `<li class="ck-${s}"><b>${s === 'ok' ? 'Pass' : s === 'no' ? 'Fail' : 'To check'}</b> ${t}</li>`).join('')}</ul>
-      <p class="fine">Zoning is checked against the city's own map and the by-law rules listed above; it is not part of the building code report.</p></div>`;
+      <p class="fine">Zoning comes from the city's own map and by-law; the fire station and drive time come from OpenStreetMap.</p></div>`;
   }
 
   async function applies(id) {
