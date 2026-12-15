@@ -1,0 +1,21 @@
+{
+  "$schema": "../vxwf.schema.json",
+  "name": "Building code check",
+  "version": "0.1.0",
+  "author": "openbuildingcode",
+  "company": "openbuildingcode",
+  "menu": "Building code check",
+  "entry": "index.html",
+  "mcpTools": [
+    {
+      "name": "obc_check",
+      "description": "Check the loaded model against the National Building Code of Canada 2020 Part 9 pilot rules (openbuildingcode.ca). Returns the decision (approve, refer, incomplete or reject), the count of results by status (pass, fail, missing-info, not-automated, not-applicable), and, for each failed or undecided result, the rule, the element and the facts it is missing.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "obc_presence",
+      "description": "For each part of the design the building code check reads (project, room, stair, guard, door, window, smoke alarm, separation), list the OpenBEP parameters it needs and how many model elements have each one filled, empty or absent.",
+      "inputSchema": { "type": "object", "properties": {} }
+    }
+  ]
+}
