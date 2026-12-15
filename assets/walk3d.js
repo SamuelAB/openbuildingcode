@@ -419,7 +419,7 @@
       const cs = cellsOf(sp); let zl = Infinity, zh = -Infinity; for (let i = 2; i < sp.tris.length; i += 3) { zl = Math.min(zl, sp.tris[i]); zh = Math.max(zh, sp.tris[i]); }
       for (const c of cs) for (const i of G.byCell.get(c) || []) if (roomOf[i] >= 0 && G.z[i] > zl - 200 && G.z[i] < zh) names[roomOf[i]].set(sp.name, (names[roomOf[i]].get(sp.name) || 0) + 1);
     });
-    els.forEach(e => { if (!e.room || e.kind === 'door') return; for (const c of cellsOf(e)) for (const i of G.byCell.get(c) || []) if (roomOf[i] >= 0) names[roomOf[i]].set(e.room, (names[roomOf[i]].get(e.room) || 0) + 1); });
+    els.forEach(e => { if (!e.room || e.kind === 'door') return; let zl = Infinity; for (let i = 2; i < e.tris.length; i += 3) zl = Math.min(zl, e.tris[i]); for (const c of cellsOf(e)) for (const i of G.byCell.get(c) || []) if (roomOf[i] >= 0 && G.z[i] < zl + 300 && G.z[i] > zl - 3500) names[roomOf[i]].set(e.room, (names[roomOf[i]].get(e.room) || 0) + 1); });
     // line the model's storey list up with the floors we found (some files shift heights when moved to the origin)
     const bins = new Map(); for (let i = 0; i < N; i++) if (!isGround(i)) { const b = Math.round(G.z[i] / 50); bins.set(b, (bins.get(b) || 0) + 1); }
     const peaks = [...bins].filter(([, n]) => n * C * C >= 4e6).map(([b]) => b * 50);
@@ -529,12 +529,20 @@
       return { name: e.name, type: e.type, x, y, z: zc, height, heightOk: height != null && height >= 400 && height <= 1200, approach: reach <= 600, ceiling: height != null && height > 2000 };
     }).filter(it => !it.ceiling);
     items.forEach(it => { it.ok = it.heightOk && it.approach; });
+    // smoke alarms (any device named smoke alarm or detector, in English or French): where they are and the floor below them
+    const SMOKE = /smoke|fum[ée]e|d[ée]tecteur|S531/i;
+    const alarms = els.filter(e => e.kind === 'control' && (SMOKE.test(e.name || '') || SMOKE.test(e.type || '') || SMOKE.test(String(e.props && (e.props.Type || e.props.Family) || '')))).map(e => {
+      const t = e.tris; let x = 0, y = 0, zl = Infinity, zh = -Infinity, n = t.length / 3; for (let i = 0; i < t.length; i += 3) { x += t[i]; y += t[i + 1]; zl = Math.min(zl, t[i + 2]); zh = Math.max(zh, t[i + 2]); } x /= n; y /= n;
+      const k = Math.floor((x - G.x0) / C), j = Math.floor((y - G.y0) / C); let node = -1, bz = -Infinity;
+      for (let dj = -2; dj <= 2 && node < 0; dj++) for (let dk = -2; dk <= 2; dk++) { const a = G.byCell.get((j + dj) * W + (k + dk)); if (a) for (const i of a) if (G.z[i] < zl && G.z[i] > bz && G.kind(i) !== 'ground') { bz = G.z[i]; node = i; } }
+      return { name: e.name, type: e.type, x, y, z: zh, node, room: node >= 0 ? roomOf[node] : -1, height: node >= 0 ? zh - G.z[node] : null };
+    }).filter(a => a.x === a.x);
 
     // floor levels to draw, from the heights where there is the most floor
     const pk = [...bins].filter(([b, n]) => n * C * C >= 3e6).sort((a, b) => a[0] - b[0]).map(([b]) => b * 50);
     const levels = []; for (const z of pk) { const l = levels[levels.length - 1]; if (l && z - l.z < 1200) { if ((bins.get(z / 50) || 0) > l.n) { l.z = z; l.n = bins.get(z / 50); } } else levels.push({ z, n: bins.get(z / 50) || 0 }); }
     levels.forEach(l => { l.name = levelName(l.z); });
-    return { version: VERSION, G, walk, wc, clr, starts, startNote, sky, doorAt, roomOf, rooms: main, hazards: hz, items, traffic, trips, levels, groundZ, ms: Date.now() - t0,
+    return { version: VERSION, G, walk, wc, clr, starts, startNote, sky, doorAt, roomOf, rooms: main, hazards: hz, items, alarms, traffic, trips, levels, groundZ, ms: Date.now() - t0,
       doors: doors.map(([e, di]) => doorPlan(e, di)) };
 
     // each door as an architect draws it in plan: the opening, the leaf and its swing
@@ -569,6 +577,6 @@
     }
   }
 
-  const api = { VERSION, fromIfc, fromVim, build, run, path, ifcProps };
+  const api = { VERSION, fromIfc, fromVim, build, run, path, ifcProps, dijkstra, walkEdge };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.BCWalk3D = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -7,7 +7,15 @@
   const loaded = {};
   const script = src => loaded[src] || (loaded[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load ' + src)); document.head.appendChild(s); }));
   const href = name => { const el = [...document.scripts].find(x => x.src.includes('walk-ui.js')); const v = el ? (el.src.split('?v=')[1] || '') : ''; return `assets/vendor/${name}.js` + (v ? '?v=' + v : ''); };
-  let res = null, level = 0, shown = -1, three = null, modelName = '';
+  let res = null, level = 0, shown = -1, shownFire = -1, three = null, modelName = '', tr = null, colour = 'access';
+  const topt = { use: 'dwelling', sprinklered: false, stairsAreExits: false };
+  // travel distance to the way out (assets/travel.js), coloured on the plan from green (near) to red (at or past the limit)
+  function runTravel() { tr = window.BCTravel ? BCTravel.travel(res, topt, BCWalk3D) : null; }
+  // when the smoke alarms sound (assets/smokealarm.js)
+  let sa = null; const sopt = { growth: 'fast' };
+  function runAlarms() { sa = window.BCSmokeAlarm ? BCSmokeAlarm.analyse(res, sopt, BCWalk3D) : null; }
+  const secs = t => !isFinite(t) ? 'never' : t < 90 ? Math.round(t) + ' s' : (t / 60).toFixed(1).replace(/\.0$/, '') + ' min';
+  const heat = (d, lim) => { const t = Math.min(1, d / lim); return t < .5 ? [60 + 380 * t, 170, 90] : [250, 170 - 260 * (t - .5), 90 - 120 * (t - .5)].map(Math.round); };
   const status = t => { $('#walk-status').textContent = t; };
 
   // ---------- gallery ----------
@@ -48,6 +56,8 @@
       await new Promise(r => setTimeout(r, 30));
       res = BCWalk3D.run(model);
       res.model = model;
+      runTravel();
+      runAlarms();
       level = Math.max(0, res.levels.findIndex(l => Math.abs(l.z - res.groundZ) < 600));
       status(`${name}: ${res.rooms.length} rooms on ${res.levels.length} levels, walked in ${(res.ms / 1000).toFixed(1)} s.`);
       $('#walk-out').hidden = false;
@@ -82,13 +92,13 @@
     for (let i = 0; i < G.N; i++) { if (!isFinite(res.wc.dist[i]) || Math.abs(G.z[i] - z) > 900 || G.kind(i) === 'ground') continue; const c0 = G.cell[i], x = c0 % G.W, y = (c0 / G.W) | 0;
       for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= R * R) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < G.W && Y < G.H) cover[Y * G.W + X] = 1; } }
     const cls = new Uint8Array(G.W * G.H); // 0 nothing, 1 wheel, 2 walk, 3 nobody, 4 stair wheel?, 5 wall, 6 furniture, 7 outside path
-    const stairCell = new Uint8Array(G.W * G.H);
+    const stairCell = new Uint8Array(G.W * G.H), nodeOf = new Int32Array(G.W * G.H).fill(-1);
     let k0 = G.W, k1 = -1, j0 = G.H, j1 = -1;
     for (let j = 0; j < G.H; j++) for (let k = 0; k < G.W; k++) {
       const cell = j * G.W + k, i = nodeAt(G, cell, z); let c = 0;
       const ob = G.obst.get(cell) || [];
       if (ob.some(([p, q]) => p <= cut && q >= cut && q - p > 150)) c = 5;
-      else if (i >= 0 && G.kind(i) !== 'ground') { c = isFinite(res.wc.dist[i]) || (cover[cell] && isFinite(res.walk.dist[i])) ? 1 : isFinite(res.walk.dist[i]) ? 2 : 3; if (G.kind(i) === 'stair') stairCell[cell] = 1; }
+      else if (i >= 0 && G.kind(i) !== 'ground') { nodeOf[cell] = i; c = isFinite(res.wc.dist[i]) || (cover[cell] && isFinite(res.walk.dist[i])) ? 1 : isFinite(res.walk.dist[i]) ? 2 : 3; if (G.kind(i) === 'stair') stairCell[cell] = 1; }
       else if (ob.some(([p, q]) => q > z + 25 && p < cut)) c = 6;
       else if (i >= 0 && isFinite(res.walk.dist[i]) && res.walk.dist[i] < 3000) c = 7;
       cls[cell] = c;
@@ -101,6 +111,9 @@
     for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) {
       const cell = j * G.W + k, t = cls[cell]; if (!t) continue;
       let col = t === 1 ? PAL.wc : t === 2 ? PAL.wk : t === 3 ? PAL.no : t === 5 ? PAL.wall : t === 6 ? PAL.furn : PAL.no, a = t === 7 ? 90 : 255;
+      const ni = nodeOf[cell];
+      if (ni >= 0 && colour === 'alarm' && sa && sa.alarms.length) { const tt = BCSmokeAlarm.timeAt(sa, ni); col = isFinite(tt) ? heat(tt, 120) : PAL.no; }
+      if (ni >= 0 && colour === 'distance' && tr) col = isFinite(tr.dist[ni]) ? heat(tr.dist[ni] / 1000, tr.limit || 30) : PAL.no;
       if (stairCell[cell] && (k + j) % 7 === 0) col = col.map(v => Math.max(0, Math.min(255, v + PAL.st)));
       const o = ((j1 - j) * cw + (k - k0)) * 4; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = a;
     }
@@ -120,6 +133,10 @@
       if (k !== 'ok' && d.used) { const mx = (d.jambs[0][0] + d.jambs[1][0]) / 2, my = (d.jambs[0][1] + d.jambs[1][1]) / 2; let ty = Y(my) - fs * .5; const hit = stopsHere.find(([sx, sy]) => Math.abs(sx - X(mx)) < 2.5 * fs && Math.abs(sy - ty) < 1.6 * fs); if (hit) ty = hit[1] - 1.5 * fs; s += `<text x="${X(mx)}" y="${ty}" font-size="${fs * .8}" text-anchor="middle" class="walk-dlbl ${k}">${d.clear} mm</text>`; }
       s += '</g>';
     });
+    const onLevel = on;
+    if (colour === 'distance' && tr) { const T = tr.levels.find(t => Math.abs(t.z - z) < 1); if (T && T.at >= 0) { const pts = BCWalk3D.path(tr.prev, T.at).filter(n => onLevel(G.z[n])).map(n => `${X(G.cx(n))},${Y(G.cy(n))}`).join(' '); s += `<polyline points="${pts}" class="walk-route far" stroke-width="${fs / 3}"/><circle cx="${X(G.cx(T.at))}" cy="${Y(G.cy(T.at))}" r="${fs * .7}" class="walk-far"/>`; } }
+    if (sa) sa.alarms.forEach(a => { if (a.node < 0 || !onLevel(G.z[a.node])) return; s += `<g class="walk-alarm"><title>${esc(a.name)}</title><circle cx="${X(a.x)}" cy="${Y(a.y)}" r="${fs * .75}"/><text x="${X(a.x)}" y="${Y(a.y) + fs * .35}" font-size="${fs}" text-anchor="middle">S</text></g>`; });
+    if (colour === 'alarm' && sa && shownFire >= 0) { const f = sa.fires[shownFire]; if (f && f.alarm && onLevel(G.z[f.at])) { const pts = BCWalk3D.path(sa.near.prev, f.at).reverse().filter(n => onLevel(G.z[n])).map(n => `${X(G.cx(n))},${Y(G.cy(n))}`).join(' '); s += `<polyline points="${pts}" class="walk-route smoke" stroke-width="${fs / 3}"/><g class="walk-fire"><circle cx="${X(G.cx(f.at))}" cy="${Y(G.cy(f.at))}" r="${fs * .8}"/><text x="${X(G.cx(f.at))}" y="${Y(G.cy(f.at)) + fs * .35}" font-size="${fs}" text-anchor="middle">F</text></g>`; } }
     if (shown >= 0) {
       const r = res.rooms[shown], pts = (P, i) => BCWalk3D.path(P.prev, i).filter(n => on(G.z[n])).map(n => `${X(G.cx(n))},${Y(G.cy(n))}`).join(' ');
       if (r.iw >= 0) s += `<polyline points="${pts(res.walk, r.iw)}" class="walk-route walker" stroke-width="${fs / 4}" stroke-dasharray="${fs} ${fs * .7}"/>`;
@@ -163,11 +180,14 @@
       <div class="stat"><b>${R.hazards.length}</b><small>places where people could trip, fall or hit their head</small></div>
       ${noWay.length ? `<div class="stat"><b>${noWay.length}</b><small>rooms no one could reach: the model may be missing a door, or has a stair the walkers could not climb</small></div>` : ''}</div>`;
     if (R.startNote) h += `<p class="box warn">${esc(R.startNote)}</p>`;
+    h += `<label class="walk-colour">Colour the plan by <select id="walk-colour"><option value="access">who can get there</option><option value="distance">distance to an exit</option><option value="alarm">when the smoke alarms sound</option></select></label>`;
     h += `<div class="walk-levels" role="group" aria-label="Floor">${R.levels.map((l, i) => `<button type="button" data-l="${i}" class="${i === level ? 'on' : ''}">${esc(l.name)}${R.levels.filter(o => o.name === l.name).length > 1 ? ` <span class="fine">${(l.z / 1000).toFixed(1)} m</span>` : ''}</button>`).join('')}</div>
       <div class="walk-legend"><span><span class="k wc"></span>A wheelchair user gets here</span><span><span class="k wk"></span>Only people who walk get here</span><span><span class="k no"></span>No one gets here</span><span><span class="k wall"></span>Walls, cut 1.2 m above the floor</span><span><span class="k furn"></span>Furniture and fixtures</span>
       <span><span class="k stop">1</span>Where the wheelchair user is stopped</span><span><span class="k hz"></span>Trip, fall or head hazard</span><span><span class="k dr"></span>Door too narrow for a wheelchair (clear width shown)</span></div>
       <div class="walk-views"><div class="walk-draw">${plan()}</div>
       <div class="walk-3d"><div id="walk-3d-host"></div><p class="fine">The same floor in the 3D model, cut 1.2 m above the floor like the plan. Floors below are faded. Drag to turn, scroll to zoom.</p></div></div>`;
+    h += travelHtml();
+    h += alarmHtml();
     h += `<h3>Every room</h3><p class="fine">Pick a room to see both routes from outside: walking (dashed) and by wheelchair (solid).</p><div class="table-wrap"><table class="walk-rooms"><thead><tr><th>Room</th><th>Floor</th><th>Wheelchair</th><th>Walking from outside</th><th>By wheelchair</th><th>Room to turn a wheelchair</th></tr></thead><tbody>`;
     inside.forEach(r => { const i = R.rooms.indexOf(r);
       h += `<tr data-room="${i}" class="${i === shown ? 'on' : ''}"><td><button type="button" class="linkish">${esc(r.name)}</button></td><td>${esc(r.level)}</td><td>${r.reached ? '<b class="good">gets in</b>' : r.walkReached ? `<b class="bad">stopped${r.stop ? ' at ' + r.stop : ''}</b>` : '<span class="fine">no route found</span>'}</td><td>${r.walkReached ? m(r.walk) : ''}</td><td>${r.reached ? m(r.wheel) + (r.wheel - r.walk >= 500 ? ` <span class="fine">(${m(r.wheel - r.walk)} more)</span>` : '') : ''}</td><td>${!r.reached ? '' : r.turn ? 'yes' : '<b class="bad">no clear circle 1.7 m across</b>'}</td></tr>`; });
@@ -178,8 +198,55 @@
     $('#walk-out').querySelectorAll('.walk-levels button').forEach(b => b.addEventListener('click', () => setLevel(+b.dataset.l)));
     $('#walk-out').querySelectorAll('[data-room]').forEach(el => el.addEventListener('click', e => { e.stopPropagation(); pick(+el.dataset.room); }));
     $('#walk-out').querySelectorAll('[data-stop]').forEach(el => el.addEventListener('click', () => { const g = R.stops[+el.dataset.stop - 1]; setLevel(g.level); $('.walk-levels').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    wireTravel();
+    wireAlarms();
     if (three) { $('#walk-3d-host').appendChild(three.canvas); three.resize(); }
   }
+  function travelHtml() {
+    if (!tr) return '';
+    const lim = tr.limit || 30, st = { pass: 'ok', fail: 'bad', requirement: 'warn', warn: 'warn' };
+    let h = `<section class="walk-travel" id="travel"><h3>Distance to the way out</h3>
+      <p class="fine">Every place on each floor, measured along the route a person walks to the nearest exit (Article 9.9.8.1.). Pick what the building is used for.</p>
+      <div class="walk-topts"><label>Used as <select id="tr-use"><option value="dwelling">a home (dwelling unit)</option><option value="business">offices or services</option><option value="other">another use (shops, assembly, care…)</option></select></label>
+      <label><input type="checkbox" id="tr-spr"> Sprinklered</label><label><input type="checkbox" id="tr-stair"> Stairs are enclosed exit stairs</label>
+</div>
+      <div class="table-wrap"><table><thead><tr><th>Floor</th><th>Farthest point from an exit</th><th>From which room</th><th>Storeys to a door outside</th></tr></thead><tbody>`;
+    tr.levels.forEach(l => { h += `<tr><td>${esc(l.name)}</td><td>${l.at < 0 ? '<span class="fine">no route found</span>' : (tr.limit && !l.ok ? `<b class="bad">${l.max.toFixed(1)} m</b>` : l.max.toFixed(1) + ' m')}</td><td>${esc(l.worst_room || '')}</td><td>${l.storeys_to_exit == null ? '?' : l.storeys_to_exit}</td></tr>`; });
+    h += `</tbody></table></div><ul class="walk-find">${tr.findings.map(f => `<li class="${st[f.status]}"><b>${{ pass: 'Meets', fail: 'Too far', requirement: 'Needs a window, balcony or exit', warn: 'Check the model' }[f.status]}</b> ${esc(f.text)} <span class="fine">${esc(f.rule)}</span></li>`).join('')}</ul>
+      <p class="fine">${tr.use === 'dwelling' ? 'Inside a home the code does not limit the walking distance; it limits how many storeys you must climb or descend to reach a door to the outside (Article 9.9.9.1.).' : `Limit here: ${lim} m (Sentence 9.9.8.2.(1): 30 m, 40 m for offices and personal services, 45 m with sprinklers).`} Colours on the plan: green is close to an exit, red is at the ${lim} m mark or beyond.</p></section>`;
+    return h;
+  }
+  function wireTravel() {
+    const u = $('#tr-use'); if (!u) return;
+    u.value = topt.use; $('#tr-spr').checked = topt.sprinklered; $('#tr-stair').checked = topt.stairsAreExits;
+    const go = () => { topt.use = u.value; topt.sprinklered = $('#tr-spr').checked; topt.stairsAreExits = $('#tr-stair').checked; runTravel(); rerender(); };
+    ['#tr-use', '#tr-spr', '#tr-stair'].forEach(k => $(k).addEventListener('change', go));
+  }
+  const rerender = () => { const y = scrollY; render(); scrollTo(0, y); };
+  function alarmHtml() {
+    if (!sa) return '';
+    const st = { pass: 'ok', fail: 'bad', missing: 'warn', person: 'warn', assumed: 'warn' };
+    let h = `<section class="walk-travel" id="alarms"><h3>When the smoke alarms sound</h3>
+      <p class="fine">A fire starts in each room, at the place in the room farthest from every alarm, and grows. Hot smoke spreads under the ceiling; the first alarm it reaches sounds, and interconnected alarms all sound with it.</p>
+      <div class="walk-topts"><label>Fire growth <select id="sa-growth"><option value="slow">slow (wood furniture, paper)</option><option value="medium">medium (mattress, cotton)</option><option value="fast">fast (foam sofa, plastics)</option><option value="ultrafast">ultra-fast (pooled fuel, a Christmas tree)</option></select></label></div>`;
+    if (sa.alarms.length) {
+      h += `<div class="table-wrap"><table class="walk-fires"><thead><tr><th>Fire in</th><th>Floor</th><th>First alarm to sound</th><th>Smoke travels</th><th>Alarm sounds after</th><th>Fire size then</th></tr></thead><tbody>`;
+      sa.fires.slice().sort((a, b) => (b.t || 1e9) - (a.t || 1e9)).forEach(f => { const k = sa.fires.indexOf(f);
+        h += `<tr data-fire="${k}" class="${k === shownFire ? 'on' : ''}"><td><button type="button" class="linkish">${esc(f.name)}</button></td><td>${esc(f.level)}</td><td>${f.alarm ? esc(f.alarm) + (f.same_room ? '' : ' <span class="fine">(another room: early estimate)</span>') : f.reached === false ? '<span class="fine">no door into it in the model</span>' : '<b class="bad">none reached</b>'}</td><td>${f.r == null ? '' : f.r.toFixed(1) + ' m'}</td><td>${f.t == null ? '' : secs(f.t)}</td><td>${f.Q == null ? '' : Math.round(f.Q) + ' kW'}</td></tr>`; });
+      h += `</tbody></table></div>`;
+    }
+    h += `<ul class="walk-find">${sa.findings.map(f => `<li class="${st[f.status]}"><b>${{ pass: 'Meets', fail: 'Missing an alarm', missing: 'Not in the model', person: 'A person checks', assumed: 'Assumed' }[f.status]}</b> ${esc(f.text)} <span class="fine">${esc(f.rule)}</span></li>`).join('')}</ul>
+      <p class="fine">Method: the ceiling-jet correlations for growing fires that NIST's DETACT program uses (Evans and Stroup, 1985), with a smoke alarm treated as sounding when the gas under the ceiling is 13 °C warmer than the room. Our engine reproduces NIST's worked example to 0.1 s. It is an early-warning estimate for flaming fires; smouldering fires and door heads that hold smoke back are what the smoke simulation (being built) adds. Colours on the plan when coloured by alarms: green, the alarms sound within seconds of a fire starting there; red, two minutes or more. Click a room to see the smoke's route to the first alarm.</p></section>`;
+    return h;
+  }
+  function wireAlarms() {
+    const g = $('#sa-growth'); if (g) { g.value = sopt.growth; g.addEventListener('change', () => { sopt.growth = g.value; runAlarms(); rerender(); }); }
+    const c = $('#walk-colour'); if (c) { c.value = colour; c.addEventListener('change', () => { colour = c.value; refreshPlan(); }); }
+    $('#walk-out').querySelectorAll('[data-fire]').forEach(tr => tr.addEventListener('click', () => { shownFire = +tr.dataset.fire; colour = 'alarm'; const f = sa.fires[shownFire];
+      level = res.levels.reduce((b, l, k) => Math.abs(l.z - res.G.z[f.at]) < Math.abs(res.levels[b].z - res.G.z[f.at]) ? k : b, 0);
+      $('#walk-colour').value = 'alarm'; refreshPlan(); document.querySelectorAll('.walk-fires tr[data-fire]').forEach(x => x.classList.toggle('on', +x.dataset.fire === shownFire)); $('.walk-views').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  }
+  function refreshPlan() { setLevel(level); }
   function setLevel(l) { level = l; $('.walk-draw').innerHTML = plan(); document.querySelectorAll('.walk-levels button').forEach(b => b.classList.toggle('on', +b.dataset.l === level)); if (three) three.level(level); }
   function pick(i) {
     shown = i; const r = res.rooms[i];

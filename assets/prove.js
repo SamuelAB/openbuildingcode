@@ -6,6 +6,7 @@
   const STATUS = {
     built: { label: 'Simulation on this site, runs on 3D models', cls: 'st-solved' },
     calculator: { label: 'Only a typed calculator here; simulation being built', cls: 'st-calc' },
+    part: { label: 'Part of it runs on 3D models; full simulation being built', cls: 'st-partial' },
     solved: { label: 'Already proven with accepted software', cls: 'st-tools' },
     tools: { label: 'Software exists; open version to build', cls: 'st-partial' },
     planned: { label: 'Simulation designed, to build', cls: 'st-gap' }
