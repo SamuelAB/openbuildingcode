@@ -34,17 +34,67 @@ for k in keys:
     art_list.append({'d': k[0], 'a': k[1], 't': titles.get(k, ''), 'w': min(CAP, max(8, words(arts[k]) + len(titles.get(k, '').split()))), 's': f"{p[0]}.{p[1]}"})
 have = {(x['d'], x['a']) for x in art_list}
 
-# ---- Clear Code status
-doc = json.load(open('data/code/nbc2020-part9.json'))
-cc = {}
-for r in doc['rules']:
-  for art in [r['source']['article'], *r['source'].get('also', [])]:
-    k = (r['source'].get('division', 'B'), art)
-    st = 'auto' if r.get('applies_to') else 'done'
-    if r.get('issues'): st = 'bug'
-    rank = {'done': 0, 'auto': 1, 'bug': 2}
-    if k not in cc or rank[st] > rank[cc[k]['s']]: cc[k] = {'s': st, 'id': r['id']}
-clear = {f"{d}|{a}": v for (d, a), v in cc.items() if (d, a) in have}
+# ---- Clear Code status, and every rule per Article (any data/code/*.json with a top-level "rules" list, so new Parts join on their own)
+cc, rules_of = {}, {}
+rank = {'done': 0, 'auto': 1, 'bug': 2}
+rule_issues = {}
+for f in sorted(glob.glob('data/code/*.json')):
+    if f.split('/')[-1].startswith('codemap'): continue
+    try: doc = json.load(open(f))
+    except ValueError: continue
+    if not isinstance(doc, dict) or not isinstance(doc.get('rules'), list): continue
+    for r in doc['rules']:
+        src = r.get('source') if isinstance(r, dict) else None
+        if not isinstance(src, dict) or not src.get('article') or not r.get('id'): continue
+        for art in [src['article'], *src.get('also', [])]:
+            k = (src.get('division', 'B'), art)
+            if k not in have: continue
+            st = 'auto' if r.get('applies_to') else 'done'
+            if r.get('issues'): st = 'bug'
+            if k not in cc or rank[st] > rank[cc[k]['s']]: cc[k] = {'s': st, 'id': r['id']}
+            if r['id'] not in rules_of.setdefault(k, []): rules_of[k].append(r['id'])
+            for i in r.get('issues') or []: rule_issues.setdefault(k, set()).add(i)
+clear = {f"{d}|{a}": v for (d, a), v in cc.items()}
+rules = {f"{d}|{a}": v for (d, a), v in rules_of.items()}
+
+# ---- bugs: issues that cite an Article (or a Sentence of it); a Section-only mention is kept apart
+def art_key(num):
+    """'9.8.4.1' or '9.8.4.1.' -> the (division, Article) it names, preferring Division B."""
+    a = '.'.join(num.rstrip('.').split('.')[:4]) + '.'
+    for d in ('B', 'A', 'C'):
+        if (d, a) in have: return (d, a)
+    return None
+issues = json.load(open('data/issues.json'))['issues']
+bugs_of, bug_sections = {}, {}
+for k, ids in rule_issues.items(): bugs_of.setdefault(k, set()).update(ids)
+REF = re.compile(r'(?<![\w.-])(\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,3})\.?(?:\(\d+\))?(?![\d])')
+SEC = re.compile(r'\b(?:Section|Subsection)s?\s+((?:\d{1,2}\.\d{1,2}(?:\.\d{1,2})?\.?(?:\(\d+\))?(?:,\s*|\s+(?:and|or|to)\s+)?)+)')
+for i in issues:
+    txt = ' '.join([i.get('title', ''), i.get('summary', ''), i.get('proposed_fix', '') or ''] + [e.get('label', '') for e in i.get('evidence', []) if isinstance(e, dict)])
+    txt = re.sub(r'\bA-\d[\d.()]*', ' ', txt)  # explanatory notes are not Articles
+    for m in REF.finditer(txt):
+        k = art_key(m.group(1))
+        if k: bugs_of.setdefault(k, set()).add(i['id'])
+    for m in SEC.finditer(txt):
+        for n in re.findall(r'\d{1,2}\.\d{1,2}(?:\.\d{1,2})?(?![\d.]*\.\d)', m.group(1)):
+            if any(x['d'] == 'B' and x['a'].startswith(n + '.') for x in art_list):
+                bug_sections.setdefault(f"B|{n}", set()).add(i['id'])
+bugs = {f"{d}|{a}": sorted(v) for (d, a), v in bugs_of.items()}
+bug_sections = {k: sorted(v) for k, v in bug_sections.items()}
+
+# ---- standards each Article makes mandatory (sentence references in Division B; notes "A-..." are not law)
+standards, std_of = [], {}
+for s in json.load(open('data/standards.json'))['standards']:
+    arts = set()
+    for ref in s.get('referenced_in', []):
+        m = re.match(r'^(?:Table )?(\d+\.\d+\.\d+\.\d+)\.', ref)
+        if m and ('B', m.group(1) + '.') in have: arts.add(('B', m.group(1) + '.'))
+    if not arts: continue
+    cad = s.get('price_cad') if s.get('price_cad') is not None else s.get('buy_cad')
+    n = len(standards)
+    standards.append({'n': s['number'], 'p': s['publisher'], 'a': s.get('access', 'paid'), 'cad': cad, 't': s.get('title', '')})
+    for k in arts: std_of.setdefault(k, []).append(n)
+std = {f"{d}|{a}": v for (d, a), v in std_of.items()}
 
 # ---- other codes: full diffs, amendment lists and national editions
 CLS = {'substantive': 'changed', 'minor': 'minor', 'editorial': 'minor', 'reading-error': 'minor', None: 'changed'}
@@ -103,6 +153,7 @@ for c in codes:  # a place on another national edition: that edition's differenc
 order_names = ['NBC2025', 'NBC2015', 'BC', 'VAN', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU']
 codes.sort(key=lambda c: order_names.index(c['code']) if c['code'] in order_names else 99)
 out = {'base': 'National Building Code of Canada 2020', 'note': 'One box per Article, sized by its word count in the national code. Statuses are from our own comparisons; verify before citing.',
-       'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'codes': codes}
+       'parts': PARTS, 'sections': {f"{d}|{s}": t for (d, s), t in secname.items()}, 'articles': art_list, 'clear': clear, 'rules': rules,
+       'bugs': bugs, 'bug_sections': bug_sections, 'standards': standards, 'std': std, 'codes': codes}
 json.dump(out, open('data/code/codemap.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(art_list), 'articles;', len(clear), 'rewritten;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))
+print(len(art_list), 'articles;', len(clear), 'rewritten;', len(bugs), 'with bugs;', len(std), 'citing', len(standards), 'standards;', ', '.join(f"{c['code']} {len(c['status'])}+{len(c['added'])}" for c in codes))
