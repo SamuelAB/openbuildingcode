@@ -99,6 +99,8 @@ export async function onRequestGet({ request, waitUntil, env }) {
   if (routed && n.minutes != null) {
     const est = n.minutes + handling + turnout;
     verdict = n.minutes > 10 ? 'slow' : est > 10 ? 'likely-slow' : n.minutes > 6 ? 'depends-on-crew' : 'likely-fast';
+    // the backup list misses stations, so it can only prove a station is close, never that none is
+    if (from === 'overture' && (verdict === 'slow' || verdict === 'likely-slow')) verdict = 'unsure';
     base.estimate = { full_time_crew_minutes: +est.toFixed(1), parts: { call_handling: handling, crew_turnout: turnout, drive: n.minutes }, basis: 'Call handling 64 s and crew turnout 80 s are the NFPA 1710 targets for full-time crews; volunteer crews first travel to the station, which adds several minutes.' };
   }
   const res = json({ ...base, status: 'found', routed, verdict, nearest: n, stations: list, rules: ['9.10.14.3', '9.10.15.3', '3.2.3.1'], ...(debug ? { trace: TRACE } : {}) });
