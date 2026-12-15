@@ -122,6 +122,22 @@
   {
    "id": "cooking",
    "title": "Clearances around the stove"
+  },
+  {
+   "id": "sound",
+   "title": "Sound between homes"
+  },
+  {
+   "id": "plumbing",
+   "title": "Plumbing and hot water"
+  },
+  {
+   "id": "ventilation",
+   "title": "Fresh air and exhaust"
+  },
+  {
+   "id": "co-alarms",
+   "title": "Carbon monoxide alarms"
   }
  ],
  "rules": [
@@ -6625,12 +6641,943 @@
     ]
    },
    "when": []
+  },
+  {
+   "id": "sound-required",
+   "group": "sound",
+   "title": "How quiet the walls and floors between homes must be",
+   "plain": "Walls and floors between a home and any other space need a sound rating: a tested ASTC of 47 or more for the whole build-up including the side walls and floors (flanking), or a wall or floor of STC 50 or more with the side-path details below. Between the units of a house with a secondary suite, less is enough: ASTC 40, STC 43, or insulation in all joist (150 mm) and stud spaces, resilient channel on one side and 12.7 mm drywall. Next to an elevator shaft or garbage chute: STC 55.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "ASTC 47 or STC 50 with flanking details (secondary suite: ASTC 40 / STC 43 / listed build-up; elevator: STC 55)."
+    }
+   ],
+   "source": {
+    "article": "9.11.1.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "sound-how-rated",
+   "group": "sound",
+   "title": "How sound ratings are measured",
+   "plain": "STC comes from a lab test (ASTM E90, rated by ASTM E413). ASTC comes from a field test between real rooms (ASTM E336) or the Part 5 calculation.",
+   "require": [
+    {
+     "manual": "Lab test for STC; field test or Part 5 calculation for ASTC."
+    }
+   ],
+   "source": {
+    "article": "9.11.1.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "sound-proof",
+   "group": "sound",
+   "title": "Proving the sound rating",
+   "plain": "Prove STC by a test or by building a listed wall or floor from the fire tables (they give STC values too). Prove ASTC by test, calculation, or a listed STC 50 assembly with the flanking details.",
+   "require": [
+    {
+     "manual": "Test, calculation, or a listed assembly."
+    }
+   ],
+   "source": {
+    "article": "9.11.1.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "sound-flanking",
+   "group": "sound",
+   "title": "Stopping sound going around the wall",
+   "plain": "Sound travels around a separating wall through the walls, floors and ceilings that touch it. When using the STC 50 route: side walls must be heavy concrete or block (over 200 kg/m² next to floors, 300 kg/m² next to walls), or have drywall that stops at the separating assembly; floors running past a separating wall must be heavy concrete, a slab on ground, or wood joists that break at the wall and carry the extra flooring layer the table requires for that wall type (for example 15.5 mm plywood plus finish, or a 19 mm concrete topping).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Heavy side walls or broken drywall; floor treatment from the table."
+    }
+   ],
+   "source": {
+    "article": "9.11.1.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.11.1.4."
+   }
+  },
+  {
+   "id": "plumbing-scope",
+   "group": "plumbing",
+   "title": "Which plumbing rules apply",
+   "plain": "These rules cover plumbing inside homes. Washrooms, grab bars and floor drains in other buildings follow Part 3 (and barrier-free rules), medical gas follows Part 3, and water heating energy use follows the energy rules.",
+   "require": [
+    {
+     "manual": "Homes here; other uses per Part 3."
+    }
+   ],
+   "source": {
+    "article": "9.31.1.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "plumbing-code",
+   "group": "plumbing",
+   "title": "Plumbing follows the plumbing code",
+   "plain": "Plumbing and septic systems are designed and built to the plumbing rules (Part 7, which uses the national plumbing code).",
+   "require": [
+    {
+     "manual": "Design to Part 7."
+    }
+   ],
+   "source": {
+    "article": "9.31.2.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "pipe-corrosion",
+   "group": "plumbing",
+   "title": "Protect metal pipes from corrosive fill",
+   "plain": "Coat metal pipes that touch cinders or other corrosive fill with a thick layer of bitumen or similar.",
+   "require": [
+    {
+     "manual": "Corrosion coating."
+    }
+   ],
+   "source": {
+    "article": "9.31.2.2.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "grab-bars",
+   "group": "plumbing",
+   "title": "Grab bars must hold",
+   "plain": "Any grab bar installed must hold 1.3 kN (about 130 kg) pulled up, down or sideways.",
+   "require": [
+    {
+     "manual": "1.3 kN."
+    }
+   ],
+   "source": {
+    "article": "9.31.2.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "drinking-water",
+   "group": "plumbing",
+   "title": "Every home has drinking water",
+   "plain": "Every home must have drinkable water.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Potable water."
+    }
+   ],
+   "source": {
+    "article": "9.31.3.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "water-connections",
+   "group": "plumbing",
+   "title": "Hot and cold water to each fixture",
+   "plain": "Where piped water exists, run hot and cold water to every kitchen sink, washbasin, tub, shower, utility sink and laundry spot, and cold water to every toilet.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Hot and cold to fixtures; cold to toilets."
+    }
+   ],
+   "source": {
+    "article": "9.31.3.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "required-fixtures",
+   "group": "plumbing",
+   "title": "The fixtures every home needs",
+   "plain": "Where piped water exists, every home needs a kitchen sink, a washbasin, a tub or shower, a toilet, and hot water.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Sink, basin, tub or shower, toilet, hot water."
+    }
+   ],
+   "source": {
+    "article": "9.31.4.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "hot-water-required",
+   "group": "plumbing",
+   "title": "Hot water",
+   "plain": "Where piped water exists, every home must have hot water, from equipment big enough and installed to the plumbing rules.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Hot water supply."
+    }
+   ],
+   "source": {
+    "article": "9.31.4.2.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "floor-drains",
+   "group": "plumbing",
+   "title": "Floor drains",
+   "plain": "Put a floor drain in a home's basement where it can drain by gravity to a sewer, ditch or dry well. Shared garbage, incinerator and boiler rooms also need one.",
+   "require": [
+    {
+     "manual": "Basement floor drain where gravity drainage is possible."
+    }
+   ],
+   "source": {
+    "article": "9.31.4.3.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "building-sewer",
+   "group": "plumbing",
+   "title": "Waste goes to the sewer",
+   "plain": "Pipe every fixture's waste to the building sewer, which connects to the public sewer if there is one, or to a private septic system if not.",
+   "require": [
+    {
+     "manual": "To public sewer, else septic."
+    }
+   ],
+   "source": {
+    "article": "9.31.5.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "sewage-discharge",
+   "group": "plumbing",
+   "title": "Public sewer or septic",
+   "plain": "Connect to the public sewer where available; otherwise use a private septic system.",
+   "require": [
+    {
+     "manual": "Public sewer if available."
+    }
+   ],
+   "source": {
+    "article": "9.31.5.2.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heater-supply",
+   "group": "plumbing",
+   "title": "Enough hot water",
+   "plain": "The water heater must supply enough hot water and be installed to the plumbing rules.",
+   "require": [
+    {
+     "manual": "Adequate supply, Part 7 install."
+    }
+   ],
+   "source": {
+    "article": "9.31.6.1.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heater-install",
+   "group": "plumbing",
+   "title": "Installing the water heater",
+   "plain": "Water heaters meet provincial rules or the national plumbing code, and are installed to provincial rules or the matching Canadian code: boilers (CSA B51), oil (B139), gas and propane (B149.1), wood (B365) or electrical (C22.1). In earthquake zones (short-period spectral acceleration over 0.55), strap the heater to the structure.",
+   "require": [
+    {
+     "manual": "Per the matching installation code; strapped in seismic zones."
+    }
+   ],
+   "source": {
+    "article": "9.31.6.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heater-lining",
+   "group": "plumbing",
+   "title": "Steel tanks need a lining",
+   "plain": "Steel water heater tanks must be lined with zinc, glass, cement or another corrosion-resistant coating.",
+   "require": [
+    {
+     "manual": "Lined tank."
+    }
+   ],
+   "source": {
+    "article": "9.31.6.3.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "water-heater-flue",
+   "group": "plumbing",
+   "title": "Fuel water heaters need a flue",
+   "plain": "A fuel-burning water heater must vent into a chimney flue built to the chimney rules.",
+   "require": [
+    {
+     "manual": "Vent to a compliant flue."
+    }
+   ],
+   "source": {
+    "article": "9.31.6.4.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "heating-coils",
+   "group": "plumbing",
+   "title": "No water coils in furnace flues",
+   "plain": "Do not put water-heating coils in a flue or in the fire box of the furnace or boiler that heats the building.",
+   "require": [
+    {
+     "manual": "No coils in flues or combustion chambers."
+    }
+   ],
+   "source": {
+    "article": "9.31.6.5.",
+    "sentences": [
+     "(1)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "vent-scope",
+   "group": "ventilation",
+   "title": "Which buildings use these air rules",
+   "plain": "These ventilation rules are for homes and other residential buildings. Other uses follow the mechanical rules (Part 6). A garage for up to 4 cars serving a home counts as part of it. Ventilation energy use follows the energy rules.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Residential here; others per Part 6."
+    }
+   ],
+   "source": {
+    "article": "9.32.1.1.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "vent-required",
+   "group": "ventilation",
+   "title": "Summer air and winter air",
+   "plain": "Every residential building needs summer ventilation (open windows, or fans) and, if it has power and heating, winter mechanical ventilation. A system serving one home follows the house ventilation rules below. In a house with a secondary suite, exits, corridors and shared rooms need no winter ventilation, but shared rooms with an exhaust fan need make-up air.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Summer and winter ventilation."
+    }
+   ],
+   "source": {
+    "article": "9.32.1.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ]
+   }
+  },
+  {
+   "id": "dryer-vent",
+   "group": "ventilation",
+   "title": "Clothes dryer vents",
+   "plain": "Vent dryers straight outdoors through their own smooth, corrosion-resistant duct that can be cleaned. Several dryers may share a duct only with one central fan that turns on when any dryer runs, plus make-up air where needed.",
+   "require": [
+    {
+     "manual": "Own smooth duct to outdoors."
+    }
+   ],
+   "source": {
+    "article": "9.32.1.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "summer-vent",
+   "group": "ventilation",
+   "title": "Summer ventilation: windows or fans",
+   "plain": "Provide summer ventilation by openable windows or vents, or by a fan system.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Windows or fans."
+    }
+   ],
+   "source": {
+    "article": "9.32.2.1.",
+    "sentences": [
+     "(1)"
+    ]
+   }
+  },
+  {
+   "id": "window-vent-area",
+   "group": "ventilation",
+   "title": "How much window must open",
+   "plain": "With natural ventilation, the openable area must be at least: inside a home, 0.09 m² per bathroom, 0.28 m² per other finished room (or combined rooms), and 0.2% of unfinished basement floor area; outside homes, 0.09 m² per toilet, 0.14 m² per sleeping occupant, 4% of floor area in laundries, kitchens and recreation rooms, 2% in corridors and storage. Living and dining rooms may breathe through a vestibule. Vents other than windows need weather and insect screens of corrosion-resistant mesh.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Openable area from the table."
+    }
+   ],
+   "source": {
+    "article": "9.32.2.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.32.2.2."
+   }
+  },
+  {
+   "id": "summer-fans",
+   "group": "ventilation",
+   "title": "Fans instead of opening windows",
+   "plain": "A room without enough openable window needs fans. If air-conditioned: 10 L/s for the main bedroom and big basements, 5 L/s for other rooms (or meet the winter ventilation rules). If not air-conditioned: one air change per hour. Design to good practice (ASHRAE, HRAI, SMACNA guides).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Rates from the table, or 1 air change per hour."
+    }
+   ],
+   "source": {
+    "article": "9.32.2.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)"
+    ],
+    "table": "9.32.2.3."
+   }
+  },
+  {
+   "id": "winter-vent-route",
+   "group": "ventilation",
+   "title": "Winter ventilation: three ways to comply",
+   "plain": "Provide winter ventilation by the Canadian residential ventilation standard (CSA F326), by the house rules below (homes with up to 5 bedrooms), or by Part 6 engineering. The house rules need a main ventilation fan, extra exhaust fans in kitchen and bathrooms, and protection against depressurization.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "CSA F326, the house rules, or Part 6."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.1.",
+    "sentences": [
+     "(1)",
+     "(2)"
+    ]
+   }
+  },
+  {
+   "id": "vent-install",
+   "group": "ventilation",
+   "title": "Installing ventilation equipment",
+   "plain": "Follow good practice guides and the maker's instructions (the code wins if they conflict). Mount fans and heat recovery ventilators on rubber isolators unless on concrete. Balancing dampers must be adjustable without tools and show their position. Keep everything reachable for cleaning, and avoid condensation on fans in unheated spaces.",
+   "require": [
+    {
+     "manual": "Isolated, accessible, adjustable."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.2.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "principal-fan",
+   "group": "ventilation",
+   "title": "The main ventilation fan",
+   "plain": "Each home needs a main ventilation fan rated for continuous use, plus a way to bring outdoor air in. Its normal flow depends on bedrooms: 1 bedroom 16 to 24 L/s, 2: 18 to 28, 3: 22 to 32, 4: 26 to 38, 5: 30 to 45 (more bedrooms, use CSA F326). It can be one fan, a heat recovery ventilator, or several fans on one control. Control it with a switch in the living area marked VENTILATION FAN that works regardless of any humidistat. Exhaust grilles in kitchens and bathrooms go in the ceiling or 2 m up the wall.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Flow from the table by bedrooms; labelled switch."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.3.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)"
+    ],
+    "table": "9.32.3.3."
+   }
+  },
+  {
+   "id": "vent-with-furnace",
+   "group": "ventilation",
+   "title": "Outdoor air through the furnace",
+   "plain": "If outdoor air enters through the furnace ducts: connect the outdoor air duct to the return at least 3 m before the furnace (or use a mixer), with a damper set within 10% of the exhaust fan's flow. The furnace fan starts with the ventilation fan. Limit outdoor air so the mixed air stays at 15°C (or the furnace maker's minimum) on a design cold day, using the table by January temperature and furnace airflow, or temper the air.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Duct 3 m upstream, damper balanced within 10%, mixed air 15°C."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.4.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)"
+    ],
+    "table": "9.32.3.4."
+   }
+  },
+  {
+   "id": "vent-without-furnace",
+   "group": "ventilation",
+   "title": "Outdoor air without a furnace",
+   "plain": "Without forced-air heating: add an outdoor air supply fan matched within 10% of the exhaust fan and switched with it. Balance with a damper (measured within 15% accuracy). Temper the air to 12°C unless it comes through a heat recovery ventilator. Duct it to every bedroom and every storey without a bedroom (or the living area), outlets high on the wall or ceiling, and let air move under or through doors.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Matched supply fan, 12°C, ducted to bedrooms."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.5.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)",
+     "(13)",
+     "(14)"
+    ]
+   }
+  },
+  {
+   "id": "exhaust-only",
+   "group": "ventilation",
+   "title": "Exhaust-only ventilation",
+   "plain": "A fan that only pulls air out (no supply) is allowed only if the home has no wood stove, no fireplace other than direct-vent, and only sealed or fan-vented gas appliances, and has a furnace fan at least 5 times the ventilation fan flow that runs with it (or on a timer).",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "No open-flame appliances; furnace fan 5× and interlocked."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.6.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)"
+    ]
+   }
+  },
+  {
+   "id": "kitchen-bath-fans",
+   "group": "ventilation",
+   "title": "Kitchen and bathroom fans",
+   "plain": "Each kitchen needs an extra exhaust fan of at least 50 L/s, unless the main fan draws only from the kitchen, or has a KITCHEN EXHAUST boost to 2.5 times its minimum. Each bathroom without a main-fan grille needs its own fan of at least 25 L/s. Fans are switched in the room they serve; kitchen grilles (other than range hoods) go 2 m up or in the ceiling.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Kitchen 50 L/s, bathroom 25 L/s, switched locally."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.7.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ]
+   }
+  },
+  {
+   "id": "makeup-air",
+   "group": "ventilation",
+   "title": "Make-up air so the chimney does not backdraft",
+   "plain": "In homes with a natural-draft gas or oil furnace or water heater, any big exhaust fan (range hood, dryer, extra fans beyond the main fan's maximum) needs a make-up air fan bringing in the same flow (up to 10% more), switched with it, tempered to 12°C or delivered to an unoccupied area. Not needed with only wood appliances and sealed gas appliances, when a depressurization test (CGSB 51.71) shows the appliances are safe, or for radon fans.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "Matched make-up air for big exhaust devices."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.8.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)"
+    ]
+   }
+  },
+  {
+   "id": "co-alarms",
+   "group": "co-alarms",
+   "title": "Carbon monoxide alarms",
+   "plain": "Residential buildings with a fuel-burning appliance or an attached garage need CO alarms (CSA 6.19, built-in sounder, no switch on the circuit, fixed at the maker's height). In a home with a fuel appliance, and in every suite sharing a wall or floor with a fuel-fired service room or a garage, put one in each bedroom or within 5 m of each bedroom door. Also put one in the service room, and near the ceiling in a room with a wood stove. In a house with a secondary suite, interconnect them so all sound together.",
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "require": [
+    {
+     "manual": "CO alarm within 5 m of each bedroom door; interconnected in houses with a suite."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.9.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ]
+   }
+  },
+  {
+   "id": "fan-ratings",
+   "group": "ventilation",
+   "title": "Fan ratings and noise",
+   "plain": "Rate fan flow and noise to the Canadian (CSA C260) or HVI test methods, at 100 Pa for fans ducted both sides, 62 Pa for exhaust-only main fans, 25 Pa for others. Heat recovery ventilators: rated to CSA C439 and keep at least 50% of their flow at the local design cold (need not test below −25°C). Fans with less than 1 m of duct to a finished room must be quiet: main fan 2.0 sones (CSA) or 2.5 (HVI); bathroom fans 2.5 or 3.5. Fans must be certified to CSA C22.2 No. 113.",
+   "require": [
+    {
+     "manual": "Rated flow at the listed pressure; sone limits."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.10.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)"
+    ],
+    "table": "9.32.3.10.-A, 9.32.3.10.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "vent-ducts",
+   "group": "ventilation",
+   "title": "Ventilation ducts",
+   "plain": "Ducts follow the heating duct rules (bathroom exhaust may be plastic if watertight and tight). Exhaust must reach outdoors, never an attic or other space. Insulate exhaust ducts through cold spaces, and cold outdoor-air ducts through warm spaces, to RSI 0.5 (with a vapour barrier on the cold duct). Grease filters on intakes within 3 m of a cooktop; range hoods in their own metal duct straight outdoors. Support ducts, seal joints with mastic or foil tape, and size them from the duct tables by airflow, length and fan pressure (flex duct: one size up).",
+   "require": [
+    {
+     "manual": "Outdoors only; RSI 0.5; sealed; sized from the table."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.11.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)"
+    ],
+    "table": "9.32.3.11.-A, 9.32.3.11.-B"
+   },
+   "when": []
+  },
+  {
+   "id": "hrv",
+   "group": "ventilation",
+   "title": "Heat recovery ventilators",
+   "plain": "Do not run two heat recovery ventilators in parallel into one supply or one exhaust duct unless the maker allows it. Follow the maker's start-up and balancing steps. Drain the condensate through a trapped 1/2 inch line (or pump) to the drains, and install the unit where it won't freeze or overheat.",
+   "require": [
+    {
+     "manual": "Balanced, drained, no parallel units."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.12.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)"
+    ]
+   },
+   "when": []
+  },
+  {
+   "id": "intakes-exhausts",
+   "group": "ventilation",
+   "title": "Outdoor intakes and exhaust hoods",
+   "plain": "Put fresh-air intakes away from car exhaust and other vents: at least 450 mm (or the snow depth) above the ground, 1 800 mm from gas vents and oil fill pipes, and labelled outside. Keep moist exhausts (bathroom, dryer) 1 800 mm from intakes and vented soffits, or block the soffit vents above them (3 600 mm wide if within 300 mm, down to 1 000 mm wide at 1 500 to 1 799 mm). Exhausts at least 100 mm above ground. Weather hoods, animal and insect screens (removable without tools, corrosion-resistant, enlarged if fine mesh), and backdraft dampers on exhausts (except heat recovery ventilators).",
+   "require": [
+    {
+     "manual": "450 mm up, 1 800 mm apart, screened and dampered."
+    }
+   ],
+   "source": {
+    "article": "9.32.3.13.",
+    "sentences": [
+     "(1)",
+     "(2)",
+     "(3)",
+     "(4)",
+     "(5)",
+     "(6)",
+     "(7)",
+     "(8)",
+     "(9)",
+     "(10)",
+     "(11)",
+     "(12)",
+     "(13)",
+     "(14)",
+     "(15)"
+    ],
+    "table": "9.32.3.13.-A, 9.32.3.13.-B"
+   },
+   "when": []
   }
  ],
  "stats": {
-  "articles": 245,
-  "original_words": 30866,
-  "clear_words": 10807,
+  "articles": 284,
+  "original_words": 38863,
+  "clear_words": 12673,
   "original_words_by_article": {
    "1.3.3.3.": 86,
    "1.3.3.2.": 116,
@@ -6876,7 +7823,46 @@
    "9.10.21.9.": 125,
    "9.10.22.1.": 79,
    "9.10.22.2.": 100,
-   "9.10.22.3.": 142
+   "9.10.22.3.": 142,
+   "9.11.1.1.": 229,
+   "9.11.1.2.": 103,
+   "9.11.1.3.": 100,
+   "9.11.1.4.": 557,
+   "9.31.1.1.": 75,
+   "9.31.2.1.": 21,
+   "9.31.2.2.": 26,
+   "9.31.2.3.": 24,
+   "9.31.3.1.": 13,
+   "9.31.3.2.": 43,
+   "9.31.4.1.": 27,
+   "9.31.4.2.": 22,
+   "9.31.4.3.": 53,
+   "9.31.5.1.": 15,
+   "9.31.5.2.": 38,
+   "9.31.6.1.": 36,
+   "9.31.6.2.": 135,
+   "9.31.6.3.": 29,
+   "9.31.6.4.": 18,
+   "9.31.6.5.": 32,
+   "9.32.1.1.": 65,
+   "9.32.1.2.": 129,
+   "9.32.1.3.": 109,
+   "9.32.2.1.": 33,
+   "9.32.2.2.": 195,
+   "9.32.2.3.": 355,
+   "9.32.3.1.": 14,
+   "9.32.3.2.": 223,
+   "9.32.3.3.": 444,
+   "9.32.3.4.": 852,
+   "9.32.3.5.": 543,
+   "9.32.3.6.": 220,
+   "9.32.3.7.": 352,
+   "9.32.3.8.": 403,
+   "9.32.3.9.": 383,
+   "9.32.3.10.": 424,
+   "9.32.3.11.": 793,
+   "9.32.3.12.": 240,
+   "9.32.3.13.": 624
   },
   "note": "Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only."
  },
@@ -6943,7 +7929,8 @@
    "groups": [
     "rooms",
     "access",
-    "cooking"
+    "cooking",
+    "sound"
    ]
   },
   {
@@ -6961,6 +7948,18 @@
     "escape",
     "glass",
     "windows"
+   ]
+  },
+  {
+   "id": "systems",
+   "title": "Water, air and heat",
+   "q": "Plumbing, ventilation, heating and wiring",
+   "text": "Once the rooms and parts are set, the building's systems come in: water and drains, fresh air, heat and power.",
+   "n": 7,
+   "groups": [
+    "plumbing",
+    "ventilation",
+    "co-alarms"
    ]
   }
  ],
