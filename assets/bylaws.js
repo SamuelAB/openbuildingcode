@@ -18,8 +18,14 @@
   const ORDER = ['free', 'strings', 'missing', 'paid', 'unchecked'];
   const n = k => rows.filter(r => r.status === k).length;
   const old = rows.filter(r => r.year && +r.year < 2015).length;
-  $('#bl-sum').innerHTML = [[rows.length - n('unchecked'), 'local by-laws checked'], [n('free'), 'free to read in full'], [n('strings'), 'free but restricted'], [n('missing'), 'not posted online'], ...(n('unchecked') ? [[n('unchecked'), 'listed but not checked yet']] : []), [old, 'name a code older than 2015']]
-    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#bl-sum').innerHTML = [
+    [rows.length - n('unchecked'), 'local building by-laws checked', 'Mostly Quebec and Newfoundland and Labrador, where each town writes rules for the houses the provincial code leaves out.'],
+    [n('free'), 'can be read online, free and in full', 'The town posts the official text.'],
+    [n('strings'), 'are free but restricted', 'Only an unofficial copy is posted, or you must ask for it by email.'],
+    [n('missing'), 'are not posted online', 'We searched the town\'s website and found no text.'],
+    ...(n('unchecked') ? [[n('unchecked'), 'are on our list, not checked yet', 'We know the by-law exists but have not looked for it yet.']] : []),
+    [old, 'name a code edition older than 2015', 'Builders there follow rules written before the 2015, 2020 and 2025 national editions.']]
+    .map(([v, l, s]) => `<div class="stat"><b>${v}</b><span>${l}</span><small>${s}</small></div>`).join('');
   const provs = [...new Set(rows.map(r => r.prov))].sort((a, b) => rows.filter(r => r.prov === b).length - rows.filter(r => r.prov === a).length);
   let P = 'all', S = 'all';
   $('#bl-prov').innerHTML = [['all', `Everywhere (${rows.length})`], ...provs.map(c => [c, `${pname[c] || c} (${rows.filter(r => r.prov === c).length})`])].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === P}">${esc(l)}</button>`).join('');
