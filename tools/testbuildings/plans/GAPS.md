@@ -1,6 +1,6 @@
 # Gaps found in OpenBEP and Open Building Code (Montreal test buildings)
 
-Found on 2026-12-15 while writing the plans in this folder. Each gap says what is wrong, the evidence, and a proposed fix. Status: open.
+Found on 2026-12-15 while writing the plans in this folder. Each gap says what is wrong, the evidence, and a proposed fix. Status: open, except the Open Building Code items, which PR 14 says it fixes (not yet re-tested here).
 
 ## OpenBEP
 
@@ -16,6 +16,9 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 6. **OB_RoomUse values don't match the checker.** The checker reads "Public corridor" and "Exit stair", but neither is an allowed OB_RoomUse value.
    *Fix:* add both, or add an OB_RoomUse code for exits.
 7. **Window clear-opening parameters can't be set per window.** OB_ClearOpeningArea and OB_ClearOpeningMinDimension are type parameters in OpenBEP. The test buildings bind them as instance parameters so that two windows of the same type can differ, which means each opening size needs its own type. Decide which binding is right.
+
+8. **OB_SeparatesSuites is needed.** Open Building Code PR 14 checks suite separations through a new proposed wall parameter, OB_SeparatesSuites (yes/no). OpenBEP doesn't have it yet.
+   *Fix:* add it to the register and lock list as a wall instance parameter, and require it in the code-review use from item 1.
 
 ## Open Building Code
 

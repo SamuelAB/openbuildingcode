@@ -4,46 +4,90 @@
  "naming": "mtl_<b>_V<n>_<date>.rvt / .vim, for example mtl_triplex_V2_2027-05-07.vim",
  "buildings": {
   "triplex": [
-   {"id": "V1", "date": "2027-04-23", "milestone": "prelim100", "openbep_fill": 0.55,
+   {
+    "id": "V1",
+    "date": "2027-04-23",
+    "milestone": "prelim100",
+    "openbep_fill": 0.55,
     "model": "Walls, rooms, doors and windows only. No furniture, no bathroom fixtures, no smoke alarms yet.",
     "code_state": "Every seeded problem present. Smoke alarm checks are missing-info, because no alarms are modelled.",
-    "story": "First coordinated design. Many OpenBEP values left empty."},
-   {"id": "V2", "date": "2027-05-07", "openbep_fill": 0.70,
+    "story": "First coordinated design. Many OpenBEP values left empty."
+   },
+   {
+    "id": "V2",
+    "date": "2027-05-07",
+    "openbep_fill": 0.7,
     "model": "Adds bathrooms, smoke alarms, the outdoor front stair and its railings.",
     "code_state": "Seeded alarm problems appear: none in the F2 double bedroom, SA-3-B1 not interconnected. Stair problems appear: 203 mm risers, 800 mm handrail, 120 mm guard gaps.",
-    "story": "Fill goes up while code results get worse, because more is now checkable. The dashboard must not read this as lost progress."},
-   {"id": "V3", "date": "2027-05-21", "openbep_fill": 0.85,
+    "story": "Fill goes up while code results get worse, because more is now checkable. The dashboard must not read this as lost progress."
+   },
+   {
+    "id": "V3",
+    "date": "2027-05-21",
+    "openbep_fill": 0.85,
     "model": "Adds furniture. French values are typed by a new team member: Québec, Résidentiel, Chambre, 1 heure.",
     "code_state": "Same code problems. Four new OpenBEP not-allowed or bad-pattern values.",
-    "story": "Parameter quality drops even though fill rises."},
-   {"id": "V4", "date": "2027-06-04", "milestone": "final50", "openbep_fill": 0.93,
+    "story": "Parameter quality drops even though fill rises."
+   },
+   {
+    "id": "V4",
+    "date": "2027-06-04",
+    "milestone": "final50",
+    "openbep_fill": 0.93,
     "model": "Fixes: the French values are replaced, an alarm is added in the F2 double bedroom, and the guard infill is set to 95 mm.",
     "code_state": "Still failing: the windowless double bedrooms, the F3 Bedroom 2 window, SA-3-B1, the risers and the handrail. OB_Municipality is still TBD.",
-    "story": "Meets the 90-95 % target. The code check still rejects."},
-   {"id": "V5", "date": "2027-06-18", "openbep_fill": 0.95,
+    "story": "Meets the 90-95 % target. The code check still rejects."
+   },
+   {
+    "id": "V5",
+    "date": "2027-06-18",
+    "openbep_fill": 0.95,
     "model": "Design change: each double bedroom gets a window onto a new light well, cut into the hall side; the F3 Bedroom 2 window becomes 0915 x 1220; SA-3-B1 is interconnected.",
     "code_state": "Left to fail on purpose: the outdoor stair risers and handrail, kept as the open issue.",
-    "story": "Shows a design change fixing code problems across versions."}
+    "story": "Shows a design change fixing code problems across versions."
+   }
   ],
   "walkup": [
-   {"id": "V1", "date": "2027-04-23", "milestone": "prelim100", "openbep_fill": 0.50,
+   {
+    "id": "V1",
+    "date": "2027-04-23",
+    "milestone": "prelim100",
+    "openbep_fill": 0.5,
     "model": "Shell, stair hall, units and rooms. Hall walls not yet flagged as fire separations.",
-    "code_state": "Suite separation results are missing-info. The 8 dwellings already fail zone 0390 (H.2-4).",
-    "story": "Zoning failure visible from day one."},
-   {"id": "V2", "date": "2027-05-07", "openbep_fill": 0.68,
+    "code_state": "Suite separation results are missing-info. The rear yard is 2.7 m (3.0 m required), so the zoning rear setback fails from day one. The 8 dwellings are allowed (H.2-4 covers 2 to 8).",
+    "story": "Zoning failure visible from day one."
+   },
+   {
+    "id": "V2",
+    "date": "2027-05-07",
+    "openbep_fill": 0.68,
     "model": "Fire separations flagged. Windows and alarms added.",
-    "code_state": "Level 3 hall wall at 30 min fails. U001 window fails. U302 alarm missing. U201 alarm not interconnected."},
-   {"id": "V3", "date": "2027-05-21", "openbep_fill": 0.84,
+    "code_state": "Level 3 hall wall at 30 min fails. U001 window fails. U302 alarm missing. U201 alarm not interconnected."
+   },
+   {
+    "id": "V3",
+    "date": "2027-05-21",
+    "openbep_fill": 0.84,
     "model": "The renovation-style change: a storage closet built into the level 3 landing, and U202's door swapped for a 762 mm door.",
     "code_state": "New fails: corridor 3 at 1000 mm, U202 door at 760 mm. OB_OccupantLoad added as text, a wrong-type parameter.",
-    "story": "A late change breaks things that passed before. The dashboard should show which version introduced each failure."},
-   {"id": "V4", "date": "2027-06-04", "milestone": "final50", "openbep_fill": 0.92,
+    "story": "A late change breaks things that passed before. The dashboard should show which version introduced each failure."
+   },
+   {
+    "id": "V4",
+    "date": "2027-06-04",
+    "milestone": "final50",
+    "openbep_fill": 0.92,
     "model": "Fills most OpenBEP values. OB_Sprinklered re-added with a home-made GUID, a wrong-guid parameter.",
-    "code_state": "All seeded problems present. This matches the answer key in mtl_walkup.json."},
-   {"id": "V5", "date": "2027-06-18", "openbep_fill": 0.94,
-    "model": "Option to resolve zoning: units merged to 4 (two per floor on levels 1 and 2, basement and level 3 as part of those units), closet removed.",
-    "code_state": "The zoning dwellings check passes and corridor 3 passes. The other seeded problems remain.",
-    "story": "Zoning failure fixed by a design change. Shows compliance over time for the Open Building Code side."}
+    "code_state": "All seeded problems present. This matches the answer key in mtl_walkup.json."
+   },
+   {
+    "id": "V5",
+    "date": "2027-06-18",
+    "openbep_fill": 0.94,
+    "model": "Design change: the whole building is moved 0.4 m toward the street (front setback 2.6 to 2.2 m), so the rear yard becomes 3.1 m. Move every element together so ids survive. Closet on the level 3 landing removed.",
+    "code_state": "The zoning rear setback passes and corridor 3 passes. The other seeded problems remain.",
+    "story": "Zoning failure fixed by a design change. Shows compliance over time for the Open Building Code side."
+   }
   ]
  }
 }

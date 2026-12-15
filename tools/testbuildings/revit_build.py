@@ -373,6 +373,28 @@ except Exception:
     except Exception: pass
     raise ei[0], ei[1], ei[2]
 
+# ---------- views: a floor plan for every level, all plans/elevations/sections at 1:50 (Sam: smaller text than 1:100) ----------
+SCALE = int(SPEC.get('view_scale', 50))
+t = Transaction(d, 'Views'); t.Start()
+try:
+    vft = [v for v in FilteredElementCollector(d).OfClass(ViewFamilyType) if v.ViewFamily == ViewFamily.FloorPlan][0]
+    planned = set(v.GenLevel.Id.IntegerValue for v in FilteredElementCollector(d).OfClass(ViewPlan)
+                  if not v.IsTemplate and v.ViewType == ViewType.FloorPlan and v.GenLevel is not None)
+    for lv in levels.values():
+        if lv.Id.IntegerValue not in planned:
+            ViewPlan.Create(d, vft.Id, lv.Id)
+    scaled = 0
+    for v in FilteredElementCollector(d).OfClass(View):
+        if v.IsTemplate or v.ViewType not in (ViewType.FloorPlan, ViewType.CeilingPlan, ViewType.AreaPlan,
+                                              ViewType.Elevation, ViewType.Section, ViewType.Detail): continue
+        if v.ViewTemplateId != ElementId.InvalidElementId: v.ViewTemplateId = ElementId.InvalidElementId
+        try: v.Scale = SCALE; scaled += 1
+        except Exception as e: report['notes'].append('scale %s: %s' % (v.Name, e))
+    report['views_scaled'] = scaled
+    t.Commit()
+except Exception as e:
+    t.RollBack(); report['notes'].append('views step failed: %s' % e)
+
 out = SPEC['save_as']
 if not os.path.isdir(os.path.dirname(out)): os.makedirs(os.path.dirname(out))
 so = SaveAsOptions(); so.OverwriteExistingFile = True
