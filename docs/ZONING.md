@@ -13,13 +13,15 @@ Type an address on [Find your code](../find.html) or [Check a house](../check.ht
 
 | City | Zone from the city's map | Numbers on the map | Rules we have read |
 |---|---|---|---|
-| Toronto | Zoning By-law 569-2013 | height and storeys (height overlay), lot coverage (coverage overlay), lot frontage and area | none yet |
+| Toronto | Zoning By-law 569-2013 | height and storeys (height overlay), floor area, lot coverage, lot frontage and area; link to the zone's section | none yet |
 | Ottawa | Zoning By-law 2026-50 | link to each zone's rules | none yet |
 | Calgary | Land Use Bylaw 1P2007 | height, floor area and homes per hectare where the district sets them | none yet |
-| Edmonton | Zoning Bylaw 20001 | height and floor area written in the zone label | RS, RSF, RSM residential zones |
-| Vancouver | Zoning and Development By-law | none | none yet |
+| Edmonton | Zoning Bylaw 20001 | height and floor area written in the zone label; link to each zone's rules | RS, RSF, RSM residential zones |
+| Vancouver | Zoning and Development By-law | none | R1-1 Residential Inclusive |
+| Regina | The Regina Zoning Bylaw, 2019 | none | none yet |
+| Kelowna | Zoning Bylaw 12375 | none | none yet |
 
-Another 21 cities have links to their official zoning map or by-law: see [data/zoning/sources.json](../data/zoning/sources.json).
+Another 19 cities have links to their official zoning map or by-law: see [data/zoning/sources.json](../data/zoning/sources.json).
 
 ## For software
 

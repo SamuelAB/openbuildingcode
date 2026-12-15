@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=73585e28">
+<link rel="stylesheet" href="assets/style.css?v=8260cf63">
 </head>
 <body>
 <header class="top">
@@ -38,7 +38,7 @@
 </header>
 <main class="wrap doc">
   <h1>Prove it another way</h1>
-  <p class="lede">Every rule in the building code exists to protect one of a short list of goals. The code already lets a designer skip a rule and prove, by calculation or software, that the design protects the same goals at least as well. Here is every goal, the software that can prove it today, and the gaps we can close.</p>
+  <p class="lede">Every rule in the building code exists to protect one of a short list of goals. The code already lets a designer skip a rule and prove, by calculation or software, that the design protects the same goals at least as well. Below is every goal, what goes wrong when it is missed, and how a simulation of the building model could prove a design meets it.</p>
   <div data-art="prove"></div>
 
   <div class="box info">
@@ -51,14 +51,17 @@
     </ul>
   </div>
 
-  <h2>Every goal of the code</h2>
-  <p>Each square is one goal. Its size is the number of articles the code itself ties to that goal, read from the code's attribution tables (<span id="gm-count">1,599</span> articles in Parts 2 to 9). Its colour says whether software can prove it today. Pick a square.</p>
+  <h2>What the code is trying to prevent</h2>
+  <p>Each square is one harm the code protects against, in the code's own list of goals. Bigger squares are harms more of the code's rules protect against. The colour says how far we are from proving it by simulation. Pick a square to read about it below.</p>
   <div class="gm-legend" id="gm-legend"></div>
-  <div id="goal-map" class="goal-map" aria-label="Goals of the building code"></div>
-  <div id="gm-panel" class="box gm-panel" hidden></div>
+  <div id="goal-map" class="goal-map" aria-label="Harms the building code protects against"></div>
 
-  <h2>The gaps, ranked</h2>
-  <p>Ranked by value (how many rules serve the goal and how much they cost to follow) and feasibility (whether a validated method already exists to build on). Scores are our judgment, from 1 to 5.</p>
+  <h2>Each goal, and how to prove it</h2>
+  <p>Every goal can be proven with a simulation run on the building model, if the model carries the right information. Each card says what goes wrong, what the code asks for today, how a simulation would show a design is at least as safe, and what the model must contain. Model information is named with <a href="https://openbep.com">OpenBEP</a> parameters; the ones marked "new parameter to add" do not exist yet.</p>
+  <div id="gap-cards"></div>
+
+  <h2>Order of work</h2>
+  <p>Value: how much harm the goal covers and how costly its rules are to follow. Ease: how much of the method already exists. Both are our judgment, five dots being the most.</p>
   <div id="gap-table"></div>
 
   <h2>Two goals that already work this way</h2>
@@ -66,7 +69,7 @@
     <p><b>Energy.</b> For houses, the code accepts any energy program that passes a published test, <a href="https://www.ashrae.org/">ASHRAE Standard 140</a> (Sentence 9.36.5.4.(8)), and compares the design with a reference house built to the prescriptive rules. Natural Resources Canada gives away a program that does this (<a href="https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/tools-industry-professionals">HOT2000</a>).</p>
     <p><b>Noise between homes.</b> The code gives its own calculation for sound through walls and floors (Article 9.11.1.4. and its notes), and the National Research Council runs it as a free web tool (<a href="https://nrc.canada.ca/en/research-development/products-services/software-applications/soundpaths-web-application-predict-sound-transmission-between-rooms">soundPATHS</a>).</p>
     <p class="lbl">The fix for fire and escape</p>
-    <p>Do the same for fire and escape: name the test a program must pass (<a href="https://www.iso.org/standard/78348.html">ISO 20414</a> for evacuation models, ISO 16730-1 for fire models), publish the benchmark design as numbers, and offer a free reference tool. The first one is below.</p>
+    <p>Do the same for every goal: name the test a program must pass (for example <a href="https://www.iso.org/standard/78348.html">ISO 20414</a> for evacuation models and ISO 16730-1 for fire models), publish the benchmark design as numbers, and offer a free reference tool.</p>
   </div>
 
   <p class="actions"><a class="btn primary" href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=d156ff8a#i-escape"/></svg>Open the escape and smoke calculator</a></p>
@@ -78,6 +81,6 @@
   <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
 </footer>
 <script src="assets/art.js?v=06814d18"></script>
-<script src="assets/prove.js?v=1da743b7"></script>
+<script src="assets/prove.js?v=c084cafe"></script>
 </body>
 </html>
