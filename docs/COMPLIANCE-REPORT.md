@@ -2,7 +2,7 @@
 
 A building permit check should work like arithmetic: the same design, checked against the same rules, gives the same answer every time, and anyone can redo the math. This page describes two open tools that make that possible in Canada:
 
-1. **"What applies here"**: for every province, territory and 1,541 cities and towns, a machine-readable file that says which code layers apply and whether our encoded rules are valid there as written.
+1. **"What applies here"**: for every province, territory and 1,494 cities and towns, a machine-readable file that says which code layers apply and whether our encoded rules are valid there as written.
 2. **The Open Compliance Report**: one shared format for the result of a check, whoever runs it: a city pre-check, a vendor's AI, or a Revit or IFC (Industry Foundation Classes, the open building model format) checker.
 
 Both are free to use, with no sign-up.
