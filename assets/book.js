@@ -4,12 +4,14 @@
    Tables: data/code/clear-tables.json by rule id, or a rule's own "table".
    Data: data/code/nbc2020-part9.json (rules, groups, story steps), data/code/coverage.json, data/issues.json, data/code/codemap.json. */
 (async function () {
-  const [doc, cov, issDoc, tabDoc] = await Promise.all([
-    fetch('data/code/nbc2020-part9.json').then(r => r.json()),
-    fetch('data/code/coverage.json').then(r => r.json()),
+  const PART = new URLSearchParams(location.search).get('part') === '3' ? 3 : 9;
+  const [doc, cov9, issDoc, tabDoc] = await Promise.all([
+    fetch(`data/code/nbc2020-part${PART}.json`).then(r => r.json()),
+    PART === 9 ? fetch('data/code/coverage.json').then(r => r.json()) : null,
     fetch('data/issues.json').then(r => r.json()),
     fetch('data/code/clear-tables.json').then(r => r.json()).catch(() => ({tables: {}}))
   ]);
+  const cov = PART === 9 ? cov9 : doc.coverage;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = n => n.toLocaleString('en-CA').replace(/,/g, ' ');
@@ -27,6 +29,13 @@
   const fig = (title, body, note) => `<svg class="bk-fig" viewBox="0 0 640 274" role="img"><title>${esc(title)}</title>${body}<text class="note" x="16" y="268">${note}</text></svg>`;
   const ground = y => `<path class="grade" d="M10 ${y}H630"/>`;
   const FIGS = {
+    building3: () => fig('Elevation of a large building: its height in storeys, its footprint (building area), sprinklers on every floor and the streets it faces, which together set how it must be built.',
+      `${ground(236)}<rect class="poche" x="250" y="56" width="150" height="180"/>${[86, 116, 146, 176, 206].map(y => `<path class="flr" d="M250 ${y}H400"/>`).join('')}
+       ${[0, 1, 2, 3, 4, 5].map(i => `<text class="lb inv" x="325" y="${226 - i * 30}" text-anchor="middle">${i + 1}</text>`).join('')}
+       <path class="ext" d="M402 56H436M402 236H436"/>${dimV(430, 56, 236, 'BUILDING HEIGHT', 'IN STOREYS', 'start')}
+       <path class="ext" d="M250 52V30M400 52V30"/>${dimH(250, 400, 36, 'BUILDING AREA (FOOTPRINT)')}
+       <text class="lb" x="236" y="140" text-anchor="end">SPRINKLERED</text><text class="lb" x="236" y="154" text-anchor="end">THROUGHOUT?</text>
+       <text class="lb" x="130" y="228" text-anchor="middle">STREET (1 TO 3 FACED)</text>`, 'Elevation. Use, height, area, sprinklers and streets faced pick the construction type and fire ratings.'),
     site: () => fig('Site plan. A house on its lot, with the lot lines, the limiting distance from the house wall to the lot line, and the windows in that wall.',
       `<rect class="lot" x="60" y="20" width="520" height="210"/><text class="lb" x="320" y="16" text-anchor="middle">LOT LINE</text>
        <rect class="poche" x="200" y="70" width="240" height="110"/><text class="lb inv" x="320" y="130" text-anchor="middle">HOUSE</text>
@@ -93,8 +102,16 @@
   // ---- progress
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
-    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> articles of the national code's housing part rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules, in ${fmt(st.clear_words)} words instead of ${fmt(st.original_words)}. <a href="#to-do">${cov.rewritten === cov.articles ? 'Coverage map' : 'What is left'}</a>.</p>`;
-  $('#bk-cover').innerHTML = FIGS.parts();
+    <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> Part ${PART} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
+  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : FIGS.parts();
+  if (PART === 3) {
+    FIGS.building = FIGS.building3; delete FIGS.site; delete FIGS.build; delete FIGS.rooms;
+    document.title = 'Clear Code, Part 3: large buildings · Open Building Code';
+    $('#bk-tag').textContent = 'Draft · Part 3, large and complex buildings';
+    $('#bk-lede').textContent = 'The national building code rules for fire protection, occupant safety and accessibility in large buildings, rewritten in plain words and in the order you design: building, people, fire and exits, rooms, parts, systems.';
+  }
+  document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART === 3) a.hidden = true; });
+  document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === String(PART)));
 
   // ---- chapters
   const groups = Object.fromEntries(doc.groups.map(g => [g.id, g]));
@@ -129,7 +146,7 @@
         ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
     </section>`).join('') +
     `<section class="bk-ch" id="to-do" data-here="${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</h2>
-      <p class="bk-intro">Every box is one article of the national code's housing part, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
+      <p class="bk-intro">Every box is one article of ${PART === 3 ? "the national code's large-building part" : "the national code's housing part"}, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
       <div class="cm-panel"><div class="cm-head" id="bk-cm-head"></div><div class="cm-legend" id="bk-cm-legend"></div><div id="cm-map"><p>Loading the map…</p></div><div class="cm-tip" id="bk-cm-tip" hidden></div></div>
       <p class="fine"><a href="codemap.html">The whole national code on one map</a>, with the changes each province makes.</p></section>`;
 
@@ -170,7 +187,7 @@
   const M = await fetch('data/code/codemap.json').then(r => r.json());
   const LEG = [['auto', 'Rewritten and checked automatically on 3D models'], ['done', 'Rewritten in plain words'], ['bug', 'Rewritten, and we found a bug in the original'], ['todo', 'Not rewritten yet']];
   const secs = {};
-  for (const a of M.articles) if (a.d === 'B' && a.a.startsWith('9.')) (secs[a.s] = secs[a.s] || {k: a.s, arts: []}).arts.push({...a, v: a.w});
+  for (const a of M.articles) if (a.d === 'B' && a.a.startsWith(PART + '.')) (secs[a.s] = secs[a.s] || {k: a.s, arts: []}).arts.push({...a, v: a.w});
   const list = Object.values(secs).map(s => ({...s, v: s.arts.reduce((t, a) => t + a.w, 0)})).sort((a, b) => b.v - a.v);
   const W = 1200, H = 640, counts = {}, words = {}; let svg = '';
   const clip = (t, w) => t.length * 6 > w - 6 ? t.slice(0, Math.max(0, Math.floor((w - 6) / 6) - 1)) + (w > 30 ? '…' : '') : t;

@@ -584,6 +584,18 @@
       return L(20, y - 4, 600, y - 4, 'ml') + T(30, y + 14, lab, '', 'start') + vals.map((v, i) => G('bob', R(266 + i * 130 - 52, y + 2, 104, 18, cls[i], 9) + T(266 + i * 130, y + 14.5, v, 'sm'), { d: (r * 3 + i) * .25, t: 3.6 })).join(''); }).join('') +
     L(20, 148, 600, 148, 'ml') + T(310, 168, 'one row per subject, one column per town: same subject, different numbers', 'sm tm')];
 
+  W.modelBylaw = ['Drawing: three town by-laws on the left ask for an excavation fence of 1.2 m, 1.5 m and 2 m. An arrow leads to one model by-law page on the right with a single rule, fence 1.8 m, its reason written under it, and a short menu of three local options beside it.',
+    [['Town A', '1.2 m', 'bs', 0], ['Town B', '1.5 m', 'ws', 1], ['Town C', '2 m', 'as', 2]].map(([n, v, c, i]) => G('bob', doc(34 + i * 62, 34 + i * 6, n, 50, 74) + R(40 + i * 62, 82 + i * 6, 38, 16, c, 8) + T(59 + i * 62, 93.5 + i * 6, v, 'sm'), { d: i * .4, t: 3.4 })).join('') +
+    T(121, 24, 'same rule, three numbers', 'sm tm') +
+    arrow(232, 84, 292, 84) + T(262, 74, 'one text', 'sm tm') +
+    P('M306 18h128l12 12v124h-140z', 'f') + P('M434 18v12h12', 's') + T(372, 36, 'Model by-law', 'big') +
+    L(320, 46, 432, 46, 'ml') + T(320, 62, 'D3  Excavation fence', '', 'start') + R(320, 70, 60, 18, 'gs', 9) + T(350, 82.5, '1.8 m', '') + check(394, 79, 7) +
+    T(320, 102, 'Why: people fall into holes', 'sm tm', 'start') + T(320, 114, 'Value: standard fence panel', 'sm tm', 'start') +
+    L(320, 124, 432, 124, 'ml') + L(320, 132, 420, 132, 'ml') + L(320, 140, 400, 140, 'ml') +
+    R(462, 34, 164, 104, 'f', 6) + T(544, 50, 'Menu of local options', '') +
+    [['Sprinklers past fire-truck reach', 0], ['Cool or green flat roofs', 1], ['Electric-car circuit', 2]].map(([t, i]) => G('bob', R(470, 60 + i * 24, 148, 17, 'gs', 8.5) + T(544, 71.8 + i * 24, t, 'sm'), { d: 1 + i * .35, t: 3.8 })).join('') +
+    T(544, 154, 'a town picks only what it can justify', 'sm tm')];
+
   W.clearcode = ['Drawing: one long article of the national code on the left becomes one short rule card on the right, with three parts: when it applies, what it requires, and the article it comes from.',
     R(40, 22, 190, 118, 'f', 4) + T(135, 16, 'The original article', 'tm') +
     Array.from({ length: 12 }, (_, i) => L(52, 36 + i * 8.4, 52 + [166, 150, 160, 120, 166, 140, 158, 166, 96, 150, 164, 110][i], 36 + i * 8.4, 'ml')).join('') +
