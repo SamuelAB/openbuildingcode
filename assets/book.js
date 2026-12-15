@@ -97,7 +97,7 @@
   const byGroup = {};
   for (const r of doc.rules) (byGroup[r.group] = byGroup[r.group] || []).push(r);
   for (const k in byGroup) byGroup[k].sort((a, b) => cmp(a.source.article, b.source.article));
-  const cite = r => `${r.source.division === 'A' ? 'Division A, ' : ''}${r.source.article}${(r.source.sentences || []).join('')}${r.source.table ? `, Table ${r.source.table}` : ''}`;
+  const cite = r => `${r.source.division === 'A' ? 'Division A, ' : ''}${r.source.article}${(r.source.sentences || []).join('')}${r.source.table ? `, Table ${r.source.table}` : ''}${(r.source.also || []).length ? `, also ${r.source.also.join(', ')}` : ''}`;
   const chapters = doc.story.map(s => ({...s, secs: s.groups.filter(g => byGroup[g]).map(g => ({...groups[g], rules: byGroup[g]}))})).filter(c => c.secs.length);
   $('#bk-toc').innerHTML = chapters.map(c => `<li><a href="#ch-${c.id}"><b>${c.n}</b> ${esc(c.title)}</a><ol>${c.secs.map((s, j) => `<li><a href="#s-${s.id}">${c.n}.${j + 1} ${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('') +
     `<li><a href="#to-do"><b>·</b> Still to rewrite</a></li>`;

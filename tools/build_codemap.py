@@ -38,7 +38,8 @@ have = {(x['d'], x['a']) for x in art_list}
 doc = json.load(open('data/code/nbc2020-part9.json'))
 cc = {}
 for r in doc['rules']:
-    k = (r['source'].get('division', 'B'), r['source']['article'])
+  for art in [r['source']['article'], *r['source'].get('also', [])]:
+    k = (r['source'].get('division', 'B'), art)
     st = 'auto' if r.get('applies_to') else 'done'
     if r.get('issues'): st = 'bug'
     rank = {'done': 0, 'auto': 1, 'bug': 2}
