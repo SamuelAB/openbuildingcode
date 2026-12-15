@@ -70,7 +70,7 @@
       <div class="filters">
         <div class="seg-btns" id="k">${[...(d.totals.explained ? [['explained', 'Explained']] : []), ['substantive', 'Substantive changes'], ['all', 'All changes'], ['added', 'Added'], ['removed', 'Removed']].map(([v, l], i) => `<button data-k="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
         <select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(d.parts).map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select>
-        <input id="q" type="search" placeholder="Search article titles…">
+        <input id="q" type="search" placeholder="Search article titles…" aria-label="Search the changed provisions">
       </div>
       <div id="list"></div>`;
     let kind = d.totals.explained ? 'explained' : 'substantive';
@@ -116,7 +116,7 @@
       ${items.length ? `<h3>By Part</h3><div class="parts">${Object.entries(byPart).sort().map(([p, n]) => `
         <button class="part" data-part="${p}"><span class="part-name">${esc(PART[p] || p)}</span><span class="part-bar"><span class="seg ch" style="--w:${100 * n / maxp}%"></span></span><span class="part-val">${n} amendment${n === 1 ? '' : 's'}</span></button>`).join('')}</div>
       <h3 id="list-h">Amendments</h3>
-      <div class="filters"><select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(byPart).sort().map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select><input id="q" type="search" placeholder="Search provisions…"></div>
+      <div class="filters"><select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(byPart).sort().map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select><input id="q" type="search" placeholder="Search provisions…" aria-label="Search the changed provisions"></div>
       <div id="list"></div>` : '<p class="muted">This jurisdiction adopts the national code without changes to its text.</p>'}`;
     if (!items.length) return;
     const list = () => {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clear Code: structure and style guide | Building Code Bug Tracker</title><meta name="description" content="Clear Code: structure and style guide. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Clear Code: structure and style guide"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=8a315b98"></head>
+<title>Clear Code: structure and style guide | Building Code Bug Tracker</title><meta name="description" content="Clear Code: structure and style guide. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Clear Code: structure and style guide"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=662e5563"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -23,18 +23,18 @@
 </header>
 <main class="wrap doc"><h1>Clear Code: structure and style guide</h1>
 <div data-art="clearcode"></div>
-<p>Clear Code is our proposal for a better building code: the same safety requirements as the National Building Code of Canada (NBC), organized in the order people design, written in plain language, illustrated, and published as data that software can check. See it working on the <a href="../code.html">Clear Code page</a>.</p>
+<p>Clear Code is our proposal for a better building code: the same safety requirements as the National Building Code of Canada, organized in the order people design, written in plain language, illustrated, and published as data that software can check. See it working on the <a href="../code.html">Clear Code page</a>.</p>
 <p>This guide is the rulebook for writing it. Anyone can follow it to rewrite another part of the code.</p>
 <h2>1. Why not simply copy the code and improve it?</h2>
 <p>Copying would be faster, and we would do it if the law allowed it. It does not, yet:</p>
 <ul>
-<li>The NBC is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada (NRC). Its preface says all rights are reserved and commercial reproduction needs the NRC's written consent.</li>
+<li>The national code is © His Majesty the King in Right of Canada, as represented by the National Research Council of Canada. Its preface says all rights are reserved and commercial reproduction needs the Council's written consent.</li>
 <li>Free to read is not free to republish. Republishing the whole text, even reorganized, would need permission.</li>
 <li>Requirements and numbers are not protected: "a guard must be at least 900 mm high" can be said in anyone's words. So Clear Code rewrites every rule from scratch, cites the Article it comes from, and quotes only numbers and Article references.</li>
 </ul>
-<p>We have drafted a request asking the NRC for a licence to publish a structured, reorganized edition, with the official wording next to ours. Until it is granted, Clear Code stays a rewrite. That is not only a constraint: the rewrite is where most of the improvement comes from. (Not legal advice.)</p>
+<p>We have drafted a request asking the National Research Council for a licence to publish a structured, reorganized edition, with the official wording next to ours. Until it is granted, Clear Code stays a rewrite. That is not only a constraint: the rewrite is where most of the improvement comes from. (Not legal advice.)</p>
 <h2>2. Structure: the order you design in</h2>
-<p>The NBC is organized by Part, Section and Article. Clear Code is organized by the decisions a designer makes, in the order of the code analysis on permit drawings (for example the Ontario Association of Architects' Building Code Data Matrix):</p>
+<p>The national code is organized by Part, Section and Article. Clear Code is organized by the decisions a designer makes, in the order of the code analysis on permit drawings (for example the Ontario Association of Architects' Building Code Data Matrix):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -131,7 +131,7 @@
 </tr>
 <tr>
 <td><code>source</code></td>
-<td>NBC Division, Article, Sentences and table</td>
+<td>National code Division, Article, Sentences and table</td>
 </tr>
 <tr>
 <td><code>issues</code></td>
@@ -140,15 +140,15 @@
 </tbody>
 </table></div>
 <p>Facts (<code>data/code/facts.json</code>) are the shared vocabulary: what a person enters, or what a building model exported from design software to IFC (the open file format for building models) supplies. The rules file also holds the storyline steps. <code>data/code/coverage.json</code> counts the Articles done in each Section of Part 9. The checking engine (<code>assets/engine.js</code>) reads the rules and writes a <a href="COMPLIANCE-REPORT.html">compliance report</a>.</p>
-<p><code>tools/code_stats.py</code> stores word counts only, never the NBC text. Measured on the Articles covered so far, Clear Code is about half the length of the original.</p>
+<p><code>tools/code_stats.py</code> stores word counts only, never the national code text. Measured on the Articles covered so far, Clear Code is about half the length of the original.</p>
 <h2>6. Order of work</h2>
 <ol>
 <li><strong>Part 9, in story order:</strong> the rest of means of egress (9.9) and fire protection (9.10), then rooms and spaces (9.5), windows and doors (9.7), ventilation (9.32), heating (9.33), energy efficiency (9.36), and the construction Sections (foundations, framing, roofing, cladding).</li>
 <li><strong>Part 3 basics:</strong> occupancy classification, building size and construction (3.2.2), occupant load and exits (3.4).</li>
 <li><strong>Provincial versions:</strong> the same rule <code>id</code> with a province override, fed by the <a href="../diff.html">code diffs</a>.</li>
-<li><strong>NBC 2025,</strong> once provinces adopt it.</li>
+<li><strong>The 2025 national code,</strong> once provinces adopt it.</li>
 </ol>
 <p>Each batch is checked against the official text before it is published, and every ambiguity found is logged as a bug.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
-<script src="../assets/art.js?v=18a5dcce"></script>
+<script src="../assets/art.js?v=e75e3301"></script>
 </body></html>

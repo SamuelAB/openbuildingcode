@@ -118,9 +118,11 @@
   $('#place').addEventListener('change', e => { history.replaceState(null, '', e.target.value ? '#' + e.target.value : location.pathname); show(e.target.value); });
   const fromHash = () => { const c = decodeURIComponent(location.hash.slice(1)); if (c.startsWith('town/')) { showTown(c.slice(5)); return; } if (byCode[c]) { $('#place').value = c; if ($('#town')) $('#town').value = ''; show(c); } };
   addEventListener('hashchange', fromHash); fromHash();
+  // a place name in the big table changes the answer far above it: bring the answer into view
+  $('#all-table').addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(() => $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); });
 
   // full table
-  $('#all-note').textContent = `Editions in force as of ${jurDoc.as_of}, from the CBHCC adoption tracker. ${towns.length.toLocaleString('en-CA')} cities, towns and communities are searchable above.`;
+  $('#all-note').textContent = `Editions in force as of ${new Date(jurDoc.as_of + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}, from the national adoption tracker kept by the Canadian Board for Harmonized Construction Codes. ${towns.length.toLocaleString('en-CA')} cities, towns and communities are searchable above.`;
   const order = groups.flatMap(([k]) => places.filter(p => p.kind === k));
   $('#all-table tbody').innerHTML = order.map(p => `<tr>
       <td><span class="flagged">${window.BCFlag ? BCFlag(p.parent || p.code, 1) : ''}<a href="#${p.code}">${esc(p.name)}</a></span>${p.parent ? ` <span class="muted">${esc(byCode[p.parent].name)}</span>` : ''}</td>
