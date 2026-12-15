@@ -19,9 +19,8 @@ Type an address on [Find your code](../find.html) or [Check a house](../check.ht
 | Edmonton | Zoning Bylaw 20001 | height and floor area written in the zone label; link to each zone's rules | RS, RSF, RSM residential zones |
 | Vancouver | Zoning and Development By-law | none | R1-1 Residential Inclusive |
 | Regina | The Regina Zoning Bylaw, 2019 | none | none yet |
-| Kelowna | Zoning Bylaw 12375 | none | none yet |
 
-Another 19 cities have links to their official zoning map or by-law: see [data/zoning/sources.json](../data/zoning/sources.json).
+Another 20 cities have links to their official zoning map or by-law: see [data/zoning/sources.json](../data/zoning/sources.json).
 
 ## For software
 
