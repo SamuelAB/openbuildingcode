@@ -62,6 +62,28 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
   ok(JSON.stringify(hr) === '[1981.2,1950]', 'OB_Headroom (6.5 ft = 1981.2 mm) wins over headroom; the old name still works alone: ' + JSON.stringify(hr));
   const hp = Object.values(sr.provenance).map(x => x.headroom).filter(Boolean)[0];
   ok(hp && /OB_Headroom/.test(hp.note), 'the note names the OpenBEP parameter: ' + JSON.stringify(hp));
+  // 5. a bedroom window (area on the type, in ft2), two interconnected alarms, and values that do not fit
+  //    elements: 0 room, 1 window, 2 window type, 3-4 alarms, 5 alarm type, 6 stair
+  const bw = {
+    catName: ['Rooms', 'Windows', 'Fire Alarm Devices', 'Stairs'], elCat: [0, 1, 1, 2, 2, 2, 3], elName: ['Bedroom', 'W1', 'Casement', 'Smoke Alarm', 'Smoke Alarm', 'Smoke Alarm', 'Stair'],
+    elId: [1, 2, 3, 4, 5, 6, 7], elLevel: [-1, -1, -1, -1, -1, -1, -1], elRoom: [-1, 0, -1, 0, -1, -1, -1], elUid: ['r', 'w', 'wt', 'a1', 'a2', 'at', 's'],
+    roomEl: [0], fiEl: [1, 3, 4], fiType: [0, 1, 1], ftEl: [2, 5],
+    pEl: [0, 2, 2, 3, 4, 6, 6], pDesc: [0, 1, 2, 3, 3, 4, 5], pVal: ['1', '4.0|0.37 m²', 'TBD', '1|Yes', 'Maybe', '14', 'TBD'],
+    dName: ['OB_SleepingRoom', 'OB_ClearOpeningArea', 'OB_ClearOpeningMinDimension', 'OB_Interconnected', 'Actual Number of Risers', 'OB_Headroom'],
+    dType: ['YesNo', 'Area', 'Text', 'YesNo', 'Integer', 'Text']
+  };
+  const br = OBCVim.build(bw, 'bedroom.vim', {});
+  const bed = br.elements.find(x => x.kind === 'bedroom' || (x.facts && x.facts.bedroom && x.facts.window_opening_area !== undefined));
+  ok(bed && bed.facts.window_opening_area === 0.372, 'OB_ClearOpeningArea on the window type, 4 ft2, becomes 0.372 m2: ' + JSON.stringify(bed && bed.facts));
+  ok(bed && bed.facts.window_opening_min_side === undefined, 'OB_ClearOpeningMinDimension = "TBD" is left out, not passed on as text');
+  const stf = br.elements.find(x => x.kind === 'stair');
+  ok(stf && stf.facts.headroom === undefined, 'OB_Headroom = "TBD" is left out of the stair');
+  ok(br.warnings.some(w => /OB_ClearOpeningMinDimension = "TBD"/.test(w)) && br.warnings.some(w => /OB_Headroom = "TBD"/.test(w)), 'and each bad value is reported: ' + JSON.stringify(br.warnings));
+  const hm = br.elements.find(x => x.kind === 'home').facts;
+  ok(hm.alarms_interconnected === undefined, 'one alarm says Yes and one says "Maybe", so interconnection is not assumed: ' + hm.alarms_interconnected);
+  bw.pVal[4] = '1|Yes';
+  const hm2 = OBCVim.build(bw, 'bedroom.vim', {}).elements.find(x => x.kind === 'home').facts;
+  ok(hm2.alarms_interconnected === true, 'with OB_Interconnected = Yes on both alarms they are interconnected');
   // an empty model does not throw
   const e = OBCVim.build({}, 'empty.vim', {});
   ok(e.counts.entities === 0 && e.elements.every(x => x.kind === 'home'), 'an empty model gives only the building itself');

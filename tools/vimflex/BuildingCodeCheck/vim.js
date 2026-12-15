@@ -59,16 +59,25 @@
     // OpenBEP names come first; the older fact-named parameters still work. A Revit Length or Area parameter is stored in
     // feet or square feet, so it is converted; a number parameter is taken as already in mm or m2.
     const OB = { headroom: 'OB_Headroom', window_opening_area: 'OB_ClearOpeningArea', window_opening_min_side: 'OB_ClearOpeningMinDimension', guard_gap: 'OB_InfillMaxOpening', interconnected: 'OB_Interconnected' };
+    // A value that does not fit the fact (text in a length, "Maybe" in a yes/no) is dropped and reported, so the rule
+    // says "missing information" instead of comparing a string with a number.
+    const BOOL = new Set(['hardwired', 'battery_backup', 'on_ceiling', 'interconnected']), TEXT = new Set(['listed_standard']);
+    const bad = new Map();
     const obc = (e, fact) => {
       for (const nm of [OB[fact], fact, 'OBC ' + fact, 'OpenBuildingCode.' + fact]) {
         if (!nm) continue; const p = P(e, nm); if (!p || p.raw === '') continue;
-        const x = parseFloat(p.raw);
-        if (/^(true|false)$/i.test(p.raw)) return /^true$/i.test(p.raw);
-        if (/^yes\s*\/?\s*no$|bool/i.test(p.type) || (/^(yes|no)$/i.test(p.shown) && /^[01]$/.test(p.raw))) return p.raw === '1';
-        if (!isFinite(x)) return p.raw;
-        if (/area/i.test(p.type)) return Math.round(x * FT2 * 1000) / 1000;
-        if (/length|distance/i.test(p.type)) return r1(x * FT);
-        return x;
+        if (TEXT.has(fact)) return p.raw;
+        const x = parseFloat(p.raw), raw = String(p.raw).trim();
+        if (BOOL.has(fact)) {
+          if (/^(true|yes|oui|1)$/i.test(raw)) return true;
+          if (/^(false|no|non|0)$/i.test(raw)) return false;
+        } else if (isFinite(x) && /^-?[\d.]+(e-?\d+)?$/i.test(raw)) {
+          if (/area/i.test(p.type)) return Math.round(x * FT2 * 1000) / 1000;
+          if (/length|distance/i.test(p.type)) return r1(x * FT);
+          return x;
+        }
+        const k = nm + ' = "' + (p.shown || p.raw) + '"'; bad.set(k, (bad.get(k) || 0) + 1);
+        return undefined;
       }
       return undefined;
     };
@@ -151,7 +160,7 @@
     const every = (f) => { const v = alarms.map(a => obc(a.i, f)); return v.length && v.every(x => x === true || x === 1) ? true : v.some(x => x === false || x === 0) ? false : undefined; };
     const L = alarms.length && alarms.every(a => /S531/i.test(String(obc(a.i, 'listed_standard') || (P(a.i, 'Description') || {}).shown || ''))) ? true : undefined;
     if (L !== undefined) { hf.alarms_listed = L; note(hid, 'alarms_listed', 'obc', 'Every alarm names CAN/ULC-S531'); }
-    for (const [f, k] of [['alarms_hardwired', 'hardwired'], ['alarms_battery_backup', 'battery_backup'], ['alarms_on_ceiling', 'on_ceiling'], ['alarms_interconnected', 'interconnected']]) { const v = every(k); if (v !== undefined) { hf[f] = v; note(hid, f, 'obc', `Parameter ${k} on each alarm`); } }
+    for (const [f, k] of [['alarms_hardwired', 'hardwired'], ['alarms_battery_backup', 'battery_backup'], ['alarms_on_ceiling', 'on_ceiling'], ['alarms_interconnected', 'interconnected']]) { const v = every(k); if (v !== undefined) { hf[f] = v; note(hid, f, 'obc', `${via(k)} on each alarm`); } }
     if (alarms.length >= 2 && hf.alarms_interconnected === undefined) {
       const sets = alarms.map(a => sysOf.get(a.i) || new Set()); const shared = [...sets[0]].filter(s => sets.every(x => x.has(s)));
       if (shared.length) { hf.alarms_interconnected = true; note(hid, 'alarms_interconnected', 'derived', 'All alarms belong to one system in the model'); }
@@ -259,6 +268,7 @@
     if (loose) warnings.push(`${loose} handrail${loose > 1 ? 's are' : ' is'} not hosted on a stair, so ${loose > 1 ? 'they were' : 'it was'} not checked.`);
 
     for (const e of elements) for (const k of Object.keys(e.facts)) if (!(prov[e.id] || {})[k] && baseProv[k]) note(e.id, k, baseProv[k].from, baseProv[k].note);
+    for (const [k, c] of bad) warnings.push(`${c} element${c > 1 ? 's have' : ' has'} ${k}, which is not a ${/OB_Interconnected|interconnected|hardwired|battery|ceiling/i.test(k) ? 'yes/no' : 'number'}, so it was left out.`);
     return {
       reader: { name: 'openbuildingcode VIM reader', version: VERSION }, schema: 'VIM',
       counts: { entities: n, storeys: storeys.length, spaces: rooms.length, stairs: stairIdx.length, railings: rails.length, alarms: alarms.length, windows: windows.length },
