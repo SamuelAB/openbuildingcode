@@ -29,7 +29,7 @@
     };
     box.innerHTML = fixDoc.fixes.filter(f => (f.level || 'national') === l.id).map(f => `
     <article class="fixcard with-art" id="${f.id}">
-      <div class="art-slot">${window.BCArt ? BCArt.svg(f.id) : ''}</div>
+      <div class="art-slot">${window.BCArt ? BCArt.svg(BCArt.has(f.id) ? f.id : 'fallback') : ''}</div>
       <div>
       <p class="where">${flagsFor(f)}</p>
       <h3>${++n}. ${esc(f.title)}</h3>

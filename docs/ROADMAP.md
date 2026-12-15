@@ -1,7 +1,7 @@
 # Roadmap: from audit to automated code checking
 
 ## Phase 1: Audit site (now)
-Static site on GitHub Pages, driven by `data/issues.json` and `data/jurisdictions.json`. Contributions by pull request or GitHub issue form.
+Static site, driven by `data/issues.json` and `data/jurisdictions.json`. Contributions through the [Report a bug](../report.html) form or by pull request.
 
 ## Phase 2: Structured code corpus
 - Convert the free NRC PDFs (NBC/NFC/NPC/NECB 2020 and 2025) and provincial codes into structured JSON: one record per article, with ID, parent, text hash, defined terms, cross-references, referenced standards, and edition.

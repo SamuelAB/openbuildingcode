@@ -302,6 +302,67 @@
     G('shake', C(46, 54, 5, 'ws'), { t: 2 }) + G('pop', tag(80, 18, '2.5 years', 'bf'), { t: 4 })];
 
   // ---------- home page: the two routes ----------
+  // ---- bugs added after the first set of drawings
+  S['CA-019'] = ['A guard is needed over 600 mm in the rule, but at 600 mm or more in the note that explains it.',
+    T(40, 11, 'the rule', 'tm sm') + tag(40, 23, 'over 600', 'af') + T(118, 11, 'its note', 'tm sm') + tag(118, 23, '600 or more', 'wf') +
+    ground(92) + R(16, 60, 56, 32, 'f', 0) + G('blink', P('M70 60v-18M56 60v-18M56 46h14', 'b dash') + T(84, 52, '?', 'tb big')) +
+    L(100, 60, 100, 92, 'm') + L(96, 60, 104, 60, 'm') + L(96, 92, 104, 92, 'm') + T(128, 79, 'exactly 600', 'tm') + T(80, 104, 'guard or no guard?', 'tb sm')];
+
+  S['CA-020'] = ['Private and public stairs get different step sizes, but the two words are defined only in table footnotes.',
+    T(39, 16, 'Definitions', 'tm') + doc(12, 22, '', 54, 50) + G('pop', cross(72, 48), { t: 5 }) +
+    R(90, 22, 58, 36, 'f', 2) + L(90, 31, 148, 31, 'm') + L(90, 40, 148, 40, 'm') + L(90, 49, 148, 49, 'm') + L(119, 22, 119, 58, 'm') +
+    G('pulse', R(90, 62, 58, 13, 'ws', 2)) + T(119, 71, 'footnote', 'sm tw2') + T(80, 96, '"private" or "public" stair?', 'tm')];
+
+  S['CA-021'] = ['A bedroom escape window has a minimum size but no maximum height above the floor.',
+    T(60, 13, 'escape window', 'tm') + ground(92) + R(104, 18, 8, 74, 'f', 0) + R(104, 24, 8, 16, 'as', 0) +
+    G('bob', person(66, 77)) + P('M78 66l18-22', 'm dash') +
+    L(126, 40, 126, 92, 'b') + L(122, 40, 130, 40, 'b') + L(122, 92, 130, 92, 'b') + T(143, 64, 'no', 'tb sm') + T(143, 72, 'limit', 'tb sm') + T(60, 104, 'allowed, but out of reach', 'tb sm')];
+
+  S['CA-022'] = ['The part of the code written for small buildings sends you to a table in the part for large ones.',
+    doc(16, 28, 'Part 9', 42, 52) + T(37, 92, 'small buildings', 'tm sm') + doc(102, 28, 'Part 3', 42, 52, 'ws') + T(123, 92, 'large buildings', 'tm sm') +
+    T(80, 46, 'stair width', 'tb sm') + G('move', P('M62 54H96M91 50l5 4l-5 4', 'b'), { x: 3 }) + T(80, 104, 'meant to stand alone', 'tm')];
+
+  S['CA-023'] = ['Two handrail exemptions that sit side by side describe the homes they cover in two different ways.',
+    R(12, 18, 136, 22, 'f', 3) + T(20, 32, '(3)  "a single dwelling unit"', 'sm', 'start') +
+    T(80, 54, '≠', 'big tb') +
+    R(12, 60, 136, 22, 'ws', 3) + T(20, 74, '(4)  "one unit, or a house with a suite"', 'sm', 'start') + T(80, 100, 'same stair, two scopes', 'tm')];
+
+  S['NU-002'] = ['Nunavut deletes the energy-efficiency section of the code for houses.',
+    doc(18, 18, '', 48, 66) + R(24, 50, 36, 16, 'bs', 1) + T(42, 60.5, 'energy', 'sm tb') + G('pop', cross(72, 58), { t: 5 }) +
+    ground(88, 88, 150) + house(100, 88, 36) + T(118, 36, 'no energy rules', 'tb sm') + T(118, 100, 'new houses', 'tm')];
+
+  S['NL-002'] = ['Outside towns with their own by-law, no building code applies to a new house.',
+    ground(86) + house(18, 86, 36) + G('pulse', cross(36, 36)) + T(36, 24, 'no code', 'tb') +
+    R(98, 38, 38, 48, 'f', 0) + [0, 1, 2].map(r => [0, 1].map(c => R(104 + c * 15, 44 + r * 13, 9, 8, 'as', 0)).join('')).join('') + check(117, 28) + T(117, 16, 'code applies', 'tg sm') +
+    T(80, 101, 'houses are left out', 'tm')];
+
+  S['NL-003'] = ['Buildings must meet the national code and a United States life-safety code that has to be bought.',
+    T(31, 26, 'National') + doc(10, 32, '', 42, 44) + tag(31, 90, 'free', 'gf') + T(129, 26, 'US code') + doc(108, 32, '', 42, 44, 'ws') + tag(129, 90, 'paid', 'bf') +
+    R(68, 44, 24, 34, 'f', 0) + R(76, 66, 8, 12, 's', 0) + G('move', P('M54 58h10M60 54l4 4l-4 4', 's'), { x: 2 }) + G('move', P('M106 58h-10M100 54l-4 4l4 4', 'b'), { x: -2 }) +
+    T(80, 12, 'one building, two codes', 'tm')];
+
+  S['NL-004'] = ['New editions of the codes take effect automatically, and no notice says which edition is in force.',
+    doc(18, 24, '2020', 34, 42) + doc(108, 24, '2025', 34, 42, 'as') + T(80, 36, '6 months', 'tm sm') + G('move', P('M58 46h44M97 42l5 4l-5 4', 's'), { x: 3 }) +
+    R(40, 78, 80, 15, 'ns', 3) + T(80, 88, 'no notice in law', 'sm tm') + G('blink', T(134, 90, '?', 'tb big'))];
+
+  S['QC-007'] = ['City by-laws in Quebec still name code editions from 1995 to 2015 for small buildings.',
+    T(80, 13, 'the province is on 2020', 'tm') + ground(82) + house(14, 82, 26) + house(67, 82, 26) + house(120, 82, 26) +
+    G('pop', tag(27, 36, '1995', 'bf'), { t: 6 }) + G('pop', tag(80, 36, '2005', 'wf'), { d: .5, t: 6 }) + G('pop', tag(133, 36, '2015', 'wf'), { d: 1, t: 6 }) +
+    T(80, 98, 'three towns, three old editions', 'tm sm')];
+
+  S['QC-008'] = ['Many cities post only a consolidated copy of their by-law that says it has no legal value.',
+    doc(20, 18, '', 44, 56) + T(42, 12, 'what you can read', 'tm sm') + G('bob', tag(42, 88, 'no legal value', 'bf')) + T(80, 50, '≠', 'big tb') +
+    T(120, 12, 'the law', 'tm sm') + doc(98, 20, '', 30, 38) + doc(106, 28, '', 30, 38) + doc(114, 36, '', 30, 38) + T(120, 90, 'original + every change', 'tm sm')];
+
+  S['NL-005'] = ['Of 62 towns checked in Newfoundland and Labrador, 52 post no building by-law online.',
+    T(80, 14, '62 towns checked', 'tm') +
+    Array.from({ length: 62 }, (_, i) => C(22 + (i % 13) * 9.7, 28 + Math.floor(i / 13) * 12, 3.4, i < 52 ? 'bs' : 'gf')).join('') +
+    T(80, 98, '52 post no by-law online', 'tb')];
+
+  // shown for a bug or fix that has no drawing of its own yet (tools/check_art.js lists them)
+  S.fallback = ['Drawing to come for this item.',
+    doc(56, 22, '', 48, 60) + bugi(80, 58, 1.3) + T(80, 100, 'drawing to come', 'tm')];
+
   S['H-start'] = ['A small apartment building, ready to be designed.',
     bldg(50, 30, 60, 62, 3) + [0, 1, 2].map(r => [0, 1, 2].map(c => R(57 + c * 17, 36 + r * 20.7, 11, 9, 'as', 0)).join('')).join('') + ground(92) + G('bob', P('M80 6v14M74 14l6 6l6-6', 'a'), { t: 1.8 })];
   S['H-bad'] = ['A permit that arrives late, after questions nobody could answer in advance.',
