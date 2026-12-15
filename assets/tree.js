@@ -29,7 +29,7 @@
   const W = 1200, X = i => 168 + i * 82, BUS = 138, PAY = 116, FY = 176;
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
   const lines = (t, x, y, n, cls) => `<text class="${cls || ''}" x="${x}" y="${y}">${wrap(t, n).map((l, i) => `<tspan x="${x}" dy="${i ? 11.5 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
-  const pill = (x, y, s, short) => { const t = short || { free: 'free', strings: 'with strings', paid: 'paid', missing: 'not found', unchecked: 'not checked' }[s], w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
+  const pill = (x, y, s, short) => { const t = short || { free: 'free', strings: 'restricted', paid: 'paid', missing: 'not found', unchecked: 'not checked' }[s], w = t.length * 4.9 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
   let s = `<svg viewBox="0 0 ${W} 440" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
   // trunk and paywall lines first, so nodes sit on top
   s += `<path class="ln draw" d="M430 86V${BUS}M${X(0)} ${BUS}H${X(12)}${ORDER.map((c, i) => `M${X(i)} ${BUS}V${FY - 14}`).join('')}"/>`;
@@ -63,7 +63,7 @@
   $('#tree-cards').innerHTML = ORDER.map(c => {
     const p = place[c], ks = kids(c), gs = groups(c), n = direct(c), j = jur[c] || {};
     const sub = [...ks.map(k => `<li><b>${esc(k.name)}</b><ul class="docs">${k.docs.map(row).join('')}</ul></li>`),
-      ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${{ free: 'free', strings: 'with strings', missing: 'not found', paid: 'paid' }[k]}`).join(', ');
+      ...gs.map(g => { const ch = g.checked || [], tally = ['free', 'strings', 'missing', 'paid'].map(k => [k, ch.filter(d => d.status === k).length]).filter(([, v]) => v).map(([k, v]) => `${v} ${{ free: 'free', strings: 'restricted', missing: 'not found', paid: 'paid' }[k]}`).join(', ');
         return `<li><ul class="docs">${row({ name: `${g.n} ${g.label}`, status: ch.length >= g.n ? worst(ch) : g.status, why: ch.length ? `Checked ${ch.length} of ${g.n}, largest first: ${tally}.` : '' })}</ul>${ch.length ? `<details class="checked"><summary>See the ${ch.length} checked by-laws</summary><ul class="docs">${ch.map(row).join('')}</ul></details>` : ''}</li>`; }),
       ...(n ? [`<li class="muted">${n} ${n === 1 ? 'municipality applies' : 'municipalities apply'} the ${c === 'YT' || c === 'NT' || c === 'NU' ? 'territorial' : 'provincial'} code directly.</li>`] : [])];
     return `<article class="tcard st-${worst(p.docs)}" id="t-${c}"><h3><span class="flagged">${flag(c)}${esc(name(c))}</span></h3>
