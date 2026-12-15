@@ -7,7 +7,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCEngine = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const FORMAT = 'open-compliance-report/1';
   const STATUSES = ['pass', 'fail', 'not-applicable', 'missing-info', 'not-automated'];
 
@@ -71,6 +71,15 @@
     return { v: ok, missing: [] };
   }
 
+  // the facts a condition reads, for showing the arithmetic
+  function factNames(cond, out = []) {
+    for (const c of cond.any || cond.all || (cond.not ? [cond.not] : [])) factNames(c, out);
+    if (cond.fact && !out.includes(cond.fact)) out.push(cond.fact);
+    return out;
+  }
+  const firstFact = cond => factNames(cond)[0] || '';
+  const factsOf = (cond, facts) => Object.fromEntries(factNames(cond).filter(k => has(facts, k)).map(k => [k, facts[k]]));
+
   function applies(rule, facts) {
     const parts = (rule.when || []).map(c => test(c, facts));
     if (parts.some(p => p.v === false)) return { v: false, missing: [] };
@@ -103,12 +112,28 @@
       const r = byId[o];
       if (r && kindOk(r, element) && applies(r, facts).v === true) return { ...base, status: 'not-applicable', overridden_by: o };
     }
-    const checks = [], missing = [], manual = [];
+    const checks = [], missing = [], manual = [], site = [];
     for (const q of rule.require || []) {
+      // only_if: this requirement counts only when its conditions hold (for example a relaxation that needs a secondary suite)
+      if (q.only_if) {
+        const t = test({ all: q.only_if }, facts);
+        if (t.v === false) continue;
+        if (t.v === null && !q.manual) { missing.push(...t.missing); continue; }
+      }
+      // site: checked when the building is inspected, not when the design is reviewed. It does not hold up the design decision.
+      if (q.site) { site.push(q.site); continue; }
       if (q.manual) { manual.push(q.manual); continue; }
+      // test: any condition (any / all / not), with the words to show for it
+      if (q.test) {
+        const t = test(q.test, facts);
+        if (t.v === null) { if (q.else_site) site.push(q.else_site); else missing.push(...t.missing); }
+        else checks.push({ fact: q.fact || firstFact(q.test), test: 'condition', required: q.say || '', actual: factsOf(q.test, facts), ok: t.v });
+        continue;
+      }
       const k = q.fact;
       if ('present' in q) { checks.push({ fact: k, test: 'present', required: !!q.present, actual: has(facts, k), ok: has(facts, k) === !!q.present }); continue; }
-      if (!has(facts, k)) { missing.push(k); continue; }
+      // else_site: when the design does not hold this fact, it is confirmed on site instead of holding up the decision
+      if (!has(facts, k)) { if (q.else_site) site.push(q.else_site); else missing.push(k); continue; }
       const x = facts[k];
       const unit = q.unit || 'mm';
       let skip = false;
@@ -124,8 +149,9 @@
       if ('is' in q) checks.push({ fact: k, test: 'equals', required: q.is, actual: x, ok: Array.isArray(q.is) ? q.is.includes(x) : x === q.is });
     }
     const r = { ...base, checks };
-    if (missing.length) r.missing = missing;
+    if (missing.length) r.missing = [...new Set(missing)];
     if (manual.length) r.not_automated = manual;
+    if (site.length) r.site_checks = site;
     if (checks.some(c => c.ok === false)) r.status = 'fail';
     else if (missing.length) r.status = 'missing-info';
     else if (manual.length) r.status = 'not-automated';
