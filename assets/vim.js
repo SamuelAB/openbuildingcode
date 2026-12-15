@@ -41,7 +41,7 @@
     const P = (e, nm) => (params.get(e) || {})[nm] || (typeEl.has(e) ? (params.get(typeEl.get(e)) || {})[nm] : undefined);
     const num = p => { if (!p) return undefined; const x = parseFloat(p.raw); return isFinite(x) ? x : undefined; };
     const len = (e, nm) => { const p = P(e, nm); const x = num(p); return x === undefined ? undefined : /length|distance/i.test(p.type) || !p.type ? r1(x * FT) : x; };
-    const obc = (e, fact) => { for (const nm of [fact, 'OBC ' + fact, 'OpenBuildingCode.' + fact]) { const p = P(e, nm); if (p) { const x = parseFloat(p.raw); return p.raw === 'true' || p.raw === 'false' ? p.raw === 'true' : /yes|no/i.test(p.shown) && /bool/.test(p.type) ? p.raw === '1' : isFinite(x) ? x : p.raw; } } return undefined; };
+    const obc = (e, fact) => { for (const nm of [fact, 'OBC ' + fact, 'OpenBuildingCode.' + fact]) { const p = P(e, nm); if (p) { const x = parseFloat(p.raw); return /^(true|false)$/i.test(p.raw) ? /^true$/i.test(p.raw) : /yes|no/i.test(p.shown) && /bool/.test(p.type) ? p.raw === '1' : isFinite(x) ? x : p.raw; } } return undefined; };
     const typeName = e => typeEl.has(e) ? name(typeEl.get(e)) : '';
 
     const prov = {}; const note = (id, f, from, t) => { (prov[id] = prov[id] || {})[f] = { from, note: t }; };
@@ -55,7 +55,8 @@
     setBase('secondary_suite', false, 'assumed', 'Assumed no secondary suite');
     setBase('serves_one_home', base.is_house && !base.secondary_suite, 'derived', 'A house with no secondary suite is one home');
     setBase('homes_served', base.secondary_suite ? 2 : 1, 'derived', 'Homes in a house');
-    setBase('sprinklered', false, 'assumed', 'Assumed not sprinklered');
+    let spk; for (const [e, ps] of params) if (ps.OB_Sprinklered || ps.sprinklered) { const p = ps.OB_Sprinklered || ps.sprinklered; spk = /^(true|1|yes)$/i.test(String(p.raw)); break; }
+    if (spk !== undefined) setBase('sprinklered', spk, 'ifc', 'OpenBEP parameter OB_Sprinklered'); else setBase('sprinklered', false, 'assumed', 'Assumed not sprinklered');
     setBase('service_only', false, 'assumed', 'Assumed the stairs serve living space, not only service rooms');
 
     // levels that are storeys
@@ -64,7 +65,9 @@
     const storeys = levels.filter(l => l.story !== '0' && !ROOF.test(l.name)).sort((a, b) => a.elev - b.elev);
     const above = storeys.filter(l => l.elev >= -300);
     setBase('storeys', above.length || undefined, 'derived', `Counted ${above.length} building storeys at or above ground level`);
-    setBase('building_area', undefined);
+    // building facts given as parameters on any element (models converted from IFC put them on the building)
+    let bArea; for (const [e, ps] of params) if (ps.building_area || ps['OBC building_area']) { bArea = obc(e, 'building_area'); break; }
+    if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
     const levelOf = i => elLevel[i];
 
     // rooms
@@ -79,7 +82,8 @@
     const sysOf = new Map(); for (let k = 0; k < esEl.length; k++) { if (!sysOf.has(esEl[k])) sysOf.set(esEl[k], new Set()); sysOf.get(esEl[k]).add(esSys[k]); }
 
     const elements = [];
-    const add = (kind, id, label, facts) => { prov[id] = { ...baseProv, ...(prov[id] || {}) }; elements.push({ id, kind, label, source: { kind: 'revit', file: fileName || 'model.vim' }, facts: { ...base, ...facts } }); };
+    const parts = {};
+    const add = (kind, id, label, facts, pts) => { if (pts) parts[id] = pts.filter(x => x >= 0); prov[id] = { ...baseProv, ...(prov[id] || {}) }; elements.push({ id, kind, label, source: { kind: 'revit', file: fileName || 'model.vim' }, facts: { ...base, ...facts } }); };
 
     // home
     const hid = 'vim-home', hf = { home: true, alarm_count: alarms.length, off_grid: false };
@@ -129,7 +133,7 @@
       const st = storeys.find(s => s.li === b.level);
       if (f.window_in_well === undefined && st && st.elev >= -300) { f.window_in_well = false; note(id, 'window_in_well', 'derived', 'A window on a storey at or above ground does not open into a well'); }
       if (!ws.length) warnings.push(`${b.label}: no window found in this room.`);
-      add('bedroom', id, b.label, f);
+      add('bedroom', id, b.label, f, [b.e, ...ws, ...al.map(a => a.i)]);
     }
 
     // stairs, and the railings Revit hosts on them (listed right after the stair in the model)
@@ -141,8 +145,13 @@
         rails.push({ i, kind: /guard|balcon|balust|garde/i.test(nm) ? 'guard' : /hand|main courante/i.test(nm) ? 'handrail' : 'guard', h: obc(i, 'guard_height') ?? len(i, 'Railing Height') ?? len(i, 'Height'), gap: obc(i, 'guard_gap'), drop: obc(i, 'drop'), hosted: elLevel[i] < 0, used: false });
       }
     }
+    // a stair and its flights can both carry riser counts (models converted from IFC): keep the flights
+    const baseName = i => name(i).replace(/[\s,]+(flight|run|vol[ée]e)\b.*$/i, '').trim().toLowerCase();
+    const isFlight = i => /\b(flight|run|vol[ée]e)\b/i.test(name(i));
+    const skipStair = new Set(stairIdx.filter(i => !isFlight(i) && stairIdx.some(j => j !== i && isFlight(j) && baseName(j) === baseName(i))));
     for (let s = 0; s < stairIdx.length; s++) {
       const i = stairIdx[s], next = stairIdx[s + 1] ?? n, id = gid(i), f = { stair: true };
+      if (skipStair.has(i)) continue;
       const nt = (k, from, t) => note(id, k, from, t);
       const set = (k, v, from, t) => { if (v !== undefined && v !== null && !Number.isNaN(v)) { f[k] = v; nt(k, from, t); } };
       set('risers', obc(i, 'risers') ?? num(P(i, 'Actual Number of Risers')), 'ifc', 'Revit: Actual Number of Risers');
@@ -151,7 +160,7 @@
       set('stair_width', obc(i, 'stair_width') ?? len(i, 'Actual Run Width') ?? len(i, 'Width'), 'ifc', 'Revit: stair width');
       set('headroom', obc(i, 'headroom'), 'obc', 'Parameter headroom');
       if (f.risers && f.rise) set('flight_height', Math.round(f.risers * f.rise), 'derived', `${f.risers} risers × ${f.rise} mm (whole stair: Revit gives the total, not each flight)`);
-      const nos = len(i, 'Nosing Length');
+      const nos = len(i, 'Nosing Length') ?? len(i, 'NosingLength');
       if (f.run !== undefined) set('tread_depth', obc(i, 'tread_depth') ?? (nos !== undefined ? r1(f.run + nos) : undefined), 'derived', `Run + nosing (${nos} mm, Revit: Nosing Length)`);
       for (const k of ['rise_diff_adjacent', 'rise_diff_flight', 'run_diff_adjacent', 'run_diff_flight']) { const o = obc(i, k); if (o !== undefined) set(k, o, 'obc', 'Parameter ' + k); else if (f.rise !== undefined) set(k, 0, 'derived', 'Revit computes one riser height and one tread depth for the whole stair, so every step is the same'); }
       const tn = name(i) + ' ' + typeName(i) + ' ' + ((P(i, 'Function') || {}).shown || '');
@@ -160,7 +169,9 @@
       f.exit_stair = false; nt('exit_stair', 'assumed', 'Assumed not a required exit stair');
       f.stair_class = base.serves_one_home ? 'private' : 'public'; nt('stair_class', 'derived', f.stair_class === 'private' ? 'Private: it serves one home' : 'Public');
       f.tapered_treads = /spiral|winder|curv|tournant|h[ée]lico/i.test(tn); nt('tapered_treads', f.tapered_treads ? 'ifc' : 'assumed', f.tapered_treads ? 'The stair type names a spiral, curve or winder' : 'Assumed straight: the stair type names no spiral, curve or winder');
-      const mine = rails.filter(r => r.hosted && !r.used && r.i > i && r.i < next);
+      // railings Revit hosts on the stair come right after it; otherwise match railings that name the stair
+      const bn = baseName(i);
+      const mine = rails.filter(r => !r.used && ((r.hosted && r.i > i && r.i < next) || (bn.length > 3 && name(r.i).toLowerCase().includes(bn))));
       mine.forEach(r => { r.used = true; });
       const hr = mine.filter(r => r.kind === 'handrail' && r.h != null).map(r => r.h).sort((a, b) => a - b);
       if (hr.length) set('handrail_height', hr[0] < 865 ? hr[0] : hr[hr.length - 1], 'derived', 'Revit: Railing Height of the handrail hosted on this stair (matched by its place in the model)');
@@ -172,7 +183,8 @@
       const dr = [obc(i, 'drop'), ...gs.map(r => r.drop)].filter(v => v != null);
       if (dr.length) set('drop', Math.max(...dr), 'obc', 'Parameter drop');
       else if (gs.length && f.flight_height) set('drop', f.flight_height, 'derived', 'The stair has a guard, so its open side is taken to drop the full height of the stair');
-      add('stair', id, name(i) || 'Stair', f);
+      const sub = []; for (let k = i + 1; k < next; k++) if (/stair|railing|landing|support|run/i.test(cat(k))) sub.push(k);
+      add('stair', id, name(i) || 'Stair', f, [i, ...sub]);
     }
     for (const r of rails.filter(r => !r.used && r.kind === 'guard')) {
       const id = gid(r.i), f = {};
@@ -182,7 +194,7 @@
       if (r.drop != null) { f.drop = r.drop; note(id, 'drop', 'obc', 'Parameter drop'); }
       f.exterior = /exterior|balcon|deck|porch/i.test(name(r.i) + typeName(r.i)); note(id, 'exterior', 'derived', f.exterior ? 'Named as a balcony, deck or exterior railing' : 'Assumed indoors');
       f.within_home = !f.exterior && base.is_house; note(id, 'within_home', 'derived', 'Indoors in a house');
-      add('guard', id, name(r.i) || 'Guard', f);
+      add('guard', id, name(r.i) || 'Guard', f, [r.i]);
     }
     const loose = rails.filter(r => !r.used && r.kind === 'handrail').length;
     if (loose) warnings.push(`${loose} handrail${loose > 1 ? 's are' : ' is'} not hosted on a stair, so ${loose > 1 ? 'they were' : 'it was'} not checked.`);
@@ -191,7 +203,7 @@
     return {
       reader: { name: 'openbuildingcode VIM reader', version: VERSION }, schema: 'VIM',
       counts: { entities: n, storeys: storeys.length, spaces: rooms.length, stairs: stairIdx.length, railings: rails.length, alarms: alarms.length, windows: windows.length },
-      building: { name: '', guid: '' }, elements, provenance: prov, plan: [], warnings, ms: Date.now() - t0
+      building: { name: '', guid: '' }, elements, provenance: prov, plan: [], parts, warnings, ms: Date.now() - t0
     };
   }
   const api = { VERSION, read };

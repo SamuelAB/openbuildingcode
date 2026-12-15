@@ -91,3 +91,27 @@
 .pl-key .ks{display:inline-block;width:16px;height:16px;line-height:14px;text-align:center;border:1.5px solid var(--accent);border-radius:50%;font-size:10px;color:var(--accent);margin-right:2px}
 .pl-key .ks.km{border:1.5px dashed var(--bad);color:var(--bad)}
 .ck-how{margin-top:36px}
+
+/* 3D view coloured by result */
+.ck-3d-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ck-3d-btns{display:flex;flex-wrap:wrap;gap:8px}
+.b3{font:600 1rem var(--f-body);border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.b3 b{font:700 1.3rem/1 var(--f-display)}
+.b3.no{border-color:#c0392b}.b3.no b{color:#c0392b}
+.b3.ok{border-color:#2e8b57}.b3.ok b{color:#2e8b57}
+.b3.miss{border-color:#e0a100}.b3.miss b{color:#a67600}
+.b3.on.no{background:#c0392b;color:#fff}.b3.on.ok{background:#2e8b57;color:#fff}.b3.on.miss{background:#e0a100;color:#1d1d1b}.b3.on.all{background:var(--ink);color:var(--bg)}
+.b3.on b{color:inherit}
+.ck-3d-view{position:relative;height:min(62vh,560px);margin:12px 0 6px;border-radius:var(--r);background:var(--sunk);overflow:hidden}
+.ck-3d-wait{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+
+/* gallery of tested buildings */
+.ck-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 22px}
+.ck-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:2px 0 14px;overflow:hidden;display:flex;flex-direction:column}
+.ck-card>*:not(img):not(.ck-card-pic){margin-left:14px;margin-right:14px}
+.ck-card img,.ck-card-pic{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--sunk);display:block}
+.ck-card-pic{display:grid;place-items:center;color:var(--muted);font:600 .9rem var(--f-body);letter-spacing:.1em}
+.ck-card h4{margin:12px 14px 4px}
+.ck-card p{margin-top:4px;margin-bottom:6px}
+.ck-card-go{margin-top:auto!important;padding-top:6px}
+.ck-card .btn{cursor:pointer;font:inherit;font-weight:600;margin-right:8px}
