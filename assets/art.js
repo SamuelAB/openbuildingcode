@@ -559,13 +559,13 @@
     big(512, 38, 1.5, doc(0, 0, 'Copy', 46, 56, 'bs') + lock(40, 50)) + G('blink', T(604, 66, '$', 'tb big'), { t: 2 }) + T(546, 142, '4. Pay to read it') + T(546, 157, 'sold per copy', 'sm tm') +
     P('M546 34V16H394', 'm dash') + P('M236 16H70V34', 'm dash') + P('M64 28l6 7l6-7', 'm') + T(315, 20, 'the same public pays again', 'sm tb')];
 
-  W.standards = ['Drawing: the national building code points to 327 outside standards and makes them law. Each small square is one standard: 215 are sold, 61 can only be read on screen and 51 are free.',
+  W.standards = ['Drawing: the national building code points to 354 outside standards and makes them law. Each small square is one standard: 234 are sold, 69 can only be read on screen and 51 are free.',
     big(30, 34, 1.7, doc(0, 0, 'Code', 46, 56, 'as')) + T(69, 150, 'National building code') +
     P('M124 82h62', 'm dash') + P('M180 76l7 6l-7 6', 'm') + T(155, 72, 'makes law', 'sm tm') +
-    Array.from({ length: 327 }, (_, i) => { const c = i % 33, r = Math.floor(i / 33), k = i < 215 ? 'bf' : i < 276 ? 'wf' : 'gf';
-      return `<rect class="${k} pop" x="${204 + c * 12.6}" y="${22 + r * 11}" width="9.6" height="8" rx="1.5" style="animation-delay:${(c * 30 + r * 60)}ms"/>`; }).join('') +
-    R(204, 139, 9.6, 8, 'bf', 1.5) + T(218, 146, '215 sold', 'tb', 'start') + R(300, 139, 9.6, 8, 'wf', 1.5) + T(314, 146, '61 read on screen only', '', 'start') + R(452, 139, 9.6, 8, 'gf', 1.5) + T(466, 146, '51 free to read', 'tg', 'start') +
-    T(204, 164, '327 standards the code makes mandatory, one square each', 'sm tm', 'start')];
+    Array.from({ length: 354 }, (_, i) => { const c = i % 33, r = Math.floor(i / 33), k = i < 234 ? 'bf' : i < 303 ? 'wf' : 'gf';
+      return `<rect class="${k} pop" x="${204 + c * 12.6}" y="${20 + r * 10.5}" width="9.6" height="8" rx="1.5" style="animation-delay:${(c * 30 + r * 60)}ms"/>`; }).join('') +
+    R(204, 139, 9.6, 8, 'bf', 1.5) + T(218, 146, '234 sold', 'tb', 'start') + R(300, 139, 9.6, 8, 'wf', 1.5) + T(314, 146, '69 read on screen only', '', 'start') + R(452, 139, 9.6, 8, 'gf', 1.5) + T(466, 146, '51 free to read', 'tg', 'start') +
+    T(204, 164, '354 standards the code makes mandatory, one square each', 'sm tm', 'start')];
 
   W.bylaws = ['Drawing: the provincial code leaves houses and small buildings out. Each town fills the gap with its own by-law, and each by-law names a different edition of the national code.',
     big(26, 30, 1.7, doc(0, 0, 'Code', 46, 56, 'as')) + T(65, 146, 'Provincial code') + T(65, 160, 'leaves small buildings out', 'sm tm') +
