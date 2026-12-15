@@ -496,6 +496,56 @@
       ['layering', P('M-12 4l12-6l12 6l-12 6zM-12-2l12-6l12 6', 's')], ['transition', R(-13, -8, 16, 8, 'as') + R(-3, 2, 16, 8, 'ws')], ['ambiguity', T(0, 7, '?', 'big')], ['process', C(0, 0, 9, 's dash') + P('M-4 0l3 3l5-6', 's')], ['stale info', P('M-10 0a10 10 0 1 1 3 7', 's') + P('M-11 8l4-1l-1-4', 's')]]
       .map(([t, ic], i) => G('bob', C(48 + i * 68, 64, 26, 'f') + big(48 + i * 68, 64, 1.3, ic), { d: i * .25, t: 3.5 }) + T(48 + i * 68, 116, t, 'sm')).join('') + T(320, 150, 'nine ways a building code can be buggy', 'sm tm')];
 
+  // ---------- Stories page: timelines of neighbouring places ----------
+  // lanes: [[name, [[year, label, cls, above]], ...]]; one row per place, one dot per event, a year axis at the bottom
+  function lanes(rows, y0, y1, caption) {
+    const x0 = 150, x1 = 618, X = y => x0 + (y - y0) * (x1 - x0) / (y1 - y0), n = rows.length;
+    const gap = n > 1 ? Math.min(40, 104 / (n - 1)) : 0, top = 30 + (104 - (n - 1) * gap) / 2, step = y1 - y0 <= 10 ? 1 : 5;
+    let s = L(x0, 142, x1, 142, 's');
+    for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) s += L(X(y), 142, X(y), 146, 's') + T(X(y), 155, y, 'sm tm');
+    rows.forEach(([name, evs], i) => {
+      const ly = top + i * gap;
+      s += T(x0 - 10, ly + 3, name, '', 'end') + L(x0, ly, x1, ly, 'ml');
+      evs.forEach(([yr, lab, c = 'af', up = true, anc], j) => {
+        const x = X(yr);
+        anc = anc || (x > x1 - 40 ? 'end' : x < x0 + 30 ? 'start' : 'middle');
+        s += G('pop', C(x, ly, 4.2, c), { d: (i * 3 + j) * .35, t: 6 }) + T(anc === 'end' ? x + 4 : anc === 'start' ? x - 4 : x, up ? ly - 7 : ly + 12, lab, 'sm', anc);
+      });
+    });
+    return s + T(x0, 167, caption, 'sm tm', 'start');
+  }
+  W.stories = ['Drawing: one road west of Montréal crosses three towns. The same house needs a permit from each town, and each town names a different building code: the 1995 code in Hudson and in Saint-Lazare, the 2015 code in Vaudreuil-Dorion.',
+    P('M10 128H630', 's') + P('M10 136H630', 'ml') + [212, 426].map(x => P(`M${x} 30V150`, 'm dash')).join('') +
+    [['Hudson', 106, '1995 code', 'bs', 'tb'], ['Saint-Lazare', 319, '1995 code', 'bs', 'tb'], ['Vaudreuil-Dorion', 532, '2015 code', 'gs', 'tg']].map(([n, x, y, c, tc], i) =>
+      T(x, 24, n, 'big') + big(x - 30, 124, 2.1, house(0, 0, 28)) + G('bob', R(x - 34, 50, 68, 16, c, 8) + T(x, 61.5, y, tc), { d: i * .4, t: 3.2 })).join('') +
+    G('go', R(0, 117, 22, 9, 'af', 2) + C(5, 127, 2.6, 'kf') + C(17, 127, 2.6, 'kf'), { x: 600, t: 9 }) +
+    T(320, 162, 'town limits (dashed): cross one and the rulebook for a house changes', 'sm tm')];
+  W.stVaudreuil = ['Timeline: Quebec moved its code from the 1995 edition to 2005, 2010, 2015 and 2020. Hudson wrote the 1995 code into its by-law in 2009, Saint-Lazare\'s by-laws also point to the 1995 code, and Vaudreuil-Dorion adopted a new by-law in 2025 that follows the province\'s 2015 code and its updates.',
+    lanes([['Quebec code', [[2000, '1995 code'], [2008, '2005'], [2015, '2010'], [2022, '2015'], [2025, '2020']]],
+      ['Hudson', [[2009, 'by-law 528 names the 1995 code', 'bf']]],
+      ['Saint-Lazare', [[2009, 'fire by-law: our code is 1995', 'bf']]],
+      ['Vaudreuil-Dorion', [[2025, 'by-law 1874: 2015 + updates', 'gf']]]], 1998, 2027, 'dot = the year a rule was adopted; Quebec dates are when each edition came into force')];
+  W.stMtlwest = ['Timeline: Montréal-Ouest was merged into Montréal in 2002 and became a town again in 2006. Its 2009 construction by-law names no building code at all, while the province updated its code four times.',
+    lanes([['Montréal-Ouest', [[2002, 'merged into Montréal', 'mf'], [2006, 'a town again', 'af', false], [2009, 'own by-law, no code named', 'bf', true, 'start'], [2023, 'amended: cameras', 'mf']]],
+      ['Quebec code', [[2000, '1995 code'], [2008, '2005'], [2015, '2010'], [2022, '2015'], [2025, '2020']]]], 1998, 2027, 'Montréal-Ouest is surrounded by the City of Montréal')];
+  W.stVancouver = ['Timeline: Vancouver, which has required sprinklers in new houses since 1990, barred gas heating in new houses in 2022, fought over it in 2024 and voted to drop it in May 2026, months before electing a mayor who voted against that. Next door, Burnaby required zero-carbon houses from 2025. The province set one energy floor in 2023.',
+    lanes([['Vancouver', [[2022, 'no gas heat in new houses', 'gf'], [2024.5, '6-5, then 5-5', 'wf', false], [2026.4, 'votes to repeal', 'bf', true, 'end'], [2026.8, 'new mayor', 'mf', false, 'end']]],
+      ['Burnaby', [[2023.3, 'energy step 3', 'af'], [2024, 'carbon level 3', 'af', false], [2025.1, 'zero carbon', 'gf']]],
+      ['British Columbia', [[2015.9, 'Building Act', 'mf'], [2017.95, 'local rules frozen', 'bf', false], [2023.33, '20% more efficient', 'af']]]], 2014, 2027, 'also: Vancouver has required sprinklers in new houses since 1990, under its own by-law')];
+  W.stSprinkler = ['Timeline: British Columbia\'s Building Act let local sprinkler rules survive only if they were in force by December 15, 2017 and never changed after. North Vancouver District adopted a new construction by-law on December 11, 2017, four days before the cut-off.',
+    lanes([['British Columbia', [[2015.9, 'Building Act passes', 'mf'], [2017.95, 'cut-off: Dec 15, 2017', 'bf', false]]],
+      ['North Vancouver District', [[2017.94, 'by-law 8271: Dec 11, 2017', 'af']]],
+      ['Any other town', [[2019, 'new sprinkler rule: no effect', 'bf', false]]]], 2014, 2021, 'after the cut-off, a town that changes its sprinkler rule loses it')];
+  W.stToronto = ['Timeline: builders went to court against Toronto\'s Green Standard in December 2024. Ontario passed Bill 17 on June 3, 2025, ending municipal by-laws on construction. Toronto\'s staff said the standard still applies; the province said its mandatory tier does not.',
+    lanes([['Toronto', [[2024.95, 'builders sue the city', 'bf'], [2025.45, 'staff: "no impact"', 'af', false]]],
+      ['Ontario', [[2025.42, 'Bill 17 passes', 'bf']]]], 2024, 2027, 'positions as reported in June 2025; we found no court ruling yet')];
+  W.stAvalon = ['Timeline: in the St. John\'s area, four neighbouring places adopt the national building code four different ways: St. John\'s names the 2020 edition, Conception Bay South named 2005 plus future editions in 2007, Mount Pearl says current edition, and Paradise applies the code through its development regulations with no year. The province leaves houses out.',
+    lanes([['Province', [[2012, 'houses left out', 'bf']]],
+      ['St. John\'s', [[2001, 'by-law 1438', 'mf'], [2023, 'names 2020 code', 'af']]],
+      ['Conception Bay South', [[2007, '2005 code + future editions', 'af']]],
+      ['Mount Pearl', [[2019, '"current edition"', 'af']]],
+      ['Paradise', [[2017, 'code applies, no year', 'wf']]]], 2000, 2027, 'dot = the year each rule was adopted or last changed')];
+
   // ---------- output ----------
   const escA = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
