@@ -577,6 +577,13 @@
         R(452, y + 8, 78, 20, c, 10) + T(491, y + 21.5, e, tc); }).join('') +
     big(548, 60, 1.6, house(0, 30, 28)) + T(588, 128, 'Same house,') + T(588, 141, 'three rulebooks')];
 
+  W.localRules = ['Table drawing: four rules from three neighbouring towns west of Montréal. All three ban bulletproof glass. Footing depth differs: Pointe-Claire 1.37 m, Beaconsfield 1.40 m, Hudson 1.45 m. Backwater valves: Pointe-Claire and Beaconsfield require one; Hudson\'s by-law has no such rule.',
+    [['Pointe-Claire', 266], ['Beaconsfield', 396], ['Hudson', 526]].map(([n, x]) => T(x, 26, n, '')).join('') +
+    [['Ban on bulletproof glass', ['banned', 'banned', 'banned'], ['gs', 'gs', 'gs']], ['Minimum footing depth', ['1.37 m', '1.40 m', '1.45 m'], ['bs', 'ws', 'as']],
+     ['Backwater valve', ['required', 'required', 'not in by-law'], ['gs', 'gs', 'f']]].map(([lab, vals, cls], r) => { const y = 46 + r * 34;
+      return L(20, y - 4, 600, y - 4, 'ml') + T(30, y + 14, lab, '', 'start') + vals.map((v, i) => G('bob', R(266 + i * 130 - 52, y + 2, 104, 18, cls[i], 9) + T(266 + i * 130, y + 14.5, v, 'sm'), { d: (r * 3 + i) * .25, t: 3.6 })).join(''); }).join('') +
+    L(20, 148, 600, 148, 'ml') + T(310, 168, 'one row per subject, one column per town: same subject, different numbers', 'sm tm')];
+
   W.clearcode = ['Drawing: one long article of the national code on the left becomes one short rule card on the right, with three parts: when it applies, what it requires, and the article it comes from.',
     R(40, 22, 190, 118, 'f', 4) + T(135, 16, 'The original article', 'tm') +
     Array.from({ length: 12 }, (_, i) => L(52, 36 + i * 8.4, 52 + [166, 150, 160, 120, 166, 140, 158, 166, 96, 150, 164, 110][i], 36 + i * 8.4, 'ml')).join('') +
