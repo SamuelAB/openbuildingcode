@@ -78,8 +78,18 @@ def ruleset_status(code, changed, local_rules=None):
         entry = {'id': rs['id'], 'title': rs['title'], 'url': SITE + '/' + rs['file']}
         if local_rules == 'own-code':
             entry.update(valid_here='unknown', why='This city has its own building code; no comparison yet.')
-        elif ed != rs['edition']:
+        elif ed != rs['edition'] and not (ROOT / f'data/diffs/editions/NBC{ed}.json').exists():
             entry.update(valid_here='unknown', why=f"These rules encode the {rs['edition']} national code; this place builds on the {ed} edition.")
+        elif ed != rs['edition']:
+            e = load(f'data/diffs/editions/NBC{ed}.json')
+            ech = {f"{x['div']}:{x['art']}" for x in e['changed'] if x.get('class') != 'editorial'} | {f"{x['div']}:{x['art']}" for x in e['added'] + e['removed']}
+            hit = sorted({a for a in rs['articles'] if touches(a, ech | set(changed or []))}, key=sortkey)
+            if changed is None:
+                entry.update(valid_here='unknown', why='We have not compared this code with the national code yet.')
+            elif hit:
+                entry.update(valid_here='changed-here', why=f"This place builds on the {ed} national code. {len(hit)} of the {len(rs['articles'])} articles these rules encode differ from the {rs['edition']} edition or are changed here.", changed_articles=hit)
+            else:
+                entry.update(valid_here='yes', why=f"This place builds on the {ed} national code, but none of the {len(rs['articles'])} encoded articles differs from the {rs['edition']} edition or is changed here.")
         elif changed is None:
             entry.update(valid_here='unknown', why='We have not compared this code with the national code yet.')
         else:
