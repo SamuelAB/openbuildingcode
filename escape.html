@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape and smoke calculator | Building Code Bug Tracker</title>
+<meta name="description" content="Open calculator: how long it takes to get everyone out of a building and how long a room stays clear of smoke, compared with a design that follows the code. Prints a report for a licensed professional to review.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building Code Bug Tracker">
+<meta property="og:title" content="Escape and smoke calculator">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=2340ec92">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Building Code Bug Tracker</a>
+    <nav class="top-links" aria-label="Site pages">
+      <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-find"/></svg>Find your code</a>
+      <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-tree"/></svg>Code tree</a>
+      <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-bylaw"/></svg>Local by-laws</a>
+      <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-std"/></svg>Mandatory standards</a>
+      <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-bug"/></svg>Bugs</a>
+      <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-diff"/></svg>Compare codes</a>
+      <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-fix"/></svg>What needs to change</a>
+      <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-lobby"/></svg>Who lobbies</a>
+      <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-code"/></svg>Clear Code</a>
+      <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-prove"/></svg>Prove it</a>
+      <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-method"/></svg>Method</a>
+      <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-roadmap"/></svg>Roadmap</a>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=46e7975d#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+  <h1>Escape and smoke calculator</h1>
+  <p class="lede">Describe a building and its exits. The calculator estimates how long it takes to get everyone out and how long the room where a fire starts stays clear of smoke, then runs the same numbers for a design that follows the code's rules to the minimum. If your design is at least as fast, that is the start of an alternative solution a licensed professional can review.</p>
+  <div data-art="escape"></div>
+  <div class="box key"><p class="lbl">This is not an approval</p><p>It is an estimate with published hand methods, for one floor plan repeated on every storey. A professional must check every input, and only the building official can accept an alternative solution. The methods, their sources and their limits are listed under the results and in the printed report.</p></div>
+
+  <div class="esc-grid">
+  <form class="esc" id="esc-form" autocomplete="off">
+    <div class="esc-presets" aria-label="Examples"><span class="fine">Examples:</span>
+      <button type="button" data-preset="single">Four storeys, one stair</button>
+      <button type="button" data-preset="two">Four storeys, two stairs</button>
+      <button type="button" data-preset="office">Six-storey office</button>
+      <button type="button" data-preset="shop">Small shop</button>
+    </div>
+    <fieldset><legend>Building</legend>
+      <label class="wide">Use<select id="use"></select></label>
+      <label>Storeys above ground<input id="storeys" type="number" min="1" step="1" value="4"></label>
+      <label>Floor area of each storey, m²<input id="floorArea" type="number" min="0" step="1" value="450"></label>
+      <label id="bedrooms-row">Bedrooms on each storey<small>2 people per bedroom (Table 3.1.17.1.)</small><input id="bedroomsPerFloor" type="number" min="0" step="1" value="12"></label>
+      <label>Floor-to-floor height, m<input id="storeyHeight" type="number" min="0" step="0.1" value="3"></label>
+      <label>Sprinklers throughout<select id="sprinklered"><option value="1">Yes</option><option value="0">No</option></select></label>
+    </fieldset>
+    <fieldset><legend>Exits as designed</legend>
+      <label>Exit stairs<input id="exits" type="number" min="1" step="1" value="1"></label>
+      <label>Clear width of each stair, mm<input id="stairWidth" type="number" min="0" step="10" value="1100"></label>
+      <label>Clear width of each exit door, mm<input id="doorWidth" type="number" min="0" step="10" value="900"></label>
+      <label>Steps<select id="step"></select></label>
+      <label>Longest walk to the nearest exit, m<small>measured along the path</small><input id="travel" type="number" min="0" step="1" value="25"></label>
+    </fieldset>
+    <fieldset><legend>People</legend>
+      <label>Time from ignition to alarm, s<small>from a detector or fire model</small><input id="detection" type="number" min="0" step="5" value="60"></label>
+      <label>Time before people start to move, s<small>the most uncertain input: justify it</small><input id="premove" type="number" min="0" step="10" value="300"></label>
+      <label>In the room on fire, s<small>they see the fire</small><input id="roomPremove" type="number" min="0" step="5" value="30"></label>
+    </fieldset>
+    <fieldset><legend>Fire in one room</legend>
+      <label>Room floor area, m²<input id="roomArea" type="number" min="0" step="1" value="30"></label>
+      <label>Ceiling height, m<input id="ceiling" type="number" min="0" step="0.1" value="2.6"></label>
+      <label>Smoke must stay above, m<small>head height</small><input id="clearHeight" type="number" min="0" step="0.1" value="1.8"></label>
+      <label>Fire grows<select id="growth"><option value="slow">slowly (600 s to 1 MW)</option><option value="medium">medium (300 s)</option><option value="fast" selected>fast (150 s)</option><option value="ultrafast">very fast (75 s)</option></select></label>
+      <label>Room door clear width, mm<input id="roomDoor" type="number" min="0" step="10" value="850"></label>
+    </fieldset>
+  </form>
+  <div id="esc-out" aria-live="polite"></div>
+  </div>
+
+  <h2>Methods and their validation</h2>
+  <div class="table-wrap"><table><thead><tr><th>Step</th><th>Method</th><th>Source and validation</th><th>Limits</th></tr></thead><tbody>
+    <tr><td>Walking and queueing</td><td>Hydraulic flow model: speed falls as crowds get denser; each stair and door passes at most a set number of people per second per metre of usable width.</td><td>Society of Fire Protection Engineers Handbook of Fire Protection Engineering (Nelson and Mowrer; Gwynne and Rosenbaum). Fitted to measured crowd flows on stairs and in corridors (Fruin; Pauls; Predtechenskii and Milinskii).</td><td>Everyone treated as able to walk unaided; no one waits for others; no merging at landings beyond the stair capacity. Results are conservative estimates, not a simulation.</td></tr>
+    <tr><td>Smoke in the room</td><td>Smoke filling equation for a fire that grows with the square of time.</td><td>NFPA 92, Standard for Smoke Control Systems; derivation and range in <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5516.pdf">NIST IR 5516</a>. Fitted to large-space fire tests.</td><td>Valid when floor area divided by ceiling height squared is between 1 and 23 and the smoke height is at least 20% of the ceiling height. Gives the first sign of smoke, so it is on the safe side. Ignores sprinklers.</td></tr>
+    <tr><td>Benchmark design</td><td>The same building with the fewest exits, the narrowest stairs and doors and the longest walk the code allows.</td><td>National Building Code 2020, Division B, Articles 3.4.2.1., 3.4.2.5., 3.4.3.2., 9.8.2.1., 9.9.3.2., 9.9.6.3., 9.9.7.4. and 9.9.8.2.; occupant loads from Table 3.1.17.1. Division A, Clause 1.2.1.1.(1)(b) sets "as well as" this design as the target.</td><td>Covers number, width and distance of exits only, not fire separations, smoke control or firefighter access.</td></tr>
+    <tr><td>One exit blocked</td><td>Repeat with the widest exit removed.</td><td>The code's reason for two exits (Article 9.9.7.4.(2): one door may be "made inaccessible by a fire"); the British fire safety design standard BS 9999 also discounts the widest exit.</td><td>A single-exit design always fails this step; other measures need their own analysis.</td></tr>
+  </tbody></table></div>
+  <p class="fine">Full simulation tools exist for complex buildings (see <a href="prove.html">Prove it another way</a>). They are validated against the test protocol <a href="https://www.iso.org/standard/78348.html">ISO 20414</a>. This calculator is a transparent first check whose every number can be redone by hand. The code is open: <a href="assets/escape.js?v=af2f73d3">assets/escape.js</a>.</p>
+  <section class="esc-report" id="esc-report" aria-hidden="true"></section>
+</main>
+<footer class="wrap">
+  <p>Not legal advice and not an approval. Only the authority having jurisdiction can accept an alternative solution. <a href="about.html">About this site</a>.</p>
+</footer>
+<script src="assets/art.js?v=7fa57a52"></script>
+<script src="assets/escape.js?v=af2f73d3"></script>
+<script src="assets/escape-ui.js?v=6a1c8c3f"></script>
+</body>
+</html>
