@@ -17,7 +17,7 @@ EXTRA = {  # communities GeoNames cities1000 lacks; approximate centre points
 }
 DIR = {('Vancouver','BC'):'VAN',('Toronto','ON'):'TOR',('Montréal','QC'):'MTL',('Whitehorse','YT'):'WHI',("St. John's",'NL'):'STJ'}
 OVERRIDE = {
- 'VAN': ('own-code', 'Vancouver has its own building code, the Vancouver Building By-law, instead of the BC Building Code.'),
+ 'VAN': ('own-code', 'Vancouver has its own building code, the Vancouver Building By-law, instead of the British Columbia Building Code.'),
  'TOR': ('adds-standard', 'Ontario code, plus the Toronto Green Standard for new development.'),
  'MTL': ('partial', 'Montreal adds its own construction by-law (11-018) for buildings the Quebec code leaves out.'),
  'WHI': ('bylaw', 'Whitehorse applies the code through its own Building and Plumbing By-law and issues its own permits.'),

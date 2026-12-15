@@ -60,7 +60,7 @@
     if (v == null || lo === undefined || hi === undefined) return {s: 'unknown', msg: `${name}: not entered`};
     const want = lo != null && hi != null ? `${fmt(lo)} to ${fmt(hi)}${u}` : lo != null ? `at least ${fmt(lo)}${u}` : `at most ${fmt(hi)}${u}`;
     const ok = (lo == null || v >= lo) && (hi == null || v <= hi);
-    return {s: ok ? 'pass' : 'fail', msg: `${name}: ${fmt(v)}${u}, ${ok ? 'within' : 'needs'} ${want}`};
+    return {s: ok ? 'pass' : 'fail', msg: ok ? `${name}: ${fmt(v)}${u}. Meets the rule (${want})` : `${name}: ${fmt(v)}${u}, needs ${want}`};
   }
 
   // ---- compact rule card: the sentence first, the data folded away
@@ -127,8 +127,9 @@
     if (S.storeys != null && S.area != null) return 9;
     return null;
   }
+  const WHOLE = ['storeys', 'bedrooms'];
   const btns = (key, opts) => `<div class="opts" data-k="${key}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${String(S[key]) === String(v)}">${esc(l)}</button>`).join('')}</div>`;
-  const num = (key, label, u) => `<label class="field">${esc(label)} <span class="inp"><input type="number" min="0" step="any" data-k="${key}" value="${S[key] ?? ''}">${u ? ` ${u}` : ''}</span></label>`;
+  const num = (key, label, u) => `<label class="field">${esc(label)} <span class="inp"><input type="number" min="${WHOLE.includes(key) ? 1 : 0}" step="${WHOLE.includes(key) ? 1 : 'any'}" data-k="${key}" value="${S[key] ?? ''}">${u ? ` ${u}` : ''}</span></label>`;
   const out = (cls, html) => `<div class="outcome ${cls}">${html}</div>`;
   const rulesIn = (groups, f) => {
     const rs = rules.filter(r => groups.includes(r.group) && visible(r, f));
@@ -205,7 +206,10 @@
   });
   $('#story-steps').addEventListener('change', e => {
     const i = e.target.closest('input[data-k]'); if (!i) return;
-    S[i.dataset.k] = i.value === '' ? null : Number(i.value);
+    let v = i.value === '' ? null : Number(i.value);
+    if (v != null && !(v > 0)) v = null;                       // zero or negative is not a building
+    if (v != null && WHOLE.includes(i.dataset.k)) v = Math.max(1, Math.round(v)); // storeys and bedrooms are whole numbers
+    S[i.dataset.k] = v;
     renderStory();
   });
   renderStory();
@@ -244,7 +248,8 @@
     for (const k of keys) {
       const el = form.elements[k];
       if (F[k].type === 'bool') f[k] = el.checked;
-      else if (el.value !== '') f[k] = F[k].type === 'enum' ? el.value : Number(el.value);
+      else if (F[k].type === 'enum') { if (el.value !== '') f[k] = el.value; }
+      else { const bad = el.value !== '' && !(Number(el.value) >= 0); el.setAttribute('aria-invalid', bad); el.title = bad ? 'Enter a number of 0 or more' : (F[k].help || ''); if (el.value !== '' && !bad) f[k] = Number(el.value); }
     }
     return f;
   }
@@ -277,8 +282,20 @@
   const openTo = t => { let d = t.closest('details'); while (d) { d.open = true; d = d.parentElement.closest('details'); } };
   document.addEventListener('click', e => {  // a link to a rule unfolds the list that holds it
     const a = e.target.closest('a[href^="#r-"]'); if (!a) return;
-    const t = document.getElementById(a.getAttribute('href').slice(1));
-    if (t) openTo(t);
+    const id = a.getAttribute('href').slice(1); let t = document.getElementById(id);
+    if (!t) { // the project steps hide this rule: switch its part back on, or show the rule right here
+      const r = byId[id.slice(2)]; if (!r) return;
+      e.preventDefault();
+      const part = PARTS.find(([, gs]) => gs.includes(r.group));
+      if (part && !part[1].every(g => S.parts.has(g))) { part[1].forEach(g => S.parts.add(g)); renderStory(); t = document.getElementById(id); }
+      if (!t) {
+        const li = a.closest('li') || a.parentElement, old = li.querySelector('.rule-here');
+        if (old) old.remove(); else li.insertAdjacentHTML('beforeend', `<div class="rule-here"><p class="fine">The answers in "Your project" hide this rule from the steps above. Here it is:</p>${card(r).replace(` id="r-${r.id}"`, '')}</div>`);
+        return;
+      }
+      openTo(t); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + id); return;
+    }
+    openTo(t);
   });
 
   // ---- coverage of Part 9, Section by Section

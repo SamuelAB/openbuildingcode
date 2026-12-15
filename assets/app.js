@@ -22,14 +22,27 @@
   for (const j of jurs) $('#f-jur').insertAdjacentHTML('beforeend', `<option value="${j.code}">${esc(j.name)}</option>`);
   for (const [k, v] of Object.entries(issuesDoc.categories)) $('#f-cat').insertAdjacentHTML('beforeend', `<option value="${k}" title="${esc(v)}">${k}</option>`);
 
+  const fold = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // the filters live in the address (bugs.html?jur=ON&sev=high), so a filtered list can be shared
+  const FIELDS = { jur: '#f-jur', cat: '#f-cat', sev: '#f-sev', status: '#f-status', q: '#f-q' };
+  const remember = () => {
+    const u = new URLSearchParams(); let any = false;
+    for (const [k, sel] of Object.entries(FIELDS)) { const v = $(sel).value.trim(); if (v) { u.set(k, v); any = true; } }
+    $('#f-reset').hidden = !any;
+    const qs = u.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  };
+  const p0 = new URLSearchParams(location.search);
+  for (const [k, sel] of Object.entries(FIELDS)) { const v = p0.get(k); if (v && (k === 'q' || [...$(sel).options].some(o => o.value === v))) $(sel).value = v; }
+  $('#f-reset').addEventListener('click', () => { for (const sel of Object.values(FIELDS)) $(sel).value = ''; limit = 10; render(); $('#f-jur').focus(); });
   let limit = 10;
   const needed = id => { const k = [...issues].sort((a, b) => ({high: 0, medium: 1, low: 2})[a.severity] - ({high: 0, medium: 1, low: 2})[b.severity] || a.id.localeCompare(b.id)).findIndex(i => i.id === id); if (k >= limit) limit = k + 1; };
   function render() {
-    const fj = $('#f-jur').value, fc = $('#f-cat').value, fs = $('#f-sev').value, fst = $('#f-status').value, q = $('#f-q').value.toLowerCase();
+    const fj = $('#f-jur').value, fc = $('#f-cat').value, fs = $('#f-sev').value, fst = $('#f-status').value, q = fold($('#f-q').value.trim());
+    remember();
     const sevRank = {high: 0, medium: 1, low: 2};
     const list = issues
       .filter(i => (!fj || i.jurisdiction === fj) && (!fc || i.category === fc) && (!fs || i.severity === fs) && (!fst || i.status === fst))
-      .filter(i => !q || (i.title + ' ' + i.summary + ' ' + i.proposed_fix).toLowerCase().includes(q))
+      .filter(i => !q || fold(i.id + ' ' + i.title + ' ' + i.summary + ' ' + i.proposed_fix).includes(q))
       .sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.id.localeCompare(b.id));
     const total = list.length, shown = list.slice(0, limit);
     $('#list').innerHTML = shown.map(i => `
