@@ -7,7 +7,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCEngine = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const FORMAT = 'open-compliance-report/1';
   const STATUSES = ['pass', 'fail', 'not-applicable', 'missing-info', 'not-automated'];
 
@@ -78,6 +78,9 @@
     return { v: null, missing: [...new Set(parts.flatMap(p => p.missing))] };
   }
 
+  // A rule with applies_to (a list of element kinds, such as ['stair']) is checked only on elements of those kinds.
+  const kindOk = (rule, element) => !Array.isArray(rule.applies_to) || rule.applies_to.includes(element.kind);
+
   function provision(src) {
     const art = src.article || '';
     const s = src.sentences || [];
@@ -92,12 +95,13 @@
     };
     if (amended) base.source.amended_here = true;
     if (rule.issues && rule.issues.length) base.issues = rule.issues.slice();
+    if (!kindOk(rule, element)) return { ...base, status: 'not-applicable' };
     const a = applies(rule, facts);
     if (a.v === false) return { ...base, status: 'not-applicable' };
     if (a.v === null) return { ...base, status: 'missing-info', missing: a.missing };
     for (const o of rule.overridden_by || []) {
       const r = byId[o];
-      if (r && applies(r, facts).v === true) return { ...base, status: 'not-applicable', overridden_by: o };
+      if (r && kindOk(r, element) && applies(r, facts).v === true) return { ...base, status: 'not-applicable', overridden_by: o };
     }
     const checks = [], missing = [], manual = [];
     for (const q of rule.require || []) {

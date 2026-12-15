@@ -53,10 +53,12 @@
   const applies = (r, f) => and3((r.when || []).map(c => cond(c, f)));
   const visible = (r, f) => applies(r, f) !== false && !(r.overridden_by || []).some(id => applies(byId[id], f) === true);
   const bound = (b, f) => b == null ? null : typeof b === 'number' ? b : (f[b.fact] == null ? undefined : f[b.fact] + (b.plus || 0));
+  const yn = x => x === true ? 'yes' : x === false ? 'no' : x;
   function checkReq(q, f) {
     if (q.manual) return {s: 'manual', msg: q.manual};
     const v = f[q.fact], lo = bound(q.min, f), hi = bound(q.max, f), u = unit(q.fact), name = F[q.fact] ? F[q.fact].label : q.fact;
     if (q.present) return v != null ? {s: 'pass', msg: `${name}: provided`} : {s: 'fail', msg: `${name}: a guard is required here`};
+    if ('is' in q) return v == null ? {s: 'unknown', msg: `${name}: not entered`} : (ok => ({s: ok ? 'pass' : 'fail', msg: `${name}: ${yn(v)}${ok ? '' : `, must be ${[].concat(q.is).map(yn).join(' or ')}`}`}))(Array.isArray(q.is) ? q.is.includes(v) : v === q.is);
     if (v == null || lo === undefined || hi === undefined) return {s: 'unknown', msg: `${name}: not entered`};
     const want = lo != null && hi != null ? `${fmt(lo)} to ${fmt(hi)}${u}` : lo != null ? `at least ${fmt(lo)}${u}` : `at most ${fmt(hi)}${u}`;
     const ok = (lo == null || v >= lo) && (hi == null || v <= hi);
@@ -67,6 +69,7 @@
   const reqChip = q => {
     if (q.manual) return `<span class="chip man">${esc(q.manual)}</span>`;
     if (q.present) return `<span class="chip">guard required</span>`;
+    if ('is' in q) return `<span class="chip">${esc((F[q.fact] ? F[q.fact].label : q.fact) + ': ' + [].concat(q.is).map(yn).join(' or '))}</span>`;
     const name = F[q.fact] ? F[q.fact].label.toLowerCase() : q.fact, u = unit(q.fact);
     const b = x => typeof x === 'number' ? fmt(x) + u : x.plus ? `run + ${x.plus} mm` : x.fact;
     const s = q.min != null && q.max != null ? `${b(q.min)} ≤ ${name} ≤ ${b(q.max)}` : q.min != null ? `${name} ≥ ${b(q.min)}` : `${name} ≤ ${b(q.max)}`;

@@ -1,10 +1,10 @@
 {
  "format": "open-compliance-report/1",
- "id": "sha256:93641c4d292eefd9fa7a72ab9ee677ddd066e17d84f719d8d3abe4ebf11d86ad",
+ "id": "sha256:f8388fcd20eed6af238b0e149a35afadc7c947e169d30537cf46a073dc6d59fa",
  "created": "2026-12-14T00:00:00Z",
  "engine": {
   "name": "openbuildingcode engine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "url": "https://openbuildingcode.ca/assets/engine.js"
  },
  "place": {
@@ -21,7 +21,7 @@
    "based_on": "National Building Code of Canada 2020, Part 9 (pilot)",
    "valid_here": "changed-here",
    "version": "Clear Code pilot 0.1",
-   "digest": "sha256:f3d831aa2274a70ef33ea3e1e9a0280fe04036819ab249890efaa7015025bc58",
+   "digest": "sha256:e5490b38bd3389e7719afec22efc12a71b4ac856b100867c5019d1294489909a",
    "url": "https://openbuildingcode.ca/data/code/nbc2020-part9.json"
   }
  ],
@@ -51,6 +51,7 @@
     "stair": true,
     "bedroom": false,
     "stair_class": "private",
+    "tapered_treads": false,
     "stair_width": 900,
     "headroom": 1980,
     "flight_height": 2700,
@@ -95,6 +96,7 @@
     "drop": 0,
     "window_opening_area": 0.42,
     "window_opening_min_side": 420,
+    "window_in_well": true,
     "window_well_clearance": 800
    }
   }
@@ -110,25 +112,7 @@
     "code": "NBC 2020",
     "provision": "1.3.3.3.(1)"
    },
-   "checks": [
-    {
-     "fact": "storeys",
-     "test": "max",
-     "required": 3,
-     "actual": 2,
-     "unit": "storeys",
-     "ok": true
-    },
-    {
-     "fact": "building_area",
-     "test": "max",
-     "required": 600,
-     "actual": 120,
-     "unit": "m2",
-     "ok": true
-    }
-   ],
-   "status": "pass"
+   "status": "not-applicable"
   },
   {
    "rule": "part3-scope",
@@ -140,11 +124,7 @@
     "code": "NBC 2020",
     "provision": "1.3.3.2.(1)"
    },
-   "checks": [],
-   "not_automated": [
-    "Part 3 is not rewritten yet."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "occupant-load-homes",
@@ -506,27 +486,55 @@
     "code": "NBC 2020",
     "provision": "9.10.19.1.(1)"
    },
-   "checks": [],
-   "not_automated": [
-    "Listed smoke alarms (CAN/ULC-S531) in each home."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-placement",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
-   "title": "Smoke alarm placement",
-   "plain": "On each storey with bedrooms, put one alarm in each bedroom and one between the bedrooms and the rest of the storey. Every storey, including the basement, has at least one. All go on or near the ceiling.",
+   "title": "A smoke alarm on every storey",
+   "plain": "Every storey of a home, including the basement, has at least one smoke alarm.",
    "source": {
     "code": "NBC 2020",
-    "provision": "9.10.19.3.(1), 9.10.19.3.(2), 9.10.19.3.(3)"
+    "provision": "9.10.19.3.(1)(a)"
    },
-   "checks": [],
-   "not_automated": [
-    "See plain text."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-bedrooms",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "A smoke alarm in every bedroom",
+   "plain": "Each bedroom has its own smoke alarm.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(1)(b)(i)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-hallway",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "A smoke alarm between the bedrooms and the rest of the storey",
+   "plain": "On a storey with bedrooms, one more alarm goes between the bedrooms and the rest of the storey. If a hallway serves the bedrooms, it goes in the hallway.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(1)(b)(ii)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-install",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Smoke alarms go on or near the ceiling",
+   "plain": "Smoke alarms go on or near the ceiling, installed to the Canadian installation standard (CAN/ULC-S553). The code does not say how near is near enough.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(2), 9.10.19.3.(3)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-power",
@@ -536,13 +544,21 @@
    "plain": "Smoke alarms are wired to a circuit with no switch in between, and have a battery that keeps them working for 7 days followed by 4 minutes of alarm. Battery-only alarms are allowed only where the building has no electricity. Apartments may use detectors on the building's fire alarm system instead.",
    "source": {
     "code": "NBC 2020",
-    "provision": "9.10.19.4.(1), 9.10.19.4.(2), 9.10.19.4.(3), 9.10.19.4.(4)"
+    "provision": "9.10.19.4.(1), 9.10.19.4.(3), 9.10.19.4.(4)"
    },
-   "checks": [],
-   "not_automated": [
-    "Permanent wiring, no disconnect switch, 7-day battery backup."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-power-off-grid",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "2Hk$9xQ1v0wPZ3b6mT1aAq",
+   "title": "Battery smoke alarms where there is no electricity",
+   "plain": "A building with no electrical power may use battery-only smoke alarms.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.4.(2)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-linked",
@@ -554,11 +570,7 @@
     "code": "NBC 2020",
     "provision": "9.10.19.5.(1), 9.10.19.5.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Interconnected within the home, and across the whole house with a secondary suite."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "stair-width-residential",
@@ -669,11 +681,7 @@
     "code": "NBC 2020",
     "provision": "9.8.3.1.(1), 9.8.3.1.(2), 9.8.3.1.(3), 9.8.3.1.(4), 9.8.3.1.(5)"
    },
-   "checks": [],
-   "not_automated": [
-    "Curved flights used as exits must also meet national code Sentence 3.4.6.9.(2)."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "min-risers",
@@ -846,11 +854,7 @@
     "code": "NBC 2020",
     "provision": "9.8.4.3.(1), 9.8.4.3.(2), 9.8.4.3.(3)"
    },
-   "checks": [],
-   "not_automated": [
-    "Narrow end at least 150 mm; run limits met 300 mm from the narrow-side handrail; tread depth between run and run + 25 mm; exit stairs see national code 3.4.6.9."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "riser-uniformity",
@@ -957,11 +961,7 @@
     "code": "NBC 2020",
     "provision": "9.8.7.1.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "At least one handrail within 750 mm of the natural path of travel."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "handrail-exemptions",
@@ -992,11 +992,7 @@
     "code": "NBC 2020",
     "provision": "9.8.7.1.(5)"
    },
-   "checks": [],
-   "not_automated": [
-    "Handrail on the narrow side of tapered treads."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "handrail-height",
@@ -1062,11 +1058,7 @@
     "code": "NBC 2020",
     "provision": "9.8.8.1.(3), 9.8.8.1.(4), 9.8.8.1.(5)"
    },
-   "checks": [],
-   "not_automated": [
-    "Guard or opening limiter on doors and low windows as described."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "guard-glazing",
@@ -1178,11 +1170,7 @@
     "code": "NBC 2020",
     "provision": "9.8.8.5.(4)"
    },
-   "checks": [],
-   "not_automated": [
-    "Gaps under 100 mm or at least 200 mm."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "guard-not-climbable",
@@ -1248,25 +1236,7 @@
     "code": "NBC 2020",
     "provision": "1.3.3.3.(1)"
    },
-   "checks": [
-    {
-     "fact": "storeys",
-     "test": "max",
-     "required": 3,
-     "actual": 2,
-     "unit": "storeys",
-     "ok": true
-    },
-    {
-     "fact": "building_area",
-     "test": "max",
-     "required": 600,
-     "actual": 120,
-     "unit": "m2",
-     "ok": true
-    }
-   ],
-   "status": "pass"
+   "status": "not-applicable"
   },
   {
    "rule": "part3-scope",
@@ -1278,11 +1248,7 @@
     "code": "NBC 2020",
     "provision": "1.3.3.2.(1)"
    },
-   "checks": [],
-   "not_automated": [
-    "Part 3 is not rewritten yet."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "occupant-load-homes",
@@ -1644,27 +1610,59 @@
     "code": "NBC 2020",
     "provision": "9.10.19.1.(1)"
    },
-   "checks": [],
-   "not_automated": [
-    "Listed smoke alarms (CAN/ULC-S531) in each home."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-placement",
    "ruleset": "clear-code/nbc2020-part9",
    "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
-   "title": "Smoke alarm placement",
-   "plain": "On each storey with bedrooms, put one alarm in each bedroom and one between the bedrooms and the rest of the storey. Every storey, including the basement, has at least one. All go on or near the ceiling.",
+   "title": "A smoke alarm on every storey",
+   "plain": "Every storey of a home, including the basement, has at least one smoke alarm.",
    "source": {
     "code": "NBC 2020",
-    "provision": "9.10.19.3.(1), 9.10.19.3.(2), 9.10.19.3.(3)"
+    "provision": "9.10.19.3.(1)(a)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-bedrooms",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "A smoke alarm in every bedroom",
+   "plain": "Each bedroom has its own smoke alarm.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(1)(b)(i)"
    },
    "checks": [],
-   "not_automated": [
-    "See plain text."
+   "missing": [
+    "alarm_in_room"
    ],
-   "status": "not-automated"
+   "status": "missing-info"
+  },
+  {
+   "rule": "smoke-alarms-hallway",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "A smoke alarm between the bedrooms and the rest of the storey",
+   "plain": "On a storey with bedrooms, one more alarm goes between the bedrooms and the rest of the storey. If a hallway serves the bedrooms, it goes in the hallway.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(1)(b)(ii)"
+   },
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-install",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Smoke alarms go on or near the ceiling",
+   "plain": "Smoke alarms go on or near the ceiling, installed to the Canadian installation standard (CAN/ULC-S553). The code does not say how near is near enough.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.3.(2), 9.10.19.3.(3)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-power",
@@ -1674,13 +1672,21 @@
    "plain": "Smoke alarms are wired to a circuit with no switch in between, and have a battery that keeps them working for 7 days followed by 4 minutes of alarm. Battery-only alarms are allowed only where the building has no electricity. Apartments may use detectors on the building's fire alarm system instead.",
    "source": {
     "code": "NBC 2020",
-    "provision": "9.10.19.4.(1), 9.10.19.4.(2), 9.10.19.4.(3), 9.10.19.4.(4)"
+    "provision": "9.10.19.4.(1), 9.10.19.4.(3), 9.10.19.4.(4)"
    },
-   "checks": [],
-   "not_automated": [
-    "Permanent wiring, no disconnect switch, 7-day battery backup."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
+  },
+  {
+   "rule": "smoke-alarms-power-off-grid",
+   "ruleset": "clear-code/nbc2020-part9",
+   "element": "0mF7c2Lr95Ae$Y4nQb8kZs",
+   "title": "Battery smoke alarms where there is no electricity",
+   "plain": "A building with no electrical power may use battery-only smoke alarms.",
+   "source": {
+    "code": "NBC 2020",
+    "provision": "9.10.19.4.(2)"
+   },
+   "status": "not-applicable"
   },
   {
    "rule": "smoke-alarms-linked",
@@ -1692,11 +1698,7 @@
     "code": "NBC 2020",
     "provision": "9.10.19.5.(1), 9.10.19.5.(2)"
    },
-   "checks": [],
-   "not_automated": [
-    "Interconnected within the home, and across the whole house with a secondary suite."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "stair-width-residential",
@@ -2011,11 +2013,7 @@
     "code": "NBC 2020",
     "provision": "9.8.8.1.(3), 9.8.8.1.(4), 9.8.8.1.(5)"
    },
-   "checks": [],
-   "not_automated": [
-    "Guard or opening limiter on doors and low windows as described."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "guard-glazing",
@@ -2099,11 +2097,7 @@
     "code": "NBC 2020",
     "provision": "9.8.8.5.(4)"
    },
-   "checks": [],
-   "not_automated": [
-    "Gaps under 100 mm or at least 200 mm."
-   ],
-   "status": "not-automated"
+   "status": "not-applicable"
   },
   {
    "rule": "guard-not-climbable",
@@ -2193,11 +2187,11 @@
   }
  ],
  "summary": {
-  "pass": 12,
+  "pass": 10,
   "fail": 1,
-  "not-applicable": 79,
-  "missing-info": 2,
-  "not-automated": 42
+  "not-applicable": 106,
+  "missing-info": 3,
+  "not-automated": 24
  },
  "decision": {
   "outcome": "reject",

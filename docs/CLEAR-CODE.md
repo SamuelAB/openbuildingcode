@@ -63,6 +63,7 @@ Rules live in `data/code/nbc2020-part9.json`:
 | `when` | Conditions, all true for the rule to apply. Each tests a fact with `is`, `gt`, `min`, `max` or `present`, and can nest `any` and `all` |
 | `require` | Limits on facts (`min`, `max`, in millimetres unless stated), or `manual` for what software cannot check yet |
 | `overridden_by` | More specific rules that win when they apply |
+| `applies_to` | The parts of a design the rule is checked on (`stair`, `guard`, `bedroom`, `storey`, `home`, `building`), listed in `facts.json` under `element_kinds`. Without it, the rule is checked on every part |
 | `source` | National code Division, Article, Sentences and table |
 | `issues` | Bugs logged where the original is unclear |
 
