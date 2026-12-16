@@ -3,15 +3,15 @@
  "openbep": {
   "source": "https://github.com/SamuelAB/openbep/blob/main/names/openbep-parameters.csv",
   "version": "v0.1",
-  "parameters": 516,
-  "shared": 428,
+  "parameters": 525,
+  "shared": 437,
   "checked": "2026-12-16"
  },
  "counts": {
-  "new": 37,
+  "new": 28,
   "extend": 10,
   "builtin_to_add": 2,
-  "exists": 62,
+  "exists": 70,
   "builtin": 24
  },
  "elements": [
@@ -1236,30 +1236,6 @@
    "type_words": "number"
   },
   {
-   "name": "OB_Building_Height",
-   "status": "new",
-   "label": "Building height (zoning)",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Height of the building as the zoning by-law measures it, to compare with OB_Zoning_HeightMax. Revit has no built-in for it.",
-   "fr": "OB_Batiment_Hauteur",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
    "name": "OB_Building_SecondarySuite",
    "status": "new",
    "label": "Secondary suite",
@@ -1562,27 +1538,6 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Floor_SeparatesSuites",
-   "status": "new",
-   "label": "Spaces the wall separates",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Floors and structural slabs"
-   ],
-   "values": [],
-   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_Room_Suite of each home, or the OB_Room_Use of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
-   "fr": "OB_Plancher_SepareSuites",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [],
-   "type_words": "text"
-  },
-  {
    "name": "OB_Floor_SlipResistance",
    "status": "new",
    "label": "Slip resistance (wet DCOF)",
@@ -1778,30 +1733,6 @@
    "type_words": "length"
   },
   {
-   "name": "OB_Site_FireStationDriveTime",
-   "status": "new",
-   "label": "Drive time from the nearest fire station",
-   "type": "NUMBER",
-   "unit": "min",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Road time from the nearest fire station, filled from the address. Decides whether the fire department counts as slow for spatial separation (NBC 9.10.14.3, 9.10.15.3) and 9.10.15.4.(7).",
-   "fr": "OB_Site_TempsRouteCaserne",
-   "proposed_by": [
-    "Check a house",
-    "Fire spread to neighbours"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "number"
-  },
-  {
    "name": "OB_Site_GradeElevation",
    "status": "new",
    "label": "Grade elevation",
@@ -1902,29 +1833,6 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Wall_SeparatesSuites",
-   "status": "new",
-   "label": "Spaces the wall separates",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Interior walls / partitions"
-   ],
-   "values": [],
-   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_Room_Suite of each home, or the OB_Room_Use of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
-   "fr": "OB_Mur_SepareSuites",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "text"
-  },
-  {
    "name": "OB_Window_ForcedEntryResistant",
    "status": "new",
    "label": "Forced-entry resistant",
@@ -1946,125 +1854,6 @@
     "goal:security"
    ],
    "type_words": "yes or no"
-  },
-  {
-   "name": "OB_Zoning_DwellingUnitsMax",
-   "status": "new",
-   "label": "Most homes the zone allows",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Greatest number of homes the zone allows in one building.",
-   "fr": "OB_Zonage_LogementsMax",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_Zoning_DwellingUnitsMin",
-   "status": "new",
-   "label": "Fewest homes the zone allows",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Least number of homes the zone allows in one building.",
-   "fr": "OB_Zonage_LogementsMin",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_Zoning_LotCoverageMin",
-   "status": "new",
-   "label": "Minimum lot coverage (zoning)",
-   "type": "NUMBER",
-   "unit": "%",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Least share of the lot a building must cover.",
-   "fr": "OB_Zonage_TauxImplantationMin",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_Zoning_StoreysMin",
-   "status": "new",
-   "label": "Minimum storeys (zoning)",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Fewest storeys the zone allows. Montreal zones often set a minimum as well as a maximum.",
-   "fr": "OB_Zonage_EtagesMin",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_Zoning_Uses",
-   "status": "new",
-   "label": "Uses the zone allows",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "The use classes the zone allows, as the by-law writes them, for example \"H.2-4\" in Montreal (2 to 8 homes). Kept as written so a reviewer can read it against the zone sheet.",
-   "fr": "OB_Zonage_Usages",
-   "proposed_by": [
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "text"
   },
   {
    "name": "OB_CombustibleConstruction",
@@ -2609,6 +2398,30 @@
     "tool:checker"
    ],
    "type_words": "whole number"
+  },
+  {
+   "name": "OB_Building_Height",
+   "shared": true,
+   "guid": "efdc099f-82b9-5dd1-b59b-5becb1bc1b58",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Building height",
+   "label_fr": "Hauteur du bâtiment",
+   "fr": "OB_Batiment_Hauteur",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "11.2",
+   "description": "Height of the building as the zoning by-law measures it, to compare with the maximum height of the zone. Not the number of storeys.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
   },
   {
    "name": "OB_Building_StoreysAboveGrade",
@@ -3466,6 +3279,30 @@
    "type_words": "yes or no"
   },
   {
+   "name": "OB_Site_FireStationDriveTime",
+   "shared": true,
+   "guid": "775843fc-63ca-551d-b4b4-73ebcbbd3425",
+   "type": "NUMBER",
+   "unit": "min",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Drive time from the nearest fire station",
+   "label_fr": "Temps de route depuis la caserne la plus proche",
+   "fr": "OB_Site_TempsRouteCaserne",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "8",
+   "description": "Road time in minutes from the nearest fire station that serves the site. Decides whether the fire department response counts as slow in the spatial separation rules (NBC 9.10.14.3 and 9.10.15.3).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "number"
+  },
+  {
    "name": "OB_Site_Municipality",
    "shared": true,
    "guid": "a2c0077c-b581-5ccc-844f-4e2feb65ecce",
@@ -3772,6 +3609,30 @@
    "type_words": "number"
   },
   {
+   "name": "OB_Wall_SeparatesSuites",
+   "shared": true,
+   "guid": "fe57fcff-f47c-5f45-9c10-ec7e6050b2e8",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Spaces the wall separates",
+   "label_fr": "Espaces que le mur sépare",
+   "fr": "OB_Mur_SepareSuites",
+   "elements": [
+    "Interior walls / partitions"
+   ],
+   "lod": "300",
+   "example": "U201 / Public corridor",
+   "description": "What a fire separation stands between, as two names joined by a slash: the suite of each side (Suite on the rooms), or the room use of a shared space, for example U201 / U202 or U201 / Public corridor. The rating a separation needs depends on what it separates, which its own rating does not say.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "text"
+  },
+  {
    "name": "OB_Window_Egress",
    "shared": true,
    "guid": "1297f645-f4e7-5384-8619-065ab257fc3d",
@@ -3871,6 +3732,54 @@
    "type_words": "text"
   },
   {
+   "name": "OB_Zoning_DwellingUnitsMax",
+   "shared": true,
+   "guid": "d3705a05-2dbc-5d36-b65a-c739e75cdb76",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Maximum dwelling units (zoning)",
+   "label_fr": "Nombre maximal de logements (zonage)",
+   "fr": "OB_Zonage_LogementsMax",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "4",
+   "description": "Most dwelling units the zone allows in one building.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Zoning_DwellingUnitsMin",
+   "shared": true,
+   "guid": "317c555f-b482-5f8d-8815-199c694c819c",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Minimum dwelling units (zoning)",
+   "label_fr": "Nombre minimal de logements (zonage)",
+   "fr": "OB_Zonage_LogementsMin",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "2",
+   "description": "Fewest dwelling units the zone allows in one building.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
    "name": "OB_Zoning_HeightMax",
    "shared": true,
    "guid": "1a114675-e719-57a3-af98-76d93d07015d",
@@ -3911,6 +3820,30 @@
    "lod": "200",
    "example": "70",
    "description": "Share of the lot the building may cover, in percent.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Zoning_LotCoverageMin",
+   "shared": true,
+   "guid": "6f1b85d4-d01f-5fa9-b075-8c7353dce0f0",
+   "type": "NUMBER",
+   "unit": "%",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Minimum lot coverage (zoning)",
+   "label_fr": "Taux d’implantation minimal (zonage)",
+   "fr": "OB_Zonage_TauxImplantationMin",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "30",
+   "description": "Share of the lot the building must cover at least, in percent.",
    "ifc": "",
    "status": "exists",
    "used_by": [
@@ -4013,6 +3946,54 @@
     "tool:project"
    ],
    "type_words": "whole number"
+  },
+  {
+   "name": "OB_Zoning_StoreysMin",
+   "shared": true,
+   "guid": "10c30cc7-e1f4-5a2e-a7b8-702f2db7aafb",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Minimum storeys (zoning)",
+   "label_fr": "Nombre minimal d’étages (zonage)",
+   "fr": "OB_Zonage_EtagesMin",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "2",
+   "description": "Fewest storeys the zone allows. Some zones set a minimum as well as a maximum.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Zoning_Uses",
+   "shared": true,
+   "guid": "d27f7825-ddfb-5e8c-92c0-8da7540d75cb",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Uses the zone allows",
+   "label_fr": "Usages permis par le zonage",
+   "fr": "OB_Zonage_Usages",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "100",
+   "example": "H.2-4",
+   "description": "The use classes the zone allows, as the zoning by-law writes them, for example H.2-4 in a Montréal borough. Kept as written so a reviewer can read it against the zone sheet.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "text"
   },
   {
    "name": "OB_Zoning_Zone",
