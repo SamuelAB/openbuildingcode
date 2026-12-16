@@ -28,7 +28,8 @@ D = os.path.join(ROOT, 'data', 'openbep')
 # files that must keep the old names: the maps themselves, OpenBEP's own lists, and the old-name readers' table
 KEEP = {'data/openbep/openbuildingcode-names.csv', 'data/openbep/rename-extra.csv', 'tools/openbep_rename.py',
         'data/openbep/openbep-parameters.csv', 'data/openbep/openbep-families.csv', 'assets/openbep-legacy.js',
-        'tools/vimflex/BuildingCodeCheck/openbep-legacy.js', 'data/openbep/legacy-names.json'}
+        'tools/vimflex/BuildingCodeCheck/openbep-legacy.js', 'data/openbep/legacy-names.json',
+        'data/openbep/sync-allow.csv', 'data/openbep/openbep-parameters.json', 'tools/openbep_sync.py'}
 SKIP_EXT = ('.vim', '.png', '.jpg', '.jpeg', '.gif', '.pdf', '.zip', '.rfa', '.rvt', '.woff', '.woff2', '.ico', '.dll', '.exe', '.vxwf')
 # which subject a split name takes, by the spec section (test buildings) or needs.json element id
 SUBJECT = {'rooms': 'Room', 'doors': 'Door', 'windows': 'Window', 'walls': 'Wall', 'floors': 'Floor', 'stairs': 'Stair',
