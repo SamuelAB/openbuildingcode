@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 
 HOST = 'https://server-dev.vimaec.com'
 OUTDIR = 'C:/Users/Sam-Beast/Architecture/testbuildings/2027'
+PREFIX = 'OpenBEP '  # every project on the server starts with this (Sam, 2026-12-16)
 NAMES = {'triplex': 'Montreal Triplex (test)', 'walkup': 'Montreal Walk-up (test)'}
 
 
@@ -87,6 +88,8 @@ def main():
     args = sys.argv[1:]
     b = args[0]
     name = args[args.index('--project') + 1] if '--project' in args else NAMES[b]
+    if not name.startswith(PREFIX):
+        name = PREFIX + name
     dry = '--dry-run' in args
     vs = files_for(b)
     for n, d, f in vs:
@@ -98,7 +101,8 @@ def main():
     if len(orgs) != 1:
         raise SystemExit('Expected one organisation, found %d' % len(orgs))
     org = orgs[0]['id']
-    projs = [p for p in api('GET', '/api/v1/org/%s/project' % org) if p['name'] == name]
+    # Reuse the project if it exists, also under its name from before the prefix.
+    projs = [p for p in api('GET', '/api/v1/org/%s/project' % org) if p['name'] in (name, name[len(PREFIX):])]
     if projs:
         pid = projs[0]['id']
         print('Using existing project', name, pid)
