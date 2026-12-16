@@ -20,7 +20,7 @@ require(path.join(wf, 'data.js')); const D = global.OBC_DATA;
     const n = g.element === 'project' ? 1 : g.elements.length; if (!n) continue;
     for (const p of g.params) {
       for (const k of p.reads ? ['all', 'reads'] : ['all']) { t[k][0] += p.filled; t[k][1] += n; pp[k][0] += p.state === 'filled' ? 1 : 0; pp[k][1]++; }
-      if (list && p.state !== 'filled') console.log(`  ${g.element}.${p.name}: ${p.filled}/${n}${p.reads ? ' (read by checks)' : ''}`);
+      if (list && (p.state !== 'filled' || process.argv.includes('--all'))) console.log(`  ${g.element}.${p.name}: ${p.filled}/${n}${p.reads ? ' (read by checks)' : ''}`);
     }
   }
   const pc = ([a, b]) => b ? (100 * a / b).toFixed(1) + '%' : '-';

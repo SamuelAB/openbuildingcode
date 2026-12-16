@@ -20,8 +20,11 @@ env = dict(os.environ)
 if revit == '2027':
     env['REVITBRIDGE_PORT'] = '48885'
     spec['template'] = 'C:/ProgramData/Autodesk/RVT 2027/Templates/Default_M_ENU.rte'
-    d, f = os.path.split(spec['save_as'])
-    spec['save_as'] = d + '/2027/' + f
+    def to2027(path):
+        d, f = os.path.split(path.replace('\\', '/'))
+        return path if d.endswith('/2027') else d + '/2027/' + f
+    spec['save_as'] = to2027(spec['save_as'])
+    if spec.get('open'): spec['open'] = to2027(spec['open'])
 elif revit != '2020':
     sys.exit('--revit must be 2020 or 2027')
 ref = json.load(open(os.path.join(REPO, 'data', 'openbep', 'reference.json'), encoding='utf-8'))['params']

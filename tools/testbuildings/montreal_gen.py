@@ -448,6 +448,10 @@ def more_values(s, triplex):
         else: st['rail_values'] = rail
     s['project']['values'].update(OB_SmokeAlarmsModelled=1, OB_SecondarySuite=0,
                                   OB_GradeElevation=-150)   # finished grade 150 mm below level 1
+    # Every window carries a name (its Mark), so a later version can find it again in the saved model.
+    for w in s['windows']: w.setdefault('name', w['in_room'] + ' window')
+    names = [w['name'] for w in s['windows']]
+    assert len(names) == len(set(names)), 'window names must be unique'
     return s
 
 
