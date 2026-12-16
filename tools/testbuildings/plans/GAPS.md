@@ -87,3 +87,16 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 - BuildingCodeCheck and ComplianceDashboards both stop with "The check could not run: Cannot read properties of undefined (reading 'digest')" and the header shows "no model". The cause is in engine.js `sha256()`: it falls through to `crypto.subtle.digest`, but `crypto.subtle` is undefined in Flex's workflow webview (not a secure context). It needs a pure-JS SHA-256 fallback. These dashboards belong to the dashboard thread; I didn't change them.
 - Flex "Import…" rejects a raw `.vxwf` ("file is not a readable workflow package"). Copying the workflow folder into the user Workflows folder and pressing Refresh works.
 - I found no visible way to open a VIM from the VIM server inside Flex; I used the local file.
+
+### Re-run with the crypto.subtle fix (593e31d, 2026-12-16)
+Both workflows now run on walk-up V5. Screenshots are in `testbuildings/pictures/flex/`.
+- **Building code check:** does not comply. 16 fail, 79 missing info, 123 pass, 2 not automated, 5360 not applicable; 62 rules, 292 ms. It notes 47 rooms written twice in the Revit 2027 VIM, and 1 of 49 rooms with no OB_RoomUse or OB_SleepingRoom.
+- **Compliance dashboards, plan mtl_walkup · 4365-4375, Final design 90 %:**
+  - OpenBEP fill is 40 % (1699 of 4245 values), 0 of 13 element types at 90 %, 112 gaps. Choosing the triplex plan gives the same figures.
+  - The answer key finds 6 of 7. The miss is public corridor width on Corridor 3: expected fail, got not-applicable.
+- **Dashboard issues seen (left alone, since the dashboards belong to the other thread):**
+  1. Zoning lot coverage reads **732 %** of the lot (the zone allows 30–70 %). That is impossible, so it looks like a units or area-sum bug, perhaps ft² against m², or every floor's area summed.
+  2. "Project values: plan vs model" shows 0 match and 27 missing. Every OB_ project value shows as "not in the model", yet Building code check reads Project and building 11/11. The dashboard seems to look for project parameters somewhere the Revit 2027 VIM doesn't put them.
+  3. The Versions tab shows 0 of 5 checked even with V5 open. The open model isn't matched to a version in versions.json.
+  4. Dashboard fill (40 %) is far below `fill_vim.js` (91.7 % for V5) on the same model. They don't use the same requirement set or the same milestone.
+- To restore the old installs, delete the new `BuildingCodeCheck` and `ComplianceDashboards` folders in `%LOCALAPPDATA%\VIM\VIM Flex\Workflows\`, then rename the `.bak-2026-12-16` folders back.
