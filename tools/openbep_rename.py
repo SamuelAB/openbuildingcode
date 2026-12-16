@@ -29,7 +29,8 @@ D = os.path.join(ROOT, 'data', 'openbep')
 KEEP = {'data/openbep/openbuildingcode-names.csv', 'data/openbep/rename-extra.csv', 'tools/openbep_rename.py',
         'data/openbep/openbep-parameters.csv', 'data/openbep/openbep-families.csv', 'assets/openbep-legacy.js',
         'tools/vimflex/BuildingCodeCheck/openbep-legacy.js', 'data/openbep/legacy-names.json',
-        'data/openbep/sync-allow.csv', 'data/openbep/openbep-parameters.json'}
+        'data/openbep/sync-allow.csv', 'data/openbep/openbep-parameters.json',
+        'data/openbep-register.json'}  # generated from needs.json by build_openbep_register.py, which keeps its history names
 SKIP_EXT = ('.vim', '.png', '.jpg', '.jpeg', '.gif', '.pdf', '.zip', '.rfa', '.rvt', '.woff', '.woff2', '.ico', '.dll', '.exe', '.vxwf')
 # which subject a split name takes, by the spec section (test buildings) or needs.json element id
 SUBJECT = {'rooms': 'Room', 'doors': 'Door', 'windows': 'Window', 'walls': 'Wall', 'floors': 'Floor', 'stairs': 'Stair',
@@ -50,6 +51,7 @@ def load():
         for o, n in ((r['Open Building Code name'], r['OpenBEP name']), (r['Open Building Code French name'], r['OpenBEP French name'])):
             o, n = o.strip(), n.strip()
             if not o.startswith('OB_') or not n or o == n: continue
+            if o in (r['OpenBEP name'].strip(), r['OpenBEP French name'].strip()): continue   # the old name is now an OpenBEP name itself (OB_IIB, French of OB_IIC)
             news = [x.strip() for x in n.split(';')]
             if len(news) == 1: simple[o] = news[0]
             else: split[o] = {re.match(r'OB_([A-Za-z]+)_', x).group(1): x for x in news}
@@ -167,6 +169,9 @@ def main():
     anyold = re.compile(r'(?<![A-Za-z0-9_])(' + '|'.join(re.escape(o) for o in sorted(list(simple) + list(split), key=len, reverse=True)) + r')(?![A-Za-z0-9_])')
     gone = re.compile('|'.join(map(re.escape, gpairs)))
     left, changed = {}, []
+    allowed = {}
+    for r in csv.DictReader(open(os.path.join(D, 'sync-allow.csv'), encoding='utf-8-sig')):
+        allowed[r['Name'].strip()] = {x.strip() for x in r['Files'].split(';')}
     explained = list(json.load(open(os.path.join(D, 'needs.json'), encoding='utf-8')).get('use_existing_instead', {}))
     for f in files():
         p = os.path.join(ROOT, f)
@@ -196,7 +201,9 @@ def main():
         if f in ('data/openbep/needs.json', 'data/openbep-register.json'):   # the old names it explains (use_existing_instead)
             for o in explained: tt = word(o).sub('', tt)
         cnt = {}
-        for m in anyold.finditer(tt): cnt[m.group(1)] = cnt.get(m.group(1), 0) + 1
+        for m in anyold.finditer(tt):
+            if f in allowed.get(m.group(1), ()) or '*' in allowed.get(m.group(1), ()): continue   # kept on purpose (data/openbep/sync-allow.csv)
+            cnt[m.group(1)] = cnt.get(m.group(1), 0) + 1
         for o, k in cnt.items(): left.setdefault(o, []).append(f'{f} ({k})')
     if not check: print(f'Rewrote {len(changed)} file(s).')
     if left:
