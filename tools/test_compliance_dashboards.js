@@ -78,11 +78,13 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
     const g = r.types.flatMap(t => t.rows.filter(x => x.hasCol && x.real > 0 && x.col && !x.grp).map(x => ({ t, x })))[0];
     if (g) {
       const victim = snap.elements.find(e => e._ix === g.t.elements.find(ix => !g.x.failing.wrong.includes(ix) && !g.x.failing.empty.includes(ix)));
-      const key = Object.keys(victim.values).find(k => OpenBEPEval.norm(k) === OpenBEPEval.norm(g.x.col));
-      const seeded = { ...snap, elements: snap.elements.map(e => e === victim ? { ...e, values: { ...e.values, [key]: 'TBD' } } : e) };
+      // every key that reads as this column (an IFC conversion can carry "Type Name" and "TypeName")
+      const keys = Object.keys(victim.values).filter(k => OpenBEPEval.norm(k) === OpenBEPEval.norm(g.x.col));
+      const put = v => ({ ...victim.values, ...Object.fromEntries(keys.map(k => [k, v])) });
+      const seeded = { ...snap, elements: snap.elements.map(e => e === victim ? { ...e, values: put('TBC') } : e) };
       const r2 = PC.evaluate(F, seeded, mid);
-      ok(r2.overall.wrong === r.overall.wrong + 1 && r2.overall.real === r.overall.real - 1, `${p.id}: "TBD" in ${g.x.label} counts as wrong`);
-      const blank = { ...snap, elements: snap.elements.map(e => e === victim ? { ...e, values: { ...e.values, [key]: '' } } : e) };
+      ok(r2.overall.wrong === r.overall.wrong + 1 && r2.overall.real === r.overall.real - 1, `${p.id}: "TBC" in ${g.x.label} counts as wrong`);
+      const blank = { ...snap, elements: snap.elements.map(e => e === victim ? { ...e, values: put('') } : e) };
       ok(PC.evaluate(F, blank, mid).overall.empty === r.overall.empty + 1, `${p.id}: a blank ${g.x.label} counts as empty`);
     }
 
@@ -131,6 +133,12 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   ok(OBCVim.build(dcols, 't.vim').warnings.some(w => /written twice/.test(w)), 'the reader says when it merged rooms written twice');
   const dsnap = PC.snapshot(dcols, PLANS[0].requirements, {});
   ok(dsnap.elements.filter(e => e.category === 'Rooms').length === 1, 'a room written twice is one element in the OpenBEP snapshot');
+
+  // Revit 2027 stores data types as Forge spec ids: text and integer parameters must not read as the wrong type
+  const R = D.reference, tn = Object.keys(R).find(k => R[k].type === 'TEXT' && /^OB_/.test(k)), inn = Object.keys(R).find(k => R[k].type === 'INTEGER' && /^OB_/.test(k)), ln = Object.keys(R).find(k => R[k].type === 'LENGTH' && /^OB_/.test(k));
+  const qcols = { catName: ['Doors'], elCat: [0], dName: [tn, inn, ln], dType: ['autodesk.spec:spec.string-2.0.0', 'autodesk.spec:spec.int64-2.0.0', 'autodesk.spec:spec.string-2.0.0'], dGuid: [R[tn].guid, R[inn].guid, R[ln].guid], dShared: ['True', 'True', 'True'], dInst: [], dStorage: [], pEl: [], pVal: [], pDesc: [] };
+  const qq = OBCQuality.quality(qcols, R), wt = n => (qq.params.find(p => p.name === n) || { problems: [] }).problems.some(x => x.kind === 'wrong-type');
+  ok(!wt(tn) && !wt(inn) && wt(ln), `Revit 2027 spec ids: ${tn} as spec.string and ${inn} as spec.int64 are the right type; ${ln} as spec.string is not`);
 
   // 5. versions
   ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');

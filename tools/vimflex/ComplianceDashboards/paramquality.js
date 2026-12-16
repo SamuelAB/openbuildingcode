@@ -19,14 +19,16 @@
   const FT = 304.8, FT2 = 0.09290304, FT3 = 0.028316846592;
   // OpenBEP data type -> what VIM's parameterType should look like, and Revit's storage type as a fallback
   const TYPE = {
-    TEXT: { re: /^(text|string|multilinetext|url)$/i, storage: [3] },
-    MULTILINETEXT: { re: /text/i, storage: [3] },
-    URL: { re: /url|text/i, storage: [3] },
+    // Revit 2027 stores Forge spec ids (autodesk.spec:spec.string-2.0.0, autodesk.spec:spec.int64-2.0.0,
+    // autodesk.spec:spec.bool-1.0.0, autodesk.spec.aec:length-2.0.1, autodesk.spec.aec:number-2.0.0), older exports plain names
+    TEXT: { re: /text|string|url/i, storage: [3] },
+    MULTILINETEXT: { re: /text|string/i, storage: [3] },
+    URL: { re: /url|text|string/i, storage: [3] },
     LENGTH: { re: /length|distance/i, storage: [2] },
     AREA: { re: /area/i, storage: [2] },
     VOLUME: { re: /volume/i, storage: [2] },
     YESNO: { re: /yes|bool/i, storage: [1] },
-    INTEGER: { re: /integer/i, storage: [1] },
+    INTEGER: { re: /integer|\bint\d*\b|spec\.int\d*/i, storage: [1] },
     NUMBER: { re: /number|double|currency/i, storage: [2] }
   };
   const SHOWN = { 'not-shared': 'Not a shared parameter', 'wrong-guid': 'Shared, but not OpenBEP\'s GUID', renamed: 'OpenBEP\'s GUID under another name', 'near-miss': 'Name close to an OpenBEP name', 'wrong-type': 'Wrong data type', 'instance-type': 'Instance or type differs from OpenBEP', empty: 'Empty', placeholder: 'Placeholder value', 'not-allowed': 'Not one of OpenBEP\'s values', 'bad-pattern': 'Does not match OpenBEP\'s format', 'out-of-range': 'Outside OpenBEP\'s range' };

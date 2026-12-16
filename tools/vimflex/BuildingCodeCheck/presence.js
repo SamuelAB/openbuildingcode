@@ -22,9 +22,13 @@
     const typeEl = new Map(); for (let i = 0; i < fiEl.length; i++) if (fiType[i] >= 0 && ftEl[fiType[i]] >= 0) typeEl.set(fiEl[i], ftEl[fiType[i]]);
     // element indices by category name, lower case; family types are left out (their values count through instances)
     const types = new Set(ftEl.filter(x => x >= 0));
+    // In a category placed as family instances (doors, windows, smoke alarms), only the instances are design elements:
+    // a Revit export also writes an element for the family itself, with no values, which is not counted.
+    const inst = new Set(fiEl.filter(x => x >= 0)), instCats = new Set(); for (const e of inst) instCats.add(elCat[e]);
     const byCat = new Map();
     for (let i = 0; i < elCat.length; i++) {
       if (types.has(i)) continue;
+      if (instCats.has(elCat[i]) && !inst.has(i)) continue;
       const c = String(catName[elCat[i]] || '').toLowerCase(); if (!c) continue;
       if (!byCat.has(c)) byCat.set(c, []); byCat.get(c).push(i);
     }

@@ -47,9 +47,12 @@
     for (const t of F.elementTypes) { for (const n of t.categoryNames || []) planCats.add(n); for (const r of t.revitCategories || []) planCats.add(norm(r.name.replace(/\s+-\s+.*$/, ''))); }
     const fromIfc = catName.some(x => /^Ifc/.test(x || ''));
     const cat = e => { const x = catName[elCat[e]] || ''; return fromIfc && /^Ifc/.test(x) && catParam.has(e) ? catParam.get(e) : x; };
+    // in a category placed as family instances, the family's own element (no values) is not a design element
+    const inst = new Set(fiEl.filter(x => x >= 0)), instCats = new Set(); for (const x of inst) instCats.add(elCat[x]);
     const elements = [], seenUid = new Set();
     for (let e = 0; e < elCat.length; e++) {
       if (typeEls.has(e)) continue;
+      if (instCats.has(elCat[e]) && !inst.has(e)) continue;
       const category = cat(e); if (!category || !planCats.has(norm(category))) continue;
       // Revit 2027's own VIM export writes each room twice with one UniqueId: an element is counted once
       if (elUid[e]) { const k = norm(category) + '|' + elUid[e]; if (seenUid.has(k)) continue; seenUid.add(k); }
