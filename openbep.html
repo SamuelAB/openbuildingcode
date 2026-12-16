@@ -92,6 +92,7 @@
 
   <h2>How we built this</h2>
   <p>The needs are written by hand in <a href="data/openbep/needs.json">data/openbep/needs.json</a>, from what each tool reads today and what the house checker, the smoke and escape simulation and the Prove it work proposed. <code>tools/build_openbep_register.py</code> checks every name against OpenBEP's own list (<a href="https://github.com/SamuelAB/openbep/blob/main/names/openbep-parameters.csv">openbep-parameters.csv</a>, version 0.1) and refuses any name that is neither in OpenBEP nor proposed. The result is <a href="data/openbep-register.json">data/openbep-register.json</a>. Checked <span id="ob-date"></span>.</p>
+  <p>This site never renames OpenBEP parameters on its own. OpenBEP publishes every name, French name and GUID, and every name it retired with the one that replaces it, in one file: <a href="https://openbep.com/names/openbep-parameters.json">openbep.com/names/openbep-parameters.json</a>. This site's automatic tests read it on every change and every morning, and fail when a page or tool here still uses a retired name. A parameter this site needs and OpenBEP doesn't have is asked for with a <a href="https://github.com/SamuelAB/openbep/issues?q=label%3A%22parameter+request%22">parameter request</a> on OpenBEP; OpenBEP names it, locks it, and it shows up in the file.</p>
 </main>
 <footer class="wrap">
   <p>OpenBEP is an open BIM execution plan. Parameter names here that are not yet in OpenBEP are proposals. <a href="about.html">About this site</a>.</p>

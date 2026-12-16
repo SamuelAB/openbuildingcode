@@ -1,0 +1,50 @@
+name: OpenBEP parameter names
+
+# Reads OpenBEP's one parameter file (https://openbep.com/names/openbep-parameters.json) and fails when this site
+# uses a name OpenBEP retired or doesn't have. Runs on every change and every morning, so a rename in OpenBEP
+# shows up here within a day. When the daily run fails, it opens (or updates) an issue saying what to rename.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 10 * * *'   # every day, 05:17 Montreal time (EST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  names:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Every OB_ name here is an OpenBEP name (or asked of OpenBEP)
+        id: check
+        run: |
+          set -o pipefail
+          python3 tools/openbep_sync.py --check | tee sync-report.txt
+      - name: Open an issue when OpenBEP renamed something (daily run only)
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.existsSync('sync-report.txt') ? fs.readFileSync('sync-report.txt', 'utf8') : '(no report)';
+            const title = 'OpenBEP parameter names changed';
+            const body = 'The daily check against https://openbep.com/names/openbep-parameters.json failed.\n\n' +
+              'Fix: `python3 tools/openbep_sync.py --update`, then `python3 tools/openbep_rename.py`, ' +
+              '`python3 tools/build_openbep_register.py` and `node tools/build_vimflex.js`, and `--check` again.\n\n' +
+              '```\n' + report.slice(0, 60000) + '\n```\n' +
+              `[Run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'openbep-sync' });
+            if (open.data.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open.data[0].number, body });
+            } else {
+              await github.rest.issues.create({ ...context.repo, title, body, labels: ['openbep-sync'] });
+            }
