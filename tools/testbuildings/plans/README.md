@@ -18,6 +18,9 @@ How these files were made, from a cloud session with the openbep repository clon
 1. `make_plans.py` writes the two plans from the Montréal library example.
 2. `export_req.js` loads each plan into the Builder with Playwright, then downloads the requirement file and both IDS files.
 3. `make_obc.js` runs `assets/project.js` `build()` to make the Open Building Code project files.
+4. `sync_obc.py` renames the zoning parameters to the register names the models carry (OB_HeightMax, OB_SetbackSide, ...), adds PR 14's minimums and copies the lot polygon from the spec. Run it after `make_obc.js`.
+
+The two files VIM Flex ingests for testing are `OpenBEP-requirements-mtl_<b>.json` (the OpenBEP plan) and `mtl_<b>.obc-project.json` (the Open Building Code plan).
 
 The paths inside these scripts are absolute, so adjust them before running.
 
