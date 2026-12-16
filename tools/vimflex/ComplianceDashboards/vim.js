@@ -199,7 +199,7 @@
       const sets = alarms.map(a => sysOf.get(a.i) || new Set()); const shared = [...sets[0]].filter(s => sets.every(x => x.has(s)));
       if (shared.length) { hf.alarms_interconnected = true; note(hid, 'alarms_interconnected', 'derived', 'All alarms belong to one system in the model'); }
     }
-    add('home', hid, 'The whole house', hf);
+    add('home', hid, 'The whole house', hf, alarms.map(a => a.i));   // its parts: the smoke alarms, so a finding about them can be shown
 
     // storeys
     for (const st of storeys) {
@@ -214,7 +214,8 @@
         const halls = rs.filter(r => r.hall);
         if (beds.length && halls.length) { const inHall = here.filter(a => halls.some(h => h.ri === a.room)); f.alarm_between_bedrooms = inHall.length > 0; note(id, 'alarm_between_bedrooms', 'derived', inHall.length ? 'Alarm in the hallway' : `No alarm in the hallway (${halls.map(h => h.label).join(', ')})`); }
       }
-      add('storey', id, st.name, f);
+      // its parts: the level's rooms and smoke alarms, so a finding about the storey has something to show
+      add('storey', id, st.name, f, [...rs.map(r => r.e), ...here.map(a => a.i)]);
     }
     if (!rooms.length) warnings.push('The model has no rooms, so bedrooms and hallways could not be found. Place Revit rooms (with names such as Bedroom) before exporting.');
 

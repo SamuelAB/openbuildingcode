@@ -48,6 +48,24 @@
       buckets: [...buckets.values()].sort((a, b) => order[a.state] - order[b.state] || b.elements.length - a.elements.length || String(a.value).localeCompare(String(b.value))), rows };
   }
 
-  const api = { overview, detail, isExport, label, field, PLAIN };
+  /* What the OpenBEP plan is: its name, the BEP Builder version, the project's target, the milestones, and per element
+     type what it asks for at the chosen milestone (design data and export settings apart), with how many the model has.
+     plan: a bundled plan (plans.js); result: evaluate() at that milestone (for the counts). */
+  function planSummary(plan, result) {
+    const F = plan.requirements, mid = result.milestone.id, P = F.plan || {}, T = (plan.project || {}).targets || {};
+    const inModel = new Map(result.types.map(t => [t.id, t.n]));
+    const types = F.elementTypes.map(t => {
+      const asked = new Set((t.requiredAt || {})[mid] || []);
+      const reqs = t.requirements.filter(q => asked.has(q.id)).map(q => ({ id: q.id, label: label(q), field: field({ param: q.revitParameter }), export: isExport(q) }));
+      return { id: t.id, name: t.name, inModel: inModel.get(t.id) || 0, design: reqs.filter(q => !q.export), exportSettings: reqs.filter(q => q.export) };
+    }).filter(t => t.design.length || t.exportSettings.length);
+    const all = types.reduce((a, t) => a + t.design.length + t.exportSettings.length, 0);
+    return { name: P.name || plan.title, builderVersion: P.builderVersion || null, generated: P.generated || null, file: plan.requirementFile,
+      band: T.openbep_parameters_filled || null, projectMilestone: T.milestone || null,
+      milestones: F.milestones.map(m => ({ id: m.id, name: m.name, target: m.targetPercent, current: m.id === mid })),
+      milestone: result.milestone, types, requirements: all, scoreRule: F.scoreRule || null };
+  }
+
+  const api = { overview, detail, planSummary, isExport, label, field, PLAIN };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCDataCheck = api;
 })(typeof window !== 'undefined' ? window : globalThis);

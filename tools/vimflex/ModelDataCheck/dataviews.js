@@ -50,6 +50,25 @@
       </tbody></table>${rows.length > 400 ? `<div class="muted">First 400 of ${rows.length}; filter to narrow.</div>` : ''}`;
   }
 
-  const api = { overview, detail, esc };
+  function tabs(ui) {
+    const t = ui.tab || 'results';
+    return `<div class="tabs" role="tablist"><button role="tab" data-tab="results" aria-selected="${t === 'results'}">Results</button><button role="tab" data-tab="plan" aria-selected="${t === 'plan'}">The OpenBEP plan</button></div>`;
+  }
+
+  function plan(s) {
+    const band = s.band ? `${Math.round(s.band[0] * 100)} to ${Math.round(s.band[1] * 100)} %` : null;
+    return `
+      <div class="muted">The plan</div><h2>${esc(s.name)}</h2>
+      <p class="plain">An OpenBEP plan says which information the model must hold, for which elements, by which stage of the project. This dashboard checks the model against it.</p>
+      <div class="kv">${band ? `Project target: <b>${band}</b> of the required values filled at <b>${esc((s.milestones.find(m => m.id === s.projectMilestone) || {}).name || s.projectMilestone)}</b>. ` : ''}Made with the OpenBEP BEP Builder${s.builderVersion ? ' ' + esc(s.builderVersion) : ''}; requirement file ${esc(s.file)}.</div>
+      <h3>Stages</h3>
+      ${s.milestones.map(m => `<div class="line"><span class="dot ${m.current ? 'c-ok' : 'c-na'}"></span><span>${m.current ? '<b>' + esc(m.name) + '</b> (shown)' : esc(m.name)}</span><span class="muted">${m.target} % filled</span></div>`).join('')}
+      <h3>What it asks for at ${esc(s.milestone.name)} <span class="muted">${s.requirements} values on ${s.types.length} element types</span></h3>
+      ${s.types.map(t => `<div class="ptype"><div><b>${esc(t.name)}</b> <span class="muted">${t.inModel ? t.inModel + ' in the model' : 'none in the model'}</span></div>
+        <div class="plain">${t.design.map(q => esc(q.label)).join(' · ') || '<i class="muted">no design data</i>'}</div>
+        ${t.exportSettings.length ? `<div class="muted">Export settings: ${t.exportSettings.map(q => esc(q.label)).join(' · ')}</div>` : ''}</div>`).join('')}`;
+  }
+
+  const api = { overview, detail, plan, tabs, esc };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCDataViews = api;
 })(typeof window !== 'undefined' ? window : globalThis);

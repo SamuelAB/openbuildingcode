@@ -36,17 +36,42 @@
       <div class="muted">${esc(x.topicTitle)}</div><h2>${esc(x.sentence)}</h2>
       <div class="slot-2d" id="slot-2d" data-element="${esc(x.element)}"></div>
       <div class="kv">${esc(x.title)} · ${esc(x.code)} ${esc(x.article)}${x.changedHere ? ' · <b>Quebec changes this article</b>: a person must confirm' : ''}</div>
-      ${x.read.length ? `<table class="et"><thead><tr><th>What was checked</th><th>Found</th><th>Required</th></tr></thead><tbody>${x.read.map(r => `<tr class="${r.ok === false ? 's-wrong' : ''}"><td>${esc(r.label)}${r.from ? `<div class="muted">${esc(r.from)}</div>` : ''}</td><td>${esc(v(r.actual, r.unit))}</td><td>${esc((r.test === 'min' ? 'at least ' : r.test === 'max' ? 'at most ' : '') + v(r.required, r.unit))}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${x.read.length ? `<table class="et"><thead><tr><th>What was checked</th><th>The model says</th><th>The code needs</th></tr></thead><tbody>${x.read.map(r => `<tr class="${r.ok === false ? 's-wrong' : ''}"><td>${esc(r.label)}${r.from ? `<div class="muted">${esc(r.from)}</div>` : ''}</td><td>${esc(v(r.actual, r.unit))}</td><td>${esc((r.test === 'min' ? 'at least ' : r.test === 'max' ? 'at most ' : '') + v(r.required, r.unit))}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${x.fix && x.fix.length ? `<h3>What to do</h3>${x.fix.map(f => `<p class="plain fix">${esc(f)}</p>`).join('')}` : ''}
+      <div class="muted" id="frame-note"></div>
       ${x.plain ? `<h3>The rule</h3><p class="plain">${esc(x.plain)}</p>` : ''}`;
   }
 
   function factDetail(m, i, ui = {}) {
     const x = m.undecided[i]; if (!x) return list(m, ui);
     return `<button class="back" data-back>‹ Can't be decided</button><h2>${esc(x.label)}</h2>${x.help ? `<p class="plain">${esc(x.help)}</p>` : ''}
+      <h3>What to do</h3><p class="plain fix">${esc(x.fix)}</p>${x.note ? `<div class="muted">The model: ${esc(x.note)}</div>` : ''}
       <div class="kv">Blocks ${x.checks} check${x.checks > 1 ? 's' : ''}: ${esc(x.rules.join(', '))}</div>
       <h3>Where</h3>${x.where.map(w => `<div class="line"><span class="dot c-part"></span><span>${esc(w)}</span></div>`).join('')}`;
   }
 
-  const api = { list, detail, factDetail, esc };
+  function tabs(ui) {
+    const t = ui.tab || 'results';
+    return `<div class="tabs" role="tablist"><button role="tab" data-tab="results" aria-selected="${t === 'results'}">Results</button><button role="tab" data-tab="about" aria-selected="${t === 'about'}">What was checked</button></div>`;
+  }
+
+  function about(a) {
+    const g = x => `<div class="line"><span class="dot ${x.fail ? 'c-low' : x.undecided ? 'c-part' : x.pass ? 'c-ok' : 'c-na'}"></span><span>${esc(x.title)} <span class="muted">${x.rules} rule${x.rules > 1 ? 's' : ''}</span></span><span class="muted">${[x.fail && x.fail + ' fail', x.undecided && x.undecided + " can't decide", x.pass && x.pass + ' pass'].filter(Boolean).join(' · ')}</span></div>`;
+    const kinds = Object.entries(a.kinds).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n} ${esc(k)}`).join(', ');
+    return `
+      <div class="muted">The analysis</div><h2>${esc(a.code)}${a.volume ? ', ' + esc(a.volume) : ''}: Part 9, houses and small buildings</h2>
+      <p class="plain">The model's rooms, homes, stairs, doors, windows and walls are read as facts (widths, heights, uses, ratings), and each code rule is tested against them by arithmetic. Each failure names the article it comes from.</p>
+      ${a.gap ? `<div class="verdict incomplete"><b>Not yet the code enforced here</b><span>${esc(a.gap)}${a.amended ? ` ${a.amended} result${a.amended > 1 ? 's' : ''} come from articles Quebec changes and are marked for a person to confirm.` : ''}</span></div>` : ''}
+      <div class="kv">Rules: ${esc(a.edition)} (${esc(a.status)}). ${a.rules} rules; ${a.applicable} checks applied to this model.</div>
+      <div class="muted">Read from the model: ${kinds || 'nothing'}.</div>
+      <h3>Checked on this model <span class="muted">${a.checked.length} topics</span></h3>${a.checked.map(g).join('') || '<div class="muted">None.</div>'}
+      ${a.notInModel.length ? `<h3>Has rules, nothing in this model they apply to</h3><div class="plain">${a.notInModel.map(x => esc(x.title)).join(' · ')}</div>` : ''}
+      ${a.notYet.length ? `<details><summary><h3 style="display:inline">Not checked yet</h3> <span class="muted">${a.notYet.length} topics with no machine-checkable rules yet</span></summary><div class="plain muted">${a.notYet.map(x => esc(x.title)).join(' · ')}</div></details>` : ''}
+      ${a.zoning ? `<h3>Zoning</h3><div class="plain">Montréal by-law ${esc(a.zoning.bylaw)}, zone ${esc(a.zoning.zone)}${a.zoning.uses ? ', uses ' + esc(a.zoning.uses) : ''}: number of homes, storeys, height and lot coverage, from the project file's zone limits.${a.zoning.sheet ? ` <a href="${esc(a.zoning.sheet)}" target="_blank">Zone sheet</a>` : ''}</div>` : ''}
+      <h3>How the verdict is reached</h3><p class="plain">${esc(a.verdict)}</p>
+      ${a.url ? `<div class="muted">Source: <a href="${esc(a.url)}" target="_blank">${esc(a.short)}</a>, summarised in plain words by Open Building Code; check every article against the original.</div>` : ''}`;
+  }
+
+  const api = { list, detail, factDetail, about, tabs, esc };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCReviewViews = api;
 })(typeof window !== 'undefined' ? window : globalThis);

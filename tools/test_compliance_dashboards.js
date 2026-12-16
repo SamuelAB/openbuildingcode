@@ -217,6 +217,9 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
     ok(d.buckets.filter(b => b.state === 'real').reduce((a, b) => a + b.elements.length, 0) === c.real, 'filled buckets add up to the filled count');
     for (const ui of [{}, { sort: 'name' }, { filter: 'zzz-nothing' }]) ok(clean(DV.detail(d, ui)), 'the detail renders ' + JSON.stringify(ui));
     ok(DV.detail(d, { filter: 'zzz-nothing' }).includes('Elements (0)'), 'the element filter filters');
+    const ps = DC.planSummary(p, res), ph = DV.plan(ps);
+    ok(ps.requirements === F.elementTypes.reduce((a, t) => a + ((t.requiredAt || {})[mid] || []).filter(id => t.requirements.some(q => q.id === id)).length, 0) && ps.milestones.some(m => m.current), `the plan tab: ${ps.requirements} values on ${ps.types.length} element types at ${mid}`);
+    ok(clean(ph) && ph.includes(ps.name) && /Stages/.test(ph) && /90 to 95 %/.test(ph), 'the plan tab names the plan, its stages and the project target');
   }
   {
     const m = IS.review(base.report, base.parsed, D.subset.rules, D.subset.groups, global.OBC_FACTS, KEY.zoning(null, base.parsed, base.report), null);
@@ -229,9 +232,21 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
     for (const f of ['fail', 'undecided', 'pass']) ok(clean(RV.list(m, { filter: f })), 'the review list renders: ' + f);
     if (nIss) { const h = RV.detail(m, 0, {}); ok(clean(h) && h.includes('id="slot-2d"') && /data-next/.test(h), 'the issue detail renders with the 2D slot and Next'); }
     if (m.undecided.length) ok(clean(RV.factDetail(m, 0, {})), 'a missing fact\'s detail renders');
+    const wp = PLANS.find(x => x.id === 'mtl_walkup'), an = IS.analysis(base.report, base.parsed, D.subset, wp.project), ah = RV.about(an);
+    ok(an.checked.length && an.checked.reduce((a, g) => a + g.applicable, 0) <= an.applicable && an.checked.every(g => g.rules), `what was checked: ${an.checked.length} topics on this model, ${an.notInModel.length} with nothing to apply to, ${an.notYet.length} not checked yet`);
+    ok(clean(ah) && /NBC|National Building Code/.test(ah) && /Quebec/.test(ah) && /01-277/.test(ah) && /How the verdict/.test(ah), 'the analysis tab names the code, the Quebec gap, the zoning by-law and how the verdict is reached');
     const fake = { results: [{ rule: 'x', element: 'e1', status: 'fail', title: 'T', source: { provision: '9.1.1.1.(1)', code: 'NBC' }, checks: [{ fact: 'width', test: 'min', required: 1100, actual: 1000, unit: 'mm', ok: false }] }], summary: { fail: 1 }, decision: { outcome: 'reject', reason: '1 failed.' } };
     const fm = IS.review(fake, { elements: [{ id: 'e1', kind: 'corridor', label: 'Corridor 3' }], provenance: {} }, [{ id: 'x', group: 'exits' }], D.subset.groups, { width: { label: 'Clear width' } }, [], null);
     ok(fm.topics[0].issues[0].sentence === 'Corridor 3: Clear width is 1000 mm, needs at least 1100 mm', 'a failure reads: ' + fm.topics[0].issues[0].sentence);
+    ok(/at least 1100 mm/.test(fm.topics[0].issues[0].fix[0]), 'a failure says what to do: ' + fm.topics[0].issues[0].fix[0]);
+    const sa = { results: [{ rule: 'smoke-alarms-hallway', element: 'L1', status: 'fail', title: 'A smoke alarm between the bedrooms and the rest of the storey', source: { provision: '9.10.19.3.(2)' }, checks: [{ fact: 'alarm_between_bedrooms', test: 'is', required: true, actual: false, ok: false }] },
+      { rule: 'smoke-alarms-linked', element: 'H', status: 'missing-info', missing: ['alarms_interconnected'] }], summary: { fail: 1, 'missing-info': 1 }, decision: { outcome: 'reject', reason: '' } };
+    const sm = IS.review(sa, { elements: [{ id: 'L1', kind: 'storey', label: 'Level 1' }, { id: 'H', kind: 'home', label: 'The whole house' }], provenance: { L1: { alarm_between_bedrooms: { from: 'derived', note: 'No alarm in the hallway (Hall 1)' } } } }, D.subset.rules, D.subset.groups, global.OBC_FACTS, [], null);
+    const si = sm.topics[0].issues[0];
+    ok(/hallway that serves the bedrooms on Level 1/.test(si.fix[0]) && si.read[0].from.includes('Hall 1'), 'the hallway smoke alarm says where, what the model has and what to place');
+    ok(/OB_Interconnected/.test(sm.undecided[0].fix), 'an undecided fact says which parameter to fill');
+    ok(clean(RV.detail(sm, 0, {})) && RV.detail(sm, 0, {}).includes('What to do') && RV.factDetail(sm, 0, {}).includes('What to do'), 'the issue and fact details show What to do');
+    global.SMOKE_PREVIEW = sm;
   }
 
   console.log(`test_compliance_dashboards: ${n} checks pass`);

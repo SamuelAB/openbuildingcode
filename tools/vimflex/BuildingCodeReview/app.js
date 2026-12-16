@@ -1,7 +1,7 @@
 // Building code review, as a VIM Flex workflow. One question: does this design meet the building code, and if not,
 // where? A verdict, then the failures as plain sentences grouped by topic; click one to frame it, see what was required
 // against what the model says, and step through the others (or play them all in a loop). "Can't be decided" lists the
-// facts the model does not give, by how many checks each one blocks. Only the issue you are looking at is coloured.
+// facts the model does not give, by how many checks each one blocks. "What was checked" says which code, which topics, what is not checked yet. Only the issue you are looking at is coloured.
 // Same engine and rules as openbuildingcode.ca. Code lives in tools/vimflex/shared/ (issues.js, reviewviews.js).
 //
 // 2D hook: the issue detail has an empty <div id="slot-2d" data-element="...">. If a script defines window.OBC2D with
@@ -23,7 +23,7 @@ const panel = DS.createPanel(document.querySelector("#panel"), { title: "Buildin
 const root = document.createElement("div"); root.className = "obc"; panel.body.appendChild(root);
 
 let base = null, model = null, plan = null;
-let st = { filter: "fail", issue: null, fact: null, playing: false };
+let st = { tab: "results", filter: "fail", issue: null, fact: null, playing: false };
 let timer = null;
 const allIssues = () => model ? model.topics.flatMap(t => t.issues) : [];
 
@@ -39,8 +39,10 @@ function render() {
   if (!model) return;
   if (st.issue !== null) root.innerHTML = OBCReviewViews.detail(model, st.issue, st);
   else if (st.fact !== null) root.innerHTML = OBCReviewViews.factDetail(model, st.fact, st);
-  else root.innerHTML = OBCReviewViews.list(model, st) + `<div class="muted">${esc(base.name)}${plan ? " · project " + esc(plan.id) : ""} · ${esc((base.report.rulesets || []).map(r => r.code).filter(Boolean).join(", ") || "NBC 2020 Part 9")} · read in ${base.ms} ms</div>`;
+  else if (st.tab === "about") root.innerHTML = OBCReviewViews.tabs(st) + OBCReviewViews.about(OBCIssues.analysis(base.report, base.parsed, D.subset, plan && plan.project));
+  else root.innerHTML = OBCReviewViews.tabs(st) + OBCReviewViews.list(model, st) + `<div class="muted">${esc(base.name)}${plan ? " · project " + esc(plan.id) : ""} · ${esc((base.report.rulesets || []).map(r => r.code).filter(Boolean).join(", ") || "NBC 2020 Part 9")} · read in ${base.ms} ms</div>`;
   const on = (sel, f) => root.querySelectorAll(sel).forEach(el => el.addEventListener("click", () => f(el)));
+  on("[data-tab]", el => { st.tab = el.dataset.tab; render(); });
   on("[data-filter]", el => { st.filter = el.dataset.filter; render(); });
   on("[data-issue]", el => open(+el.dataset.issue));
   on("[data-fact]", el => { stop(); st.fact = +el.dataset.fact; render(); focus(); });
@@ -65,7 +67,11 @@ async function focus() {
   let elements = [], color = null, issue = null;
   if (st.issue !== null) { issue = allIssues()[st.issue]; elements = partsOf([issue.element]); color = COLOR.fail; }
   else if (st.fact !== null) { elements = partsOf(model.undecided[st.fact].elements); color = COLOR.undecided; }
-  if (!elements.length) { if (window.OBC2D?.clear && slot) window.OBC2D.clear(slot); return; }
+  if (!elements.length) {
+    if (window.OBC2D?.clear && slot) window.OBC2D.clear(slot);
+    const n = root.querySelector("#frame-note"); if (n && issue) n.textContent = `Nothing in the model to point at for ${issue.where}: the check is about it as a whole.`;
+    return;
+  }
   await VimFlex.scene.colors.set([{ color, elements }], { ...opts, priority: 10 });
   await VimFlex.scene.selection.setElements({ viewportId: base.viewportId, elements, gesture: "replace" });
   await VimFlex.scene.camera.frameElements(elements, { viewportId: base.viewportId });
@@ -83,7 +89,7 @@ const shell = Widgets.createWorkflowShell({
     stop(); shell.setStatus("checking…"); root.innerHTML = '<div class="muted">Reading the model and checking it…</div>';
     try {
       base = await OBCLoad.analyse(vp);
-      compute(); st = { filter: base.report.summary.fail ? "fail" : "undecided", issue: null, fact: null, playing: false };
+      compute(); st = { tab: "results", filter: base.report.summary.fail ? "fail" : "undecided", issue: null, fact: null, playing: false };
       subtitle(); render(); await focus();
       shell.setStatus(`checked in ${base.ms} ms`);
     } catch (e) { base = null; model = null; root.innerHTML = `<div class="muted">The check could not run: ${esc(e.message || e)}</div>`; shell.setStatus("check failed"); }
@@ -97,7 +103,8 @@ if (VimFlex.mcp?.registerTool) {
     const m = need();
     return { model: base.name, decision: m.decision, summary: m.summary, scope: m.scope,
       issues: m.topics.map(t => ({ topic: t.title, issues: t.issues.map(i => ({ sentence: i.sentence, rule: i.rule, article: i.article, element: i.element, changedHere: i.changedHere })) })),
-      undecided: m.undecided.map(u => ({ fact: u.fact, label: u.label, checks: u.checks, where: u.where })), zoning: m.zoning };
+      undecided: m.undecided.map(u => ({ fact: u.fact, label: u.label, checks: u.checks, where: u.where })), zoning: m.zoning,
+      analysis: (({ checked, notInModel, notYet, ...a }) => ({ ...a, checked: checked.map(g => ({ title: g.title, rules: g.rules, fail: g.fail, undecided: g.undecided, pass: g.pass })), notInModel: notInModel.map(g => g.title), notYet: notYet.map(g => g.title) }))(OBCIssues.analysis(base.report, base.parsed, D.subset, plan && plan.project)) };
   });
   void VimFlex.mcp.registerTool({ name: "obc_code_issue" }, (args = {}) => {
     const all = allIssues(need()); const i = Number.isInteger(args.index) ? args.index : all.findIndex(x => x.element === args.element || x.id === args.id);

@@ -1,6 +1,6 @@
 // Model data check (OpenBEP), as a VIM Flex workflow. One question: is the data the project's OpenBEP plan asks for
 // in the model? One grid, element types by required values; click a square to see the values the model holds for it,
-// how many elements hold each, and the elements themselves. Only the parameter you are looking at is coloured.
+// how many elements hold each, and the elements themselves. The plan tab says what the OpenBEP plan is and asks for. Only the parameter you are looking at is coloured.
 // Scored with OpenBEP's own evaluator (openbep-eval.js), so the numbers are the BEP Builder's.
 // Code lives in tools/vimflex/shared/ (datacheck.js, dataviews.js, openbepcheck.js); tools/build_vimflex.js copies it here.
 import * as DS from "vimflex://shell/components/ds/ds.js";
@@ -19,7 +19,7 @@ const panel = DS.createPanel(document.querySelector("#panel"), { title: "Model d
 const root = document.createElement("div"); root.className = "obc"; panel.body.appendChild(root);
 
 let base = null;                  // { viewportId, cols, name, ... }
-let st = { plan: null, milestone: null, cell: null, bucket: null, filter: "", sort: "state" };
+let st = { tab: "results", plan: null, milestone: null, cell: null, bucket: null, filter: "", sort: "state" };
 let cur = null;                   // { plan, snap, result, overview }
 
 function compute() {
@@ -50,7 +50,9 @@ function render() {
   if (!base) return;
   if (!cur) { root.innerHTML = controls() + '<div class="muted">No OpenBEP plan is bundled. Run node tools/build_vimflex.js with plans in tools/testbuildings/plans/.</div>'; wire(); return; }
   const d = detailData();
-  root.innerHTML = (d ? "" : controls()) + (d ? OBCDataViews.detail(d, st) : OBCDataViews.overview(cur.overview, st)) + `<div class="muted">${esc(base.name)} · read in ${base.ms} ms</div>`;
+  const body = d ? OBCDataViews.detail(d, st)
+    : st.tab === "plan" ? OBCDataViews.plan(OBCDataCheck.planSummary(cur.plan, cur.result)) : OBCDataViews.overview(cur.overview, st);
+  root.innerHTML = (d ? "" : OBCDataViews.tabs(st) + controls()) + body + `<div class="muted">${esc(base.name)} · read in ${base.ms} ms</div>`;
   wire(d);
 }
 
@@ -58,6 +60,7 @@ function wire(d) {
   const on = (sel, ev, f) => root.querySelectorAll(sel).forEach(el => el.addEventListener(ev, e => f(el, e)));
   on("#plan", "change", el => { st.plan = el.value; st.milestone = null; st.cell = null; refresh(); });
   on("#ms", "change", el => { st.milestone = el.value; st.cell = null; refresh(); });
+  on("[data-tab]", "click", el => { st.tab = el.dataset.tab; render(); });
   on("[data-cell]", "click", el => { st.cell = el.dataset.cell; st.bucket = null; st.filter = ""; render(); paint(); });
   on("[data-back]", "click", () => { st.cell = null; st.bucket = null; render(); paint(); });
   on("[data-sort]", "click", el => { st.sort = el.dataset.sort; render(); });
@@ -111,7 +114,7 @@ if (VimFlex.mcp?.registerTool) {
   void VimFlex.mcp.registerTool({ name: "obc_data_check" }, (args = {}) => {
     if (args.plan || args.milestone) { if (args.plan) st.plan = args.plan; if (args.milestone) st.milestone = args.milestone; st.cell = null; if (base) { compute(); subtitle(); render(); void paint(); } }
     const o = need().overview;
-    return { model: base.name, plan: cur.plan.id, milestone: o.milestone, design: o.design, exportSettings: o.exportSettings, missingFromModel: o.missingFromModel,
+    return { model: base.name, plan: cur.plan.id, about: (({ types, ...x }) => ({ ...x, types: types.map(t => ({ name: t.name, inModel: t.inModel, design: t.design.map(q => q.label), exportSettings: t.exportSettings.map(q => q.label) })) }))(OBCDataCheck.planSummary(cur.plan, cur.result)), milestone: o.milestone, design: o.design, exportSettings: o.exportSettings, missingFromModel: o.missingFromModel,
       types: o.types.map(t => ({ id: t.id, name: t.name, elements: t.n, design: t.design, exportSettings: t.exportSettings, gaps: t.cells.filter(c => c.share !== null && c.share < 1).map(c => ({ key: c.key, label: c.label, field: c.field, share: c.share, empty: c.empty, wrong: c.wrong })) })) };
   });
   void VimFlex.mcp.registerTool({ name: "obc_data_values" }, (args = {}) => {
