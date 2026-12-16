@@ -9,8 +9,8 @@
     { "name": "OB_MajorOccupancy", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Room_Use", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Room_Sleeping", "on": "Rooms", "type": "YesNo", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_Window_ClearOpeningArea", "on": "Windows", "type": "Area", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_Window_ClearOpeningMinDimension", "on": "Windows", "type": "Length", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Window_OpeningClearArea", "on": "Windows", "type": "Area", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Window_OpeningClearDimensionMin", "on": "Windows", "type": "Length", "binding": "instance", "guid": "openbep" },
     { "name": "OB_SmokeAlarm_Interconnected", "on": "FireAlarmDevices", "type": "YesNo", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Building_DwellingUnits", "on": "ProjectInformation", "type": "Integer", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Building_StoreysAboveGrade", "on": "ProjectInformation", "type": "Integer", "binding": "instance", "guid": "openbep" },
@@ -31,8 +31,8 @@
     { "name": "Kitchen", "x_mm": 10000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Sleeping": 0 } }
   ],
   "windows": [
-    { "in_room": "Bedroom 1", "wall": "south", "x_mm": 2000, "sill_mm": 900, "type": "0915 x 1220", "values": { "OB_Window_ClearOpeningArea": 0.45, "OB_Window_ClearOpeningMinDimension": 450 } },
-    { "in_room": "Bedroom 2", "wall": "south", "x_mm": 10000, "sill_mm": 900, "type": "0406 x 1830", "values": { "OB_Window_ClearOpeningArea": 0.40, "OB_Window_ClearOpeningMinDimension": 300 } },
+    { "in_room": "Bedroom 1", "wall": "south", "x_mm": 2000, "sill_mm": 900, "type": "0915 x 1220", "values": { "OB_Window_OpeningClearArea": 0.45, "OB_Window_OpeningClearDimensionMin": 450 } },
+    { "in_room": "Bedroom 2", "wall": "south", "x_mm": 10000, "sill_mm": 900, "type": "0406 x 1830", "values": { "OB_Window_OpeningClearArea": 0.40, "OB_Window_OpeningClearDimensionMin": 300 } },
     { "in_room": "Living", "wall": "north", "x_mm": 2000, "sill_mm": 600, "type": "0915 x 1830", "values": {} }
   ],
   "doors": [
@@ -56,7 +56,7 @@
     ],
     "code": [
       { "check": "bedroom window opening", "result": "pass", "where": "Bedroom 1", "why": "0.45 m2 and 450 mm", "rule": "bedroom-escape-size", "routes": ["ifc"] },
-      { "check": "bedroom window opening", "result": "fail", "where": "Bedroom 2", "why": "OB_Window_ClearOpeningMinDimension 300 mm is under 380 mm", "rule": "bedroom-escape-size", "routes": ["ifc"] },
+      { "check": "bedroom window opening", "result": "fail", "where": "Bedroom 2", "why": "OB_Window_OpeningClearDimensionMin 300 mm is under 380 mm", "rule": "bedroom-escape-size", "routes": ["ifc"] },
       { "check": "smoke alarms", "result": "fail", "why": "Bedroom 2 has no smoke alarm, and SA-2 is not interconnected", "rule": "smoke-alarms-bedrooms", "routes": ["ifc"] }
     ],
     "cannot_see": [

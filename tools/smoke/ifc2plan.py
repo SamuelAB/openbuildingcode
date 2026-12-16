@@ -5,7 +5,7 @@ storeys, rooms, doors, open connections between rooms, windows, stairs and smoke
 Rooms come from IfcSpace, as rectangles (the bounding box of the space), because the smoke model
 (CFAST) treats every room as a box. Parameters come from the OpenBEP property set where it has
 them (OB_Room_Use, OB_Room_Sleeping, OB_OccupantLoad, OB_NormallyOpen, OB_SelfClosing,
-OB_Door_ClearWidth, From Room: Name, To Room: Name). Anything missing is filled with a default
+OB_Door_WidthClear, From Room: Name, To Room: Name). Anything missing is filled with a default
 and listed under "assumed", so the page can show what was not in the model.
 
 Run: python tools/smoke/ifc2plan.py model.ifc plan.json      (needs ifcopenshell 0.8+)
@@ -136,10 +136,10 @@ def main(src, dst):
             c = room_at(cx, cy + off, k) if along_x else room_at(cx + off, cy, k)
             assumed.append('Door %s: the rooms it joins were worked out from geometry. Missing From Room and To Room.' % (d.Tag or d.Name))
         width = (d.OverallWidth or 0) * unit or (b[3] - b[0] if along_x else b[4] - b[1])
-        clear = ob.get('OB_Door_ClearWidth')
+        clear = ob.get('OB_Door_WidthClear')
         if clear is None:
             clear = width * 1000 - 50
-            assumed.append('Door %s: clear width taken as the leaf width less 50 mm. Missing OB_Door_ClearWidth.' % (d.Tag or d.Name))
+            assumed.append('Door %s: clear width taken as the leaf width less 50 mm. Missing OB_Door_WidthClear.' % (d.Tag or d.Name))
         nopen = ob.get('OB_NormallyOpen')
         exterior = bool(common.get('IsExternal')) or not (a and c)
         if nopen is None:

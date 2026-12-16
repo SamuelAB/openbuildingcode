@@ -3,8 +3,8 @@
  "openbep": {
   "source": "https://github.com/SamuelAB/openbep/blob/main/names/openbep-parameters.csv",
   "version": "v0.1",
-  "parameters": 509,
-  "shared": 421,
+  "parameters": 516,
+  "shared": 428,
   "checked": "2026-12-16"
  },
  "counts": {
@@ -275,7 +275,7 @@
        "reads": true
       },
       {
-       "name": "OB_Room_ClearWidth",
+       "name": "OB_Room_WidthClear",
        "use": "corridor and hallway clear width",
        "reads": true
       }
@@ -325,7 +325,7 @@
        "reads": true
       },
       {
-       "name": "OB_Guard_InfillMaxOpening",
+       "name": "OB_Guard_InfillOpeningMax",
        "use": "openings a child can fall through",
        "reads": false
       },
@@ -355,7 +355,7 @@
        "reads": true
       },
       {
-       "name": "OB_Door_ClearWidth",
+       "name": "OB_Door_WidthClear",
        "use": "clear opening",
        "reads": false
       },
@@ -380,12 +380,12 @@
        "reads": false
       },
       {
-       "name": "OB_Window_ClearOpeningArea",
+       "name": "OB_Window_OpeningClearArea",
        "use": "escape window size",
        "reads": false
       },
       {
-       "name": "OB_Window_ClearOpeningMinDimension",
+       "name": "OB_Window_OpeningClearDimensionMin",
        "use": "escape window smallest side",
        "reads": false
       },
@@ -508,7 +508,7 @@
      "element": "door",
      "params": [
       {
-       "name": "OB_Door_ClearWidth",
+       "name": "OB_Door_WidthClear",
        "use": "flow through the door",
        "reads": false
       },
@@ -558,7 +558,7 @@
        "reads": false
       },
       {
-       "name": "OB_Window_ClearOpeningArea",
+       "name": "OB_Window_OpeningClearArea",
        "use": "big enough to climb through",
        "reads": false
       }
@@ -641,7 +641,7 @@
      "element": "door",
      "params": [
       {
-       "name": "OB_Door_ClearWidth",
+       "name": "OB_Door_WidthClear",
        "use": "opening the smoke passes",
        "reads": false
       },
@@ -789,7 +789,7 @@
        "reads": true
       },
       {
-       "name": "OB_Door_ClearWidth",
+       "name": "OB_Door_WidthClear",
        "use": "clear width for a wheelchair",
        "reads": false
       },
@@ -839,7 +839,7 @@
        "reads": true
       },
       {
-       "name": "OB_Guard_InfillMaxOpening",
+       "name": "OB_Guard_InfillOpeningMax",
        "use": "falls through",
        "reads": false
       },
@@ -1006,7 +1006,7 @@
    "OB_Room_Use",
    "OB_OccupantLoad",
    "OB_Room_Sleeping",
-   "OB_Door_ClearWidth",
+   "OB_Door_WidthClear",
    "OB_FireExit",
    "Actual Riser Height",
    "Actual Tread Depth",
@@ -1031,21 +1031,21 @@
    "OB_Sprinkler_ResponseTimeIndex"
   ],
   "access": [
-   "OB_Door_ClearWidth",
+   "OB_Door_WidthClear",
    "OB_Door_ThresholdHeight",
    "OB_BarrierFree",
    "OB_BarrierFreeFeatures",
    "Ramp Max Slope (1/x)",
    "Elevation from Level",
-   "OB_CarClearWidth",
-   "OB_CarClearDepth"
+   "OB_Elevator_CarWidthClear",
+   "OB_Elevator_CarDepthClear"
   ],
   "falls": [
    "Actual Riser Height",
    "Actual Tread Depth",
    "Railing Height",
    "OB_InfillType",
-   "OB_Guard_InfillMaxOpening",
+   "OB_Guard_InfillOpeningMax",
    "OB_Guard_Climbable",
    "OB_NonSlipSurface",
    "OB_Floor_SlipResistance",
@@ -1074,7 +1074,7 @@
    "OB_FireRatingFromBelow_min",
    "OB_CombustibleConstruction",
    "OB_FireProtection",
-   "OB_DesignLiveLoad"
+   "OB_Floor_LoadLiveDesign"
   ],
   "ignition": [
    "OB_Appliance_ClearanceToCombustibles",
@@ -1131,8 +1131,8 @@
   "structure": [
    "Structure (compound structure)",
    "Structural Material (material properties)",
-   "OB_DesignLiveLoad",
-   "OB_DesignLineLoad",
+   "OB_Floor_LoadLiveDesign",
+   "OB_Guard_LoadLineDesign",
    "OB_Span"
   ],
   "energy": [
@@ -2151,9 +2151,10 @@
    "label_fr": "Usage principal (groupe du CNB)",
    "fr": "OB_UsagePrincipal",
    "elements": [
-    "Rooms and spaces"
+    "Rooms and spaces",
+    "Project information"
    ],
-   "lod": "300",
+   "lod": "200",
    "example": "A-2",
    "description": "Occupancy classification used for code checks.",
    "ifc": "Pset_SpaceOccupancyRequirements.OccupancyType",
@@ -2634,54 +2635,6 @@
    "type_words": "whole number"
   },
   {
-   "name": "OB_CarClearDepth",
-   "shared": true,
-   "guid": "2deaffd5-4106-56e3-9d7c-39f858cf0e84",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Car clear depth",
-   "label_fr": "Profondeur libre de la cabine",
-   "fr": "OB_ProfondeurLibreCabine",
-   "elements": [
-    "Elevators, escalators and moving walks"
-   ],
-   "lod": "300",
-   "example": "2400",
-   "description": "Clear depth inside the car.",
-   "ifc": "Pset_TransportElementElevator.ClearDepth",
-   "status": "exists",
-   "used_by": [
-    "goal:access"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_CarClearWidth",
-   "shared": true,
-   "guid": "acc61791-ae38-558b-a572-6b789cdd6fae",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Car clear width",
-   "label_fr": "Largeur libre de la cabine",
-   "fr": "OB_LargeurLibreCabine",
-   "elements": [
-    "Elevators, escalators and moving walks"
-   ],
-   "lod": "300",
-   "example": "1600",
-   "description": "Clear width inside the car.",
-   "ifc": "Pset_TransportElementElevator.ClearWidth",
-   "status": "exists",
-   "used_by": [
-    "goal:access"
-   ],
-   "type_words": "length"
-  },
-  {
    "name": "OB_Code_Applicable",
    "shared": true,
    "guid": "b0170734-14f3-53e3-bb95-621e567fb086",
@@ -2732,55 +2685,6 @@
    "type_words": "area"
   },
   {
-   "name": "OB_DesignLineLoad",
-   "shared": true,
-   "guid": "4383848e-72c8-5d6f-927b-b89302efa7ba",
-   "type": "NUMBER",
-   "unit": "kN/m",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Design load",
-   "label_fr": "Charge de calcul",
-   "fr": "OB_ChargeCalcul",
-   "elements": [
-    "Railings, guards and handrails"
-   ],
-   "lod": "300",
-   "example": "0.75",
-   "description": "Horizontal design load on the guard. Owner property set.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:structure"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_DesignLiveLoad",
-   "shared": true,
-   "guid": "426745f1-bff5-5ab5-b815-200055347310",
-   "type": "NUMBER",
-   "unit": "kPa",
-   "instance": "instance",
-   "group": "03 Structure",
-   "label": "Design live load",
-   "label_fr": "Surcharge d'utilisation",
-   "fr": "OB_SurchargeUtilisation",
-   "elements": [
-    "Floors and structural slabs"
-   ],
-   "lod": "300",
-   "example": "4.8",
-   "description": "Specified live load used in design (NBC Part 4). Owner property set.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:fire-resistance",
-    "goal:structure"
-   ],
-   "type_words": "number"
-  },
-  {
    "name": "OB_DetectionSetPoint",
    "shared": true,
    "guid": "af0d7b05-3b1e-5736-895b-72c4868da022",
@@ -2806,9 +2710,9 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Door_ClearWidth",
+   "name": "OB_Door_WidthClear",
    "shared": true,
-   "guid": "58170171-d2c7-5404-8968-b39848e2629a",
+   "guid": "53d0e935-29c2-5c81-9b68-d3ce787865f5",
    "type": "LENGTH",
    "unit": "mm",
    "instance": "instance",
@@ -2831,6 +2735,54 @@
     "tool:escape",
     "tool:smoke",
     "tool:walk"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Elevator_CarDepthClear",
+   "shared": true,
+   "guid": "f5bbfd41-7588-589d-b2cd-38bf1d97da43",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Car clear depth",
+   "label_fr": "Profondeur libre de la cabine",
+   "fr": "OB_ProfondeurLibreCabine",
+   "elements": [
+    "Elevators, escalators and moving walks"
+   ],
+   "lod": "300",
+   "example": "2400",
+   "description": "Clear depth inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearDepth",
+   "status": "exists",
+   "used_by": [
+    "goal:access"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Elevator_CarWidthClear",
+   "shared": true,
+   "guid": "ea8cbb13-211f-5a02-95c6-c32915739595",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Car clear width",
+   "label_fr": "Largeur libre de la cabine",
+   "fr": "OB_LargeurLibreCabine",
+   "elements": [
+    "Elevators, escalators and moving walks"
+   ],
+   "lod": "300",
+   "example": "1600",
+   "description": "Clear width inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearWidth",
+   "status": "exists",
+   "used_by": [
+    "goal:access"
    ],
    "type_words": "length"
   },
@@ -3057,6 +3009,31 @@
    "type_words": "whole number"
   },
   {
+   "name": "OB_Floor_LoadLiveDesign",
+   "shared": true,
+   "guid": "4184e3e5-7ae3-5822-960b-2217fc11208f",
+   "type": "NUMBER",
+   "unit": "kPa",
+   "instance": "instance",
+   "group": "03 Structure",
+   "label": "Design live load",
+   "label_fr": "Surcharge d'utilisation",
+   "fr": "OB_SurchargeUtilisation",
+   "elements": [
+    "Floors and structural slabs"
+   ],
+   "lod": "300",
+   "example": "4.8",
+   "description": "Specified live load used in design (NBC Part 4). Owner property set.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:fire-resistance",
+    "goal:structure"
+   ],
+   "type_words": "number"
+  },
+  {
    "name": "OB_GlazingMakeUp",
    "shared": true,
    "guid": "27e8f099-c062-55ec-b2d5-f6d8986fb157",
@@ -3082,16 +3059,16 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Guard_InfillMaxOpening",
+   "name": "OB_Guard_InfillOpeningMax",
    "shared": true,
-   "guid": "d979c8be-18cc-5fc9-946b-55ddb2f74839",
+   "guid": "6a1b3bd9-7964-5c0c-9679-07b4a0d3041d",
    "type": "LENGTH",
    "unit": "mm",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Largest opening through the infill",
    "label_fr": "Plus grande ouverture du remplissage",
-   "fr": "OB_GardeCorps_OuvertureMaxRemplissage",
+   "fr": "OB_GardeCorps_RemplissageOuvertureMax",
    "elements": [
     "Railings, guards and handrails"
    ],
@@ -3106,6 +3083,30 @@
     "tool:walk"
    ],
    "type_words": "length"
+  },
+  {
+   "name": "OB_Guard_LoadLineDesign",
+   "shared": true,
+   "guid": "39668d6f-941c-578e-889e-0d56029188ad",
+   "type": "NUMBER",
+   "unit": "kN/m",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Design load",
+   "label_fr": "Charge de calcul",
+   "fr": "OB_ChargeCalcul",
+   "elements": [
+    "Railings, guards and handrails"
+   ],
+   "lod": "300",
+   "example": "0.75",
+   "description": "Horizontal design load on the guard. Owner property set.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:structure"
+   ],
+   "type_words": "number"
   },
   {
    "name": "OB_HandrailDiameter",
@@ -3193,7 +3194,7 @@
    "group": "03 Structure",
    "label": "Impact insulation class (IIC)",
    "label_fr": "Indice d’isolation aux bruits d’impact (IIC)",
-   "fr": "OB_IIC",
+   "fr": "OB_IIB",
    "elements": [
     "Floors and structural slabs"
    ],
@@ -3333,30 +3334,6 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Room_ClearWidth",
-   "shared": true,
-   "guid": "1afbc92e-9e7b-5b1d-bb9b-51de9536a8c4",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "instance",
-   "group": "02 Architecture",
-   "label": "Clear width (corridor)",
-   "label_fr": "Largeur libre (code)",
-   "fr": "OB_Local_LargeurLibre",
-   "elements": [
-    "Rooms and spaces"
-   ],
-   "lod": "300",
-   "example": "860",
-   "description": "Narrowest clear width of a corridor, hallway or exit stair between finished surfaces, as the building code measures it.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "length"
-  },
-  {
    "name": "OB_Room_Sleeping",
    "shared": true,
    "guid": "783b8e76-15c0-5509-a3a1-33211796bdce",
@@ -3436,6 +3413,30 @@
     "tool:smoke"
    ],
    "type_words": "text"
+  },
+  {
+   "name": "OB_Room_WidthClear",
+   "shared": true,
+   "guid": "867533a3-4534-5905-961b-9f1046eac876",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Clear width (corridor)",
+   "label_fr": "Largeur libre (code)",
+   "fr": "OB_Local_LargeurLibre",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "lod": "300",
+   "example": "860",
+   "description": "Narrowest clear width of a corridor, hallway or exit stair between finished surfaces, as the building code measures it.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "length"
   },
   {
    "name": "OB_SelfClosing",
@@ -3526,7 +3527,7 @@
    "label_fr": "Identifiant du site",
    "fr": "OB_IdentifiantSite",
    "elements": [
-    "Project Information"
+    "Project information"
    ],
    "lod": "",
    "example": "Lot 1 234 567",
@@ -3771,55 +3772,6 @@
    "type_words": "number"
   },
   {
-   "name": "OB_Window_ClearOpeningArea",
-   "shared": true,
-   "guid": "5e858e90-bf64-5931-b5fe-ca18a3c41647",
-   "type": "AREA",
-   "unit": "m²",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Clear opening area",
-   "label_fr": "Surface d’ouverture libre",
-   "fr": "OB_Fenetre_SurfaceOuvertureLibre",
-   "elements": [
-    "Windows and skylights"
-   ],
-   "lod": "200",
-   "example": "0.38",
-   "description": "Unobstructed area of the opening when the sash is fully open, not the nominal window size. An escape window from a bedroom needs at least 0.35 m² (NBC 9.9.10.1).",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "tool:checker",
-    "tool:escape"
-   ],
-   "type_words": "area"
-  },
-  {
-   "name": "OB_Window_ClearOpeningMinDimension",
-   "shared": true,
-   "guid": "d5ab6cc1-27b2-591c-8761-5bf442059568",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Clear opening, smallest side",
-   "label_fr": "Ouverture libre, plus petit côté",
-   "fr": "OB_Fenetre_OuvertureLibreCoteMin",
-   "elements": [
-    "Windows and skylights"
-   ],
-   "lod": "200",
-   "example": "420",
-   "description": "Smallest side of the unobstructed opening when the sash is fully open. An escape window needs no side smaller than 380 mm (NBC 9.9.10.1).",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "length"
-  },
-  {
    "name": "OB_Window_Egress",
    "shared": true,
    "guid": "1297f645-f4e7-5384-8619-065ab257fc3d",
@@ -3844,6 +3796,55 @@
     "tool:escape"
    ],
    "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Window_OpeningClearArea",
+   "shared": true,
+   "guid": "0a5b18d5-1dd3-5fee-b222-1284f59d0a3a",
+   "type": "AREA",
+   "unit": "m²",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Clear opening area",
+   "label_fr": "Surface d’ouverture libre",
+   "fr": "OB_Fenetre_OuvertureLibreSurface",
+   "elements": [
+    "Windows and skylights"
+   ],
+   "lod": "200",
+   "example": "0.38",
+   "description": "Unobstructed area of the opening when the sash is fully open, not the nominal window size. An escape window from a bedroom needs at least 0.35 m² (NBC 9.9.10.1).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker",
+    "tool:escape"
+   ],
+   "type_words": "area"
+  },
+  {
+   "name": "OB_Window_OpeningClearDimensionMin",
+   "shared": true,
+   "guid": "b12b81b3-7c8c-53d8-9561-62b1df6a3772",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Clear opening, smallest side",
+   "label_fr": "Ouverture libre, plus petit côté",
+   "fr": "OB_Fenetre_OuvertureLibreCoteMin",
+   "elements": [
+    "Windows and skylights"
+   ],
+   "lod": "200",
+   "example": "420",
+   "description": "Smallest side of the unobstructed opening when the sash is fully open. An escape window needs no side smaller than 380 mm (NBC 9.9.10.1).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "length"
   },
   {
    "name": "OB_Zoning_Bylaw",
@@ -4777,15 +4778,15 @@
  ],
  "renames": [
   {
-   "from": "OB_AirLeakageRate",
+   "from": "OB_AirLeakageRate_Lsm2",
    "to": "OB_AirLeakageRate"
   },
   {
-   "from": "OB_DesignLineLoad",
-   "to": "OB_DesignLineLoad"
+   "from": "OB_DesignLoad_kNm",
+   "to": "OB_Guard_LoadLineDesign"
   },
   {
-   "from": "OB_ListingCertification",
+   "from": "OB_DetectorListing",
    "to": "OB_ListingCertification"
   },
   {
@@ -4801,7 +4802,7 @@
    "to": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
-   "from": "OB_SiteArea",
+   "from": "OB_LotArea_m2",
    "to": "OB_SiteArea"
   },
   {
@@ -4863,7 +4864,7 @@
   },
   {
    "what": "OB_IIC has no French name of its own: the Quebec name is also OB_IIC and the French GUID is the same as the English one.",
-   "fix": "Add OB_IIB (indice d'isolation aux bruits d'impact) with its own GUID, like OB_ITS for OB_STC.",
+   "fix": "Add OB_IIC (indice d'isolation aux bruits d'impact) with its own GUID, like OB_ITS for OB_STC.",
    "where": "names/openbep-parameters.csv"
   },
   {

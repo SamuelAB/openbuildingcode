@@ -43,11 +43,11 @@ Read today: material layer names (Revit compound structures in VIM, IfcMaterialL
 
 Proposed for OpenBEP:
 
-- `OB_FramingSpacing` (mm), on wall, floor and roof types. Without it, 600 mm is assumed.
-- `OB_LoadBearing` (yes/no), on walls, because Revit's default "Non-bearing" is rarely set on purpose.
+- `OB_Wall_FramingSpacing`, `OB_Floor_FramingSpacing`, `OB_Roof_FramingSpacing` (mm), on wall, floor and roof types. Without it, 600 mm is assumed. The older `OB_FramingSpacing` is still read.
+- Revit's built-in Structural / Structural Usage on walls (OpenBEP's Part 9 code review now asks for it). Revit's default "Non-bearing" is rarely set on purpose, so it is read as unknown. The older `OB_LoadBearing` (yes/no) is still read.
 - `OB_FireResistanceRating` (min), declared, to compare with the calculated value.
-- `OB_GlazedArea` (m²), on doors.
-- "Type X" in gypsum board material names, or `OB_GypsumType`.
+- `OB_Door_GlazingArea` (m²), on doors.
+- "Type X" in gypsum board material names, or `OB_Wall_GypsumType` / `OB_Floor_GypsumType` / `OB_Ceiling_GypsumType` (Type X or Type C) on the type.
 - A property line in the model (Revit property lines are not in VIM exports yet). Until then it is placed on the plan.
 - From the project: `OB_Sprinklered` and `OB_Site_FireStationDriveTime`, used for Sentence 9.10.15.4.(7) and Article 9.10.15.3.
 

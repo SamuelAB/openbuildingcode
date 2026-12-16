@@ -248,7 +248,7 @@
     // group the picture into portions (one per wall element seen) and openings (one per window or glazed door seen)
     const A = (C / 1000) ** 2;
     const portions = new Map(), openings = new Map();
-    const glazedDoor = e => GLAZED_DOOR.test(e.name || '') || e.props && (e.props.OB_GlazedArea > 0);
+    const glazedDoor = e => GLAZED_DOOR.test(e.name || '') || e.props && (e.props.OB_Door_GlazingArea > 0);
     for (let c = 0; c < W * H; c++) {
       const i = who[c]; if (i < 0) continue;
       const x = P[i], d = depth[c] / 1000;

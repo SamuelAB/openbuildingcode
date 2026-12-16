@@ -19,7 +19,7 @@
     "how": "Put the expected number of people in every room (from the use of each space), start them moving after a realistic delay, and walk each one to the nearest exit along real paths, queueing at doors and stairs. Repeat with each exit blocked in turn. Compare the time with the same building laid out to the minimum rules.",
     "inputs": [
      "room outlines and uses (OB_MajorOccupancy, OB_Room_Use)",
-     "door clear widths (OB_Door_ClearWidth (new parameter to add))",
+     "door clear widths (OB_Door_WidthClear (new parameter to add))",
      "stair geometry (Actual Riser Height, Actual Tread Depth, Actual Run Width)",
      "which doors are exits (OB_FireExit)",
      "sprinklers (OB_Sprinklered)"
@@ -155,7 +155,7 @@
     "how": "Drive a wheelchair agent of standard size from the entrance to every room. It can only pass where the clear width fits it, cannot climb a step or a threshold over 13 mm, uses ramps up to 1 in 12 and lifts. Measure which rooms it reaches, how much further it travels than a walking person, whether it can turn around in each room, and whether every control is within its reach range.",
     "inputs": [
      "room outlines and floor levels",
-     "door clear widths and thresholds (OB_Door_ClearWidth, OB_Door_ThresholdHeight (new parameter to add))",
+     "door clear widths and thresholds (OB_Door_WidthClear, OB_Door_ThresholdHeight (new parameter to add))",
      "ramps and their slope",
      "lifts",
      "barrier-free features (OB_BarrierFreeFeatures)",
@@ -709,7 +709,7 @@
     "inputs": [
      "members, sizes and materials (Structure)",
      "connections",
-     "design loads (OB_DesignLiveLoad, OB_DesignLineLoad on guards)",
+     "design loads (OB_Floor_LoadLiveDesign, OB_Guard_LoadLineDesign on guards)",
      "place (for climate and earthquake data)"
     ],
     "measure": "Ratio of load to capacity for every member; deflection and vibration.",

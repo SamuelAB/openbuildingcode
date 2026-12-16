@@ -111,12 +111,12 @@
   <p>The rating of a wood or steel framed wall, floor or roof is the time for the board on the fire side, plus the time for the studs or joists, plus extra time for insulation, less 10 min for resilient channels on a loadbearing wall with one layer (Appendix D, Article D-2.3.4., Tables D-2.3.4.-A to -G), up to 90 min. Walls between rooms are rated from each side, exterior walls from inside only, floors and roofs from below. Each number was read from the <a href="https://nrc-publications.canada.ca/eng/view/ft/?id=515340b5-f4e0-4798-be69-692e4ec423e8&amp;dsl=en">National Building Code 2020</a>.</p>
   <h3>What the model must say</h3>
   <ul>
-    <li>Layer materials with "Type X" in the name for fire-rated gypsum board; stud and joist spacing in <code>OB_FramingSpacing</code> (600 mm is assumed when missing); loadbearing walls marked (Revit's "Structural" or <code>OB_LoadBearing</code>).</li>
-    <li>Glazed doors named as such (glass, patio, sliding, French) or with <code>OB_GlazedArea</code>; other doors count as solid.</li>
+    <li>Layer materials with "Type X" in the name for fire-rated gypsum board, or <code>OB_Wall_GypsumType</code> / <code>OB_Floor_GypsumType</code> / <code>OB_Ceiling_GypsumType</code> set to Type X; stud and joist spacing in <code>OB_Wall_FramingSpacing</code>, <code>OB_Floor_FramingSpacing</code> or <code>OB_Roof_FramingSpacing</code> (600 mm is assumed when missing); loadbearing walls marked with Revit's "Structural" or "Structural Usage".</li>
+    <li>Glazed doors named as such (glass, patio, sliding, French) or with <code>OB_Door_GlazingArea</code>; other doors count as solid.</li>
     <li>The property line is not read from the model yet: place it on the plan. Sprinklers and fire department response come from the boxes above (<code>OB_Sprinklered</code> and <code>OB_Site_FireStationDriveTime</code> on the project, when the model has them).</li>
   </ul>
   <h3>The same checks in other tools</h3>
-  <p>The calculations live in two plain JavaScript files, <a href="assets/spatial.js?v=638a56d0">spatial.js</a> and <a href="assets/firerating.js?v=db2108e1">firerating.js</a>. The same files run unchanged in .NET through the Jint interpreter (<a href="https://github.com/SamuelAB/openbuildingcode/tree/main/tools/dotnet">tools/dotnet</a>), which is the base for a VIM plugin and a Revit add-in. See <a href="prove.html#own-software">our own validation software</a>.</p>
+  <p>The calculations live in two plain JavaScript files, <a href="assets/spatial.js?v=996c8ce8">spatial.js</a> and <a href="assets/firerating.js?v=d1436c3e">firerating.js</a>. The same files run unchanged in .NET through the Jint interpreter (<a href="https://github.com/SamuelAB/openbuildingcode/tree/main/tools/dotnet">tools/dotnet</a>), which is the base for a VIM plugin and a Revit add-in. See <a href="prove.html#own-software">our own validation software</a>.</p>
   <p><a class="btn" href="prove.html">Back to Prove it</a></p>
 </main>
 <footer class="wrap">
@@ -124,8 +124,8 @@
 </footer>
 <script src="assets/art.js?v=3b66f44f"></script>
 <script src="assets/walk3d.js?v=33f78d62"></script>
-<script src="assets/spatial.js?v=638a56d0"></script>
-<script src="assets/firerating.js?v=db2108e1"></script>
+<script src="assets/spatial.js?v=996c8ce8"></script>
+<script src="assets/firerating.js?v=d1436c3e"></script>
 <script src="assets/fire-ui.js?v=0f808ccb"></script>
 <script src="assets/menu.js?v=a99ada46"></script>
 </body>

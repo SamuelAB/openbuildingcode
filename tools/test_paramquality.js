@@ -19,8 +19,8 @@ const D = [
   ['OB_OccupantLoad', 'Number', '9f2c0e1a-0000-4000-8000-000000000001', true, true], // 4 wrong-guid
   ['Smoke Alarm Linked', 'YesNo', G('OB_SmokeAlarm_Interconnected'), true, true],   // 5 renamed (OpenBEP GUID under another name)
   ['OB_Head_room', 'Length', '1b2c0e1a-0000-4000-8000-000000000002', true, true],   // 6 near-miss of OB_Headroom
-  ['OB_Window_ClearOpeningArea', 'Text', G('OB_Window_ClearOpeningArea'), true, false],          // 7 wrong-type (Text, should be area)
-  ['OB_Guard_InfillMaxOpening', 'Length', G('OB_Guard_InfillMaxOpening'), true, true],         // 8 instance-type (OpenBEP: type)
+  ['OB_Window_OpeningClearArea', 'Text', G('OB_Window_OpeningClearArea'), true, false],          // 7 wrong-type (Text, should be area)
+  ['OB_Guard_InfillOpeningMax', 'Length', G('OB_Guard_InfillOpeningMax'), true, true],         // 8 instance-type (OpenBEP: type)
   ['Fire Rating', 'Text', '', false, false],                          // 9 built-in, pattern
   ['Obstruction Height', 'Length', '', false, true],                  // 10 not OpenBEP, must be ignored
   ['Comments', 'Text', '', false, true]                               // 11 Revit's own, ignored
@@ -58,8 +58,8 @@ ok(kinds('OB_Room_Sleeping') === '', 'sleeping room clean: ' + kinds('OB_Room_Sl
 ok(kinds('OB_Room_Use') === 'not-shared', 'room use not-shared: ' + kinds('OB_Room_Use'));
 ok(kinds('OB_OccupantLoad') === 'wrong-guid', 'occupant load wrong-guid: ' + kinds('OB_OccupantLoad'));
 ok(kinds('OB_SmokeAlarm_Interconnected') === 'renamed', 'renamed: ' + kinds('OB_SmokeAlarm_Interconnected'));
-ok(kinds('OB_Window_ClearOpeningArea') === 'wrong-type', 'wrong-type: ' + kinds('OB_Window_ClearOpeningArea'));
-ok(kinds('OB_Guard_InfillMaxOpening') === 'instance-type', 'instance-type: ' + kinds('OB_Guard_InfillMaxOpening'));
+ok(kinds('OB_Window_OpeningClearArea') === 'wrong-type', 'wrong-type: ' + kinds('OB_Window_OpeningClearArea'));
+ok(kinds('OB_Guard_InfillOpeningMax') === 'instance-type', 'instance-type: ' + kinds('OB_Guard_InfillOpeningMax'));
 ok(kinds('Fire Rating') === 'bad-pattern', 'fire rating: ' + kinds('Fire Rating'));
 ok(prob('Fire Rating', 'bad-pattern').elements.join() === '901', 'bad-pattern element 901');
 ok(!q.params.some(p => /Obstruction|Comments/.test(p.name)), 'non-OpenBEP names ignored');

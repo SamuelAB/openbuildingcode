@@ -129,6 +129,9 @@ eq(fl({ layers: [SUB, JOIST, ROCK, X159] }).rating, 55, 'floor with rock wool: +
 eq(fl({ layers: [L('Concrete topping', 38), SUB, JOIST, X127, X127], spacing: 600 }).rating, 60, 'double 12.7 X at 600: 45 + 10 + 5 topping'); ok();
 assert(fl({ layers: [JOIST, X127] }).gaps.some(g => /subfloor/.test(g)), 'missing subfloor reported (Table D-2.3.5.)'); ok();
 eq(F.rate({ kind: 'roof', spacing: 600, layers: [L('Roofing', 5), L('Plywood sheathing', 12.5), L('Wood truss', 300, 'Structure'), X127] }).rating, 30, 'roof trusses 600 o.c., 12.7 X: 25 + 5'); ok();
+// OpenBEP OB_Wall_GypsumType = Type X makes plain-named board count as Type X (same rating as X in the name)
+eq(r({ layers: [GWB, STUD, GWB], gypsumType: 'Type X' }).rating, r({ layers: [X127, STUD, X127] }).rating, 'OB_Wall_GypsumType Type X reads the board as Type X'); ok();
+assert(r({ layers: [GWB, STUD, GWB], gypsumType: 'Regular' }).rating == null || r({ layers: [GWB, STUD, GWB], gypsumType: 'Regular' }).rating !== r({ layers: [X127, STUD, X127] }).rating, 'Regular stays regular'); ok();
 const decl = r({ layers: [GWB, STUD, GWB], declared: '2 hr' }); assert(decl.declared && decl.declared.min === 120 && decl.declared.supported === false, 'declared rating not supported'); ok();
 
 console.log(`spatial.js and firerating.js: ${n} hand checks pass`);
