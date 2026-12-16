@@ -79,13 +79,16 @@ function compute() {
   dash.snapshot = snap;
   const openbepByMilestone = Object.fromEntries(F.milestones.map(m => [m.id, m.id === mid ? result : OBCPlanCheck.evaluate(F, snap, m.id)]));
   dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence), codeFill: OBCPlanCheck.presenceFill(base.presence) };
-  dash.code = { summary, project: plan.project, route: base.route,
-    key: OBCKey.score(plan.project.expected || {}, base.report, base.parsed, base.quality, base.route),
-    zoning: OBCKey.zoning(plan.project, base.parsed, base.report), notes: base.notes || [], values: OBCKey.projectValues(base.cols, plan.project) };
   const fromName = OBCTrend.parseName(base.name);
   const pv = (plan.versions || []).find(v => v.id === view.version);
   const ver = view.version === "-" ? null : pv ? { base: plan.id, version: pv.id, n: +pv.id.slice(1), date: pv.date } : fromName && plan.id.toLowerCase() === fromName.base.toLowerCase() ? fromName : null;
   dash.version = ver;
+  // a version's own answer key when there is one (it knows what that version fixed or added), else the building's
+  const vkey = ver && (plan.versionKeys || {})[ver.version];
+  const key = vkey ? { ...vkey, zoning: vkey.zoning || (plan.project.expected || {}).zoning } : plan.project.expected || {};
+  dash.code = { summary, project: plan.project, route: base.route, keyFor: vkey ? ver.version : null, codeFill: OBCPlanCheck.presenceFill(base.presence),
+    key: OBCKey.score(key, base.report, base.parsed, base.quality, base.route),
+    zoning: OBCKey.zoning(plan.project, base.parsed, base.report), notes: base.notes || [], values: OBCKey.projectValues(base.cols, plan.project) };
   if (ver) addRecord(plan.id, OBCTrend.record({ ...ver, file: base.name, route: base.route, checked: new Date().toISOString() }, { openbepByMilestone, code: dash.code, quality: base.quality }));
   const band = (plan.project.targets || {}).openbep_parameters_filled;
   dash.versions = { trend: OBCTrend.trend(history[plan.id] || [], plan.versions || []), milestone: mid, band: band ? band.map(x => x * 100) : null, current: ver && ver.version };
@@ -204,14 +207,14 @@ if (VimFlex.mcp?.registerTool) {
   void VimFlex.mcp.registerTool({ name: "obc_openbep_compliance" }, () => {
     const d = need(); if (!d.openbep) throw new Error("No OpenBEP plan is bundled.");
     const r = d.openbep.result;
-    return { plan: d.plan.id, milestone: r.milestone, target: (d.plan.project.targets || {}).openbep_parameters_filled, overall: r.overall,
+    return { plan: d.plan.id, version: d.version, milestone: r.milestone, codeCheckParameterFill: d.openbep.codeFill, target: (d.plan.project.targets || {}).openbep_parameters_filled, overall: r.overall,
       types: r.types.map(t => ({ id: t.id, name: t.name, elements: t.n, fill: t.fill, pass: t.pass, real: t.real, required: t.required })),
       gaps: r.gaps.map(g => ({ type: g.type, requirement: g.id, label: g.label, parameter: g.param, column: g.col, inModel: g.hasCol, notCheckable: g.notCheckable, ok: g.ok, empty: g.empty, wrong: g.wrong, values: g.values.slice(0, 10), elements: [...g.failing.wrong, ...g.failing.empty].slice(0, 50) })),
       readByCodeCheckNotInPlan: d.openbep.notInPlan, missingFromModel: r.missingFromModel, notCheckable: r.notCheckable, uncovered: r.uncovered };
   });
   void VimFlex.mcp.registerTool({ name: "obc_code_compliance" }, () => {
     const d = need(), c = d.code;
-    return { plan: d.plan && d.plan.id, route: c.route, ruleset: c.project && c.project.ruleset, decision: c.summary.decision, summary: c.summary.summary,
+    return { plan: d.plan && d.plan.id, version: d.version, answerKeyFor: c.keyFor || "building", codeCheckParameterFill: c.codeFill, route: c.route, ruleset: c.project && c.project.ruleset, decision: c.summary.decision, summary: c.summary.summary,
       rules: c.summary.rules.map(g => ({ rule: g.rule, title: g.title, article: g.article, worst: g.worst, counts: g.counts, failing: g.results.filter(x => x.status === "fail").map(x => ({ where: x.where, checks: x.checks })) })),
       blockingFacts: c.summary.blockingFacts, zoning: c.zoning, projectValues: c.values,
       answerKey: c.key && { found: c.key.found, total: c.key.total, code: c.key.code.map(strip), quality: c.key.params.map(strip), unexpected: c.key.unexpected.map(x => ({ rule: x.rule, where: x.where })), offRoute: c.key.offRoute, probes: c.key.probes } };

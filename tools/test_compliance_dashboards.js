@@ -172,6 +172,7 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   // 5. versions
   ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');
   const tp = PLANS.find(p => p.id === 'mtl_triplex');
+  ok(PLANS.every(p => p.versions.every(v => p.versionKeys[v.id] && Array.isArray(p.versionKeys[v.id].code))), 'every planned version carries its own answer key (specs/<id>_V<n>.json)');
   ok(tp.versions.length === 5 && tp.versions[0].id === 'V1', 'the triplex plan carries its five planned versions');
   const F = tp.requirements, byMs = Object.fromEntries(F.milestones.map(m => [m.id, PC.evaluate(F, PC.snapshot(cols, F, {}), m.id)]));
   const real1 = TR.record({ version: 'V1', n: 1, date: '2027-04-23', checked: 'a' }, { openbepByMilestone: byMs, code: { summary: S, key: K, zoning: Z }, quality: base.quality });

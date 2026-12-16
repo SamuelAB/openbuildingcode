@@ -97,7 +97,7 @@
       </div>
       ${(v.notes || []).length ? `<div class="note">${v.notes.map(esc).join('<br>')}</div>` : ''}
       ${rs ? `<div class="note"><b>${esc(rs.ruleset_stack_label || rs.ruleset_stack)}</b><br>${esc(rs.gap || '')}</div>` : ''}
-      ${K ? `<h3>Answer key: ${K.found} of ${K.total} expected results found${v.route ? ' (' + esc(v.route) + ' route)' : ''}</h3>
+      ${K ? `<h3>Answer key${v.keyFor ? ' for ' + esc(v.keyFor) : ''}: ${K.found} of ${K.total} expected results found${v.route ? ' (' + esc(v.route) + ' route)' : ''}</h3>
         <div class="wide">${bar(K.total ? 100 * K.found / K.total : 0, K.found === K.total ? 'pass' : 'fail', { label: 'Answer key found' })}</div>
         ${K.code.map((x, i) => item(x, i, 'k')).join('')}${K.params.map((x, i) => item(x, i, 'q')).join('')}
         ${K.offRoute ? `<div class="muted">${K.offRoute} expected item(s) can only show on the other export route.</div>` : ''}
