@@ -136,7 +136,7 @@
     }
     // ---- framing ----
     const spacing = sp != null ? sp : 600;
-    if (sp == null) notes.push(`${kind === 'wall' ? 'Stud' : 'Joist'} spacing is not in the model: ${kind === 'roof' && mat === 'wood' ? 400 : 600} mm assumed. Add it (OpenBEP parameter OB_FramingSpacing) to use the real value.`);
+    if (sp == null) notes.push(`${kind === 'wall' ? 'Stud' : 'Joist'} spacing is not in the model: ${kind === 'roof' && mat === 'wood' ? 400 : 600} mm assumed. Add it (OpenBEP parameter OB_${kind === 'wall' ? 'Wall' : kind === 'floor' ? 'Floor' : 'Roof'}_FramingSpacing) to use the real value.`);
     if (kind === 'wall') {
       const f = WALL_FRAME(spacing)[mat === 'steel' ? 'steel' : 'wood'];
       const v = f ? (lb === false ? f.nlb : f.lb) : null;
@@ -182,6 +182,8 @@
 
   function rate(asm) {
     const C = (asm.layers || []).map(L => Object.assign({ name: L.name || L.material, function: L.function, thickness: L.thickness }, classify(L)));
+    // OpenBEP OB_Wall_/OB_Floor_/OB_Ceiling_GypsumType (coded list) says the board is Type X or C when the material name doesn't
+    if (/^type ?[xc]$/i.test(String(asm.gypsumType || '').trim())) C.forEach(c => { if (c.type === 'gypsum') c.type = 'gypsumX'; });
     const fi = C.findIndex(c => c.type === 'frame'), li = C.length - 1 - [...C].reverse().findIndex(c => c.type === 'frame');
     const frame = fi >= 0 ? C[fi] : null;
     // insulation shown as its own layer is taken as filling the cavity when it sits next to the framing
@@ -234,7 +236,7 @@
       all('material', 'Name'), all('parameter', 'ElementIndex'), all('parameter', 'Value'), all('parameter', 'ParameterDescriptorIndex'), all('parameterDescriptor', 'Name')]);
     const layersOf = new Map();
     for (let i = 0; i < lW.length; i++) { let a = layersOf.get(lCS[i]); if (!a) layersOf.set(lCS[i], a = []); a.push({ o: lO[i], name: matName[lM[i]] || '', function: lF[i], thickness: Math.round(lW[i] * FT * 10) / 10 }); }
-    const WANT = /^(Structural|Structural Usage|Fire Rating|Function|OB_FramingSpacing|OB_FireResistanceRating|OB_LoadBearing)$/;
+    const WANT = /^(Structural|Structural Usage|Fire Rating|Function|OB_(Wall|Floor|Roof)_FramingSpacing|OB_(Wall|Floor|Ceiling)_GypsumType|OB_FramingSpacing|OB_FireResistanceRating|OB_LoadBearing)$/;
     const P = new Map();
     for (let i = 0; i < pEl.length; i++) { const nm = dName[pDesc[i]]; if (!WANT.test(nm || '')) continue; let m = P.get(pEl[i]); if (!m) P.set(pEl[i], m = {}); m[nm] = String(pVal[i] ?? ''); }
     const raw = v => { if (v == null) return ''; const k = v.indexOf('|'); return k >= 0 ? v.slice(k + 1) : v; };
@@ -254,9 +256,12 @@
       else if (/bearing/i.test(usage) && !/non/i.test(usage)) lb = true;
       else if (/^yes$/i.test(structural)) lb = true;
       else if (usage || structural) lb = null; // Revit's default "Non-bearing" is rarely set on purpose: treat as unknown
-      const sp = num(ip.OB_FramingSpacing || tp.OB_FramingSpacing);
+      // OpenBEP names (one per subject); OB_FramingSpacing and OB_LoadBearing are this site's older names, still read
+      const subj = kind === 'wall' ? 'Wall' : kind === 'floor' ? 'Floor' : 'Roof', fsp = 'OB_' + subj + '_FramingSpacing';
+      const sp = num(tp[fsp] || ip[fsp] || ip.OB_FramingSpacing || tp.OB_FramingSpacing);
+      const gt = 'OB_' + (kind === 'roof' ? 'Ceiling' : subj) + '_GypsumType', gypsumType = raw(tp[gt]) || raw(ip[gt]) || '';
       out.push({ id: e, kind, name: nm, assembly: { kind, name: nm, loadbearing: lb, exterior: kind === 'wall' ? /exterior/i.test(raw(tp.Function)) : null,
-        spacing: sp != null ? Math.round(sp * FT) : null, declared: raw(ip.OB_FireResistanceRating) || raw(tp['Fire Rating']) || '',
+        spacing: sp != null ? Math.round(sp * FT) : null, gypsumType, declared: raw(ip.OB_FireResistanceRating) || raw(tp['Fire Rating']) || '',
         layers: layersOf.get(t.cs).sort((a, b) => a.o - b.o).map(({ o, ...L }) => L) } });
     });
     return out;

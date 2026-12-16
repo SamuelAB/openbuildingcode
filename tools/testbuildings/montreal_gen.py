@@ -45,8 +45,8 @@ def zoning_values(zone, storeys_min):
                 OB_Zoning_LotCoverageMin=30, OB_Zoning_LotCoverageMax=70)
 
 
-OK_WIN = {'OB_Window_ClearOpeningArea': 0.45, 'OB_Window_ClearOpeningMinDimension': 450}
-SMALL_WIN = {'OB_Window_ClearOpeningArea': 0.30, 'OB_Window_ClearOpeningMinDimension': 300}
+OK_WIN = {'OB_Window_OpeningClearArea': 0.45, 'OB_Window_OpeningClearDimensionMin': 450}
+SMALL_WIN = {'OB_Window_OpeningClearArea': 0.30, 'OB_Window_OpeningClearDimensionMin': 300}
 
 
 def room(rooms, name, lv, x, y, use, sleep, occ='C', **extra):
@@ -136,7 +136,7 @@ def triplex():
         # The renovation: the back half of the double parlour, closed off as a bedroom. No outside wall, no window.
         room(rooms, f + ' Double bedroom', lv, 3300, 5700, 'Bedroom', 1)
         room(rooms, f + ' Kitchen', lv, 3300, 8700, 'Kitchen', 0, occ='Résidentiel' if k == '1' else 'C')
-        room(rooms, f + ' Hall', lv, 7100, 7200, 'Hallway', 0, OB_Room_ClearWidth=840 if k == '2' else 960)
+        room(rooms, f + ' Hall', lv, 7100, 7200, 'Hallway', 0, OB_Room_WidthClear=840 if k == '2' else 960)
         room(rooms, f + ' Bedroom 2', lv, 2300, 11400, 'Chambre' if k == '3' else 'Bedroom', 1)
         room(rooms, f + ' Bedroom 1', lv, 2300, 13800, 'Bedroom', 1)
         room(rooms, f + ' Bathroom', lv, 5600, 8100, 'Bathroom', 0)
@@ -149,17 +149,17 @@ def triplex():
             dict(in_room=f + ' Bedroom 1', wall=k + '-north', x_mm=2300, sill_mm=900, type='0915 x 1220', values=OK_WIN)]
         # Each flat's own door is in the street wall (in the real building the level 3 door is on the level 2
         # landing and opens on an inside stair; not modelled).
-        doors.append(dict(name=f + ' entry', wall=k + '-south', x_mm=7000, type='0864 x 2032mm', values={'OB_Door_ClearWidth': 820}))
+        doors.append(dict(name=f + ' entry', wall=k + '-south', x_mm=7000, type='0864 x 2032mm', values={'OB_Door_WidthClear': 820}))
         # Interior swing doors, 813 mm (bathroom 711 mm). Bedroom 1 is reached through Bedroom 2, as in the back wing
         # of many plexes (no separate passage modelled).
         def D(n, w, x=None, y=None, **o):
-            d = dict(name=f + ' ' + n, wall=k + '-' + w, type=DOOR, width_mm=813, values={'OB_Door_ClearWidth': 770})
+            d = dict(name=f + ' ' + n, wall=k + '-' + w, type=DOOR, width_mm=813, values={'OB_Door_WidthClear': 770})
             if x is not None: d['x_mm'] = x
             if y is not None: d['y_mm'] = y
             d.update(o); doors.append(d)
         D('living-hall', 'salon', x=7100)
         D('double bedroom', 'hall', y=5700)
-        D('bathroom', 'hall', y=8100, type='0762 x 2032mm', width_mm=711, values={'OB_Door_ClearWidth': 670})
+        D('bathroom', 'hall', y=8100, type='0762 x 2032mm', width_mm=711, values={'OB_Door_WidthClear': 670})
         D('kitchen', 'hall', y=9600)
         D('bedroom 2', 'kitchen-n', x=3800)
         D('bedroom 1', 'wing-mid', x=3800)
@@ -216,11 +216,11 @@ def triplex():
         levels=[dict(name=n, elev_mm=e) for n, _, e, _ in L],
         walls=walls, floors=FL, roofs=RF, wall_colour=[205, 195, 180],
         parameters=[P('OB_MajorOccupancy', 'Rooms', 'Text'), P('OB_Room_Use', 'Rooms', 'Text'), P('OB_Room_Sleeping', 'Rooms', 'YesNo'),
-                    P('OB_Room_ClearWidth', 'Rooms', 'Length'), P('OB_Door_ClearWidth', 'Doors', 'Length'),
-                    P('OB_Window_ClearOpeningArea', 'Windows', 'Area'), P('OB_Window_ClearOpeningMinDimension', 'Windows', 'Length'),
+                    P('OB_Room_WidthClear', 'Rooms', 'Length'), P('OB_Door_WidthClear', 'Doors', 'Length'),
+                    P('OB_Window_OpeningClearArea', 'Windows', 'Area'), P('OB_Window_OpeningClearDimensionMin', 'Windows', 'Length'),
                     P('OB_SmokeAlarm_Interconnected', 'FireAlarmDevices', 'YesNo'),
                     *sep_params(),
-                    P('OB_Headroom', 'Stairs', 'Length'), P('OB_Guard_InfillMaxOpening', 'Railings', 'Length'),
+                    P('OB_Headroom', 'Stairs', 'Length'), P('OB_Guard_InfillOpeningMax', 'Railings', 'Length'),
                     P('OB_Building_DwellingUnit', 'ProjectInformation', 'Integer', 'random', defect='near-miss', of='OB_Building_DwellingUnits'),
                     P('OB_Building_StoreysAboveGrade', 'ProjectInformation', 'Integer'), P('OB_Building_Area', 'ProjectInformation', 'Area'),
                     P('OB_Sprinklered', 'ProjectInformation', 'YesNo'), P('OB_Building_SecondarySuite', 'ProjectInformation', 'YesNo'),
@@ -230,7 +230,7 @@ def triplex():
         # Outdoor front stair: 15 risers of 203 mm from the sidewalk up to the level 2 landing, in front of the facade
         stairs=[dict(name='EXT-FRONT', base_level='Level 1', top_level='Level 2', start=[6600, -3600], direction='y', width_mm=900,
                      risers=15, tread_mm=230, values={'OB_Headroom': 2100},
-                     railings=[dict(kind='Handrail', height_mm=800, values={}), dict(kind='Guard', height_mm=920, values={'OB_Guard_InfillMaxOpening': 120})])],
+                     railings=[dict(kind='Handrail', height_mm=800, values={}), dict(kind='Guard', height_mm=920, values={'OB_Guard_InfillOpeningMax': 120})])],
         project=dict(name='Triplex, Plateau-Mont-Royal (test)', number='TB-MTL-1', address='4389-4391, rue Marquette, Montréal (Québec), lot 2 316 860 (fictional project)', values=dict(
             OB_Building_DwellingUnit=3, OB_Building_StoreysAboveGrade=3, OB_Building_Area=100, OB_Sprinklered=0, OB_Building_SecondarySuite=0,
             OB_Site_ProvinceTerritory='Québec', OB_Site_Municipality='TBD', OB_Code_Applicable='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
@@ -249,9 +249,9 @@ def triplex():
                   dict(check='smoke alarms', rule='smoke-alarms-bedrooms', result='fail', why='Seeded: no alarm in F2 Double bedroom', routes=['ifc']),
                   dict(check='smoke alarms interconnected', rule='smoke-alarms-linked', result='fail', why='Seeded: SA-3-B1 not interconnected', routes=['ifc']),
                   dict(check='handrail height', rule='handrail-height', result='fail', why='Outdoor stair handrail 800 mm, under 865 mm', routes=['ifc']),
-                  dict(check='guard openings', rule='guard-openings', result='fail', why='OB_Guard_InfillMaxOpening 120 mm, over 100 mm', routes=['ifc'])],
+                  dict(check='guard openings', rule='guard-openings', result='fail', why='OB_Guard_InfillOpeningMax 120 mm, over 100 mm', routes=['ifc'])],
             probes=[dict(check='outdoor stair rise', rules=['rise-private', 'rise-public'], why='203 mm risers: over 200 mm either way. Which rule the checker picks for an outdoor stair serving two flats is itself the test.'),
-                    dict(check='hallway width', rule='hallway-width', where='F2 Hall', why='OB_Room_ClearWidth 840 mm, under 860 mm. Not yet proven on any test building.'),
+                    dict(check='hallway width', rule='hallway-width', where='F2 Hall', why='OB_Room_WidthClear 840 mm, under 860 mm. Not yet proven on any test building.'),
                     dict(check='Quebec edition', why='OB_Code_Applicable names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules.')],
             cannot_see=[dict(check='stairs, railings and smoke alarms on the native route', why="Revit 2020's VIM export left out stairs and family instances; Revit 2027's export carries them (see plans/GAPS.md).")],
             routes={'native': "Revit's own VIM export (mtl_triplex.vim).", 'ifc': 'IFC export with space boundaries, ifc2vim, then vim_room_links.js (mtl_triplex-ifc-rooms.vim).'}))
@@ -274,7 +274,7 @@ def walkup():
         W('landing', [5800, 6000], [7600, 6000], 'Generic - 150mm')
         # The stair enclosure opens on the corridor through a self-closing exit door in the landing wall, every level
         doors.append(dict(name='Stair door ' + k, wall=k + '-landing', x_mm=7050, type=DOOR,
-                          values={'OB_Door_ClearWidth': 820, 'OB_FireExit': 1, 'OB_SelfClosing': 1}))
+                          values={'OB_Door_WidthClear': 820, 'OB_FireExit': 1, 'OB_SelfClosing': 1}))
         for side, x0, x1 in (('w', 0, 5800), ('e', 7600, 13400)):
             W(side + '-front', [x0, 4600], [x1, 4600], 'Generic - 150mm')
             W(side + '-back', [x0, 8400], [x1, 8400], 'Generic - 150mm')
@@ -289,7 +289,7 @@ def walkup():
             hall_wall = k + ('-hall-w' if side == 'w' else '-hall-e')
             # seeded: U202's door was swapped for a 762 mm leaf, 760 mm clear
             doors.append(dict(name=u + ' entry', wall=hall_wall, y_mm=2300, type='0762 x 2032mm' if u == 'U202' else '0864 x 2032mm',
-                              values={'OB_Door_ClearWidth': 760 if u == 'U202' else 820}))
+                              values={'OB_Door_WidthClear': 760 if u == 'U202' else 820}))
             bw = k + '-north'
             # basement bedrooms get high hopper windows; seeded: U001 Bedroom 1 is 0.30 m2, 300 mm
             windows += [dict(in_room=u + ' Living', wall=k + '-south', x_mm=mid, sill_mm=1300 if k == '0' else 600, type='0915 x 1220' if k == '0' else '0915 x 1830', values={}),
@@ -305,8 +305,8 @@ def walkup():
             W(side + '-baths', [X(0), 6800], [X(1700), 6800], 'Generic - 150mm')
             W(side + '-bathx', [X(1700), 6800], [X(1700), 8400], 'Generic - 150mm')
             room(rooms, u + ' Bathroom', lv, X(850), 7600, 'Bathroom', 0, OB_Room_Suite=u)
-            iw = lambda n, w, **o: doors.append(dict(dict(name=u + ' ' + n, wall=w, type=DOOR, width_mm=813, values={'OB_Door_ClearWidth': 770}), **o))
-            iw('bathroom', sk + '-bathx', y_mm=7600, type='0762 x 2032mm', width_mm=711, values={'OB_Door_ClearWidth': 670})
+            iw = lambda n, w, **o: doors.append(dict(dict(name=u + ' ' + n, wall=w, type=DOOR, width_mm=813, values={'OB_Door_WidthClear': 770}), **o))
+            iw('bathroom', sk + '-bathx', y_mm=7600, type='0762 x 2032mm', width_mm=711, values={'OB_Door_WidthClear': 670})
             outer, inner = ('Bedroom 1', 'Bedroom 2') if side == 'w' else ('Bedroom 2', 'Bedroom 1')
             iw(outer.lower(), sk + '-back', x_mm=X(2300))
             iw(inner.lower(), sk + '-back', x_mm=X(3500))
@@ -331,10 +331,10 @@ def walkup():
             al('SA-%s-B1' % u, u + ' Bedroom 1')
             if u != 'U302': al('SA-%s-B2' % u, u + ' Bedroom 2')    # seeded: missing
         # The renovation: a storage closet built into the level 3 landing leaves 1000 mm clear
-        room(rooms, 'Corridor ' + k, lv, 6700, 3000, 'Public corridor', 0, OB_Room_ClearWidth=1000 if k == '3' else 1700)
+        room(rooms, 'Corridor ' + k, lv, 6700, 3000, 'Public corridor', 0, OB_Room_WidthClear=1000 if k == '3' else 1700)
         room(rooms, 'Exit stair ' + k, lv, 6700, 9100, 'Exit stair', 0)
     FL, RF = slabs([n for n, _, _, _ in L], [[0, 0], [13400, 0], [13400, 12200], [0, 12200]], 'Level 3', 2700)
-    doors.append(dict(name='Main entrance', wall='1-south', x_mm=6700, type='0915 x 2134mm', values={'OB_Door_ClearWidth': 860}))
+    doors.append(dict(name='Main entrance', wall='1-south', x_mm=6700, type='0915 x 2134mm', values={'OB_Door_WidthClear': 860}))
     spec = dict(
         name='mtl_walkup',
         about='Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on '
@@ -356,9 +356,9 @@ def walkup():
         levels=[dict(name=n, elev_mm=e) for n, _, e, _ in L],
         walls=walls, floors=FL, roofs=RF,
         parameters=[P('OB_MajorOccupancy', 'Rooms', 'Text'), P('OB_Room_Use', 'Rooms', 'Text'), P('OB_Room_Sleeping', 'Rooms', 'YesNo'),
-                    P('OB_Room_Suite', 'Rooms', 'Text', SUITE), P('OB_Room_ClearWidth', 'Rooms', 'Length'), P('OB_Door_ClearWidth', 'Doors', 'Length'),
+                    P('OB_Room_Suite', 'Rooms', 'Text', SUITE), P('OB_Room_WidthClear', 'Rooms', 'Length'), P('OB_Door_WidthClear', 'Doors', 'Length'),
                     P('OB_OccupantLoad', 'Rooms', 'Text', defect='wrong-type'),
-                    P('OB_Window_ClearOpeningArea', 'Windows', 'Area'), P('OB_Window_ClearOpeningMinDimension', 'Windows', 'Length'),
+                    P('OB_Window_OpeningClearArea', 'Windows', 'Area'), P('OB_Window_OpeningClearDimensionMin', 'Windows', 'Length'),
                     P('OB_SmokeAlarm_Interconnected', 'FireAlarmDevices', 'YesNo'),
                     *sep_params(),
                     P('OB_Building_DwellingUnits', 'ProjectInformation', 'Integer'), P('OB_Building_StoreysAboveGrade', 'ProjectInformation', 'Integer'),
@@ -428,7 +428,7 @@ def more_values(s, triplex):
         w['values'] = dict(w['values'], OB_Window_Egress=1 if 'Bedroom' in w['in_room'] else 0)
     widths = {}
     for dr in s['doors']:   # the clear width of the door type, the same for every door of that type
-        cw = dr['values'].get('OB_Door_ClearWidth')
+        cw = dr['values'].get('OB_Door_WidthClear')
         key = (dr['type'], dr.get('width_mm'))
         assert widths.setdefault(key, cw) == cw, ('one door type, two clear widths', key)
         v = dict(dr['values'])

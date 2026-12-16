@@ -101,7 +101,7 @@ def triplex(s, n):
             a.update(name='SA-2-DB', room='F2 Double bedroom', level='Level 2')
             s['alarms'].append(a)
         g = [r for r in s['stairs'][0]['railings'] if r['kind'] == 'Guard'][0]
-        g['values']['OB_Guard_InfillMaxOpening'] = 95
+        g['values']['OB_Guard_InfillOpeningMax'] = 95
         code(s, 'smoke-alarms-bedrooms', result='pass', why='SA-2-DB added in the F2 double bedroom')
         code(s, 'guard-openings', result='pass', why='Guard infill reduced to 95 mm')
     if n == 5:
@@ -112,12 +112,12 @@ def triplex(s, n):
                 {'id': '%d-well-w' % k, 'level': lv, 'from': [5200, 6200], 'to': [5200, 7200], 'height_mm': h, 'type': 'Generic - 150mm', 'values': {'OB_CombustibleConstruction': 1}}]
             s['windows'].append({'name': 'F%d Double bedroom window' % k, 'in_room': 'F%d Double bedroom' % k, 'wall': '%d-well-s' % k,
                                  'x_mm': 5900, 'sill_mm': 900, 'type': '0915 x 1220',
-                                 'values': {'OB_Window_ClearOpeningArea': 0.45, 'OB_Window_ClearOpeningMinDimension': 450, 'OB_Window_Egress': 1}})
+                                 'values': {'OB_Window_OpeningClearArea': 0.45, 'OB_Window_OpeningClearDimensionMin': 450, 'OB_Window_Egress': 1}})
         s['shafts'] = [{'name': 'Light well', 'base_level': 'Level 1', 'top_level': 'Level 3', 'base_offset_mm': 50, 'top_offset_mm': 3500,
                         'outline': [[5200, 6200], [6600, 6200], [6600, 7200], [5200, 7200]]}]
         w = by(s['windows'], 'name', 'F3 Bedroom 2 window')
         w['type'] = '0915 x 1220'
-        w['values'].update(OB_Window_ClearOpeningArea=0.45, OB_Window_ClearOpeningMinDimension=450, OB_Window_Egress=1)
+        w['values'].update(OB_Window_OpeningClearArea=0.45, OB_Window_OpeningClearDimensionMin=450, OB_Window_Egress=1)
         by(s['alarms'], 'name', 'SA-3-B1')['values']['OB_SmokeAlarm_Interconnected'] = 1
         code(s, 'bedroom-escape-size', 'F3 Bedroom 2', result='pass', why='Window changed to 0915 x 1220: 0.45 m2 and 450 mm')
         code(s, 'bedroom-escape-size', 'F1 Double bedroom', result='pass', why='New window onto the light well, 0.45 m2 and 450 mm')
@@ -128,11 +128,11 @@ def walkup(s, n):
     corridor3 = by(s['rooms'], 'name', 'Corridor 3')['values']
     u202 = by(s['doors'], 'name', 'U202 entry')
     if n in (1, 2, 5):   # no landing closet: corridor 3 at full width
-        corridor3['OB_Room_ClearWidth'] = 1700
+        corridor3['OB_Room_WidthClear'] = 1700
         code(s, 'corridor-width', 'Corridor 3', result='pass', why='No closet in the landing (yet / any more): 1700 mm')
     if n in (1, 2):      # U202 keeps its original 864 mm door
         u202['type'] = '0864 x 2032mm'
-        u202['values'].update(OB_Door_ClearWidth=820)
+        u202['values'].update(OB_Door_WidthClear=820)
         code(s, 'door-width', 'U202 Living', result='pass', why='Original 864 mm door, 820 mm clear')
     if n == 1:
         for k in ('windows', 'alarms', 'furniture'): s[k] = []

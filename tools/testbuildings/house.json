@@ -1,6 +1,6 @@
 {
   "name": "house",
-  "about": "Two-storey house over a basement secondary suite (two dwelling units). Stair from Level 1 to Level 2 with railings on both sides. Parameter set-up mistakes: OB_Headroom has a home-made GUID, OB_Building_StoreysAboveGrade is misspelled OB_Building_StoreyAboveGrade, and OB_Guard_InfillMaxOpening is bound as an instance parameter. Value mistakes: OB_Site_Municipality is a placeholder and Kitchen on Level 1 has no OB_Room_Use. Code problems: stair risers about 215 mm, headroom 1900 mm, handrail 800 mm, guard 850 mm with 120 mm openings, Bedroom 2 window too small, suite bedroom alarm not interconnected.",
+  "about": "Two-storey house over a basement secondary suite (two dwelling units). Stair from Level 1 to Level 2 with railings on both sides. Parameter set-up mistakes: OB_Headroom has a home-made GUID, OB_Building_StoreysAboveGrade is misspelled OB_Building_StoreyAboveGrade, and OB_Guard_InfillOpeningMax is bound as an instance parameter. Value mistakes: OB_Site_Municipality is a placeholder and Kitchen on Level 1 has no OB_Room_Use. Code problems: stair risers about 215 mm, headroom 1900 mm, handrail 800 mm, guard 850 mm with 120 mm openings, Bedroom 2 window too small, suite bedroom alarm not interconnected.",
   "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
   "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/house.rvt",
   "families": {
@@ -279,14 +279,14 @@
       "guid": "openbep"
     },
     {
-      "name": "OB_Window_ClearOpeningArea",
+      "name": "OB_Window_OpeningClearArea",
       "on": "Windows",
       "type": "Area",
       "binding": "instance",
       "guid": "openbep"
     },
     {
-      "name": "OB_Window_ClearOpeningMinDimension",
+      "name": "OB_Window_OpeningClearDimensionMin",
       "on": "Windows",
       "type": "Length",
       "binding": "instance",
@@ -360,7 +360,7 @@
       "why": "Right name, but typed into a new shared parameter file instead of loaded from OpenBEP, so the GUID is not OpenBEP's."
     },
     {
-      "name": "OB_Guard_InfillMaxOpening",
+      "name": "OB_Guard_InfillOpeningMax",
       "on": "Railings",
       "type": "Length",
       "binding": "instance",
@@ -510,8 +510,8 @@
       "sill_mm": 1200,
       "type": "0915 x 1220",
       "values": {
-        "OB_Window_ClearOpeningArea": 0.4,
-        "OB_Window_ClearOpeningMinDimension": 400
+        "OB_Window_OpeningClearArea": 0.4,
+        "OB_Window_OpeningClearDimensionMin": 400
       }
     },
     {
@@ -529,8 +529,8 @@
       "sill_mm": 900,
       "type": "0915 x 1220",
       "values": {
-        "OB_Window_ClearOpeningArea": 0.5,
-        "OB_Window_ClearOpeningMinDimension": 500
+        "OB_Window_OpeningClearArea": 0.5,
+        "OB_Window_OpeningClearDimensionMin": 500
       }
     },
     {
@@ -540,8 +540,8 @@
       "sill_mm": 900,
       "type": "0406 x 1830",
       "values": {
-        "OB_Window_ClearOpeningArea": 0.3,
-        "OB_Window_ClearOpeningMinDimension": 380
+        "OB_Window_OpeningClearArea": 0.3,
+        "OB_Window_OpeningClearDimensionMin": 380
       }
     }
   ],
@@ -632,7 +632,7 @@
           "kind": "Guard",
           "height_mm": 850,
           "values": {
-            "OB_Guard_InfillMaxOpening": 120
+            "OB_Guard_InfillOpeningMax": 120
           }
         }
       ]
@@ -710,7 +710,7 @@
       {
         "check": "guard openings",
         "result": "fail",
-        "why": "OB_Guard_InfillMaxOpening 120 mm is over 100 mm",
+        "why": "OB_Guard_InfillOpeningMax 120 mm is over 100 mm",
         "rule": "guard-openings",
         "routes": [
           "ifc"
@@ -743,7 +743,7 @@
         "why": "Revit's VIM export leaves out stairs, and the IFC route drops shared-parameter GUIDs, so a home-made GUID cannot be told apart from OpenBEP's on either route."
       },
       {
-        "param": "OB_Guard_InfillMaxOpening",
+        "param": "OB_Guard_InfillOpeningMax",
         "kind": "instance-type",
         "why": "Railings are not in the native export, and IFC flattens type and instance values, so the binding is lost."
       },

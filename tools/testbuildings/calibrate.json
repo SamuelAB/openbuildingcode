@@ -67,7 +67,7 @@
       "of": "OB_SmokeAlarm_Interconnected"
     },
     {
-      "name": "OB_Window_ClearOpeningArea",
+      "name": "OB_Window_OpeningClearArea",
       "on": "Windows",
       "type": "Area",
       "binding": "instance",
@@ -115,7 +115,7 @@
       "x_mm": 1750,
       "sill_mm": 900,
       "values": {
-        "OB_Window_ClearOpeningArea": 0.25
+        "OB_Window_OpeningClearArea": 0.25
       }
     }
   ],
@@ -177,7 +177,7 @@
         "check": "bedroom window opening",
         "result": "fail",
         "where": "Bedroom",
-        "why": "OB_Window_ClearOpeningArea 0.25 m2 is under 0.35 m2",
+        "why": "OB_Window_OpeningClearArea 0.25 m2 is under 0.35 m2",
         "rule": "bedroom-escape-size",
         "routes": [
           "ifc"
@@ -202,7 +202,7 @@
     ],
     "cannot_see": [
       {
-        "param": "OB_Window_ClearOpeningArea",
+        "param": "OB_Window_OpeningClearArea",
         "kind": "instance-type",
         "why": "Neither route shows it: the native Revit 2020 VIM export without geometry leaves out family instances, and the IFC export writes the value on the window without saying whether it was a type or instance parameter."
       }

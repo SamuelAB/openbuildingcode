@@ -368,7 +368,7 @@
       ['What each room is used for', [...new Set(plan.rooms.map(r => r.use.toLowerCase()))].join(', '), 'OB_Room_Use'],
       ['Where people sleep, and how many', people, 'OB_Room_Sleeping, OB_OccupantLoad'],
       ['Doors and the rooms they join', plan.doors.length + ' doors', 'From Room, To Room'],
-      ['Clear width of each door', Math.min.apply(null, plan.doors.map(d => d.clear * 1000)) + ' to ' + Math.max.apply(null, plan.doors.map(d => d.clear * 1000)) + ' mm', 'OB_Door_ClearWidth'],
+      ['Clear width of each door', Math.min.apply(null, plan.doors.map(d => d.clear * 1000)) + ' to ' + Math.max.apply(null, plan.doors.map(d => d.clear * 1000)) + ' mm', 'OB_Door_WidthClear'],
       ['Doors normally left open', plan.doors.filter(d => d.normally_open).length + ' of ' + plan.doors.length, 'OB_NormallyOpen, OB_SelfClosing'],
       ['Rooms open to each other with no door', (plan.openings || []).length + ' (found from the walls)', 'geometry'],
       ['Windows and their sill heights', plan.windows.length + ' windows', 'IfcWindow'],

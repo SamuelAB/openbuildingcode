@@ -1,6 +1,6 @@
 {
  "name": "fourplex",
- "about": "Two-storey four-unit building: two suites per floor off a shared public corridor, one exit stair hall. Corridor and stair walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Seeded code problems: Level 2 south corridor wall rated 45 min (needs 1 h), Level 2 corridor 1000 mm clear (needs 1100 mm), U202 entry door 760 mm clear (needs 800 mm). Parameter set-up mistake: OB_Room_Suite and OB_Room_ClearWidth are not yet in the OpenBEP library (proposed in the open OpenBEP branch).",
+ "about": "Two-storey four-unit building: two suites per floor off a shared public corridor, one exit stair hall. Corridor and stair walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Seeded code problems: Level 2 south corridor wall rated 45 min (needs 1 h), Level 2 corridor 1000 mm clear (needs 1100 mm), U202 entry door 760 mm clear (needs 800 mm). Parameter set-up mistake: OB_Room_Suite and OB_Room_WidthClear are not yet in the OpenBEP library (proposed in the open OpenBEP branch).",
  "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
  "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/fourplex.rvt",
  "levels": [
@@ -333,14 +333,14 @@
    "guid": "a82ef122-0ca0-5fa2-8151-357512b54f8e"
   },
   {
-   "name": "OB_Room_ClearWidth",
+   "name": "OB_Room_WidthClear",
    "on": "Rooms",
    "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_Door_ClearWidth",
+   "name": "OB_Door_WidthClear",
    "on": "Doors",
    "type": "Length",
    "binding": "instance",
@@ -461,7 +461,7 @@
     "OB_MajorOccupancy": "C",
     "OB_Room_Use": "Public corridor",
     "OB_Room_Sleeping": 0,
-    "OB_Room_ClearWidth": 1600
+    "OB_Room_WidthClear": 1600
    }
   },
   {
@@ -532,7 +532,7 @@
     "OB_MajorOccupancy": "C",
     "OB_Room_Use": "Public corridor",
     "OB_Room_Sleeping": 0,
-    "OB_Room_ClearWidth": 1000
+    "OB_Room_WidthClear": 1000
    }
   },
   {
@@ -555,7 +555,7 @@
    "x_mm": 9750,
    "type": "0864 x 2032mm",
    "values": {
-    "OB_Door_ClearWidth": 820
+    "OB_Door_WidthClear": 820
    }
   },
   {
@@ -564,7 +564,7 @@
    "x_mm": 9750,
    "type": "0864 x 2032mm",
    "values": {
-    "OB_Door_ClearWidth": 820
+    "OB_Door_WidthClear": 820
    }
   },
   {
@@ -573,7 +573,7 @@
    "y_mm": 5000,
    "type": "0915 x 2032mm",
    "values": {
-    "OB_Door_ClearWidth": 860
+    "OB_Door_WidthClear": 860
    }
   },
   {
@@ -582,7 +582,7 @@
    "x_mm": 9750,
    "type": "0864 x 2032mm",
    "values": {
-    "OB_Door_ClearWidth": 820
+    "OB_Door_WidthClear": 820
    }
   },
   {
@@ -591,7 +591,7 @@
    "x_mm": 9750,
    "type": "0762 x 2032mm",
    "values": {
-    "OB_Door_ClearWidth": 760
+    "OB_Door_WidthClear": 760
    }
   },
   {
@@ -600,7 +600,7 @@
    "y_mm": 5000,
    "type": "0915 x 2032mm",
    "values": {
-    "OB_Door_ClearWidth": 860
+    "OB_Door_WidthClear": 860
    }
   },
   {
@@ -609,7 +609,7 @@
    "y_mm": 7000,
    "type": "0915 x 2134mm",
    "values": {
-    "OB_Door_ClearWidth": 860
+    "OB_Door_WidthClear": 860
    }
   }
  ],
@@ -650,7 +650,7 @@
     "rule": "corridor-width",
     "where_has": "Corridor 2",
     "result": "fail",
-    "why": "Seeded: the level 2 corridor OB_Room_ClearWidth is 1000 mm, under 1100 mm"
+    "why": "Seeded: the level 2 corridor OB_Room_WidthClear is 1000 mm, under 1100 mm"
    },
    {
     "check": "public corridor width",
