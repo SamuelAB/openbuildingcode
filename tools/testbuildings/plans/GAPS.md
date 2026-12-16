@@ -82,3 +82,8 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 4. **With no wall flagged OB_FireCompartmentBoundary (walk-up V1), separate-residential-suites gives no result at all,** only a reader warning. A dashboard comparing versions sees the rule appear from nowhere in V2 instead of moving from missing-info to a result.
 5. **The VIM Flex workflows were not run per version.** The vim-flex MCP server timed out on every connect (CONNECT_TIMEOUT) in this session. The per-version results come from `check_vim.js` and `fill_vim.js` only.
 6. **Uploading to VIM's server needs a VIM account sign-in.** The Revit exporter (Vim.Revit.ExporterUI 1.5.9.6) has its own Sign In, "With upload" and cloud browser. No CLI on this machine uploads without signing in. Nothing was uploaded: the upload waits for the OpenBEP v0.85 parameter rename, which `versions.py` will apply through its `RENAME` table.
+
+## VIM Flex workflows (found 2026-12-16, walk-up V5 loaded locally in Flex 1.5.9.6)
+- BuildingCodeCheck and ComplianceDashboards both stop with "The check could not run: Cannot read properties of undefined (reading 'digest')" and the header shows "no model". The cause is in engine.js `sha256()`: it falls through to `crypto.subtle.digest`, but `crypto.subtle` is undefined in Flex's workflow webview (not a secure context). It needs a pure-JS SHA-256 fallback. These dashboards belong to the dashboard thread; I didn't change them.
+- Flex "Import…" rejects a raw `.vxwf` ("file is not a readable workflow package"). Copying the workflow folder into the user Workflows folder and pressing Refresh works.
+- I found no visible way to open a VIM from the VIM server inside Flex; I used the local file.
