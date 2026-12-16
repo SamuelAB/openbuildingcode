@@ -147,6 +147,14 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   const nq2 = OBCQuality.quality({ ...ncols, dName: [nn, tn], dType: ['autodesk.spec:spec.int64-2.0.0', 'autodesk.spec:spec.string-2.0.0'], dGuid: [R[nn].guid, R[tn].guid] }, R);
   ok(!nwt && !(nq2.params.find(p => p.name === nn) || { problems: [] }).problems.some(x => x.kind === 'wrong-type'), `a NUMBER parameter (${nn}) stored as a Revit slope or int64 spec is the right type`);
 
+  // VIM Flex's workflow view has no crypto.subtle: the engine must still check, with the same digests
+  const realCrypto = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+  Object.defineProperty(globalThis, 'crypto', { value: {}, configurable: true, writable: true });
+  let noSubtle;
+  try { noSubtle = await OBCFlex.run(cols, 'sample.vim', { OBCVim, OBCEngine, OBCPresence, OBCQuality, data: D, created: '2026-01-01T00:00:00.000Z' }); }
+  finally { Object.defineProperty(globalThis, 'crypto', realCrypto); }
+  ok(noSubtle.report.id === base.report.id && noSubtle.report.rulesets.every((r, i) => r.digest === base.report.rulesets[i].digest), 'with no crypto.subtle (VIM Flex), the check runs and gives the same report id and ruleset digests');
+
   // 5. versions
   ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');
   const tp = PLANS.find(p => p.id === 'mtl_triplex');
