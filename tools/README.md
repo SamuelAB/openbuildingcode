@@ -23,3 +23,7 @@ Limits: tables and figures are extracted imperfectly from PDF, so some "changes"
 ## OpenBEP parameter register
 
 `build_openbep_register.py` builds `data/openbep-register.json` and `data/openbep/to-add.csv` (shown on `openbep.html` and as parameter chips on `prove.html`) from `data/openbep/needs.json`, checked against OpenBEP's own parameter list (`data/openbep/openbep-parameters.csv` and `openbep-families.csv`, copied from github.com/SamuelAB/openbep). When a check starts reading a new model fact, add it to `needs.json` and rerun. When OpenBEP adds parameters, download the two CSV files again over the copies and rerun: proposed names that now exist make the build fail, so move them out of `new`.
+
+## Clear Code for the Fire, Plumbing and Energy codes
+
+`build_code_volume.py CODE batch*.json` (CODE = NFC, NPC or NECB) merges writer batches into `data/code/<code>2020.json`, logs their bugs in `data/issues.json` (CA-5xx Plumbing, CA-6xx Energy, CA-7xx Fire; a rerun replaces that range) and writes the rewrite status into `data/code/codemap-<CODE>.json`. It reads the Article list from that code map file, so it needs no PDF. `build_codemap_codes.py` keeps that status when it rebuilds the code map files. Every new bug needs a drawing in `assets/art.js`.
