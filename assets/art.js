@@ -283,6 +283,14 @@
     R(14, 20, 64, 70, 'f', 2) + R(40, 86, 16, 6, 'bs', 1) + G('blink', T(46, 60, '?', 'tb'), { t: 2 }) +
     [['closet', '610'], ['room', '760'], ['utility', '810']].map(([t, w], i) => G('pop', T(92, 36 + i * 22, t, 'sm', 'start') + T(146, 36 + i * 22, w + ' mm', 'tb sm', 'end'), { d: .4 + i * .5, t: 6 })).join('')];
 
+  S['CA-037'] = ['Plain hollow block cracks and leaks when soil pushes on it; block with steel, grout, a bond beam and a drain holds. The code allows the plain kind for shallow soil, and about 100 Quebec towns ban both.',
+    T(40, 12, 'plain block', 'tb sm') + R(8, 30, 20, 58, 'ws', 0) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => R(28, 24 + i * 8, 14, 8, 'f', 0)).join('') +
+    G('move', arrow(12, 52, 24, 52, 'b'), { x: 2 }) + G('blink', P('M28 49l5 1l4-1l5 1', 'b'), { t: 2 }) +
+    [0, 1, 2].map(i => G('pop', C(48 + i * 4, 58 + i * 6, 1.6, 'bf'), { d: i * .5, t: 4 })).join('') + L(42, 88, 66, 88, 's') +
+    T(120, 12, 'reinforced block', 'tg sm') + R(88, 30, 20, 58, 'ws', 0) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => R(108, 24 + i * 8, 14, 8, i ? 'f' : 'as', 0)).join('') +
+    L(115, 24, 115, 92, 'a') + C(102, 86, 3, 'gs') + L(122, 88, 146, 88, 's') + G('pop', check(138, 52, 6), { t: 5 }) +
+    T(80, 104, 'fix the code rule, drop the town bans', 'tm sm')];
+
   S['CA-030'] = ['A lobbying return lists meetings and subjects, but the line for money spent on lobbying is blank.',
     R(30, 8, 100, 92, 'f', 4) + T(80, 22, 'Lobbying return') + [['Subject', 'g'], ['Meetings', 'g'], ['Public funding', 'g']].map(([t], i) => T(40, 40 + i * 14, t, 'sm', 'start') + check(118, 37 + i * 14, 4.5)).join('') +
     T(40, 84, 'Spent on lobbying', 'sm', 'start') + G('blink', R(104, 77, 20, 10, 'bs', 2) + T(114, 85, '?', 'tb sm'), { t: 2 })];

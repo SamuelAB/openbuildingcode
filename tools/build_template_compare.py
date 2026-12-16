@@ -32,6 +32,10 @@ TASTE = 'Taste as a building rule'
 EXISTING = r'existing|within \d+ (months|days)|rental|rooming|boarding|seniors|lodging|guest|resource housing|residence'
 
 
+# block bans and poured-only rules: a local answer to a national code gap, not the towns' fault (bug CA-037)
+BLOCK_TAG = 'Block banned: national code gap'
+POUR_TAG = 'Poured concrete only: national code gap'
+
 def judge(sid, v, n, prov):
     """Return (kind, tag, why) for one rule. v = our summary of the rule, n = its number if any."""
     if sid == 'code-edition':
@@ -55,11 +59,11 @@ def judge(sid, v, n, prov):
         return 'same', '', ''
     if sid == 'foundation-type':
         if has(r'screw piles (are )?banned|block foundations and screw piles are banned', v):
-            return 'bad', 'Bans foundations the code allows', 'Bans screw piles, block and wood foundations outright. The code allows each when designed for the soil; no reason is given.'
+            return 'bad', 'Bans foundations the code allows', 'Bans screw piles, block and wood foundations outright. The block ban answers a national code gap (bug CA-037), but screw piles and wood foundations are allowed by the code when designed for the soil, and no reason is given for ruling them out.'
         if has(r'engineer|professional|concrete block|blocks|insulated slab|stone|piles, pilotis|slab-on-grade or frost wall|or the other foundations|meeting the quebec|wood foundations|(piles|piers) (are )?allowed(?! only)|or concrete, steel or wood piers|permanent foundations\.', v):
             return 'same', '', ''
         if has(r'only (cast|poured|monolithic)|(poured|cast-in-place|cast|monolithic)[^.;]*(foundation|footing|wall)|foundations? (must be|of) (poured|cast)|concrete foundations? (set|with)', v) and not has(r'screw piles anchored|composite', v):
-            return 'bad', 'Poured concrete only', 'Allows only poured concrete for a main building. The code also allows block, insulated forms and engineered piles; the by-law gives no reason to rule them out.'
+            return 'diff', POUR_TAG, 'Allows only poured concrete for a main building. Behind it is a national code gap: the code still lets plain, unreinforced block hold back shallow soil, and that is how block basements crack and leak. The fix belongs in the national code (bug CA-037), not in each town; insulated forms and engineered piles should stay allowed.'
         return 'same', '', ''
     if sid == 'block-foundation':
         if has(r'flood', v) and not has(r'banned for (the foundation wall of a )?main|not allowed for main', v):
@@ -68,7 +72,7 @@ def judge(sid, v, n, prov):
             return 'same', '', ''
         if has(r'engineer', v):
             return 'same', '', ''
-        return 'bad', 'Bans concrete block foundations', 'Rules out concrete block, which the code allows, with no stated reason.'
+        return 'diff', BLOCK_TAG, 'Rules out concrete block. The national code still lets plain, unreinforced block hold back shallow soil, and that is how block basements crack and leak, so the ban is an understandable answer to a gap in the national code. The fix belongs there (national bug CA-037): require reinforced block wherever it holds back soil, and towns no longer need the ban.'
     if sid == 'foundation-depth':
         if n is not None:
             return 'diff', f'Own depth: {n:g} m', 'Names one depth for the whole town. The code sets depth by soil and frost; towns that name a depth use 11 different ones.'
@@ -284,9 +288,9 @@ for k, t in T.items():
                 best = f
         fs.append(best)
     # one finding, not two, when a town both asks for poured concrete and bans block
-    if any(f['s'] == 'foundation-type' and f['k'] == 'bad' for f in fs):
+    if any(f['s'] == 'foundation-type' and f.get('tag') in (POUR_TAG, 'Bans foundations the code allows') for f in fs):
         for f in fs:
-            if f['s'] == 'block-foundation' and f['k'] == 'bad':
+            if f['s'] == 'block-foundation' and f.get('tag') == BLOCK_TAG:
                 f['k'], f['tag'] = 'diff', 'Covered by the poured-concrete rule'; f.pop('why', None)
     for i, it in enumerate(t['other']):
         for pat, kind, tag, why in OTHER:
@@ -310,8 +314,10 @@ for k, o in out.items():
         if f['k'] in ('good', 'bad', 'bug'):
             e = tags.setdefault((f['k'], f['tag']), {'k': f['k'], 'tag': f['tag'], 'why': f.get('why', ''), 'towns': []})
             if k not in e['towns']: e['towns'].append(k)
+# towns whose block or poured-only rule traces back to the national code gap (bug CA-037)
+block_gap = sorted(k for k, o in out.items() if any(f.get('tag') in (BLOCK_TAG, POUR_TAG) or (f['s'] == 'foundation-type' and f.get('tag') == 'Bans foundations the code allows') for f in o['f']))
 issues = sorted(tags.values(), key=lambda e: (KINDS.index(e['k']), -len(e['towns'])))
-json.dump({'as_of': towns_doc['as_of'], 'read': read, 'totals': totals, 'towns_with': flag, 'issues': issues, 'clauses': clause_stats, 'towns': out},
+json.dump({'as_of': towns_doc['as_of'], 'read': read, 'totals': totals, 'towns_with': flag, 'issues': issues, 'block_gap': block_gap, 'clauses': clause_stats, 'towns': out},
           open(os.path.join(D, 'compare.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # a small file for the town summaries on the maps: only the flagged tags per town
