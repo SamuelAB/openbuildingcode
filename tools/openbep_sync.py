@@ -56,7 +56,10 @@ def fetch(url):
 def load(path=None):
     if path:
         return json.load(open(path, encoding='utf-8'))
-    return json.loads(fetch(URL).decode('utf-8'))
+    try:
+        return json.loads(fetch(URL).decode('utf-8'))
+    except Exception as e:  # say what failed in one line, not a traceback
+        sys.exit(f'Could not read {URL}: {e}')
 
 
 def proposals():
