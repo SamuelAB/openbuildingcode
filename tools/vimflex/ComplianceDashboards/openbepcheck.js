@@ -49,13 +49,15 @@
     const cat = e => { const x = catName[elCat[e]] || ''; return fromIfc && /^Ifc/.test(x) && catParam.has(e) ? catParam.get(e) : x; };
     // in a category placed as family instances, the family's own element (no values) is not a design element
     const inst = new Set(fiEl.filter(x => x >= 0)), instCats = new Set(); for (const x of inst) instCats.add(elCat[x]);
-    const elements = [], seenUid = new Set();
+    const elements = [], seenUid = new Map();
     for (let e = 0; e < elCat.length; e++) {
       if (typeEls.has(e)) continue;
       if (instCats.has(elCat[e]) && !inst.has(e)) continue;
       const category = cat(e); if (!category || !planCats.has(norm(category))) continue;
       // Revit 2027's own VIM export writes each room twice with one UniqueId: an element is counted once
-      if (elUid[e]) { const k = norm(category) + '|' + elUid[e]; if (seenUid.has(k)) continue; seenUid.add(k); }
+      // (the values of the second copy fill what the first lacks)
+      if (elUid[e]) { const k = norm(category) + '|' + elUid[e], kept = seenUid.get(k);
+        if (kept) { for (const [n, v] of Object.entries(vals.get(e) || {})) if (!(n in kept.values) || (kept.values[n] === '' && v !== '')) kept.values[n] = v; continue; } }
       const t = typeOf.get(e), own = vals.get(e) || {}, ty = t !== undefined ? vals.get(t) || {} : {};
       const values = { ...ty };
       for (const [k, v] of Object.entries(own)) if (v !== '' || !(k in values)) values[k] = v;
@@ -66,7 +68,8 @@
       // has a Function is a basic (or stacked) wall: curtain walls and in-place walls have none.
       let family = elFamily[e] || '';
       if (!family && norm(category) === 'walls') { const fn = Object.keys(values).find(k => norm(k) === 'function'); family = /curtain/i.test(type) ? 'Curtain Wall' : /stacked/i.test(type) ? 'Stacked Wall' : fn ? 'Basic Wall' : ''; }
-      elements.push({ id: elId[e] == null ? e : Number(elId[e]), uniqueId: elUid[e] || undefined, category, family, type, ...(lv !== undefined ? { level: lv || '' } : {}), values, _ix: e });
+      const item = { id: elId[e] == null ? e : Number(elId[e]), uniqueId: elUid[e] || undefined, category, family, type, ...(lv !== undefined ? { level: lv || '' } : {}), values, _ix: e };
+      elements.push(item); if (elUid[e]) seenUid.set(norm(category) + '|' + elUid[e], item);
     }
     return { format: 'openbep-model-snapshot', formatVersion: '0.1', document: { title: meta.title || 'model', role: meta.role || 'ARCH', workshared: meta.workshared ?? null, revitVersion: meta.revitVersion ?? null },
       plan: { name: (F.plan || {}).name || null, fingerprint: (F.plan || {}).fingerprint || null }, exported: meta.exported || null, trigger: 'manual', addin: { name: 'openbuildingcode VIM Flex compliance dashboards', version: '0.1.0' },
@@ -138,6 +141,15 @@
     return out;
   }
 
-  const api = { snapshot, evaluate, codeParamsNotInPlan, onlyOn, STATES };
+  // The OpenBEP parameters the code check reads (presence.js groups), counted as tools/testbuildings/fill_vim.js counts
+  // them: every element of a group times every parameter of the group is one slot. A different measure from the plan's.
+  function presenceFill(presence) {
+    const t = { all: [0, 0], reads: [0, 0] };
+    for (const g of presence || []) { const n = g.element === 'project' ? 1 : g.elements.length; if (!n) continue;
+      for (const p of g.params) for (const k of p.reads ? ['all', 'reads'] : ['all']) { t[k][0] += p.filled; t[k][1] += n; } }
+    return { all: { filled: t.all[0], slots: t.all[1] }, reads: { filled: t.reads[0], slots: t.reads[1] } };
+  }
+
+  const api = { snapshot, evaluate, codeParamsNotInPlan, presenceFill, onlyOn, STATES };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.OBCPlanCheck = api;
 })(typeof window !== 'undefined' ? window : globalThis);

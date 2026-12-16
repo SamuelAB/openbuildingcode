@@ -68,6 +68,13 @@
       let m = params.get(e); if (!m) params.set(e, m = {});
       m[dName[pDesc[i]]] = { raw: k >= 0 ? v.slice(0, k) : v, shown: k >= 0 ? v.slice(k + 1) : v, type: dType[pDesc[i]] || '' };
     }
+    // a room written twice: the copy that is dropped may be the one carrying the values (OB_RoomUse...), so its values
+    // fill what the kept copy lacks
+    for (const [drop, keep] of dd.keptEl || []) {
+      const a = params.get(drop); if (!a) continue;
+      let m = params.get(keep); if (!m) params.set(keep, m = {});
+      for (const [k, x] of Object.entries(a)) if (!m[k] || (m[k].raw === '' && x.raw !== '')) m[k] = x;
+    }
     const typeEl = new Map(); for (let i = 0; i < fiEl.length; i++) if (fiType[i] >= 0) typeEl.set(fiEl[i], ftEl[fiType[i]]);
     // a window or door's From/To room (Revit fills these on family instances even where the element's own RoomIndex is empty)
     const sideRooms = new Map(); for (let i = 0; i < fiEl.length; i++) { const r = [fiFrom[i], fiTo[i]].filter(x => x !== null && x !== undefined && x >= 0); if (r.length) sideRooms.set(fiEl[i], r); }
@@ -150,7 +157,9 @@
     // building facts given as parameters on any element (models converted from IFC put them on the building)
     let bArea; for (const [e, ps] of params) if (ps.building_area || ps['OBC building_area']) { bArea = obc(e, 'building_area'); break; }
     const ppBA = pp('OB_BuildingArea_m2');
-    if (ppBA && Number(ppBA.v) > 0) setBase('building_area', Number(ppBA.v), 'obc', where(ppBA));
+    // a Revit Area parameter is stored in square feet (a VIM from IFC keeps m2); a Number parameter is taken as m2
+    const baType = ppBA ? ((params.get(ppBA.e) || {})[ppBA.key] || {}).type || '' : '';
+    if (ppBA && Number(ppBA.v) > 0) setBase('building_area', /area/i.test(baType) && !fromIfc ? r1(Number(ppBA.v) * FT2) : Number(ppBA.v), 'obc', where(ppBA));
     else if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
     const levelOf = i => elLevel[i];
 

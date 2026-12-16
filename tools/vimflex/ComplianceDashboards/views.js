@@ -56,6 +56,7 @@
         <div class="tile"><b>${o.wrong}</b><span>values wrong</span></div>
         <div class="tile"><b>${r.snapshotElements}</b><span>elements checked</span></div>
       </div>
+      ${v.codeFill && v.codeFill.all.slots ? `<div class="note"><b>Code-check parameters: ${pc(100 * v.codeFill.all.filled / v.codeFill.all.slots)} filled</b> (${v.codeFill.all.filled} of ${v.codeFill.all.slots} slots${v.codeFill.reads.slots ? `; ${pc(100 * v.codeFill.reads.filled / v.codeFill.reads.slots)} of those the rules read` : ''}). This counts only the OpenBEP parameters the building code check uses. The score above counts everything the OpenBEP plan requires, built-in Revit values included (type mark, description, assembly code, IFC class, phase).</div>` : ''}
       <div class="muted">Plan: ${esc(plan.title)} · OpenBEP requirement file, milestone ${esc(r.milestone.id)} (target ${t} % per element type). Scored with OpenBEP's own evaluator, as the BEP Builder does.</div>
       <h3>By element type</h3>${types || '<div class="muted">No element of this model is in a category the plan names.</div>'}
       ${missing}

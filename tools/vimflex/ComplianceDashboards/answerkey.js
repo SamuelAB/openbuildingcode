@@ -109,13 +109,16 @@
     const c = k => cols[k] || [];
     const catName = c('catName'), elCat = c('elCat'), pEl = c('pEl'), pVal = c('pVal'), pDesc = c('pDesc'), dName = c('dName'), dType = c('dType');
     const fromIfc = catName.some(x => /^Ifc/.test(x || ''));
-    const isProj = e => /^(project information|ifcproject|ifcbuilding|ifcsite)$/i.test(catName[elCat[e]] || '');
+    // As the code check does (vim.js, presence.js): Project Information first, else any element that carries the value
+    // (a Revit 2027 export does not always give Project Information its category).
+    const isProj = e => /^(project information|informations sur le projet|ifcproject|ifcbuilding|ifcsite)$/i.test(catName[elCat[e]] || '');
+    const wanted = new Set(((project && project.parameters) || []).map(p => p.name));
     const got = new Map();
     for (let i = 0; i < pEl.length; i++) {
-      if (!isProj(pEl[i])) continue;
-      const nm = dName[pDesc[i]]; if (!nm) continue;
+      const nm = dName[pDesc[i]]; if (!nm || !wanted.has(nm)) continue;
       const v = String(pVal[i] ?? ''), k = v.indexOf('|'), raw = (k >= 0 ? v.slice(0, k) : v).trim(), shown = (k >= 0 ? v.slice(k + 1) : v).trim();
-      const o = got.get(nm); if (!o || (!o.raw && raw)) got.set(nm, { raw, shown, type: String(dType[pDesc[i]] || '') });
+      const rank = (isProj(pEl[i]) ? 2 : 0) + (raw || shown ? 1 : 0), o = got.get(nm);
+      if (!o || rank > o.rank) got.set(nm, { raw, shown, type: String(dType[pDesc[i]] || ''), rank, element: pEl[i] });
     }
     const T = x => String(x ?? '').normalize('NFC').trim().toLowerCase();
     const out = [];

@@ -9,7 +9,7 @@
   "mcpTools": [
     {
       "name": "obc_dashboard_plan",
-      "description": "Choose which bundled project plan (OpenBEP requirement file plus Open Building Code project file) and which milestone the compliance dashboards use, and which tab is shown. With no arguments, returns the current choice and the bundled plans.",
+      "description": "Choose which bundled project plan (OpenBEP requirement file plus Open Building Code project file) and which milestone the compliance dashboards use, and which tab is shown. With no arguments, returns the current choice and the bundled plans. Also returns the model name the workflow found and where it looked.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -27,6 +27,10 @@
               "openbep",
               "code"
             ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Which version the open model is (V1...); \"\" reads it from the file name, \"-\" means not a version"
           }
         }
       }

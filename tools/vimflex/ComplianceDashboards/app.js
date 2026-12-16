@@ -25,7 +25,7 @@ const panel = DS.createPanel(document.querySelector("#panel"), { title: "Complia
 const root = document.createElement("div"); root.className = "obc dash"; panel.body.appendChild(root);
 
 let base = null;   // { viewportId, cols, parsed, report, presence, quality, route, name, ms }
-let view = { tab: "openbep", plan: null, milestone: null };
+let view = { tab: "openbep", plan: null, milestone: null, version: "" };   // version: "" = from the file name, "-" = not a version, else V1...
 let dash = null;   // { openbep, code, versions } view models of the current plan
 const STORE = "obc-dash-history-v1";
 const loadHist = () => { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch { return {}; } };
@@ -38,14 +38,33 @@ function guessPlan(name) {
   return (PLANS.find(p => n.includes(p.id.toLowerCase())) || PLANS.find(p => p.keys.some(k => n.includes(k))) || PLANS[0] || {}).id || null;
 }
 
+// The model's file name tells the plan and the version (mtl_walkup_V5_2027-06-18.vim). VIM Flex does not always give it
+// as the viewport's name, so look in every place it may be, and keep what was seen for obc_dashboard_plan.
+async function modelName(vp, q) {
+  const seen = [];
+  const add = (where, v) => { if (typeof v === "string" && v.trim()) seen.push({ where, value: v.trim() }); };
+  for (const k of ["fileName", "filename", "file", "path", "url", "uri", "source", "name", "title", "label"]) { add("viewport." + k, vp[k]); if (vp[k] && typeof vp[k] === "object") for (const j of ["name", "fileName", "path", "url", "uri"]) add(`viewport.${k}.${j}`, vp[k][j]); }
+  for (const k of ["model", "vim", "document"]) if (vp[k] && typeof vp[k] === "object") for (const j of ["name", "fileName", "path", "url", "uri", "title"]) add(`viewport.${k}.${j}`, vp[k][j]);
+  try {
+    const t = await q("SELECT * FROM Vims");
+    const names = (t.schema && t.schema.fields ? t.schema.fields.map(f => f.name) : []).concat(["name", "fileName", "filename", "path", "url", "uri", "source", "title"]);
+    for (const c of [...new Set(names)]) { const col = t.column(c); if (!col) continue; for (let r = 0; r < Math.min(t.rowCount, 4); r++) { const v = col.get(r); if (typeof v === "string") add("Vims." + c, v); } }
+  } catch { /* no Vims table */ }
+  const base = v => v.split(/[\\/]/).pop().split("?")[0];
+  const pick = seen.find(x => /_V\d+/i.test(base(x.value))) || seen.find(x => /\.vim$/i.test(base(x.value))) || seen.find(x => /^mtl_/i.test(base(x.value))) || seen[0];
+  let name = pick ? base(pick.value) : "model";
+  if (!/\.vim$/i.test(name)) name += ".vim";
+  return { name, seen };
+}
+
 async function analyse(vp) {
   const t0 = performance.now();
   const q = sql => VimFlex.data.query(sql, { viewportId: vp.id });
   const { cols } = await OBCFlex.readColumns(q);
-  const name = (vp.name || vp.title || "model") + ".vim";
+  const { name, seen: nameSeen } = await modelName(vp, q);
   const out = await OBCFlex.run(cols, name, deps);
   const route = (cols.catName || []).some(c => /^Ifc/.test(c || "")) ? "ifc" : "native";
-  return { viewportId: vp.id, cols, name, route, ...out, ms: Math.round(performance.now() - t0) };
+  return { viewportId: vp.id, cols, name, nameSeen, route, ...out, ms: Math.round(performance.now() - t0) };
 }
 
 function compute() {
@@ -59,12 +78,15 @@ function compute() {
   const result = OBCPlanCheck.evaluate(F, snap, mid);
   dash.snapshot = snap;
   const openbepByMilestone = Object.fromEntries(F.milestones.map(m => [m.id, m.id === mid ? result : OBCPlanCheck.evaluate(F, snap, m.id)]));
-  dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence) };
+  dash.openbep = { plan, project: plan.project, result, notInPlan: OBCPlanCheck.codeParamsNotInPlan(F, mid, base.presence), codeFill: OBCPlanCheck.presenceFill(base.presence) };
   dash.code = { summary, project: plan.project, route: base.route,
     key: OBCKey.score(plan.project.expected || {}, base.report, base.parsed, base.quality, base.route),
     zoning: OBCKey.zoning(plan.project, base.parsed, base.report), notes: base.notes || [], values: OBCKey.projectValues(base.cols, plan.project) };
-  const ver = OBCTrend.parseName(base.name);
-  if (ver && plan.id.toLowerCase() === ver.base.toLowerCase()) addRecord(plan.id, OBCTrend.record({ ...ver, file: base.name, route: base.route, checked: new Date().toISOString() }, { openbepByMilestone, code: dash.code, quality: base.quality }));
+  const fromName = OBCTrend.parseName(base.name);
+  const pv = (plan.versions || []).find(v => v.id === view.version);
+  const ver = view.version === "-" ? null : pv ? { base: plan.id, version: pv.id, n: +pv.id.slice(1), date: pv.date } : fromName && plan.id.toLowerCase() === fromName.base.toLowerCase() ? fromName : null;
+  dash.version = ver;
+  if (ver) addRecord(plan.id, OBCTrend.record({ ...ver, file: base.name, route: base.route, checked: new Date().toISOString() }, { openbepByMilestone, code: dash.code, quality: base.quality }));
   const band = (plan.project.targets || {}).openbep_parameters_filled;
   dash.versions = { trend: OBCTrend.trend(history[plan.id] || [], plan.versions || []), milestone: mid, band: band ? band.map(x => x * 100) : null, current: ver && ver.version };
 }
@@ -74,6 +96,7 @@ function controls() {
   const ms = plan ? plan.requirements.milestones : [];
   return `<div class="controls">
     <label>Plan <select id="plan">${PLANS.map(p => `<option value="${esc(p.id)}"${p.id === view.plan ? " selected" : ""}>${esc(p.title)}</option>`).join("")}</select></label>
+    ${plan && (plan.versions || []).length ? `<label>This model is <select id="ver"><option value=""${view.version === "" ? " selected" : ""}>${dash.version && view.version === "" ? esc(dash.version.version) + " (from the file name)" : "from the file name: no version"}</option>${plan.versions.map(v => `<option value="${esc(v.id)}"${v.id === view.version ? " selected" : ""}>${esc(v.id)} · ${esc(v.date)}</option>`).join("")}<option value="-"${view.version === "-" ? " selected" : ""}>not a version</option></select></label>` : ""}
     ${ms.length ? `<label>Milestone <select id="ms">${ms.map(m => `<option value="${esc(m.id)}"${m.id === view.milestone ? " selected" : ""}>${esc(m.name)} (${m.targetPercent} %)</option>`).join("")}</select></label>` : ""}
   </div>
   <div class="tabs" role="tablist">
@@ -91,6 +114,7 @@ function render() {
     : view.tab === "openbep" ? OBCViews.openbep(v) : view.tab === "versions" ? OBCViews.versions(v) : OBCViews.code(v);
   root.innerHTML = controls() + `<div class="muted">${esc(base.name)} · ${base.route === "ifc" ? "VIM made from IFC" : "VIM from Revit"} · read in ${base.ms} ms</div>` + body;
   root.querySelector("#plan")?.addEventListener("change", e => { view.plan = e.target.value; view.milestone = null; refresh(); });
+  root.querySelector("#ver")?.addEventListener("change", e => { view.version = e.target.value; refresh(); });
   root.querySelector("#ms")?.addEventListener("change", e => { view.milestone = e.target.value; refresh(); });
   root.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { view.tab = b.dataset.tab; render(); paint(); }));
   root.querySelector("[data-tour]")?.addEventListener("click", () => tour ? stopTour() : startTour());
@@ -154,7 +178,9 @@ const shell = Widgets.createWorkflowShell({
     shell.setStatus("checking…"); root.innerHTML = '<div class="muted">Reading the model and checking it…</div>';
     try {
       base = await analyse(vp);
-      if (!view.plan || !PLANS.some(p => p.id === view.plan)) view.plan = guessPlan(base.name);
+      view.version = "";
+    const named = PLANS.find(p => base.name.toLowerCase().includes(p.id.toLowerCase()));
+    if (named) view.plan = named.id; else if (!view.plan || !PLANS.some(p => p.id === view.plan)) view.plan = guessPlan(base.name);
       await refresh();
       shell.setStatus(`checked in ${base.ms} ms`);
     } catch (e) {
@@ -172,7 +198,8 @@ if (VimFlex.mcp?.registerTool) {
     if (args.milestone) view.milestone = args.milestone;
     if (args.tab) view.tab = args.tab;
     if (base) void refresh();
-    return { plan: view.plan, milestone: view.milestone, tab: view.tab, plans: PLANS.map(p => ({ id: p.id, title: p.title, milestones: p.requirements.milestones.map(m => m.id) })) };
+    if (args.version !== undefined) { view.version = args.version; if (base) void refresh(); }
+    return { plan: view.plan, milestone: view.milestone, tab: view.tab, version: dash && dash.version, model: base && { name: base.name, nameSeen: base.nameSeen }, plans: PLANS.map(p => ({ id: p.id, title: p.title, milestones: p.requirements.milestones.map(m => m.id) })) };
   });
   void VimFlex.mcp.registerTool({ name: "obc_openbep_compliance" }, () => {
     const d = need(); if (!d.openbep) throw new Error("No OpenBEP plan is bundled.");

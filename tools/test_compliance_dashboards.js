@@ -134,6 +134,20 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   const dsnap = PC.snapshot(dcols, PLANS[0].requirements, {});
   ok(dsnap.elements.filter(e => e.category === 'Rooms').length === 1, 'a room written twice is one element in the OpenBEP snapshot');
 
+  // the dropped copy of a room may be the one with the values
+  const vcols = { ...dcols, elName: ['Room 7', 'Room 7', 'W1'], pEl: [1, 1], pDesc: [0, 1], pVal: ['Bedroom|Bedroom', '163|163 m²'], dName: ['OB_RoomUse', 'OB_BuildingArea'], dType: ['Text', 'autodesk.spec.aec:area-2.0.0'] };
+  const vb = OBCVim.build(vcols, 't.vim');
+  ok(vb.elements.some(e => e.kind === 'bedroom' && e.label === 'Room 7'), 'a room written twice keeps the values of the copy that is dropped (OB_RoomUse Bedroom on the second copy)');
+  const bcols = { ...vcols, roomEl: [0], elUid: ['u1', 'u2', 'w'], pVal: ['Public corridor|Public corridor', '1754.5|163 m²'] };
+  const bb = OBCVim.build(bcols, 't.vim'), barea = bb.elements[0].facts.building_area;
+  ok(Math.abs(barea - 163) < 0.5, `OB_BuildingArea stored by Revit in square feet reads as m² (${barea})`);
+  const dsnap2 = PC.snapshot(vcols, PLANS[0].requirements, {});
+  ok(dsnap2.elements.filter(e => e.category === 'Rooms').length === 1, 'a room written twice is one element in the snapshot');
+  const PVany = KEY.projectValues({ catName: ['Walls'], elCat: [0], pEl: [0], dName: ['OB_ZoneCode'], dType: ['Text'], pDesc: [0], pVal: ['0390|0390'] }, { parameters: [{ name: 'OB_ZoneCode', value: '0390', type: 'text' }] });
+  ok(PVany[0].state === 'match', 'project values are found on any element when the model has no Project Information category');
+  const pf = PC.presenceFill(base.presence);
+  ok(pf.all.slots > 0 && pf.all.filled <= pf.all.slots && pf.reads.slots <= pf.all.slots, `code-check parameter fill is counted as fill_vim.js does (${pf.all.filled}/${pf.all.slots})`);
+
   // Revit 2027 stores data types as Forge spec ids: text and integer parameters must not read as the wrong type
   const R = D.reference, tn = Object.keys(R).find(k => R[k].type === 'TEXT' && /^OB_/.test(k)), inn = Object.keys(R).find(k => R[k].type === 'INTEGER' && /^OB_/.test(k)), ln = Object.keys(R).find(k => R[k].type === 'LENGTH' && /^OB_/.test(k));
   const qcols = { catName: ['Doors'], elCat: [0], dName: [tn, inn, ln], dType: ['autodesk.spec:spec.string-2.0.0', 'autodesk.spec:spec.int64-2.0.0', 'autodesk.spec:spec.string-2.0.0'], dGuid: [R[tn].guid, R[inn].guid, R[ln].guid], dShared: ['True', 'True', 'True'], dInst: [], dStorage: [], pEl: [], pVal: [], pDesc: [] };
