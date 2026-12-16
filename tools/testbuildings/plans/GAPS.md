@@ -28,6 +28,9 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
    *Fix:* publish the evaluator as a small library the dashboards call, so every tool scores the same way.
 12. **Categories map to more than one element type.** water_heater claims both Mechanical and Plumbing Equipment; `unresolvedSplits` admits that Mechanical Equipment can't be split. slab and paving_parking both claim Floors.
 
+13. **"TBD" counts as a real value in the requirement file.** placeholders.always matches tbc and tba but not tbd, so "TBD" passes 21 requirements, for example every type_name and material, whose own placeholders have no TBD either. Found by the ComplianceDashboards thread.
+   *Fix:* add tbd to placeholders.always.
+
 ## Open Building Code
 
 1. **The project page and the OpenBEP register use different names.** `assets/project.js` writes OB_MaxBuildingHeight, OB_MaxStoreys, OB_SideSetback, OB_RearSetback and OB_MaxLotCoverage, plus OB_Latitude and OB_Longitude. The register (`data/openbep/reference.json`) uses OB_HeightMax, OB_StoreysMax, OB_SetbackSide, OB_SetbackRear and OB_LotCoverageMax, and has no latitude or longitude parameters. As a result, a model filled from project.html fails the OpenBEP check, and the zoning checks can't find their facts.
