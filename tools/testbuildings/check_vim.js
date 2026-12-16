@@ -48,6 +48,7 @@ async function columns(file) {
   }
   for (const e of exp.not_built || []) console.log(`skipped  ${e.kind}: ${e.why}`);
   for (const e of exp.cannot_see || []) console.log(`skipped  ${[e.param, e.kind, e.check].filter(Boolean).join(' ')}: ${e.why}`);
+  if (out.notes && out.notes.length) console.log('\nPlace and zoning\n  ' + out.notes.join('\n  '));
   if (out.parsed.warnings.length) console.log('\nReader warnings\n  ' + out.parsed.warnings.join('\n  '));
   if (all) {
     console.log('\nAll results that are not pass or not-applicable');

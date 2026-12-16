@@ -10,10 +10,12 @@ const SITES = {
     zoneSheet: 'http://www1.ville.montreal.qc.ca/CartesInteractives/plateau/zonage/RU_Zone_0390.pdf', uses: 'H.2-4', storeys_min: 3, storeys_max: 3,
     answers: { use: 'C', homes: 8, storeys: 3, area: 163, bedrooms: 16, sprinklered: false, combustible: true }, lot_m: [13.7, 17.5], lot_note: 'Assumed for this test (not surveyed): 13.7 x 17.5 m. Building 13.4 x 12.2 m set 2.6 m back from the street, so the rear yard is 2.7 m. Confirm the real lot on Infolot.', lat: 45.53097, lon: -73.57391 } };
 for (const [slug, s] of Object.entries(SITES)) {
-  const facts = { zone: { value: s.zone }, height_max_m: { value: 12.5 }, storeys_max: { value: s.storeys_max }, side_setback_min_m: { value: 1.5 }, rear_setback_min_m: { value: 3.0 }, coverage_max_pct: { value: 70 } };
+  const facts = { zone: { value: s.zone }, height_max_m: { value: 12.5 }, storeys_max: { value: s.storeys_max }, side_setback_min_m: { value: 1.5 }, rear_setback_min_m: { value: 3.0 }, coverage_max_pct: { value: 70 },
+    uses: { value: s.uses }, units_min: { value: 2 }, units_max: { value: 8 }, storeys_min: { value: s.storeys_min }, coverage_min_pct: { value: 30 } };
   const site = { address: s.address, town: 'Montréal', province: 'QC', lat: s.lat, lon: s.lon, code: applies.ruleset_stack_label, place: 'QC-montreal',
     zoning: { status: 'found', bylaw: { name: "Règlement d'urbanisme de l'arrondissement du Plateau-Mont-Royal (01-277)" }, facts } };
-  const params = P.build(s.answers, site);
+  // lot area (m2) from the lot size, so Start a project writes OB_SiteArea and lot coverage can be checked
+  const params = P.build({ ...s.answers, lot: Math.round(s.lot_m[0] * s.lot_m[1] * 10) / 10 }, site);
   const spec = JSON.parse(fs.readFileSync(tb + `mtl_${slug}.json`, 'utf8'));
   const out = {
     format: 'openbep-project/1', made_by: 'https://openbuildingcode.ca/project.html (OBCProject.build, run from Node for this test)',

@@ -26,26 +26,7 @@
    "rear_setback_min_m": 3,
    "coverage_min_pct": 30,
    "coverage_max_pct": 70
-  },
-  "lot_polygon_mm": [
-   [
-    -150,
-    -2600
-   ],
-   [
-    13550,
-    -2600
-   ],
-   [
-    13550,
-    14900
-   ],
-   [
-    -150,
-    14900
-   ]
-  ],
-  "lot_polygon_note": "Model coordinates, mm. Street side is y < 0. Front setback 2600 mm, rear yard 2700 mm."
+  }
  },
  "ruleset": {
   "applies": "https://openbuildingcode.ca/api/v1/applies/QC-montreal.json",
@@ -70,7 +51,8 @@
    "value": "4365-4375, rue Fabre, Montréal (Québec)",
    "type": "text",
    "from": "typed",
-   "label": "Site address"
+   "label": "Site address",
+   "builtin": "Project Address"
   },
   {
    "name": "OB_Municipality",
@@ -87,20 +69,22 @@
    "label": "Province or territory"
   },
   {
-   "name": "OB_Latitude",
+   "name": "Latitude",
    "value": 45.53097,
    "type": "number",
    "from": "address",
-   "label": "Latitude of the site",
-   "unit": "degrees"
+   "label": "Latitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
-   "name": "OB_Longitude",
+   "name": "Longitude",
    "value": -73.57391,
    "type": "number",
    "from": "address",
-   "label": "Longitude of the site",
-   "unit": "degrees"
+   "label": "Longitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
    "name": "OB_ApplicableCode",
@@ -132,6 +116,14 @@
    "unit": "m2"
   },
   {
+   "name": "OB_SiteArea",
+   "value": 239.8,
+   "type": "number",
+   "from": "typed",
+   "label": "Lot area",
+   "unit": "m2"
+  },
+  {
    "name": "OB_StoreysAboveGrade",
    "value": 3,
    "type": "integer",
@@ -155,7 +147,7 @@
   {
    "name": "OB_OccupantLoad",
    "value": 32,
-   "type": "integer",
+   "type": "number",
    "from": "worked-out",
    "label": "People the building is designed for (two per bedroom)"
   },
@@ -188,12 +180,40 @@
    "label": "Zoning by-law"
   },
   {
+   "name": "OB_ZoneUses",
+   "value": "H.2-4",
+   "type": "text",
+   "from": "zoning",
+   "label": "Uses the zone allows, as the by-law writes them"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest homes the zone allows"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "value": 8,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Most homes the zone allows"
+  },
+  {
    "name": "OB_HeightMax",
    "value": 12.5,
    "type": "number",
    "from": "zoning",
    "label": "Height the zone allows",
    "unit": "m"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "value": 3,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest storeys the zone allows"
   },
   {
    "name": "OB_StoreysMax",
@@ -219,47 +239,19 @@
    "unit": "m"
   },
   {
-   "name": "OB_LotCoverageMax",
-   "value": 70,
-   "type": "number",
-   "from": "zoning",
-   "label": "Share of the lot a building may cover",
-   "unit": "%"
-  },
-  {
-   "name": "OB_ZoneUses",
-   "value": "H.2-4",
-   "type": "text",
-   "from": "zoning",
-   "label": "Uses the zone allows"
-  },
-  {
-   "name": "OB_DwellingUnitsMin",
-   "value": 2,
-   "type": "integer",
-   "from": "zoning",
-   "label": "Dwellings the uses allow, at least"
-  },
-  {
-   "name": "OB_DwellingUnitsMax",
-   "value": 8,
-   "type": "integer",
-   "from": "zoning",
-   "label": "Dwellings the uses allow, at most"
-  },
-  {
-   "name": "OB_StoreysMin",
-   "value": 3,
-   "type": "integer",
-   "from": "zoning",
-   "label": "Storeys the zone requires, at least"
-  },
-  {
    "name": "OB_LotCoverageMin",
    "value": 30,
    "type": "number",
    "from": "zoning",
    "label": "Share of the lot a building must cover, at least",
+   "unit": "%"
+  },
+  {
+   "name": "OB_LotCoverageMax",
+   "value": 70,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building may cover",
    "unit": "%"
   }
  ],
@@ -322,7 +314,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "U001 Bedroom 1",
+    "where_has": "U001 Bedroom 1",
     "result": "fail",
     "why": "Seeded basement hopper, 0.30 m2 and 300 mm",
     "routes": [
@@ -332,7 +324,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "U002 Bedroom 1",
+    "where_has": "U002 Bedroom 1",
     "result": "pass",
     "why": "0.45 m2 and 450 mm",
     "routes": [
@@ -422,6 +414,5 @@
     "why": "Basement windows have 1300 mm sills. No OB parameter carries sill height above the floor yet, so 9.9.10.1 cannot be fully checked."
    }
   ]
- },
- "parameter_names": "Register names (data/openbep-register.json and PR 14), the same the Revit model carries."
+ }
 }

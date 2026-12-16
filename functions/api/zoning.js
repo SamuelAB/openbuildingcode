@@ -11,13 +11,16 @@ const FACTS = [
   ['zone', 'Zone'],
   ['uses', 'Buildings and uses allowed'],
   ['height_max_m', 'Maximum height', 'm'],
+  ['storeys_min', 'Minimum storeys'],
   ['storeys_max', 'Maximum storeys'],
   ['front_setback_min_m', 'Front setback, at least', 'm'],
   ['side_setback_min_m', 'Side setback, at least', 'm'],
   ['flanking_setback_min_m', 'Street-side setback on a corner lot, at least', 'm'],
   ['rear_setback_min_m', 'Rear setback, at least', 'm'],
+  ['coverage_min_pct', 'Share of the lot a building must cover, at least', '%'],
   ['coverage_max_pct', 'Share of the lot a building may cover, at most', '%'],
   ['far_max', 'Floor area allowed, as a multiple of the lot area'],
+  ['units_min', 'Homes in the building, at least'],
   ['units_max', 'Homes allowed on the lot, at most'],
   ['units_per_ha_max', 'Homes per hectare, at most'],
   ['lot_width_min_m', 'Lot width, at least', 'm'],
@@ -131,6 +134,30 @@ function findZone(table, codes) {
   return null;
 }
 
+async function picked(cfg, table, u, base) {
+  const boroughs = (table && table.boroughs) || {};
+  const list = Object.entries(boroughs).map(([id, b]) => ({ id, name: b.name, bylaw: b.bylaw || null, zone_sheet: b.zone_sheet || null, zone_grid: b.zone_grid || null, zone_map: b.zone_map || null }));
+  const bid = (u.searchParams.get('borough') || '').slice(0, 60), zone = (u.searchParams.get('zone') || '').trim().slice(0, 20);
+  const b = boroughs[bid];
+  const pick = { by: cfg.pick_zone.by || 'borough', boroughs: list, find_zone: (table && table.find_zone) || cfg.map || null };
+  const out = { ...base, bylaw: cfg.bylaw || null, map: cfg.map || null, layers: [], pick };
+  if (!b || !/^[A-Za-z0-9.\-]{1,12}$/.test(zone)) return { ...out, status: 'pick-zone', facts: {}, missing: FACTS.map(f => f[0]), rules: null };
+  const facts = { zone: { value: zone, code: zone, name: b.name, from: { kind: 'typed', title: 'Zone number typed from the City map', url: pick.find_zone && pick.find_zone.url, read_on: base.read_at.slice(0, 10) } } };
+  const sheet = b.zone_sheet ? b.zone_sheet.replace('{zone}', encodeURIComponent(zone)) : null;
+  const z = ((table && table.zones) || {})[bid + ':' + zone];
+  const rules = { code: zone, name: b.name, section: null, url: sheet || (b.zone_grid && b.zone_grid.url) || (b.bylaw && b.bylaw.url) || null, read: z ? z.read || table.read : null, notes: [] };
+  if (z) {
+    const from = { kind: 'zoning-text', title: `${b.bylaw ? b.bylaw.title + ', ' : ''}${z.section || 'zone ' + zone}`, url: z.url || sheet, read_on: z.read || table.read || null };
+    for (const [k, v0] of Object.entries(z.facts || {})) {
+      const v = typeof v0 === 'object' && !Array.isArray(v0) ? v0 : { value: v0 };
+      if (v.value === null || v.value === undefined) continue;
+      facts[k] = { value: v.value, ...(v.note ? { note: v.note } : {}), from: { ...from, ...(v.where ? { section: v.where } : {}) } };
+    }
+    rules.notes.push(...(z.notes || []));
+  } else rules.notes.push(`We have not read the rules for zone ${zone} yet. ${sheet ? 'Its zone sheet is linked below.' : 'Read them in the borough by-law linked below.'}`);
+  return { ...out, status: 'found', bylaw: b.bylaw ? { title: b.bylaw.title + ' (' + b.name + ')', url: b.bylaw.url || (cfg.bylaw && cfg.bylaw.url) } : cfg.bylaw || null, facts, missing: FACTS.map(f => f[0]).filter(k => !facts[k]), rules, borough: bid };
+}
+
 export async function onRequestGet({ request, env, waitUntil }) {
   const u = new URL(request.url);
   const place = (u.searchParams.get('place') || '').slice(0, 60);
@@ -147,6 +174,9 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const cfg = sources && sources.places && sources.places[place];
   const now = new Date().toISOString();
   const base = { place, lat, lon, read_at: now, about: 'https://openbuildingcode.ca/docs/ZONING.html' };
+  // A city with no open zoning data, such as Montréal: the person picks the borough and types the zone number from the
+  // city's map (&borough=plateau&zone=0390). We give the borough's by-law and zone sheet, and the rules we have read.
+  if (cfg && cfg.pick_zone && cfg.zones) return json(await picked(cfg, await asset(cfg.zones), u, base), 200, 3600);
   if (!cfg || !(cfg.layers || []).length) return json({ ...base, status: 'no-source', bylaw: (cfg && cfg.bylaw) || null, map: (cfg && cfg.map) || null, facts: {}, missing: FACTS.map(f => f[0]), layers: [] }, 200, 86400);
 
   const layers = await Promise.all((cfg.layers || []).map(async layer => {

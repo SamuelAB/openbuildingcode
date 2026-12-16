@@ -8,10 +8,10 @@
   "checked": "2026-12-15"
  },
  "counts": {
-  "new": 46,
-  "extend": 9,
+  "new": 56,
+  "extend": 10,
   "builtin_to_add": 2,
-  "exists": 39,
+  "exists": 38,
   "builtin": 24
  },
  "elements": [
@@ -268,6 +268,16 @@
        "name": "Unbounded Height",
        "use": "ceiling height (Revit's default is ignored)",
        "reads": true
+      },
+      {
+       "name": "OB_SuiteId",
+       "use": "which home the room is in; blank for shared corridors and stairs",
+       "reads": true
+      },
+      {
+       "name": "OB_ClearWidth",
+       "use": "corridor and hallway clear width",
+       "reads": true
       }
      ]
     },
@@ -448,6 +458,11 @@
        "name": "OB_ASTC",
        "use": "sound between homes with flanking (ASTC 47)",
        "reads": false
+      },
+      {
+       "name": "OB_SeparatesSuites",
+       "use": "what the separation stands between (home / home, home / corridor)",
+       "reads": true
       }
      ]
     }
@@ -898,7 +913,7 @@
       },
       {
        "name": "OB_SiteArea",
-       "use": "lot area",
+       "use": "lot area, for lot coverage",
        "reads": false
       },
       {
@@ -912,12 +927,37 @@
        "reads": false
       },
       {
+       "name": "OB_ZoneUses",
+       "use": "what the zone allows",
+       "reads": false
+      },
+      {
+       "name": "OB_DwellingUnitsMin",
+       "use": "",
+       "reads": false
+      },
+      {
+       "name": "OB_DwellingUnitsMax",
+       "use": "",
+       "reads": false
+      },
+      {
        "name": "OB_HeightMax",
        "use": "",
        "reads": false
       },
       {
+       "name": "OB_BuildingHeight",
+       "use": "height to compare",
+       "reads": false
+      },
+      {
        "name": "OB_StoreysMax",
+       "use": "",
+       "reads": false
+      },
+      {
+       "name": "OB_StoreysMin",
        "use": "",
        "reads": false
       },
@@ -942,8 +982,18 @@
        "reads": false
       },
       {
+       "name": "OB_LotCoverageMin",
+       "use": "",
+       "reads": false
+      },
+      {
        "name": "OB_LimitingDistance",
        "use": "windows allowed near the lot line",
+       "reads": false
+      },
+      {
+       "name": "OB_FireStationDriveTime",
+       "use": "fire department response",
        "reads": false
       }
      ]
@@ -1235,6 +1285,30 @@
    "type_words": "area"
   },
   {
+   "name": "OB_BuildingHeight",
+   "status": "new",
+   "label": "Building height (zoning)",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Height of the building as the zoning by-law measures it, to compare with OB_HeightMax. Revit has no built-in for it.",
+   "fr": "OB_HauteurBatiment",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
    "name": "OB_ClearanceToCombustibles",
    "status": "new",
    "label": "Clearance to combustibles",
@@ -1334,6 +1408,29 @@
     "tool:escape",
     "tool:smoke",
     "tool:walk"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_ClearWidth",
+   "status": "new",
+   "label": "Clear width of a corridor",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Rooms and spaces"
+   ],
+   "values": [],
+   "why": "Narrowest clear width of a hallway or corridor, after closets, radiators and handrails. Room geometry gives the wall-to-wall width, not the clear width the code measures (NBC 9.9.3.3, 9.8.2.1).",
+   "fr": "OB_LargeurLibre",
+   "proposed_by": [
+    "Check a house"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:checker"
    ],
    "type_words": "length"
   },
@@ -1469,6 +1566,54 @@
    "type_words": "whole number"
   },
   {
+   "name": "OB_DwellingUnitsMax",
+   "status": "new",
+   "label": "Most homes the zone allows",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Greatest number of homes the zone allows in one building.",
+   "fr": "OB_LogementsMax",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "status": "new",
+   "label": "Fewest homes the zone allows",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Least number of homes the zone allows in one building.",
+   "fr": "OB_LogementsMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
    "name": "OB_EgressWindow",
    "status": "new",
    "label": "Escape window",
@@ -1544,6 +1689,30 @@
    "used_by": [
     "goal:smoke",
     "tool:smoke"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_FireStationDriveTime",
+   "status": "new",
+   "label": "Drive time from the nearest fire station",
+   "type": "NUMBER",
+   "unit": "min",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Road time from the nearest fire station, filled from the address. Decides whether the fire department counts as slow for spatial separation (NBC 9.10.14.3, 9.10.15.3) and 9.10.15.4.(7).",
+   "fr": "OB_TempsRouteCaserne",
+   "proposed_by": [
+    "Check a house",
+    "Fire spread to neighbours"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
    ],
    "type_words": "number"
   },
@@ -1751,6 +1920,30 @@
    "type_words": "number"
   },
   {
+   "name": "OB_LotCoverageMin",
+   "status": "new",
+   "label": "Minimum lot coverage (zoning)",
+   "type": "NUMBER",
+   "unit": "%",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Least share of the lot a building must cover.",
+   "fr": "OB_CoefficientEmpriseMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "number"
+  },
+  {
    "name": "OB_Municipality",
    "status": "new",
    "label": "Municipality",
@@ -1852,6 +2045,7 @@
     "Bedroom",
     "Closet",
     "Dining",
+    "Exit stair",
     "Garage",
     "Hallway",
     "Kitchen",
@@ -1860,10 +2054,11 @@
     "Mechanical",
     "Office",
     "Other",
+    "Public corridor",
     "Stair",
     "Storage"
    ],
-   "why": "Today the checker guesses the use from the room name, in two languages. A closed list lets every check and simulation know which room is a bedroom, kitchen or garage, and which fire to start there.",
+   "why": "Today the checker guesses the use from the room name, in two languages. A closed list lets every check and simulation know which room is a bedroom, kitchen or garage, and which fire to start there. \"Public corridor\" and \"Exit stair\" mark the shared spaces of a building with several homes: the corridor and exit rules apply to them, not the rules inside a home.",
    "fr": "OB_UsageLocal",
    "proposed_by": [
     "Simulate smoke and escape",
@@ -1903,6 +2098,30 @@
     "tool:checker"
    ],
    "type_words": "yes or no"
+  },
+  {
+   "name": "OB_SeparatesSuites",
+   "status": "new",
+   "label": "Spaces the wall separates",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Interior walls / partitions",
+    "Floors and structural slabs"
+   ],
+   "values": [],
+   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_SuiteId of each home, or the OB_RoomUse of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
+   "fr": "OB_SepareSuites",
+   "proposed_by": [
+    "Check a house"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "text"
   },
   {
    "name": "OB_SetbackFront",
@@ -2127,6 +2346,53 @@
    "type_words": "whole number"
   },
   {
+   "name": "OB_StoreysMin",
+   "status": "new",
+   "label": "Minimum storeys (zoning)",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Fewest storeys the zone allows. Montreal zones often set a minimum as well as a maximum.",
+   "fr": "OB_EtagesMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_SuiteId",
+   "status": "new",
+   "label": "Suite (home) the room belongs to",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Rooms and spaces"
+   ],
+   "values": [],
+   "why": "Which home the room is part of, for example U201. Leave it blank for shared spaces (public corridors, exit stairs, service rooms). Tells the checker which doors are suite doors, which corridors are public, and how many storeys each home has.",
+   "fr": "OB_IdSuite",
+   "proposed_by": [
+    "Check a house"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "text"
+  },
+  {
    "name": "OB_SurfaceTemperatureMax",
    "status": "new",
    "label": "Maximum surface temperature",
@@ -2269,6 +2535,29 @@
    "was": [],
    "used_by": [
     "tool:checker",
+    "tool:project"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_ZoneUses",
+   "status": "new",
+   "label": "Uses the zone allows",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "The use classes the zone allows, as the by-law writes them, for example \"H.2-4\" in Montreal (2 to 8 homes). Kept as written so a reviewer can read it against the zone sheet.",
+   "fr": "OB_UsagesZone",
+   "proposed_by": [
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
     "tool:project"
    ],
    "type_words": "text"
@@ -2540,6 +2829,39 @@
     "tool:checker"
    ],
    "type_words": "text"
+  },
+  {
+   "name": "OB_SiteArea",
+   "shared": true,
+   "guid": "e69631c3-fe17-57cd-9da0-d4eea7b88a83",
+   "type": "AREA",
+   "unit": "m²",
+   "instance": "instance",
+   "group": "07 Site and civil",
+   "label": "Site area",
+   "label_fr": "Superficie du terrain",
+   "fr": "OB_SuperficieTerrain",
+   "elements": [
+    "Site, topography and earthworks"
+   ],
+   "lod": "200",
+   "example": "12500",
+   "description": "Total site area.",
+   "ifc": "Pset_SiteCommon.TotalArea / Qto_SiteBaseQuantities.GrossArea",
+   "status": "extend",
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "why": "Lot area, to work out lot coverage against OB_LotCoverageMax. Exists on site elements only.",
+   "values": [],
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "area"
   },
   {
    "name": "OB_SoundPressureLevelDBA",
@@ -3403,30 +3725,6 @@
     "tool:smoke"
    ],
    "type_words": "yes or no"
-  },
-  {
-   "name": "OB_SiteArea",
-   "shared": true,
-   "guid": "e69631c3-fe17-57cd-9da0-d4eea7b88a83",
-   "type": "AREA",
-   "unit": "m²",
-   "instance": "instance",
-   "group": "07 Site and civil",
-   "label": "Site area",
-   "label_fr": "Superficie du terrain",
-   "fr": "OB_SuperficieTerrain",
-   "elements": [
-    "Site, topography and earthworks"
-   ],
-   "lod": "200",
-   "example": "12500",
-   "description": "Total site area.",
-   "ifc": "Pset_SiteCommon.TotalArea / Qto_SiteBaseQuantities.GrossArea",
-   "status": "exists",
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "area"
   },
   {
    "name": "OB_SiteIdentifier",

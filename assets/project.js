@@ -36,37 +36,48 @@
 
   /* build(answers, site) → the OpenBEP project parameters.
      Each: { name, value, type: text|yesno|integer|number, unit, from: typed|address|zoning|worked-out, label }
-     Names follow the OpenBEP register on this site (data/openbep). */
+     Names follow the OpenBEP register on this site (data/openbep-register.json); tools/test_project_names.js fails on
+     any other name. builtin: the Revit built-in it fills instead of an OpenBEP parameter. */
+  const LOC = 'Project Base Point / Survey Point (latitude, longitude)';
   function build(a, site) {
     const out = [], s = site || {}, z = (s.zoning && s.zoning.status === 'found' && s.zoning.facts) || {};
-    const add = (name, value, type, from, label, unit) => { if (value !== undefined && value !== null && value !== '') out.push({ name, value, type, from, label, ...(unit ? { unit } : {}) }); };
-    add('Project Address', s.address, 'text', 'typed', 'Site address');
+    const add = (name, value, type, from, label, unit, builtin) => { if (value !== undefined && value !== null && value !== '') out.push({ name, value, type, from, label, ...(unit ? { unit } : {}), ...(builtin ? { builtin } : {}) }); };
+    add('Project Address', s.address, 'text', 'typed', 'Site address', undefined, 'Project Address');
     add('OB_Municipality', s.town, 'text', 'address', 'City or town that issues the permit');
     add('OB_ProvinceTerritory', s.province, 'text', 'address', 'Province or territory');
-    add('OB_Latitude', s.lat, 'number', 'address', 'Latitude of the site', 'degrees');
-    add('OB_Longitude', s.lon, 'number', 'address', 'Longitude of the site', 'degrees');
+    // Latitude and longitude are Revit's own site location (Manage > Location), not OpenBEP parameters: the register
+    // says to use the built-in rather than copy it (data/openbep/needs.json, builtin_to_add). IFC: IfcSite.RefLatitude.
+    add('Latitude', s.lat, 'number', 'address', 'Latitude of the site (Revit site location)', 'degrees', LOC);
+    add('Longitude', s.lon, 'number', 'address', 'Longitude of the site (Revit site location)', 'degrees', LOC);
     add('OB_ApplicableCode', s.code, 'text', 'address', 'Building code in force');
     const c = classify(a);
     add('OB_CodePart', c.part ? 'Part ' + c.part : undefined, 'text', 'worked-out', 'Part of the code that applies');
     add('OB_MajorOccupancy', a.use, 'text', 'typed', 'Major occupancy group');
     add('OB_BuildingArea', a.area, 'number', 'typed', 'Footprint (building area)', 'm2');
+    add('OB_SiteArea', a.lot, 'number', 'typed', 'Lot area', 'm2');
     add('OB_StoreysAboveGrade', a.storeys, 'integer', 'typed', 'Storeys above ground');
     if (a.use === 'C') {
       add('OB_DwellingUnits', a.homes, 'integer', 'typed', 'Homes in the building');
       add('OB_SecondarySuite', a.homes === 2 ? !!a.suite : false, 'yesno', 'typed', 'One of the homes is a secondary suite');
-      add('OB_OccupantLoad', a.bedrooms ? a.bedrooms * 2 : undefined, 'integer', 'worked-out', 'People the building is designed for (two per bedroom)');
+      add('OB_OccupantLoad', a.bedrooms ? a.bedrooms * 2 : undefined, 'number', 'worked-out', 'People the building is designed for (two per bedroom)');
     }
     add('OB_Sprinklered', !!a.sprinklered, 'yesno', 'typed', 'Sprinklers throughout');
     add('OB_CombustibleConstruction', a.combustible === undefined ? undefined : !!a.combustible, 'yesno', 'typed', 'Wood or other combustible structure');
     const zv = k => z[k] && z[k].value;
     add('OB_ZoneCode', zv('zone'), 'text', 'zoning', 'Zoning zone of the lot');
     add('OB_ZoningBylaw', s.zoning && s.zoning.bylaw && (s.zoning.bylaw.name || s.zoning.bylaw.title), 'text', 'zoning', 'Zoning by-law');
-    add('OB_MaxBuildingHeight', zv('height_max_m'), 'number', 'zoning', 'Height the zone allows', 'm');
-    add('OB_MaxStoreys', zv('storeys_max'), 'integer', 'zoning', 'Storeys the zone allows');
-    add('OB_FrontSetback', zv('front_setback_min_m'), 'number', 'zoning', 'Front setback, at least', 'm');
-    add('OB_SideSetback', zv('side_setback_min_m'), 'number', 'zoning', 'Side setback, at least', 'm');
-    add('OB_RearSetback', zv('rear_setback_min_m'), 'number', 'zoning', 'Rear setback, at least', 'm');
-    add('OB_MaxLotCoverage', zv('coverage_max_pct'), 'number', 'zoning', 'Share of the lot a building may cover', '%');
+    // zoning limits, named as in the OpenBEP register (OB_HeightMax, OB_StoreysMax, OB_SetbackSide...)
+    add('OB_ZoneUses', typeof zv('uses') === 'string' ? zv('uses') : undefined, 'text', 'zoning', 'Uses the zone allows, as the by-law writes them');
+    add('OB_DwellingUnitsMin', zv('units_min'), 'integer', 'zoning', 'Fewest homes the zone allows');
+    add('OB_DwellingUnitsMax', zv('units_max'), 'integer', 'zoning', 'Most homes the zone allows');
+    add('OB_HeightMax', zv('height_max_m'), 'number', 'zoning', 'Height the zone allows', 'm');
+    add('OB_StoreysMin', zv('storeys_min'), 'integer', 'zoning', 'Fewest storeys the zone allows');
+    add('OB_StoreysMax', zv('storeys_max'), 'integer', 'zoning', 'Storeys the zone allows');
+    add('OB_SetbackFront', zv('front_setback_min_m'), 'number', 'zoning', 'Front setback, at least', 'm');
+    add('OB_SetbackSide', zv('side_setback_min_m'), 'number', 'zoning', 'Side setback, at least', 'm');
+    add('OB_SetbackRear', zv('rear_setback_min_m'), 'number', 'zoning', 'Rear setback, at least', 'm');
+    add('OB_LotCoverageMin', zv('coverage_min_pct'), 'number', 'zoning', 'Share of the lot a building must cover, at least', '%');
+    add('OB_LotCoverageMax', zv('coverage_max_pct'), 'number', 'zoning', 'Share of the lot a building may cover', '%');
     const f = s.fire && s.fire.status === 'found' && s.fire.nearest;
     add('OB_FireStationDriveTime', f && f.minutes, 'number', 'address', 'Drive time from the nearest fire station', 'min');
     return out;
@@ -89,7 +100,7 @@
     const end2 = text.lastIndexOf('ENDSEC;');
     const TAG = ' /*obc-project*/';
     const lines = [], ids = [];
-    for (const p of params) { const id = ++max; ids.push('#' + id); lines.push(`#${id}=IFCPROPERTYSINGLEVALUE(${ifcStr(p.name)},${ifcStr(p.label || '')},${ifcVal(p)},$);${TAG}`); }
+    for (const p of params.filter(p => p.builtin !== LOC)) { const id = ++max; ids.push('#' + id); lines.push(`#${id}=IFCPROPERTYSINGLEVALUE(${ifcStr(p.name)},${ifcStr(p.label || '')},${ifcVal(p)},$);${TAG}`); }
     const ps = ++max; lines.push(`#${ps}=IFCPROPERTYSET('${guid()}',${b[2]},'OpenBEP','Project parameters written by openbuildingcode.ca',(${ids.join(',')}));${TAG}`);
     lines.push(`#${++max}=IFCRELDEFINESBYPROPERTIES('${guid()}',${b[2]},$,$,(#${b[1]}),#${ps});${TAG}`);
     return text.slice(0, end2) + lines.join('\n') + '\n' + text.slice(end2);
@@ -107,6 +118,7 @@
 # How to run it: paste it into pyRevit (RevitPythonShell works too) with the model open.
 # It only fills parameters that already exist in the model. Load OpenBEP's shared parameters first,
 # bound to Project Information. Parameters it cannot find are listed at the end, and nothing else is changed.
+import math
 from Autodesk.Revit.DB import Transaction, StorageType, UnitUtils
 try:
     from Autodesk.Revit.DB import UnitTypeId
@@ -126,6 +138,14 @@ t.Start()
 for name, value, unit in VALUES:
     if name == 'Project Address':
         info.Address = value
+        done.append(name)
+        continue
+    if name in ('Latitude', 'Longitude'):  # Revit's own site location, in radians
+        loc = doc.SiteLocation
+        if name == 'Latitude':
+            loc.Latitude = math.radians(value)
+        else:
+            loc.Longitude = math.radians(value)
         done.append(name)
         continue
     p = info.LookupParameter(name)
@@ -174,11 +194,11 @@ if missing:
     const towns = (muni?.places || []).filter(t => t.id);
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
     const site = saved.site || {};
-    const ans = Object.assign({ use: 'C', homes: 1, suite: false, storeys: 2, area: undefined, bedrooms: undefined, sprinklered: false, combustible: true }, saved.answers || {});
+    const ans = Object.assign({ use: 'C', homes: 1, suite: false, storeys: 2, area: undefined, bedrooms: undefined, lot: undefined, sprinklered: false, combustible: true }, saved.answers || {});
     let ap = null;
 
     $('#pj-use').innerHTML = USES.map(([k, n, eg]) => `<option value="${k}">${esc(n)}: ${esc(eg)}</option>`).join('');
-    const F = { use: $('#pj-use'), homes: $('#pj-homes'), suite: $('#pj-suite'), storeys: $('#pj-storeys'), area: $('#pj-area'), bedrooms: $('#pj-bedrooms'), sprinklered: $('#pj-spr'), combustible: $('#pj-comb') };
+    const F = { use: $('#pj-use'), homes: $('#pj-homes'), suite: $('#pj-suite'), storeys: $('#pj-storeys'), area: $('#pj-area'), bedrooms: $('#pj-bedrooms'), lot: $('#pj-lot'), sprinklered: $('#pj-spr'), combustible: $('#pj-comb') };
     const show = () => { for (const k in F) { if (F[k].type === 'checkbox') F[k].checked = !!ans[k]; else F[k].value = ans[k] ?? ''; } };
     show();
     for (const k in F) F[k].addEventListener('change', () => {
@@ -206,6 +226,8 @@ if missing:
       $('#pj-site').innerHTML = BCZoning.card(z, { address: hit.label, town: m.town, how: m.how, km: m.km }) + (f && BCZoning.fireCard ? BCZoning.fireCard(f, { address: hit.label }) : '');
       render();
     });
+    // a zone typed on the zoning card (cities with no open zoning data, such as Montréal)
+    document.addEventListener('bczoning', e => { site.zoning = e.detail; render(); });
     if (site.address) { $('#pj-addr').value = site.address; if (site.place) await setPlace(site.place); }
 
     const FROM = { typed: ['you answered', 'user'], address: ['from the address', 'ifc'], zoning: ['from the zoning map', 'ifc'], 'worked-out': ['worked out', 'derived'] };

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zoning from an address | Building Code Bug Tracker</title><meta name="description" content="Zoning from an address. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Zoning from an address"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=5a1d441c"></head>
+<title>Zoning from an address | Building Code Bug Tracker</title><meta name="description" content="Zoning from an address. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Zoning from an address"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=b8bacb04"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -110,8 +110,13 @@
 </tbody>
 </table></div>
 <p>Another 20 cities have links to their official zoning map or by-law: see <a href="../data/zoning/sources.json">data/zoning/sources.json</a>.</p>
+<h3>Montréal: the zone is typed</h3>
+<p>Montréal publishes no zoning data: each of its 19 boroughs has its own zoning or urbanism by-law, and the City's map (<a href="https://spectrum.montreal.ca/">Spectrum</a>) shows the zone number at an address without offering it as data. So for Montréal the zoning card asks for the borough and the zone number. It then gives the borough's by-law, links the zone sheet where the borough publishes one per zone (Le Plateau-Mont-Royal, Mercier–Hochelaga-Maisonneuve), and fills in the rules we have read for that zone. The table is <a href="../data/zoning/zones/QC-montreal.json">data/zoning/zones/QC-montreal.json</a>: each borough's by-law, where its zone rules are, the housing categories (H.1 is one home, H.4 is 4 to 8 homes, so a zone sheet's "H.2-4" allows 2 to 8), and the zones read so far (Plateau 0390 and 0443).</p>
+<p>To add a zone: copy an entry under <code>zones</code>, keyed <code>borough:zone</code>, with the numbers from its sheet and the date you read it. <code>node tools/test_zoning.js</code> checks that the home counts match the housing categories.</p>
+<h2>Zoning rules</h2>
+<p><a href="../data/code/zoning.json">data/code/zoning.json</a> checks a model against its zone: homes allowed, storeys, height, lot coverage and setbacks. It holds no numbers of its own: every limit comes from the model's OpenBEP project parameters (<code>OB_StoreysMax</code>, <code>OB_HeightMax</code>, <code>OB_DwellingUnitsMax</code>...), which <a href="../project.html">Start a project</a> fills from the zone. Setbacks need lot lines, which models rarely carry, so they go to the site plan check instead of blocking the decision.</p>
 <h2>For software</h2>
-<p><code>GET /api/zoning?place=AB-edmonton&amp;lat=53.5461&amp;lon=-113.4938</code> returns the zone and every fact found, each with its source:</p>
+<p><code>GET /api/zoning?place=AB-edmonton&amp;lat=53.5461&amp;lon=-113.4938</code> (for Montréal add <code>&amp;borough=plateau&amp;zone=0390</code>; without them the answer is <code>status: "pick-zone"</code> with the list of boroughs) returns the zone and every fact found, each with its source:</p>
 <ul>
 <li><code>facts.&lt;name&gt;.value</code>, and <code>facts.&lt;name&gt;.from</code> with the publisher, link, the date the city last changed the data (when it says) and when it was read.</li>
 <li><code>missing</code>: the facts no source gave.</li>
@@ -131,6 +136,6 @@
 <h2>Adding a city</h2>
 <p>Add the city to <code>data/zoning/sources.json</code>: its official map and by-law links, and for each open map layer its address, type (<code>arcgis</code> or <code>ods</code>) and which fields hold the zone and the numbers. Add a file in <code>data/zoning/zones/</code> for the rules of its common zones, with the section and the date you read it.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
-<script src="../assets/art.js?v=1bcf6615"></script>
+<script src="../assets/art.js?v=3b66f44f"></script>
 <script src="../assets/menu.js?v=a99ada46"></script>
 </body></html>

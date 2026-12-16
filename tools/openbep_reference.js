@@ -5,9 +5,10 @@
 // placeholders from the validation rules), then adds the parameters this project proposes (data/openbep-register.json,
 // status "new"), with the GUID OpenBEP's gen_sp.py would give them, marked "proposed".
 // Run when OpenBEP changes: node tools/openbep_reference.js [path to openbep/shared-parameters]
+// Run when only the register's proposals change (no OpenBEP files needed): node tools/openbep_reference.js --proposed-only
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = path.join(__dirname, '..');
-const dir = process.argv[2] || 'Y:/OpenBEP/openbep/shared-parameters';
+const dir = process.argv.slice(2).find(a => !a.startsWith('--')) || 'Y:/OpenBEP/openbep/shared-parameters';
 const V = 'v0.1';
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '');
 
@@ -33,6 +34,12 @@ function csv(text) {
 }
 
 const params = {};
+const proposedOnly = process.argv.includes('--proposed-only');
+if (proposedOnly) {
+  // keep OpenBEP's own entries as they are, and rebuild only the proposals from the register
+  const old = JSON.parse(fs.readFileSync(path.join(root, 'data/openbep/reference.json'), 'utf8'));
+  for (const [n, p] of Object.entries(old.params)) if (p.status !== 'proposed') params[n] = p;
+} else {
 // shared parameters: GUID and Revit data type
 for (const line of read(`OpenBEP_SharedParameters_${V}.txt`).split(/\r?\n/)) {
   const c = line.split('\t'); if (c[0] !== 'PARAM') continue;
@@ -54,6 +61,7 @@ for (const [n, v] of Object.entries(JSON.parse(read(`OpenBEP_Validation_Rules_${
   if (v.pattern) p.pattern = v.pattern;
   if (v.min != null) p.min = v.min; if (v.max != null) p.max = v.max;
   if (v.placeholders_rejected && v.placeholders_rejected.length) p.placeholders = v.placeholders_rejected;
+}
 }
 // parameters this project proposes to OpenBEP
 const reg = JSON.parse(fs.readFileSync(path.join(root, 'data/openbep-register.json'), 'utf8'));

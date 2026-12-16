@@ -21,19 +21,26 @@
     '6': {file: 'part6', name: 'Part 6', label: 'Part 6: heating, ventilating and air-conditioning',
       lede: 'Heating, ventilation, ducts, piping and cooling in buildings outside Part 9.'},
     '7-8': {file: 'part7-8', name: 'Parts 7 and 8', label: 'Parts 7 and 8: plumbing and construction sites',
-      lede: 'Plumbing (mostly through the National Plumbing Code) and keeping the public safe around construction and demolition sites.'}
+      lede: 'Plumbing (mostly through the National Plumbing Code) and keeping the public safe around construction and demolition sites.'},
+    // the other national model codes, one volume each (data/code/<key>2020.json, built by tools/build_code_volume.py)
+    'nfc': {path: 'nfc2020', other: 'NFC', name: 'Fire Code', label: 'National Fire Code',
+      lede: 'Keeping a building safe once it is in use: housekeeping, fire safety plans, storage of flammable liquids and dangerous goods, hazardous processes, construction sites, and testing fire protection equipment.'},
+    'npc': {path: 'npc2020', other: 'NPC', name: 'Plumbing Code', label: 'National Plumbing Code',
+      lede: 'Pipes, fittings, traps, drains, vents and water supply: what plumbing must be made of, how it is sized and installed, and how it is tested.'},
+    'necb': {path: 'necb2020', other: 'NECB', name: 'Energy Code', label: 'National Energy Code for Buildings',
+      lede: 'How much energy a building outside Part 9 may use: insulation and airtightness, lighting, heating, ventilating and cooling, hot water, electrical power, and the energy-model path.'}
   };
   const qp = new URLSearchParams(location.search).get('part');
   const PKEY = VOLS[qp] ? qp : '9', VOL = VOLS[PKEY], PART = /^\d$/.test(PKEY) ? +PKEY : PKEY;
   const [doc, cov9, issDoc, tabDoc] = await Promise.all([
-    fetch(`data/code/nbc2020-${VOL.file}.json`).then(r => r.json()),
+    fetch(`data/code/${VOL.path || 'nbc2020-' + VOL.file}.json`).then(r => r.json()),
     PART === 9 ? fetch('data/code/coverage.json').then(r => r.json()) : null,
     fetch('data/issues.json').then(r => r.json()),
     fetch('data/code/clear-tables.json').then(r => r.json()).catch(() => ({tables: {}}))
   ]);
   const cov = PART === 9 ? cov9 : doc.coverage;
   // which Articles of the code map belong to this volume
-  const inVol = a => PKEY === 'a' ? a.d === 'A' : PKEY === 'general' ? a.d === 'C' || (a.d === 'B' && a.a.startsWith('1.')) : PKEY === '7-8' ? a.d === 'B' && /^[78]\./.test(a.a) : a.d === 'B' && a.a.startsWith(PKEY + '.');
+  const inVol = a => VOL.other ? true : PKEY === 'a' ? a.d === 'A' : PKEY === 'general' ? a.d === 'C' || (a.d === 'B' && a.a.startsWith('1.')) : PKEY === '7-8' ? a.d === 'B' && /^[78]\./.test(a.a) : a.d === 'B' && a.a.startsWith(PKEY + '.');
   const MAPVOL = !!window.BCTreemap;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -187,7 +194,7 @@
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
   $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
     <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> ${VOL.name} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
-  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : COVERS[PKEY] ? COVERS[PKEY]() : FIGS.parts();
+  $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : COVERS[PKEY] ? COVERS[PKEY]() : VOL.other ? '' : FIGS.parts();
   if (PART === 3) {
     FIGS.building = FIGS.building3; delete FIGS.site; delete FIGS.build; delete FIGS.rooms;
     document.title = 'Clear Code, Part 3: large buildings · Open Building Code';
@@ -200,6 +207,7 @@
     for (const k of Object.keys(FIGS)) if (!['parts', 'building3'].includes(k)) delete FIGS[k];
   }
   document.querySelectorAll('a[href="code.html"].btn').forEach(a => { if (PART !== 9) a.hidden = true; });
+  if (VOL.other) document.querySelectorAll('a[href="codemap.html"].btn').forEach(a => { a.href = 'codemap.html?code=' + VOL.other; });
   document.querySelectorAll('.bk-part a').forEach(a => a.classList.toggle('on', a.dataset.part === PKEY));
 
   // ---- chapters
@@ -223,7 +231,7 @@
     return `<article class="bk-rule${art ? ' has-fig' : ''}" id="r-${r.id}" data-q="${esc((num + ' ' + r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
       <div class="bk-rt"><h4><a class="num" href="#r-${r.id}" title="Link to rule ${num}">${num}</a> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       ${tabs.map(tableHtml).join('')}
-      <p class="src">${chips}<span class="ncr"><a href="${doc.based_on.url}" title="National Building Code of Canada 2020, free from the National Research Council">National code ${cite(r)}</a></span></p></div>
+      <p class="src">${chips}<span class="ncr"><a href="${doc.based_on.url}" title="${esc(doc.based_on.code)}, free from the National Research Council">${VOL.other ? esc(VOL.name) : 'National code'} ${cite(r)}</a></span></p></div>
       ${art ? `<figure class="bk-rf">${art}</figure>` : ''}
     </article>`;
   };
@@ -235,7 +243,7 @@
     </section>`).join('') +
     (MAPVOL ?
     `<section class="bk-ch" id="to-do" data-here="${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</h2>
-      <p class="bk-intro">Every box is one article of ${esc(VOL.name)} of the national code, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
+      <p class="bk-intro">Every box is one article of ${VOL.other ? 'the ' + esc(VOL.label) : esc(VOL.name) + ' of the national code'}, sized by its length. Green is rewritten here; grey is still to come. Click a green box to read its rule.</p>
       <div class="cm-panel"><div class="cm-head" id="bk-cm-head"></div><div class="cm-legend" id="bk-cm-legend"></div><div id="cm-map"><p>Loading the map…</p></div><div class="cm-tip" id="bk-cm-tip" hidden></div></div>
       <p class="fine"><a href="codemap.html">The whole national code on one map</a>, with the changes each province makes.</p></section>` :
     `<section class="bk-ch" id="to-do"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? `Coverage by ${PART === 3 ? 'Subsection' : 'Section'}` : 'Still to rewrite'}</h2>
@@ -277,7 +285,7 @@
   spy();
 
   // ---- still to rewrite: the code map graphic, housing part only
-  const M = await fetch('data/code/codemap.json').then(r => r.json());
+  const M = await fetch(`data/code/${VOL.other ? 'codemap-' + VOL.other : 'codemap'}.json`).then(r => r.json());
   const LEG = [['auto', 'Rewritten and checked automatically on 3D models'], ['done', 'Rewritten in plain words'], ['bug', 'Rewritten, and we found a bug in the original'], ['todo', 'Not rewritten yet']];
   const secs = {};
   for (const a of M.articles) if (inVol(a)) (secs[a.d + '|' + a.s] = secs[a.d + '|' + a.s] || {k: a.d + '|' + a.s, arts: []}).arts.push({...a, v: a.w});

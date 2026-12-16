@@ -51,7 +51,8 @@
    "value": "4389-4391, rue Marquette, Montréal (Québec)",
    "type": "text",
    "from": "typed",
-   "label": "Site address"
+   "label": "Site address",
+   "builtin": "Project Address"
   },
   {
    "name": "OB_Municipality",
@@ -68,20 +69,22 @@
    "label": "Province or territory"
   },
   {
-   "name": "OB_Latitude",
+   "name": "Latitude",
    "value": 45.5317,
    "type": "number",
    "from": "address",
-   "label": "Latitude of the site",
-   "unit": "degrees"
+   "label": "Latitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
-   "name": "OB_Longitude",
+   "name": "Longitude",
    "value": -73.57358,
    "type": "number",
    "from": "address",
-   "label": "Longitude of the site",
-   "unit": "degrees"
+   "label": "Longitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
    "name": "OB_ApplicableCode",
@@ -113,6 +116,14 @@
    "unit": "m2"
   },
   {
+   "name": "OB_SiteArea",
+   "value": 205.2,
+   "type": "number",
+   "from": "typed",
+   "label": "Lot area",
+   "unit": "m2"
+  },
+  {
    "name": "OB_StoreysAboveGrade",
    "value": 3,
    "type": "integer",
@@ -136,7 +147,7 @@
   {
    "name": "OB_OccupantLoad",
    "value": 18,
-   "type": "integer",
+   "type": "number",
    "from": "worked-out",
    "label": "People the building is designed for (two per bedroom)"
   },
@@ -169,12 +180,40 @@
    "label": "Zoning by-law"
   },
   {
+   "name": "OB_ZoneUses",
+   "value": "H.2-4",
+   "type": "text",
+   "from": "zoning",
+   "label": "Uses the zone allows, as the by-law writes them"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest homes the zone allows"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "value": 8,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Most homes the zone allows"
+  },
+  {
    "name": "OB_HeightMax",
    "value": 12.5,
    "type": "number",
    "from": "zoning",
    "label": "Height the zone allows",
    "unit": "m"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest storeys the zone allows"
   },
   {
    "name": "OB_StoreysMax",
@@ -200,47 +239,19 @@
    "unit": "m"
   },
   {
-   "name": "OB_LotCoverageMax",
-   "value": 70,
-   "type": "number",
-   "from": "zoning",
-   "label": "Share of the lot a building may cover",
-   "unit": "%"
-  },
-  {
-   "name": "OB_ZoneUses",
-   "value": "H.2-4",
-   "type": "text",
-   "from": "zoning",
-   "label": "Uses the zone allows"
-  },
-  {
-   "name": "OB_DwellingUnitsMin",
-   "value": 2,
-   "type": "integer",
-   "from": "zoning",
-   "label": "Dwellings the uses allow, at least"
-  },
-  {
-   "name": "OB_DwellingUnitsMax",
-   "value": 8,
-   "type": "integer",
-   "from": "zoning",
-   "label": "Dwellings the uses allow, at most"
-  },
-  {
-   "name": "OB_StoreysMin",
-   "value": 2,
-   "type": "integer",
-   "from": "zoning",
-   "label": "Storeys the zone requires, at least"
-  },
-  {
    "name": "OB_LotCoverageMin",
    "value": 30,
    "type": "number",
    "from": "zoning",
    "label": "Share of the lot a building must cover, at least",
+   "unit": "%"
+  },
+  {
+   "name": "OB_LotCoverageMax",
+   "value": 70,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building may cover",
    "unit": "%"
   }
  ],
@@ -249,7 +260,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "F3 Bedroom 2",
+    "where_has": "F3 Bedroom 2",
     "result": "fail",
     "why": "Seeded: 0.30 m2 and 300 mm clear",
     "routes": [
@@ -259,7 +270,7 @@
    {
     "check": "bedroom window opening",
     "rule": "bedroom-escape-size",
-    "where": "F1 Bedroom 1",
+    "where_has": "F1 Bedroom 1",
     "result": "pass",
     "why": "0.45 m2 and 450 mm clear",
     "routes": [
@@ -269,7 +280,7 @@
    {
     "check": "bedroom with no window",
     "rule": "bedroom-escape-size",
-    "where": "F1 Double bedroom",
+    "where_has": "F1 Double bedroom",
     "result": "fail or missing-info",
     "why": "The renovation left this bedroom with no window. A pass here would be a checker bug; missing-info means the checker cannot tell \"no window\" from \"window not described\".",
     "routes": [
@@ -383,6 +394,5 @@
     "why": "OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules."
    }
   ]
- },
- "parameter_names": "Register names (data/openbep-register.json and PR 14), the same the Revit model carries."
+ }
 }

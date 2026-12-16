@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automatic code checks: the open format | Building Code Bug Tracker</title><meta name="description" content="Automatic code checks: the open format. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Automatic code checks: the open format"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=5a1d441c"></head>
+<title>Automatic code checks: the open format | Building Code Bug Tracker</title><meta name="description" content="Automatic code checks: the open format. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Automatic code checks: the open format"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=b8bacb04"></head>
 <body>
 <header class="top">
   <div class="wrap">
@@ -167,7 +167,7 @@
 const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, valid_here }], elements });
 </code></pre>
 <p><code>tools/make_example_report.js</code> builds the example above, and <code>tools/build_applies.py</code> rebuilds the "what applies here" files from this site's data.</p>
-<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=9307c900">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
+<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=222a5d08">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
 <h2>What comes next</h2>
 <ul>
 <li>Read facts straight from an IFC model export: started with stairs, guards, smoke alarms and bedroom windows (<a href="../check.html">Check a house</a>). Next: doors, exits and fire separations.</li>
@@ -175,7 +175,7 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <li>Invite the cities and vendors running pre-checks to publish their results in this format.</li>
 </ul>
 <h2>Project parameters a model should carry</h2>
-<p>Some facts belong to the whole project, not to one stair or door. Most models leave them out, so the checker has to work them out or ask. We propose these as project parameters, named by OpenBEP's rules (<code>OB_</code> prefix, the unit carried by the data type). <a href="../project.html">Start a project</a> fills them in from an address and a few questions, and writes them into a Revit or IFC model. In Revit they are Project Information parameters; in an IFC file they are properties on the building, the site or the project, in any property set.</p>
+<p>Some facts belong to the whole project, not to one stair or door. Most models leave them out, so the checker has to work them out or ask. We propose these as project parameters, named as in the <a href="../openbep.html">OpenBEP register</a> (tools/test_project_names.js checks that Start a project writes only register names) and by OpenBEP's rules (<code>OB_</code> prefix, the unit carried by the data type). <a href="../project.html">Start a project</a> fills them in from an address and a few questions, and writes them into a Revit or IFC model. In Revit they are Project Information parameters; in an IFC file they are properties on the building, the site or the project, in any property set.</p>
 <p>"Reads it today" means the <a href="../check.html">house checker</a> uses the parameter when a model has it.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -210,10 +210,10 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes (sets the place)</td>
 </tr>
 <tr>
-<td><code>OB_Latitude</code>, <code>OB_Longitude</code></td>
-<td>number</td>
-<td>Where the site is</td>
-<td>The address (IFC also has its own site latitude and longitude)</td>
+<td>Site location (Revit built-in, Manage &gt; Location)</td>
+<td>latitude, longitude</td>
+<td>Where the site is. Not an OpenBEP parameter: Revit and IFC (<code>IfcSite.RefLatitude</code>) already hold it</td>
+<td>The address</td>
 <td>no</td>
 </tr>
 <tr>
@@ -288,7 +288,7 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 </tr>
 <tr>
 <td><code>OB_OccupantLoad</code></td>
-<td>whole number</td>
+<td>number</td>
 <td>People the building is designed for</td>
 <td>Two per bedroom in homes</td>
 <td>no (worked out)</td>
@@ -308,6 +308,20 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes (shown)</td>
 </tr>
 <tr>
+<td><code>OB_ZoneUses</code></td>
+<td>text</td>
+<td>Uses the zone allows, as written, for example "H.2-4" in Montréal</td>
+<td>The zone</td>
+<td>yes (zoning rules)</td>
+</tr>
+<tr>
+<td><code>OB_DwellingUnitsMin</code>, <code>OB_DwellingUnitsMax</code></td>
+<td>whole number</td>
+<td>Fewest and most homes the zone allows</td>
+<td>The zone (in Montréal, from <code>OB_ZoneUses</code>)</td>
+<td>yes (zoning rules)</td>
+</tr>
+<tr>
 <td><code>OB_ZoningBylaw</code></td>
 <td>text</td>
 <td>Name and number of the zoning by-law</td>
@@ -315,39 +329,53 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>no</td>
 </tr>
 <tr>
-<td><code>OB_MaxBuildingHeight</code></td>
+<td><code>OB_HeightMax</code></td>
 <td>number</td>
 <td>Height the zone allows</td>
 <td>The zone</td>
-<td>no</td>
+<td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_MaxStoreys</code></td>
+<td><code>OB_BuildingHeight</code></td>
+<td>number</td>
+<td>Height of the building as the by-law measures it</td>
+<td>The model's roof level</td>
+<td>yes (zoning rules)</td>
+</tr>
+<tr>
+<td><code>OB_StoreysMin</code>, <code>OB_StoreysMax</code></td>
 <td>whole number</td>
-<td>Storeys the zone allows</td>
+<td>Fewest and most storeys the zone allows</td>
 <td>The zone</td>
-<td>no (the address lookup checks it)</td>
+<td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_FrontSetback</code>, <code>OB_SideSetback</code>, <code>OB_RearSetback</code></td>
+<td><code>OB_SetbackFront</code>, <code>OB_SetbackSide</code>, <code>OB_SetbackRear</code></td>
 <td>number</td>
 <td>Distance the zone keeps between the building and each lot line</td>
 <td>The zone</td>
-<td>no</td>
+<td>yes (zoning rules; the building's own distances are checked on the site plan)</td>
 </tr>
 <tr>
-<td><code>OB_MaxLotCoverage</code></td>
+<td><code>OB_LotCoverageMin</code>, <code>OB_LotCoverageMax</code></td>
 <td>number</td>
-<td>Share of the lot the zone lets a building cover</td>
+<td>Share of the lot a building must and may cover</td>
 <td>The zone</td>
-<td>no</td>
+<td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_LotArea</code></td>
-<td>number</td>
-<td>Area of the lot</td>
+<td><code>OB_SiteArea</code> (OpenBEP)</td>
+<td>area</td>
+<td>Area of the lot, for lot coverage</td>
 <td>The city's parcel map, or a survey</td>
-<td>no</td>
+<td>yes (zoning rules)</td>
+</tr>
+<tr>
+<td><code>OB_FireStationDriveTime</code></td>
+<td>number</td>
+<td>Drive time from the nearest fire station, in minutes</td>
+<td>The address</td>
+<td>yes (fire spread)</td>
 </tr>
 <tr>
 <td><code>OB_LimitingDistance</code></td>
@@ -360,6 +388,6 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 </table></div>
 <p>The zoning rows repeat what the <a href="ZONING.html">address lookup</a> already returns, so a design program could fill them in from the address alone. The rows that only the designer can declare are few: the address, whether there is a secondary suite, and whether the smoke alarms are drawn.</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
-<script src="../assets/art.js?v=1bcf6615"></script>
+<script src="../assets/art.js?v=3b66f44f"></script>
 <script src="../assets/menu.js?v=a99ada46"></script>
 </body></html>

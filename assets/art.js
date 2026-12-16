@@ -283,6 +283,14 @@
     R(14, 20, 64, 70, 'f', 2) + R(40, 86, 16, 6, 'bs', 1) + G('blink', T(46, 60, '?', 'tb'), { t: 2 }) +
     [['closet', '610'], ['room', '760'], ['utility', '810']].map(([t, w], i) => G('pop', T(92, 36 + i * 22, t, 'sm', 'start') + T(146, 36 + i * 22, w + ' mm', 'tb sm', 'end'), { d: .4 + i * .5, t: 6 })).join('')];
 
+  S['CA-037'] = ['Plain hollow block cracks and leaks when soil pushes on it; block with steel, grout, a bond beam and a drain holds. The code allows the plain kind for shallow soil, and about 100 Quebec towns ban both.',
+    T(40, 12, 'plain block', 'tb sm') + R(8, 30, 20, 58, 'ws', 0) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => R(28, 24 + i * 8, 14, 8, 'f', 0)).join('') +
+    G('move', arrow(12, 52, 24, 52, 'b'), { x: 2 }) + G('blink', P('M28 49l5 1l4-1l5 1', 'b'), { t: 2 }) +
+    [0, 1, 2].map(i => G('pop', C(48 + i * 4, 58 + i * 6, 1.6, 'bf'), { d: i * .5, t: 4 })).join('') + L(42, 88, 66, 88, 's') +
+    T(120, 12, 'reinforced block', 'tg sm') + R(88, 30, 20, 58, 'ws', 0) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => R(108, 24 + i * 8, 14, 8, i ? 'f' : 'as', 0)).join('') +
+    L(115, 24, 115, 92, 'a') + C(102, 86, 3, 'gs') + L(122, 88, 146, 88, 's') + G('pop', check(138, 52, 6), { t: 5 }) +
+    T(80, 104, 'fix the code rule, drop the town bans', 'tm sm')];
+
   S['CA-030'] = ['A lobbying return lists meetings and subjects, but the line for money spent on lobbying is blank.',
     R(30, 8, 100, 92, 'f', 4) + T(80, 22, 'Lobbying return') + [['Subject', 'g'], ['Meetings', 'g'], ['Public funding', 'g']].map(([t], i) => T(40, 40 + i * 14, t, 'sm', 'start') + check(118, 37 + i * 14, 4.5)).join('') +
     T(40, 84, 'Spent on lobbying', 'sm', 'start') + G('blink', R(104, 77, 20, 10, 'bs', 2) + T(114, 85, '?', 'tb sm'), { t: 2 })];
@@ -593,6 +601,784 @@
   S['CA-411'] = ['A wood stud wall with 15.9 mm Type X board: 40 min if it carries load, no value at all if it does not.',
     R(20, 20, 6, 60, 'f', 0) + R(26, 20, 18, 60, 'ns', 0) + R(44, 20, 6, 60, 'f', 0) + T(35, 92, 'loadbearing', 'sm') + T(35, 14, '40 min', 'sm') +
     R(110, 20, 6, 60, 'f', 0) + R(116, 20, 18, 60, 'ns', 0) + R(134, 20, 6, 60, 'f', 0) + T(125, 92, 'not loadbearing', 'sm') + G('blink', T(125, 14, 'no value?', 'tb sm')) + T(80, 108, 'the easier case gets nothing', 'tb')];
+
+  S['CA-501'] = ['An Article headed "Organizations" holds only a pointer, and the list is found only after following three references.',
+    T(8, 20, 'headed "Organizations"', 'tm sm', 'start') + T(152, 20, 'the list', 'tg sm', 'end') +
+    [['Div. A', '1.5.2.1.'], ['Div. A', '1.4.2.1.'], ['Div. B', '1.2.2.1.'], ['Div. B', '1.3.2.1.']].map(([d, n], i) => { const x = 8 + i * 38;
+      return doc(x, 28, '', 26, 36, i === 3 ? 'gs' : 'f') + T(x + 13, 76, d, 'tm sm') + T(x + 13, 85, n, 'sm') + (i < 3 ? G('blink', arrow(x + 29, 46, x + 36, 46, 'b'), { d: i * .5 }) : ''); }).join('') +
+    T(80, 103, 'three hops to reach one list', 'tb')];
+
+  S['CA-502'] = ['A timeline frozen at 15 July 2019: amendments to the standards after that date do not count.',
+    cal(26, 18, '2019', 'as') + T(40, 53, '15 July 2019', 'sm') + L(12, 66, 148, 66, 's') + G('pulse', lock(40, 66, 'a')) +
+    T(104, 26, 'later amendments', 'tm sm') + [68, 92, 116, 140].map((x, i) => G('blink', doc(x - 8, 34, '', 16, 20, 'bs'), { d: i * .4 }) + L(x, 62, x, 70, 'm') + T(x, 80, String(2020 + i), 'tm sm')).join('') +
+    T(104, 91, 'not applied', 'tb sm') + T(80, 104, 'designers held to old versions', 'tb')];
+
+  S['CA-503'] = ['The fixture and faucet rules sit in the B45 and B125 standards, which must be bought.',
+    doc(8, 24, 'Code', 30, 40) + T(23, 76, 'see the', 'tm sm') + T(23, 84, 'standards', 'tm sm') + arrow(42, 44, 62, 56, 'm dash') +
+    P('M66 56h68v4a34 18 0 0 1-68 0z', 'f') + P('M100 56v-12h12v5', 's') + L(96, 44, 104, 44, 's') +
+    G('pulse', tag(108, 28, 'B125 fittings', 'bf')) + coin(152, 28) + G('pulse', tag(100, 87, 'B45 fixtures', 'bf'), { d: .6 }) + coin(142, 87) +
+    T(80, 105, 'the full rule must be bought', 'tb')];
+
+  S['CA-504'] = ['A sanitary drain is exempt "where supplying" a non-potable reuse system, though a drain does not normally supply anything.',
+    T(80, 11, 'drainage exempt "where supplying', 'tm sm') + T(80, 19, 'systems covered in Section 2.7."', 'tm sm') +
+    bldg(12, 32, 40, 46, 2) + ground(78) + P('M40 78v12h108', 'a') + T(80, 87, 'sanitary drain', 'tm sm') +
+    R(108, 40, 32, 38, 'ws', 3) + T(124, 56, 'reuse', 'sm') + T(124, 65, 'tank', 'sm') + G('blink', P('M124 90v-12', 'b dash')) +
+    G('blink', T(80, 62, '?', 'tb big')) + T(80, 104, 'a drain supplies nothing?', 'tb')];
+
+  S['CA-505'] = ['A main house and a second building share one water service, but "ancillary building" is never defined.',
+    T(80, 13, 'one shared service connection', 'tm sm') + ground(80) + house(14, 80, 40) + house(100, 80, 30) +
+    P('M8 92H34v-12', 'a') + G('blink', P('M34 92H115v-12', 'a dash')) +
+    G('blink', T(115, 32, 'second home?', 'tb sm')) + G('blink', T(115, 42, 'a shop?', 'tb sm'), { d: .8 }) +
+    T(34, 102, 'main building', 'tm sm') + T(115, 102, '"ancillary"?', 'tb sm')];
+
+  S['CA-506'] = ['Stainless steel tube is sent to ASME B16.9, a standard for buttwelding fittings, not for tube.',
+    tag(80, 18, 'ASME B16.9', 'af') + R(14, 42, 60, 12, 'ns', 1) + G('pop', cross(44, 48), { t: 5 }) + T(44, 68, 'stainless tube', 'sm') + T(44, 77, '2.2.6.14.', 'tm sm') +
+    P('M96 42h12a6 6 0 0 0 6-6v-6h12v6a18 18 0 0 1-18 18h-12z', 'ns') + check(142, 48, 5) + T(114, 68, 'buttweld fitting', 'sm') + T(114, 77, '2.2.6.11.', 'tm sm') +
+    arrow(68, 25, 54, 38, 'b dash') + arrow(92, 25, 102, 36, 'g') + T(80, 101, 'a fittings standard for tube', 'tb')];
+
+  S['CA-507'] = ['The shower head rule points to Sentence (1), which covers fitting standards; shower heads are in Sentence (2).',
+    L(26, 10, 26, 24, 's') + P('M18 24h16l4 8h-24z', 'f') + [18, 24, 30, 36].map((x, i) => G('go', L(x, 36, x - 1, 40, 'a'), { y: 30, d: i * .3, t: 1.6 })).join('') + T(26, 84, 'shower head', 'sm') +
+    R(56, 18, 98, 26, 'f', 3) + T(62, 34, '(1) fitting standards', 'sm', 'start') + G('pop', cross(142, 31, 5.5), { t: 5 }) +
+    R(56, 54, 98, 26, 'gs', 3) + T(62, 70, '(2) shower head flow', 'sm', 'start') + check(142, 67, 5.5) +
+    arrow(40, 28, 54, 30, 'b') + arrow(40, 34, 54, 62, 'g dash') + T(80, 102, '"addressed in Sentence (1)"?', 'tb')];
+
+  S['CA-508'] = ['A 4 storey stack with 5 m storeys gets 5 supports if 7.5 m is a cap, 3 if it replaces the alternate-storey rule.',
+    T(80, 13, 'storeys 5 m apart, 7.5 m spacing', 'tm sm') + R(46, 24, 68, 64, 'f', 0) + [40, 56, 72].map(y => L(46, y, 114, y, 'm')).join('') + ground(88) +
+    L(64, 24, 64, 88, 'a') + L(96, 24, 96, 88, 'a') + [88, 56, 24].map(y => L(58, y, 70, y, 's')).join('') + [64, 32].map((y, i) => G('blink', L(58, y, 70, y, 'b'), { d: i * .4 })).join('') +
+    [88, 64, 40].map(y => L(90, y, 102, y, 's')).join('') +
+    T(23, 50, 'adds a cap', 'sm') + T(23, 60, '5 supports', 'tb sm') + T(137, 50, 'replaces it', 'sm') + T(137, 60, '3 supports', 'tb sm') +
+    T(80, 103, 'two readings, two counts', 'tb')];
+
+  S['CA-509'] = ['Final, ball and pressure tests are needed "when requested", and the code never says who may ask.',
+    T(80, 13, 'final test, ball test, pressure test', 'tm sm') + R(12, 22, 136, 10, 'ns', 3) + G('move', C(20, 27, 3.4, 'af'), { x: 118, t: 3 }) +
+    T(80, 46, 'needed "when requested"') +
+    [['inspector?', 36], ['owner?', 80], ['installer?', 124]].map(([t, x], i) => person(x, 60) + G('blink', T(x, 86, t, 'tb sm'), { d: i * .5 })).join('') +
+    T(80, 103, 'requested by whom?', 'tb')];
+
+  S['CA-510'] = ['The air test must hold 700 kPa for 2 hours; the water test has a pressure but no time at all.',
+    T(80, 12, 'potable water system tests', 'tm sm') +
+    [[40, 'water test', 'at service pressure', '? h', 'tb'], [120, 'air test', '700 kPa', '2 h', 'tg']].map(([x, a, b, c, cl], i) =>
+      C(x, 38, 16, 'f') + P(`M${x - 11} ${x === 40 ? 49 : 49}a16 16 0 0 1 22 0`, 'ml') + L(x, 38, x + 9, 29, 'b') + C(x, 38, 2, 'kf') +
+      T(x, 66, a, 'sm') + T(x, 75, b, 'tm sm') + (i ? T(x, 92, c, cl + ' big') : G('blink', T(x, 92, c, cl + ' big')))).join('') +
+    T(80, 106, 'a short water test passes', 'tb')];
+
+  S['CA-511'] = ['Overflowing traps are banned in a crawl space or "any other unfrequented area", leaving attics, shafts and locked rooms unclear.',
+    T(80, 11, '"any other unfrequented area"', 'tm sm') + P('M30 70V44L80 20L130 44V70', 'f') + L(30, 44, 130, 44, 'm') + G('blink', T(80, 38, 'attic?', 'tb sm')) +
+    R(38, 44, 10, 26, 'ws', 0) + G('blink', T(62, 60, 'shaft?', 'tb sm'), { d: .5 }) + R(94, 46, 30, 24, 'f', 0) + lock(109, 52, 'm') + G('blink', T(109, 66, 'locked?', 'tb sm'), { d: 1 }) +
+    L(16, 70, 144, 70, 's') + R(30, 70, 100, 18, 'ns', 0) + T(70, 82, 'crawl space', 'sm') + check(116, 79, 4.5) + T(80, 103, 'which spaces count?', 'tb')];
+
+  S['CA-512'] = ['An oil or sand interceptor must have "sufficient capacity", with no method or minimum size.',
+    T(80, 11, '"sufficient capacity"', 'tm') + L(40, 26, 120, 26, 'm') + L(40, 22, 40, 30, 'm') + L(120, 22, 120, 30, 'm') + G('blink', T(80, 23, '? L', 'tb sm')) +
+    R(40, 32, 80, 48, 'f', 2) + R(42, 40, 76, 8, 'ws', 0) + T(60, 46, 'oil', 'sm') + R(42, 70, 76, 8, 'ns', 0) + T(60, 76, 'sand', 'sm') + L(84, 34, 84, 64, 's') +
+    L(12, 44, 40, 44, 'a') + L(120, 60, 148, 60, 'a') + G('go', C(16, 44, 2, 'af'), { x: 20 }) + G('go', C(124, 60, 2, 'af'), { x: 20, d: 1 }) +
+    T(80, 101, 'no method or minimum size', 'tb')];
+
+  S['CA-513'] = ['Pump discharge piping must be sized for "optimum" flow velocity, a dial with no numbers on it.',
+    R(14, 62, 30, 24, 'f', 3) + T(29, 77, 'pump', 'sm') + ground(86) + P('M29 62V32H146', 'a') + G('go', C(36, 32, 2, 'af'), { x: 100 }) + T(88, 26, 'discharge piping', 'tm sm') +
+    P('M78 66a18 18 0 0 1 36 0z', 'f') + G('shake', L(96, 66, 96, 52, 'b')) + C(96, 66, 2, 'kf') + G('blink', T(130, 64, '? m/s', 'tb')) +
+    T(96, 78, '"optimum flow velocities"', 'sm') + T(80, 102, 'no value to check against', 'tb')];
+
+  S['CA-514'] = ['A normally open backwater valve is acceptable only as defined in four paid CSA standards.',
+    T(80, 14, '"normally open" valve in a building drain', 'tm sm') + R(10, 50, 140, 12, 'ns', 0) + R(64, 40, 32, 28, 'f', 3) + G('shake', L(80, 44, 85, 60, 'b')) +
+    T(80, 34, 'backwater valve', 'sm') + G('go', arrow(14, 56, 28, 56, 'a'), { x: 30 }) +
+    [['B70', 22], ['B181.1', 58], ['B181.2', 100], ['B182.1', 140]].map(([t, x], i) => G('pulse', tag(x, 82, t, 'bf'), { d: i * .3 })).join('') +
+    T(80, 103, 'set out only in paid standards', 'tb')];
+
+  S['CA-515'] = ['A mobile home sewer must follow "good engineering practice", so one inspector passes it and another does not.',
+    tag(80, 14, '"good engineering practice"', 'mf') + R(12, 38, 56, 26, 'f', 2) + R(18, 44, 10, 8, 'as', 0) + R(34, 44, 10, 8, 'as', 0) + R(50, 44, 10, 18, 's', 0) +
+    C(24, 68, 4, 'f') + C(56, 68, 4, 'f') + ground(74) + P('M40 64v22h108', 'a') +
+    person(104, 42) + check(116, 38, 4.5) + person(136, 42) + G('pop', cross(148, 38, 4.5), { t: 5 }) + T(120, 68, 'two inspectors', 'tm sm') +
+    T(80, 102, 'no criteria to check against', 'tb')];
+
+  S['CA-516'] = ['A steady 1 L/s flow counts as 900 L of storm load, without saying over what time or how it adds to the 15 minute rain load.',
+    P('M12 28h26v6', 'a') + [0, 1].map(i => G('go', C(38, 38, 1.6, 'af'), { y: 12, d: i * .7, t: 1.4 })).join('') + T(24, 22, '1 L/s', 'sm') +
+    arrow(48, 42, 62, 42, 'm') + R(66, 24, 32, 34, 'as', 2) + T(82, 45, '900 L') +
+    C(124, 40, 13, 'f') + L(124, 40, 124, 31, 's') + G('spin', L(124, 40, 131, 40, 'b'), { t: 4 }) + T(124, 66, 'over what time?', 'tb sm') +
+    P('M20 86a6 6 0 0 1 3-11a8 8 0 0 1 15-2a6 6 0 0 1 5 13z', 'ns') + [24, 31, 38].map((x, i) => G('go', L(x, 89, x - 1, 92, 'a'), { y: 4, d: i * .3, t: 1.2 })).join('') +
+    T(52, 80, 'with the 15 min rainfall', 'sm', 'start') + T(52, 89, 'load: added how?', 'tb sm', 'start') + T(80, 106, 'the basis of 900 L is unclear', 'tb')];
+
+  S['CA-517'] = ['Roof scuppers must handle up to 200% of the 15 minute rain, alone or with the drains, and the parapet rule may reach ordinary roofs.',
+    T(62, 12, '"up to 200%" of 15 min rain', 'tm sm') + T(62, 22, 'scuppers alone, or with drains?', 'tb sm') + T(128, 36, 'parapet > 150 mm', 'sm') +
+    R(10, 62, 114, 8, 'as', 0) + L(10, 70, 124, 70, 's') + R(124, 42, 8, 16, 'f', 0) + R(124, 64, 8, 24, 'f', 0) +
+    P('M132 61q8 0 10 12', 'a') + G('go', C(140, 66, 1.6, 'af'), { y: 14, t: 1.4 }) + T(121, 58, 'scupper', 'sm', 'end') +
+    P('M48 70v16', 'a') + R(44, 70, 8, 4, 'f', 0) + T(56, 82, 'roof drain', 'sm', 'start') +
+    T(80, 102, 'any roof, or flow-control roofs only?', 'tb sm')];
+
+  S['CA-518'] = ['Storm sewers may follow good engineering practice, except for Article 2.4.10.9., which is the sizing table itself.',
+    xref('storm sewer design', 'Article 2.4.10.9.', 'that Article is the sizing table itself', 'what freedom is left?')];
+
+  S['CA-519'] = ['Among the conditions a wet vent must meet is "the length is not limited", a permission written as a condition.',
+    R(14, 16, 132, 64, 'f', 3) + T(80, 27, 'a wet vent must meet each condition', 'tm sm') +
+    [40, 52].map((y, i) => T(22, y, ['(i)', '(j)'][i], 'sm', 'start') + L(38, y - 2, 120, y - 2, 'ml') + check(134, y - 2.5, 4)).join('') +
+    G('pulse', R(18, 59, 124, 14, 'bs', 2)) + T(22, 69, '(k)  "the length is not limited"', 'sm', 'start') + T(134, 69, '?', 'tb') +
+    T(80, 91, 'read literally, no real vent qualifies', 'tm sm') + T(80, 104, 'a permission as a condition', 'tb')];
+
+  S['CA-520'] = ['An oil interceptor vent may be one size smaller but not below NPS 1¼, or sized by the manufacturer, perhaps smaller still.',
+    T(80, 13, 'oil interceptor vent size', 'tm sm') +
+    C(24, 46, 16, 'ns') + C(62, 46, 12, 'ns') + C(98, 46, 10, 'gs') + G('blink', C(136, 46, 7, 'bs')) + T(117, 49, 'or', 'tm sm') +
+    T(24, 76, 'drain', 'sm') + T(24, 85, 'NPS 2', 'tm sm') + T(62, 76, 'one size', 'sm') + T(62, 85, 'smaller', 'tm sm') + T(98, 76, 'floor', 'sm') + T(98, 85, 'NPS 1¼', 'tg sm') + T(138, 76, 'by maker:', 'sm') + T(138, 85, 'smaller?', 'tb sm') +
+    T(80, 103, 'does the 1¼ floor still apply?', 'tb')];
+
+  S['CA-521'] = ['Vent pipes must be vertical "where it is practical", with no test of when a horizontal run is acceptable.',
+    T(80, 12, 'vents nominally vertical "where practical"', 'tm sm') + R(14, 30, 132, 60, 'f', 0) + ground(90) +
+    L(40, 90, 40, 22, 'a') + check(40, 46, 5) + P('M98 90V62H130V22', 'a') + G('blink', L(98, 62, 130, 62, 'b')) + G('blink', T(126, 56, 'horizontal?', 'tb sm', 'end')) +
+    T(80, 103, 'no test of what is practical', 'tb')];
+
+  S['CA-522'] = ['An outside vent must end above the roof on buildings up to 4 storeys; for taller ones the code does not say where.',
+    T(80, 12, 'over 4 storeys: where does the vent end?', 'tb sm') + ground(90) +
+    bldg(14, 46, 40, 44, 4) + L(44, 46, 44, 32, 'a') + check(44, 26, 5) + T(34, 101, '4 storeys', 'tm sm') +
+    bldg(92, 32, 44, 58, 6) + G('blink', L(126, 32, 126, 20, 'b dash')) + T(118, 24, '?', 'tb', 'end') +
+    G('blink', L(136, 80, 150, 80, 'b dash'), { d: .6 }) + T(146, 74, '?', 'tb') + T(114, 101, '6 storeys', 'tm sm')];
+
+  S['CA-523'] = ['Half of an NPS 5 stack is NPS 2½, a size the table does not list, and the code does not say to round up.',
+    T(80, 13, 'vent stack: half the stack size', 'tm sm') + C(28, 46, 20, 'ns') + T(28, 49, 'NPS 5', 'sm') + T(28, 76, 'stack', 'tm sm') +
+    arrow(52, 46, 66, 46, 'm') + T(59, 40, '÷ 2', 'tm sm') + G('pulse', C(80, 46, 10, 'bs')) + T(80, 66, 'NPS 2½', 'tb sm') +
+    R(108, 24, 42, 46, 'f', 2) + T(129, 36, 'NPS 2', 'sm') + L(108, 40, 150, 40, 'm') + G('blink', T(129, 51, '2½ ?', 'tb sm')) + L(108, 55, 150, 55, 'm') + T(129, 66, 'NPS 3', 'sm') + T(129, 80, 'the table', 'tm sm') +
+    T(80, 92, 'NPS 15 gives 7½, also not listed', 'tm sm') + T(80, 105, 'round up? not stated', 'tb')];
+
+  S['CA-524'] = ['Air admittance valves are limited to 4 cases, but case (d), "may not be practical", takes in almost every building.',
+    T(80, 12, 'air admittance valves allowed in', 'tm sm') +
+    ['(a)', '(b)', '(c)'].map((t, i) => R(12, 22 + i * 18, 28, 13, 'as', 2) + T(26, 31 + i * 18, t, 'sm')).join('') +
+    G('pulse', R(50, 20, 102, 66, 'bs', 4), { t: 3.5 }) + T(101, 31, '(d) "may not be practical"', 'tb sm') +
+    house(60, 78, 22) + house(88, 78, 22) + bldg(118, 44, 24, 34, 3) + T(80, 102, '(d) covers almost anything', 'tb')];
+
+  S['CA-525'] = ['A water heater thermostat must be "set at 60°C", without saying whether higher or lower is allowed.',
+    T(80, 12, '"set at 60°C"', 'tm') + R(58, 22, 36, 66, 'f', 8) + T(76, 38, '60°C', '') + C(76, 58, 8, 'ws') + L(76, 58, 76, 51, 's') + ground(88, 40, 120) +
+    G('bob', arrow(30, 50, 30, 30, 'b')) + T(30, 60, '65°C?', 'tb') + T(30, 69, 'dishwashers', 'tm sm') + G('blink', T(30, 82, '55°C?', 'tb')) +
+    P('M88 22v-6h38v22', 'a') + P('M120 38h12v6', 's') + G('go', L(132, 48, 132, 51, 'a'), { y: 8, t: 1.2 }) + T(130, 70, 'scald limits', 'sm') + T(130, 79, 'at fixtures', 'sm') +
+    T(80, 103, 'exact setting or a minimum?', 'tb')];
+
+  S['CA-526'] = ['A reduced pressure backflow preventer is required on one pipe "at a fire service connection", without saying which pipe or what triggers it.',
+    R(14, 18, 132, 32, 'f', 0) + T(80, 31, 'RP valve required on which pipe?', 'tb sm') + T(80, 43, 'and what triggers it?', 'tb sm') +
+    L(8, 90, 152, 90, 'a') + T(152, 100, 'main', 'tm sm', 'end') + L(40, 90, 40, 50, 'a') + L(120, 90, 120, 50, 'w') +
+    T(46, 59, 'water', 'sm', 'start') + T(46, 67, 'service', 'sm', 'start') + T(114, 59, 'fire', 'sm', 'end') + T(114, 67, 'service', 'sm', 'end') +
+    G('blink', R(34, 70, 12, 10, 'bs', 2)) + G('blink', R(114, 70, 12, 10, 'bs', 2), { d: .6 }) + T(52, 79, '?', 'tb', 'start') + T(108, 79, '?', 'tb', 'end') +
+    T(80, 104, 'and it overrides the class table', 'tb sm')];
+
+  S['CA-527'] = ['The fixture unit table does not apply to "certain assembly occupancies", without saying which ones or what to use instead.',
+    gapTable('fixture unit values, Table 2.6.3.2.-A', [['homes', true], ['offices and shops', true], ['"certain assembly occupancies"', false]], 'which halls? what values?')];
+
+  S['CA-528'] = ['Sentence (3) says "or else Sentence (4)", and Sentence (4) says "except as in Sentence (3)": each is the other one\'s exception.',
+    T(80, 13, 'rainwater treatment', 'tm sm') + doc(12, 24, '(3)', 34, 46) + doc(114, 24, '(4)', 34, 46, 'ws') +
+    G('move', arrow(52, 40, 108, 40, 'b'), { x: 3 }) + T(80, 34, '"or else (4)"', 'sm') + G('move', arrow(108, 60, 52, 60, 'b'), { x: -3 }) + T(80, 72, '"except (3)"', 'sm') +
+    G('blink', T(80, 54, '?', 'tb')) + T(80, 100, 'which one is the default?', 'tb')];
+
+  S['CA-529'] = ['Where no local rules exist, the 2020 plumbing code falls back on an administrative document from 1985.',
+    doc(20, 24, '2020', 36, 48) + T(38, 84, 'plumbing code', 'tm sm') + arrow(60, 48, 100, 48, 'm dash') + T(80, 42, 'no local rules', 'sm') +
+    doc(104, 24, '1985', 36, 48, 'ws') + P('M104 72l10-10M104 62q5 5 10 10M104 66l4 0M108 72v-4', 'm') + G('blink', T(122, 84, 'hard to obtain', 'tb sm')) +
+    T(80, 103, 'a fallback from 1985', 'tb')];
+
+  S['CA-601'] = ['A balance between an energy rule and a fire-safety rule: "greatest performance level" does not say performance of what.',
+    T(80, 13, '"greatest performance level" governs', 'tm sm') + L(80, 34, 80, 88, 's') + L(64, 88, 96, 88, 's') + C(80, 34, 2.5, 'kf') +
+    G('shake', L(34, 34, 126, 34, 's') + L(36, 34, 26, 60, 'm') + L(36, 34, 46, 60, 'm') + L(124, 34, 114, 60, 'm') + L(124, 34, 134, 60, 'm') +
+      P('M22 60h28a14 6 0 0 1-28 0z', 'f') + P('M110 60h28a14 6 0 0 1-28 0z', 'f') + bolt(36, 50) + flame(124, 54), { t: 3 }) +
+    T(36, 80, 'energy', 'sm') + T(124, 80, 'fire safety', 'sm') + G('blink', T(80, 26, '?', 'tb')) + T(80, 103, 'performance of what?', 'tb')];
+
+  S['CA-602'] = ['The objectives rule points to Subsection 1.1.2., which is about compliance paths; the attributions are in 1.1.3.',
+    xref('attributed objectives', 'Subsection 1.1.2.', 'it is about compliance paths', 'they are in Subsection 1.1.3.')];
+
+  S['CA-603'] = ['Two definitions hide requirements: determine U where heat flow is uneven, and zones "not significantly different", with no test for either.',
+    T(80, 13, 'requirements inside two definitions', 'tm sm') +
+    R(32, 24, 14, 50, 'ns', 0) + R(32, 44, 14, 10, 'f', 0) + [[32, 'w'], [49, 'b'], [66, 'w']].map(([y, c], i) => G('go', arrow(14, y, 62, y, c), { x: 6, d: i * .4 })).join('') +
+    T(40, 84, 'uneven heat flow', 'sm') + T(40, 93, '"determine U": how?', 'tb sm') +
+    R(94, 28, 26, 40, 'as', 0) + R(120, 28, 26, 40, 'ws', 0) + G('blink', P('M90 24h60v48h-60z', 'b dash')) + T(120, 52, '≈', 'big') +
+    T(120, 84, '"not significantly', 'sm') + T(120, 93, 'different": ± ?', 'tb sm') + T(80, 106, 'no measurable test', 'tb')];
+
+  S['CA-604'] = ['Calculations may use any "recognized" procedure, including ISO 13790 of 2008, which ISO has withdrawn and replaced.',
+    T(80, 12, '"procedures recognized … not limited to"', 'tm sm') +
+    doc(18, 22, '', 36, 46) + T(36, 78, 'ISO 13790', 'sm') + T(36, 87, '2008', 'tm sm') + G('pop', tag(36, 46, 'withdrawn', 'bf'), { t: 5 }) +
+    arrow(60, 45, 98, 45, 'm dash') + T(79, 40, 'replaced by', 'tm sm') +
+    doc(104, 22, '', 36, 46, 'gs') + T(122, 78, 'ISO 52016-1', 'sm') + T(122, 87, '2017', 'tm sm') + T(80, 104, 'recognized by whom?', 'tb')];
+
+  S['CA-605'] = ['Heat pumps are rated to newer test procedures, while the code still names AHRI 210/240 of 2008.',
+    T(80, 13, 'AHRI 210/240: which edition?', 'tm sm') +
+    R(14, 26, 50, 46, 'f', 3) + C(39, 49, 16, 'ns') + G('spin', L(27, 49, 51, 49, 's') + L(39, 37, 39, 61, 's'), { t: 2 }) + C(39, 49, 2.5, 'kf') +
+    T(39, 84, 'rated to a newer', 'sm') + T(39, 93, 'test procedure', 'sm') + G('blink', T(80, 54, '≠', 'big tb')) +
+    doc(100, 24, '', 36, 48) + T(118, 84, 'code: 2008', 'sm') + T(118, 93, '(340/360: 2007)', 'tm sm') + T(80, 106, 'the ratings may not match', 'tb')];
+
+  S['CA-606'] = ['A building with only space for a future system has 0 W/m² installed, so the 10 W/m² test for Part 3 cannot be checked.',
+    T(80, 12, 'provision for a future system', 'tm sm') + R(42, 20, 32, 12, 'm dash', 1) + T(58, 29, 'future', 'tm sm') +
+    bldg(26, 32, 64, 58, 3) + ground(90, 14, 100) +
+    T(128, 40, 'installed', 'sm') + G('blink', T(128, 54, '0 W/m²', 'tb')) + T(128, 70, 'Part 3 needs', 'sm') + T(128, 82, '≥ 10 W/m²', '') +
+    T(80, 104, 'does Part 3 apply?', 'tb')];
+
+  S['CA-607'] = ['Window and wall U-values must be found with NFRC, CSA, ASTM and ISO methods that are all sold separately.',
+    R(14, 20, 50, 64, 'f', 2) + R(19, 25, 40, 54, 'as', 0) + L(39, 25, 39, 79, 's') + G('blink', tag(39, 52, 'U = ?', 'bf')) +
+    [['NFRC 100', 20], ['CSA A440.2', 38], ['ASTM C1363', 56], ['ISO 14683', 74]].map(([t, y], i) => G('pulse', tag(108, y, t, 'mf'), { d: i * .3 }) + coin(148, y)).join('') +
+    T(80, 103, 'test conditions must be bought', 'tb')];
+
+  S['CA-608'] = ['A floor between a 20°C room and a 10°C basement room: the base U-value is defined only for above-ground walls at 18°C, so the floor and the below-grade wall have none.',
+    L(8, 46, 30, 46, 's') + L(90, 46, 152, 46, 's') + R(30, 18, 60, 68, 'f', 0) + T(60, 38, '20°C') + G('blink', R(30, 50, 60, 4, 'bs', 0)) + T(60, 66, 'U = ?', 'tb sm') + T(60, 80, '10°C') +
+    R(88, 18, 4, 28, 'as', 0) + G('pulse', R(88, 46, 4, 40, 'bs', 0)) + T(98, 28, 'above ground', 'ta sm', 'start') + T(98, 37, 'base U given', 'sm', 'start') +
+    T(98, 62, 'below grade', 'tb sm', 'start') + T(98, 71, 'which U?', 'tb sm', 'start') + T(80, 102, 'base U is only for above-ground', 'tb')];
+
+  S['CA-609'] = ['A graph of window ratio against degree-days: 0.40 up to 4000, a slope up to 7000, 0.20 above 7000, and an open dot at exactly 7000 that no case covers.',
+    T(80, 14, 'window ratio by heating degree-days', 'tm sm') + L(14, 76, 146, 76, 'm') + L(50, 73, 50, 79, 'm') + L(110, 73, 110, 79, 'm') +
+    L(14, 34, 50, 34, 'a') + C(50, 34, 2.4, 'af') + L(50, 34, 110, 60, 'w') + L(110, 60, 146, 60, 'a') + T(30, 28, '0.40', 'ta') + T(130, 54, '0.20', 'ta') + T(66, 62, 'formula', 'tw2 sm') +
+    G('pulse', C(110, 60, 3.4, 'bs')) + T(50, 87, '4 000', 'tm sm') + T(110, 87, '7 000', 'tb sm') + T(80, 102, 'exactly 7 000 HDD fits no case', 'tb')];
+
+  S['CA-610'] = ['A slab beside a wall on a footing less than 0.6 m deep, with 1.2 m of perimeter insulation, and three provisions that each set its insulation.',
+    T(96, 14, 'floor-on-ground, shallow footing', 'tm sm') + L(8, 40, 30, 40, 's') + R(30, 22, 8, 46, 'f', 0) + R(22, 68, 24, 8, 'f', 0) + R(38, 40, 112, 6, 'f', 0) + G('pulse', R(38, 46, 44, 4, 'ws', 0)) +
+    L(38, 32, 82, 32, 'm') + L(38, 29, 38, 35, 'm') + L(82, 29, 82, 35, 'm') + T(60, 29, '1.2 m', 'sm') + L(14, 40, 14, 68, 'm') + L(11, 68, 17, 68, 'm') + T(8, 86, '< 0.6 m', 'sm', 'start') +
+    T(112, 60, '3.2.3.3.(1): a U-value', 'sm') + T(112, 70, '(3), (5): "if required"', 'sm') + T(112, 80, '3.2.3.1.(5): 1.2 m', 'sm') + T(96, 92, 'table: "0.757 for 1.2 m"', 'tm sm') + T(80, 104, 'three rules for one slab', 'tb')];
+
+  S['CA-611'] = ['A building with a blower fan in its door passes the whole-building air test, while dock seals and fireplace dampers, which the test does not measure, lose their rules.',
+    T(38, 24, 'whole-building test', 'ta sm') + bldg(12, 34, 48, 52, 3) + ground(86, 8, 66) + C(36, 76, 7, 'as') + G('spin', L(31, 76, 41, 76, 'a') + L(36, 71, 36, 81, 'a'), { t: 2 }) + arrow(64, 50, 76, 50) +
+    [['windows', 0], ['doors', 0], ['dock seals', 1], ['fireplace', 1]].map(([t, bad], i) => { const y = 22 + i * 15;
+      return R(80, y, 70, 12, bad ? 'bs' : 'ns', 2) + T(86, y + 8.5, t, 'sm', 'start') + (bad ? G('pop', cross(142, y + 6, 4.5), { d: i * .4 }) : ''); }).join('') +
+    T(115, 92, 'not measured by the test', 'tb sm') + T(80, 105, 'yet their rules drop out', 'tb')];
+
+  S['CA-612'] = ['Airtightness limits for a building, checked against seven standards, each one sold for a price.',
+    T(34, 17, 'airtight?', 'tm sm') + bldg(14, 40, 40, 48, 3) + ground(88, 8, 62) + G('pulse', lock(34, 32)) +
+    ['ASTM E3158', 'ASTM E283', 'CAN/ULC-S741', 'CAN/ULC-S742', 'AAMA 501.5', 'AAMA/WDMA/CSA 101', 'ANSI/DASMA 105'].map((t, i) =>
+      G('blink', coin(76, 14 + i * 12), { d: i * .3 }) + T(85, 16.5 + i * 12, t, 'sm', 'start')).join('') + T(80, 105, 'seven paid standards', 'tb')];
+
+  S['CA-613'] = ['A level balance with the proposed and reference sums equal: the words "not more than" let it pass, the "<" in the equation fails it.',
+    L(80, 30, 80, 76, 's') + L(64, 76, 96, 76, 's') + L(36, 30, 124, 30, 's') + L(40, 30, 28, 48, 'm') + L(40, 30, 52, 48, 'm') + L(120, 30, 108, 48, 'm') + L(120, 30, 132, 48, 'm') +
+    P('M26 48a14 7 0 0 0 28 0z', 'as') + P('M106 48a14 7 0 0 0 28 0z', 'as') + T(40, 22, 'proposed', 'sm') + T(120, 22, 'reference', 'sm') + G('blink', T(80, 24, '=', 'tb big')) +
+    T(40, 66, 'Σ area × U', 'tm sm') + T(120, 66, 'Σ area × U', 'tm sm') +
+    check(22, 86, 5) + T(30, 89, 'words "not more than": passes', 'sm', 'start') + cross(22, 100, 5) + T(30, 103, 'equation "<": fails', 'sm', 'start')];
+
+  S['CA-614'] = ['A row of ceiling lamps switching off under an "impractical" tag, with no criteria, decider or limit on the exemption.',
+    L(8, 22, 152, 22, 's') + [30, 62, 94, 126].map((x, i) => L(x, 22, x, 30, 's') + G('blink', P(`M${x - 9} 38a9 8 0 0 1 18 0z`, 'ws') + P(`M${x - 8} 40l-5 12M${x + 8} 40l5 12`, 'w dash'), { d: i * .5, t: 3 })).join('') +
+    tag(80, 64, '"impractical"', 'bf') + T(80, 82, 'no criteria, no decider, no limit', 'tm sm') + T(80, 100, 'all of Part 4 can be set aside', 'tb')];
+
+  S['CA-615'] = ['A lighting track with three ways to count its wattage, joined by "or", giving three different totals.',
+    R(14, 18, 132, 5, 'kf', 1) + [40, 80, 120].map(x => L(x, 23, x, 28, 's') + P(`M${x - 6} 36l3-8h6l3 8z`, 'f')).join('') +
+    [['98 W/m minimum', 66], ['breaker limit', 42], ['current limiter', 22]].map(([t, w], i) => { const y = 50 + i * 13;
+      return T(12, y + 3, t, 'sm', 'start') + G('growx', R(72, y - 5, w, 9, 'ws', 1), { d: i * .3 }); }).join('') + T(80, 100, 'joined by "or": who chooses?', 'tb')];
+
+  S['CA-616'] = ['Lamps add up into the installed lighting power, but one is lifted out because counting it "would adversely affect" the space.',
+    [20, 44, 68, 92].map(x => C(x, 28, 6, 'ws') + R(x - 3, 34, 6, 4, 'f', 1) + arrow(x, 40, x, 52, 'm')).join('') + R(12, 54, 92, 20, 'f', 2) + T(58, 67, 'installed power') +
+    G('move', C(132, 28, 6, 'bs') + R(129, 34, 6, 4, 'f', 1), { y: -4 }) + P('M104 34L124 30', 'b dash') + T(132, 50, 'left out', 'tb sm') +
+    T(80, 88, '"would adversely affect" the space', 'tm sm') + T(80, 102, 'no test, and it can undo the cap', 'tb')];
+
+  S['CA-617'] = ['A stack of table pages full of X, A, B and dash codes in nine control columns, which twenty Sentences depend on.',
+    R(30, 12, 70, 70, 'f', 0) + R(24, 16, 70, 70, 'f', 0) + R(18, 20, 70, 70, 'f', 0) + L(18, 28, 88, 28, 'm') +
+    Array.from({ length: 54 }, (_, i) => { const c = i % 9, r = Math.floor(i / 9), x = 22 + c * 7.6, y = 37 + r * 9, t = 'XAB—AXBX—'[(i * 5 + r) % 9];
+      return i === 22 ? G('pulse', T(x + 1, y, t, 'sm tb')) : T(x + 1, y, t, 'sm tm'); }).join('') +
+    T(124, 34, '9 control', 'sm') + T(124, 42, 'columns', 'sm') + T(124, 58, 'X / A / B / —', 'sm') + T(124, 74, 'Sentences', 'sm') + T(124, 82, '(2) to (20)', 'sm') +
+    T(80, 104, 'many pages; notes change meanings', 'tb sm')];
+
+  S['CA-618'] = ['Two overlapping circles, Table -C applications and those "not listed in -D", and an allowance formula with no density or area named.',
+    T(80, 12, '"other" exterior lighting', 'tm sm') + C(64, 42, 20, 'a') + C(94, 42, 20, 'w') + T(26, 45, 'Table -C', 'ta sm') + T(134, 45, 'not in -D', 'tw2 sm') + G('blink', T(79, 47, '?', 'tb big')) + T(79, 72, 'both cover it', 'tb sm') +
+    T(80, 86, 'allowance = % × interior W/m² × ? m²', 'sm') + T(80, 100, 'which density? which area?', 'tb')];
+
+  S['CA-619'] = ['A lit building facade: the 30% reduction is replaced by an automatic shut-off, and the clock beside it has no time set.',
+    T(8, 20, '30 % reduction', 'sm tm', 'start') + L(8, 17, 60, 17, 'b') + bldg(50, 30, 60, 58, 3) + ground(88) + R(30, 82, 10, 6, 'kf', 1) + R(120, 82, 10, 6, 'kf', 1) +
+    G('blink', P('M38 82L52 44M120 82L108 44', 'w dash'), { t: 3 }) + C(136, 22, 10, 'f') + L(136, 22, 136, 15, 's') + G('spin', L(136, 22, 142, 22, 'b'), { t: 4 }) +
+    T(136, 44, 'when?', 'tb sm') + T(80, 104, 'shut off, but at what time?', 'tb')];
+
+  S['CA-620'] = ['Proposed and reference lighting can each use the NECB method or CSA C873.4, but only a matching pair is accepted, so a mixed choice leads nowhere.',
+    T(39, 18, 'proposed: (1)', 'tm sm') + T(121, 18, 'reference: (2)', 'tm sm') +
+    R(14, 26, 50, 16, 'as', 3) + T(39, 37, 'NECB', 'sm') + R(14, 50, 50, 16, 'ws', 3) + T(39, 61, 'CSA C873.4', 'sm') + R(96, 26, 50, 16, 'as', 3) + T(121, 37, 'NECB', 'sm') + R(96, 50, 50, 16, 'ws', 3) + T(121, 61, 'CSA C873.4', 'sm') +
+    L(64, 31, 96, 31, 'g') + L(64, 61, 96, 61, 'g') + G('blink', L(64, 37, 96, 55, 'b dash')) + G('pop', cross(80, 46, 4.5), { t: 5 }) +
+    T(80, 84, '(3) accepts only a matching pair', 'tm sm') + T(80, 102, 'a mixed choice leads nowhere', 'tb')];
+
+  S['CA-621'] = ['The CSA reference rule cites Sentence 4.3.3.7.(3), the toplighting supply factor, where (5), the daylight control factor, seems meant.',
+    xref('4.3.1.3.(5)(b)', '4.3.3.7.(3)', 'it is the toplighting supply factor', '(4) and (5) were likely meant')];
+
+  S['CA-622'] = ['The NECB replaces Tables 8, 9 and 16 and five Clauses of CSA C873.4, a standard that must be bought to read.',
+    doc(10, 22, 'NECB', 40, 46) + doc(106, 22, 'C873.4', 44, 46, 'ws') + G('pulse', lock(128, 58)) + G('move', arrow(54, 45, 100, 45, 'm dash'), { x: 3 }) + T(77, 40, 'replaces', 'tm sm') +
+    T(80, 80, 'Tables 8, 9 and 16', 'sm') + T(80, 89, 'Clauses 5.3, 5.5.2, 5.5.3, 5.8.1, 5.8.2', 'sm') + T(80, 104, 'unreadable without buying it', 'tb')];
+
+  S['CA-623'] = ['A room lit by a side window and a skylight: only one may be used, and the rule does not say which is primary.',
+    T(96, 14, 'one space, two daylight sources', 'tm sm') + C(16, 18, 6, 'wf') + ground(90) + R(30, 40, 100, 50, 'f', 0) + R(28, 52, 4, 22, 'as', 0) + R(90, 38, 24, 4, 'as', 0) +
+    G('blink', P('M32 56l20 22M32 70l14 16', 'w dash'), { t: 3 }) + G('blink', P('M94 42l-6 30M110 42l6 30', 'w dash'), { t: 3, d: 1.2 }) +
+    T(58, 52, 'side', 'ta sm') + T(102, 82, 'top', 'ta sm') + G('blink', T(70, 66, 'primary?', 'tb sm')) + T(80, 104, 'only a Note says how to choose', 'tb')];
+
+  S['CA-624'] = ['A rooftop HVAC unit gets an "impractical" exemption and the whole of Part 5 lifts away, with no criteria or decider.',
+    tag(52, 22, '"impractical"', 'bf') + doc(114, 12, 'Part 5', 34, 34) + bldg(30, 50, 100, 40, 2) + ground(90) + R(56, 36, 40, 14, 'f', 2) + C(68, 43, 5, 'as') +
+    G('spin', L(64, 43, 72, 43, 'a') + L(68, 39, 68, 47, 'a'), { t: 2 }) + L(78, 40, 92, 40, 'ml') + L(78, 45, 92, 45, 'ml') + G('move', arrow(102, 44, 112, 36, 'b'), { x: 2, y: -2 }) +
+    T(80, 64, 'who decides? on what proof?', 'tm sm') + T(80, 104, 'some or all of Part 5, no limit', 'tb')];
+
+  S['CA-625'] = ['A duct whose seals and a unit whose efficiency rating can only be judged with SMACNA, CSA, AHRI and ANSI standards that are sold.',
+    R(12, 30, 90, 16, 'f', 0) + G('blink', L(42, 28, 42, 48, 'b') + L(72, 28, 72, 48, 'b')) + T(57, 22, 'duct seal class', 'sm') + arrow(104, 38, 112, 38) +
+    doc(114, 18, '', 26, 30, 'ws') + lock(127, 38) + T(127, 58, 'SMACNA 006', 'sm') +
+    R(12, 66, 36, 26, 'f', 2) + R(18, 72, 24, 10, 'ws', 1) + T(30, 79.5, 'rating', 'sm') + arrow(52, 79, 60, 79) +
+    T(104, 76, 'CSA, AHRI, ANSI test ratings', 'sm') + T(104, 86, 'Tables 5.2.12.1.-A to -P', 'sm tm') + T(80, 104, 'rules you must buy to apply', 'tb')];
+
+  S['CA-626'] = ['The pumping rule for 7.5 kW and up sends its exception to Article 5.2.6.3., which holds a power limit and no exception.',
+    xref('7.5 kW pump rule', 'Article 5.2.6.3.', 'it is a power limit, not an exception', 'does it reach pumps under 7.5 kW?')];
+
+  S['CA-627'] = ['Air is cooled, then reheated, and the meter showing whether energy use went up has no baseline to compare with.',
+    R(10, 40, 140, 20, 'f', 0) + R(48, 40, 10, 20, 'as', 0) + R(88, 40, 10, 20, 'bs', 0) + flame(93, 30) + T(53, 70, 'cool', 'ta sm') + T(93, 70, 'reheat', 'tb sm') +
+    G('move', arrow(14, 50, 40, 50) + arrow(64, 50, 82, 50) + arrow(104, 50, 140, 50), { x: 3 }) +
+    T(60, 86, '"no increase in energy use"', 'tm sm') + C(136, 84, 9, 'f') + G('shake', L(136, 84, 136, 77, 'b')) + T(136, 101, '+?', 'tb sm') + T(64, 104, 'compared with what?', 'tb')];
+
+  S['CA-628'] = ['A heat recovery core with the table values 65% at 0°C and 55% or 45% colder, and a separate 50% for multi-unit homes at no stated temperature.',
+    R(14, 26, 54, 50, 'f', 2) + P('M41 32l20 19l-20 19l-20-19z', 'as') + G('move', arrow(4, 40, 22, 46, 'b') + arrow(60, 56, 76, 62, 'a'), { x: 2 }) + T(41, 88, 'heat recovery', 'sm tm') +
+    T(80, 32, 'Table: 65 % at 0°C', 'sm', 'start') + T(80, 44, '55 % or 45 % colder', 'sm', 'start') +
+    G('pulse', R(78, 52, 74, 24, 'bs', 2)) + T(115, 62, 'multi-unit: 50 %', 'sm tb') + T(115, 71, 'at what test point?', 'sm tb') + T(80, 104, 'does (5) replace (2)?', 'tb')];
+
+  S['CA-629'] = ['One floor zoned into airflow control areas beside two separate systems of up to 2 500 m², with no test for when zoning is "impractical".',
+    T(80, 14, 'airflow control areas', 'tm sm') + R(12, 24, 64, 50, 'f', 0) + P('M44 24v50M12 49h64', 'm dash') + C(28, 36, 3, 'af') + C(60, 36, 3, 'af') + C(28, 62, 3, 'af') + C(60, 62, 3, 'af') +
+    R(94, 24, 26, 50, 'f', 0) + R(124, 24, 26, 50, 'f', 0) + C(107, 49, 4, 'ws') + C(137, 49, 4, 'ws') + G('blink', T(85, 52, 'or', 'tb')) +
+    T(44, 84, 'one system, zoned', 'sm') + T(122, 84, '≤ 2 500 m² each', 'sm') + T(80, 102, '"impractical" has no test', 'tb')];
+
+  S['CA-630'] = ['Equipment outside any efficiency act must meet "the applicable performance standard", a document the code never names.',
+    R(12, 30, 34, 46, 'f', 3) + R(18, 36, 22, 8, 'ws', 1) + flame(29, 64) + T(29, 88, 'equipment', 'sm') + arrow(50, 52, 66, 52) +
+    doc(70, 30, '', 30, 40, 'ws') + G('blink', T(85, 58, '?', 'tb big')) + T(85, 80, '"applicable', 'sm') + T(85, 88, 'standard"', 'sm') +
+    T(130, 40, 'a named one?', 'sm tm') + T(130, 54, 'or', 'tm sm') + T(130, 68, 'the 5.2./6.2.', 'sm tm') + T(130, 76, 'tables?', 'sm tm') + T(80, 104, 'the standard is never named', 'tb')];
+
+  S['CA-631'] = ['A water heater listed in the table, an unfired storage tank and an oversized heater: it is unclear whether the last two must meet 0.45 W/(m²·K).',
+    R(18, 26, 22, 42, 'f', 8) + flame(29, 78) + check(29, 16, 5) + R(69, 26, 22, 50, 'ns', 8) + G('blink', T(80, 20, '?', 'tb big')) +
+    R(112, 22, 32, 46, 'f', 8) + flame(128, 78) + G('blink', T(128, 16, '?', 'tb big'), { d: .6 }) +
+    T(29, 94, 'in the table', 'tg sm') + T(80, 94, 'unfired tank', 'sm') + T(128, 94, 'outside sizes', 'sm') + T(80, 106, 'must they meet 0.45 W/(m²·K)?', 'tb')];
+
+  S['CA-632'] = ['A washbasin tap allowed 5.7 L/min for private use and 1.9 L/min for public use, with neither word defined.',
+    P('M30 64h68l-6 18h-56z', 'f') + R(54, 42, 8, 22, 'f', 1) + R(54, 38, 26, 6, 'f', 2) + G('bob', L(77, 46, 77, 58, 'a dash') + C(77, 61, 1.6, 'af')) +
+    T(128, 32, 'private', 'ta') + T(128, 42, '5.7 L/min', 'sm') + T(128, 60, 'public', 'ta') + T(128, 70, '1.9 L/min', 'sm') + G('blink', T(100, 56, '?', 'tb big')) +
+    T(80, 94, 'staff washroom? hotel room?', 'tm sm') + T(80, 106, 'neither word is defined', 'tb')];
+
+  S['CA-633'] = ['An electrical panel over 250 kVA feeding HVAC, interior and exterior lighting, with empty dashed meter places and no list of what the design must include.',
+    T(34, 18, 'over 250 kVA', 'tm sm') + R(14, 24, 40, 60, 'f', 2) + [34, 42, 50, 58, 66, 74].map(y => L(20, y, 48, y, 'ml')).join('') +
+    [['HVAC', 38], ['interior lighting', 54], ['exterior lighting', 70]].map(([t, y], i) => L(54, y, 72, y, 's') + G('blink', C(78, y, 6, 'm dash') + T(78, y + 2.5, '?', 'tb sm'), { d: i * .4 }) + L(84, y, 150, y, 's') + T(118, y - 3, t, 'sm')).join('') +
+    T(80, 102, '"designed to facilitate": what?', 'tb')];
+
+  S['CA-634'] = ['Each unit has its own meter and the building a total meter; a shared system may be left out of the unit meters only, or out of the total too.',
+    bldg(20, 18, 72, 66, 3) + R(64, 18, 28, 66, 'ws', 0) + T(78, 54, 'shared', 'sm tw2') + [29, 51, 73].map(y => T(34, y + 2, 'unit', 'sm tm') + C(52, y, 4, 'as')).join('') + ground(84, 8, 152) +
+    arrow(94, 52, 108, 52) + C(120, 52, 9, 'f') + T(120, 55, 'Σ', '') + T(120, 72, 'total', 'sm') + G('blink', T(120, 34, 'shared in?', 'tb sm')) + T(80, 102, '"excluding" from which meter?', 'tb')];
+
+  S['CA-635'] = ['A transformer and a motor whose minimum efficiencies are not in the code but in paid CSA standards C802.1 to C802.3 and C390.',
+    T(80, 16, 'minimum efficiency: not in the code', 'tm sm') + C(30, 52, 11, 's') + C(44, 52, 11, 's') + G('pulse', lock(58, 32)) + T(37, 76, 'transformer', 'sm') + T(37, 86, 'C802.1, .2, .3', 'sm tm') +
+    C(112, 52, 14, 'f') + T(112, 57, 'M', 'big') + L(126, 52, 142, 52, 's') + G('pulse', lock(132, 32), { d: .6 }) + T(112, 76, 'motor', 'sm') + T(112, 86, 'C390', 'sm tm') + T(80, 104, 'the numbers are in paid standards', 'tb')];
+
+  S['CA-636'] = ['The reference building has zero unmet cooling hours, so a band of plus or minus 10% is zero and a single unmet hour in the proposed model fails.',
+    T(80, 14, 'unmet cooling hours, one block', 'tm sm') + L(20, 76, 140, 76, 'm') + R(36, 74, 28, 2, 'as', 0) + T(50, 66, '0 h', 'ta') + G('blink', T(50, 54, '± 10 % = 0 h', 'tb sm')) +
+    R(96, 62, 28, 14, 'ws', 0) + T(110, 57, '1 h', 'tw2') + G('pop', cross(110, 40), { t: 5 }) + T(50, 88, 'reference', 'sm') + T(110, 88, 'proposed', 'sm') +
+    T(80, 104, 'one hour fails; and fewer hours?', 'tb')];
+
+  S['CA-637'] = ['The reference building takes its occupancy and personal control factors from the proposed-building Article 4.3.2.10. instead of 4.3.3.10.',
+    T(80, 30, 'Focc, Fpers', 'tm sm') + doc(18, 12, '', 28, 32) + T(32, 52, '4.3.2.10.', 'sm') + T(32, 60, 'proposed', 'sm tm') + doc(114, 12, '', 28, 32, 'ws') + T(128, 52, '4.3.3.10.', 'sm') + T(128, 60, 'reference', 'sm tm') +
+    bldg(66, 66, 28, 24, 2) + G('blink', arrow(46, 64, 62, 76, 'b')) + arrow(114, 64, 98, 76, 'm dash') + T(36, 80, 'cited', 'tb sm') + T(124, 80, 'expected', 'tm sm') + ground(90, 50, 110) +
+    T(80, 104, 'reference gets personal-control credit?', 'tb sm')];
+
+  S['CA-638'] = ['The residential reference uses "through-the-wall systems", which have no fan, heating, cooling or efficiency data, unlike Systems 1 to 6.',
+    gapTable('reference system for residential spaces', [['Systems 1 to 6: fully described', true], ['"through-the-wall": fan', false], ['"through-the-wall": heating, cooling', false], ['"through-the-wall": efficiency', false]], 'the system is never defined')];
+
+  S['CA-639'] = ['Water-loop heat pumps fall under both Sentence (1) and Sentence (2), and the auxiliary heat type is set only above 33%, with nothing below.',
+    R(8, 18, 64, 26, 'as', 3) + T(40, 29, 'Sentence (1)', 'sm') + T(40, 38, 'water loop HPs', 'sm tm') + R(88, 18, 64, 26, 'ws', 3) + T(120, 29, 'Sentence (2)', 'sm') + T(120, 38, 'water-source HPs', 'sm tm') +
+    G('blink', T(80, 36, '?', 'tb big')) + G('pulse', R(20, 60, 40, 8, 'bs', 0)) + R(60, 60, 80, 8, 'gs', 0) + L(60, 56, 60, 72, 's') + T(60, 54, '33 %', 'sm') +
+    T(40, 80, '≤ 33 %: ?', 'tb sm') + T(100, 80, '> 33 %: type set', 'tg sm') + T(80, 92, 'auxiliary heat, Clause (2)(g)', 'tm sm') + T(80, 105, '(1) may never apply; no fallback', 'tb sm')];
+
+  S['CA-640'] = ['Three reference fans: the smallest rides its curve, the middle gets airfoil with vanes, and the largest gets the less efficient forward-curved fan.',
+    T(80, 16, 'reference variable-air-volume fans', 'tm sm') +
+    [[28, 8, 'f', '< 7.5 kW', 'rides curve'], [72, 13, 'f', '7.5 to 25 kW', 'airfoil, vanes'], [126, 18, 'bs', '≥ 25 kW', 'forward curved']].map(([x, r, c, a, b], i) =>
+      C(x, 50, r, c) + G('spin', L(x - r + 2, 50, x + r - 2, 50, 'm') + L(x, 52 - r, x, 48 + r, 'm'), { t: 3 }) + T(x, 82, a, 'sm') + T(x, 91, b, i === 2 ? 'sm tb' : 'sm tm')).join('') +
+    T(80, 105, 'bigger fan, worse curve; VSD unused', 'tb sm')];
+
+  S['CA-641'] = ['A printed chiller coefficient of -0.0882156 gives a negative energy input ratio of -2.49 at rating conditions; -0.00882156 gives 1.000.',
+    T(80, 12, 'chiller curve at rating conditions', 'tm sm') + T(12, 26, 'printed', 'tm sm', 'start') + G('pulse', T(12, 37, 'b = –0.0882156', 'tb', 'start')) + arrow(84, 34, 96, 34) + T(100, 37, 'EIR = –2.49', 'sm', 'start') + cross(150, 34, 4.5) +
+    T(12, 52, 'likely meant', 'tm sm', 'start') + T(12, 63, 'b = –0.00882156', 'tg', 'start') + arrow(84, 60, 96, 60) + T(100, 63, 'EIR = 1.000', 'sm', 'start') + check(150, 60, 4.5) +
+    T(80, 84, 'also scroll d, absorption d = –0.29', 'tm sm') + T(80, 102, 'a negative energy input ratio', 'tb')];
+
+  S['CA-642'] = ['A building made of known and unknown parts: without a test of "sufficient information", it is unclear whether all of it or only the unknown parts go back to the prescriptive path.',
+    T(96, 16, 'all, or only the ? parts?', 'tb sm') + Array.from({ length: 9 }, (_, i) => { const x = 16 + (i % 3) * 21, y = 26 + Math.floor(i / 3) * 18, bad = i === 4 || i === 7;
+      return bad ? G('pulse', R(x, y, 19, 16, 'bs', 1), { d: i * .2 }) + T(x + 9.5, y + 11, '?', 'tb') : R(x, y, 19, 16, 'gs', 1); }).join('') +
+    arrow(84, 50, 104, 50) + doc(110, 28, '', 30, 40) + T(47, 90, 'Part 10 inputs', 'sm tm') + T(125, 80, 'prescriptive', 'sm') + T(80, 104, '"sufficient information": no test', 'tb')];
+
+  S['CA-643'] = ['Where no local rule exists, the 2020 energy code falls back on dusty 1985 administrative requirements that are hard to find.',
+    doc(12, 30, 'NECB', 38, 42) + T(31, 84, '2020', 'sm') + G('move', arrow(54, 51, 98, 51, 'm dash'), { x: 3 }) + T(76, 44, 'no local rule', 'sm tm') +
+    doc(104, 26, '1985', 40, 50, 'ws') + P('M144 76h-14M144 76l-12-8M144 76l-6-12M144 76v-14M134 76a10 10 0 0 1 10-10M138 76a6 6 0 0 1 6-6', 'm') +
+    T(124, 88, 'admin requirements', 'sm') + T(80, 104, 'decades old and hard to find', 'tb')];
+
+  S['CA-644'] = ['A building roof above the ground is clear, but a roof below the ground, which the energy documents also ask about, is not explained.',
+    T(80, 13, 'U-value of roofs "above and below grade"', 'tm sm') + ground(56, 8, 152) + R(18, 26, 44, 30, 'f', 0) + L(14, 26, 66, 26, 'a') + T(40, 44, 'above grade', 'sm') +
+    [86, 96, 106, 116, 126, 136].map((x, i) => C(x, 60 + (i % 2) * 2, 0.9, 'mf')).join('') + R(80, 66, 62, 22, 'f', 0) + G('blink', L(78, 66, 144, 66, 'b')) +
+    T(111, 75, 'a roof', 'sm tb') + T(111, 83, 'below grade?', 'sm tb') + T(80, 100, 'which assemblies are meant?', 'tb')];
+
+  S['CA-645'] = ['A balance weighs the proposed and reference buildings by "energy usage", a term the rest of the energy code does not use.',
+    T(80, 15, '"energy usage" compared', 'tb') + L(80, 30, 80, 72, 's') + R(66, 72, 28, 4, 'f', 1) +
+    G('shake', L(26, 30, 134, 30, 's') + L(30, 30, 18, 44, 'm') + L(30, 30, 42, 44, 'm') + P('M14 44h32a16 7 0 0 1-32 0z', 'as') +
+      L(130, 30, 118, 44, 'm') + L(130, 30, 142, 44, 'm') + P('M114 44h32a16 7 0 0 1-32 0z', 'ws'), { t: 3 }) +
+    T(30, 64, 'proposed', 'sm tm') + T(130, 64, 'reference', 'sm tm') +
+    T(80, 86, 'elsewhere: "annual energy consumption",', 'tm sm') + T(80, 94, '"building energy target"', 'tm sm') + T(80, 106, 'which quantity is meant?', 'tb')];
+
+  S['CA-701'] = ['Four documents in a row: one Article points on to another, and two more point back and forth, before an abbreviation is explained.',
+    [['A 1.5.2.1.', 9], ['B 1.3.2.1.', 47], ['A 1.4.2.1.', 85], ['B 1.2.2.1.', 123]].map(([t, x]) => T(x + 13, 18, t, 'sm tm') + doc(x, 24, '', 26, 32)).join('') +
+    G('move', arrow(37, 40, 45, 40, 'b'), { x: 2 }) + arrow(113, 35, 121, 35, 'b') + arrow(121, 45, 113, 45, 'b') +
+    T(41, 68, 'points on', 'tm sm') + T(117, 68, 'back and forth', 'tm sm') + T(80, 84, 'abbreviations: symbols and organizations', 'tm sm') +
+    T(80, 100, 'hops to learn one abbreviation', 'tb')];
+
+  S['CA-702'] = ['A calendar stopped at 15 July 2019; later amendments to the referenced standards, safety fixes included, are crossed out.',
+    T(28, 24, 'July 2019', 'sm tm') + cal(14, 30, '15', 'af') + L(46, 76, 150, 76, 'm') + L(30, 72, 30, 80, 'a') + L(30, 58, 30, 72, 'a dash') +
+    doc(70, 36, '', 20, 26, 'ws') + G('pop', cross(88, 38, 5), { t: 5 }) + T(80, 72, 'amendment', 'sm tm') +
+    doc(112, 36, '', 20, 26, 'ws') + G('pop', cross(130, 38, 5), { t: 5, d: .6 }) + T(122, 72, 'safety fix', 'sm tm') +
+    T(80, 88, 'standards frozen at this date', 'tm sm') + T(80, 102, 'later fixes do not count', 'tb')];
+
+  S['CA-703'] = ['The fire code is free, but the maintenance rules of Section 2.1 rest on nine NFPA standards and several CAN/ULC ones that must be bought.',
+    T(26, 22, 'Section 2.1.', 'sm tm') + doc(10, 28, 'Code', 32, 42) + tag(26, 82, 'free', 'gf') + arrow(44, 49, 52, 49, 'm') +
+    ['10', '11', '12', '15', '16', '17', '18', '80', '705'].map((n, i) => {
+      const x = 56 + (i % 3) * 33, y = 22 + Math.floor(i / 3) * 18;
+      return G('pulse', R(x, y, 30, 14, 'bs', 2), { d: i * .15 }) + T(x + 15, y + 9.8, 'NFPA ' + n, 'sm');
+    }).join('') +
+    T(105, 84, '+ several CAN/ULC standards', 'sm tm') + T(80, 102, 'duties you must buy to read', 'tb')];
+
+  S['CA-704'] = ['A protected sprinkler pipe must be kept up to whichever building code edition applied when it was installed, but nobody knows which.',
+    L(8, 22, 152, 22, 's') + R(12, 26, 136, 14, 'ns', 0) + R(12, 30, 136, 6, 'ws', 3) + P('M50 40v6M46 46h8M110 40v6M106 46h8', 's') +
+    T(80, 58, 'kept to the NBC edition used when installed', 'tm sm') +
+    ['1985', '1990', '1995', '2005', '2010'].map((y, i) => R(14 + i * 24, 64, 22, 24, 'f', 1) + T(25 + i * 24, 79, y, 'sm')).join('') +
+    G('blink', T(140, 82, '?', 'tb big')) + T(80, 102, 'which edition applied?', 'tb')];
+
+  S['CA-705'] = ['A halon cylinder between the requirement, which lists the halon standards for new systems, and its Note, which says new halon is banned.',
+    T(30, 17, 'the requirement', 'tm sm') + R(5, 22, 50, 50, 'f', 3) + T(30, 36, 'new systems:', 'sm') + T(30, 46, 'NFPA 12A', 'sm') + T(30, 55, 'NFPA 12B', 'sm') + check(30, 64, 5) +
+    R(74, 30, 12, 42, 'bs', 5) + R(77, 24, 6, 6, 'f', 1) + T(80, 82, 'halon', 'sm tm') +
+    T(130, 17, 'its Note', 'tm sm') + R(105, 22, 50, 50, 'ws', 3) + T(130, 36, 'new halon', 'sm') + T(130, 46, 'systems are', 'sm') + T(130, 55, 'prohibited', 'sm') + G('pop', cross(130, 64, 5), { t: 5 }) +
+    T(80, 93, 'Notes are not requirements', 'tm sm') + T(80, 105, 'new halon still reads as allowed', 'tb')];
+
+  S['CA-706'] = ['A fire door with a closer must be kept working, but the calendar for checking it is blank and no method is given.',
+    T(80, 13, '"maintained to work as designed"', 'tm sm') + ground(84, 10, 60) + R(18, 24, 32, 60, 'f', 0) + C(44, 56, 1.6, 'mf') + R(20, 27, 12, 4, 'mf', 1) + L(32, 29, 42, 25, 'm') +
+    T(34, 94, 'other device', 'tm sm') + G('blink', cal(68, 34, '?')) + T(104, 46, 'how often?', 'tb sm', 'start') + T(104, 58, 'what method?', 'tb sm', 'start') +
+    T(80, 104, 'no interval, no method', 'tb')];
+
+  S['CA-707'] = ['A floor plan whose rooms, corridor and shaft walls flash as maybe needing fire separations "where practicable".',
+    R(12, 18, 136, 58, 'f', 0) + L(46, 18, 46, 42) + L(80, 18, 80, 42) + L(60, 54, 60, 76) + L(100, 54, 100, 76) +
+    G('blink', L(12, 42, 148, 42, 'b dash') + L(12, 54, 148, 54, 'b dash')) + R(120, 60, 14, 12, 'ns', 0) + P('M120 60l14 12M134 60l-14 12', 'm') +
+    T(29, 33, 'room', 'sm tm') + T(63, 33, 'room', 'sm tm') + T(80, 50.5, 'corridor', 'sm tm') + T(36, 68, 'room', 'sm tm') + T(127, 82.5, 'shaft', 'sm tm') +
+    tag(80, 92, '"where practicable"', 'wf') + T(80, 107, 'retrofit duty, or no duty?', 'tb')];
+
+  S['CA-708'] = ['A care home with a bed on each floor and three readings of "suites in a building of care occupancy".',
+    T(30, 17, 'care home', 'tm sm') + bldg(10, 22, 40, 60, 3) +
+    [22, 42, 62].map(y => R(17, y + 10, 24, 5, 'ws', 2) + L(17, y + 7, 17, y + 17)).join('') +
+    [['1', "residents' own suites", 34], ['2', 'any suite in the building', 52], ['3', 'care suites only', 70]].map(([n, t, y], i) =>
+      G('pulse', C(62, y - 2.5, 4.5, 'as'), { d: i * .5 }) + T(62, y, n, 'sm') + T(70, y, t, 'sm', 'start')).join('') +
+    T(80, 92, 'exempt from textile and mattress rules?', 'tm sm') + T(80, 105, 'three readings of one phrase', 'tb')];
+
+  S['CA-709'] = ['An open-air fire beside a gauge whose needle swings between ok and "undue", with no mark for where undue begins.',
+    T(80, 14, '"undue" fire hazard', 'tm') + ground(82, 14, 68) + P('M28 82l24-6M28 76l24 6', 's') + G('pulse', flame(40, 66)) +
+    P('M86 64a26 26 0 0 1 52 0', 'm') + G('shake', L(112, 64, 124, 44, 'b'), { t: 2.6 }) + C(112, 64, 2.5, 'kf') +
+    T(88, 74, 'ok', 'tg sm') + T(136, 74, 'undue?', 'tb sm') + T(48, 94, '"appropriate measures"?', 'tb sm') +
+    T(80, 106, 'same site, different answers', 'tb')];
+
+  S['CA-710'] = ['A waste receptacle 1 m from boxes, with an exception that points to a Sentence that only says how receptacles are built.',
+    T(80, 14, 'except as permitted in Sentence (4)', 'tm sm') + ground(82, 10, 150) + T(35, 34, 'receptacle', 'sm tm') + R(22, 40, 26, 5, 'f', 1) + P('M24 45h22l-3 37h-16z', 'f') +
+    R(104, 58, 22, 24, 'ws', 0) + R(126, 66, 18, 16, 'ws', 0) +
+    G('blink', L(50, 50, 102, 50, 'a') + L(50, 46, 50, 54, 'a') + L(102, 46, 102, 54, 'a') + T(76, 46, '1 m', 'ta')) +
+    T(80, 93, '(4) only says how they are built', 'tm sm') + T(80, 105, 'is 1 m waived for every one?', 'tb')];
+
+  S['CA-711'] = ['A restaurant stove and exhaust hood, whose cleaning and inspection rules are in NFPA 96, a standard behind a lock.',
+    R(28, 10, 12, 18, 'f', 0) + P('M10 28h48l-8 14h-32z', 'f') + G('pulse', flame(34, 60)) + R(14, 66, 40, 20, 'f', 1) + ground(86, 8, 60) +
+    arrow(62, 40, 80, 40, 'm') + doc(80, 20, 'NFPA 96', 48, 44) + G('pulse', lock(126, 62)) +
+    T(110, 82, 'cleaning interval?', 'tb sm') + T(80, 102, 'must buy NFPA 96 to know', 'tb')];
+
+  S['CA-712'] = ['A high building and its fire safety plan, which must list the tests unless the plan itself says otherwise.',
+    bldg(10, 18, 26, 68, 6) + ground(86, 6, 42) + T(79, 16, 'fire safety plan', 'tm sm') + R(52, 22, 54, 58, 'f', 3) +
+    T(79, 34, 'tests 7.3.2.', 'sm') + T(79, 43, 'to 7.3.15.', 'sm') + T(79, 52, 'and 7.1., 7.2.', 'sm') + T(79, 66, 'unless the plan', 'sm tb') + T(79, 74, 'says otherwise', 'sm tb') +
+    G('pulse', P('M108 70c28 0 28-40 0-40', 'b') + P('M113 26l-5 4l5 4', 'b')) + T(80, 100, 'the plan can override itself', 'tb')];
+
+  S['CA-713'] = ['A tent designed for 1 500 people but holding 800 needs a fire alarm but no fire watch, since the two rules count people differently.',
+    T(80, 13, 'tent: two different 1 000-person tests', 'tm sm') + ground(84) + P('M10 84L38 28L66 84z', 'f') + P('M32 84l6-16l6 16', 's') +
+    [[24, 76], [52, 76], [30, 64], [46, 64]].map(([x, y], i) => G('bob', C(x, y, 2.6, 'af'), { d: i * .3 })).join('') +
+    T(74, 32, 'designed for 1 500', 'sm', 'start') + T(74, 42, 'fire alarm needed', 'sm tm', 'start') + check(146, 37, 5) +
+    T(74, 60, 'holding 800', 'sm', 'start') + T(74, 70, 'no fire watch', 'sm tm', 'start') + G('pop', cross(146, 65, 5), { t: 5 }) +
+    T(80, 100, 'the reverse case is unclear', 'tb')];
+
+  S['CA-714'] = ['One daycare rule gives exact staff ratios; the next asks only for "sufficient staff" and uses an outdated term for children.',
+    (() => {
+      const kid = (x, y) => C(x, y, 2.8, 'af') + P(`M${x - 5} ${y + 10}a5 6 0 0 1 10 0z`, 'af');
+      return T(40, 14, 'Sentence (1)', 'tm sm') + person(24, 26) + kid(40, 34) + kid(54, 34) + T(40, 56, 'exact ratios', 'sm') + check(40, 68, 5) + L(80, 18, 80, 76, 'ml') +
+        T(120, 14, 'Sentence (2)', 'tm sm') + person(104, 26) + kid(120, 34) + kid(134, 34) + kid(148, 34) + T(120, 56, '"sufficient staff"', 'sm') + G('blink', T(120, 72, '? : ?', 'tb'));
+    })() + tag(80, 88, '"handicapped children"', 'wf') + T(80, 106, 'outdated term, no ratio', 'tb')];
+
+  S['CA-715'] = ['Kiosks stand in the 9 m mall width between two rows of stores, allowed with "alternative protection" of no stated level.',
+    T(80, 12, 'merchandise in the 9 m mall width', 'tm sm') + R(12, 18, 136, 20, 'f', 0) + R(12, 70, 136, 20, 'f', 0) +
+    [46, 80, 114].map(x => L(x, 18, x, 38) + L(x, 70, x, 90)).join('') +
+    L(20, 41, 20, 67, 'a') + L(16, 41, 24, 41, 'a') + L(16, 67, 24, 67, 'a') + T(26, 57, '9 m', 'ta sm', 'start') +
+    G('pulse', R(56, 48, 14, 12, 'ws', 1) + R(86, 48, 14, 12, 'ws', 1)) + T(128, 57, 'merchandise', 'sm tw2') +
+    T(80, 102, '"alternative protection"?', 'tb')];
+
+  S['CA-716'] = ['A barn over a manure pit with its fan stopped: the ventilation may be waived, but nobody is named to decide.',
+    ground(62) + P('M14 62V36l26-14l26 14v26z', 'f') + C(54, 46, 6, 'as') + G('spin', L(49, 46, 59, 46, 'a') + L(54, 41, 54, 51, 'a'), { t: 6 }) +
+    R(18, 64, 44, 18, 'ws', 0) + T(40, 76, 'manure pit', 'sm') +
+    T(112, 18, 'ventilation "waived"', 'sm') + G('blink', T(112, 29, 'by whom?', 'tb sm')) + person(112, 43) + arrow(102, 54, 74, 54, 'm dash') +
+    T(112, 76, 'needed before re-entry?', 'tb sm') + T(80, 100, 'nobody named to decide', 'tb')];
+
+  S['CA-717'] = ['A forklift and three places to keep it: a detached building, a 1 h separated area, or any area that is not a "fire hazard".',
+    T(80, 13, 'where fuel-fired trucks are kept', 'tm sm') + ground(84, 8, 62) + R(14, 58, 28, 18, 'ws', 2) + P('M20 58v-14h14l4 14', 's') +
+    L(46, 34, 46, 80, 's') + L(50, 34, 50, 80, 's') + L(46, 78, 60, 78, 's') + C(20, 80, 4, 'kf') + C(38, 80, 4, 'kf') + G('bob', C(10, 52, 2, 'mf')) +
+    T(68, 34, 'detached building', 'sm', 'start') + check(148, 32, 5) +
+    T(68, 52, '1 h separated area', 'sm', 'start') + check(148, 50, 5) +
+    T(68, 70, '"no fire hazard" area', 'sm tb', 'start') + G('blink', T(148, 73, '?', 'tb big')) +
+    T(80, 102, 'the third has no criteria', 'tb')];
+
+  S['CA-718'] = ['Storage racks of Class and Group boxes and an aerosol can whose classes are defined only in NFPA 13 and NFPA 30B, both locked.',
+    T(44, 14, 'NFPA 13', 'sm tm') + lock(70, 14) + L(12, 24, 12, 86) + L(84, 24, 84, 86) + L(12, 44, 84, 44) + L(12, 66, 84, 66) + ground(86, 8, 88) +
+    R(15, 30, 32, 14, 'ws', 1) + T(31, 40, 'Class ?', 'sm') + R(49, 30, 32, 14, 'ws', 1) + T(65, 40, 'Class ?', 'sm') +
+    R(15, 52, 32, 14, 'bs', 1) + T(31, 62, 'Group ?', 'sm') + R(49, 52, 32, 14, 'bs', 1) + T(65, 62, 'Group ?', 'sm') +
+    T(116, 14, 'NFPA 30B', 'sm tm') + lock(140, 14) + R(108, 36, 16, 40, 'as', 3) + R(113, 30, 6, 6, 'f', 1) + G('blink', T(116, 86, 'Level ?', 'sm tb')) +
+    T(80, 102, 'limits hinge on paid definitions', 'tb')];
+
+  S['CA-719'] = ['A firefighter walks the aisles of a storage area that must have "adequate" access, with no width given for most aisles.',
+    T(80, 13, '"adequate" firefighting access', 'tm sm') + [12, 48, 84, 120].map(x => R(x, 22, 20, 58, 'ns', 0) + L(x + 4, 41, x + 16, 41, 'ml') + L(x + 4, 61, x + 16, 61, 'ml')).join('') +
+    G('move', C(40, 30, 4, 'af'), { y: 40, t: 4 }) +
+    G('blink', L(69, 50, 83, 50, 'b') + L(69, 46, 69, 54, 'b') + L(83, 46, 83, 54, 'b') + T(76, 44, '?', 'tb')) +
+    T(80, 92, 'widths only for main aisles over 100 m²', 'tm sm') + T(80, 105, 'what is "adequate"?', 'tb')];
+
+  S['CA-720'] = ['A tire storage floor split into 500 m² parts with one extinguisher each, and a leftover part that may or may not need one.',
+    T(80, 14, 'one extinguisher in every 500 m²', 'tm sm') + R(12, 24, 136, 42, 'f', 0) + L(62, 24, 62, 66, 'm dash') + L(112, 24, 112, 66, 'm dash') +
+    [37, 87].map(x => R(x - 3, 34, 6, 13, 'bf', 2) + L(x, 34, x + 4, 30, 'b')).join('') +
+    T(37, 60, '500 m²', 'sm tm') + T(87, 60, '500 m²', 'sm tm') + T(130, 60, 'the rest', 'sm tm') + G('blink', T(130, 46, '?', 'tb big')) +
+    T(80, 82, 'tire storage, or the whole building?', 'tb sm') + T(80, 100, 'does the rest need one?', 'tb')];
+
+  S['CA-721'] = ['A two-by-two grid: the exempt amount counted per class or for all classes, per fire compartment or per building, gives four thresholds.',
+    T(80, 12, 'exempt amount (Column C): counted how?', 'tm sm') + T(77, 26, 'per compartment', 'sm tm') + T(127, 26, 'per building', 'sm tm') +
+    T(48, 45, 'each class', 'sm tm', 'end') + T(48, 67, 'all classes', 'sm tm', 'end') +
+    [[52, 30, 2], [102, 30, 4], [52, 52, 1], [102, 52, 2]].map(([x, y, n], i) => R(x, y, 50, 22, 'f', 0) +
+      G('pulse', Array.from({ length: n }, (_, k) => R(x + 25 - n * 5 + k * 10 + 1, y + 6, 8, 11, 'ws', 1)).join(''), { d: i * .3 })).join('') +
+    T(80, 92, 'goods per class, or all together?', 'tm sm') + T(80, 105, 'four readings, four thresholds', 'tb')];
+
+  S['CA-722'] = ['The radioactive materials row of the table sends the reader to the Article on reactive materials.',
+    xref('radioactive row', 'Article 3.1.2.6.', 'it covers reactive materials', 'it should point to 3.1.1.2.')];
+
+  S['CA-723'] = ['A table column of old WHMIS 1988 letter classes beside a current hazard pictogram, with no way to go from one to the other.',
+    R(8, 20, 66, 56, 'ws', 3) + T(41, 31, 'Column B', 'sm') + L(14, 35, 68, 35, 'm') + T(41, 46, 'B1 to B6, C', 'sm') + T(41, 56, 'D1A to D3, E, F', 'sm') + T(41, 68, 'WHMIS 1988', 'sm tm') +
+    G('blink', arrow(78, 48, 96, 48, 'b') + T(87, 42, '?', 'tb')) + P('M122 26l22 22l-22 22l-22-22z', 'bs') + flame(122, 50) + T(122, 82, 'SOR/2015-17', 'sm tm') +
+    T(80, 94, 'the current system has no letter classes', 'tm sm') + T(80, 106, 'which Column B class?', 'tb')];
+
+  S['CA-724'] = ['Two outdoor piles with a berm between: the clearance can shrink and the pile can grow, with no limit on either.',
+    ground(80, 6, 154) + P('M10 80l22-28l22 28z', 'ws') + P('M58 80c6-56 26-56 32 0z', 'ns') + G('growy', P('M100 80l26-40l26 40z', 'ws'), { t: 4 }) +
+    T(32, 74, 'pile h', 'sm') + T(74, 30, '1.5 h berm', 'sm') + T(126, 30, 'size: no limit', 'tb sm') +
+    L(54, 88, 100, 88, 'b') + L(54, 84, 54, 92, 'b') + L(100, 84, 100, 92, 'b') + G('blink', T(77, 98, 'clearance ?', 'tb sm')) + T(80, 108, 'no lower or upper limit', 'tb')];
+
+  S['CA-725'] = ['A clause says "controlled products", a 1988 term, while citing the 2015 regulations that say "hazardous products".',
+    R(14, 14, 132, 22, 'ws', 3) + T(80, 28, 'clause: "controlled products"', 'sm') + T(38, 48, 'a 1988 term', 'tm sm') +
+    arrow(80, 40, 80, 60, 'm') + T(86, 52, 'cites', 'tm sm', 'start') +
+    R(14, 62, 132, 22, 'gs', 3) + T(80, 76, 'SOR/2015-17: "hazardous products"', 'sm') + T(80, 102, 'the cited rules use another term', 'tb')];
+
+  S['CA-726'] = ['An intermodal container whose segregation rules sit in the 2012 IMDG Code, a paid and superseded document.',
+    R(12, 40, 70, 36, 'ws', 1) + [22, 32, 42, 52, 62, 72].map(x => L(x, 43, x, 73, 'w')).join('') + P('M47 48l10 10l-10 10l-10-10z', 'bs') +
+    T(47, 88, 'intermodal container', 'sm tm') + arrow(86, 58, 102, 58, 'm') + T(127, 22, 'IMO 2012', 'sm tm') + doc(104, 28, 'IMDG', 44, 44) +
+    G('pulse', lock(142, 70)) + T(124, 88, 'superseded', 'tb sm') + T(80, 104, 'no rule of its own', 'tb')];
+
+  S['CA-727'] = ['A concentration bar: Sentences (2) to (6) cover 20% and up, and the weaker mixtures below 20% are left out.',
+    T(80, 28, 'methanol or ethanol in water', 'tm sm') + R(14, 36, 132, 18, 'ns', 2) + R(40, 36, 106, 18, 'gs', 0) +
+    G('pulse', R(14, 36, 26, 18, 'bs', 0)) + T(27, 49, '?', 'tb') + T(93, 48, 'Sentences (2) to (6)', 'sm') +
+    T(14, 64, '0%', 'sm tm') + T(40, 64, '20%', 'sm tm') + T(144, 64, '100%', 'sm tm') +
+    T(80, 82, 'only a Note says weaker is not flammable', 'tm sm') + T(80, 100, 'below 20%: in Part 4 or not?', 'tb')];
+
+  S['CA-728'] = ['A closed flash point cup with a thermometer and test flame, beside the four ASTM test standards, each locked.',
+    R(34, 20, 4, 40, 'f', 2) + C(36, 60, 3, 'bf') + R(20, 52, 34, 26, 'f', 2) + R(22, 64, 30, 12, 'as', 0) + L(18, 52, 56, 52, 's') +
+    G('blink', flame(48, 46)) + ground(84, 10, 64) + T(37, 94, 'flash point', 'sm tm') +
+    ['ASTM D56', 'ASTM D93', 'ASTM D3828', 'ASTM D3278'].map((t, i) => tag(106, 22 + i * 17, t, 'mf') + G('pulse', lock(144, 21 + i * 17), { d: i * .3 })).join('') +
+    T(80, 104, 'the test method must be bought', 'tb')];
+
+  S['CA-729'] = ['Fire protection is required for "special hazards", a term the code does not define, with no equipment named.',
+    undef('"special hazards"', 'hazard?', 'equipment?', 'left to case-by-case judgment')];
+
+  S['CA-730'] = ['A drum marked with the old WHMIS class B3, with no direct match among today\'s hazard classes.',
+    T(36, 24, 'Class IIIA or', 'sm tm') + R(18, 30, 36, 50, 'ws', 4) + L(18, 42, 54, 42, 'w') + L(18, 68, 54, 68, 'w') + T(36, 60, 'B3', 'big tw2') +
+    G('blink', arrow(60, 56, 92, 56, 'b') + T(76, 50, '?', 'tb')) + P('M120 34l22 22l-22 22l-22-22z', 'bs') + flame(120, 58) + T(120, 90, "today's classes", 'sm tm') +
+    T(36, 90, 'old WHMIS class', 'sm tm') + T(80, 105, 'readers must map it themselves', 'tb')];
+
+  S['CA-731'] = ['The warning label rule exempts containers under an Article that lists container standards and no exemption.',
+    xref('warning label rule', 'Article 4.2.3.1.', 'it lists container standards only', 'is every listed container exempt?')];
+
+  S['CA-732'] = ['A home with three fire compartments, two rated 1 h and one not: mixed liquids may be totalled per compartment or for the building.',
+    P('M12 18v-4h136v4', 'm') + T(80, 10, 'per building?', 'tb sm') + R(12, 22, 136, 56, 'f', 0) + R(56, 22, 4, 56, 'ws', 0) + R(102, 22, 4, 56, 'ws', 0) +
+    T(34, 34, '1 h', 'sm ta') + T(81, 34, '1 h', 'sm ta') + T(126, 34, 'no rating', 'sm tb') +
+    [22, 36, 68, 82, 114, 128].map((x, i) => G('pulse', R(x, 56, 9, 14, 'as', 1) + L(x + 2, 53, x + 7, 53, 'a'), { d: i * .2 })).join('') +
+    P('M14 82v4h40v-4', 'a') + T(34, 94, 'per compartment?', 'ta sm') + G('blink', T(126, 94, 'which limit?', 'tb sm')) +
+    T(80, 107, 'mixed classes: where to total?', 'tb')];
+
+  S['CA-733'] = ['Within 250 L, "60 L of Class II, or 10 L of Class I" can mean both caps together or a choice of one.',
+    both('250 L allowance: its class sub-limits', '60 + 10 L', 'both caps apply', '60 or 10 L', 'pick one cap', 'and Class IIIA has no cap', '"60 L Class II, or 10 L Class I"')];
+
+  S['CA-734'] = ['Liquids storage can take a protected route to higher limits or an unprotected one; it is unclear if choosing protection triggers the Article.',
+    T(80, 13, 'Tables 4.2.7.5.-A and -B: an option', 'tm sm') + R(10, 44, 24, 26, 'ws', 3) + L(10, 52, 34, 52, 'w') + L(10, 62, 34, 62, 'w') +
+    P('M36 57c14 0 14-22 30-22', 'm') + P('M36 57c14 0 14 22 30 22', 'm') +
+    tag(98, 35, 'protected', 'af') + T(130, 38, 'higher', 'ta sm', 'start') + tag(98, 79, 'unprotected', 'mf') + T(132, 82, 'lower', 'tm sm', 'start') +
+    G('blink', T(98, 59, 'is 4.2.7.6. now required?', 'tb sm')) + T(80, 103, '"where protection is required"', 'tb')];
+
+  S['CA-735'] = ['Two Sentences send stores to "storage rooms" in Subsection 4.2.7., which covers industrial storage areas, not rooms.',
+    xref('"storage rooms"', 'Subsection 4.2.7.', 'it covers storage areas, not rooms', 'which rules apply in a store?')];
+
+  S['CA-736'] = ['The general storage area limits list Class IB, IC, II and IIIA liquids and say nothing about Class IA.',
+    gapTable('general storage areas: limits by class', [['Class IB, IC  (formula calls it "qI")', true], ['Class II, IIIA', true], ['Class IA', false]], 'barred, or capped by 4.2.8.2.?')];
+
+  S['CA-737'] = ['An atmospheric tank must be built to one of 14 listed standards, each sold separately, and none of their content is in the Code.',
+    T(80, 13, 'atmospheric tank: built to one of 14', 'tm sm') + R(14, 36, 34, 48, 'f', 3) + P('M14 41a17 5 0 0 0 34 0', 'm') + T(31, 64, 'tank', 'sm') + ground(84, 8, 56) +
+    arrow(51, 54, 62, 54, 'm') + Array.from({ length: 14 }, (_, i) => { const x = 66 + (i % 7) * 12.5, y = 24 + Math.floor(i / 7) * 24;
+      return doc(x, y, '', 11, 17) + G('blink', T(x + 5.5, y + 15, '&#36;', 'tb sm'), { d: i * .15 }); }).join('') +
+    T(109, 74, 'API · ULC · UL', 'tm sm') + T(80, 94, 'later Articles point back to them', 'tm sm') + T(80, 106, 'none of it is in the Code', 'tb')];
+
+  S['CA-738'] = ['A rule exempts tanks "conforming to Sentence 4.3.7.4.(2)", but that Sentence only waives the 1.5 m wall clearance and describes no kind of tank.',
+    T(80, 12, 'tank "conforming to 4.3.7.4.(2)"', 'tm sm') + ground(86) + R(12, 22, 8, 64, 'ns', 0) + tag(41, 30, 'waived', 'mf') +
+    L(20, 48, 62, 48, 'm') + L(20, 44, 20, 52, 'm') + L(62, 44, 62, 52, 'm') + T(41, 44, '1.5 m', 'sm') +
+    R(62, 54, 64, 32, 'f', 14) + R(66, 58, 56, 24, 'm', 10) + T(94, 73, '≤ 80 000 L', 'sm') + G('blink', tag(122, 34, 'a tank type?', 'bf')) +
+    T(80, 101, 'written as a waiver, not a tank', 'tb')];
+
+  S['CA-739'] = ['An anti-siphon device is needed only "if the tank holds flammable or combustible liquids", which every tank in the Section does.',
+    T(80, 13, 'anti-siphon device needed "if the tank', 'tm sm') + T(80, 21, 'holds flammable or combustible liquids"', 'tm sm') +
+    [['Class I', 16], ['Class II', 64], ['Class III', 112]].map(([t, x], i) => R(x, 32, 32, 30, 'f', 3) + T(x + 16, 50, t, 'sm') + G('pop', check(x + 16, 73, 5), { d: i * .4 })).join('') +
+    T(80, 90, 'every tank in Section 4.3. qualifies', 'tm sm') + T(80, 103, 'always true, or Class I only?', 'tb')];
+
+  S['CA-740'] = ['The fuel tank table has rows for tanks over 2 500 L and over 20 000 L, and nothing for tanks of 2 500 L or less.',
+    T(80, 13, 'Table 4.3.13.4.-B: fuel tank rows', 'tm sm') + R(50, 26, 54, 12, 'as', 0) + P('M104 32h44', 'a dash') + T(77, 35, '> 2 500', 'sm') +
+    R(104, 44, 44, 12, 'as', 0) + T(126, 53, '> 20 000', 'sm') + G('pulse', R(14, 44, 36, 12, 'bs', 0)) + T(32, 53, '?', 'tb') +
+    L(14, 66, 148, 66, 's') + [14, 50, 104].map(x => L(x, 62, x, 70, 's')).join('') + T(14, 78, '0', 'sm') + T(50, 78, '2 500', 'sm') + T(104, 78, '20 000 L', 'sm') +
+    T(80, 90, 'and the two rows overlap as headed', 'tm sm') + T(80, 103, 'no limit for 2 500 L or less?', 'tb')];
+
+  S['CA-741'] = ['A fuel tank may have "300 deg." secondary containment: a ring around most of the tank with a 60 degree opening nobody places.',
+    T(80, 12, '"300 deg. secondarily contained"', 'tm sm') + C(56, 56, 20, 'f') + T(56, 59, 'tank', 'sm') +
+    G('spin', '<circle cx="56" cy="56" r="28" fill="none"/>' + P('M70 31.8A28 28 0 1 1 42 31.8', 'a') + P('M70 31.8l3-4M42 31.8l-3-4', 'b'), { t: 12 }) +
+    T(122, 42, '300°', 'ta big') + T(122, 53, 'contained', 'sm') + T(122, 70, '60° open:', 'tb sm') + T(122, 79, 'top? side? bottom?', 'tb sm') +
+    T(80, 101, 'no definition, no standard', 'tb')];
+
+  S['CA-742'] = ['Aboveground tanks out of service have a clear 180-day rule; underground tanks only have to follow "good engineering practice".',
+    cal(22, 8, '180 d', 'gf') + R(14, 38, 44, 18, 'f', 9) + L(20, 56, 20, 58, 's') + L(52, 56, 52, 58, 's') + T(36, 70, 'aboveground', 'tm sm') +
+    G('blink', cal(104, 8, '?', 'bf')) + ground(58) + [64, 72, 80, 88].map(y => L(90, y, 146, y, 'ml')).join('') + R(96, 64, 44, 18, 'f', 9) + T(118, 92, 'underground', 'tm sm') +
+    T(80, 105, 'no time limit, no emptying, no records', 'tb sm')];
+
+  S['CA-743'] = ['A monitoring well beside a buried tank must meet "the requirements of" monitoring systems, but no requirement or standard is named.',
+    T(80, 14, 'soil-vapour and groundwater monitoring', 'tm sm') + ground(40) + R(18, 48, 62, 20, 'f', 10) + T(49, 61, 'tank', 'sm') +
+    R(100, 28, 8, 64, 'ns', 0) + R(97, 24, 14, 6, 'f', 1) + G('blink', P('M82 56c6-3 10 3 16 0', 'b dash')) + G('pulse', C(104, 84, 2.6, 'af')) +
+    P('M8 78h88M112 78h40', 'a dash') + T(114, 74, 'groundwater', 'ta sm', 'start') + G('blink', T(132, 58, 'criteria?', 'tb')) +
+    T(80, 104, 'which requirements? not named', 'tb')];
+
+  S['CA-744'] = ['Inventory reconciliation needs a record "of specified length", but the Code never says how many days make a monthly or annual test.',
+    T(80, 14, 'statistical inventory reconciliation', 'tm sm') +
+    [['monthly test', 32], ['annual test', 62]].map(([t, y], r) => T(12, y - 4, t, 'sm', 'start') + G('growx', Array.from({ length: 8 }, (_, i) => R(12 + i * 12, y, 10, 12, 'f', 1)).join(''), { d: r * .5 }) +
+      T(110, y + 9, '…', 'tm') + G('blink', T(138, y + 9, '? days', 'tb'), { d: r * .6 })).join('') +
+    T(80, 90, '"an inventory record of specified length"', 'tm sm') + T(80, 103, 'the length is never given', 'tb')];
+
+  S['CA-745'] = ['A leak detector on a fuel pipe must meet ULC/ORD-C107.12, a purchased document, so its performance is not stated in the Code.',
+    T(125, 10, 'ULC/ORD-C107.12', 'sm') + doc(112, 14, '', 26, 32, 'ws') + G('pulse', lock(125, 36)) + arrow(90, 52, 108, 36, 'm dash') +
+    L(10, 62, 150, 62, 's') + L(10, 72, 150, 72, 's') + R(62, 44, 26, 18, 'f', 2) + C(75, 53, 4, 'as') + T(58, 56, 'detector', 'sm', 'end') +
+    G('pulse', P('M120 75c3 4 4 6 4 7a4 4 0 0 1-8 0c0-1 1-3 4-7z', 'bf')) + T(14, 82, 'pipe', 'tm sm', 'start') +
+    T(80, 94, 'performance set by a purchased document', 'tm sm') + T(80, 106, 'requirements not in the Code', 'tb')];
+
+  S['CA-746'] = ['A stabilization period "of up to 30 min is required" reads as a minimum, a maximum or any wait up to 30 minutes.',
+    T(80, 13, 'after pressurizing: stabilization', 'tm sm') + T(80, 22, '"of up to 30 min is required"', 'tm sm') +
+    L(20, 40, 146, 40, 'm') + L(20, 37, 20, 43, 'm') + L(110, 37, 110, 43, 'm') + T(20, 34, '0', 'sm') + T(110, 34, '30 min', 'sm') +
+    G('blink', R(110, 48, 30, 10, 'as', 0) + P('M140 53h6M142 50l4 3l-4 3', 'a') + T(104, 56, 'a minimum?', 'sm', 'end')) +
+    G('blink', R(20, 62, 90, 10, 'ws', 0) + T(65, 70, 'a maximum?', 'sm') + L(110, 58, 110, 76, 'b'), { d: .8 }) +
+    G('blink', R(20, 76, 90, 10, 'm dash', 0) + T(65, 84, 'any wait up to 30?', 'sm'), { d: 1.6 }) + T(80, 102, '"up to" and "required" clash', 'tb')];
+
+  S['CA-747'] = ['Three triggers for an inventory investigation are joined by "and", so read literally all three must happen at once.',
+    T(80, 12, 'investigate the inventory when…', 'tm sm') + tag(80, 24, 'monthly loss 0.5 % or 1.0 %', 'af') + G('blink', T(80, 39, 'and', 'tb')) +
+    tag(80, 51, '3 losses over 200 L/day', 'af') + G('blink', T(80, 66, 'and', 'tb'), { d: .4 }) + tag(80, 78, 'water over 50 mm', 'af') +
+    T(80, 100, 'all three at once, or any one?', 'tb')];
+
+  S['CA-748'] = ['A pipe bridge over a road needs "ample overhead clearance", and no height is given for the truck passing under it.',
+    T(80, 15, '"ample overhead clearance"', 'tm sm') + R(14, 22, 132, 8, 'ns', 4) + R(18, 30, 4, 62, 'f', 0) + R(138, 30, 4, 62, 'f', 0) + ground(92) +
+    G('move', R(46, 60, 36, 24, 'f', 2) + R(82, 68, 14, 16, 'f', 2) + C(56, 88, 4, 'kf') + C(88, 88, 4, 'kf'), { x: -16, t: 4 }) +
+    G('blink', L(116, 31, 116, 91, 'b dash')) + T(122, 66, '?', 'tb big', 'start') + T(80, 106, 'no height is set', 'tb')];
+
+  S['CA-749'] = ['Safety shut-off valves need "frequent" inspections and tests, with no interval, unlike the fixed intervals of Section 4.4.',
+    L(10, 50, 38, 50, 's') + L(58, 50, 84, 50, 's') + P('M38 42v16l20-16v16z', 'f') + L(48, 50, 48, 34, 's') + R(40, 30, 16, 4, 'f', 2) + T(47, 72, 'shut-off valve', 'sm') +
+    G('blink', cal(102, 26, '?', 'bf')) + T(116, 66, '"frequent"', 'tb sm') +
+    T(80, 86, 'Section 4.4. gives fixed intervals', 'tm sm') + T(80, 101, 'no interval for these tests', 'tb')];
+
+  S['CA-750'] = ['Each part of a gas or propane dispenser, from the dispenser to the sump, hose, nozzle and valves, is set by a CSA or ULC standard you must buy.',
+    T(80, 13, 'natural gas and propane: CSA B108, B149', 'tm sm') + R(22, 30, 30, 58, 'f', 3) + R(28, 36, 18, 10, 'as', 1) + P('M52 52c14 0 18 10 18 20', 's') + R(66, 72, 8, 10, 'f', 1) +
+    R(18, 88, 38, 6, 'ns', 0) + ground(88, 8, 84) +
+    ['dispenser', 'sump', 'hose, nozzle', 'valves'].map((t, i) => G('pulse', coin(100, 28 + i * 16), { d: i * .3 }) + T(110, 31 + i * 16, t, 'sm', 'start')).join('') +
+    T(80, 104, 'every part set by paid standards', 'tb')];
+
+  S['CA-751'] = ['Class I dispensers must be outside buildings, yet another Sentence sets rules for Class I dispensers inside one, without saying when.',
+    T(80, 14, 'fixed Class I dispensers', 'tm sm') + ground(88) + R(70, 28, 78, 60, 'f', 0) + R(22, 52, 16, 36, 'f', 2) + R(25, 56, 10, 7, 'as', 1) + check(30, 40, 5) +
+    R(104, 52, 16, 36, 'f', 2) + R(107, 56, 10, 7, 'as', 1) + G('blink', T(112, 46, '?', 'tb big')) +
+    T(30, 97, '(1) outside', 'tm sm') + T(112, 97, '(3) inside?', 'tb sm') + T(80, 107, 'when is indoors allowed?', 'tb')];
+
+  S['CA-752'] = ['Hoses, flexible connections, cargo hose and distillery tank vents must follow "good engineering practice", with no standard to check against.',
+    undef('"good engineering practice"', 'pass?', 'fail?', 'hoses and vents: no test named')];
+
+  S['CA-753'] = ['Rail clearances are sent to Transport Canada General Order O-32, an old order that has since been replaced.',
+    T(80, 12, 'rail clearance sent to an old order', 'tm sm') + G('blink', tag(92, 26, 'O-32  (C.R.C., c. 1148)', 'ws', 'tw2')) +
+    ground(90) + L(8, 86, 100, 86, 's') + R(14, 52, 60, 28, 'f', 2) + C(26, 82, 4, 'kf') + C(62, 82, 4, 'kf') + T(44, 69, 'rail car', 'sm') +
+    R(110, 40, 40, 50, 'f', 0) + L(74, 46, 110, 46, 'm') + L(74, 42, 74, 50, 'm') + L(110, 42, 110, 50, 'm') + T(92, 56, '? m', 'tb sm') +
+    T(80, 104, 'in force, or replaced?', 'tb')];
+
+  S['CA-754'] = ['A bulk plant needs 2 extinguishers "at hazardous locations", which could mean 2 for the whole plant or 2 at each location.',
+    T(80, 13, 'bulk plant: 2 "at hazardous locations"', 'tm sm') + P('M10 20h140v60h-140z', 'm dash') +
+    [['pumps', 18], ['loading', 64], ['tanks', 110]].map(([t, x]) => R(x, 26, 32, 20, 'ws', 2) + T(x + 16, 39, t, 'sm')).join('') +
+    [70, 84].map(x => R(x, 56, 6, 13, 'bf', 2) + L(x + 3, 56, x + 3, 53, 'b')).join('') + G('blink', T(34, 66, '2?', 'tb') + T(126, 66, '2?', 'tb')) +
+    T(80, 93, '2 for the plant, or 2 at each?', 'tb') + T(80, 105, 'and how many 40-B:C near pumps?', 'tm sm')];
+
+  S['CA-755'] = ['Separation distances are given for outdoor process equipment with emergency relief venting, and none for equipment without it.',
+    gapTable('outdoor process equipment: separation', [['with emergency relief venting', true], ['without such venting', false]], 'no distance for the rest')];
+
+  S['CA-756'] = ['A plant needs hydrants and fire water only "where the process warrants protection", with no criteria for when it does.',
+    T(80, 14, '"where the process warrants protection"', 'tm sm') + R(14, 42, 56, 46, 'f', 0) + R(52, 22, 8, 20, 'f', 0) + L(14, 64, 70, 64, 'm') + T(42, 56, 'plant', 'sm') + ground(88) +
+    R(118, 62, 12, 26, 'f', 3) + C(124, 60, 6, 'f') + R(112, 70, 24, 6, 'f', 2) + G('blink', T(124, 48, '?', 'tb big')) + T(96, 82, 'hydrant', 'tm sm') +
+    T(80, 102, 'any fire water at all? not said', 'tb')];
+
+  S['CA-757'] = ['Fuelling vehicles from a tank vehicle over 3 000 L has conditions; for a smaller tank vehicle the Code is silent.',
+    T(80, 12, 'fuelling vehicles, Class II or IIIA', 'tm sm') + ground(76) +
+    check(40, 26, 5) + T(40, 40, 'over 3 000 L', 'sm') + R(10, 46, 52, 22, 'f', 11) + R(62, 52, 16, 16, 'f', 2) + C(22, 72, 4, 'kf') + C(70, 72, 4, 'kf') +
+    G('blink', T(118, 30, '?', 'tb big')) + T(118, 44, '3 000 L or less', 'sm') + R(96, 52, 32, 16, 'f', 8) + R(128, 56, 12, 12, 'f', 2) + C(104, 72, 4, 'kf') + C(134, 72, 4, 'kf') +
+    T(42, 88, 'conditions set', 'tg sm') + T(118, 88, 'free? barred?', 'tb sm') + T(80, 103, 'smaller vehicles: not addressed', 'tb')];
+
+  S['CA-758'] = ['After hot work the final inspection comes 4 h later, or right after a 60 min fire watch if "more comprehensive", which is never defined.',
+    T(80, 13, 'final inspection after hot work', 'tm sm') +
+    R(12, 24, 20, 12, 'bs', 0) + T(22, 32.5, 'work', 'sm') + R(32, 24, 70, 12, 'ns', 0) + T(67, 32.5, 'wait 4 h', 'sm') + T(126, 32.5, 'inspect', 'sm') + check(146, 30, 5) +
+    R(12, 50, 20, 12, 'bs', 0) + T(22, 58.5, 'work', 'sm') + R(32, 50, 30, 12, 'ws', 0) + T(47, 58.5, '60 min', 'sm') +
+    G('blink', R(62, 48, 86, 16, 'bs', 2) + T(105, 58.5, '"more comprehensive"', 'tb sm')) +
+    T(80, 82, 'what it adds is only in a Note', 'tm sm') + T(80, 100, '"more comprehensive" how?', 'tb')];
+
+  S['CA-759'] = ['A fire watch rule cites Clauses (b) and (c), but Clause (c) describes the final inspection, not the fire watch.',
+    xref('fire watch rule', 'Clause (c)', 'it describes the final inspection', 'an extra watcher there too?')];
+
+  S['CA-760'] = ['Power to a building under fumigation must be shut off, while its sprinklers and fire alarm are assumed to stay on.',
+    T(80, 14, 'building under fumigation', 'tm sm') + ground(88) + R(40, 24, 80, 64, 'f', 0) + L(46, 34, 114, 34, 'm') + [56, 72, 88, 104].map(x => P(`M${x} 34v4l-3 3h6l-3-3`, 's')).join('') +
+    T(80, 52, 'sprinklers', 'sm') + C(98, 66, 7, 'ws') + T(98, 69, '!', 'tw2') + T(98, 82, 'alarm', 'sm') + G('blink', T(64, 74, '?', 'tb big')) +
+    R(12, 46, 18, 24, 'f', 2) + G('shake', L(21, 60, 27, 52, 'b')) + L(30, 58, 40, 58, 's') + T(21, 80, 'power off', 'tb sm') +
+    R(132, 34, 6, 36, 's', 3) + C(135, 74, 5, 'bf') + T(135, 28, '? °C', 'tb sm') + T(80, 102, 'power off, alarms still on?', 'tb')];
+
+  S['CA-761'] = ['Warning signs are required at premises being fumigated; the same Article covers fogging but asks for no sign there.',
+    T(80, 14, 'warning signs: Sentence (2)', 'tm sm') + ground(80) + house(8, 80, 40) + house(84, 80, 40) +
+    L(62, 64, 62, 80, 's') + R(51, 46, 22, 18, 'ws', 2) + T(62, 59, '!', 'tw2 big') + check(62, 34, 5) +
+    G('blink', L(138, 64, 138, 80, 'b dash') + R(127, 46, 22, 18, 'b dash', 2) + T(138, 59, '?', 'tb big')) +
+    [96, 104, 112].map((x, i) => G('pulse', C(x, 30, 3, 'mf'), { d: i * .3 })).join('') +
+    T(28, 92, 'fumigation', 'tm sm') + T(104, 92, 'fogging', 'tm sm') + T(80, 105, 'signs for fogging too?', 'tb')];
+
+  S['CA-762'] = ['One Sentence requires a laboratory fire safety plan under Section 2.8., and the next requires the same with an exception that relaxes nothing.',
+    R(12, 16, 136, 22, 'f', 3) + T(18, 30, '(1)  fire safety plan: Section 2.8.', 'sm', 'start') + G('blink', T(80, 53, '=', 'big tb')) +
+    R(12, 58, 136, 22, 'ws', 3) + T(18, 72, '(2)  labs: 2.8., except (3) to (6)', 'sm', 'start') +
+    T(80, 92, '(3) to (6) add rules, relax none', 'tm sm') + T(80, 104, 'two Sentences overlap', 'tb')];
+
+  S['CA-763'] = ['A burning construction site next to a neighbouring building, with the gap unmeasured: "measures" are required but none is defined.',
+    ground(88) + P('M14 88V30h50v58', 's') + [44, 58, 72].map(y => L(14, y, 64, y, 'ml')).join('') + L(39, 30, 39, 88, 'ml') + T(39, 25, 'site', 'tm sm') + flame(30, 84) +
+    R(104, 34, 44, 54, 'f', 0) + [[112, 44], [130, 44], [112, 62], [130, 62]].map(([x, y]) => R(x, y, 10, 10, 'as', 0)).join('') +
+    [0, 1, 2].map(i => G('pulse', P(`M${70 + i * 9} ${50}a12 12 0 0 1 0 24`, 'b'), { d: i * .3 })).join('') +
+    L(64, 20, 104, 20, 'm') + L(64, 16, 64, 24, 'm') + L(104, 16, 104, 24, 'm') + T(84, 16, '? m', 'tb sm') + T(80, 104, '"measures": none measurable', 'tb')];
+
+  S['CA-764'] = ['A bitumen kettle needs an "adequate" No. 14 gauge steel cover and no "excessive" residue; the words are undefined and the gauge is not metric.',
+    ground(88) + R(12, 42, 52, 6, 'ws', 1) + R(14, 50, 48, 30, 'f', 3) + G('pulse', R(18, 70, 40, 7, 'bs', 0)) + C(24, 84, 4, 'f') + C(52, 84, 4, 'f') +
+    T(74, 30, '"adequate" cover', 'tb sm', 'start') + T(74, 40, 'of No. 14 gauge steel', 'tm sm', 'start') + G('blink', T(74, 55, 'gauge: which system?', 'tb sm', 'start')) +
+    T(74, 75, '"excessive" residue', 'tb sm', 'start') + P('M70 73h-8', 'b') + P('M70 28L64 42', 'b') + T(80, 104, 'undefined words, non-metric size', 'tb')];
+
+  S['CA-765'] = ['A contractor shuts a sprinkler valve because keeping it on is "not practical", and the Code gives no test of what is practical.',
+    L(14, 26, 146, 26, 's') + [44, 76, 108, 140].map(x => P(`M${x} 26v4l-3 3h6l-3-3`, 's')).join('') + L(20, 26, 20, 80, 's') + ground(80) +
+    P('M12 52h16l-16 16h16z', 'bs') + T(32, 64, 'off', 'tb sm', 'start') + person(58, 62) + tag(108, 54, '"not practical"', 'mf') +
+    T(80, 93, 'no 6.1.1.4. measures needed?', 'tm sm') + T(80, 105, 'who judges "reasonably practical"?', 'tb sm')];
+
+  S['CA-766'] = ['The hourly watch in a partly occupied building is dropped if there is a "fire alarm system or similar equipment", even if it misses the work floor.',
+    bldg(30, 18, 100, 66, 3) + R(30, 40, 100, 22, 'ws', 0) + T(60, 32, 'occupied', 'sm') + T(80, 54, 'construction', 'sm') + T(80, 77, 'occupied', 'sm') +
+    C(112, 28, 5, 'as') + T(112, 30.5, '!', 'ta sm') + G('blink', P('M112 34v14', 'b dash') + T(122, 55, '?', 'tb')) +
+    C(144, 34, 8, 's') + P('M144 29v5h4', 's') + cross(144, 52, 5) + T(144, 67, 'hourly', 'sm') + T(144, 75, 'watch', 'sm') +
+    ground(84, 8, 152) + T(80, 100, '"or similar": what counts?', 'tb')];
+
+  S['CA-767'] = ["High-building tests in the 2020 Code are defined by pointing to Commentary C of the 1995 NBC User's Guide, about 25 years older.",
+    T(31, 18, 'Code', 'tm sm') + doc(14, 24, '2020', 34, 44) + T(128, 18, "User's Guide", 'tm sm') + doc(110, 24, '1995', 36, 48, 'ws') +
+    G('move', P('M52 46H102M97 42l5 4l-5 4', 'b'), { x: 3 }) + T(78, 40, 'tests', 'tm sm') +
+    T(80, 88, 'Commentary C, Part 3, 25 years older', 'tm sm') + T(80, 102, 'tests defined by an old guide', 'tb')];
+
+  S['CA-768'] = ["The mandatory smoke control tests apply \"unless otherwise specified in the fire safety plan\", so the owner's own plan could waive them.",
+    T(39, 16, "owner's plan", 'tm sm') + R(14, 22, 50, 62, 'f', 2) + [30, 36].map(y => L(20, y, 58, y, 'ml')).join('') +
+    T(39, 50, '"unless', 'tb sm') + T(39, 59, 'otherwise', 'tb sm') + T(39, 68, 'specified"', 'tb sm') + arrow(66, 52, 86, 52, 'b') +
+    T(117, 16, 'mandatory tests', 'tm sm') + R(88, 22, 58, 62, 'ws', 2) + [38, 54, 70].map((y, i) => L(94, y, 124, y, 'ml') + G('pop', cross(136, y, 4.5), { d: i * .4 })).join('') +
+    T(80, 102, 'who approves the change?', 'tb')];
+
+  S['CA-769'] = ['Each smoke control test points to Measures A to N of a 1995 guide published outside the Code, so what each part must do is not in the Code.',
+    'ABCDEFGHIJKLMN'.split('').map((c, i) => { const x = 12 + (i % 7) * 20, y = 12 + Math.floor(i / 7) * 16;
+      return G('pulse', R(x, y, 16, 12, 'as', 2), { d: i * .12 }) + T(x + 8, y + 9, c, 'sm'); }).join('') +
+    arrow(80, 44, 80, 52, 'm') + doc(62, 54, '1995', 36, 30, 'ws') + T(80, 96, 'what each vent, damper, fan must do', 'tm sm') + T(80, 107, 'only in the 1995 guide', 'tb')];
+
+  S['CA-770'] = ['Some smoke control checks repeat the Article 7.2.1.1. interval and others give none, so it is unclear whether the 3-month default covers them.',
+    gapTable('smoke control checks: how often?', [['some items: "at 7.2.1.1. intervals"', true], ['other items in the same Articles', false], ['7.3.2.1., 7.3.4.1., 7.3.8.1.', false], ['7.3.14.1., 7.3.15.1.', false]], 'all every 3 months, or not?')];
+
 
   // shown for a bug or fix that has no drawing of its own yet (tools/check_art.js lists them)
   S.fallback = ['Drawing to come for this item.',

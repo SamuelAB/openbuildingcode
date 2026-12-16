@@ -47,11 +47,21 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   const created = '2026-01-01T00:00:00.000Z';
   const flex = await OBCFlex.run(cols, 'sample.vim', { OBCVim, OBCEngine, OBCPresence, OBCQuality, data: D, created });
   const web = await OBCVim.read(buffer, 'sample.vim', {});
-  const webReport = await OBCEngine.check({ place: { id: 'canada', name: 'Canada (National Building Code 2020, no local changes applied)', ruleset_stack: 'NBC2020' }, rulesets: [OBCFlex.rulesetFor(D)], elements: web.elements, created });
+  // the web path, with the place and rules the workflow picks (the sample house names no province: national code)
+  const pl = OBCFlex.placeFor(web.project, D.places);
+  const webReport = await OBCEngine.check({ place: flex.report.place, rulesets: [OBCFlex.rulesetFor(D, pl), OBCFlex.zoningRuleset(D)], elements: web.elements, created });
   const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); };
   ok(strip(flex.parsed) === strip(web), 'Flex columns give the same parts of the design as reading the .vim file');
   ok(JSON.stringify(flex.report) === JSON.stringify(webReport), 'and the same building code report, digest included');
   ok(flex.report.results.length > 0 && flex.report.summary.pass > 0, 'the sample house has results, some passing');
+  // 2a. the place: a model that names Quebec is checked on the national rules with Quebec's changes referred
+  const qc = OBCFlex.placeFor({ province: 'Québec' }, D.places);
+  ok(qc && qc.id === 'QC' && qc.changed.length > 100 && OBCFlex.placeFor({ province: 'QC' }, D.places) === qc, 'OB_ProvinceTerritory "Québec" or "QC" finds Quebec and the articles it changes');
+  ok(!OBCFlex.placeFor({ province: 'TBD' }, D.places) && !OBCFlex.placeFor({}, D.places), 'no province, no place');
+  const qcReport = await OBCEngine.check({ place: { id: 'QC', name: 'Quebec', ruleset_stack: qc.ruleset_stack }, rulesets: [OBCFlex.rulesetFor(D, qc)], elements: web.elements, created });
+  const hit = qcReport.results.filter(r => r.source.amended_here && r.status !== 'not-applicable');
+  ok(hit.length > 0 && qcReport.decision.outcome !== 'approve' && (qcReport.decision.outcome !== 'refer' || /articles this place changes/.test(qcReport.decision.reason)), `the same house in Quebec: ${hit.length} results rest on changed articles, decision ${qcReport.decision.outcome}`);
+  ok(D.zoning && D.zoning.rules.length >= 5 && flex.report.rulesets.some(r => r.id === 'clear-code/zoning'), 'the zoning rules run in the workflow');
 
   // 2b. a Flex without one of the descriptor columns: the rest of that table is still read
   const strict = async sql => { if (/ParameterDescriptors/.test(sql) && /"guid"/.test(sql)) throw new Error('Binder Error: column "guid" not found'); return query(sql); };
