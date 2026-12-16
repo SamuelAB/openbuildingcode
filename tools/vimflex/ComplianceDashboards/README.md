@@ -1,4 +1,7 @@
-# Compliance dashboards (VIM Flex workflow)
+# Checker test bench (VIM Flex workflow, dev)
+
+For testing the checker itself. For day-to-day use, see `../ModelDataCheck` and `../BuildingCodeReview` (and `../README.md`).
+Its code is in `../shared/`; the copies here are written by `node tools/build_vimflex.js`.
 
 Two dashboards on the model open in VIM Flex, for a project that has an OpenBEP plan and an Open Building Code project file.
 

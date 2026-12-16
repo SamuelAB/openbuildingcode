@@ -1,0 +1,23 @@
+{
+  "$schema": "../vxwf.schema.json",
+  "name": "Building code review",
+  "version": "0.2.0",
+  "author": "openbuildingcode",
+  "company": "openbuildingcode",
+  "menu": "Building code review",
+  "entry": "index.html",
+  "mcpTools": [
+    {
+      "name": "obc_code_review",
+      "description": "Does the open model meet the building code (NBC 2020 Part 9, the Open Building Code rules)? Returns the verdict, counts, the failures as plain sentences grouped by topic with the article and element, the facts the model does not give (with how many checks each blocks), and zoning results.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "obc_code_issue",
+      "description": "Show one failure in the panel and the viewer: colours and frames it, and returns what was required against what the model says, the facts read and where each came from.",
+      "inputSchema": { "type": "object", "properties": {
+        "index": { "type": "integer", "description": "Issue index, in the order obc_code_review lists them" },
+        "element": { "type": "string", "description": "Or the design element id of the issue" } } }
+    }
+  ]
+}

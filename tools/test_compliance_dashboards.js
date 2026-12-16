@@ -190,5 +190,49 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   ok(vh.includes('<svg') && vh.includes('fixed in V3') && vh.includes('not checked yet') && clean(vh), 'the versions dashboard renders');
   ok(clean(VIEWS.versions({ trend: TR.trend([], []), milestone: 'final90' })), 'the versions dashboard renders with no versions');
 
+
+  // 7. the two user-facing workflows: Model data check (OpenBEP) and Building code review
+  const DC = require(path.join(wf, 'datacheck.js')), DV = require(path.join(wf, 'dataviews.js')), IS = require(path.join(wf, 'issues.js')), RV = require(path.join(wf, 'reviewviews.js'));
+  require(path.join(wf, 'facts.js'));
+  for (const w of ['ModelDataCheck', 'BuildingCodeReview']) {
+    const dir = path.join(__dirname, 'vimflex', w), man = JSON.parse(fs.readFileSync(path.join(dir, fs.readdirSync(dir).find(f => f.endsWith('.vxwf'))), 'utf8'));
+    const page = fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), js = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
+    const srcs = [...page.matchAll(/src="([^"]+)"/g)].map(m => m[1]);
+    ok(srcs.every(f => fs.existsSync(path.join(dir, f))) && fs.existsSync(path.join(dir, 'ui.css')), `${w}: every script the page loads is in its folder`);
+    ok(man.entry === 'index.html' && man.mcpTools.every(t => js.includes(`name: "${t.name}"`)), `${w}: app.js registers every tool its manifest names`);
+    for (const f of fs.readdirSync(path.join(__dirname, 'vimflex/shared'))) ok(fs.readFileSync(path.join(dir, f), 'utf8').endsWith(fs.readFileSync(path.join(__dirname, 'vimflex/shared', f), 'utf8')), `${w}/${f} is current (run node tools/build_vimflex.js)`);
+  }
+  {
+    const p = PLANS.find(x => x.id === 'mtl_walkup') || PLANS[0], F = p.requirements, mid = p.project.targets.milestone;
+    const snap = PC.snapshot(cols, F, { title: 'sample' }), res = PC.evaluate(F, snap, mid), o = DC.overview(res);
+    ok(o.types.length && o.design.n > 0 && o.design.real <= o.design.n, `data check: ${o.types.length} element types, design data ${o.design.real}/${o.design.n}`);
+    const dn = o.types.reduce((a, t) => a + t.design.n + t.exportSettings.n, 0), all = res.types.reduce((a, t) => a + t.rows.reduce((b, r) => b + r.n, 0), 0);
+    ok(dn === all, 'design data and export settings together are every required value');
+    ok(o.types.every(t => t.cells.every(c => !c.export || DC.isExport(c))) && o.types.some(t => t.cells.some(c => c.export)), 'export settings (IFC category, phase, cost code, type mark) are kept apart');
+    ok(!/IFC classification/i.test(JSON.stringify(o.types.map(t => t.cells.map(c => c.label)))), 'no label says "IFC classification"');
+    const html = DV.overview(o); ok(clean(html) && /data-cell=/.test(html), 'the overview renders, every square clickable');
+    const t = o.types.find(x => x.cells.some(c => c.n && c.share < 1)) || o.types[0], c = t.cells.find(x => x.n && x.share < 1) || t.cells.find(x => x.n);
+    const d = DC.detail(res, snap, t.id, c.key);
+    ok(d && d.rows.length === c.n && d.buckets.reduce((a, b) => a + b.elements.length, 0) === c.n, `detail ${t.name} / ${d.label}: ${d.buckets.length} values over ${c.n} elements`);
+    ok(d.buckets.filter(b => b.state === 'real').reduce((a, b) => a + b.elements.length, 0) === c.real, 'filled buckets add up to the filled count');
+    for (const ui of [{}, { sort: 'name' }, { filter: 'zzz-nothing' }]) ok(clean(DV.detail(d, ui)), 'the detail renders ' + JSON.stringify(ui));
+    ok(DV.detail(d, { filter: 'zzz-nothing' }).includes('Elements (0)'), 'the element filter filters');
+  }
+  {
+    const m = IS.review(base.report, base.parsed, D.subset.rules, D.subset.groups, global.OBC_FACTS, KEY.zoning(null, base.parsed, base.report), null);
+    const fails = base.report.results.filter(r => r.status === 'fail').length, nIss = m.topics.reduce((a, t) => a + t.issues.length, 0);
+    ok(nIss === fails, `review: every failure is one issue (${fails})`);
+    ok(m.topics.every(t => t.title && t.title !== 'Other') || !nIss, 'issues are grouped under the rule groups\' titles');
+    ok(m.topics.flatMap(t => t.issues).every(i => i.sentence && !/undefined|NaN|\[object/.test(i.sentence)), 'each issue reads as a sentence');
+    const mis = new Set(base.report.results.filter(r => r.status === 'missing-info').flatMap(r => r.missing || []));
+    ok(m.undecided.length === mis.size && m.undecided.every(u => u.label && u.checks > 0), `undecided: one line per missing fact (${mis.size})`);
+    for (const f of ['fail', 'undecided', 'pass']) ok(clean(RV.list(m, { filter: f })), 'the review list renders: ' + f);
+    if (nIss) { const h = RV.detail(m, 0, {}); ok(clean(h) && h.includes('id="slot-2d"') && /data-next/.test(h), 'the issue detail renders with the 2D slot and Next'); }
+    if (m.undecided.length) ok(clean(RV.factDetail(m, 0, {})), 'a missing fact\'s detail renders');
+    const fake = { results: [{ rule: 'x', element: 'e1', status: 'fail', title: 'T', source: { provision: '9.1.1.1.(1)', code: 'NBC' }, checks: [{ fact: 'width', test: 'min', required: 1100, actual: 1000, unit: 'mm', ok: false }] }], summary: { fail: 1 }, decision: { outcome: 'reject', reason: '1 failed.' } };
+    const fm = IS.review(fake, { elements: [{ id: 'e1', kind: 'corridor', label: 'Corridor 3' }], provenance: {} }, [{ id: 'x', group: 'exits' }], D.subset.groups, { width: { label: 'Clear width' } }, [], null);
+    ok(fm.topics[0].issues[0].sentence === 'Corridor 3: Clear width is 1000 mm, needs at least 1100 mm', 'a failure reads: ' + fm.topics[0].issues[0].sentence);
+  }
+
   console.log(`test_compliance_dashboards: ${n} checks pass`);
 })().catch(e => { console.error(e); process.exitCode = 1; });

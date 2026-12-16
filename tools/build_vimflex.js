@@ -26,8 +26,18 @@ console.log('build_vimflex: wrote', ['engine.js', 'vim.js', 'data.js'].map(f => 
 // Open Building Code project file (<id>.obc-project.json) with the OpenBEP requirement file it names and its
 // planned versions (versions.json, buildings[<id> without mtl_]). A requirement
 // file is cut down to the element types the plan switches on and the fields OpenBEP's evaluator reads.
-const dash = path.join(__dirname, 'vimflex/ComplianceDashboards');
-for (const f of ['engine.js', 'vim.js', 'data.js', 'presence.js', 'paramquality.js', 'core.js']) fs.copyFileSync(path.join(out, f), path.join(dash, f));
+// Three workflows share these: Model data check (OpenBEP), Building code review, and the checker test bench
+// (ComplianceDashboards, with the answer keys and versions). The dashboard code itself lives in tools/vimflex/shared/
+// and is copied into each folder, so each folder installs on its own (VIM Flex loads a workflow from its folder only).
+const WORKFLOWS = ['ComplianceDashboards', 'ModelDataCheck', 'BuildingCodeReview'].map(w => path.join(__dirname, 'vimflex', w));
+const shared = path.join(__dirname, 'vimflex/shared');
+const facts = J('data/code/facts.json').facts;
+for (const w of WORKFLOWS) {
+  for (const f of ['engine.js', 'vim.js', 'data.js', 'presence.js', 'paramquality.js', 'core.js']) fs.copyFileSync(path.join(out, f), path.join(w, f));
+  for (const f of fs.readdirSync(shared).filter(f => /\.(js|css)$/.test(f))) fs.writeFileSync(path.join(w, f), head('tools/vimflex/shared/' + f) + fs.readFileSync(path.join(shared, f), 'utf8'));
+  fs.writeFileSync(path.join(w, 'facts.js'), head('data/code/facts.json') + 'window.OBC_FACTS = ' + JSON.stringify(facts) + ';\n');
+}
+const dash = WORKFLOWS[0];
 const planDir = path.join(__dirname, 'testbuildings/plans');
 const TYPE_KEYS = ['id', 'name', 'on', 'revitCategories', 'categoryNames', 'revitWhere', 'lod', 'requiredAt'];
 const REQ_KEYS = ['id', 'kind', 'label', 'revitParameter', 'revitParameters', 'scope', 'dataType', 'placeholders', 'valueRule', 'columnNames', 'noneAllowed', 'when', 'notCheckable'];
@@ -53,5 +63,5 @@ if (fs.existsSync(planDir)) for (const f of fs.readdirSync(planDir).filter(f => 
   const addr = ((project.site || {}).address || '').split(',')[0];
   plans.push({ id, title: `${id}${addr ? ' · ' + addr : ''}`, keys: [id.replace(/^mtl_/, '')], project, requirementFile: rf, requirements: slimRequirements(F), versions: versions[id.replace(/^mtl_/, '')] || [], versionKeys: versionKeys(id) });
 }
-fs.writeFileSync(path.join(dash, 'plans.js'), head('tools/testbuildings/plans/*.obc-project.json and the OpenBEP requirement files they name') + 'window.OBC_PLANS = ' + JSON.stringify(plans) + ';\n');
+for (const w of WORKFLOWS) fs.writeFileSync(path.join(w, 'plans.js'), head('tools/testbuildings/plans/*.obc-project.json and the OpenBEP requirement files they name') + 'window.OBC_PLANS = ' + JSON.stringify(plans) + ';\n');
 console.log('build_vimflex: compliance dashboards,', plans.length, 'plan(s):', plans.map(p => p.id).join(', '), '·', 'plans.js ' + Math.round(fs.statSync(path.join(dash, 'plans.js')).size / 1024) + ' KB');

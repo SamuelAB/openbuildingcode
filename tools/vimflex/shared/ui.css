@@ -1,0 +1,60 @@
+/* Shared look of the Model data check and Building code review workflows (VIM Flex design tokens). */
+#panel { display: flex; }
+.obc { display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-3); font-size: var(--ds-fs-body); color: var(--text-100); }
+.obc h2 { margin: 2px 0; font-size: var(--ds-fs-title); font-weight: 600; line-height: 1.3; }
+.obc h3 { margin: var(--ds-space-2) 0 0; font-size: var(--ds-fs-eyebrow); text-transform: uppercase; letter-spacing: .06em; color: var(--text-300); }
+.obc .muted { color: var(--text-400); font-size: var(--ds-fs-small); }
+.obc .plain { color: var(--text-200); margin: 0; line-height: 1.45; }
+.obc .controls { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); align-items: end; }
+.obc .controls label { display: flex; flex-direction: column; gap: 2px; font-size: var(--ds-fs-small); color: var(--text-300); flex: 1 1 140px; }
+.obc select, .obc input.filter { background: var(--stage-800); color: var(--text-100); border: 1px solid var(--hairline); border-radius: 4px; padding: 4px 6px; font: inherit; }
+.obc button { font: inherit; color: var(--text-100); }
+.obc .headline { font-size: var(--ds-fs-title); line-height: 1.35; }
+.obc .meters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-3); }
+.obc .meters > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; align-items: baseline; border: 1px solid var(--hairline); border-radius: var(--ds-radius-card); padding: var(--ds-space-2); }
+.obc .meters .meter, .obc .meters .muted { grid-column: 1 / -1; }
+.obc .meter { position: relative; height: 8px; background: var(--stage-800); border-radius: 4px; }
+.obc .meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.obc .meter .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-200); }
+.obc .c-ok { background: var(--good); } .obc .c-part { background: var(--warn); } .obc .c-low { background: var(--bad); }
+.obc .c-na { background: var(--text-400); } .obc .c-absent { background: transparent; border: 1px dashed var(--text-400) !important; }
+.obc .legend { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); font-size: var(--ds-fs-small); color: var(--text-400); }
+.obc .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 2px; }
+.obc .grid { display: flex; flex-direction: column; gap: 3px; }
+.obc .trow { display: grid; grid-template-columns: minmax(110px, 38%) 40px 1fr; gap: 6px; align-items: center; }
+.obc .tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obc .tval { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-200); font-size: var(--ds-fs-small); }
+.obc .cells { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+.obc .cell { width: 14px; height: 14px; border: 0; border-radius: 3px; padding: 0; cursor: pointer; }
+.obc .cell:hover, .obc .cell:focus-visible { outline: 2px solid var(--vim-cyan); outline-offset: 1px; }
+.obc .sep { width: 1px; height: 14px; background: var(--text-400); margin: 0 3px; }
+.obc .back { align-self: flex-start; background: none; border: 0; color: var(--vim-cyan); cursor: pointer; padding: 0; }
+.obc .kv { color: var(--text-200); }
+.obc .buckets { display: flex; flex-direction: column; gap: 1px; }
+.obc .bucket, .obc .issue, .obc .line { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: baseline; text-align: left; background: none; border: 0; border-radius: 4px; padding: 4px 6px; }
+.obc .bucket, .obc .issue { cursor: pointer; }
+.obc .bucket:hover, .obc .issue:hover, .obc .bucket.on { background: var(--stage-800); }
+.obc .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.obc .num { font-variant-numeric: tabular-nums; color: var(--text-200); }
+.obc .tag { font-size: var(--ds-fs-micro); color: var(--vim-cyan); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; }
+.obc .tag.bad { color: var(--bad); }
+.obc table { border-collapse: collapse; width: 100%; font-size: var(--ds-fs-small); color: inherit; }
+.obc th { text-align: left; color: var(--text-300); font-weight: 500; padding: 3px 4px; border-bottom: 1px solid var(--hairline); cursor: pointer; }
+.obc th.on { color: var(--text-100); }
+.obc td { padding: 3px 4px; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+.obc tr[data-row] { cursor: pointer; } .obc tr[data-row]:hover td { background: var(--stage-800); }
+.obc tr.s-wrong td:last-child { color: var(--bad); } .obc tr.s-empty td:last-child { color: var(--warn); }
+.obc .verdict { padding: var(--ds-space-3); border-radius: var(--ds-radius-card); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 2px; }
+.obc .verdict b { font-size: var(--ds-fs-title); }
+.obc .verdict.reject { border-color: var(--bad); } .obc .verdict.incomplete { border-color: var(--warn); } .obc .verdict.approve { border-color: var(--good); }
+.obc .chips { display: flex; gap: var(--ds-space-2); }
+.obc .chip { flex: 1; background: var(--stage-800); border: 1px solid var(--hairline); border-radius: 6px; padding: 6px; cursor: pointer; text-align: left; }
+.obc .chip b { font-size: var(--ds-fs-title); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.obc .chip.on { border-color: var(--vim-cyan); }
+.obc .nav { display: flex; gap: var(--ds-space-2); align-items: center; }
+.obc .nav button:not(.back) { background: var(--stage-800); border: 1px solid var(--hairline); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+.obc .nav button[disabled] { opacity: .4; cursor: default; }
+.obc .nav .back { margin-right: auto; }
+.obc .slot-2d:empty { display: none; }
+.obc .slot-2d { border: 1px solid var(--hairline); border-radius: var(--ds-radius-card); min-height: 160px; }
+.obc .dev { border-top: 1px solid var(--hairline); padding-top: var(--ds-space-2); }

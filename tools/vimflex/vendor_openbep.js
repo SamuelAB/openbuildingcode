@@ -3,7 +3,7 @@
 // with exactly the rules of the BEP Builder (compliance/tools/reqeval.js, proven equal to the Builder) and build the
 // model table the way OpenBEP's snapshot path does (snapshotTables in compliance/tools/snapshots_to_series.js).
 // Usage: node tools/vimflex/vendor_openbep.js <path to an openbep clone>
-// Writes tools/vimflex/ComplianceDashboards/openbep-eval.js (window.OpenBEPEval in the page, module.exports in Node).
+// Writes tools/vimflex/shared/openbep-eval.js (window.OpenBEPEval in the page, module.exports in Node).
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const src = process.argv[2];
 if (!src) { console.log('Usage: node tools/vimflex/vendor_openbep.js <openbep clone>'); process.exit(2); }
@@ -23,6 +23,6 @@ const api = { norm, holds, stateOf, place, elementStates, percentages, namesFor,
 if (typeof module === 'object' && module.exports) module.exports = api; else root.OpenBEPEval = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 `;
-const dest = path.join(__dirname, 'ComplianceDashboards/openbep-eval.js');
+const dest = path.join(__dirname, 'shared/openbep-eval.js');
 fs.writeFileSync(dest, out);
 console.log('vendor_openbep: wrote', path.relative(process.cwd(), dest), Math.round(out.length / 1024) + ' KB', commit ? '(openbep ' + commit + ')' : '');

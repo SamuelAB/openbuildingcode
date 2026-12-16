@@ -1,0 +1,25 @@
+{
+  "$schema": "../vxwf.schema.json",
+  "name": "Model data check (OpenBEP)",
+  "version": "0.2.0",
+  "author": "openbuildingcode",
+  "company": "openbuildingcode",
+  "menu": "Model data check (OpenBEP)",
+  "entry": "index.html",
+  "mcpTools": [
+    {
+      "name": "obc_data_check",
+      "description": "Is the data the project's OpenBEP plan asks for in the open model? Returns the share of required design values filled and, apart, of export settings (IFC category, phase, cost code, type mark), at the chosen milestone against its target; per element type, each requirement that is not fully filled. Optionally changes the plan or milestone.",
+      "inputSchema": { "type": "object", "properties": {
+        "plan": { "type": "string", "description": "Plan id, e.g. mtl_walkup" },
+        "milestone": { "type": "string", "description": "Milestone id from the plan, e.g. final90" } } }
+    },
+    {
+      "name": "obc_data_values",
+      "description": "The values the model holds for one requirement of one element type: each distinct value with how many elements hold it, the empty and not-allowed ones, and their element indices. Also shows that parameter in the panel and colours its elements.",
+      "inputSchema": { "type": "object", "required": ["type", "requirement"], "properties": {
+        "type": { "type": "string", "description": "Element type id, from obc_data_check" },
+        "requirement": { "type": "string", "description": "Requirement id or key, from obc_data_check" } } }
+    }
+  ]
+}
