@@ -1,0 +1,768 @@
+{
+  "name": "house",
+  "about": "Two-storey house over a basement secondary suite (two dwelling units). Stair from Level 1 to Level 2 with railings on both sides. Parameter set-up mistakes: OB_Headroom has a home-made GUID, OB_StoreysAboveGrade is misspelled OB_StoreyAboveGrade, and OB_InfillMaxOpening is bound as an instance parameter. Value mistakes: OB_Municipality is a placeholder and Kitchen on Level 1 has no OB_RoomUse. Code problems: stair risers about 215 mm, headroom 1900 mm, handrail 800 mm, guard 850 mm with 120 mm openings, Bedroom 2 window too small, suite bedroom alarm not interconnected.",
+  "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
+  "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/house.rvt",
+  "families": {
+    "smoke_alarm": "C:/Users/Sam-Beast/Architecture/testbuildings/families/Smoke Alarm.rfa"
+  },
+  "levels": [
+    {
+      "name": "Level 1",
+      "elev_mm": 0
+    },
+    {
+      "name": "Level 2",
+      "elev_mm": 2800
+    },
+    {
+      "name": "Basement",
+      "elev_mm": -2600
+    }
+  ],
+  "walls": [
+    {
+      "id": "B-south",
+      "level": "Basement",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        10000,
+        0
+      ],
+      "height_mm": 2600
+    },
+    {
+      "id": "B-east",
+      "level": "Basement",
+      "from": [
+        10000,
+        0
+      ],
+      "to": [
+        10000,
+        8000
+      ],
+      "height_mm": 2600
+    },
+    {
+      "id": "B-north",
+      "level": "Basement",
+      "from": [
+        10000,
+        8000
+      ],
+      "to": [
+        0,
+        8000
+      ],
+      "height_mm": 2600
+    },
+    {
+      "id": "B-west",
+      "level": "Basement",
+      "from": [
+        0,
+        8000
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "height_mm": 2600
+    },
+    {
+      "id": "B-px",
+      "level": "Basement",
+      "from": [
+        5000,
+        0
+      ],
+      "to": [
+        5000,
+        8000
+      ],
+      "height_mm": 2600
+    },
+    {
+      "id": "B-py",
+      "level": "Basement",
+      "from": [
+        0,
+        4000
+      ],
+      "to": [
+        10000,
+        4000
+      ],
+      "height_mm": 2600
+    },
+    {
+      "id": "1-south",
+      "level": "Level 1",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        10000,
+        0
+      ],
+      "height_mm": 2800
+    },
+    {
+      "id": "1-east",
+      "level": "Level 1",
+      "from": [
+        10000,
+        0
+      ],
+      "to": [
+        10000,
+        8000
+      ],
+      "height_mm": 2800
+    },
+    {
+      "id": "1-north",
+      "level": "Level 1",
+      "from": [
+        10000,
+        8000
+      ],
+      "to": [
+        0,
+        8000
+      ],
+      "height_mm": 2800
+    },
+    {
+      "id": "1-west",
+      "level": "Level 1",
+      "from": [
+        0,
+        8000
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "height_mm": 2800
+    },
+    {
+      "id": "1-px",
+      "level": "Level 1",
+      "from": [
+        5000,
+        0
+      ],
+      "to": [
+        5000,
+        8000
+      ],
+      "height_mm": 2800
+    },
+    {
+      "id": "1-py",
+      "level": "Level 1",
+      "from": [
+        0,
+        4000
+      ],
+      "to": [
+        10000,
+        4000
+      ],
+      "height_mm": 2800
+    },
+    {
+      "id": "2-south",
+      "level": "Level 2",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        10000,
+        0
+      ],
+      "height_mm": 2700
+    },
+    {
+      "id": "2-east",
+      "level": "Level 2",
+      "from": [
+        10000,
+        0
+      ],
+      "to": [
+        10000,
+        8000
+      ],
+      "height_mm": 2700
+    },
+    {
+      "id": "2-north",
+      "level": "Level 2",
+      "from": [
+        10000,
+        8000
+      ],
+      "to": [
+        0,
+        8000
+      ],
+      "height_mm": 2700
+    },
+    {
+      "id": "2-west",
+      "level": "Level 2",
+      "from": [
+        0,
+        8000
+      ],
+      "to": [
+        0,
+        0
+      ],
+      "height_mm": 2700
+    },
+    {
+      "id": "2-px",
+      "level": "Level 2",
+      "from": [
+        5000,
+        0
+      ],
+      "to": [
+        5000,
+        8000
+      ],
+      "height_mm": 2700
+    },
+    {
+      "id": "2-py",
+      "level": "Level 2",
+      "from": [
+        0,
+        4000
+      ],
+      "to": [
+        10000,
+        4000
+      ],
+      "height_mm": 2700
+    }
+  ],
+  "parameters": [
+    {
+      "name": "OB_MajorOccupancy",
+      "on": "Rooms",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_RoomUse",
+      "on": "Rooms",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_SleepingRoom",
+      "on": "Rooms",
+      "type": "YesNo",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_ClearOpeningArea",
+      "on": "Windows",
+      "type": "Area",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_ClearOpeningMinDimension",
+      "on": "Windows",
+      "type": "Length",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_Interconnected",
+      "on": "FireAlarmDevices",
+      "type": "YesNo",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_DwellingUnits",
+      "on": "ProjectInformation",
+      "type": "Integer",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_BuildingArea",
+      "on": "ProjectInformation",
+      "type": "Area",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_SecondarySuite",
+      "on": "ProjectInformation",
+      "type": "YesNo",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_ProvinceTerritory",
+      "on": "ProjectInformation",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_Municipality",
+      "on": "ProjectInformation",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_ApplicableCode",
+      "on": "ProjectInformation",
+      "type": "Text",
+      "binding": "instance",
+      "guid": "openbep"
+    },
+    {
+      "name": "OB_StoreyAboveGrade",
+      "on": "ProjectInformation",
+      "type": "Integer",
+      "binding": "instance",
+      "guid": "random",
+      "defect": "near-miss",
+      "why": "Typo for OB_StoreysAboveGrade (missing s), made from a home-made shared parameter file, so OB_StoreysAboveGrade itself is missing."
+    },
+    {
+      "name": "OB_Headroom",
+      "on": "Stairs",
+      "type": "Length",
+      "binding": "instance",
+      "guid": "random",
+      "defect": "wrong-guid",
+      "why": "Right name, but typed into a new shared parameter file instead of loaded from OpenBEP, so the GUID is not OpenBEP's."
+    },
+    {
+      "name": "OB_InfillMaxOpening",
+      "on": "Railings",
+      "type": "Length",
+      "binding": "instance",
+      "guid": "openbep",
+      "defect": "instance-type",
+      "why": "OpenBEP makes this a type parameter (every railing of a type has the same balusters); bound here as instance."
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Suite bedroom",
+      "level": "Basement",
+      "x_mm": 2500,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 1,
+        "OB_RoomUse": "Bedroom"
+      }
+    },
+    {
+      "name": "Suite kitchen",
+      "level": "Basement",
+      "x_mm": 7500,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Kitchen"
+      }
+    },
+    {
+      "name": "Suite bathroom",
+      "level": "Basement",
+      "x_mm": 2500,
+      "y_mm": 6000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Bathroom"
+      }
+    },
+    {
+      "name": "Mechanical",
+      "level": "Basement",
+      "x_mm": 7500,
+      "y_mm": 6000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Mechanical"
+      }
+    },
+    {
+      "name": "Living",
+      "level": "Level 1",
+      "x_mm": 2500,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Living"
+      }
+    },
+    {
+      "name": "Kitchen",
+      "level": "Level 1",
+      "x_mm": 7500,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0
+      }
+    },
+    {
+      "name": "Dining",
+      "level": "Level 1",
+      "x_mm": 2500,
+      "y_mm": 6000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Dining"
+      }
+    },
+    {
+      "name": "Stair hall",
+      "level": "Level 1",
+      "x_mm": 7500,
+      "y_mm": 6000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Stair"
+      }
+    },
+    {
+      "name": "Bedroom 1",
+      "level": "Level 2",
+      "x_mm": 2500,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 1,
+        "OB_RoomUse": "Bedroom"
+      }
+    },
+    {
+      "name": "Bedroom 2",
+      "level": "Level 2",
+      "x_mm": 7500,
+      "y_mm": 2000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 1,
+        "OB_RoomUse": "Bedroom"
+      }
+    },
+    {
+      "name": "Bathroom",
+      "level": "Level 2",
+      "x_mm": 2500,
+      "y_mm": 6000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Bathroom"
+      }
+    },
+    {
+      "name": "Upper hall",
+      "level": "Level 2",
+      "x_mm": 7500,
+      "y_mm": 6000,
+      "values": {
+        "OB_MajorOccupancy": "C",
+        "OB_SleepingRoom": 0,
+        "OB_RoomUse": "Hallway"
+      }
+    }
+  ],
+  "windows": [
+    {
+      "in_room": "Suite bedroom",
+      "wall": "B-south",
+      "x_mm": 2500,
+      "sill_mm": 1200,
+      "type": "0915 x 1220",
+      "values": {
+        "OB_ClearOpeningArea": 0.4,
+        "OB_ClearOpeningMinDimension": 400
+      }
+    },
+    {
+      "in_room": "Living",
+      "wall": "1-south",
+      "x_mm": 2500,
+      "sill_mm": 600,
+      "type": "0915 x 1830",
+      "values": {}
+    },
+    {
+      "in_room": "Bedroom 1",
+      "wall": "2-south",
+      "x_mm": 2500,
+      "sill_mm": 900,
+      "type": "0915 x 1220",
+      "values": {
+        "OB_ClearOpeningArea": 0.5,
+        "OB_ClearOpeningMinDimension": 500
+      }
+    },
+    {
+      "in_room": "Bedroom 2",
+      "wall": "2-south",
+      "x_mm": 7500,
+      "sill_mm": 900,
+      "type": "0406 x 1830",
+      "values": {
+        "OB_ClearOpeningArea": 0.3,
+        "OB_ClearOpeningMinDimension": 380
+      }
+    }
+  ],
+  "doors": [
+    {
+      "name": "Front door",
+      "wall": "1-north",
+      "x_mm": 7500,
+      "values": {}
+    },
+    {
+      "name": "Suite door",
+      "wall": "B-east",
+      "y_mm": 2000,
+      "values": {}
+    }
+  ],
+  "alarms": [
+    {
+      "name": "SA-B1",
+      "room": "Suite bedroom",
+      "level": "Basement",
+      "height_mm": 2550,
+      "values": {
+        "OB_Interconnected": 0
+      }
+    },
+    {
+      "name": "SA-11",
+      "room": "Stair hall",
+      "level": "Level 1",
+      "height_mm": 2750,
+      "values": {
+        "OB_Interconnected": 1
+      }
+    },
+    {
+      "name": "SA-21",
+      "room": "Bedroom 1",
+      "level": "Level 2",
+      "height_mm": 2650,
+      "values": {
+        "OB_Interconnected": 1
+      }
+    },
+    {
+      "name": "SA-22",
+      "room": "Bedroom 2",
+      "level": "Level 2",
+      "height_mm": 2650,
+      "values": {
+        "OB_Interconnected": 1
+      }
+    },
+    {
+      "name": "SA-23",
+      "room": "Upper hall",
+      "level": "Level 2",
+      "height_mm": 2650,
+      "values": {
+        "OB_Interconnected": 1
+      }
+    }
+  ],
+  "stairs": [
+    {
+      "name": "ST-1",
+      "base_level": "Level 1",
+      "top_level": "Level 2",
+      "start": [
+        5800,
+        5000
+      ],
+      "direction": "x",
+      "width_mm": 900,
+      "risers": 13,
+      "tread_mm": 260,
+      "values": {
+        "OB_Headroom": 1900
+      },
+      "railings": [
+        {
+          "kind": "Handrail",
+          "height_mm": 800,
+          "values": {}
+        },
+        {
+          "kind": "Guard",
+          "height_mm": 850,
+          "values": {
+            "OB_InfillMaxOpening": 120
+          }
+        }
+      ]
+    }
+  ],
+  "project": {
+    "name": "Test house with secondary suite",
+    "number": "TB-03",
+    "values": {
+      "OB_DwellingUnits": 2,
+      "OB_StoreyAboveGrade": 2,
+      "OB_BuildingArea": 160,
+      "OB_SecondarySuite": 1,
+      "OB_ProvinceTerritory": "QC",
+      "OB_Municipality": "TBD",
+      "OB_ApplicableCode": "NBC 2020"
+    }
+  },
+  "expected": {
+    "quality": [
+      {
+        "param": "OB_StoreysAboveGrade",
+        "kind": "near-miss"
+      },
+      {
+        "param": "OB_Municipality",
+        "kind": "placeholder"
+      },
+      {
+        "param": "OB_RoomUse",
+        "kind": "empty",
+        "room": "Kitchen",
+        "routes": [
+          "native"
+        ]
+      }
+    ],
+    "code": [
+      {
+        "check": "stair rise",
+        "result": "fail",
+        "why": "Risers about 215 mm, over the 200 mm limit for a private stair",
+        "rule": "rise-private",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "stair headroom",
+        "result": "fail",
+        "why": "OB_Headroom 1900 mm is under 2050 mm",
+        "rule": "headroom",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "handrail height",
+        "result": "fail",
+        "why": "Handrail top at 800 mm is under 865 mm",
+        "rule": "handrail-height",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "guard height",
+        "result": "fail",
+        "why": "Guard 850 mm is under 900 mm",
+        "rule": "guard-height-home",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "guard openings",
+        "result": "fail",
+        "why": "OB_InfillMaxOpening 120 mm is over 100 mm",
+        "rule": "guard-openings",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "bedroom window opening",
+        "result": "fail",
+        "where": "Bedroom 2",
+        "why": "Window opening too small",
+        "rule": "bedroom-escape-size",
+        "routes": [
+          "ifc"
+        ]
+      },
+      {
+        "check": "smoke alarms interconnected",
+        "result": "fail",
+        "why": "SA-B1 in the suite bedroom is not interconnected",
+        "rule": "smoke-alarms-linked",
+        "routes": [
+          "ifc"
+        ]
+      }
+    ],
+    "cannot_see": [
+      {
+        "param": "OB_Headroom",
+        "kind": "wrong-guid",
+        "why": "Revit's VIM export leaves out stairs, and the IFC route drops shared-parameter GUIDs, so a home-made GUID cannot be told apart from OpenBEP's on either route."
+      },
+      {
+        "param": "OB_InfillMaxOpening",
+        "kind": "instance-type",
+        "why": "Railings are not in the native export, and IFC flattens type and instance values, so the binding is lost."
+      },
+      {
+        "check": "stairs, railings and smoke alarms on the native route",
+        "why": "Revit 2020's VIM export here leaves out stairs and family instances, so the native route reports every bedroom as having no alarm. Those native results are an export limit, not findings."
+      },
+      {
+        "check": "tread depth",
+        "why": "The IFC export has no nosing or tread-depth value, so tread-depth stays missing-info."
+      },
+      {
+        "check": "room upkeep values (Kitchen OB_RoomUse) on the IFC route",
+        "why": "ifc2vim keeps the empty value out of the property set, so an empty OB_RoomUse is not visible there."
+      }
+    ],
+    "routes": {
+      "native": "Revit's own VIM export (house.vim).",
+      "ifc": "IFC export with space boundaries, ifc2vim, then vim_room_links.js (house-ifc-rooms.vim)."
+    }
+  }
+}

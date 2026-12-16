@@ -1,0 +1,17 @@
+#panel { display: flex; }
+.obc { display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-3); font-size: var(--ds-fs-body); color: var(--text-100); }
+.obc h3 { margin: var(--ds-space-2) 0 0; font-size: var(--ds-fs-eyebrow); text-transform: uppercase; letter-spacing: .06em; color: var(--text-300); }
+.obc .decision { padding: var(--ds-space-3); border-radius: var(--ds-radius-card); border: 1px solid var(--hairline); }
+.obc .decision b { font-size: var(--ds-fs-title); display: block; }
+.obc .reject { border-color: var(--bad); } .obc .incomplete { border-color: var(--warn); } .obc .approve { border-color: var(--good); }
+.obc .counts { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+.obc .chip { border: 1px solid var(--hairline); border-radius: 999px; padding: 1px 8px; font-size: var(--ds-fs-small); color: var(--text-200); }
+.obc .row { display: grid; grid-template-columns: 10px 1fr auto; gap: var(--ds-space-2); align-items: baseline; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
+.obc .row:hover { background: var(--stage-800); }
+.obc .row .sub { grid-column: 2 / 4; color: var(--text-400); font-size: var(--ds-fs-small); }
+.obc .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-400); }
+.obc .s-fail, .obc .s-absent { background: var(--bad); } .obc .s-missing-info, .obc .s-partly, .obc .s-empty { background: var(--warn); }
+.obc .s-pass, .obc .s-filled { background: var(--good); } .obc .s-not-automated { background: var(--vim-violet); }
+.obc details summary { cursor: pointer; padding: 2px 0; }
+.obc .muted { color: var(--text-400); font-size: var(--ds-fs-small); }
+.obc .tag { color: var(--vim-cyan); font-size: var(--ds-fs-micro); margin-left: 4px; }

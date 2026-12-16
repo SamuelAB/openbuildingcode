@@ -78,7 +78,7 @@
    "family": "",
    "family_status": "none",
    "ifc": "IfcSpace",
-   "our_reader": "IfcSpace; room use guessed from the name today"
+   "our_reader": "IfcSpace; the VIM reader takes OB_SleepingRoom and OB_RoomUse first and falls back to the room name; the IFC reader still uses the name"
   },
   {
    "id": "door",
@@ -159,6 +159,7 @@
     "Bedroom",
     "Closet",
     "Dining",
+    "Exit stair",
     "Garage",
     "Hallway",
     "Kitchen",
@@ -167,10 +168,11 @@
     "Mechanical",
     "Office",
     "Other",
+    "Public corridor",
     "Stair",
     "Storage"
    ],
-   "why": "Today the checker guesses the use from the room name, in two languages. A closed list lets every check and simulation know which room is a bedroom, kitchen or garage, and which fire to start there.",
+   "why": "Today the checker guesses the use from the room name, in two languages. A closed list lets every check and simulation know which room is a bedroom, kitchen or garage, and which fire to start there. \"Public corridor\" and \"Exit stair\" mark the shared spaces of a building with several homes: the corridor and exit rules apply to them, not the rules inside a home.",
    "fr": "OB_UsageLocal",
    "proposed_by": [
     "Simulate smoke and escape",
@@ -897,6 +899,153 @@
    "was": [
     "OB_MaxLotCoverage_pct"
    ]
+  },
+  "OB_SuiteId": {
+   "label": "Suite (home) the room belongs to",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "why": "Which home the room is part of, for example U201. Leave it blank for shared spaces (public corridors, exit stairs, service rooms). Tells the checker which doors are suite doors, which corridors are public, and how many storeys each home has.",
+   "fr": "OB_IdSuite",
+   "proposed_by": [
+    "Check a house"
+   ]
+  },
+  "OB_SeparatesSuites": {
+   "label": "Spaces the wall separates",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [
+    "Interior walls / partitions",
+    "Floors and structural slabs"
+   ],
+   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_SuiteId of each home, or the OB_RoomUse of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
+   "fr": "OB_SepareSuites",
+   "proposed_by": [
+    "Check a house"
+   ]
+  },
+  "OB_ClearWidth": {
+   "label": "Clear width of a corridor",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "why": "Narrowest clear width of a hallway or corridor, after closets, radiators and handrails. Room geometry gives the wall-to-wall width, not the clear width the code measures (NBC 9.9.3.3, 9.8.2.1).",
+   "fr": "OB_LargeurLibre",
+   "proposed_by": [
+    "Check a house"
+   ]
+  },
+  "OB_BuildingHeight": {
+   "label": "Building height (zoning)",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "Height of the building as the zoning by-law measures it, to compare with OB_HeightMax. Revit has no built-in for it.",
+   "fr": "OB_HauteurBatiment",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ]
+  },
+  "OB_ZoneUses": {
+   "label": "Uses the zone allows",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "The use classes the zone allows, as the by-law writes them, for example \"H.2-4\" in Montreal (2 to 8 homes). Kept as written so a reviewer can read it against the zone sheet.",
+   "fr": "OB_UsagesZone",
+   "proposed_by": [
+    "Look up zoning"
+   ]
+  },
+  "OB_DwellingUnitsMin": {
+   "label": "Fewest homes the zone allows",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "Least number of homes the zone allows in one building.",
+   "fr": "OB_LogementsMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ]
+  },
+  "OB_DwellingUnitsMax": {
+   "label": "Most homes the zone allows",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "Greatest number of homes the zone allows in one building.",
+   "fr": "OB_LogementsMax",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ]
+  },
+  "OB_StoreysMin": {
+   "label": "Minimum storeys (zoning)",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "Fewest storeys the zone allows. Montreal zones often set a minimum as well as a maximum.",
+   "fr": "OB_EtagesMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ]
+  },
+  "OB_LotCoverageMin": {
+   "label": "Minimum lot coverage (zoning)",
+   "type": "NUMBER",
+   "unit": "%",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "Least share of the lot a building must cover.",
+   "fr": "OB_CoefficientEmpriseMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ]
+  },
+  "OB_FireStationDriveTime": {
+   "label": "Drive time from the nearest fire station",
+   "type": "NUMBER",
+   "unit": "min",
+   "instance": "instance",
+   "elements": [
+    "Project Information"
+   ],
+   "why": "Road time from the nearest fire station, filled from the address. Decides whether the fire department counts as slow for spatial separation (NBC 9.10.14.3, 9.10.15.3) and 9.10.15.4.(7).",
+   "fr": "OB_TempsRouteCaserne",
+   "proposed_by": [
+    "Check a house",
+    "Fire spread to neighbours"
+   ]
   }
  },
  "extend": {
@@ -987,6 +1136,16 @@
    "why": "People the whole building is designed for. Exists on rooms only.",
    "proposed_by": [
     "Check a house"
+   ]
+  },
+  "OB_SiteArea": {
+   "add": [
+    "Project Information"
+   ],
+   "why": "Lot area, to work out lot coverage against OB_LotCoverageMax. Exists on site elements only.",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
    ]
   }
  },
@@ -1104,18 +1263,18 @@
      "params": [
       [
        "Name",
-       "room use, guessed from the name",
+       "room use, guessed from the name when OB_RoomUse and OB_SleepingRoom are blank",
        true
       ],
       [
        "OB_RoomUse",
        "room use, without guessing",
-       false
+       true
       ],
       [
        "OB_SleepingRoom",
        "bedroom rules",
-       false
+       true
       ],
       [
        "Area",
@@ -1125,6 +1284,16 @@
       [
        "Unbounded Height",
        "ceiling height (Revit's default is ignored)",
+       true
+      ],
+      [
+       "OB_SuiteId",
+       "which home the room is in; blank for shared corridors and stairs",
+       true
+      ],
+      [
+       "OB_ClearWidth",
+       "corridor and hallway clear width",
        true
       ]
      ]
@@ -1306,6 +1475,11 @@
        "OB_ASTC",
        "sound between homes with flanking (ASTC 47)",
        false
+      ],
+      [
+       "OB_SeparatesSuites",
+       "what the separation stands between (home / home, home / corridor)",
+       true
       ]
      ]
     }
@@ -1756,7 +1930,7 @@
       ],
       [
        "OB_SiteArea",
-       "lot area",
+       "lot area, for lot coverage",
        false
       ],
       [
@@ -1770,12 +1944,37 @@
        false
       ],
       [
+       "OB_ZoneUses",
+       "what the zone allows",
+       false
+      ],
+      [
+       "OB_DwellingUnitsMin",
+       "",
+       false
+      ],
+      [
+       "OB_DwellingUnitsMax",
+       "",
+       false
+      ],
+      [
        "OB_HeightMax",
        "",
        false
       ],
       [
+       "OB_BuildingHeight",
+       "height to compare",
+       false
+      ],
+      [
        "OB_StoreysMax",
+       "",
+       false
+      ],
+      [
+       "OB_StoreysMin",
        "",
        false
       ],
@@ -1800,8 +1999,18 @@
        false
       ],
       [
+       "OB_LotCoverageMin",
+       "",
+       false
+      ],
+      [
        "OB_LimitingDistance",
        "windows allowed near the lot line",
+       false
+      ],
+      [
+       "OB_FireStationDriveTime",
+       "fire department response",
        false
       ]
      ]

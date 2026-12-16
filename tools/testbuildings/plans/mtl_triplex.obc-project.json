@@ -1,0 +1,398 @@
+{
+ "format": "openbep-project/1",
+ "made_by": "https://openbuildingcode.ca/project.html (OBCProject.build, run from Node for this test)",
+ "fiction": "Real lot, fictional project: the existing building is demolished and the test building is built in its place. Not a real application.",
+ "site": {
+  "address": "4389-4391, rue Marquette, Montréal (Québec)",
+  "place": "QC-montreal",
+  "cadastre_lot": "2 316 860",
+  "existing_building": "Duplex, 2 dwellings (demolished in this fictional project)",
+  "lot_size_m": [
+   7.6,
+   27
+  ],
+  "lot_size_note": "Estimated from the City map; confirm on Infolot.",
+  "zoning": {
+   "bylaw": "01-277",
+   "zone": "0443",
+   "sheet": "http://www1.ville.montreal.qc.ca/CartesInteractives/plateau/zonage/RU_Zone_0443.pdf",
+   "sheet_updated": "2025-11-28",
+   "uses": "H.2-4",
+   "storeys_min": 2,
+   "storeys_max": 3,
+   "height_max_m": 12.5,
+   "side_setback_min_m": 1.5,
+   "side_setback_note": "Applies only where the building is not built against the neighbour (contiguous rows: 0).",
+   "rear_setback_min_m": 3,
+   "coverage_min_pct": 30,
+   "coverage_max_pct": 70
+  }
+ },
+ "ruleset": {
+  "applies": "https://openbuildingcode.ca/api/v1/applies/QC-montreal.json",
+  "ruleset_stack": "NBC2020+QC+MTL",
+  "ruleset_stack_label": "National Building Code 2020, as changed by Quebec, plus Montréal rules",
+  "encoded": "clear-code/nbc2020-part9 (data/code/nbc2020-part9.json)",
+  "valid_here": "changed-here",
+  "gap": "No Quebec ruleset is encoded: the checker runs NBC 2020 Part 9 as written, while Montréal enforces the Quebec Construction Code, Chapter I."
+ },
+ "targets": {
+  "openbep_parameters_filled": [
+   0.9,
+   0.95
+  ],
+  "openbep_requirement_file": "OpenBEP-requirements-mtl_triplex.json",
+  "openbep_plan": "mtl_triplex.openbep.json",
+  "milestone": "final90"
+ },
+ "parameters": [
+  {
+   "name": "Project Address",
+   "value": "4389-4391, rue Marquette, Montréal (Québec)",
+   "type": "text",
+   "from": "typed",
+   "label": "Site address",
+   "builtin": "Project Address"
+  },
+  {
+   "name": "OB_Municipality",
+   "value": "Montréal",
+   "type": "text",
+   "from": "address",
+   "label": "City or town that issues the permit"
+  },
+  {
+   "name": "OB_ProvinceTerritory",
+   "value": "QC",
+   "type": "text",
+   "from": "address",
+   "label": "Province or territory"
+  },
+  {
+   "name": "Latitude",
+   "value": 45.5317,
+   "type": "number",
+   "from": "address",
+   "label": "Latitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
+  },
+  {
+   "name": "Longitude",
+   "value": -73.57358,
+   "type": "number",
+   "from": "address",
+   "label": "Longitude of the site (Revit site location)",
+   "unit": "degrees",
+   "builtin": "Project Base Point / Survey Point (latitude, longitude)"
+  },
+  {
+   "name": "OB_ApplicableCode",
+   "value": "National Building Code 2020, as changed by Quebec, plus Montréal rules",
+   "type": "text",
+   "from": "address",
+   "label": "Building code in force"
+  },
+  {
+   "name": "OB_CodePart",
+   "value": "Part 9",
+   "type": "text",
+   "from": "worked-out",
+   "label": "Part of the code that applies"
+  },
+  {
+   "name": "OB_MajorOccupancy",
+   "value": "C",
+   "type": "text",
+   "from": "typed",
+   "label": "Major occupancy group"
+  },
+  {
+   "name": "OB_BuildingArea",
+   "value": 100,
+   "type": "number",
+   "from": "typed",
+   "label": "Footprint (building area)",
+   "unit": "m2"
+  },
+  {
+   "name": "OB_SiteArea",
+   "value": 205.2,
+   "type": "number",
+   "from": "typed",
+   "label": "Lot area",
+   "unit": "m2"
+  },
+  {
+   "name": "OB_StoreysAboveGrade",
+   "value": 3,
+   "type": "integer",
+   "from": "typed",
+   "label": "Storeys above ground"
+  },
+  {
+   "name": "OB_DwellingUnits",
+   "value": 3,
+   "type": "integer",
+   "from": "typed",
+   "label": "Homes in the building"
+  },
+  {
+   "name": "OB_SecondarySuite",
+   "value": false,
+   "type": "yesno",
+   "from": "typed",
+   "label": "One of the homes is a secondary suite"
+  },
+  {
+   "name": "OB_OccupantLoad",
+   "value": 18,
+   "type": "number",
+   "from": "worked-out",
+   "label": "People the building is designed for (two per bedroom)"
+  },
+  {
+   "name": "OB_Sprinklered",
+   "value": false,
+   "type": "yesno",
+   "from": "typed",
+   "label": "Sprinklers throughout"
+  },
+  {
+   "name": "OB_CombustibleConstruction",
+   "value": true,
+   "type": "yesno",
+   "from": "typed",
+   "label": "Wood or other combustible structure"
+  },
+  {
+   "name": "OB_ZoneCode",
+   "value": "0443",
+   "type": "text",
+   "from": "zoning",
+   "label": "Zoning zone of the lot"
+  },
+  {
+   "name": "OB_ZoningBylaw",
+   "value": "Règlement d'urbanisme de l'arrondissement du Plateau-Mont-Royal (01-277)",
+   "type": "text",
+   "from": "zoning",
+   "label": "Zoning by-law"
+  },
+  {
+   "name": "OB_ZoneUses",
+   "value": "H.2-4",
+   "type": "text",
+   "from": "zoning",
+   "label": "Uses the zone allows, as the by-law writes them"
+  },
+  {
+   "name": "OB_DwellingUnitsMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest homes the zone allows"
+  },
+  {
+   "name": "OB_DwellingUnitsMax",
+   "value": 8,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Most homes the zone allows"
+  },
+  {
+   "name": "OB_HeightMax",
+   "value": 12.5,
+   "type": "number",
+   "from": "zoning",
+   "label": "Height the zone allows",
+   "unit": "m"
+  },
+  {
+   "name": "OB_StoreysMin",
+   "value": 2,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Fewest storeys the zone allows"
+  },
+  {
+   "name": "OB_StoreysMax",
+   "value": 3,
+   "type": "integer",
+   "from": "zoning",
+   "label": "Storeys the zone allows"
+  },
+  {
+   "name": "OB_SetbackSide",
+   "value": 1.5,
+   "type": "number",
+   "from": "zoning",
+   "label": "Side setback, at least",
+   "unit": "m"
+  },
+  {
+   "name": "OB_SetbackRear",
+   "value": 3,
+   "type": "number",
+   "from": "zoning",
+   "label": "Rear setback, at least",
+   "unit": "m"
+  },
+  {
+   "name": "OB_LotCoverageMin",
+   "value": 30,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building must cover, at least",
+   "unit": "%"
+  },
+  {
+   "name": "OB_LotCoverageMax",
+   "value": 70,
+   "type": "number",
+   "from": "zoning",
+   "label": "Share of the lot a building may cover",
+   "unit": "%"
+  }
+ ],
+ "expected": {
+  "code": [
+   {
+    "check": "bedroom window opening",
+    "rule": "bedroom-escape-size",
+    "where_has": "F3 Bedroom 2",
+    "result": "fail",
+    "why": "Seeded: 0.30 m2 and 300 mm clear",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "bedroom window opening",
+    "rule": "bedroom-escape-size",
+    "where_has": "F1 Bedroom 1",
+    "result": "pass",
+    "why": "0.45 m2 and 450 mm clear",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "bedroom with no window",
+    "rule": "bedroom-escape-size",
+    "where_has": "F1 Double bedroom",
+    "result": "fail or missing-info",
+    "why": "The renovation left this bedroom with no window. A pass here would be a checker bug; missing-info means the checker cannot tell \"no window\" from \"window not described\".",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "smoke alarms",
+    "rule": "smoke-alarms-bedrooms",
+    "result": "fail",
+    "why": "Seeded: no alarm in F2 Double bedroom",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "smoke alarms interconnected",
+    "rule": "smoke-alarms-linked",
+    "result": "fail",
+    "why": "Seeded: SA-3-B1 not interconnected",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "handrail height",
+    "rule": "handrail-height",
+    "result": "fail",
+    "why": "Outdoor stair handrail 800 mm, under 865 mm",
+    "routes": [
+     "ifc"
+    ]
+   },
+   {
+    "check": "guard openings",
+    "rule": "guard-openings",
+    "result": "fail",
+    "why": "OB_InfillMaxOpening 120 mm, over 100 mm",
+    "routes": [
+     "ifc"
+    ]
+   }
+  ],
+  "quality": [
+   {
+    "param": "OB_ProvinceTerritory",
+    "kind": "not-allowed",
+    "value": "Québec"
+   },
+   {
+    "param": "OB_MajorOccupancy",
+    "kind": "not-allowed",
+    "value": "Résidentiel"
+   },
+   {
+    "param": "OB_RoomUse",
+    "kind": "not-allowed",
+    "value": "Chambre"
+   },
+   {
+    "param": "OB_FireResistanceRating",
+    "kind": "bad-pattern",
+    "value": "1 heure"
+   },
+   {
+    "param": "OB_DwellingUnits",
+    "kind": "near-miss"
+   },
+   {
+    "param": "OB_Municipality",
+    "kind": "placeholder"
+   }
+  ],
+  "zoning": [
+   {
+    "check": "dwellings allowed",
+    "rule": "zoning-uses",
+    "result": "pass",
+    "why": "3 dwellings in H.2-4"
+   },
+   {
+    "check": "storeys",
+    "rule": "zoning-storeys",
+    "result": "pass",
+    "why": "3 storeys, 2 to 3 allowed"
+   },
+   {
+    "check": "lot coverage",
+    "rule": "zoning-coverage",
+    "result": "pass",
+    "why": "About 100 m2 on about 205 m2, 49 %, under 70 %"
+   }
+  ],
+  "probes": [
+   {
+    "check": "outdoor stair rise",
+    "rules": [
+     "rise-private",
+     "rise-public"
+    ],
+    "why": "203 mm risers: over 200 mm either way. Which rule the checker picks for an outdoor stair serving two flats is itself the test."
+   },
+   {
+    "check": "hallway width",
+    "rule": "hallway-width",
+    "where": "F2 Hall",
+    "why": "OB_ClearWidth 840 mm, under 860 mm. Not yet proven on any test building."
+   },
+   {
+    "check": "Quebec edition",
+    "why": "OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules."
+   }
+  ]
+ }
+}

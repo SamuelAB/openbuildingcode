@@ -107,7 +107,7 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 
 ## Project parameters a model should carry
 
-Some facts belong to the whole project, not to one stair or door. Most models leave them out, so the checker has to work them out or ask. We propose these as project parameters, named by OpenBEP's rules (`OB_` prefix, the unit carried by the data type). [Start a project](../project.html) fills them in from an address and a few questions, and writes them into a Revit or IFC model. In Revit they are Project Information parameters; in an IFC file they are properties on the building, the site or the project, in any property set.
+Some facts belong to the whole project, not to one stair or door. Most models leave them out, so the checker has to work them out or ask. We propose these as project parameters, named as in the [OpenBEP register](../openbep.html) (tools/test_project_names.js checks that Start a project writes only register names) and by OpenBEP's rules (`OB_` prefix, the unit carried by the data type). [Start a project](../project.html) fills them in from an address and a few questions, and writes them into a Revit or IFC model. In Revit they are Project Information parameters; in an IFC file they are properties on the building, the site or the project, in any property set.
 
 "Reads it today" means the [house checker](../check.html) uses the parameter when a model has it.
 
@@ -116,7 +116,7 @@ Some facts belong to the whole project, not to one stair or door. Most models le
 | `Project Address` (Revit built-in) | text | Street address of the site | Typed once by the designer | yes (shown) |
 | `OB_Municipality` | text | City or town that issues the permit | The address | yes (sets the place) |
 | `OB_ProvinceTerritory` | text | Province or territory, name or two-letter code | The address | yes (sets the place) |
-| `OB_Latitude`, `OB_Longitude` | number | Where the site is | The address (IFC also has its own site latitude and longitude) | no |
+| Site location (Revit built-in, Manage > Location) | latitude, longitude | Where the site is. Not an OpenBEP parameter: Revit and IFC (`IfcSite.RefLatitude`) already hold it | The address | no |
 | `OB_ApplicableCode` | text | The code in force, for example "NBC 2020 as adopted by New Brunswick" | The place, from this site's "what applies here" files | no |
 | `OB_CodePart` | text | "Part 9" (houses and small buildings) or "Part 3" | Occupancy, building area and storeys | no (worked out) |
 | `OB_MajorOccupancy` | text | Major occupancy group, for example "C" | Room names | yes |
@@ -127,15 +127,19 @@ Some facts belong to the whole project, not to one stair or door. Most models le
 | `OB_SecondarySuite` | yes/no | One of the homes is a secondary suite | No: the designer declares it | yes |
 | `OB_Sprinklered` | yes/no | Sprinklers throughout | Sprinkler heads in the model | yes |
 | `OB_CombustibleConstruction` | yes/no | The structure is wood or another combustible material | Wall and floor types | no |
-| `OB_OccupantLoad` | whole number | People the building is designed for | Two per bedroom in homes | no (worked out) |
+| `OB_OccupantLoad` | number | People the building is designed for | Two per bedroom in homes | no (worked out) |
 | `OB_SmokeAlarmsModelled` | yes/no | The model shows every smoke alarm, so "none found" means none | No: the designer declares it | yes |
 | `OB_ZoneCode` | text | Zoning zone of the lot | The address, from the city's zoning map | yes (shown) |
+| `OB_ZoneUses` | text | Uses the zone allows, as written, for example "H.2-4" in Montréal | The zone | yes (zoning rules) |
+| `OB_DwellingUnitsMin`, `OB_DwellingUnitsMax` | whole number | Fewest and most homes the zone allows | The zone (in Montréal, from `OB_ZoneUses`) | yes (zoning rules) |
 | `OB_ZoningBylaw` | text | Name and number of the zoning by-law | The address | no |
-| `OB_MaxBuildingHeight` | number | Height the zone allows | The zone | no |
-| `OB_MaxStoreys` | whole number | Storeys the zone allows | The zone | no (the address lookup checks it) |
-| `OB_FrontSetback`, `OB_SideSetback`, `OB_RearSetback` | number | Distance the zone keeps between the building and each lot line | The zone | no |
-| `OB_MaxLotCoverage` | number | Share of the lot the zone lets a building cover | The zone | no |
-| `OB_LotArea` | number | Area of the lot | The city's parcel map, or a survey | no |
+| `OB_HeightMax` | number | Height the zone allows | The zone | yes (zoning rules) |
+| `OB_BuildingHeight` | number | Height of the building as the by-law measures it | The model's roof level | yes (zoning rules) |
+| `OB_StoreysMin`, `OB_StoreysMax` | whole number | Fewest and most storeys the zone allows | The zone | yes (zoning rules) |
+| `OB_SetbackFront`, `OB_SetbackSide`, `OB_SetbackRear` | number | Distance the zone keeps between the building and each lot line | The zone | yes (zoning rules; the building's own distances are checked on the site plan) |
+| `OB_LotCoverageMin`, `OB_LotCoverageMax` | number | Share of the lot a building must and may cover | The zone | yes (zoning rules) |
+| `OB_SiteArea` (OpenBEP) | area | Area of the lot, for lot coverage | The city's parcel map, or a survey | yes (zoning rules) |
+| `OB_FireStationDriveTime` | number | Drive time from the nearest fire station, in minutes | The address | yes (fire spread) |
 | `OB_LimitingDistance` | number | Shortest distance from an outside wall to the lot line it faces. It sets how many windows that wall may have. | Lot lines drawn in the model | no |
 
 The zoning rows repeat what the [address lookup](ZONING.html) already returns, so a design program could fill them in from the address alone. The rows that only the designer can declare are few: the address, whether there is a secondary suite, and whether the smoke alarms are drawn.

@@ -277,6 +277,14 @@
 
   // ---------- 4. Read the model into design facts ----------
   // opts.overrides: { is_house, secondary_suite, sprinklered, building_area, storeys } set by the person; they win over the model.
+  // Zoning: OpenBEP project parameter -> fact the zoning rules read. Same list as assets/vim.js and data/code/zoning.json
+  // (tools/test_zoning.js checks that they match). kind: text, number, m (a length in metres), m2 (an area).
+  const ZONING_PARAMS = [['zone_code', 'OB_ZoneCode', 'text'], ['zone_uses', 'OB_ZoneUses', 'text'],
+    ['zone_dwellings_min', 'OB_DwellingUnitsMin', 'number'], ['zone_dwellings_max', 'OB_DwellingUnitsMax', 'number'],
+    ['zone_storeys_min', 'OB_StoreysMin', 'number'], ['zone_storeys_max', 'OB_StoreysMax', 'number'],
+    ['zone_height_max', 'OB_HeightMax', 'm'], ['zone_coverage_min', 'OB_LotCoverageMin', 'number'], ['zone_coverage_max', 'OB_LotCoverageMax', 'number'],
+    ['zone_setback_front_min', 'OB_SetbackFront', 'm'], ['zone_setback_side_min', 'OB_SetbackSide', 'm'], ['zone_setback_rear_min', 'OB_SetbackRear', 'm'],
+    ['building_height', 'OB_BuildingHeight', 'm'], ['lot_area', 'OB_SiteArea', 'm2']];
   function read(text, fileName, opts = {}) {
     const t0 = Date.now();
     const M = model(text);
@@ -445,7 +453,7 @@
     // Project parameters (OpenBEP names, OB_...): facts about the whole project that a model can carry on its
     // building, site or project, in any property set. See docs/COMPLIANCE-REPORT.md for the list.
     const projIds = [bid, ...M.all('IFCSITE').map(e => e.id), ...M.all('IFCPROJECT').map(e => e.id)].filter(x => x !== undefined && x !== null);
-    const pp1 = nm => { for (const id of projIds) { const P = props(id); for (const k in P) if (k.split('.').pop() === nm && P[k].v !== '' && P[k].v !== null && P[k].v !== undefined) return { v: P[k].v, key: k }; } };
+    const pp1 = nm => { for (const id of projIds) { const P = props(id); for (const k in P) if (k.split('.').pop() === nm && P[k].v !== '' && P[k].v !== null && P[k].v !== undefined) return { v: P[k].v, t: P[k].t, key: k }; } };
     const ALIAS = { OB_BuildingArea_m2: ['OB_BuildingArea', 'OB_BuildingArea_m2'], OB_SiteAddress: ['Project Address', 'OB_SiteAddress', 'OB_ProjectAddress'] }; // names in the OpenBEP register first, older proposals after
     const pp = nm => { for (const n of ALIAS[nm] || [nm]) { const r = pp1(n); if (r) return r; } };
     const yes = v => v === true || v === 1 || /^(true|yes|oui|1|\.t\.)$/i.test(String(v).trim());
@@ -659,6 +667,25 @@
         homeFacts.far_floor_escape = !!(balc || win); nh('far_floor_escape', 'derived', balc ? `${st.name} has a balcony` : win ? `${st.name} has an openable window ${Math.round(win.w)} × ${Math.round(win.h)} mm with its sill ${Math.round(win.z - st.elev)} mm above the floor` : `${st.name} has no balcony and no window that is large, low and openable enough`);
       }
     }
+    // zoning: the zone's limits, and the building's height and lot, from OpenBEP project parameters
+    for (const [fact, nm, kind] of ZONING_PARAMS) {
+      const r = pp(nm); if (!r) continue;
+      let v = r.v;
+      if (kind === 'text') v = String(v).trim();
+      else {
+        const x = typeof v === 'number' ? v : parseFloat(v);
+        if (!isFinite(x)) { warnings.push(`${r.key} = "${v}" is not a number, so it was left out.`); continue; }
+        // a length measure is in the file's length unit; a plain number (IfcReal, as Start a project writes) is in metres
+        v = kind === 'm' ? (/LENGTHMEASURE/i.test(r.t || '') ? mm(x) / 1000 : x) : x;
+        v = Math.round(v * 1000) / 1000;
+      }
+      homeFacts[fact] = v; nh(fact, 'obc', r.key + ' on the project');
+    }
+    if (homeFacts.building_height === undefined && firstStorey) {
+      const roofs = storeys.filter(s => /roof|toit/i.test(s.name));
+      if (roofs.length) { const top = roofs.reduce((a, b) => b.elev > a.elev ? b : a); homeFacts.building_height = Math.round(top.elev - firstStorey.elev) / 1000; nh('building_height', 'derived', `From the ${firstStorey.name} storey to the highest roof storey (${top.name}); the by-law may measure from the ground`); }
+    }
+    if (homeFacts.lot_area > 0 && base.building_area > 0) { homeFacts.lot_coverage = Math.round(base.building_area / homeFacts.lot_area * 1000) / 10; nh('lot_coverage', 'derived', `Building area ${base.building_area} m² on a lot of ${homeFacts.lot_area} m²`); }
     add('home', building, base.is_house ? 'The whole house' : 'The whole building', homeFacts);
 
     // ---------- storeys ----------
@@ -1028,5 +1055,5 @@
     };
   }
 
-  return { VERSION, read, index, parseArgs };
+  return { VERSION, read, index, parseArgs, ZONING_PARAMS };
 });
