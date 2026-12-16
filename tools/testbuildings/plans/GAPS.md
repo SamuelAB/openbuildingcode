@@ -28,6 +28,9 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
    *Fix:* publish the evaluator as a small library the dashboards call, so every tool scores the same way.
 12. **Categories map to more than one element type.** water_heater claims both Mechanical and Plumbing Equipment; `unresolvedSplits` admits that Mechanical Equipment can't be split. slab and paving_parking both claim Floors.
 
+13. **"TBD" counts as a real value in the requirement file.** placeholders.always matches tbc and tba but not tbd, so "TBD" passes 21 requirements, for example every type_name and material, whose own placeholders have no TBD either. Found by the ComplianceDashboards thread.
+   *Fix:* add tbd to placeholders.always.
+
 ## Open Building Code
 
 1. **The project page and the OpenBEP register use different names.** `assets/project.js` writes OB_MaxBuildingHeight, OB_MaxStoreys, OB_SideSetback, OB_RearSetback and OB_MaxLotCoverage, plus OB_Latitude and OB_Longitude. The register (`data/openbep/reference.json`) uses OB_HeightMax, OB_StoreysMax, OB_SetbackSide, OB_SetbackRear and OB_LotCoverageMax, and has no latitude or longitude parameters. As a result, a model filled from project.html fails the OpenBEP check, and the zoning checks can't find their facts.
@@ -58,3 +61,29 @@ Found on 2026-12-15 while writing the plans in this folder. Each gap says what i
 8. **Every Text and Integer parameter is flagged "wrong data type" in a Revit export (dashboards thread, `paramquality.js`).** Revit 2027's VIM stores data types as Forge spec ids: `autodesk.spec:spec.string-2.0.0` for text, `autodesk.spec:spec.int64-2.0.0` for integers, `autodesk.spec:spec.bool-1.0.0`, `autodesk.spec.aec:length-2.0.1`, `autodesk.spec.aec:number-2.0.0`. The TEXT pattern `^(text|string|multilinetext|url)$` is anchored, and INTEGER looks for "integer", so both miss: OB_MajorOccupancy, OB_RoomUse, OB_StoreysMax and the new OB_DetectorType, OB_InfillType, OB_ListingCertification and OB_PowerSource are all reported wrong-type although they are bound as Text and Integer. Yes/No, Length, Area and Number are matched correctly. The header comment already says the mapping wasn't checked against a Revit export; this is that check.
    *Fix:* drop the anchors for TEXT (match `string|text|url`) and let INTEGER match `int`. I haven't changed paramquality.js, because it's shared.
 9. **Other dashboard counting notes.** `presence.js` counts one extra empty element in each group (21/22 doors, 12/13 windows, 11/12 alarms in a building that has 21, 12 and 11), which costs about a point of fill. The register's OB_PowerSource categories don't include Fire Alarm Devices, although smoke alarms are what it describes. On the walk-up, OB_SelfClosing and OB_FireExit are bound to door instances while the register binds them to types (left as it was).
+
+## Dated versions V1–V5 (found 2026-12-16)
+
+`python versions.py all` rebuilds both buildings' V1–V5 in Revit 2027, each version opened from the one before, so element ids carry over. No id changed between versions in either building. For each version it exports the VIM, runs `check_vim.js --all` and `fill_vim.js`, and merges the results into `testbuildings/2027/versions-summary.json`. Every version of both buildings finds everything its answer key expects.
+
+| | V1 | V2 | V3 | V4 | V5 |
+|---|---|---|---|---|---|
+| triplex fill | 56.0 % | 71.3 % | 83.6 % | 89.7 % | 89.5 % |
+| walk-up fill | 58.2 % | 77.8 % | 86.5 % | 91.7 % | 91.7 % |
+
+1. **Fill stops at about 90 % (triplex) and 92 % (walk-up), short of the 93–95 % targets for V4–V5.** What is left is empty on purpose or can't be filled:
+   - Wall Fire Rating is left empty. A value would decide the walk-up's seeded separation failure (Revit 2027 section, item 4), and no rating is known for these walls, so none is made up. On the triplex this is 0/48 slots. The triplex's V5 light-well walls add 6 more empty slots, which is why V5 is a little below V4.
+   - The smoke-alarm IFC slot never matches (0/13).
+   - The stair's Actual Run Width can't be set.
+   - OB_DwellingUnits is left empty on purpose: it is the triplex's seeded near-miss.
+   - `presence.js` counts each family type as an element (item 9).
+2. **`fill_vim.js` counts unset numbers and Yes/No values ("0|") as filled,** as the dashboard does. So deferring a parameter means unbinding it, not leaving it blank.
+3. **With no smoke alarms modelled (V1), the smoke-alarm rules return fail or not-applicable, not missing-info:** smoke-alarms-bedrooms fails and smoke-alarms-linked is not-applicable. If "no alarms in the model" should mean "missing information", the checker would have to treat it so.
+4. **With no wall flagged OB_FireCompartmentBoundary (walk-up V1), separate-residential-suites gives no result at all,** only a reader warning. A dashboard comparing versions sees the rule appear from nowhere in V2 instead of moving from missing-info to a result.
+5. **The VIM Flex workflows were not run per version.** The vim-flex MCP server timed out on every connect (CONNECT_TIMEOUT) in this session. The per-version results come from `check_vim.js` and `fill_vim.js` only.
+6. **Uploading to the VIM server:** done 2026-12-16 with a personal access token through `vim_server_upload.py` (see VIM_SERVER.md). The walk-up pilot has v1–v5, plus a duplicate v6. The Revit exporter route would still need a sign-in. Post-rename uploads wait for the OpenBEP v0.85 RENAME table.
+
+## VIM Flex workflows (found 2026-12-16, walk-up V5 loaded locally in Flex 1.5.9.6)
+- BuildingCodeCheck and ComplianceDashboards both stop with "The check could not run: Cannot read properties of undefined (reading 'digest')" and the header shows "no model". The cause is in engine.js `sha256()`: it falls through to `crypto.subtle.digest`, but `crypto.subtle` is undefined in Flex's workflow webview (not a secure context). It needs a pure-JS SHA-256 fallback. These dashboards belong to the dashboard thread; I didn't change them.
+- Flex "Import…" rejects a raw `.vxwf` ("file is not a readable workflow package"). Copying the workflow folder into the user Workflows folder and pressing Refresh works.
+- I found no visible way to open a VIM from the VIM server inside Flex; I used the local file.

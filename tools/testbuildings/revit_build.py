@@ -25,6 +25,13 @@
 #   roofs:    [{name, level, outline, type, offset_mm, values}]   a flat footprint roof, offset_mm above the level
 #   wall_colour: [r, g, b]   a light material put on every layer of the wall types the walls use
 #   furniture base_mm: the piece's underside this far above its level (a TV on a stand); default 0
+#   shafts:   [{name, base_level, top_level, outline, base_offset_mm, top_offset_mm}]   a shaft opening through floors and roofs
+#
+# Change mode (the dated versions, versions.py): with open (a .rvt saved by an earlier run) the script opens that
+# file instead of a new project and changes it, so every element keeps its id. Elements are found by their Mark (walls
+# by id, everything else by name; rooms by level and name) and only made when missing; a found one gets its type and
+# values set again. move_mm: [dx, dy] moves the whole building (not the lot line) first. Nothing is ever deleted.
+# Both paths must be mtl_* files under testbuildings/2027, and neither may be open in Revit.
 import os, sys, uuid, tempfile, json, clr
 from Autodesk.Revit.DB import *
 from Autodesk.Revit.DB.Architecture import *
@@ -39,6 +46,9 @@ def nm(e): return Element.Name.GetValue(e) if IRON else e.Name
 def eid(i): return i.IntegerValue if IRON or not hasattr(i, 'Value') else i.Value
 FAM_UP = 'C:/Users/Sam-Beast/Architecture/testbuildings/families%s' % app.VersionNumber
 def load_family(path):
+    # a family already in the project is used as it is: loading it again re-upgrades it (a progress window each time)
+    have = [x for x in FilteredElementCollector(d).OfClass(Family).ToElements() if nm(x) == os.path.splitext(os.path.basename(path))[0]]
+    if have: return have[0]
     # a family saved in an older Revit is upgraded on every load (a progress window each time): load the copy already
     # upgraded once into testbuildings/families<version>/ when there is one; the originals stay as they are
     up = os.path.join(FAM_UP, os.path.basename(path))
@@ -75,16 +85,49 @@ def tx(d, name):
     t = Transaction(d, name); o = t.GetFailureHandlingOptions(); o.SetFailuresPreprocessor(Quiet()); t.SetFailureHandlingOptions(o); t.Start(); OPEN.append(t); return t
 
 report = {'notes': []}
-d = app.NewProjectDocument(SPEC['template'])
+OPENED = bool(SPEC.get('open'))
+if OPENED:
+    def safe(pth):
+        q = os.path.normpath(pth).replace('\\', '/').lower()
+        if '/testbuildings/2027/' not in q or not os.path.basename(q).startswith('mtl_') or not q.endswith('.rvt'):
+            raise Exception('refusing to open or save %s: only mtl_*.rvt under testbuildings/2027' % pth)
+        for od in app.Documents:
+            if od.PathName and os.path.normpath(od.PathName).lower() == os.path.normpath(pth).lower():
+                raise Exception('%s is open in Revit; close it first' % pth)
+        return q
+    if safe(SPEC['open']) == safe(SPEC['save_as']): raise Exception('open and save_as are the same file')
+    d = app.OpenDocumentFile(SPEC['open'])
+else:
+    d = app.NewProjectDocument(SPEC['template'])
+CATS = {}
+def cid(bic):
+    if bic not in CATS: CATS[bic] = eid(Category.GetCategory(d, bic).Id)
+    return CATS[bic]
+MARKS, ROOMS = {}, {}
+if OPENED:
+    for e in FilteredElementCollector(d).WhereElementIsNotElementType().ToElements():
+        if e.Category is None: continue
+        mp = e.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+        mv = mp.AsString() if mp else None
+        if mv: MARKS[(eid(e.Category.Id), mv)] = e
+    for e in FilteredElementCollector(d).OfCategory(BuiltInCategory.OST_Rooms).ToElements():
+        ROOMS[(eid(e.LevelId), e.get_Parameter(BuiltInParameter.ROOM_NAME).AsString())] = e
+def found(bic, mark):
+    # change mode: the element already in the opened model with this Mark, else None (always None for a new model)
+    return MARKS.get((cid(bic), mark)) if OPENED and mark else None
+def set_mark(e, v):
+    mk = e.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+    if mk and v and mk.AsString() != v: mk.Set(v)
 try:
     # ---------- levels ----------
     t = tx(d, 'Levels')
     have = sorted(FilteredElementCollector(d).OfClass(Level).ToElements(), key=lambda l: l.Elevation)
     levels = {}
     specl = SPEC.get('levels') or [{'name': have[0].Name, 'elev_mm': have[0].Elevation / MM}]
+    byname = dict((l.Name, l) for l in have) if OPENED else {}
     # set elevations top-down when lowering would collide, bottom-up otherwise: simplest is set all to temp first
     for i, L in enumerate(specl):
-        lv = have[i] if i < len(have) else Level.Create(d, L['elev_mm'] * MM)
+        lv = byname.get(L['name']) or (have[i] if i < len(have) and not OPENED else Level.Create(d, L['elev_mm'] * MM))
         lv.Elevation = L['elev_mm'] * MM
         if lv.Name != L['name']: lv.Name = L['name']
         levels[L['name']] = lv
@@ -93,6 +136,46 @@ try:
     lvl0 = levels[specl[0]['name']]
     def LV(name): return levels[name] if name else lvl0
     t.Commit()
+
+    # ---------- change mode: move the whole building (walls, slabs, roofs, rooms, stairs, free-standing pieces; whatever
+    # is hosted on them follows its host). The lot line, levels and views stay. ----------
+    if OPENED and SPEC.get('move_mm'):
+        t = tx(d, 'Move building')
+        ids = []
+        for cls in (Wall, Floor, FootPrintRoof, Stairs):
+            ids += [e.Id for e in FilteredElementCollector(d).OfClass(cls).WhereElementIsNotElementType().ToElements()]
+        ids += [e.Id for e in FilteredElementCollector(d).OfCategory(BuiltInCategory.OST_Rooms).ToElements()]
+        # level-based furniture reports its Level as Host, so 'unhosted' means no host or a Level host
+        ids += [e.Id for e in FilteredElementCollector(d).OfClass(FamilyInstance).ToElements() if e.Host is None or isinstance(e.Host, Level)]
+        ids += [e.Id for e in FilteredElementCollector(d).OfClass(Railing).ToElements() if e.HostId == ElementId.InvalidElementId]
+        ids += [e.Id for e in FilteredElementCollector(d).OfClass(Opening).ToElements() if e.Host is None]
+        def where(e):
+            if isinstance(e, SpatialElement):   # a room's box follows its boundary late; its point is what moves
+                lc = e.Location
+                return lc.Point if lc is not None else None
+            bb = e.get_BoundingBox(None)
+            if bb is not None: return (bb.Min + bb.Max) / 2
+            lc = e.Location
+            return lc.Point if hasattr(lc, 'Point') else None
+        watch = [e for e in FilteredElementCollector(d).WhereElementIsNotElementType().ToElements()
+                 if e.Category is not None and e.get_Parameter(BuiltInParameter.ALL_MODEL_MARK) is not None
+                 and e.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).AsString()]
+        watch += list(FilteredElementCollector(d).OfCategory(BuiltInCategory.OST_Rooms).ToElements())
+        before = dict((eid(e.Id), where(e)) for e in watch)
+        dx, dy = SPEC['move_mm']
+        lid = List[ElementId]()
+        for i in ids: lid.Add(i)
+        ElementTransformUtils.MoveElements(d, lid, XYZ(dx * MM, dy * MM, 0))
+        d.Regenerate()
+        want = XYZ(dx * MM, dy * MM, 0); off = []
+        for e in watch:
+            a, b2 = before.get(eid(e.Id)), where(e)
+            if a is None or b2 is None: continue
+            if (b2 - a - want).GetLength() > 5 * MM:
+                mk = e.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
+                off.append('%s %s moved %s' % (e.Category.Name, (mk.AsString() if mk else None) or nm(e), [round(v / MM) for v in (b2.X - a.X, b2.Y - a.Y, b2.Z - a.Z)]))
+        report['moved'] = {'elements': len(ids), 'checked': len(watch), 'not_moved_as_asked': off}
+        t.Commit()
 
     # ---------- shared parameters ----------
     t = tx(d, 'Parameters')
@@ -105,8 +188,12 @@ try:
            'Railings': BuiltInCategory.OST_StairsRailing, 'Walls': BuiltInCategory.OST_Walls, 'Levels': BuiltInCategory.OST_Levels,
            'Floors': BuiltInCategory.OST_Floors, 'Roofs': BuiltInCategory.OST_Roofs}
     made = []
+    bound = set()
+    it = d.ParameterBindings.ForwardIterator()
+    while it.MoveNext(): bound.add(it.Key.Name)
     for p in SPEC['parameters']:
         if p.get('defect') == 'not-shared': continue   # made in the family, not here
+        if p['name'] in bound: continue                # change mode: bound in an earlier version, left as it is
         o = ExternalDefinitionCreationOptions(p['name'], PT[p['type']])
         g = GUIDS.get(p['name']) if p['guid'] == 'openbep' else (p['guid'] if len(p['guid']) == 36 else str(uuid.uuid4()))
         o.GUID = Guid(g)
@@ -121,6 +208,7 @@ try:
 
     def fill(el, values, where):
         for k, v in values.items():
+            if v is None: continue
             prm = el.LookupParameter(k)
             if prm is None:
                 et = d.GetElement(el.GetTypeId()) if el.GetTypeId() != ElementId.InvalidElementId else None
@@ -154,12 +242,12 @@ try:
     else: segs = W
     for s in segs:
         lv = LV(s.get('level'))
-        wa = Wall.Create(d, Line.CreateBound(P(*s['from']), P(*s['to'])), lv.Id, False)
+        wa = found(BuiltInCategory.OST_Walls, s['id']) or Wall.Create(d, Line.CreateBound(P(*s['from']), P(*s['to'])), lv.Id, False)
         wa.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM).Set(s['height_mm'] * MM)
         if s.get('type'):
-            wt, _ = pick(BuiltInCategory.OST_Walls, s['type'], WallType); wa.ChangeTypeId(wt.Id)
-        mk = wa.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
-        if mk: mk.Set(s['id'])
+            wt, _ = pick(BuiltInCategory.OST_Walls, s['type'], WallType)
+            if wa.GetTypeId() != wt.Id: wa.ChangeTypeId(wt.Id)
+        set_mark(wa, s['id'])
         fill(wa, s.get('values', {}), 'wall ' + s['id'])
         walls[s['id']] = (wa, s)
     d.Regenerate()
@@ -177,7 +265,9 @@ try:
     for fl in SPEC.get('floors', []):
         lv = LV(fl.get('level'))
         ft, flab = pick_soft(BuiltInCategory.OST_Floors, fl.get('type', ''), FloorType)
-        if hasattr(Floor, 'Create'):
+        fe = found(BuiltInCategory.OST_Floors, fl.get('name'))
+        if fe is not None: pass
+        elif hasattr(Floor, 'Create'):
             cl = CurveLoop()
             for c in curves(fl['outline']): cl.Append(c)
             loops = List[CurveLoop](); loops.Add(cl)
@@ -197,6 +287,9 @@ try:
     for rf in SPEC.get('roofs', []):
         lv = LV(rf.get('level'))
         rt, rlab = pick_soft(BuiltInCategory.OST_Roofs, rf.get('type', ''), RoofType)
+        roof = found(BuiltInCategory.OST_Roofs, rf.get('name'))
+        if roof is not None:
+            fill(roof, rf.get('values', {}), 'roof ' + rf.get('name', '')); report['roofs'].append('%s | %s | kept' % (rf.get('name'), rf.get('level'))); continue
         ca = CurveArray()
         for c in curves(rf['outline'], lv.Elevation): ca.Append(c)
         if IRON:
@@ -215,8 +308,24 @@ try:
         fill(roof, rf.get('values', {}), 'roof ' + rf.get('name', ''))
         report['roofs'].append('%s | %s | %s' % (rf.get('name'), rf.get('level'), rlab))
 
+    # ---------- shaft openings: a hole through every floor and roof between two levels (a light well) ----------
+    report['shafts'] = []
+    for sh in SPEC.get('shafts', []):
+        op = found(BuiltInCategory.OST_ShaftOpening, sh.get('name'))
+        if op is None:
+            ca = CurveArray()
+            for c in curves(sh['outline'], LV(sh['base_level']).Elevation): ca.Append(c)
+            op = d.Create.NewOpening(LV(sh['base_level']), LV(sh['top_level']), ca)
+            for k, pn in (('base_offset_mm', 'Base Offset'), ('top_offset_mm', 'Top Offset')):
+                if sh.get(k) is not None:
+                    pr = op.LookupParameter(pn)
+                    if pr and not pr.IsReadOnly: pr.Set(sh[k] * MM)
+                    else: report['notes'].append('shaft %s: no %s' % (sh.get('name'), pn))
+            set_mark(op, sh.get('name'))
+        report['shafts'].append(sh.get('name'))
+
     # ---------- a light wall material (the template's walls render near black in a shaded 3D view) ----------
-    if SPEC.get('wall_colour'):
+    if SPEC.get('wall_colour') and not OPENED:   # change mode: the walls already have it
         r_, g_, b_ = SPEC['wall_colour']
         mid = Material.Create(d, 'OBC light wall finish'); mat = d.GetElement(mid)
         mat.Color = Color(r_, g_, b_)
@@ -236,8 +345,9 @@ try:
 
     rooms = {}
     for r in SPEC['rooms']:
-        rm = d.Create.NewRoom(LV(r.get('level')), UV(r['x_mm'] * MM, r['y_mm'] * MM))
-        rm.Name = r['name']; fill(rm, r.get('values', {}), r['name']); rooms[r['name']] = rm
+        rm = ROOMS.get((eid(LV(r.get('level')).Id), r['name'])) or d.Create.NewRoom(LV(r.get('level')), UV(r['x_mm'] * MM, r['y_mm'] * MM))
+        if rm.get_Parameter(BuiltInParameter.ROOM_NAME).AsString() != r['name']: rm.Name = r['name']
+        fill(rm, r.get('values', {}), r['name']); rooms[r['name']] = rm
         # Revit's default room top is 8 ft above the level, below a ceiling-mounted alarm; take the room up to the
         # tallest wall on its level (or height_mm) so devices on the ceiling are inside the room
         hs = [s['height_mm'] for s in segs if LV(s.get('level')).Id == LV(r.get('level')).Id]
@@ -245,11 +355,7 @@ try:
 
     def place_opening(op, cat, what):
         wa, s = walls[op['wall']]
-        a, b = P(*s['from']), P(*s['to']); dirv = (b - a).Normalize()
-        if 'at_mm' in op: loc = a + dirv * (op['at_mm'] * MM)
-        elif 'x_mm' in op or 'y_mm' in op:
-            loc = wa.Location.Curve.Project(P(op.get('x_mm', s['from'][0]), op.get('y_mm', s['from'][1]))).XYZPoint
-        else: loc = wa.Location.Curve.Evaluate(0.5, True)
+        if OPENED and not op.get('name'): raise Exception('change mode needs a name on every window and door (%s)' % what)
         sym, lab = pick(cat, op.get('type'))
         if op.get('width_mm'):
             # a leaf width the template has no type for (a 711 mm bathroom door): a copy of the picked type, Width changed
@@ -260,11 +366,18 @@ try:
                 sym = sym.Duplicate(tn); sym.LookupParameter('Width').Set(op['width_mm'] * MM)
             if not sym.IsActive: sym.Activate(); d.Regenerate()
             lab = sym.FamilyName + ' : ' + tn
-        fi = d.Create.NewFamilyInstance(loc, sym, wa, LV(s.get('level')), Structure.StructuralType.NonStructural)
+        fi = found(cat, op.get('name'))
+        if fi is not None:
+            if fi.GetTypeId() != sym.Id: fi.ChangeTypeId(sym.Id)
+        else:
+            a, b = P(*s['from']), P(*s['to']); dirv = (b - a).Normalize()
+            if 'at_mm' in op: loc = a + dirv * (op['at_mm'] * MM)
+            elif 'x_mm' in op or 'y_mm' in op:
+                loc = wa.Location.Curve.Project(P(op.get('x_mm', s['from'][0]), op.get('y_mm', s['from'][1]))).XYZPoint
+            else: loc = wa.Location.Curve.Evaluate(0.5, True)
+            fi = d.Create.NewFamilyInstance(loc, sym, wa, LV(s.get('level')), Structure.StructuralType.NonStructural)
         if 'sill_mm' in op: fi.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM).Set(op['sill_mm'] * MM)
-        if op.get('name'):
-            mk = fi.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)
-            if mk: mk.Set(op['name'])
+        set_mark(fi, op.get('name'))
         fill(fi, op.get('values', {}), what)
         return lab
     report['windows'] = [place_opening(o, BuiltInCategory.OST_Windows, 'window in ' + o.get('in_room', '?')) for o in SPEC.get('windows', [])]
@@ -278,6 +391,9 @@ try:
         sym = d.GetElement(list(fam.GetFamilySymbolIds())[0])
         if not sym.IsActive: sym.Activate(); d.Regenerate()
         for al in SPEC['alarms']:
+            ex = found(BuiltInCategory.OST_FireAlarmDevices, al.get('name'))
+            if ex is not None:
+                fill(ex, al.get('values', {}), 'alarm ' + al.get('name', '')); report['alarms'].append(al.get('name')); continue
             lv = LV(al.get('level'))
             if 'room' in al:
                 rr = [r for r in SPEC['rooms'] if r['name'] == al['room']][0]; x, y = rr['x_mm'], rr['y_mm']
@@ -302,6 +418,8 @@ try:
     report['openings'] = []
     for op in SPEC.get('openings', []):
         wa, s = walls[op['wall']]; lv = LV(s.get('level'))
+        if OPENED and [o for o in FilteredElementCollector(d).OfClass(Opening).ToElements() if o.Host is not None and o.Host.Id == wa.Id]:
+            report['openings'].append((op.get('name') or op['wall']) + ' (kept)'); continue
         a, b = P(*s['from']), P(*s['to']); dirv = (b - a).Normalize()
         c = wa.Location.Curve.Project(P(op.get('x_mm', s['from'][0]), op.get('y_mm', s['from'][1]))).XYZPoint
         z0 = lv.Elevation + op.get('sill_mm', 0) * MM
@@ -331,6 +449,9 @@ try:
             return [d.GetElement(i) for i in fams[path].GetFamilySymbolIds()]
         return [x for x in FilteredElementCollector(d).OfClass(FamilySymbol).ToElements() if x.FamilyName == f['family']]
     for f in SPEC.get('furniture', []):
+        ex = [e for (c_, m_), e in MARKS.items() if m_ == f.get('name') and isinstance(e, FamilyInstance)] if OPENED and f.get('name') else []
+        if ex:
+            fill(ex[0], f.get('values', {}), 'furniture ' + f.get('name', '')); report['furniture'].append(f.get('name') + ' | kept'); continue
         syms = fam_symbols(f)
         if f.get('type_name'):
             same = [x for x in syms if nm(x) == f['type_name']]
@@ -415,6 +536,9 @@ try:
     report['railings'] = []
     for rl in SPEC.get('railings', []):
         lv = LV(rl.get('level'))
+        ex = found(BuiltInCategory.OST_StairsRailing, rl.get('name'))
+        if ex is not None:
+            fill(ex, rl.get('values', {}), 'railing ' + rl.get('name', '')); report['railings'].append(rl.get('name') + ' (kept)'); continue
         cl = CurveLoop()
         pts = rl['path']
         for i in range(len(pts) - 1): cl.Append(Line.CreateBound(P(pts[i][0], pts[i][1], 0) + XYZ(0, 0, lv.Elevation), P(pts[i + 1][0], pts[i + 1][1], 0) + XYZ(0, 0, lv.Elevation)))
@@ -438,6 +562,22 @@ try:
     report['stairs'] = []
     for st in SPEC.get('stairs', []):
         b, tp = LV(st['base_level']), LV(st['top_level'])
+        ex = found(BuiltInCategory.OST_Stairs, st.get('name'))
+        if ex is not None:
+            # change mode: the stair stays; its values, and its railings' types and values, are set again
+            t = tx(d, 'Stair values'); stairs = ex
+            fill(stairs, st.get('values', {}), 'stair ' + st.get('name', ''))
+            have_r = sorted([d.GetElement(ri) for ri in stairs.GetAssociatedRailings()], key=lambda r: eid(r.Id))
+            RL = st.get('railings', []); rails = []
+            for i, ra in enumerate(have_r):
+                if RL:
+                    k = min(i, len(RL) - 1); rt_ = rail_type(RL[k].get('type'), RL[k].get('height_mm'), RL[k].get('kind', 'Handrail'))
+                    if ra.GetTypeId() != rt_.Id: ra.ChangeTypeId(rt_.Id)
+                    fill(ra, RL[k].get('values', {}), 'stair railing')
+                elif st.get('rail_values'): fill(ra, st['rail_values'], 'stair railing')
+                rails.append(nm(d.GetElement(ra.GetTypeId())))
+            t.Commit()
+            report['stairs'].append({'name': st.get('name'), 'kept': True, 'risers': stairs.ActualRisersNumber, 'railings': rails}); continue
         sc = StairsEditScope(d, 'Stair ' + st.get('name', '')); OPEN.append(sc)
         sid = sc.Start(b.Id, tp.Id)
         t = tx(d, 'Stair run')
@@ -515,7 +655,7 @@ except Exception as e:
 
 # ---------- site: the lot line (assumed lot), as a property line, else as model lines on the level nearest grade ----------
 site = SPEC.get('site')
-if site and site.get('lot_mm'):
+if site and site.get('lot_mm') and not OPENED:   # change mode: drawn in the first version, never moved
     t = Transaction(d, 'Lot line'); t.Start()
     try:
         pts = site['lot_mm']
@@ -523,7 +663,8 @@ if site and site.get('lot_mm'):
         try:
             loop = CurveLoop()
             for c in segs: loop.Append(c)
-            PropertyLine.Create(d, List[CurveLoop]([loop]))   # not in every Revit API version; fall back below
+            ll = List[CurveLoop](); ll.Add(loop)
+            PropertyLine.Create(d, ll)   # not in every Revit API version; fall back below
             report['lot_line'] = 'property line'
         except Exception as e:
             report['notes'].append('property line: %s; drew model lines instead' % e)
@@ -540,6 +681,14 @@ if site and site.get('lot_mm'):
 out = SPEC['save_as']
 if not os.path.isdir(os.path.dirname(out)): os.makedirs(os.path.dirname(out))
 so = SaveAsOptions(); so.OverwriteExistingFile = True
+ids = {}
+for e in FilteredElementCollector(d).WhereElementIsNotElementType().ToElements():
+    if e.Category is None: continue
+    mp = e.get_Parameter(BuiltInParameter.ALL_MODEL_MARK); mv = mp.AsString() if mp else None
+    if mv: ids['%s|%s' % (e.Category.Name, mv)] = eid(e.Id)
+for e in FilteredElementCollector(d).OfCategory(BuiltInCategory.OST_Rooms).ToElements():
+    ids['Rooms|%s|%s' % (d.GetElement(e.LevelId).Name, e.get_Parameter(BuiltInParameter.ROOM_NAME).AsString())] = eid(e.Id)
+report['ids'] = ids
 report.update({'saved': out, 'parameters': made, 'rooms': list(rooms.keys()), 'levels': dict((k, round(v.Elevation / MM)) for k, v in levels.items())})
 d.SaveAs(out, so)
 try: d.Close(False)
