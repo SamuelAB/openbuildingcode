@@ -17,7 +17,8 @@
 #   furniture: [{name, family_path | family, type, type_name, type_values, room | x_mm/y_mm, level, rotation_deg, face_of}]
 #             see the furniture block below
 #   stairs:   [{name, base_level, top_level, start, direction 'x'|'-x'|'y'|'-y', width_mm, risers, tread_mm,
-#               type, values, railings: [{type, height_mm, kind}]}]   one railing entry: both sides; two: one per side
+#               type, values, railings: [{type, height_mm, kind, values}], rail_values}]   one railing entry: both sides; two: one
+#               per side; with no railings, Revit's default railings stay and get rail_values
 #   railings: [{name, level, path: [[x, y], ...], type, height_mm, kind}]   loose guards
 #   project:  {values}                                  on Project Information
 #   floors:   [{name, level, outline: [[x, y], ...], type, offset_mm, values}]   a slab whose top is at the level (+offset)
@@ -469,6 +470,11 @@ try:
                 k = min(i, len(RL) - 1)
                 if types[k].Id != ra.GetTypeId(): ra.ChangeTypeId(types[k].Id)
                 fill(ra, RL[k].get('values', {}), 'stair railing'); rails.append(nm(types[k]))
+        elif st.get('rail_values'):
+            # keep Revit's default railings, but fill them
+            for ri in stairs.GetAssociatedRailings():
+                ra = d.GetElement(ri)
+                fill(ra, st['rail_values'], 'stair railing'); rails.append(nm(d.GetElement(ra.GetTypeId())))
         t.Commit()
         report['stairs'].append({'name': st.get('name'), 'risers': stairs.ActualRisersNumber, 'rise_mm': round(stairs.ActualRiserHeight / MM, 1),
                                  'tread_mm': round(stairs.ActualTreadDepth / MM, 1), 'railings': rails})

@@ -405,7 +405,53 @@ def walkup():
     return spec
 
 
+def more_values(s, triplex):
+    """The rest of the OpenBEP slots the dashboards count, with values true to these buildings.
+    Both are wood-frame (brick veneer) Part 9 houses, so walls are combustible construction. Seeded defects stay."""
+    have = {p['name'] for p in s['parameters']}
+    def bind(*ps): s['parameters'].extend(p for p in ps if p['name'] not in have)
+    bind(P('OB_CombustibleConstruction', 'Walls', 'YesNo', b='type'),
+         P('OB_EgressWindow', 'Windows', 'YesNo'),
+         P('OB_ClearOpeningWidth', 'Doors', 'Length', b='type'),
+         P('OB_ListingCertification', 'FireAlarmDevices', 'Text', b='type'),
+         P('OB_DetectorType', 'FireAlarmDevices', 'Text', b='type'),
+         P('OB_PowerSource', 'FireAlarmDevices', 'Text', b='type'),
+         P('OB_PartOfAnExit', 'Stairs', 'YesNo'),
+         P('OB_InfillType', 'Railings', 'Text', b='type'), P('OB_Climbable', 'Railings', 'YesNo', b='type'),
+         P('OB_SmokeAlarmsModelled', 'ProjectInformation', 'YesNo'), P('OB_GradeElevation', 'ProjectInformation', 'Length'),
+         P('OB_SecondarySuite', 'ProjectInformation', 'YesNo'))
+    if triplex:
+        bind(P('OB_OccupantLoad', 'Rooms', 'Number'), P('OB_FireExit', 'Doors', 'YesNo'), P('OB_SelfClosing', 'Doors', 'YesNo', b='type'))
+    for w in s['walls']:
+        w['values'] = dict(w['values'], OB_CombustibleConstruction=1)
+    for r in s['rooms']:
+        if r['values'].get('OB_SleepingRoom') == 1:   # two people per bedroom (NBC 3.1.17.1); the walk-up's Text binding stays the seeded wrong type
+            r['values']['OB_OccupantLoad'] = 2 if triplex else '2'
+    for w in s['windows']:   # bedroom windows are the designated escape windows (the seeded small ones too)
+        w['values'] = dict(w['values'], OB_EgressWindow=1 if 'Bedroom' in w['in_room'] else 0)
+    widths = {}
+    for dr in s['doors']:   # a type value: the clear width of the door type, the same for every door of that type
+        cw = dr['values'].get('OB_ClearWidth')
+        key = (dr['type'], dr.get('width_mm'))
+        assert widths.setdefault(key, cw) == cw, ('one door type, two clear widths', key)
+        v = dict(dr['values'], OB_ClearOpeningWidth=cw)
+        if triplex: v.update(OB_FireExit=1 if dr['name'].endswith(' entry') else 0, OB_SelfClosing=0)
+        dr['values'] = v
+    for a in s['alarms']:
+        a['values'] = dict(a['values'], OB_ListingCertification='CAN/ULC-S531', OB_DetectorType='Smoke-Photoelectric', OB_PowerSource='120 V')
+    # Railings are Revit's 900mm Pipe: horizontal pipe rails, a 25 mm baluster every 1000 mm, so climbable
+    rail = {'OB_InfillType': 'Horizontal rails', 'OB_Climbable': 1}
+    for st in s['stairs']:
+        st['values'] = dict(st['values'], OB_PartOfAnExit=1)
+        if st.get('railings'):
+            for rl in st['railings']: rl['values'] = dict(rl['values'], **rail)
+        else: st['rail_values'] = rail
+    s['project']['values'].update(OB_SmokeAlarmsModelled=1, OB_SecondarySuite=0,
+                                  OB_GradeElevation=-150)   # finished grade 150 mm below level 1
+    return s
+
+
 if __name__ == '__main__':
-    for s in (triplex(), walkup()):
+    for s in (more_values(triplex(), True), more_values(walkup(), False)):
         json.dump(s, open(s['name'] + '.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
         print(s['name'], len(s['walls']), 'walls', len(s['rooms']), 'rooms', len(s['windows']), 'windows', len(s['doors']), 'doors', len(s['alarms']), 'alarms')
