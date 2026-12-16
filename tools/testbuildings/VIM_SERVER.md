@@ -14,12 +14,15 @@ Server: https://server-dev.vimaec.com, organisation "VIM Server Org".
 ```
 python tools/testbuildings/versions.py walkup                      # rebuild V1..V5 and export each to .vim
 python tools/testbuildings/vim_server_upload.py walkup --dry-run   # show what would go up
-python tools/testbuildings/vim_server_upload.py walkup             # upload V1..V5 oldest first, then merge
-python tools/testbuildings/vim_server_upload.py list "Montreal Walk-up (test)"
-python tools/testbuildings/vim_server_upload.py get  "Montreal Walk-up (test)" 3 walkup_v3.vim
+python tools/testbuildings/vim_server_upload.py walkup             # upload V1..V5 oldest first (skipping any already there), then merge
+python tools/testbuildings/vim_server_upload.py list "OpenBEP Montreal Walk-up (test)"
+python tools/testbuildings/vim_server_upload.py get  "OpenBEP Montreal Walk-up (test)" 3 walkup_v3.vim
+python tools/testbuildings/vim_server_upload.py set-token          # enter the token at a hidden prompt
 ```
 
-The upload reuses an existing project with the same name, so new versions extend its history. `list` and `get` also accept a project id.
+The upload reuses a project with exactly the same name, so new versions extend its history. Before uploading, it hashes each local file (sha256) and skips any whose exact bytes are already a version of the project. A re-run therefore adds nothing twice. `list` and `get` also accept a project id.
+
+Projects: "OpenBEP Montreal Walk-up (test)" is 8baa1d9a-18b6-4192-8c87-56a0914c029a (v1..v5 = V1..V5, uploaded 2026-12-16). The pilot "Montreal Walk-up (test)" (aa709176-...) is retired. The API has no delete call (DELETE answers 404), so it has to be removed on the website.
 
 ## Project names
 
@@ -32,7 +35,7 @@ Every new project name starts with `OpenBEP `, for example "OpenBEP Montreal Wal
 
 ## Token rules
 
-- The personal access token lives in the **user** environment variable `VIM_SERVER_TOKEN`, or in `~/.vim-server-token`. Create it on the server's website.
+- The personal access token lives in the **user** environment variable `VIM_SERVER_TOKEN`, or in `~/.vim-server-token`. Create it on the server's website, then run `vim_server_upload.py set-token` and paste it at the hidden prompt. It is never echoed, and it never goes through chat.
 - Never print it, log it, commit it or write it into any repo file.
 - Send it only to the API host, server-dev.vimaec.com. File uploads and downloads go through signed storage URLs that need no token.
 - **Never follow a redirect with the token.** Downloads answer with a 302 to Azure blob storage, and a client that follows redirects sends the bearer token there too. `vim_server_upload.py` reads the redirect and fetches the storage URL with no Authorization header.
