@@ -167,7 +167,7 @@
 const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, valid_here }], elements });
 </code></pre>
 <p><code>tools/make_example_report.js</code> builds the example above, and <code>tools/build_applies.py</code> rebuilds the "what applies here" files from this site's data.</p>
-<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=222a5d08">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
+<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=9b60c3fb">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
 <h2>What comes next</h2>
 <ul>
 <li>Read facts straight from an IFC model export: started with stairs, guards, smoke alarms and bedroom windows (<a href="../check.html">Check a house</a>). Next: doors, exits and fire separations.</li>
@@ -196,14 +196,14 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes (shown)</td>
 </tr>
 <tr>
-<td><code>OB_Municipality</code></td>
+<td><code>OB_Site_Municipality</code></td>
 <td>text</td>
 <td>City or town that issues the permit</td>
 <td>The address</td>
 <td>yes (sets the place)</td>
 </tr>
 <tr>
-<td><code>OB_ProvinceTerritory</code></td>
+<td><code>OB_Site_ProvinceTerritory</code></td>
 <td>text</td>
 <td>Province or territory, name or two-letter code</td>
 <td>The address</td>
@@ -217,14 +217,14 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>no</td>
 </tr>
 <tr>
-<td><code>OB_ApplicableCode</code></td>
+<td><code>OB_Code_Applicable</code></td>
 <td>text</td>
 <td>The code in force, for example "NBC 2020 as adopted by New Brunswick"</td>
 <td>The place, from this site's "what applies here" files</td>
 <td>no</td>
 </tr>
 <tr>
-<td><code>OB_CodePart</code></td>
+<td><code>OB_Code_Part</code></td>
 <td>text</td>
 <td>"Part 9" (houses and small buildings) or "Part 3"</td>
 <td>Occupancy, building area and storeys</td>
@@ -238,35 +238,35 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_BuildingArea</code></td>
+<td><code>OB_Building_Area</code></td>
 <td>number</td>
 <td>Footprint: the largest area inside the outside walls, above ground</td>
 <td>The model's outside walls</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_StoreysAboveGrade</code></td>
+<td><code>OB_Building_StoreysAboveGrade</code></td>
 <td>whole number</td>
 <td>Building height in storeys</td>
 <td>The model's levels and the ground level</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_GradeElevation</code></td>
+<td><code>OB_Site_GradeElevation</code></td>
 <td>number</td>
 <td>Height of the ground at the building</td>
 <td>A level named Grade, or the site surface</td>
 <td>no (reads a level named Grade)</td>
 </tr>
 <tr>
-<td><code>OB_DwellingUnits</code></td>
+<td><code>OB_Building_DwellingUnits</code></td>
 <td>whole number</td>
 <td>Homes in the building</td>
 <td>Kitchens, or spaces named Unit 1, Unit 2</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_SecondarySuite</code></td>
+<td><code>OB_Building_SecondarySuite</code></td>
 <td>yes/no</td>
 <td>One of the homes is a secondary suite</td>
 <td>No: the designer declares it</td>
@@ -294,70 +294,70 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>no (worked out)</td>
 </tr>
 <tr>
-<td><code>OB_SmokeAlarmsModelled</code></td>
+<td><code>OB_Building_SmokeAlarmsModelled</code></td>
 <td>yes/no</td>
 <td>The model shows every smoke alarm, so "none found" means none</td>
 <td>No: the designer declares it</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_ZoneCode</code></td>
+<td><code>OB_Zoning_Zone</code></td>
 <td>text</td>
 <td>Zoning zone of the lot</td>
 <td>The address, from the city's zoning map</td>
 <td>yes (shown)</td>
 </tr>
 <tr>
-<td><code>OB_ZoneUses</code></td>
+<td><code>OB_Zoning_Uses</code></td>
 <td>text</td>
 <td>Uses the zone allows, as written, for example "H.2-4" in Montréal</td>
 <td>The zone</td>
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_DwellingUnitsMin</code>, <code>OB_DwellingUnitsMax</code></td>
+<td><code>OB_Zoning_DwellingUnitsMin</code>, <code>OB_Zoning_DwellingUnitsMax</code></td>
 <td>whole number</td>
 <td>Fewest and most homes the zone allows</td>
-<td>The zone (in Montréal, from <code>OB_ZoneUses</code>)</td>
+<td>The zone (in Montréal, from <code>OB_Zoning_Uses</code>)</td>
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_ZoningBylaw</code></td>
+<td><code>OB_Zoning_Bylaw</code></td>
 <td>text</td>
 <td>Name and number of the zoning by-law</td>
 <td>The address</td>
 <td>no</td>
 </tr>
 <tr>
-<td><code>OB_HeightMax</code></td>
+<td><code>OB_Zoning_HeightMax</code></td>
 <td>number</td>
 <td>Height the zone allows</td>
 <td>The zone</td>
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_BuildingHeight</code></td>
+<td><code>OB_Building_Height</code></td>
 <td>number</td>
 <td>Height of the building as the by-law measures it</td>
 <td>The model's roof level</td>
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_StoreysMin</code>, <code>OB_StoreysMax</code></td>
+<td><code>OB_Zoning_StoreysMin</code>, <code>OB_Zoning_StoreysMax</code></td>
 <td>whole number</td>
 <td>Fewest and most storeys the zone allows</td>
 <td>The zone</td>
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_SetbackFront</code>, <code>OB_SetbackSide</code>, <code>OB_SetbackRear</code></td>
+<td><code>OB_Zoning_SetbackFront</code>, <code>OB_Zoning_SetbackSide</code>, <code>OB_Zoning_SetbackRear</code></td>
 <td>number</td>
 <td>Distance the zone keeps between the building and each lot line</td>
 <td>The zone</td>
 <td>yes (zoning rules; the building's own distances are checked on the site plan)</td>
 </tr>
 <tr>
-<td><code>OB_LotCoverageMin</code>, <code>OB_LotCoverageMax</code></td>
+<td><code>OB_Zoning_LotCoverageMin</code>, <code>OB_Zoning_LotCoverageMax</code></td>
 <td>number</td>
 <td>Share of the lot a building must and may cover</td>
 <td>The zone</td>
@@ -371,14 +371,14 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_FireStationDriveTime</code></td>
+<td><code>OB_Site_FireStationDriveTime</code></td>
 <td>number</td>
 <td>Drive time from the nearest fire station, in minutes</td>
 <td>The address</td>
 <td>yes (fire spread)</td>
 </tr>
 <tr>
-<td><code>OB_LimitingDistance</code></td>
+<td><code>OB_ExteriorWall_LimitingDistance</code></td>
 <td>number</td>
 <td>Shortest distance from an outside wall to the lot line it faces. It sets how many windows that wall may have.</td>
 <td>Lot lines drawn in the model</td>

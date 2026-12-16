@@ -28,8 +28,8 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
   ok(g && g.from === 'obc' && /OB_MajorOccupancy/.test(g.note), 'the group comes from OB_MajorOccupancy in the sample');
 
   // 2. a model with only a Project Information element: OpenBEP project parameters set the building facts
-  const P = [['OB_MajorOccupancy', 'Group C', 'Text'], ['OB_DwellingUnits', '2', 'Integer'], ['OB_SecondarySuite', '1', 'YesNo'],
-    ['OB_StoreysAboveGrade', '2', 'Integer'], ['OB_BuildingArea', '120', 'Number'], ['OB_Municipality', 'Montréal', 'Text'], ['OB_ProvinceTerritory', 'QC', 'Text']];
+  const P = [['OB_MajorOccupancy', 'Group C', 'Text'], ['OB_Building_DwellingUnits', '2', 'Integer'], ['OB_Building_SecondarySuite', '1', 'YesNo'],
+    ['OB_Building_StoreysAboveGrade', '2', 'Integer'], ['OB_Building_Area', '120', 'Number'], ['OB_Site_Municipality', 'Montréal', 'Text'], ['OB_Site_ProvinceTerritory', 'QC', 'Text']];
   const syn = {
     catName: ['Project Information', 'Rooms'], elCat: [0, 1], elName: ['Project Information', 'Living'], elId: [1, 2], elLevel: [-1, -1], elRoom: [-1, -1], elUid: ['a', 'b'],
     pEl: [...P.map(() => 0), 1], pDesc: [...P.map((_, i) => i), P.length], pVal: [...P.map(p => p[1]), 'F2'],
@@ -42,15 +42,24 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
   ok(pv.group && /on the project/.test(pv.group.note), 'Project Information wins over a room that says F2: ' + JSON.stringify(pv.group));
   const home = r.elements.find(x => x.kind === 'home').facts;
   ok(home.group === 'C' && home.dwelling_units === 2 && home.secondary_suite === true && home.storeys === 2 && home.building_area === 120, 'project parameters set the building facts: ' + JSON.stringify(home));
-  // 3. rooms: OB_SleepingRoom and OB_RoomUse win over the room name; the name is only a fallback (with a warning)
+  // 2b. a model made before OpenBEP's subject-first names is still read, with a warning. The old names are written
+  // in two pieces so that tools/openbep_rename.py leaves them alone.
+  const O = n => 'OB_' + n;
+  const PO = [[O('DwellingUnits'), '3', 'Integer'], [O('Municipality'), 'Laval', 'Text']];
+  const old = OBCVim.build({ catName: ['Project Information', 'Rooms'], elCat: [0, 1], elName: ['Project Information', 'Den'], elId: [1, 2], elLevel: [-1, -1], elRoom: [-1, -1], elUid: ['a', 'b'],
+    roomEl: [-1, 1], pEl: [0, 0, 1], pDesc: [0, 1, 2], pVal: ['3', 'Laval', '1'], dName: [...PO.map(p => p[0]), O('SleepingRoom')], dType: [...PO.map(p => p[2]), 'YesNo'] }, 'old.vim', {});
+  ok(old.project.municipality === 'Laval' && old.elements.find(x => x.kind === 'home').facts.dwelling_units === 3, 'older names are still read');
+  ok(old.warnings.some(w => /older OpenBEP names/.test(w) && w.includes(O('DwellingUnits') + ' to OB_Building_DwellingUnits') && w.includes(O('Municipality') + ' to OB_Site_Municipality')), 'the report names each old name and its new name: ' + JSON.stringify(old.warnings));
+  ok(!r.warnings.some(w => /older OpenBEP names/.test(w)), 'a model with the new names gets no old-name warning');
+  // 3. rooms: OB_Room_Sleeping and OB_Room_Use win over the room name; the name is only a fallback (with a warning)
   const rm = {
     catName: ['Rooms'], elCat: [0, 0, 0], elName: ['Den', 'Bedroom 2', 'Bedroom 3'], elId: [11, 12, 13], elLevel: [-1, -1, -1], elRoom: [-1, -1, -1], elUid: ['d', 'e', 'f'],
-    roomEl: [0, 1, 2], pEl: [0, 1], pDesc: [0, 1], pVal: ['1', 'Office'], dName: ['OB_SleepingRoom', 'OB_RoomUse'], dType: ['YesNo', 'Text']
+    roomEl: [0, 1, 2], pEl: [0, 1], pDesc: [0, 1], pVal: ['1', 'Office'], dName: ['OB_Room_Sleeping', 'OB_Room_Use'], dType: ['YesNo', 'Text']
   };
   const rr = OBCVim.build(rm, 'rooms.vim', {});
   const beds = rr.elements.filter(x => x.facts && x.facts.bedroom).map(x => x.label).sort();
-  ok(JSON.stringify(beds) === '["Bedroom 3","Den"]', 'OB_SleepingRoom makes the Den a bedroom, OB_RoomUse=Office overrides the name "Bedroom 2", and "Bedroom 3" falls back to its name: ' + JSON.stringify(beds));
-  ok(rr.warnings.some(w => /1 of 3 rooms have no OB_RoomUse/.test(w)), 'a room read from its name is flagged: ' + JSON.stringify(rr.warnings));
+  ok(JSON.stringify(beds) === '["Bedroom 3","Den"]', 'OB_Room_Sleeping makes the Den a bedroom, OB_Room_Use=Office overrides the name "Bedroom 2", and "Bedroom 3" falls back to its name: ' + JSON.stringify(beds));
+  ok(rr.warnings.some(w => /1 of 3 rooms have no OB_Room_Use/.test(w)), 'a room read from its name is flagged: ' + JSON.stringify(rr.warnings));
   // 4. OpenBEP names win over the older fact names, and a Revit Length (feet) becomes mm
   const st = {
     catName: ['Stairs'], elCat: [0, 0], elName: ['Stair A', 'Stair B'], elId: [21, 22], elLevel: [-1, -1], elRoom: [-1, -1], elUid: ['s1', 's2'],
@@ -69,21 +78,21 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
     elId: [1, 2, 3, 4, 5, 6, 7], elLevel: [-1, -1, -1, -1, -1, -1, -1], elRoom: [-1, 0, -1, 0, -1, -1, -1], elUid: ['r', 'w', 'wt', 'a1', 'a2', 'at', 's'],
     roomEl: [0], fiEl: [1, 3, 4], fiType: [0, 1, 1], ftEl: [2, 5],
     pEl: [0, 2, 2, 3, 4, 6, 6], pDesc: [0, 1, 2, 3, 3, 4, 5], pVal: ['1', '4.0|0.37 m²', 'TBD', '1|Yes', 'Maybe', '14', 'TBD'],
-    dName: ['OB_SleepingRoom', 'OB_ClearOpeningArea', 'OB_ClearOpeningMinDimension', 'OB_Interconnected', 'Actual Number of Risers', 'OB_Headroom'],
+    dName: ['OB_Room_Sleeping', 'OB_Window_ClearOpeningArea', 'OB_Window_ClearOpeningMinDimension', 'OB_SmokeAlarm_Interconnected', 'Actual Number of Risers', 'OB_Headroom'],
     dType: ['YesNo', 'Area', 'Text', 'YesNo', 'Integer', 'Text']
   };
   const br = OBCVim.build(bw, 'bedroom.vim', {});
   const bed = br.elements.find(x => x.kind === 'bedroom' || (x.facts && x.facts.bedroom && x.facts.window_opening_area !== undefined));
-  ok(bed && bed.facts.window_opening_area === 0.372, 'OB_ClearOpeningArea on the window type, 4 ft2, becomes 0.372 m2: ' + JSON.stringify(bed && bed.facts));
-  ok(bed && bed.facts.window_opening_min_side === undefined, 'OB_ClearOpeningMinDimension = "TBD" is left out, not passed on as text');
+  ok(bed && bed.facts.window_opening_area === 0.372, 'OB_Window_ClearOpeningArea on the window type, 4 ft2, becomes 0.372 m2: ' + JSON.stringify(bed && bed.facts));
+  ok(bed && bed.facts.window_opening_min_side === undefined, 'OB_Window_ClearOpeningMinDimension = "TBD" is left out, not passed on as text');
   const stf = br.elements.find(x => x.kind === 'stair');
   ok(stf && stf.facts.headroom === undefined, 'OB_Headroom = "TBD" is left out of the stair');
-  ok(br.warnings.some(w => /OB_ClearOpeningMinDimension = "TBD"/.test(w)) && br.warnings.some(w => /OB_Headroom = "TBD"/.test(w)), 'and each bad value is reported: ' + JSON.stringify(br.warnings));
+  ok(br.warnings.some(w => /OB_Window_ClearOpeningMinDimension = "TBD"/.test(w)) && br.warnings.some(w => /OB_Headroom = "TBD"/.test(w)), 'and each bad value is reported: ' + JSON.stringify(br.warnings));
   const hm = br.elements.find(x => x.kind === 'home').facts;
   ok(hm.alarms_interconnected === undefined, 'one alarm says Yes and one says "Maybe", so interconnection is not assumed: ' + hm.alarms_interconnected);
   bw.pVal[4] = '1|Yes';
   const hm2 = OBCVim.build(bw, 'bedroom.vim', {}).elements.find(x => x.kind === 'home').facts;
-  ok(hm2.alarms_interconnected === true, 'with OB_Interconnected = Yes on both alarms they are interconnected');
+  ok(hm2.alarms_interconnected === true, 'with OB_SmokeAlarm_Interconnected = Yes on both alarms they are interconnected');
   // an empty model does not throw
   const e = OBCVim.build({}, 'empty.vim', {});
   ok(e.counts.entities === 0 && e.elements.every(x => x.kind === 'home'), 'an empty model gives only the building itself');

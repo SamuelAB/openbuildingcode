@@ -4,74 +4,74 @@
  "based_on": {
   "code": "The zone's own by-law, as carried by the model",
   "short": "Zoning",
-  "note": "These rules hold no numbers of their own. Every limit comes from the model's OpenBEP project parameters (OB_StoreysMax, OB_HeightMax...), which Start a project fills from the zone. So the same rules work in every town."
+  "note": "These rules hold no numbers of their own. Every limit comes from the model's OpenBEP project parameters (OB_Zoning_StoreysMax, OB_Zoning_HeightMax...), which Start a project fills from the zone. So the same rules work in every town."
  },
  "scope": "Homes allowed, storeys, height, lot coverage and setbacks of the zone the lot is in.",
- "how_to_read": "Same format as the building code rules (data/code/nbc2020-part9.json). A limit written {\"fact\": ...} is read from that fact, so a zone that sets no limit leaves that requirement out (only_if). A rule applies only when the model names its zone (OB_ZoneCode).",
+ "how_to_read": "Same format as the building code rules (data/code/nbc2020-part9.json). A limit written {\"fact\": ...} is read from that fact, so a zone that sets no limit leaves that requirement out (only_if). A rule applies only when the model names its zone (OB_Zoning_Zone).",
  "facts_from_openbep": [
   {
    "fact": "zone_code",
-   "param": "OB_ZoneCode",
+   "param": "OB_Zoning_Zone",
    "kind": "text"
   },
   {
    "fact": "zone_uses",
-   "param": "OB_ZoneUses",
+   "param": "OB_Zoning_Uses",
    "kind": "text"
   },
   {
    "fact": "zone_dwellings_min",
-   "param": "OB_DwellingUnitsMin",
+   "param": "OB_Zoning_DwellingUnitsMin",
    "kind": "number"
   },
   {
    "fact": "zone_dwellings_max",
-   "param": "OB_DwellingUnitsMax",
+   "param": "OB_Zoning_DwellingUnitsMax",
    "kind": "number"
   },
   {
    "fact": "zone_storeys_min",
-   "param": "OB_StoreysMin",
+   "param": "OB_Zoning_StoreysMin",
    "kind": "number"
   },
   {
    "fact": "zone_storeys_max",
-   "param": "OB_StoreysMax",
+   "param": "OB_Zoning_StoreysMax",
    "kind": "number"
   },
   {
    "fact": "zone_height_max",
-   "param": "OB_HeightMax",
+   "param": "OB_Zoning_HeightMax",
    "kind": "m"
   },
   {
    "fact": "zone_coverage_min",
-   "param": "OB_LotCoverageMin",
+   "param": "OB_Zoning_LotCoverageMin",
    "kind": "number"
   },
   {
    "fact": "zone_coverage_max",
-   "param": "OB_LotCoverageMax",
+   "param": "OB_Zoning_LotCoverageMax",
    "kind": "number"
   },
   {
    "fact": "zone_setback_front_min",
-   "param": "OB_SetbackFront",
+   "param": "OB_Zoning_SetbackFront",
    "kind": "m"
   },
   {
    "fact": "zone_setback_side_min",
-   "param": "OB_SetbackSide",
+   "param": "OB_Zoning_SetbackSide",
    "kind": "m"
   },
   {
    "fact": "zone_setback_rear_min",
-   "param": "OB_SetbackRear",
+   "param": "OB_Zoning_SetbackRear",
    "kind": "m"
   },
   {
    "fact": "building_height",
-   "param": "OB_BuildingHeight",
+   "param": "OB_Building_Height",
    "kind": "m"
   },
   {
@@ -81,10 +81,10 @@
   }
  ],
  "derived_facts": {
-  "lot_coverage": "building_area (OB_BuildingArea) / lot_area (OB_SiteArea) x 100",
-  "building_height": "when OB_BuildingHeight is blank: from the first storey above ground to the highest level named roof or toit",
-  "dwelling_units": "OB_DwellingUnits",
-  "storeys": "OB_StoreysAboveGrade"
+  "lot_coverage": "building_area (OB_Building_Area) / lot_area (OB_SiteArea) x 100",
+  "building_height": "when OB_Building_Height is blank: from the first storey above ground to the highest level named roof or toit",
+  "dwelling_units": "OB_Building_DwellingUnits",
+  "storeys": "OB_Building_StoreysAboveGrade"
  },
  "groups": [
   {
@@ -135,7 +135,7 @@
      ]
     },
     {
-     "manual": "The zone does not give a number of homes. Read the uses it allows (OB_ZoneUses) against the zone sheet.",
+     "manual": "The zone does not give a number of homes. Read the uses it allows (OB_Zoning_Uses) against the zone sheet.",
      "only_if": [
       {
        "fact": "zone_dwellings_min",

@@ -222,7 +222,7 @@ for key, num, name, x, y, dx, dy in rooms:
     props(sp, 'OpenBEP', {'Name': name, 'Number': num, 'Area': area, 'Unbounded Height': float(h),
                           'Department': {'B': 'Basement', 'G': 'Living', 'U': 'Sleeping'}[key], 'OB_MajorOccupancy': 'C', 'OB_Sprinklered': False,
                           # proposed OpenBEP parameters for smoke and escape simulation (not yet in the OpenBEP list)
-                          'OB_RoomUse': use, 'OB_SleepingRoom': use == 'BEDROOM', 'OB_OccupantLoad': OCCUPANTS.get(name, 0)})
+                          'OB_Room_Use': use, 'OB_Room_Sleeping': use == 'BEDROOM', 'OB_OccupantLoad': OCCUPANTS.get(name, 0)})
     space[name], geom[name] = sp, (key, x, y, dx, dy)
 
 
@@ -358,7 +358,7 @@ api.run('feature.add_filling', f, opening=o, element=door)
 props(door, 'Pset_DoorCommon', {'IsExternal': True, 'FireExit': True, 'ThermalTransmittance': 1.9})
 props(door, 'OpenBEP', {'Mark': 'D-101', 'Assembly Code': 'B2030', 'Type Mark': 'DR-E', 'Width': 915.0, 'Height': 2134.0,
                         'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': True, 'OB_LeafMaterial': 'Insulated steel',
-                        'From Room: Name': 'Mudroom', 'To Room: Name': '', 'OB_ClearOpeningWidth': 865.0, 'OB_NormallyOpen': False})
+                        'From Room: Name': 'Mudroom', 'To Room: Name': '', 'OB_Door_ClearWidth': 865.0, 'OB_NormallyOpen': False})
 
 # ---------- interior doors ----------
 # (mark, partition index, distance along the wall from the storey origin, room, hall, width)
@@ -386,7 +386,7 @@ for mark, pi, along, room, hall, w in idoors:
                          'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': False, 'OB_SelfClosing': False, 'OB_SmokeStop': False,
                          'OB_LeafMaterial': 'Hollow-core wood', 'From Room: Name': room, 'To Room: Name': hall,
                          # proposed OpenBEP parameters (not yet in the OpenBEP list)
-                         'OB_ClearOpeningWidth': float(w - 50), 'OB_NormallyOpen': True})
+                         'OB_Door_ClearWidth': float(w - 50), 'OB_NormallyOpen': True})
 
 # ---------- smoke alarms ----------
 alarm_rooms = ['Bedroom 1', 'Bedroom 2', 'Bedroom 3', 'Bedroom 4', 'Upper hall', 'Entry hall', 'Basement hall', 'Recreation room']

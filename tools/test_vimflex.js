@@ -56,7 +56,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   ok(flex.report.results.length > 0 && flex.report.summary.pass > 0, 'the sample house has results, some passing');
   // 2a. the place: a model that names Quebec is checked on the national rules with Quebec's changes referred
   const qc = OBCFlex.placeFor({ province: 'Québec' }, D.places);
-  ok(qc && qc.id === 'QC' && qc.changed.length > 100 && OBCFlex.placeFor({ province: 'QC' }, D.places) === qc, 'OB_ProvinceTerritory "Québec" or "QC" finds Quebec and the articles it changes');
+  ok(qc && qc.id === 'QC' && qc.changed.length > 100 && OBCFlex.placeFor({ province: 'QC' }, D.places) === qc, 'OB_Site_ProvinceTerritory "Québec" or "QC" finds Quebec and the articles it changes');
   ok(!OBCFlex.placeFor({ province: 'TBD' }, D.places) && !OBCFlex.placeFor({}, D.places), 'no province, no place');
   const qcReport = await OBCEngine.check({ place: { id: 'QC', name: 'Quebec', ruleset_stack: qc.ruleset_stack }, rulesets: [OBCFlex.rulesetFor(D, qc)], elements: web.elements, created });
   const hit = qcReport.results.filter(r => r.source.amended_here && r.status !== 'not-applicable');

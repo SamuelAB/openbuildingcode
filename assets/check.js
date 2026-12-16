@@ -230,7 +230,7 @@
         const val = n => (pj.params || []).find(x => x.name === n);
         if (pj.site.place) { placeId = pj.site.place; showPlace(); }
         let again = false;
-        for (const [n, k] of [['OB_DwellingUnits', 'dwelling_units'], ['OB_SecondarySuite', 'secondary_suite'], ['OB_Sprinklered', 'sprinklered']]) if (val(n) && overrides[k] === undefined && !(parsed.provenance[(parsed.elements[0] || {}).id] || {})[k]?.from?.match(/^(ifc|obc)$/)) { overrides[k] = val(n).value; again = true; }
+        for (const [n, k] of [['OB_Building_DwellingUnits', 'dwelling_units'], ['OB_Building_SecondarySuite', 'secondary_suite'], ['OB_Sprinklered', 'sprinklered']]) if (val(n) && overrides[k] === undefined && !(parsed.provenance[(parsed.elements[0] || {}).id] || {})[k]?.from?.match(/^(ifc|obc)$/)) { overrides[k] = val(n).value; again = true; }
         model.project = pj;
         if (again) { model.placed = true; return run(); }
       }

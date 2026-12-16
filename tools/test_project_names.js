@@ -27,6 +27,6 @@ for (const p of params) {
   assert.ok(!t || TYPES[p.type].includes(t), `${p.name}: project.js writes a ${p.type}, the register says ${t}`);
   n++;
 }
-for (const nm of ['OB_HeightMax', 'OB_StoreysMax', 'OB_StoreysMin', 'OB_SetbackSide', 'OB_SetbackRear', 'OB_LotCoverageMax', 'OB_DwellingUnitsMax', 'OB_ZoneUses'])
+for (const nm of ['OB_Zoning_HeightMax', 'OB_Zoning_StoreysMax', 'OB_Zoning_StoreysMin', 'OB_Zoning_SetbackSide', 'OB_Zoning_SetbackRear', 'OB_Zoning_LotCoverageMax', 'OB_Zoning_DwellingUnitsMax', 'OB_Zoning_Uses'])
   assert.ok(params.some(p => p.name === nm), `project.js writes ${nm}`);
 console.log(`test_project_names: ${n} parameters, all in the OpenBEP register`);

@@ -24,7 +24,7 @@ const check = facts => E.check({ place: { id: 'QC-montreal', name: 'Montréal', 
 const status = (rep, rule) => (rep.results.find(r => r.rule === rule) || {}).status;
 // facts the way the readers make them: zone limits from parameters, plus homes, storeys, footprint and coverage
 function facts(values, unit) {
-  const f = { home: true, group: 'C', dwelling_units: Number(values.OB_DwellingUnits) || 1, storeys: Number(values.OB_StoreysAboveGrade), building_area: Number(values.OB_BuildingArea) };
+  const f = { home: true, group: 'C', dwelling_units: Number(values.OB_Building_DwellingUnits) || 1, storeys: Number(values.OB_Building_StoreysAboveGrade), building_area: Number(values.OB_Building_Area) };
   for (const [fact, p, kind] of pairs) if (values[p] !== undefined && values[p] !== null && values[p] !== '') f[fact] = kind === 'text' ? String(values[p]) : kind === 'm' ? Number(values[p]) / unit : Number(values[p]);
   if (f.lot_area > 0 && f.building_area > 0) f.lot_coverage = Math.round(f.building_area / f.lot_area * 1000) / 10;
   return f;

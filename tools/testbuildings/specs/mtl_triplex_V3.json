@@ -1,6 +1,6 @@
 {
  "name": "mtl_triplex V3 (2027-05-21)",
- "about": "Plateau-Mont-Royal triplex, about 1910, on a 7.62 m (25 ft) row lot: three flats, one per storey, L-shaped plan (living room on the street, a side hall, kitchen behind, two bedrooms in the back wing). Party walls east and west are 1 h. Renovation: the arch of each double parlour was closed to make a third bedroom with no window. Outdoor front stair from the sidewalk to the level 2 landing. Seeded code problems: the closed-off double bedrooms have no window at all; the level 3 Bedroom 2 window is 0.30 m2 and 300 mm clear; no smoke alarm in the level 2 double bedroom; the level 3 Bedroom 1 alarm is not interconnected; the outdoor stair has 203 mm risers, an 800 mm handrail and a guard with 120 mm gaps. Seeded parameter mistakes: French values (Québec, Résidentiel, Chambre, 1 heure) where OpenBEP expects its own codes, OB_DwellingUnits misspelled OB_DwellingUnit with a home-made GUID, and OB_Municipality left at TBD. Fitted out as a lived-in flat: swing doors (813 mm, bathroom 711 mm), a pocket-door opening where the arch was, a bathroom off the hall, and furniture at real sizes (Sam's families), including a TV unit, a bookcase and a floor lamp in the living room. Floor slab on each level (the suite-separating ones 1 h, STC 50) and a flat membrane roof.",
+ "about": "Plateau-Mont-Royal triplex, about 1910, on a 7.62 m (25 ft) row lot: three flats, one per storey, L-shaped plan (living room on the street, a side hall, kitchen behind, two bedrooms in the back wing). Party walls east and west are 1 h. Renovation: the arch of each double parlour was closed to make a third bedroom with no window. Outdoor front stair from the sidewalk to the level 2 landing. Seeded code problems: the closed-off double bedrooms have no window at all; the level 3 Bedroom 2 window is 0.30 m2 and 300 mm clear; no smoke alarm in the level 2 double bedroom; the level 3 Bedroom 1 alarm is not interconnected; the outdoor stair has 203 mm risers, an 800 mm handrail and a guard with 120 mm gaps. Seeded parameter mistakes: French values (Québec, Résidentiel, Chambre, 1 heure) where OpenBEP expects its own codes, OB_Building_DwellingUnits misspelled OB_Building_DwellingUnit with a home-made GUID, and OB_Site_Municipality left at TBD. Fitted out as a lived-in flat: swing doors (813 mm, bathroom 711 mm), a pocket-door opening where the arch was, a bathroom off the hall, and furniture at real sizes (Sam's families), including a TV unit, a bookcase and a floor lamp in the living room. Floor slab on each level (the suite-separating ones 1 h, STC 50) and a flat membrane roof.",
  "sources": [
   "A. Kennedy, \"Montreal's Duplexes and Triplexes\", The Fifth Column 10(4), McGill, figs 2-4 (https://fifthcolumn.library.mcgill.ca/article/view/645/633)",
   "J.-C. Marsan, Montreal in Evolution, McGill-Queen's University Press, 1974, pp. 277-278 (via Kennedy)"
@@ -869,45 +869,49 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_RoomUse",
+   "name": "OB_Room_Use",
    "on": "Rooms",
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_SleepingRoom",
+   "name": "OB_Room_Sleeping",
    "on": "Rooms",
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ClearWidth",
-   "on": [
-    "Rooms",
-    "Doors"
-   ],
+   "name": "OB_Room_ClearWidth",
+   "on": "Rooms",
    "type": "Length",
    "binding": "instance",
-   "guid": "aa99be3b-df2e-557e-b0ad-21d1a942c34b"
+   "guid": "openbep"
   },
   {
-   "name": "OB_ClearOpeningArea",
+   "name": "OB_Door_ClearWidth",
+   "on": "Doors",
+   "type": "Length",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Window_ClearOpeningArea",
    "on": "Windows",
    "type": "Area",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ClearOpeningMinDimension",
+   "name": "OB_Window_ClearOpeningMinDimension",
    "on": "Windows",
    "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_Interconnected",
+   "name": "OB_SmokeAlarm_Interconnected",
    "on": "FireAlarmDevices",
    "type": "YesNo",
    "binding": "instance",
@@ -975,30 +979,30 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_InfillMaxOpening",
+   "name": "OB_Guard_InfillMaxOpening",
    "on": "Railings",
    "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_DwellingUnit",
+   "name": "OB_Building_DwellingUnit",
    "on": "ProjectInformation",
    "type": "Integer",
    "binding": "instance",
    "guid": "random",
    "defect": "near-miss",
-   "of": "OB_DwellingUnits"
+   "of": "OB_Building_DwellingUnits"
   },
   {
-   "name": "OB_StoreysAboveGrade",
+   "name": "OB_Building_StoreysAboveGrade",
    "on": "ProjectInformation",
    "type": "Integer",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_BuildingArea",
+   "name": "OB_Building_Area",
    "on": "ProjectInformation",
    "type": "Area",
    "binding": "instance",
@@ -1012,112 +1016,112 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_SecondarySuite",
+   "name": "OB_Building_SecondarySuite",
    "on": "ProjectInformation",
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ProvinceTerritory",
+   "name": "OB_Site_ProvinceTerritory",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_Municipality",
+   "name": "OB_Site_Municipality",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ApplicableCode",
+   "name": "OB_Code_Applicable",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ZoningBylaw",
+   "name": "OB_Zoning_Bylaw",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ZoneCode",
+   "name": "OB_Zoning_Zone",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_ZoneUses",
+   "name": "OB_Zoning_Uses",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
-   "guid": "30657ee1-4930-5933-b140-c782d83cec79"
+   "guid": "openbep"
   },
   {
-   "name": "OB_DwellingUnitsMin",
-   "on": "ProjectInformation",
-   "type": "Integer",
-   "binding": "instance",
-   "guid": "d7461fe4-484e-5e67-ac8b-d6a1a939931d"
-  },
-  {
-   "name": "OB_DwellingUnitsMax",
-   "on": "ProjectInformation",
-   "type": "Integer",
-   "binding": "instance",
-   "guid": "2e8b16d4-d609-5efa-891e-c906d699941a"
-  },
-  {
-   "name": "OB_StoreysMin",
-   "on": "ProjectInformation",
-   "type": "Integer",
-   "binding": "instance",
-   "guid": "0dee024d-204b-561a-a61b-309ee3b4fc4d"
-  },
-  {
-   "name": "OB_StoreysMax",
+   "name": "OB_Zoning_DwellingUnitsMin",
    "on": "ProjectInformation",
    "type": "Integer",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_HeightMax",
+   "name": "OB_Zoning_DwellingUnitsMax",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Zoning_StoreysMin",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Zoning_StoreysMax",
+   "on": "ProjectInformation",
+   "type": "Integer",
+   "binding": "instance",
+   "guid": "openbep"
+  },
+  {
+   "name": "OB_Zoning_HeightMax",
    "on": "ProjectInformation",
    "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_SetbackSide",
+   "name": "OB_Zoning_SetbackSide",
    "on": "ProjectInformation",
    "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_SetbackRear",
+   "name": "OB_Zoning_SetbackRear",
    "on": "ProjectInformation",
    "type": "Length",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_LotCoverageMin",
+   "name": "OB_Zoning_LotCoverageMin",
    "on": "ProjectInformation",
    "type": "Number",
    "binding": "instance",
-   "guid": "a4389f6c-f5c4-5cb8-af5b-0f2afa113913"
+   "guid": "openbep"
   },
   {
-   "name": "OB_LotCoverageMax",
+   "name": "OB_Zoning_LotCoverageMax",
    "on": "ProjectInformation",
    "type": "Number",
    "binding": "instance",
@@ -1131,17 +1135,10 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_EgressWindow",
+   "name": "OB_Window_Egress",
    "on": "Windows",
    "type": "YesNo",
    "binding": "instance",
-   "guid": "openbep"
-  },
-  {
-   "name": "OB_ClearOpeningWidth",
-   "on": "Doors",
-   "type": "Length",
-   "binding": "type",
    "guid": "openbep"
   },
   {
@@ -1152,7 +1149,7 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_DetectorType",
+   "name": "OB_FireAlarmDevice_DetectorType",
    "on": "FireAlarmDevices",
    "type": "Text",
    "binding": "type",
@@ -1180,21 +1177,21 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_Climbable",
+   "name": "OB_Guard_Climbable",
    "on": "Railings",
    "type": "YesNo",
    "binding": "type",
    "guid": "openbep"
   },
   {
-   "name": "OB_SmokeAlarmsModelled",
+   "name": "OB_Building_SmokeAlarmsModelled",
    "on": "ProjectInformation",
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_GradeElevation",
+   "name": "OB_Site_GradeElevation",
    "on": "ProjectInformation",
    "type": "Length",
    "binding": "instance",
@@ -1230,8 +1227,8 @@
    "y_mm": 2100,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Living",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Living",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1241,8 +1238,8 @@
    "y_mm": 5700,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1253,8 +1250,8 @@
    "y_mm": 8700,
    "values": {
     "OB_MajorOccupancy": "Résidentiel",
-    "OB_RoomUse": "Kitchen",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Kitchen",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1264,9 +1261,9 @@
    "y_mm": 7200,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Hallway",
-    "OB_SleepingRoom": 0,
-    "OB_ClearWidth": 960
+    "OB_Room_Use": "Hallway",
+    "OB_Room_Sleeping": 0,
+    "OB_Room_ClearWidth": 960
    }
   },
   {
@@ -1276,8 +1273,8 @@
    "y_mm": 11400,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1288,8 +1285,8 @@
    "y_mm": 13800,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1300,8 +1297,8 @@
    "y_mm": 8100,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bathroom",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Bathroom",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1311,8 +1308,8 @@
    "y_mm": 2100,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Living",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Living",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1322,8 +1319,8 @@
    "y_mm": 5700,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1334,8 +1331,8 @@
    "y_mm": 8700,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Kitchen",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Kitchen",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1345,9 +1342,9 @@
    "y_mm": 7200,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Hallway",
-    "OB_SleepingRoom": 0,
-    "OB_ClearWidth": 840
+    "OB_Room_Use": "Hallway",
+    "OB_Room_Sleeping": 0,
+    "OB_Room_ClearWidth": 840
    }
   },
   {
@@ -1357,8 +1354,8 @@
    "y_mm": 11400,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1369,8 +1366,8 @@
    "y_mm": 13800,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1381,8 +1378,8 @@
    "y_mm": 8100,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bathroom",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Bathroom",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1392,8 +1389,8 @@
    "y_mm": 2100,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Living",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Living",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1403,8 +1400,8 @@
    "y_mm": 5700,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1415,8 +1412,8 @@
    "y_mm": 8700,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Kitchen",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Kitchen",
+    "OB_Room_Sleeping": 0
    }
   },
   {
@@ -1426,9 +1423,9 @@
    "y_mm": 7200,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Hallway",
-    "OB_SleepingRoom": 0,
-    "OB_ClearWidth": 960
+    "OB_Room_Use": "Hallway",
+    "OB_Room_Sleeping": 0,
+    "OB_Room_ClearWidth": 960
    }
   },
   {
@@ -1438,8 +1435,8 @@
    "y_mm": 11400,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Chambre",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Chambre",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1450,8 +1447,8 @@
    "y_mm": 13800,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bedroom",
-    "OB_SleepingRoom": 1,
+    "OB_Room_Use": "Bedroom",
+    "OB_Room_Sleeping": 1,
     "OB_OccupantLoad": 2
    }
   },
@@ -1462,8 +1459,8 @@
    "y_mm": 8100,
    "values": {
     "OB_MajorOccupancy": "C",
-    "OB_RoomUse": "Bathroom",
-    "OB_SleepingRoom": 0
+    "OB_Room_Use": "Bathroom",
+    "OB_Room_Sleeping": 0
    }
   }
  ],
@@ -1475,7 +1472,7 @@
    "sill_mm": 600,
    "type": "0915 x 1830",
    "values": {
-    "OB_EgressWindow": 0
+    "OB_Window_Egress": 0
    },
    "name": "F1 Living window"
   },
@@ -1486,7 +1483,7 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_EgressWindow": 0
+    "OB_Window_Egress": 0
    },
    "name": "F1 Kitchen window"
   },
@@ -1497,9 +1494,9 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_ClearOpeningArea": 0.45,
-    "OB_ClearOpeningMinDimension": 450,
-    "OB_EgressWindow": 1
+    "OB_Window_ClearOpeningArea": 0.45,
+    "OB_Window_ClearOpeningMinDimension": 450,
+    "OB_Window_Egress": 1
    },
    "name": "F1 Bedroom 2 window"
   },
@@ -1510,9 +1507,9 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_ClearOpeningArea": 0.45,
-    "OB_ClearOpeningMinDimension": 450,
-    "OB_EgressWindow": 1
+    "OB_Window_ClearOpeningArea": 0.45,
+    "OB_Window_ClearOpeningMinDimension": 450,
+    "OB_Window_Egress": 1
    },
    "name": "F1 Bedroom 1 window"
   },
@@ -1523,7 +1520,7 @@
    "sill_mm": 600,
    "type": "0915 x 1830",
    "values": {
-    "OB_EgressWindow": 0
+    "OB_Window_Egress": 0
    },
    "name": "F2 Living window"
   },
@@ -1534,7 +1531,7 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_EgressWindow": 0
+    "OB_Window_Egress": 0
    },
    "name": "F2 Kitchen window"
   },
@@ -1545,9 +1542,9 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_ClearOpeningArea": 0.45,
-    "OB_ClearOpeningMinDimension": 450,
-    "OB_EgressWindow": 1
+    "OB_Window_ClearOpeningArea": 0.45,
+    "OB_Window_ClearOpeningMinDimension": 450,
+    "OB_Window_Egress": 1
    },
    "name": "F2 Bedroom 2 window"
   },
@@ -1558,9 +1555,9 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_ClearOpeningArea": 0.45,
-    "OB_ClearOpeningMinDimension": 450,
-    "OB_EgressWindow": 1
+    "OB_Window_ClearOpeningArea": 0.45,
+    "OB_Window_ClearOpeningMinDimension": 450,
+    "OB_Window_Egress": 1
    },
    "name": "F2 Bedroom 1 window"
   },
@@ -1571,7 +1568,7 @@
    "sill_mm": 600,
    "type": "0915 x 1830",
    "values": {
-    "OB_EgressWindow": 0
+    "OB_Window_Egress": 0
    },
    "name": "F3 Living window"
   },
@@ -1582,7 +1579,7 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_EgressWindow": 0
+    "OB_Window_Egress": 0
    },
    "name": "F3 Kitchen window"
   },
@@ -1593,9 +1590,9 @@
    "sill_mm": 900,
    "type": "0406 x 1830",
    "values": {
-    "OB_ClearOpeningArea": 0.3,
-    "OB_ClearOpeningMinDimension": 300,
-    "OB_EgressWindow": 1
+    "OB_Window_ClearOpeningArea": 0.3,
+    "OB_Window_ClearOpeningMinDimension": 300,
+    "OB_Window_Egress": 1
    },
    "name": "F3 Bedroom 2 window"
   },
@@ -1606,9 +1603,9 @@
    "sill_mm": 900,
    "type": "0915 x 1220",
    "values": {
-    "OB_ClearOpeningArea": 0.45,
-    "OB_ClearOpeningMinDimension": 450,
-    "OB_EgressWindow": 1
+    "OB_Window_ClearOpeningArea": 0.45,
+    "OB_Window_ClearOpeningMinDimension": 450,
+    "OB_Window_Egress": 1
    },
    "name": "F3 Bedroom 1 window"
   }
@@ -1620,8 +1617,7 @@
    "x_mm": 7000,
    "type": "0864 x 2032mm",
    "values": {
-    "OB_ClearWidth": 820,
-    "OB_ClearOpeningWidth": 820,
+    "OB_Door_ClearWidth": 820,
     "OB_FireExit": 1,
     "OB_SelfClosing": 0
    }
@@ -1632,8 +1628,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1645,8 +1640,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1658,8 +1652,7 @@
    "type": "0762 x 2032mm",
    "width_mm": 711,
    "values": {
-    "OB_ClearWidth": 670,
-    "OB_ClearOpeningWidth": 670,
+    "OB_Door_ClearWidth": 670,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1671,8 +1664,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1684,8 +1676,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1697,8 +1688,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1710,8 +1700,7 @@
    "x_mm": 7000,
    "type": "0864 x 2032mm",
    "values": {
-    "OB_ClearWidth": 820,
-    "OB_ClearOpeningWidth": 820,
+    "OB_Door_ClearWidth": 820,
     "OB_FireExit": 1,
     "OB_SelfClosing": 0
    }
@@ -1722,8 +1711,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1735,8 +1723,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1748,8 +1735,7 @@
    "type": "0762 x 2032mm",
    "width_mm": 711,
    "values": {
-    "OB_ClearWidth": 670,
-    "OB_ClearOpeningWidth": 670,
+    "OB_Door_ClearWidth": 670,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1761,8 +1747,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1774,8 +1759,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1787,8 +1771,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1800,8 +1783,7 @@
    "x_mm": 7000,
    "type": "0864 x 2032mm",
    "values": {
-    "OB_ClearWidth": 820,
-    "OB_ClearOpeningWidth": 820,
+    "OB_Door_ClearWidth": 820,
     "OB_FireExit": 1,
     "OB_SelfClosing": 0
    }
@@ -1812,8 +1794,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1825,8 +1806,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1838,8 +1818,7 @@
    "type": "0762 x 2032mm",
    "width_mm": 711,
    "values": {
-    "OB_ClearWidth": 670,
-    "OB_ClearOpeningWidth": 670,
+    "OB_Door_ClearWidth": 670,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1851,8 +1830,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1864,8 +1842,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1877,8 +1854,7 @@
    "type": "0864 x 2032mm",
    "width_mm": 813,
    "values": {
-    "OB_ClearWidth": 770,
-    "OB_ClearOpeningWidth": 770,
+    "OB_Door_ClearWidth": 770,
     "OB_FireExit": 0,
     "OB_SelfClosing": 0
    },
@@ -1892,9 +1868,9 @@
    "level": "Level 1",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1904,9 +1880,9 @@
    "level": "Level 1",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1916,9 +1892,9 @@
    "level": "Level 1",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1928,9 +1904,9 @@
    "level": "Level 1",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1940,9 +1916,9 @@
    "level": "Level 2",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1952,9 +1928,9 @@
    "level": "Level 2",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1964,9 +1940,9 @@
    "level": "Level 2",
    "height_mm": 2850,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1976,9 +1952,9 @@
    "level": "Level 3",
    "height_mm": 2750,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -1988,9 +1964,9 @@
    "level": "Level 3",
    "height_mm": 2750,
    "values": {
-    "OB_Interconnected": 0,
+    "OB_SmokeAlarm_Interconnected": 0,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -2000,9 +1976,9 @@
    "level": "Level 3",
    "height_mm": 2750,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   },
@@ -2012,9 +1988,9 @@
    "level": "Level 3",
    "height_mm": 2750,
    "values": {
-    "OB_Interconnected": 1,
+    "OB_SmokeAlarm_Interconnected": 1,
     "OB_ListingCertification": "CAN/ULC-S531",
-    "OB_DetectorType": "Smoke-Photoelectric",
+    "OB_FireAlarmDevice_DetectorType": "Smoke-Photoelectric",
     "OB_PowerSource": "120 V"
    }
   }
@@ -2811,16 +2787,16 @@
      "height_mm": 800,
      "values": {
       "OB_InfillType": "Horizontal rails",
-      "OB_Climbable": 1
+      "OB_Guard_Climbable": 1
      }
     },
     {
      "kind": "Guard",
      "height_mm": 920,
      "values": {
-      "OB_InfillMaxOpening": 120,
+      "OB_Guard_InfillMaxOpening": 120,
       "OB_InfillType": "Horizontal rails",
-      "OB_Climbable": 1
+      "OB_Guard_Climbable": 1
      }
     }
    ]
@@ -2831,34 +2807,34 @@
   "number": "TB-MTL-1",
   "address": "4389-4391, rue Marquette, Montréal (Québec), lot 2 316 860 (fictional project)",
   "values": {
-   "OB_DwellingUnit": 3,
-   "OB_StoreysAboveGrade": 3,
-   "OB_BuildingArea": 100,
+   "OB_Building_DwellingUnit": 3,
+   "OB_Building_StoreysAboveGrade": 3,
+   "OB_Building_Area": 100,
    "OB_Sprinklered": 0,
-   "OB_SecondarySuite": 0,
-   "OB_ProvinceTerritory": "Québec",
-   "OB_Municipality": "TBD",
-   "OB_ApplicableCode": "Code de construction du Québec, chapitre I (CNB 2015 modifié)",
-   "OB_ZoningBylaw": "01-277",
-   "OB_ZoneCode": "0443",
-   "OB_ZoneUses": "H.2-4",
-   "OB_DwellingUnitsMin": 2,
-   "OB_DwellingUnitsMax": 8,
-   "OB_StoreysMin": 2,
-   "OB_StoreysMax": 3,
-   "OB_HeightMax": 12500,
-   "OB_SetbackSide": 1500,
-   "OB_SetbackRear": 3000,
-   "OB_LotCoverageMin": 30,
-   "OB_LotCoverageMax": 70,
-   "OB_SmokeAlarmsModelled": 1,
-   "OB_GradeElevation": -150
+   "OB_Building_SecondarySuite": 0,
+   "OB_Site_ProvinceTerritory": "Québec",
+   "OB_Site_Municipality": "TBD",
+   "OB_Code_Applicable": "Code de construction du Québec, chapitre I (CNB 2015 modifié)",
+   "OB_Zoning_Bylaw": "01-277",
+   "OB_Zoning_Zone": "0443",
+   "OB_Zoning_Uses": "H.2-4",
+   "OB_Zoning_DwellingUnitsMin": 2,
+   "OB_Zoning_DwellingUnitsMax": 8,
+   "OB_Zoning_StoreysMin": 2,
+   "OB_Zoning_StoreysMax": 3,
+   "OB_Zoning_HeightMax": 12500,
+   "OB_Zoning_SetbackSide": 1500,
+   "OB_Zoning_SetbackRear": 3000,
+   "OB_Zoning_LotCoverageMin": 30,
+   "OB_Zoning_LotCoverageMax": 70,
+   "OB_Building_SmokeAlarmsModelled": 1,
+   "OB_Site_GradeElevation": -150
   }
  },
  "expected": {
   "quality": [
    {
-    "param": "OB_ProvinceTerritory",
+    "param": "OB_Site_ProvinceTerritory",
     "kind": "not-allowed",
     "value": "Québec"
    },
@@ -2868,7 +2844,7 @@
     "value": "Résidentiel"
    },
    {
-    "param": "OB_RoomUse",
+    "param": "OB_Room_Use",
     "kind": "not-allowed",
     "value": "Chambre"
    },
@@ -2878,11 +2854,11 @@
     "value": "1 heure"
    },
    {
-    "param": "OB_DwellingUnits",
+    "param": "OB_Building_DwellingUnits",
     "kind": "near-miss"
    },
    {
-    "param": "OB_Municipality",
+    "param": "OB_Site_Municipality",
     "kind": "placeholder"
    }
   ],
@@ -2948,7 +2924,7 @@
     "check": "guard openings",
     "rule": "guard-openings",
     "result": "fail",
-    "why": "OB_InfillMaxOpening 120 mm, over 100 mm",
+    "why": "OB_Guard_InfillMaxOpening 120 mm, over 100 mm",
     "routes": [
      "ifc"
     ]
@@ -2967,11 +2943,11 @@
     "check": "hallway width",
     "rule": "hallway-width",
     "where": "F2 Hall",
-    "why": "OB_ClearWidth 840 mm, under 860 mm. Not yet proven on any test building."
+    "why": "OB_Room_ClearWidth 840 mm, under 860 mm. Not yet proven on any test building."
    },
    {
     "check": "Quebec edition",
-    "why": "OB_ApplicableCode names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules."
+    "why": "OB_Code_Applicable names the Quebec code. The checker runs NBC 2020 rules; it should say so, not silently pass a Quebec building on national rules."
    }
   ],
   "cannot_see": [
