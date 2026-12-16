@@ -49,7 +49,7 @@ Proposed for OpenBEP:
 - `OB_GlazedArea` (m²), on doors.
 - "Type X" in gypsum board material names, or `OB_GypsumType`.
 - A property line in the model (Revit property lines are not in VIM exports yet). Until then it is placed on the plan.
-- From the project: `OB_Sprinklered` and `OB_FireStationDriveTime`, used for Sentence 9.10.15.4.(7) and Article 9.10.15.3.
+- From the project: `OB_Sprinklered` and `OB_Site_FireStationDriveTime`, used for Sentence 9.10.15.4.(7) and Article 9.10.15.3.
 
 ## What still needs a test in Revit or VIM
 

@@ -113,7 +113,7 @@
   <ul>
     <li>Layer materials with "Type X" in the name for fire-rated gypsum board; stud and joist spacing in <code>OB_FramingSpacing</code> (600 mm is assumed when missing); loadbearing walls marked (Revit's "Structural" or <code>OB_LoadBearing</code>).</li>
     <li>Glazed doors named as such (glass, patio, sliding, French) or with <code>OB_GlazedArea</code>; other doors count as solid.</li>
-    <li>The property line is not read from the model yet: place it on the plan. Sprinklers and fire department response come from the boxes above (<code>OB_Sprinklered</code> and <code>OB_FireStationDriveTime</code> on the project, when the model has them).</li>
+    <li>The property line is not read from the model yet: place it on the plan. Sprinklers and fire department response come from the boxes above (<code>OB_Sprinklered</code> and <code>OB_Site_FireStationDriveTime</code> on the project, when the model has them).</li>
   </ul>
   <h3>The same checks in other tools</h3>
   <p>The calculations live in two plain JavaScript files, <a href="assets/spatial.js?v=638a56d0">spatial.js</a> and <a href="assets/firerating.js?v=db2108e1">firerating.js</a>. The same files run unchanged in .NET through the Jint interpreter (<a href="https://github.com/SamuelAB/openbuildingcode/tree/main/tools/dotnet">tools/dotnet</a>), which is the base for a VIM plugin and a Revit add-in. See <a href="prove.html#own-software">our own validation software</a>.</p>

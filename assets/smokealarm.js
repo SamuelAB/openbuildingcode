@@ -106,7 +106,7 @@
       }
       if (alarms.length > 1) findings.push(opts.interconnected === false
         ? { status: 'fail', rule: '9.10.19.5.(1)', text: 'More than one alarm and the model says they are not interconnected.' }
-        : { status: 'assumed', rule: '9.10.19.5.(1)', text: 'The alarms are taken to be interconnected, so the first one to sense the fire sets them all off (OpenBEP OB_Interconnected would confirm it).' });
+        : { status: 'assumed', rule: '9.10.19.5.(1)', text: 'The alarms are taken to be interconnected, so the first one to sense the fire sets them all off (OpenBEP OB_SmokeAlarm_Interconnected would confirm it).' });
     }
     const unheard = fires.filter(f => f.alarm == null);
     const closed = unheard.filter(f => !f.reached), open = unheard.filter(f => f.reached);

@@ -279,12 +279,12 @@
   // opts.overrides: { is_house, secondary_suite, sprinklered, building_area, storeys } set by the person; they win over the model.
   // Zoning: OpenBEP project parameter -> fact the zoning rules read. Same list as assets/vim.js and data/code/zoning.json
   // (tools/test_zoning.js checks that they match). kind: text, number, m (a length in metres), m2 (an area).
-  const ZONING_PARAMS = [['zone_code', 'OB_ZoneCode', 'text'], ['zone_uses', 'OB_ZoneUses', 'text'],
-    ['zone_dwellings_min', 'OB_DwellingUnitsMin', 'number'], ['zone_dwellings_max', 'OB_DwellingUnitsMax', 'number'],
-    ['zone_storeys_min', 'OB_StoreysMin', 'number'], ['zone_storeys_max', 'OB_StoreysMax', 'number'],
-    ['zone_height_max', 'OB_HeightMax', 'm'], ['zone_coverage_min', 'OB_LotCoverageMin', 'number'], ['zone_coverage_max', 'OB_LotCoverageMax', 'number'],
-    ['zone_setback_front_min', 'OB_SetbackFront', 'm'], ['zone_setback_side_min', 'OB_SetbackSide', 'm'], ['zone_setback_rear_min', 'OB_SetbackRear', 'm'],
-    ['building_height', 'OB_BuildingHeight', 'm'], ['lot_area', 'OB_SiteArea', 'm2']];
+  const ZONING_PARAMS = [['zone_code', 'OB_Zoning_Zone', 'text'], ['zone_uses', 'OB_Zoning_Uses', 'text'],
+    ['zone_dwellings_min', 'OB_Zoning_DwellingUnitsMin', 'number'], ['zone_dwellings_max', 'OB_Zoning_DwellingUnitsMax', 'number'],
+    ['zone_storeys_min', 'OB_Zoning_StoreysMin', 'number'], ['zone_storeys_max', 'OB_Zoning_StoreysMax', 'number'],
+    ['zone_height_max', 'OB_Zoning_HeightMax', 'm'], ['zone_coverage_min', 'OB_Zoning_LotCoverageMin', 'number'], ['zone_coverage_max', 'OB_Zoning_LotCoverageMax', 'number'],
+    ['zone_setback_front_min', 'OB_Zoning_SetbackFront', 'm'], ['zone_setback_side_min', 'OB_Zoning_SetbackSide', 'm'], ['zone_setback_rear_min', 'OB_Zoning_SetbackRear', 'm'],
+    ['building_height', 'OB_Building_Height', 'm'], ['lot_area', 'OB_SiteArea', 'm2']];
   function read(text, fileName, opts = {}) {
     const t0 = Date.now();
     const M = model(text);
@@ -454,8 +454,14 @@
     // building, site or project, in any property set. See docs/COMPLIANCE-REPORT.md for the list.
     const projIds = [bid, ...M.all('IFCSITE').map(e => e.id), ...M.all('IFCPROJECT').map(e => e.id)].filter(x => x !== undefined && x !== null);
     const pp1 = nm => { for (const id of projIds) { const P = props(id); for (const k in P) if (k.split('.').pop() === nm && P[k].v !== '' && P[k].v !== null && P[k].v !== undefined) return { v: P[k].v, t: P[k].t, key: k }; } };
-    const ALIAS = { OB_BuildingArea_m2: ['OB_BuildingArea', 'OB_BuildingArea_m2'], OB_SiteAddress: ['Project Address', 'OB_SiteAddress', 'OB_ProjectAddress'] }; // names in the OpenBEP register first, older proposals after
-    const pp = nm => { for (const n of ALIAS[nm] || [nm]) { const r = pp1(n); if (r) return r; } };
+    const ALIAS = { OB_SiteAddress: ['Project Address', 'OB_SiteAddress', 'OB_ProjectAddress'] }; // names in the OpenBEP register first, older proposals after
+    // OpenBEP names put the subject first since Builder v0.85 (OB_Zoning_Zone, was OB_Zoning_Zone). A model made before still
+    // carries the old names: they are read too, and the report says which to rename. Table written by tools/openbep_rename.py.
+    // LEGACY-NAMES-BEGIN
+    const LEGACY = {"OB_AirLeakageRate":["OB_AirLeakageRate_Lsm2"],"OB_Appliance_ClearanceToCombustibles":["OB_ClearanceToCombustibles"],"OB_Appliance_SurfaceTemperatureMax":["OB_SurfaceTemperatureMax"],"OB_Building_AirChangesAt50Pa":["OB_AirChangesAt50Pa"],"OB_Building_Area":["OB_BuildingArea","OB_BuildingArea_m2"],"OB_Building_DwellingUnit":["OB_DwellingUnit"],"OB_Building_DwellingUnits":["OB_DwellingUnits"],"OB_Building_Height":["OB_BuildingHeight"],"OB_Building_SecondarySuite":["OB_SecondarySuite"],"OB_Building_SmokeAlarmsModelled":["OB_SmokeAlarmsModelled"],"OB_Building_StoreyAboveGrade":["OB_StoreyAboveGrade"],"OB_Building_StoreysAboveGrade":["OB_StoreysAboveGrade"],"OB_Code_Applicable":["OB_ApplicableCode"],"OB_Code_Part":["OB_CodePart"],"OB_DesignLineLoad":["OB_DesignLoad_kNm"],"OB_Door_ClearWidth":["OB_ClearOpeningWidth","OB_ClearWidth"],"OB_Door_ForcedEntryResistant":["OB_ForcedEntryResistant"],"OB_Door_HoldOpenDevice":["OB_HoldOpenDevice"],"OB_Door_ThresholdHeight":["OB_ThresholdHeight"],"OB_Door_Weatherstripped":["OB_Weatherstripped"],"OB_Equipment_WaterDepth":["OB_WaterDepth"],"OB_ExteriorWall_CombustibleCladding":["OB_CombustibleCladding"],"OB_ExteriorWall_LimitingDistance":["OB_LimitingDistance","OB_LimitingDistance_m"],"OB_FireAlarmDevice_AudibleSignalPattern":["OB_AudibleSignalPattern"],"OB_FireAlarmDevice_DetectorType":["OB_DetectorType"],"OB_Floor_SeparatesSuites":["OB_SeparatesSuites"],"OB_Floor_SlipResistance":["OB_SlipResistance"],"OB_Floor_SoilGasBarrier":["OB_SoilGasBarrier"],"OB_Guard_Climbable":["OB_Climbable"],"OB_Guard_InfillMaxOpening":["OB_InfillMaxOpening"],"OB_ListingCertification":["OB_DetectorListing"],"OB_Material_VapourPermeance":["OB_VapourPermeance"],"OB_Ramp_SlipResistance":["OB_SlipResistance"],"OB_Room_ClearWidth":["OB_ClearWidth"],"OB_Room_FireGrowthRate":["OB_FireGrowthRate"],"OB_Room_FireLoadDensity":["OB_FireLoadDensity"],"OB_Room_Sleeping":["OB_SleepingRoom"],"OB_Room_Suite":["OB_SuiteId"],"OB_Room_Use":["OB_RoomUse"],"OB_Room_WaterDepth":["OB_WaterDepth"],"OB_SiteArea":["OB_LotArea_m2"],"OB_Site_FireStationDriveTime":["OB_FireStationDriveTime"],"OB_Site_GradeElevation":["OB_GradeElevation","OB_GradeElevation_mm"],"OB_Site_Municipality":["OB_Municipality"],"OB_Site_ProvinceTerritory":["OB_ProvinceTerritory"],"OB_SmokeAlarm_Interconected":["OB_Interconected"],"OB_SmokeAlarm_Interconnected":["OB_Interconnected"],"OB_Sprinkler_ResponseTimeIndex":["OB_ResponseTimeIndex"],"OB_Stair_SlipResistance":["OB_SlipResistance"],"OB_Valve_BackflowPreventionType":["OB_BackflowPreventionType"],"OB_Wall_SeparatesSuites":["OB_SeparatesSuites"],"OB_Window_ClearOpeningArea":["OB_ClearOpeningArea"],"OB_Window_ClearOpeningMinDimension":["OB_ClearOpeningMinDimension"],"OB_Window_Egress":["OB_EgressWindow"],"OB_Window_ForcedEntryResistant":["OB_ForcedEntryResistant"],"OB_Zoning_Bylaw":["OB_ZoningBylaw"],"OB_Zoning_DwellingUnitsMax":["OB_DwellingUnitsMax"],"OB_Zoning_DwellingUnitsMin":["OB_DwellingUnitsMin"],"OB_Zoning_HeightMax":["OB_HeightMax","OB_MaxBuildingHeight_m"],"OB_Zoning_LotCoverageMax":["OB_LotCoverageMax","OB_MaxLotCoverage_pct"],"OB_Zoning_LotCoverageMin":["OB_LotCoverageMin"],"OB_Zoning_SetbackFront":["OB_FrontSetback_m","OB_SetbackFront"],"OB_Zoning_SetbackRear":["OB_RearSetback_m","OB_SetbackRear"],"OB_Zoning_SetbackSide":["OB_SetbackSide","OB_SideSetback_m"],"OB_Zoning_StoreysMax":["OB_MaxStoreys","OB_StoreysMax"],"OB_Zoning_StoreysMin":["OB_StoreysMin"],"OB_Zoning_Uses":["OB_ZoneUses"],"OB_Zoning_Zone":["OB_ZoneCode"]};
+    // LEGACY-NAMES-END
+    const oldNames = new Map();
+    const pp = nm => { for (const n of ALIAS[nm] || [nm]) { const r = pp1(n); if (r) return r; } for (const o of LEGACY[nm] || []) { const r = pp1(o); if (r) { oldNames.set(o, nm); return r; } } };
     const yes = v => v === true || v === 1 || /^(true|yes|oui|1|\.t\.)$/i.test(String(v).trim());
     const ppMO = pp('OB_MajorOccupancy');
     const ppG = ppMO && (/\b([A-F][1-4]?)\b/.exec(String(ppMO.v).replace(/group|groupe/i, '').trim().toUpperCase()) || /resid/i.test(ppMO.v) && [0, 'C'] || [])[1];
@@ -472,7 +478,7 @@
     const kindHit = KIND.find(k => k[0].test(fullName));
     const unitNames = [...new Set(namedUnits.map(u => unitName(u).toUpperCase()))];
     const kitchens = rooms.filter(r => r.type === 'kitchen').length;
-    const ppDU = pp('OB_DwellingUnits');
+    const ppDU = pp('OB_Building_DwellingUnits');
     const du = building && obc(bid, 'dwelling_units');
     if (typeof du === 'number') setBase('dwelling_units', du, 'obc', 'OpenBuildingCode.dwelling_units on the building');
     else if (ppDU && Number(ppDU.v) > 0) setBase('dwelling_units', Number(ppDU.v), 'obc', ppDU.key + ' on the project');
@@ -481,7 +487,7 @@
     else if (unitNames.length) setBase('dwelling_units', unitNames.length, 'derived', `${unitNames.length} home${unitNames.length > 1 ? 's are' : ' is'} outlined in the model (${unitNames.map(u => 'Unit ' + u).join(', ')})`);
     else if (kitchens) setBase('dwelling_units', kitchens, 'derived', `${kitchens} room${kitchens > 1 ? 's are kitchens' : ' is a kitchen'}: one kitchen per home`);
     else setBase('dwelling_units', 1, 'assumed', 'Assumed one home: the model does not say how many');
-    const ppSS = pp('OB_SecondarySuite');
+    const ppSS = pp('OB_Building_SecondarySuite');
     const ss = building && obc(bid, 'secondary_suite') !== undefined ? obc(bid, 'secondary_suite') : ppSS ? yes(ppSS.v) : undefined;
     setBase('secondary_suite', ss === undefined ? false : !!ss, ss === undefined ? 'assumed' : 'obc', ss === undefined ? 'Assumed none' : ppSS && !(building && obc(bid, 'secondary_suite') !== undefined) ? ppSS.key + ' on the project' : 'OpenBuildingCode.secondary_suite');
     if (base.secondary_suite && base.dwelling_units !== 2) { base.dwelling_units = 2; baseProv.dwelling_units = { from: 'derived', note: 'A house with a secondary suite holds two homes' }; }
@@ -504,12 +510,12 @@
     const grade = gradeLvl ? gradeLvl.elev : null;
     const firstStorey = floors.filter(s => s.elev <= (grade === null ? 0 : grade) + 2000).pop() || floors[0];
     const above = floors.filter(s => firstStorey && s.elev >= firstStorey.elev - 1);
-    const nst = (building && prop(bid, ['OpenBuildingCode.storeys'])) || (pp('OB_StoreysAboveGrade') && { v: Number(pp('OB_StoreysAboveGrade').v), key: pp('OB_StoreysAboveGrade').key });
+    const nst = (building && prop(bid, ['OpenBuildingCode.storeys'])) || (pp('OB_Building_StoreysAboveGrade') && { v: Number(pp('OB_Building_StoreysAboveGrade').v), key: pp('OB_Building_StoreysAboveGrade').key });
     if (nst) setBase('storeys', nst.v, 'obc', nst.key + ' on the building');
     else if (above.length) setBase('storeys', above.length, 'derived', `Counted ${above.length} floor${above.length > 1 ? 's' : ''} from the ${firstStorey.name} up${grade !== null ? ` (ground at ${Math.round(grade)} mm)` : ''}: ${above.map(s => s.name).join(', ')}`);
     else setBase('storeys', undefined);
     // footprint: the largest floor slab, else the rectangle the rooms and walls fit in (an upper bound)
-    const ba = (pp('OB_BuildingArea_m2') && { v: Number(pp('OB_BuildingArea_m2').v), key: 'Open: ' + pp('OB_BuildingArea_m2').key }) || (building && prop(bid, ['OpenBuildingCode.building_area', 'Qto_BuildingBaseQuantities.FootprintArea']));
+    const ba = (pp('OB_Building_Area') && { v: Number(pp('OB_Building_Area').v), key: 'Open: ' + pp('OB_Building_Area').key }) || (building && prop(bid, ['OpenBuildingCode.building_area', 'Qto_BuildingBaseQuantities.FootprintArea']));
     if (ba) setBase('building_area', ba.v, ba.key.startsWith('Open') ? 'obc' : 'ifc', ba.key + ' on the building');
     else {
       // No footprint in the model: take the rectangle that holds every outside wall above ground. The real footprint
@@ -608,7 +614,7 @@
 
     // ---------- home element ----------
     // A model with no smoke alarm at all has most likely left them out of the drawing. Saying "fails" would be a guess, so the alarm questions stay open until the person says the model is complete.
-    const alarmsDrawn = alarms.length > 0 || ov.alarms_drawn === true || !!(pp('OB_SmokeAlarmsModelled') && yes(pp('OB_SmokeAlarmsModelled').v));
+    const alarmsDrawn = alarms.length > 0 || ov.alarms_drawn === true || !!(pp('OB_Building_SmokeAlarmsModelled') && yes(pp('OB_Building_SmokeAlarmsModelled').v));
     const homeFacts = { home: true };
     if (alarmsDrawn) homeFacts.alarm_count = alarms.length;
     const hid = building ? gid(building) : 'home';
@@ -1045,12 +1051,14 @@
     const parts = {}; for (const e of elements) if (e._parts) parts[e.id] = e._parts.filter(x => typeof x === 'number');
     const clean = elements.map(({ _storey, _outline, _rails, _space, _parts, ...e }) => e);
     for (const e of clean) for (const k of Object.keys(e.facts)) if (!(prov[e.id] || {})[k] && baseProv[k]) note(e.id, k, baseProv[k].from, baseProv[k].note);
+    const projectFacts = Object.fromEntries([['address', 'OB_SiteAddress'], ['municipality', 'OB_Site_Municipality'], ['province', 'OB_Site_ProvinceTerritory'], ['zone', 'OB_Zoning_Zone'], ['code', 'OB_Code_Applicable']].map(([k, nm]) => [k, pp(nm) && String(pp(nm).v)]).filter(x => x[1]));
+    if (oldNames.size) warnings.push('The model uses older OpenBEP names, read for now: rename ' + [...oldNames].map(([o, n]) => o + ' to ' + n).join(', ') + '.');
     return {
       reader: { name: 'openbuildingcode IFC reader', version: VERSION }, schema: M.schema, unit_mm: S,
       alarms_drawn: alarmsDrawn,
       counts: { entities: M.ents.size, storeys: floors.length, spaces: rooms.length, doors: doors.length, homes: base.dwelling_units, stairs: stairs.length, railings: railings.length, alarms: alarms.length, windows: windows.length },
       building: { name: building ? name(building) : '', guid: building ? gid(building) : '' },
-      project: Object.fromEntries([['address', 'OB_SiteAddress'], ['municipality', 'OB_Municipality'], ['province', 'OB_ProvinceTerritory'], ['zone', 'OB_ZoneCode'], ['code', 'OB_ApplicableCode']].map(([k, nm]) => [k, pp(nm) && String(pp(nm).v)]).filter(x => x[1])),
+      project: projectFacts,
       elements: clean, provenance: prov, plan, parts, warnings, rooms: roomList, ms: Date.now() - t0
     };
   }

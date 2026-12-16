@@ -14,13 +14,13 @@ const G = name => ref[name].guid;
 const D = [
   ['OB_Headroom', 'Length', G('OB_Headroom'), true, true],            // 0 clean control
   ['OB_MajorOccupancy', 'Text', G('OB_MajorOccupancy'), true, true],  // 1 values: one good, one not allowed
-  ['OB_SleepingRoom', 'YesNo', G('OB_SleepingRoom'), true, true],     // 2 clean, value 0 (No) is not a placeholder
-  ['OB_RoomUse', 'Text', '', false, true],                            // 3 not-shared
+  ['OB_Room_Sleeping', 'YesNo', G('OB_Room_Sleeping'), true, true],     // 2 clean, value 0 (No) is not a placeholder
+  ['OB_Room_Use', 'Text', '', false, true],                            // 3 not-shared
   ['OB_OccupantLoad', 'Number', '9f2c0e1a-0000-4000-8000-000000000001', true, true], // 4 wrong-guid
-  ['Smoke Alarm Linked', 'YesNo', G('OB_Interconnected'), true, true],   // 5 renamed (OpenBEP GUID under another name)
+  ['Smoke Alarm Linked', 'YesNo', G('OB_SmokeAlarm_Interconnected'), true, true],   // 5 renamed (OpenBEP GUID under another name)
   ['OB_Head_room', 'Length', '1b2c0e1a-0000-4000-8000-000000000002', true, true],   // 6 near-miss of OB_Headroom
-  ['OB_ClearOpeningArea', 'Text', G('OB_ClearOpeningArea'), true, false],          // 7 wrong-type (Text, should be area)
-  ['OB_InfillMaxOpening', 'Length', G('OB_InfillMaxOpening'), true, true],         // 8 instance-type (OpenBEP: type)
+  ['OB_Window_ClearOpeningArea', 'Text', G('OB_Window_ClearOpeningArea'), true, false],          // 7 wrong-type (Text, should be area)
+  ['OB_Guard_InfillMaxOpening', 'Length', G('OB_Guard_InfillMaxOpening'), true, true],         // 8 instance-type (OpenBEP: type)
   ['Fire Rating', 'Text', '', false, false],                          // 9 built-in, pattern
   ['Obstruction Height', 'Length', '', false, true],                  // 10 not OpenBEP, must be ignored
   ['Comments', 'Text', '', false, true]                               // 11 Revit's own, ignored
@@ -54,12 +54,12 @@ ok(prob('OB_Headroom', 'out-of-range').elements.join() === '103', 'out-of-range 
 ok(prob('OB_Headroom', 'near-miss').values[0].value === 'OB_Head_room', 'near-miss names OB_Head_room');
 ok(kinds('OB_MajorOccupancy') === 'not-allowed,placeholder', 'occupancy kinds: ' + kinds('OB_MajorOccupancy'));
 ok(prob('OB_MajorOccupancy', 'not-allowed').elements.join() === '201', 'not-allowed element 201 only');
-ok(kinds('OB_SleepingRoom') === '', 'sleeping room clean: ' + kinds('OB_SleepingRoom'));
-ok(kinds('OB_RoomUse') === 'not-shared', 'room use not-shared: ' + kinds('OB_RoomUse'));
+ok(kinds('OB_Room_Sleeping') === '', 'sleeping room clean: ' + kinds('OB_Room_Sleeping'));
+ok(kinds('OB_Room_Use') === 'not-shared', 'room use not-shared: ' + kinds('OB_Room_Use'));
 ok(kinds('OB_OccupantLoad') === 'wrong-guid', 'occupant load wrong-guid: ' + kinds('OB_OccupantLoad'));
-ok(kinds('OB_Interconnected') === 'renamed', 'renamed: ' + kinds('OB_Interconnected'));
-ok(kinds('OB_ClearOpeningArea') === 'wrong-type', 'wrong-type: ' + kinds('OB_ClearOpeningArea'));
-ok(kinds('OB_InfillMaxOpening') === 'instance-type', 'instance-type: ' + kinds('OB_InfillMaxOpening'));
+ok(kinds('OB_SmokeAlarm_Interconnected') === 'renamed', 'renamed: ' + kinds('OB_SmokeAlarm_Interconnected'));
+ok(kinds('OB_Window_ClearOpeningArea') === 'wrong-type', 'wrong-type: ' + kinds('OB_Window_ClearOpeningArea'));
+ok(kinds('OB_Guard_InfillMaxOpening') === 'instance-type', 'instance-type: ' + kinds('OB_Guard_InfillMaxOpening'));
 ok(kinds('Fire Rating') === 'bad-pattern', 'fire rating: ' + kinds('Fire Rating'));
 ok(prob('Fire Rating', 'bad-pattern').elements.join() === '901', 'bad-pattern element 901');
 ok(!q.params.some(p => /Obstruction|Comments/.test(p.name)), 'non-OpenBEP names ignored');
@@ -73,7 +73,7 @@ ok(qf.limits.length === 3, 'three limits for a flat file: ' + qf.limits.join(' |
 ok(!qf.params.some(p => p.problems.some(x => /shared|guid|type/.test(x.kind))), 'no sharing, type or instance-type findings in a flat file');
 
 // An IFC conversion through VIM's converter: types mostly blank, storage all 0, everything marked "type".
-const ifc = { dName: ['OB_Headroom', 'OB_MajorOccupancy', 'OB_SleepingRoom', 'Area', 'Name'], dType: ['', '', '', 'Double', 'String'], dGuid: ['', '', '', '', ''], dShared: ['false', 'false', 'false', 'false', 'false'], dInst: ['false', 'false', 'false', 'false', 'false'], dStorage: [0, 0, 0, 0, 0], pEl: [1], pVal: ['2100|2100'], pDesc: [0] };
+const ifc = { dName: ['OB_Headroom', 'OB_MajorOccupancy', 'OB_Room_Sleeping', 'Area', 'Name'], dType: ['', '', '', 'Double', 'String'], dGuid: ['', '', '', '', ''], dShared: ['false', 'false', 'false', 'false', 'false'], dInst: ['false', 'false', 'false', 'false', 'false'], dStorage: [0, 0, 0, 0, 0], pEl: [1], pVal: ['2100|2100'], pDesc: [0] };
 const qi = quality(ifc, ref);
 ok(qi.limits.length === 3 && /no data type/.test(qi.limits.join()), 'IFC file: three limits, types mostly blank: ' + qi.limits.join(' | '));
 ok(!qi.params.some(p => p.problems.some(x => /shared|guid|type/.test(x.kind))), 'IFC file: no storage-type or instance-type findings');

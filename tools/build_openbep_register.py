@@ -93,7 +93,7 @@ def main():
             return
         if element and p['status'] in ('exists', 'builtin', 'extend'):
             have = set(p['elements']) | set(p.get('proposed_elements', []))
-            miss = [e for e in ELEMENT_TYPES[element] if e not in have]
+            miss = [e for e in ELEMENT_TYPES[element] if e.lower() not in {h.lower() for h in have}]   # OpenBEP writes both 'Project Information' and 'Project information'
             # an element that maps to several OpenBEP types (a wall or a floor; project or site) needs only one of them
             if len(miss) < len(ELEMENT_TYPES[element]): miss = []
             if miss: warns.append(f'{where}: {n} is needed on {", ".join(miss)} but OpenBEP gives it only to {", ".join(p["elements"]) or "nothing"}')

@@ -21,14 +21,14 @@
       "guid": "openbep"
     },
     {
-      "name": "OB_RoomUse",
+      "name": "OB_Room_Use",
       "on": "Rooms",
       "type": "Text",
       "binding": "instance",
       "guid": "openbep"
     },
     {
-      "name": "OB_SleepingRoom",
+      "name": "OB_Room_Sleeping",
       "on": "Rooms",
       "type": "YesNo",
       "binding": "instance",
@@ -58,16 +58,16 @@
       "defect": "wrong-type"
     },
     {
-      "name": "OB_Interconected",
+      "name": "OB_SmokeAlarm_Interconected",
       "on": "Rooms",
       "type": "YesNo",
       "binding": "instance",
       "guid": "random",
       "defect": "near-miss",
-      "of": "OB_Interconnected"
+      "of": "OB_SmokeAlarm_Interconnected"
     },
     {
-      "name": "OB_ClearOpeningArea",
+      "name": "OB_Window_ClearOpeningArea",
       "on": "Windows",
       "type": "Area",
       "binding": "instance",
@@ -82,8 +82,8 @@
       "y_mm": 2000,
       "values": {
         "OB_MajorOccupancy": "C",
-        "OB_RoomUse": "Bedroom",
-        "OB_SleepingRoom": 1,
+        "OB_Room_Use": "Bedroom",
+        "OB_Room_Sleeping": 1,
         "OB_SpaceClassification": "13-55 11 11",
         "OB_OccupantLoad": "2"
       }
@@ -94,8 +94,8 @@
       "y_mm": 2000,
       "values": {
         "OB_MajorOccupancy": "Residential",
-        "OB_RoomUse": "TBD",
-        "OB_SleepingRoom": 1,
+        "OB_Room_Use": "TBD",
+        "OB_Room_Sleeping": 1,
         "OB_SpaceClassification": "Den"
       }
     },
@@ -115,7 +115,7 @@
       "x_mm": 1750,
       "sill_mm": 900,
       "values": {
-        "OB_ClearOpeningArea": 0.25
+        "OB_Window_ClearOpeningArea": 0.25
       }
     }
   ],
@@ -136,7 +136,7 @@
         ]
       },
       {
-        "param": "OB_Interconnected",
+        "param": "OB_SmokeAlarm_Interconnected",
         "kind": "near-miss",
         "routes": [
           "native"
@@ -148,12 +148,12 @@
         "value": "Residential"
       },
       {
-        "param": "OB_RoomUse",
+        "param": "OB_Room_Use",
         "kind": "placeholder",
         "value": "TBD"
       },
       {
-        "param": "OB_RoomUse",
+        "param": "OB_Room_Use",
         "kind": "empty",
         "room": "Hall",
         "routes": [
@@ -177,7 +177,7 @@
         "check": "bedroom window opening",
         "result": "fail",
         "where": "Bedroom",
-        "why": "OB_ClearOpeningArea 0.25 m2 is under 0.35 m2",
+        "why": "OB_Window_ClearOpeningArea 0.25 m2 is under 0.35 m2",
         "rule": "bedroom-escape-size",
         "routes": [
           "ifc"
@@ -187,7 +187,7 @@
         "check": "bedroom window opening",
         "result": "missing-info",
         "where": "Den",
-        "why": "OB_SleepingRoom is Yes and the Den has no window",
+        "why": "OB_Room_Sleeping is Yes and the Den has no window",
         "rule": "bedroom-escape-size",
         "routes": [
           "ifc"
@@ -202,7 +202,7 @@
     ],
     "cannot_see": [
       {
-        "param": "OB_ClearOpeningArea",
+        "param": "OB_Window_ClearOpeningArea",
         "kind": "instance-type",
         "why": "Neither route shows it: the native Revit 2020 VIM export without geometry leaves out family instances, and the IFC export writes the value on the window without saying whether it was a type or instance parameter."
       }

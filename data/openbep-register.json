@@ -3,15 +3,15 @@
  "openbep": {
   "source": "https://github.com/SamuelAB/openbep/blob/main/names/openbep-parameters.csv",
   "version": "v0.1",
-  "parameters": 485,
-  "shared": 397,
-  "checked": "2026-12-15"
+  "parameters": 509,
+  "shared": 421,
+  "checked": "2026-12-16"
  },
  "counts": {
-  "new": 56,
+  "new": 37,
   "extend": 10,
   "builtin_to_add": 2,
-  "exists": 38,
+  "exists": 62,
   "builtin": 24
  },
  "elements": [
@@ -42,7 +42,7 @@
    "revit_category": "Fire Alarm Devices",
    "family": "OpenBEP_FireAlarmDevice_Smoke-CO-Alarm",
    "family_status": "new",
-   "ifc": "IfcSensor, PredefinedType SMOKESENSOR, with OB_DetectorType Smoke-CO-Combination",
+   "ifc": "IfcSensor, PredefinedType SMOKESENSOR, with OB_FireAlarmDevice_DetectorType Smoke-CO-Combination",
    "listing": "CAN/ULC-S531 and CSA 6.19",
    "our_reader": "read as a smoke alarm"
   },
@@ -92,7 +92,7 @@
    "family": "",
    "family_status": "none",
    "ifc": "IfcSpace",
-   "our_reader": "IfcSpace; the VIM reader takes OB_SleepingRoom and OB_RoomUse first and falls back to the room name; the IFC reader still uses the name"
+   "our_reader": "IfcSpace; the VIM reader takes OB_Room_Sleeping and OB_Room_Use first and falls back to the room name; the IFC reader still uses the name"
   },
   {
    "id": "door",
@@ -170,12 +170,12 @@
      "element": "project",
      "params": [
       {
-       "name": "OB_Municipality",
+       "name": "OB_Site_Municipality",
        "use": "sets the place",
        "reads": true
       },
       {
-       "name": "OB_ProvinceTerritory",
+       "name": "OB_Site_ProvinceTerritory",
        "use": "sets the place",
        "reads": true
       },
@@ -185,22 +185,22 @@
        "reads": true
       },
       {
-       "name": "OB_DwellingUnits",
+       "name": "OB_Building_DwellingUnits",
        "use": "homes in the building",
        "reads": true
       },
       {
-       "name": "OB_SecondarySuite",
+       "name": "OB_Building_SecondarySuite",
        "use": "lighter rules between the two homes",
        "reads": true
       },
       {
-       "name": "OB_StoreysAboveGrade",
+       "name": "OB_Building_StoreysAboveGrade",
        "use": "building height",
        "reads": true
       },
       {
-       "name": "OB_BuildingArea",
+       "name": "OB_Building_Area",
        "use": "Part 3 or Part 9",
        "reads": true
       },
@@ -215,17 +215,17 @@
        "reads": true
       },
       {
-       "name": "OB_SmokeAlarmsModelled",
+       "name": "OB_Building_SmokeAlarmsModelled",
        "use": "whether missing alarms are a failure",
        "reads": true
       },
       {
-       "name": "OB_ZoneCode",
+       "name": "OB_Zoning_Zone",
        "use": "zoning",
        "reads": true
       },
       {
-       "name": "OB_GradeElevation",
+       "name": "OB_Site_GradeElevation",
        "use": "storeys and drops",
        "reads": false
       },
@@ -246,16 +246,16 @@
      "params": [
       {
        "name": "Name",
-       "use": "room use, guessed from the name when OB_RoomUse and OB_SleepingRoom are blank",
+       "use": "room use, guessed from the name when OB_Room_Use and OB_Room_Sleeping are blank",
        "reads": true
       },
       {
-       "name": "OB_RoomUse",
+       "name": "OB_Room_Use",
        "use": "room use, without guessing",
        "reads": true
       },
       {
-       "name": "OB_SleepingRoom",
+       "name": "OB_Room_Sleeping",
        "use": "bedroom rules",
        "reads": true
       },
@@ -270,12 +270,12 @@
        "reads": true
       },
       {
-       "name": "OB_SuiteId",
+       "name": "OB_Room_Suite",
        "use": "which home the room is in; blank for shared corridors and stairs",
        "reads": true
       },
       {
-       "name": "OB_ClearWidth",
+       "name": "OB_Room_ClearWidth",
        "use": "corridor and hallway clear width",
        "reads": true
       }
@@ -325,7 +325,7 @@
        "reads": true
       },
       {
-       "name": "OB_InfillMaxOpening",
+       "name": "OB_Guard_InfillMaxOpening",
        "use": "openings a child can fall through",
        "reads": false
       },
@@ -335,7 +335,7 @@
        "reads": false
       },
       {
-       "name": "OB_Climbable",
+       "name": "OB_Guard_Climbable",
        "use": "footholds",
        "reads": false
       }
@@ -355,7 +355,7 @@
        "reads": true
       },
       {
-       "name": "OB_ClearOpeningWidth",
+       "name": "OB_Door_ClearWidth",
        "use": "clear opening",
        "reads": false
       },
@@ -375,17 +375,17 @@
      "element": "window",
      "params": [
       {
-       "name": "OB_EgressWindow",
+       "name": "OB_Window_Egress",
        "use": "which window is the bedroom's way out",
        "reads": false
       },
       {
-       "name": "OB_ClearOpeningArea",
+       "name": "OB_Window_ClearOpeningArea",
        "use": "escape window size",
        "reads": false
       },
       {
-       "name": "OB_ClearOpeningMinDimension",
+       "name": "OB_Window_ClearOpeningMinDimension",
        "use": "escape window smallest side",
        "reads": false
       },
@@ -410,12 +410,12 @@
        "reads": true
       },
       {
-       "name": "OB_DetectorType",
+       "name": "OB_FireAlarmDevice_DetectorType",
        "use": "smoke, CO or both",
        "reads": false
       },
       {
-       "name": "OB_Interconnected",
+       "name": "OB_SmokeAlarm_Interconnected",
        "use": "all sound together",
        "reads": false
       },
@@ -460,7 +460,7 @@
        "reads": false
       },
       {
-       "name": "OB_SeparatesSuites",
+       "name": "OB_Wall_SeparatesSuites",
        "use": "what the separation stands between (home / home, home / corridor)",
        "reads": true
       }
@@ -478,7 +478,7 @@
      "element": "room",
      "params": [
       {
-       "name": "OB_RoomUse",
+       "name": "OB_Room_Use",
        "use": "how many people and what they do",
        "reads": false
       },
@@ -488,7 +488,7 @@
        "reads": false
       },
       {
-       "name": "OB_SleepingRoom",
+       "name": "OB_Room_Sleeping",
        "use": "slow to wake",
        "reads": false
       },
@@ -508,7 +508,7 @@
      "element": "door",
      "params": [
       {
-       "name": "OB_ClearOpeningWidth",
+       "name": "OB_Door_ClearWidth",
        "use": "flow through the door",
        "reads": false
       },
@@ -553,12 +553,12 @@
      "element": "window",
      "params": [
       {
-       "name": "OB_EgressWindow",
+       "name": "OB_Window_Egress",
        "use": "second way out of a bedroom",
        "reads": false
       },
       {
-       "name": "OB_ClearOpeningArea",
+       "name": "OB_Window_ClearOpeningArea",
        "use": "big enough to climb through",
        "reads": false
       }
@@ -568,12 +568,12 @@
      "element": "smoke-alarm",
      "params": [
       {
-       "name": "OB_DetectorType",
+       "name": "OB_FireAlarmDevice_DetectorType",
        "use": "when people are warned",
        "reads": false
       },
       {
-       "name": "OB_Interconnected",
+       "name": "OB_SmokeAlarm_Interconnected",
        "use": "when people far away are warned",
        "reads": false
       },
@@ -616,17 +616,17 @@
        "reads": false
       },
       {
-       "name": "OB_RoomUse",
+       "name": "OB_Room_Use",
        "use": "where fires start and how often",
        "reads": false
       },
       {
-       "name": "OB_FireGrowthRate",
+       "name": "OB_Room_FireGrowthRate",
        "use": "design fire",
        "reads": false
       },
       {
-       "name": "OB_FireLoadDensity",
+       "name": "OB_Room_FireLoadDensity",
        "use": "how long it burns",
        "reads": false
       },
@@ -641,7 +641,7 @@
      "element": "door",
      "params": [
       {
-       "name": "OB_ClearOpeningWidth",
+       "name": "OB_Door_ClearWidth",
        "use": "opening the smoke passes",
        "reads": false
       },
@@ -656,7 +656,7 @@
        "reads": false
       },
       {
-       "name": "OB_HoldOpenDevice",
+       "name": "OB_Door_HoldOpenDevice",
        "use": "held open until the alarm",
        "reads": false
       },
@@ -696,7 +696,7 @@
      "element": "smoke-alarm",
      "params": [
       {
-       "name": "OB_DetectorType",
+       "name": "OB_FireAlarmDevice_DetectorType",
        "use": "photoelectric or ionization",
        "reads": false
       },
@@ -711,7 +711,7 @@
        "reads": false
       },
       {
-       "name": "OB_Interconnected",
+       "name": "OB_SmokeAlarm_Interconnected",
        "use": "all sound together",
        "reads": false
       }
@@ -731,7 +731,7 @@
        "reads": false
       },
       {
-       "name": "OB_ResponseTimeIndex",
+       "name": "OB_Sprinkler_ResponseTimeIndex",
        "use": "how fast it opens",
        "reads": false
       },
@@ -764,7 +764,7 @@
        "reads": true
       },
       {
-       "name": "OB_SlipResistance",
+       "name": "OB_Floor_SlipResistance",
        "use": "how slippery",
        "reads": false
       },
@@ -774,7 +774,7 @@
        "reads": false
       },
       {
-       "name": "OB_WaterDepth",
+       "name": "OB_Room_WaterDepth",
        "use": "pools and drowning",
        "reads": false
       }
@@ -789,12 +789,12 @@
        "reads": true
       },
       {
-       "name": "OB_ClearOpeningWidth",
+       "name": "OB_Door_ClearWidth",
        "use": "clear width for a wheelchair",
        "reads": false
       },
       {
-       "name": "OB_ThresholdHeight",
+       "name": "OB_Door_ThresholdHeight",
        "use": "threshold a wheelchair cannot cross",
        "reads": false
       },
@@ -839,12 +839,12 @@
        "reads": true
       },
       {
-       "name": "OB_InfillMaxOpening",
+       "name": "OB_Guard_InfillMaxOpening",
        "use": "falls through",
        "reads": false
       },
       {
-       "name": "OB_Climbable",
+       "name": "OB_Guard_Climbable",
        "use": "children climbing",
        "reads": false
       },
@@ -887,22 +887,22 @@
        "reads": false
       },
       {
-       "name": "OB_Municipality",
+       "name": "OB_Site_Municipality",
        "use": "",
        "reads": true
       },
       {
-       "name": "OB_ProvinceTerritory",
+       "name": "OB_Site_ProvinceTerritory",
        "use": "",
        "reads": true
       },
       {
-       "name": "OB_ApplicableCode",
+       "name": "OB_Code_Applicable",
        "use": "code in force",
        "reads": false
       },
       {
-       "name": "OB_CodePart",
+       "name": "OB_Code_Part",
        "use": "Part 3 or Part 9",
        "reads": false
       },
@@ -917,82 +917,82 @@
        "reads": false
       },
       {
-       "name": "OB_ZoneCode",
+       "name": "OB_Zoning_Zone",
        "use": "",
        "reads": true
       },
       {
-       "name": "OB_ZoningBylaw",
+       "name": "OB_Zoning_Bylaw",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_ZoneUses",
+       "name": "OB_Zoning_Uses",
        "use": "what the zone allows",
        "reads": false
       },
       {
-       "name": "OB_DwellingUnitsMin",
+       "name": "OB_Zoning_DwellingUnitsMin",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_DwellingUnitsMax",
+       "name": "OB_Zoning_DwellingUnitsMax",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_HeightMax",
+       "name": "OB_Zoning_HeightMax",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_BuildingHeight",
+       "name": "OB_Building_Height",
        "use": "height to compare",
        "reads": false
       },
       {
-       "name": "OB_StoreysMax",
+       "name": "OB_Zoning_StoreysMax",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_StoreysMin",
+       "name": "OB_Zoning_StoreysMin",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_SetbackFront",
+       "name": "OB_Zoning_SetbackFront",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_SetbackSide",
+       "name": "OB_Zoning_SetbackSide",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_SetbackRear",
+       "name": "OB_Zoning_SetbackRear",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_LotCoverageMax",
+       "name": "OB_Zoning_LotCoverageMax",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_LotCoverageMin",
+       "name": "OB_Zoning_LotCoverageMin",
        "use": "",
        "reads": false
       },
       {
-       "name": "OB_LimitingDistance",
+       "name": "OB_ExteriorWall_LimitingDistance",
        "use": "windows allowed near the lot line",
        "reads": false
       },
       {
-       "name": "OB_FireStationDriveTime",
+       "name": "OB_Site_FireStationDriveTime",
        "use": "fire department response",
        "reads": false
       }
@@ -1003,36 +1003,36 @@
  ],
  "goals": {
   "escape": [
-   "OB_RoomUse",
+   "OB_Room_Use",
    "OB_OccupantLoad",
-   "OB_SleepingRoom",
-   "OB_ClearOpeningWidth",
+   "OB_Room_Sleeping",
+   "OB_Door_ClearWidth",
    "OB_FireExit",
    "Actual Riser Height",
    "Actual Tread Depth",
    "Actual Run Width / Width",
    "OB_PartOfAnExit",
-   "OB_EgressWindow",
+   "OB_Window_Egress",
    "OB_Sprinklered"
   ],
   "smoke": [
    "Volume",
-   "OB_RoomUse",
-   "OB_FireGrowthRate",
-   "OB_FireLoadDensity",
+   "OB_Room_Use",
+   "OB_Room_FireGrowthRate",
+   "OB_Room_FireLoadDensity",
    "OB_SelfClosing",
    "OB_SmokeStop",
-   "OB_HoldOpenDevice",
+   "OB_Door_HoldOpenDevice",
    "OB_NormallyOpen",
    "OB_FireCompartmentBoundary",
    "OB_FireResistanceRating_min",
    "OB_SurfaceFlameSpreadRating",
    "OB_Sprinklered",
-   "OB_ResponseTimeIndex"
+   "OB_Sprinkler_ResponseTimeIndex"
   ],
   "access": [
-   "OB_ClearOpeningWidth",
-   "OB_ThresholdHeight",
+   "OB_Door_ClearWidth",
+   "OB_Door_ThresholdHeight",
    "OB_BarrierFree",
    "OB_BarrierFreeFeatures",
    "Ramp Max Slope (1/x)",
@@ -1045,19 +1045,22 @@
    "Actual Tread Depth",
    "Railing Height",
    "OB_InfillType",
-   "OB_InfillMaxOpening",
-   "OB_Climbable",
+   "OB_Guard_InfillMaxOpening",
+   "OB_Guard_Climbable",
    "OB_NonSlipSurface",
-   "OB_SlipResistance",
-   "OB_ThresholdHeight",
+   "OB_Floor_SlipResistance",
+   "OB_Stair_SlipResistance",
+   "OB_Ramp_SlipResistance",
+   "OB_Door_ThresholdHeight",
    "OB_Headroom",
    "OB_HandrailDiameter",
-   "OB_WaterDepth"
+   "OB_Room_WaterDepth",
+   "OB_Equipment_WaterDepth"
   ],
   "neighbours": [
-   "OB_LimitingDistance",
+   "OB_ExteriorWall_LimitingDistance",
    "OB_CombustibleConstruction",
-   "OB_CombustibleCladding",
+   "OB_ExteriorWall_CombustibleCladding",
    "OB_FireResistanceRating_min",
    "OB_GlazingMakeUp",
    "OB_FireProtectionRating_min",
@@ -1074,55 +1077,56 @@
    "OB_DesignLiveLoad"
   ],
   "ignition": [
-   "OB_ClearanceToCombustibles",
+   "OB_Appliance_ClearanceToCombustibles",
    "OB_ListingCertification",
    "OB_CombustibleConstruction",
    "OB_EnergySourceFuel"
   ],
   "alarm": [
-   "OB_DetectorType",
+   "OB_FireAlarmDevice_DetectorType",
    "OB_ListingCertification",
-   "OB_Interconnected",
+   "OB_SmokeAlarm_Interconnected",
    "OB_PowerSource",
    "OB_SoundPressureLevelDBA",
-   "OB_AudibleSignalPattern",
+   "OB_FireAlarmDevice_AudibleSignalPattern",
    "OB_VisualSignalIntensity",
    "OB_DetectionSetPoint",
    "OB_CoverageArea",
    "Elevation from Level",
-   "OB_SleepingRoom",
+   "OB_Room_Sleeping",
    "OB_STC",
    "Unbounded Height"
   ],
   "moisture": [
    "Structure (compound structure)",
    "Thermal Resistance (R) - analytical properties",
-   "OB_VapourPermeance",
+   "OB_Material_VapourPermeance",
    "OB_AirLeakageRate",
-   "OB_AirChangesAt50Pa"
+   "OB_Building_AirChangesAt50Pa"
   ],
   "air": [
    "Volume",
-   "OB_RoomUse",
+   "OB_Room_Use",
    "Flow",
-   "OB_AirChangesAt50Pa",
-   "OB_SoilGasBarrier"
+   "OB_Building_AirChangesAt50Pa",
+   "OB_Floor_SoilGasBarrier"
   ],
   "hazards": [
-   "OB_SurfaceTemperatureMax",
-   "OB_Weatherstripped",
+   "OB_Appliance_SurfaceTemperatureMax",
+   "OB_Door_Weatherstripped",
    "OB_SelfClosing",
-   "OB_RoomUse"
+   "OB_Room_Use"
   ],
   "security": [
-   "OB_ForcedEntryResistant",
+   "OB_Door_ForcedEntryResistant",
+   "OB_Window_ForcedEntryResistant",
    "OB_HardwareSet",
    "Sill Height",
    "OB_OperationType"
   ],
   "sanitation": [
    "Fixture Units (plumbing connector / family)",
-   "OB_BackflowPreventionType"
+   "OB_Valve_BackflowPreventionType"
   ],
   "structure": [
    "Structure (compound structure)",
@@ -1136,7 +1140,7 @@
    "Thermal Resistance (R) - analytical properties",
    "Solar Heat Gain Coefficient - analytical properties",
    "OB_AirLeakageRate",
-   "OB_AirChangesAt50Pa",
+   "OB_Building_AirChangesAt50Pa",
    "OB_ThermalEfficiencyPercent",
    "OB_EnergySourceFuel"
   ],
@@ -1149,13 +1153,63 @@
   "comfort": [
    "Thermal Resistance (R) - analytical properties",
    "Thermal Transmittance (U) - analytical properties",
-   "OB_AirChangesAt50Pa"
+   "OB_Building_AirChangesAt50Pa"
   ],
   "site": []
  },
  "params": [
   {
-   "name": "OB_AirChangesAt50Pa",
+   "name": "OB_Appliance_ClearanceToCombustibles",
+   "status": "new",
+   "label": "Clearance to combustibles",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Boilers",
+    "Domestic water heaters",
+    "Specialty and owner equipment"
+   ],
+   "values": [],
+   "why": "Fireplaces, stoves and heaters must stay a listed distance from anything that burns.",
+   "fr": "OB_Appareil_DegagementCombustibles",
+   "proposed_by": [
+    "Prove it: ignition"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:ignition"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Appliance_SurfaceTemperatureMax",
+   "status": "new",
+   "label": "Maximum surface temperature",
+   "type": "HVAC_TEMPERATURE",
+   "unit": "°C",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Boilers",
+    "Domestic water heaters",
+    "Specialty and owner equipment"
+   ],
+   "values": [],
+   "why": "Hot surfaces people can touch (burns) and that can ignite nearby materials.",
+   "fr": "OB_Appareil_TemperatureSurfaceMax",
+   "proposed_by": [
+    "Prove it: hazards"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:hazards"
+   ],
+   "type_words": "temperature"
+  },
+  {
+   "name": "OB_Building_AirChangesAt50Pa",
    "status": "new",
    "label": "Airtightness (air changes at 50 Pa)",
    "type": "NUMBER",
@@ -1167,7 +1221,7 @@
    ],
    "values": [],
    "why": "Whole-house airtightness from the blower-door test. Energy, comfort, moisture and indoor air all use it.",
-   "fr": "OB_RenouvellementsAir50Pa",
+   "fr": "OB_Batiment_RenouvellementsAir50Pa",
    "proposed_by": [
     "Prove it: energy",
     "Prove it: air"
@@ -1182,10 +1236,34 @@
    "type_words": "number"
   },
   {
-   "name": "OB_ApplicableCode",
+   "name": "OB_Building_Height",
    "status": "new",
-   "label": "Applicable code",
-   "type": "TEXT",
+   "label": "Building height (zoning)",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Height of the building as the zoning by-law measures it, to compare with OB_Zoning_HeightMax. Revit has no built-in for it.",
+   "fr": "OB_Batiment_Hauteur",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Building_SecondarySuite",
+   "status": "new",
+   "label": "Secondary suite",
+   "type": "YESNO",
    "unit": "",
    "instance": "instance",
    "elements": [],
@@ -1193,8 +1271,57 @@
     "Project Information"
    ],
    "values": [],
-   "why": "The code edition the design follows, for example NBC 2020 as adopted by New Brunswick.",
-   "fr": "OB_CodeApplicable",
+   "why": "A house with a secondary suite gets lighter fire and sound rules between the two homes. Only the designer can declare it.",
+   "fr": "OB_Batiment_LogementAccessoire",
+   "proposed_by": [
+    "Check a house"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Building_SmokeAlarmsModelled",
+   "status": "new",
+   "label": "Smoke alarms modelled",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Says the model shows every smoke alarm, so 'none found' means none, not 'not drawn yet'.",
+   "fr": "OB_Batiment_AvertisseursModelises",
+   "proposed_by": [
+    "Check a house"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Code_Part",
+   "status": "new",
+   "label": "Code part",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [
+    "Part 3",
+    "Part 9"
+   ],
+   "why": "Large buildings follow Part 3, houses and small buildings Part 9. The checker works it out; the designer can confirm it.",
+   "fr": "OB_Code_Partie",
    "proposed_by": [
     "Check a house"
    ],
@@ -1205,7 +1332,176 @@
    "type_words": "text"
   },
   {
-   "name": "OB_AudibleSignalPattern",
+   "name": "OB_Door_ForcedEntryResistant",
+   "status": "new",
+   "label": "Forced-entry resistant",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Doors"
+   ],
+   "values": [],
+   "why": "Entrance doors and reachable windows of homes must resist forced entry (deadbolt, strike plate, solid frame).",
+   "fr": "OB_Porte_ResistanceEffraction",
+   "proposed_by": [
+    "Prove it: security"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:security"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Door_HoldOpenDevice",
+   "status": "new",
+   "label": "Hold-open device",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Doors"
+   ],
+   "values": [],
+   "why": "A self-closing door held open by a magnet that lets go when the alarm sounds. Smoke spreads very differently through it.",
+   "fr": "OB_Porte_DispositifRetenue",
+   "proposed_by": [
+    "Simulate smoke and escape"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:smoke",
+    "tool:smoke"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Door_ThresholdHeight",
+   "status": "new",
+   "label": "Threshold height",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Doors"
+   ],
+   "values": [],
+   "why": "A threshold over 13 mm stops a wheelchair and trips people.",
+   "fr": "OB_Porte_HauteurSeuil",
+   "proposed_by": [
+    "Prove it: access",
+    "Prove it: falls"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:access",
+    "goal:falls",
+    "tool:walk"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Door_Weatherstripped",
+   "status": "new",
+   "label": "Weatherstripped",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Doors"
+   ],
+   "values": [],
+   "why": "The door between an attached garage and the home must be tight-fitting and weatherstripped to keep exhaust gas out.",
+   "fr": "OB_Porte_CoupeFroid",
+   "proposed_by": [
+    "Prove it: hazards"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:hazards"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Equipment_WaterDepth",
+   "status": "new",
+   "label": "Water depth",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Specialty and owner equipment"
+   ],
+   "values": [],
+   "why": "Drowning risk for the falls walk-through: pools, hot tubs and ponds.",
+   "fr": "OB_Equipement_ProfondeurEau",
+   "proposed_by": [
+    "Prove it: falls"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:falls"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_ExteriorWall_CombustibleCladding",
+   "status": "new",
+   "label": "Combustible cladding",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Exterior walls"
+   ],
+   "values": [],
+   "why": "Close to the property line the cladding must not burn. OB_CombustibleConstruction covers the whole assembly, not the face.",
+   "fr": "OB_MurExterieur_RevetementCombustible",
+   "proposed_by": [
+    "Prove it: neighbours"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:neighbours"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_ExteriorWall_LimitingDistance",
+   "status": "new",
+   "label": "Limiting distance",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Exterior walls"
+   ],
+   "values": [],
+   "why": "Distance from the wall to the property line it faces. Sets how much window the wall may have and how fire-resistant it must be.",
+   "fr": "OB_MurExterieur_DistanceLimitative",
+   "proposed_by": [
+    "Check a house",
+    "Prove it: neighbours"
+   ],
+   "was": [
+    "OB_ExteriorWall_LimitingDistance"
+   ],
+   "used_by": [
+    "goal:neighbours",
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_FireAlarmDevice_AudibleSignalPattern",
    "status": "new",
    "label": "Audible signal pattern",
    "type": "TEXT",
@@ -1221,7 +1517,7 @@
     "Temporal-4"
    ],
    "why": "The kind of sound: smoke alarms use the three-beep temporal pattern, CO alarms four beeps. People must recognise it as a fire signal.",
-   "fr": "OB_SignalSonoreType",
+   "fr": "OB_DispositifAlarme_SignalSonore",
    "proposed_by": [
     "Gather all missing OpenBEP parameters"
    ],
@@ -1232,284 +1528,7 @@
    "type_words": "text"
   },
   {
-   "name": "OB_BackflowPreventionType",
-   "status": "new",
-   "label": "Backflow prevention type",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Valves and pipe accessories"
-   ],
-   "values": [
-    "AirGap",
-    "DoubleCheck",
-    "ReducedPressure",
-    "VacuumBreaker"
-   ],
-   "why": "Keeps dirty water from flowing back into drinking water.",
-   "fr": "OB_TypeAntiRefoulement",
-   "proposed_by": [
-    "Prove it: sanitation"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:sanitation"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_BuildingArea",
-   "status": "new",
-   "label": "Building area (footprint)",
-   "type": "AREA",
-   "unit": "m²",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "The largest area inside the outside walls above ground. Decides Part 3 or Part 9 and many fire rules.",
-   "fr": "OB_AireBatiment",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [
-    "OB_BuildingArea_m2"
-   ],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "area"
-  },
-  {
-   "name": "OB_BuildingHeight",
-   "status": "new",
-   "label": "Building height (zoning)",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Height of the building as the zoning by-law measures it, to compare with OB_HeightMax. Revit has no built-in for it.",
-   "fr": "OB_HauteurBatiment",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_ClearanceToCombustibles",
-   "status": "new",
-   "label": "Clearance to combustibles",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Boilers",
-    "Domestic water heaters",
-    "Specialty and owner equipment"
-   ],
-   "values": [],
-   "why": "Fireplaces, stoves and heaters must stay a listed distance from anything that burns.",
-   "fr": "OB_DegagementMateriauxCombustibles",
-   "proposed_by": [
-    "Prove it: ignition"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:ignition"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_ClearOpeningArea",
-   "status": "new",
-   "label": "Clear opening area",
-   "type": "AREA",
-   "unit": "m²",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Windows and skylights"
-   ],
-   "values": [],
-   "why": "An escape window needs 0.35 m² of clear opening when open, not the nominal size.",
-   "fr": "OB_SurfaceOuvertureLibre",
-   "proposed_by": [
-    "Simulate smoke and escape",
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker",
-    "tool:escape"
-   ],
-   "type_words": "area"
-  },
-  {
-   "name": "OB_ClearOpeningMinDimension",
-   "status": "new",
-   "label": "Clear opening, smallest side",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Windows and skylights"
-   ],
-   "values": [],
-   "why": "An escape window also needs no side smaller than 380 mm.",
-   "fr": "OB_OuvertureLibreCoteMin",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_ClearOpeningWidth",
-   "status": "new",
-   "label": "Clear opening width",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Doors"
-   ],
-   "values": [],
-   "why": "The code sizes doors by the clear width with the door open (stop to leaf), not the nominal width. The checker and every escape and wheelchair simulation need it.",
-   "fr": "OB_LargeurPassageLibre",
-   "proposed_by": [
-    "Simulate smoke and escape",
-    "Check a house",
-    "Prove it: access"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:access",
-    "goal:escape",
-    "tool:checker",
-    "tool:escape",
-    "tool:smoke",
-    "tool:walk"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_ClearWidth",
-   "status": "new",
-   "label": "Clear width of a corridor",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Rooms and spaces"
-   ],
-   "values": [],
-   "why": "Narrowest clear width of a hallway or corridor, after closets, radiators and handrails. Room geometry gives the wall-to-wall width, not the clear width the code measures (NBC 9.9.3.3, 9.8.2.1).",
-   "fr": "OB_LargeurLibre",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_Climbable",
-   "status": "new",
-   "label": "Climbable",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Railings, guards and handrails"
-   ],
-   "values": [],
-   "why": "Guards in homes must not have footholds a child can climb between 140 and 900 mm.",
-   "fr": "OB_Escaladable",
-   "proposed_by": [
-    "Prove it: falls"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:falls",
-    "tool:checker",
-    "tool:walk"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_CodePart",
-   "status": "new",
-   "label": "Code part",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [
-    "Part 3",
-    "Part 9"
-   ],
-   "why": "Large buildings follow Part 3, houses and small buildings Part 9. The checker works it out; the designer can confirm it.",
-   "fr": "OB_PartieCode",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_CombustibleCladding",
-   "status": "new",
-   "label": "Combustible cladding",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Exterior walls"
-   ],
-   "values": [],
-   "why": "Close to the property line the cladding must not burn. OB_CombustibleConstruction covers the whole assembly, not the face.",
-   "fr": "OB_RevetementCombustible",
-   "proposed_by": [
-    "Prove it: neighbours"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:neighbours"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_DetectorType",
+   "name": "OB_FireAlarmDevice_DetectorType",
    "status": "new",
    "label": "Detector type",
    "type": "TEXT",
@@ -1528,7 +1547,7 @@
     "Smoke-Photoelectric"
    ],
    "why": "What the device senses. Smoke alarms are now required in every bedroom, CO alarms near bedrooms; photoelectric and ionization react at different times in the simulation.",
-   "fr": "OB_TypeDetecteur",
+   "fr": "OB_DispositifAlarme_TypeDetecteur",
    "proposed_by": [
     "Simulate smoke and escape",
     "Check a house"
@@ -1543,104 +1562,146 @@
    "type_words": "text"
   },
   {
-   "name": "OB_DwellingUnits",
+   "name": "OB_Floor_SeparatesSuites",
    "status": "new",
-   "label": "Dwelling units",
-   "type": "INTEGER",
+   "label": "Spaces the wall separates",
+   "type": "TEXT",
    "unit": "",
    "instance": "instance",
    "elements": [],
    "proposed_elements": [
-    "Project Information"
+    "Floors and structural slabs"
    ],
    "values": [],
-   "why": "Number of homes in the building. Changes exits, separations, alarms and sound rules.",
-   "fr": "OB_NombreLogements",
+   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_Room_Suite of each home, or the OB_Room_Use of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
+   "fr": "OB_Plancher_SepareSuites",
    "proposed_by": [
     "Check a house"
    ],
    "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "whole number"
+   "used_by": [],
+   "type_words": "text"
   },
   {
-   "name": "OB_DwellingUnitsMax",
+   "name": "OB_Floor_SlipResistance",
    "status": "new",
-   "label": "Most homes the zone allows",
-   "type": "INTEGER",
+   "label": "Slip resistance (wet DCOF)",
+   "type": "NUMBER",
    "unit": "",
-   "instance": "instance",
+   "instance": "type",
    "elements": [],
    "proposed_elements": [
-    "Project Information"
+    "Floors and structural slabs"
    ],
    "values": [],
-   "why": "Greatest number of homes the zone allows in one building.",
-   "fr": "OB_LogementsMax",
+   "why": "A number instead of yes or no, so the walk-through can weigh how slippery a wet floor is (dynamic coefficient of friction, ANSI A326.3).",
+   "fr": "OB_Plancher_ResistanceGlissance",
    "proposed_by": [
-    "Check a house",
-    "Look up zoning"
+    "Prove it: falls"
    ],
    "was": [],
    "used_by": [
-    "tool:project"
+    "goal:falls",
+    "tool:walk"
    ],
-   "type_words": "whole number"
+   "type_words": "number"
   },
   {
-   "name": "OB_DwellingUnitsMin",
+   "name": "OB_Floor_SoilGasBarrier",
    "status": "new",
-   "label": "Fewest homes the zone allows",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Least number of homes the zone allows in one building.",
-   "fr": "OB_LogementsMin",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_EgressWindow",
-   "status": "new",
-   "label": "Escape window",
+   "label": "Soil gas barrier",
    "type": "YESNO",
    "unit": "",
-   "instance": "instance",
+   "instance": "type",
    "elements": [],
    "proposed_elements": [
-    "Windows and skylights"
+    "Floors and structural slabs"
    ],
    "values": [],
-   "why": "Marks the window that a bedroom relies on as its way out in a fire, so it gets the size and sill checks.",
-   "fr": "OB_FenetreEvacuation",
+   "why": "Floors on the ground need a barrier against radon and soil gas.",
+   "fr": "OB_Plancher_BarriereGazSouterrains",
    "proposed_by": [
-    "Simulate smoke and escape",
-    "Check a house"
+    "Prove it: air"
    ],
    "was": [],
    "used_by": [
-    "goal:escape",
-    "tool:checker",
-    "tool:escape"
+    "goal:air"
    ],
    "type_words": "yes or no"
   },
   {
-   "name": "OB_FireGrowthRate",
+   "name": "OB_Guard_Climbable",
+   "status": "new",
+   "label": "Climbable",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Railings, guards and handrails"
+   ],
+   "values": [],
+   "why": "Guards in homes must not have footholds a child can climb between 140 and 900 mm.",
+   "fr": "OB_GardeCorps_Escaladable",
+   "proposed_by": [
+    "Prove it: falls"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:falls",
+    "tool:checker",
+    "tool:walk"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Material_VapourPermeance",
+   "status": "new",
+   "label": "Water vapour permeance",
+   "type": "NUMBER",
+   "unit": "ng/(Pa·s·m²)",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Materials"
+   ],
+   "values": [],
+   "why": "Needed for every layer to check that walls dry out instead of rotting (vapour barrier rules and hygrothermal simulation). A material property, so it belongs on OpenBEP materials.",
+   "fr": "OB_Materiau_PermeanceVapeur",
+   "proposed_by": [
+    "Prove it: moisture"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:moisture"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Ramp_SlipResistance",
+   "status": "new",
+   "label": "Slip resistance (wet DCOF)",
+   "type": "NUMBER",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Ramps"
+   ],
+   "values": [],
+   "why": "A number instead of yes or no, so the walk-through can weigh how slippery a wet floor is (dynamic coefficient of friction, ANSI A326.3).",
+   "fr": "OB_Rampe_ResistanceGlissance",
+   "proposed_by": [
+    "Prove it: falls"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:falls"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Room_FireGrowthRate",
    "status": "new",
    "label": "Design fire growth rate",
    "type": "TEXT",
@@ -1657,7 +1718,7 @@
     "Ultra-fast"
    ],
    "why": "The smoke simulation needs to know how fast a fire grows in each room (the standard t-squared fires).",
-   "fr": "OB_VitesseCroissanceFeu",
+   "fr": "OB_Local_VitesseCroissanceFeu",
    "proposed_by": [
     "Simulate smoke and escape"
    ],
@@ -1669,7 +1730,7 @@
    "type_words": "text"
   },
   {
-   "name": "OB_FireLoadDensity",
+   "name": "OB_Room_FireLoadDensity",
    "status": "new",
    "label": "Fire load density",
    "type": "NUMBER",
@@ -1681,7 +1742,7 @@
    ],
    "values": [],
    "why": "How much can burn in the room. Sets how long the design fire lasts and the fire-resistance needed.",
-   "fr": "OB_DensiteChargeCombustible",
+   "fr": "OB_Local_DensiteChargeCombustible",
    "proposed_by": [
     "Simulate smoke and escape"
    ],
@@ -1693,7 +1754,31 @@
    "type_words": "number"
   },
   {
-   "name": "OB_FireStationDriveTime",
+   "name": "OB_Room_WaterDepth",
+   "status": "new",
+   "label": "Water depth",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Rooms and spaces"
+   ],
+   "values": [],
+   "why": "Drowning risk for the falls walk-through: pools, hot tubs and ponds.",
+   "fr": "OB_Local_ProfondeurEau",
+   "proposed_by": [
+    "Prove it: falls"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:falls",
+    "tool:walk"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Site_FireStationDriveTime",
    "status": "new",
    "label": "Drive time from the nearest fire station",
    "type": "NUMBER",
@@ -1705,7 +1790,7 @@
    ],
    "values": [],
    "why": "Road time from the nearest fire station, filled from the address. Decides whether the fire department counts as slow for spatial separation (NBC 9.10.14.3, 9.10.15.3) and 9.10.15.4.(7).",
-   "fr": "OB_TempsRouteCaserne",
+   "fr": "OB_Site_TempsRouteCaserne",
    "proposed_by": [
     "Check a house",
     "Fire spread to neighbours"
@@ -1717,31 +1802,7 @@
    "type_words": "number"
   },
   {
-   "name": "OB_ForcedEntryResistant",
-   "status": "new",
-   "label": "Forced-entry resistant",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Doors",
-    "Windows and skylights"
-   ],
-   "values": [],
-   "why": "Entrance doors and reachable windows of homes must resist forced entry (deadbolt, strike plate, solid frame).",
-   "fr": "OB_ResistantEffraction",
-   "proposed_by": [
-    "Prove it: security"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:security"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_GradeElevation",
+   "name": "OB_Site_GradeElevation",
    "status": "new",
    "label": "Grade elevation",
    "type": "LENGTH",
@@ -1753,12 +1814,12 @@
    ],
    "values": [],
    "why": "Height of the finished ground at the building, to count storeys and measure drops. IFC has IfcBuilding.ElevationOfTerrain; Revit has no such field.",
-   "fr": "OB_ElevationSol",
+   "fr": "OB_Site_ElevationSol",
    "proposed_by": [
     "Check a house"
    ],
    "was": [
-    "OB_GradeElevation_mm"
+    "OB_Site_GradeElevation"
    ],
    "used_by": [
     "tool:checker"
@@ -1766,247 +1827,7 @@
    "type_words": "length"
   },
   {
-   "name": "OB_HeightMax",
-   "status": "new",
-   "label": "Maximum building height (zoning)",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Height the zone allows.",
-   "fr": "OB_HauteurMax",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [
-    "OB_MaxBuildingHeight_m"
-   ],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_HoldOpenDevice",
-   "status": "new",
-   "label": "Hold-open device",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Doors"
-   ],
-   "values": [],
-   "why": "A self-closing door held open by a magnet that lets go when the alarm sounds. Smoke spreads very differently through it.",
-   "fr": "OB_DispositifRetenue",
-   "proposed_by": [
-    "Simulate smoke and escape"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:smoke",
-    "tool:smoke"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_InfillMaxOpening",
-   "status": "new",
-   "label": "Largest opening through the infill",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Railings, guards and handrails"
-   ],
-   "values": [],
-   "why": "A guard must stop a 100 mm ball. The checker reads it from any parameter named baluster spacing or clear opening today.",
-   "fr": "OB_OuvertureMaxRemplissage",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:falls",
-    "tool:checker",
-    "tool:walk"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_Interconnected",
-   "status": "new",
-   "label": "Interconnected",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Fire alarm devices"
-   ],
-   "values": [],
-   "why": "When one alarm sounds, all sound. Required between alarms in a home; changes when people far from the fire wake.",
-   "fr": "OB_Interconnecte",
-   "proposed_by": [
-    "Simulate smoke and escape",
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:alarm",
-    "tool:checker",
-    "tool:escape",
-    "tool:smoke"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_LimitingDistance",
-   "status": "new",
-   "label": "Limiting distance",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Exterior walls"
-   ],
-   "values": [],
-   "why": "Distance from the wall to the property line it faces. Sets how much window the wall may have and how fire-resistant it must be.",
-   "fr": "OB_DistanceLimitative",
-   "proposed_by": [
-    "Check a house",
-    "Prove it: neighbours"
-   ],
-   "was": [
-    "OB_LimitingDistance_m"
-   ],
-   "used_by": [
-    "goal:neighbours",
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_LotCoverageMax",
-   "status": "new",
-   "label": "Maximum lot coverage (zoning)",
-   "type": "NUMBER",
-   "unit": "%",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Share of the lot a building may cover.",
-   "fr": "OB_CoefficientEmpriseMax",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [
-    "OB_MaxLotCoverage_pct"
-   ],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_LotCoverageMin",
-   "status": "new",
-   "label": "Minimum lot coverage (zoning)",
-   "type": "NUMBER",
-   "unit": "%",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Least share of the lot a building must cover.",
-   "fr": "OB_CoefficientEmpriseMin",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_Municipality",
-   "status": "new",
-   "label": "Municipality",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "The town that issues the permit. Picks the code edition and local by-laws. In IFC it maps to IfcPostalAddress.Town.",
-   "fr": "OB_Municipalite",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker",
-    "tool:project"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_ProvinceTerritory",
-   "status": "new",
-   "label": "Province or territory",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [
-    "AB",
-    "BC",
-    "MB",
-    "NB",
-    "NL",
-    "NS",
-    "NT",
-    "NU",
-    "ON",
-    "PE",
-    "QC",
-    "SK",
-    "YT"
-   ],
-   "why": "Picks the provincial code. In IFC it maps to IfcPostalAddress.Region.",
-   "fr": "OB_ProvinceTerritoire",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker",
-    "tool:project"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_ResponseTimeIndex",
+   "name": "OB_Sprinkler_ResponseTimeIndex",
    "status": "new",
    "label": "Response time index (RTI)",
    "type": "NUMBER",
@@ -2018,7 +1839,7 @@
    ],
    "values": [],
    "why": "How fast a sprinkler opens. The smoke model needs the number; OB_Response only says standard or quick.",
-   "fr": "OB_IndiceTempsReponse",
+   "fr": "OB_Gicleur_IndiceTempsReponse",
    "proposed_by": [
     "Simulate smoke and escape"
    ],
@@ -2030,202 +1851,7 @@
    "type_words": "number"
   },
   {
-   "name": "OB_RoomUse",
-   "status": "new",
-   "label": "Room use",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Rooms and spaces"
-   ],
-   "values": [
-    "Bathroom",
-    "Bedroom",
-    "Closet",
-    "Dining",
-    "Exit stair",
-    "Garage",
-    "Hallway",
-    "Kitchen",
-    "Laundry",
-    "Living",
-    "Mechanical",
-    "Office",
-    "Other",
-    "Public corridor",
-    "Stair",
-    "Storage"
-   ],
-   "why": "Today the checker guesses the use from the room name, in two languages. A closed list lets every check and simulation know which room is a bedroom, kitchen or garage, and which fire to start there. \"Public corridor\" and \"Exit stair\" mark the shared spaces of a building with several homes: the corridor and exit rules apply to them, not the rules inside a home.",
-   "fr": "OB_UsageLocal",
-   "proposed_by": [
-    "Simulate smoke and escape",
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:air",
-    "goal:escape",
-    "goal:hazards",
-    "goal:smoke",
-    "tool:checker",
-    "tool:escape",
-    "tool:smoke"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_SecondarySuite",
-   "status": "new",
-   "label": "Secondary suite",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "A house with a secondary suite gets lighter fire and sound rules between the two homes. Only the designer can declare it.",
-   "fr": "OB_LogementAccessoire",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_SeparatesSuites",
-   "status": "new",
-   "label": "Spaces the wall separates",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Interior walls / partitions",
-    "Floors and structural slabs"
-   ],
-   "values": [],
-   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_SuiteId of each home, or the OB_RoomUse of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
-   "fr": "OB_SepareSuites",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_SetbackFront",
-   "status": "new",
-   "label": "Front setback (zoning)",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Distance the zone keeps between the building and the front lot line.",
-   "fr": "OB_MargeAvant",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [
-    "OB_FrontSetback_m"
-   ],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_SetbackRear",
-   "status": "new",
-   "label": "Rear setback (zoning)",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Distance to the rear lot line.",
-   "fr": "OB_MargeArriere",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [
-    "OB_RearSetback_m"
-   ],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_SetbackSide",
-   "status": "new",
-   "label": "Side setback (zoning)",
-   "type": "LENGTH",
-   "unit": "m",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Distance to each side lot line.",
-   "fr": "OB_MargeLaterale",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [
-    "OB_SideSetback_m"
-   ],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_SleepingRoom",
-   "status": "new",
-   "label": "Sleeping room",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Rooms and spaces"
-   ],
-   "values": [],
-   "why": "People asleep react late. Smoke alarms, escape windows and the escape simulation all depend on where people sleep, which is wider than bedrooms (hotel rooms, care rooms, dormitories).",
-   "fr": "OB_LocalSommeil",
-   "proposed_by": [
-    "Simulate smoke and escape"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:alarm",
-    "goal:escape",
-    "tool:checker",
-    "tool:escape"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_SlipResistance",
+   "name": "OB_Stair_SlipResistance",
    "status": "new",
    "label": "Slip resistance (wet DCOF)",
    "type": "NUMBER",
@@ -2233,37 +1859,62 @@
    "instance": "type",
    "elements": [],
    "proposed_elements": [
-    "Floors and structural slabs",
-    "Stairs",
-    "Ramps"
+    "Stairs"
    ],
    "values": [],
    "why": "A number instead of yes or no, so the walk-through can weigh how slippery a wet floor is (dynamic coefficient of friction, ANSI A326.3).",
-   "fr": "OB_ResistanceGlissance",
+   "fr": "OB_Escalier_ResistanceGlissance",
    "proposed_by": [
     "Prove it: falls"
    ],
    "was": [],
    "used_by": [
-    "goal:falls",
-    "tool:walk"
+    "goal:falls"
    ],
    "type_words": "number"
   },
   {
-   "name": "OB_SmokeAlarmsModelled",
+   "name": "OB_Valve_BackflowPreventionType",
    "status": "new",
-   "label": "Smoke alarms modelled",
-   "type": "YESNO",
+   "label": "Backflow prevention type",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "elements": [],
+   "proposed_elements": [
+    "Valves and pipe accessories"
+   ],
+   "values": [
+    "AirGap",
+    "DoubleCheck",
+    "ReducedPressure",
+    "VacuumBreaker"
+   ],
+   "why": "Keeps dirty water from flowing back into drinking water.",
+   "fr": "OB_Robinet_TypeAntiRefoulement",
+   "proposed_by": [
+    "Prove it: sanitation"
+   ],
+   "was": [],
+   "used_by": [
+    "goal:sanitation"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Wall_SeparatesSuites",
+   "status": "new",
+   "label": "Spaces the wall separates",
+   "type": "TEXT",
    "unit": "",
    "instance": "instance",
    "elements": [],
    "proposed_elements": [
-    "Project Information"
+    "Interior walls / partitions"
    ],
    "values": [],
-   "why": "Says the model shows every smoke alarm, so 'none found' means none, not 'not drawn yet'.",
-   "fr": "OB_AvertisseursModelises",
+   "why": "What a fire separation stands between, as two names joined by \" / \": the OB_Room_Suite of each home, or the OB_Room_Use of a shared space, for example \"U201 / U202\" or \"U201 / Public corridor\". The rating a wall needs depends on what it separates (NBC 9.10.9.13 to 9.10.9.18), and the wall's own rating does not say that.",
+   "fr": "OB_Mur_SepareSuites",
    "proposed_by": [
     "Check a house"
    ],
@@ -2271,35 +1922,35 @@
    "used_by": [
     "tool:checker"
    ],
-   "type_words": "yes or no"
+   "type_words": "text"
   },
   {
-   "name": "OB_SoilGasBarrier",
+   "name": "OB_Window_ForcedEntryResistant",
    "status": "new",
-   "label": "Soil gas barrier",
+   "label": "Forced-entry resistant",
    "type": "YESNO",
    "unit": "",
    "instance": "type",
    "elements": [],
    "proposed_elements": [
-    "Floors and structural slabs"
+    "Windows and skylights"
    ],
    "values": [],
-   "why": "Floors on the ground need a barrier against radon and soil gas.",
-   "fr": "OB_BarriereGazSouterrains",
+   "why": "Entrance doors and reachable windows of homes must resist forced entry (deadbolt, strike plate, solid frame).",
+   "fr": "OB_Fenetre_ResistanceEffraction",
    "proposed_by": [
-    "Prove it: air"
+    "Prove it: security"
    ],
    "was": [],
    "used_by": [
-    "goal:air"
+    "goal:security"
    ],
    "type_words": "yes or no"
   },
   {
-   "name": "OB_StoreysAboveGrade",
+   "name": "OB_Zoning_DwellingUnitsMax",
    "status": "new",
-   "label": "Storeys above grade",
+   "label": "Most homes the zone allows",
    "type": "INTEGER",
    "unit": "",
    "instance": "instance",
@@ -2308,45 +1959,68 @@
     "Project Information"
    ],
    "values": [],
-   "why": "Building height in storeys, as the code counts it. In IFC, Pset_BuildingCommon.NumberOfStoreys counts every level, so it is not the same thing.",
-   "fr": "OB_EtagesHorsSol",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_StoreysMax",
-   "status": "new",
-   "label": "Maximum storeys (zoning)",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Storeys the zone allows.",
-   "fr": "OB_EtagesMax",
+   "why": "Greatest number of homes the zone allows in one building.",
+   "fr": "OB_Zonage_LogementsMax",
    "proposed_by": [
     "Check a house",
     "Look up zoning"
    ],
-   "was": [
-    "OB_MaxStoreys"
-   ],
+   "was": [],
    "used_by": [
     "tool:project"
    ],
    "type_words": "whole number"
   },
   {
-   "name": "OB_StoreysMin",
+   "name": "OB_Zoning_DwellingUnitsMin",
+   "status": "new",
+   "label": "Fewest homes the zone allows",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Least number of homes the zone allows in one building.",
+   "fr": "OB_Zonage_LogementsMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Zoning_LotCoverageMin",
+   "status": "new",
+   "label": "Minimum lot coverage (zoning)",
+   "type": "NUMBER",
+   "unit": "%",
+   "instance": "instance",
+   "elements": [],
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "values": [],
+   "why": "Least share of the lot a building must cover.",
+   "fr": "OB_Zonage_TauxImplantationMin",
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "was": [],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Zoning_StoreysMin",
    "status": "new",
    "label": "Minimum storeys (zoning)",
    "type": "INTEGER",
@@ -2358,7 +2032,7 @@
    ],
    "values": [],
    "why": "Fewest storeys the zone allows. Montreal zones often set a minimum as well as a maximum.",
-   "fr": "OB_EtagesMin",
+   "fr": "OB_Zonage_EtagesMin",
    "proposed_by": [
     "Check a house",
     "Look up zoning"
@@ -2370,177 +2044,7 @@
    "type_words": "whole number"
   },
   {
-   "name": "OB_SuiteId",
-   "status": "new",
-   "label": "Suite (home) the room belongs to",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Rooms and spaces"
-   ],
-   "values": [],
-   "why": "Which home the room is part of, for example U201. Leave it blank for shared spaces (public corridors, exit stairs, service rooms). Tells the checker which doors are suite doors, which corridors are public, and how many storeys each home has.",
-   "fr": "OB_IdSuite",
-   "proposed_by": [
-    "Check a house"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_SurfaceTemperatureMax",
-   "status": "new",
-   "label": "Maximum surface temperature",
-   "type": "HVAC_TEMPERATURE",
-   "unit": "°C",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Boilers",
-    "Domestic water heaters",
-    "Specialty and owner equipment"
-   ],
-   "values": [],
-   "why": "Hot surfaces people can touch (burns) and that can ignite nearby materials.",
-   "fr": "OB_TemperatureSurfaceMax",
-   "proposed_by": [
-    "Prove it: hazards"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:hazards"
-   ],
-   "type_words": "temperature"
-  },
-  {
-   "name": "OB_ThresholdHeight",
-   "status": "new",
-   "label": "Threshold height",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Doors"
-   ],
-   "values": [],
-   "why": "A threshold over 13 mm stops a wheelchair and trips people.",
-   "fr": "OB_HauteurSeuil",
-   "proposed_by": [
-    "Prove it: access",
-    "Prove it: falls"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:access",
-    "goal:falls",
-    "tool:walk"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_VapourPermeance",
-   "status": "new",
-   "label": "Water vapour permeance",
-   "type": "NUMBER",
-   "unit": "ng/(Pa·s·m²)",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Materials"
-   ],
-   "values": [],
-   "why": "Needed for every layer to check that walls dry out instead of rotting (vapour barrier rules and hygrothermal simulation). A material property, so it belongs on OpenBEP materials.",
-   "fr": "OB_PermeanceVapeur",
-   "proposed_by": [
-    "Prove it: moisture"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:moisture"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_WaterDepth",
-   "status": "new",
-   "label": "Water depth",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Rooms and spaces",
-    "Specialty and owner equipment"
-   ],
-   "values": [],
-   "why": "Drowning risk for the falls walk-through: pools, hot tubs and ponds.",
-   "fr": "OB_ProfondeurEau",
-   "proposed_by": [
-    "Prove it: falls"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:falls",
-    "tool:walk"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_Weatherstripped",
-   "status": "new",
-   "label": "Weatherstripped",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "elements": [],
-   "proposed_elements": [
-    "Doors"
-   ],
-   "values": [],
-   "why": "The door between an attached garage and the home must be tight-fitting and weatherstripped to keep exhaust gas out.",
-   "fr": "OB_CoupeFroid",
-   "proposed_by": [
-    "Prove it: hazards"
-   ],
-   "was": [],
-   "used_by": [
-    "goal:hazards"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_ZoneCode",
-   "status": "new",
-   "label": "Zoning zone",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "The zone of the lot on the city's zoning map, for example RS-1. Not the same as OB_ZoneType, which is for fire and HVAC zones inside the building.",
-   "fr": "OB_ZoneZonage",
-   "proposed_by": [
-    "Check a house",
-    "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:checker",
-    "tool:project"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_ZoneUses",
+   "name": "OB_Zoning_Uses",
    "status": "new",
    "label": "Uses the zone allows",
    "type": "TEXT",
@@ -2552,32 +2056,9 @@
    ],
    "values": [],
    "why": "The use classes the zone allows, as the by-law writes them, for example \"H.2-4\" in Montreal (2 to 8 homes). Kept as written so a reviewer can read it against the zone sheet.",
-   "fr": "OB_UsagesZone",
+   "fr": "OB_Zonage_Usages",
    "proposed_by": [
     "Look up zoning"
-   ],
-   "was": [],
-   "used_by": [
-    "tool:project"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_ZoningBylaw",
-   "status": "new",
-   "label": "Zoning by-law",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "elements": [],
-   "proposed_elements": [
-    "Project Information"
-   ],
-   "values": [],
-   "why": "Name and number of the zoning by-law that applies.",
-   "fr": "OB_ReglementZonage",
-   "proposed_by": [
-    "Check a house"
    ],
    "was": [],
    "used_by": [
@@ -2852,7 +2333,7 @@
    "proposed_elements": [
     "Project Information"
    ],
-   "why": "Lot area, to work out lot coverage against OB_LotCoverageMax. Exists on site elements only.",
+   "why": "Lot area, to work out lot coverage against OB_Zoning_LotCoverageMax. Exists on site elements only.",
    "values": [],
    "proposed_by": [
     "Check a house",
@@ -2908,9 +2389,10 @@
    "label_fr": "Protégé par gicleurs",
    "fr": "OB_ProtegeParGicleurs",
    "elements": [
-    "Rooms and spaces"
+    "Rooms and spaces",
+    "Project information"
    ],
-   "lod": "300",
+   "lod": "200",
    "example": "true",
    "description": "Space is protected by sprinklers.",
    "ifc": "Pset_SpaceFireSafetyRequirements.SprinklerProtection / Pset_SpaceFireSafetyRequirements.SprinklerProtectionAutomatic",
@@ -3080,6 +2562,78 @@
    "type_words": "yes or no"
   },
   {
+   "name": "OB_Building_Area",
+   "shared": true,
+   "guid": "9e8080e1-1027-5bbb-abe8-69a1c8e7db04",
+   "type": "AREA",
+   "unit": "m²",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Building area",
+   "label_fr": "Aire de bâtiment",
+   "fr": "OB_Batiment_Aire",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "182",
+   "description": "Building area as the building code defines it: the greatest horizontal area of the building above grade, within the outside walls. Decides Part 3 or Part 9 and many fire rules.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "area"
+  },
+  {
+   "name": "OB_Building_DwellingUnits",
+   "shared": true,
+   "guid": "9106e294-46ec-56d1-87f6-7507a612f76f",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Dwelling units",
+   "label_fr": "Nombre de logements",
+   "fr": "OB_Batiment_NombreLogements",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "3",
+   "description": "Number of dwelling units in the building. Changes exits, separations, alarms and sound rules.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Building_StoreysAboveGrade",
+   "shared": true,
+   "guid": "b897fd06-63d8-51cb-9d3e-84c1841c487c",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Storeys above grade",
+   "label_fr": "Étages hors sol",
+   "fr": "OB_Batiment_EtagesHorsSol",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "3",
+   "description": "Building height in storeys as the building code counts it (NBC 1.4.1.2). Not Pset_BuildingCommon.NumberOfStoreys, which counts every level.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "whole number"
+  },
+  {
    "name": "OB_CarClearDepth",
    "shared": true,
    "guid": "2deaffd5-4106-56e3-9d7c-39f858cf0e84",
@@ -3126,6 +2680,30 @@
     "goal:access"
    ],
    "type_words": "length"
+  },
+  {
+   "name": "OB_Code_Applicable",
+   "shared": true,
+   "guid": "b0170734-14f3-53e3-bb95-621e567fb086",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Applicable code",
+   "label_fr": "Code applicable",
+   "fr": "OB_Code_Applicable",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "NBC 2020 as adopted by Quebec",
+   "description": "The building code edition the design follows, as adopted where the building stands, for example NBC 2020 as adopted by New Brunswick.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "text"
   },
   {
    "name": "OB_CoverageArea",
@@ -3226,6 +2804,35 @@
     "tool:smoke"
    ],
    "type_words": "text"
+  },
+  {
+   "name": "OB_Door_ClearWidth",
+   "shared": true,
+   "guid": "58170171-d2c7-5404-8968-b39848e2629a",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Clear width (door)",
+   "label_fr": "Largeur libre (code)",
+   "fr": "OB_Porte_LargeurLibre",
+   "elements": [
+    "Doors"
+   ],
+   "lod": "200",
+   "example": "860",
+   "description": "Clear width the building code measures for a door: the clear opening with the door open (stop to leaf), not the nominal leaf width.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:access",
+    "goal:escape",
+    "tool:checker",
+    "tool:escape",
+    "tool:smoke",
+    "tool:walk"
+   ],
+   "type_words": "length"
   },
   {
    "name": "OB_EnergySourceFuel",
@@ -3475,6 +3082,32 @@
    "type_words": "text"
   },
   {
+   "name": "OB_Guard_InfillMaxOpening",
+   "shared": true,
+   "guid": "d979c8be-18cc-5fc9-946b-55ddb2f74839",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Largest opening through the infill",
+   "label_fr": "Plus grande ouverture du remplissage",
+   "fr": "OB_GardeCorps_OuvertureMaxRemplissage",
+   "elements": [
+    "Railings, guards and handrails"
+   ],
+   "lod": "200",
+   "example": "95",
+   "description": "Largest opening between balusters or through the infill. A guard must stop a 100 mm sphere (NBC 9.8.8.5).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:falls",
+    "tool:checker",
+    "tool:walk"
+   ],
+   "type_words": "length"
+  },
+  {
    "name": "OB_HandrailDiameter",
    "shared": true,
    "guid": "8952c99d-fb15-5c69-bb0f-6fcf3bb7e4c4",
@@ -3700,6 +3333,111 @@
    "type_words": "text"
   },
   {
+   "name": "OB_Room_ClearWidth",
+   "shared": true,
+   "guid": "1afbc92e-9e7b-5b1d-bb9b-51de9536a8c4",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Clear width (corridor)",
+   "label_fr": "Largeur libre (code)",
+   "fr": "OB_Local_LargeurLibre",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "lod": "300",
+   "example": "860",
+   "description": "Narrowest clear width of a corridor, hallway or exit stair between finished surfaces, as the building code measures it.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Room_Sleeping",
+   "shared": true,
+   "guid": "783b8e76-15c0-5509-a3a1-33211796bdce",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Sleeping room",
+   "label_fr": "Local où l’on dort",
+   "fr": "OB_Local_Sommeil",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "lod": "200",
+   "example": "true",
+   "description": "People sleep in this room. Smoke alarms, escape windows and escape routes depend on where people sleep, which is wider than bedrooms (hotel rooms, care rooms, dormitories).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:alarm",
+    "goal:escape",
+    "tool:checker",
+    "tool:escape"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Room_Suite",
+   "shared": true,
+   "guid": "a82ef122-0ca0-5fa2-8151-357512b54f8e",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Suite",
+   "label_fr": "Suite",
+   "fr": "OB_Local_Suite",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "lod": "200",
+   "example": "U101",
+   "description": "The suite (dwelling unit or tenancy) the room belongs to, the same text on every room of that suite. Rooms shared by several suites (public corridors, exit stairs, common laundry) take COMMON. A checker reads it to find shared corridors, suite doors and the separations between suites.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Room_Use",
+   "shared": true,
+   "guid": "c32e9b13-cd74-515b-900c-bdac99ecd9c5",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Room use",
+   "label_fr": "Usage du local",
+   "fr": "OB_Local_Usage",
+   "elements": [
+    "Rooms and spaces"
+   ],
+   "lod": "200",
+   "example": "Bedroom",
+   "description": "What the room is used for, from a closed list, so a code checker knows which room is a bedroom, kitchen, garage, public corridor or exit stair without guessing from the room name. Coded values stay in English in every language.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:air",
+    "goal:escape",
+    "goal:hazards",
+    "goal:smoke",
+    "tool:checker",
+    "tool:escape",
+    "tool:smoke"
+   ],
+   "type_words": "text"
+  },
+  {
    "name": "OB_SelfClosing",
    "shared": true,
    "guid": "b2486136-9dda-5640-99c1-c62ae5f969fd",
@@ -3727,6 +3465,56 @@
    "type_words": "yes or no"
   },
   {
+   "name": "OB_Site_Municipality",
+   "shared": true,
+   "guid": "a2c0077c-b581-5ccc-844f-4e2feb65ecce",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Municipality",
+   "label_fr": "Municipalité",
+   "fr": "OB_Site_Municipalite",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "Montréal",
+   "description": "The municipality that grants the building permit. Picks the local by-laws. In IFC it is also IfcPostalAddress.Town.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker",
+    "tool:project"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Site_ProvinceTerritory",
+   "shared": true,
+   "guid": "168b94b3-684d-5cae-b5f8-010d0970da96",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Province or territory",
+   "label_fr": "Province ou territoire",
+   "fr": "OB_Site_ProvinceTerritoire",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "QC",
+   "description": "Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker",
+    "tool:project"
+   ],
+   "type_words": "text"
+  },
+  {
    "name": "OB_SiteIdentifier",
    "shared": true,
    "guid": "7445348a-88aa-5b50-bf7f-ac169193cc37",
@@ -3749,6 +3537,33 @@
     "tool:project"
    ],
    "type_words": "text"
+  },
+  {
+   "name": "OB_SmokeAlarm_Interconnected",
+   "shared": true,
+   "guid": "689d8300-0f37-5f56-b4ae-cafc9afa42e9",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "group": "06 Electrical and communications",
+   "label": "Interconnected",
+   "label_fr": "Interconnecté",
+   "fr": "OB_AvertisseurFumee_Interconnecte",
+   "elements": [
+    "Fire alarm devices"
+   ],
+   "lod": "200",
+   "example": "true",
+   "description": "When one smoke alarm sounds, all the smoke alarms of the dwelling sound (NBC 9.10.19.5).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:alarm",
+    "tool:checker",
+    "tool:escape",
+    "tool:smoke"
+   ],
+   "type_words": "yes or no"
   },
   {
    "name": "OB_SmokeStop",
@@ -3954,6 +3769,274 @@
     "goal:alarm"
    ],
    "type_words": "number"
+  },
+  {
+   "name": "OB_Window_ClearOpeningArea",
+   "shared": true,
+   "guid": "5e858e90-bf64-5931-b5fe-ca18a3c41647",
+   "type": "AREA",
+   "unit": "m²",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Clear opening area",
+   "label_fr": "Surface d’ouverture libre",
+   "fr": "OB_Fenetre_SurfaceOuvertureLibre",
+   "elements": [
+    "Windows and skylights"
+   ],
+   "lod": "200",
+   "example": "0.38",
+   "description": "Unobstructed area of the opening when the sash is fully open, not the nominal window size. An escape window from a bedroom needs at least 0.35 m² (NBC 9.9.10.1).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker",
+    "tool:escape"
+   ],
+   "type_words": "area"
+  },
+  {
+   "name": "OB_Window_ClearOpeningMinDimension",
+   "shared": true,
+   "guid": "d5ab6cc1-27b2-591c-8761-5bf442059568",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Clear opening, smallest side",
+   "label_fr": "Ouverture libre, plus petit côté",
+   "fr": "OB_Fenetre_OuvertureLibreCoteMin",
+   "elements": [
+    "Windows and skylights"
+   ],
+   "lod": "200",
+   "example": "420",
+   "description": "Smallest side of the unobstructed opening when the sash is fully open. An escape window needs no side smaller than 380 mm (NBC 9.9.10.1).",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Window_Egress",
+   "shared": true,
+   "guid": "1297f645-f4e7-5384-8619-065ab257fc3d",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Escape window",
+   "label_fr": "Fenêtre d’évacuation",
+   "fr": "OB_Fenetre_Evacuation",
+   "elements": [
+    "Windows and skylights"
+   ],
+   "lod": "200",
+   "example": "true",
+   "description": "This window is the way out a room relies on in a fire (NBC 9.9.10.1), so it gets the opening size and sill height checks.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:escape",
+    "tool:checker",
+    "tool:escape"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Zoning_Bylaw",
+   "shared": true,
+   "guid": "64bde90a-07cb-5cac-b299-7479ddbaa26d",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Zoning by-law",
+   "label_fr": "Règlement de zonage",
+   "fr": "OB_Zonage_Reglement",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "01-277",
+   "description": "Name or number of the zoning by-law that applies to the lot.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Zoning_HeightMax",
+   "shared": true,
+   "guid": "1a114675-e719-57a3-af98-76d93d07015d",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Maximum building height (zoning)",
+   "label_fr": "Hauteur maximale (zonage)",
+   "fr": "OB_Zonage_HauteurMax",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "12.5",
+   "description": "Building height the zone allows.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Zoning_LotCoverageMax",
+   "shared": true,
+   "guid": "ab177485-c2bc-5a24-81c7-6abc901df5ce",
+   "type": "NUMBER",
+   "unit": "%",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Maximum lot coverage (zoning)",
+   "label_fr": "Taux d’implantation maximal (zonage)",
+   "fr": "OB_Zonage_TauxImplantationMax",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "70",
+   "description": "Share of the lot the building may cover, in percent.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Zoning_SetbackFront",
+   "shared": true,
+   "guid": "e1c7fde0-d6b1-55e4-9175-891db314c509",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Front setback (zoning)",
+   "label_fr": "Marge avant (zonage)",
+   "fr": "OB_Zonage_MargeAvant",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "3",
+   "description": "Minimum distance the zone keeps between the building and the front lot line.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Zoning_SetbackRear",
+   "shared": true,
+   "guid": "ef96513d-2616-51b7-991c-4cdf2a0a494b",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Rear setback (zoning)",
+   "label_fr": "Marge arrière (zonage)",
+   "fr": "OB_Zonage_MargeArriere",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "3",
+   "description": "Minimum distance the zone keeps between the building and the rear lot line.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Zoning_SetbackSide",
+   "shared": true,
+   "guid": "4494f986-230a-54dc-80db-078428f6a8ad",
+   "type": "LENGTH",
+   "unit": "m",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Side setback (zoning)",
+   "label_fr": "Marge latérale (zonage)",
+   "fr": "OB_Zonage_MargeLaterale",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "1.5",
+   "description": "Minimum distance the zone keeps between the building and each side lot line. 0 is a real value where the zone allows building on the lot line.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Zoning_StoreysMax",
+   "shared": true,
+   "guid": "043b1311-60d6-51bc-adaa-0918e472f794",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Maximum storeys (zoning)",
+   "label_fr": "Nombre maximal d’étages (zonage)",
+   "fr": "OB_Zonage_EtagesMax",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "3",
+   "description": "Number of storeys the zone allows.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Zoning_Zone",
+   "shared": true,
+   "guid": "5889a901-aa3e-5564-8885-365fd9248292",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Zoning zone",
+   "label_fr": "Zone de zonage",
+   "fr": "OB_Zonage_Zone",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "200",
+   "example": "0443",
+   "description": "The zone of the lot on the municipality’s zoning map. Not OB_ZoneType, which is for fire and HVAC zones inside the building.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:checker",
+    "tool:project"
+   ],
+   "type_words": "text"
   },
   {
    "name": "Actual Number of Risers",
@@ -4694,68 +4777,40 @@
  ],
  "renames": [
   {
-   "from": "OB_AirLeakageRate_Lsm2",
+   "from": "OB_AirLeakageRate",
    "to": "OB_AirLeakageRate"
   },
   {
-   "from": "OB_BuildingArea_m2",
-   "to": "OB_BuildingArea"
-  },
-  {
-   "from": "OB_DesignLoad_kNm",
+   "from": "OB_DesignLineLoad",
    "to": "OB_DesignLineLoad"
   },
   {
-   "from": "OB_DetectorListing",
+   "from": "OB_ListingCertification",
    "to": "OB_ListingCertification"
   },
   {
-   "from": "OB_FrontSetback_m",
-   "to": "OB_SetbackFront"
-  },
-  {
-   "from": "OB_GradeElevation_mm",
-   "to": "OB_GradeElevation"
+   "from": "OB_ExteriorWall_LimitingDistance",
+   "to": "OB_ExteriorWall_LimitingDistance"
   },
   {
    "from": "OB_Latitude",
    "to": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
-   "from": "OB_LimitingDistance_m",
-   "to": "OB_LimitingDistance"
-  },
-  {
    "from": "OB_Longitude",
    "to": "Project Base Point / Survey Point (latitude, longitude)"
   },
   {
-   "from": "OB_LotArea_m2",
+   "from": "OB_SiteArea",
    "to": "OB_SiteArea"
-  },
-  {
-   "from": "OB_MaxBuildingHeight_m",
-   "to": "OB_HeightMax"
-  },
-  {
-   "from": "OB_MaxLotCoverage_pct",
-   "to": "OB_LotCoverageMax"
-  },
-  {
-   "from": "OB_MaxStoreys",
-   "to": "OB_StoreysMax"
-  },
-  {
-   "from": "OB_RearSetback_m",
-   "to": "OB_SetbackRear"
-  },
-  {
-   "from": "OB_SideSetback_m",
-   "to": "OB_SetbackSide"
   },
   {
    "from": "OB_SiteAddress",
    "to": "Project Address"
+  },
+  {
+   "from": "OB_Site_GradeElevation",
+   "to": "OB_Site_GradeElevation"
   }
  ],
  "families_to_add": [
@@ -4779,7 +4834,7 @@
    "family": "OpenBEP_FireAlarmDevice_Smoke-CO-Alarm",
    "element": "Combined smoke and CO alarm",
    "category": "Fire Alarm Devices",
-   "ifc": "IfcSensor, PredefinedType SMOKESENSOR, with OB_DetectorType Smoke-CO-Combination",
+   "ifc": "IfcSensor, PredefinedType SMOKESENSOR, with OB_FireAlarmDevice_DetectorType Smoke-CO-Combination",
    "listing": "CAN/ULC-S531 and CSA 6.19",
    "note": ""
   },

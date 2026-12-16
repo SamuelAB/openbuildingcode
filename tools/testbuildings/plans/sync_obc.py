@@ -2,20 +2,20 @@
 
 make_obc.js wrote the zoning parameters under project.js's old names
 (OB_MaxBuildingHeight, OB_SideSetback, ...). The models carry the register
-names (OB_HeightMax, OB_SetbackSide, ...), and PR 14 adds the minimums.
+names (OB_Zoning_HeightMax, OB_Zoning_SetbackSide, ...), and PR 14 adds the minimums.
 This renames them, adds the missing ones from the spec, and copies the lot.
 Run from this folder: python sync_obc.py
 """
 import json, io
 
-RENAME = {'OB_MaxBuildingHeight': 'OB_HeightMax', 'OB_MaxStoreys': 'OB_StoreysMax',
-          'OB_SideSetback': 'OB_SetbackSide', 'OB_RearSetback': 'OB_SetbackRear',
-          'OB_MaxLotCoverage': 'OB_LotCoverageMax'}
-LABELS = {'OB_ZoneUses': ('Uses the zone allows', 'text', None),
-          'OB_DwellingUnitsMin': ('Dwellings the uses allow, at least', 'integer', None),
-          'OB_DwellingUnitsMax': ('Dwellings the uses allow, at most', 'integer', None),
-          'OB_StoreysMin': ('Storeys the zone requires, at least', 'integer', None),
-          'OB_LotCoverageMin': ('Share of the lot a building must cover, at least', 'number', '%')}
+RENAME = {'OB_MaxBuildingHeight': 'OB_Zoning_HeightMax', 'OB_Zoning_StoreysMax': 'OB_Zoning_StoreysMax',
+          'OB_SideSetback': 'OB_Zoning_SetbackSide', 'OB_RearSetback': 'OB_Zoning_SetbackRear',
+          'OB_MaxLotCoverage': 'OB_Zoning_LotCoverageMax'}
+LABELS = {'OB_Zoning_Uses': ('Uses the zone allows', 'text', None),
+          'OB_Zoning_DwellingUnitsMin': ('Dwellings the uses allow, at least', 'integer', None),
+          'OB_Zoning_DwellingUnitsMax': ('Dwellings the uses allow, at most', 'integer', None),
+          'OB_Zoning_StoreysMin': ('Storeys the zone requires, at least', 'integer', None),
+          'OB_Zoning_LotCoverageMin': ('Share of the lot a building must cover, at least', 'number', '%')}
 
 for slug in ('triplex', 'walkup'):
     spec = json.load(io.open('../mtl_%s.json' % slug, encoding='utf-8'))

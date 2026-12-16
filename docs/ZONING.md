@@ -30,7 +30,7 @@ To add a zone: copy an entry under `zones`, keyed `borough:zone`, with the numbe
 
 ## Zoning rules
 
-[data/code/zoning.json](../data/code/zoning.json) checks a model against its zone: homes allowed, storeys, height, lot coverage and setbacks. It holds no numbers of its own: every limit comes from the model's OpenBEP project parameters (`OB_StoreysMax`, `OB_HeightMax`, `OB_DwellingUnitsMax`...), which [Start a project](../project.html) fills from the zone. Setbacks need lot lines, which models rarely carry, so they go to the site plan check instead of blocking the decision.
+[data/code/zoning.json](../data/code/zoning.json) checks a model against its zone: homes allowed, storeys, height, lot coverage and setbacks. It holds no numbers of its own: every limit comes from the model's OpenBEP project parameters (`OB_Zoning_StoreysMax`, `OB_Zoning_HeightMax`, `OB_Zoning_DwellingUnitsMax`...), which [Start a project](../project.html) fills from the zone. Setbacks need lot lines, which models rarely carry, so they go to the site plan check instead of blocking the decision.
 
 ## For software
 
