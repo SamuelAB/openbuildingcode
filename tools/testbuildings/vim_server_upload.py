@@ -1,6 +1,10 @@
 """Upload dated test-building versions to a VIM Server project, oldest first.
 
     python vim_server_upload.py <building> [--project NAME] [--dry-run]
+    python vim_server_upload.py list <project name or id>
+    python vim_server_upload.py get <project name or id> <n> [outfile]
+
+See VIM_SERVER.md.
 
 building: triplex | walkup. Uploads testbuildings/2027/mtl_<building>_V<n>_<date>.vim
 in V order. Each upload becomes the project's next version (v1, v2, ...); the
@@ -83,9 +87,61 @@ def files_for(b):
     return sorted(out)
 
 
+def find_project(key):
+    """Project id from an id or a name (with or without the OpenBEP prefix)."""
+    if re.fullmatch(r'[0-9a-fA-F-]{36}', key):
+        return key
+    names = (key, PREFIX + key, key[len(PREFIX):] if key.startswith(PREFIX) else key)
+    for o in api('GET', '/api/v1/org'):
+        for p in api('GET', '/api/v1/org/%s/project' % o['id']):
+            if p['name'] in names:
+                return p['id']
+    raise SystemExit('No project named %r' % key)
+
+
+def versions(pid):
+    h = api('GET', '/api/v1/project/%s/vim' % pid) or {}
+    vs = h.get('history') or ([h['latest']] if h.get('latest') else [])
+    return sorted(vs, key=lambda x: int(re.sub(r'\D', '', x.get('versionTag') or '0') or 0))
+
+
+def cmd_list(key):
+    pid = find_project(key)
+    print('project', pid, HOST + '/projects/' + pid)
+    for x in versions(pid):
+        print('  %-4s %10d bytes  uploaded %s  %s' % (x.get('versionTag'), x.get('sizeInBytes', 0), x.get('created'), x.get('id')))
+
+
+def cmd_get(key, n, out=None):
+    pid = find_project(key)
+    tag = 'v%d' % int(str(n).lstrip('vV'))
+    hit = [x for x in versions(pid) if x.get('versionTag') == tag]
+    if not hit:
+        raise SystemExit('Project has no %s' % tag)
+    # The API answers with a redirect to a signed storage URL. Read it without
+    # following, then fetch that URL with no Authorization header.
+    req = urllib.request.Request(HOST + '/api/v1/blob/%s/download' % hit[0]['id'],
+                                 headers={'Authorization': 'Bearer ' + TOK})
+    try:
+        with _API.open(req, timeout=120) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get('Location')
+        if e.code not in (301, 302, 303, 307, 308) or not loc:
+            raise SystemExit('download -> %d' % e.code)
+        with urllib.request.urlopen(urllib.request.Request(loc), timeout=600) as r:
+            data = r.read()
+    out = out or '%s_%s.vim' % (pid[:8], tag)
+    open(out, 'wb').write(data)
+    print(tag, len(data), 'bytes ->', out)
+
+
 def main():
     global TOK
     args = sys.argv[1:]
+    if args and args[0] in ('list', 'get'):
+        TOK = token()
+        return cmd_list(args[1]) if args[0] == 'list' else cmd_get(*args[1:4])
     b = args[0]
     name = args[args.index('--project') + 1] if '--project' in args else NAMES[b]
     if not name.startswith(PREFIX):
