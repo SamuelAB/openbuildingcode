@@ -140,6 +140,13 @@ const clean = html => !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' '
   const qq = OBCQuality.quality(qcols, R), wt = n => (qq.params.find(p => p.name === n) || { problems: [] }).problems.some(x => x.kind === 'wrong-type');
   ok(!wt(tn) && !wt(inn) && wt(ln), `Revit 2027 spec ids: ${tn} as spec.string and ${inn} as spec.int64 are the right type; ${ln} as spec.string is not`);
 
+  const nn = Object.keys(R).find(k => R[k].type === 'NUMBER' && /^OB_/.test(k));
+  const ncols = { ...qcols, dName: [nn, nn + '_x'], dType: ['autodesk.spec.aec:slope-2.0.0', 'autodesk.spec:spec.string-2.0.0'], dGuid: [R[nn].guid, ''], dShared: ['True', 'False'] };
+  const nq = OBCQuality.quality({ ...ncols, dName: [nn, tn], dGuid: [R[nn].guid, R[tn].guid] }, R);
+  const nwt = (nq.params.find(p => p.name === nn) || { problems: [] }).problems.some(x => x.kind === 'wrong-type');
+  const nq2 = OBCQuality.quality({ ...ncols, dName: [nn, tn], dType: ['autodesk.spec:spec.int64-2.0.0', 'autodesk.spec:spec.string-2.0.0'], dGuid: [R[nn].guid, R[tn].guid] }, R);
+  ok(!nwt && !(nq2.params.find(p => p.name === nn) || { problems: [] }).problems.some(x => x.kind === 'wrong-type'), `a NUMBER parameter (${nn}) stored as a Revit slope or int64 spec is the right type`);
+
   // 5. versions
   ok(JSON.stringify(TR.parseName('mtl_walkup_V3_2027-05-21.vim')) === JSON.stringify({ base: 'mtl_walkup', version: 'V3', n: 3, date: '2027-05-21' }) && TR.parseName('mtl_triplex.vim') === null, 'version names are read from mtl_<b>_V<n>_<date>.vim');
   const tp = PLANS.find(p => p.id === 'mtl_triplex');

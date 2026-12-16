@@ -29,7 +29,8 @@
     VOLUME: { re: /volume/i, storage: [2] },
     YESNO: { re: /yes|bool/i, storage: [1] },
     INTEGER: { re: /integer|\bint\d*\b|spec\.int\d*/i, storage: [1] },
-    NUMBER: { re: /number|double|currency/i, storage: [2] }
+    // a number: plain numbers, integers, and Revit measurable specs (autodesk.spec.aec:slope, :length...), never text or yes/no
+    NUMBER: { re: /number|double|currency|integer|\bint\d*\b|spec\.int\d*|autodesk\.spec\.aec:|slope|angle/i, storage: [1, 2] }
   };
   const SHOWN = { 'not-shared': 'Not a shared parameter', 'wrong-guid': 'Shared, but not OpenBEP\'s GUID', renamed: 'OpenBEP\'s GUID under another name', 'near-miss': 'Name close to an OpenBEP name', 'wrong-type': 'Wrong data type', 'instance-type': 'Instance or type differs from OpenBEP', empty: 'Empty', placeholder: 'Placeholder value', 'not-allowed': 'Not one of OpenBEP\'s values', 'bad-pattern': 'Does not match OpenBEP\'s format', 'out-of-range': 'Outside OpenBEP\'s range' };
   const norm = s => String(s || '').toLowerCase().replace(/^ob[_ .-]/, '').replace(/[^a-z0-9]/g, '');
