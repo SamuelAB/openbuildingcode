@@ -1074,7 +1074,7 @@
    "OB_Assembly_FireRatingFromBelow_min",
    "OB_Assembly_CombustibleConstruction",
    "OB_Beam_FireProtection",
-   "OB_Floor_LoadLiveDesign"
+   "OB_Floor_LoadLiveSpecified"
   ],
   "ignition": [
    "OB_Appliance_ClearanceToCombustibles",
@@ -1101,7 +1101,7 @@
    "Structure (compound structure)",
    "Thermal Resistance (R) - analytical properties",
    "OB_Material_VapourPermeance",
-   "OB_Fenestration_AirLeakageRate",
+   "OB_Fenestration_AirInfiltrationRate",
    "OB_Building_AirChangesAt50Pa"
   ],
   "air": [
@@ -1131,15 +1131,15 @@
   "structure": [
    "Structure (compound structure)",
    "Structural Material (material properties)",
-   "OB_Floor_LoadLiveDesign",
-   "OB_Guard_LoadLineDesign",
+   "OB_Floor_LoadLiveSpecified",
+   "OB_Guard_LoadLineHorizontal",
    "OB_Structure_Span"
   ],
   "energy": [
    "Thermal Transmittance (U) - analytical properties",
    "Thermal Resistance (R) - analytical properties",
    "Solar Heat Gain Coefficient - analytical properties",
-   "OB_Fenestration_AirLeakageRate",
+   "OB_Fenestration_AirInfiltrationRate",
    "OB_Building_AirChangesAt50Pa",
    "OB_Equipment_EfficiencyThermal",
    "OB_Equipment_EnergySource"
@@ -2929,16 +2929,16 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Fenestration_AirLeakageRate",
+   "name": "OB_Fenestration_AirInfiltrationRate",
    "shared": true,
-   "guid": "4ed04b09-c214-58b8-90b1-c35240068349",
-   "type": "NUMBER",
+   "guid": "d188b2ee-e19c-5366-9c52-1f87a218acbf",
+   "type": "HVAC_AIRFLOW_DENSITY",
    "unit": "L/(s·m²)",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Air leakage rate",
    "label_fr": "Taux d'infiltration d'air",
-   "fr": "OB_Fenetrage_TauxInfiltrationAir",
+   "fr": "OB_Fenetrage_DebitInfiltrationAir",
    "elements": [
     "Curtain walls and storefronts",
     "Windows and skylights"
@@ -2952,7 +2952,7 @@
     "goal:energy",
     "goal:moisture"
    ],
-   "type_words": "number"
+   "type_words": "air flow per area"
   },
   {
    "name": "OB_Fenestration_GlazingMakeUp",
@@ -3079,16 +3079,16 @@
    "type_words": "whole number"
   },
   {
-   "name": "OB_Floor_LoadLiveDesign",
+   "name": "OB_Floor_LoadLiveSpecified",
    "shared": true,
-   "guid": "4184e3e5-7ae3-5822-960b-2217fc11208f",
-   "type": "NUMBER",
+   "guid": "b598e933-ea30-5513-a2d0-4b2e3e0b6994",
+   "type": "AREA_FORCE",
    "unit": "kPa",
    "instance": "instance",
    "group": "03 Structure",
    "label": "Design live load",
    "label_fr": "Surcharge d'utilisation",
-   "fr": "OB_Plancher_SurchargeUtilisation",
+   "fr": "OB_Plancher_SurchargeSpecifiee",
    "elements": [
     "Floors and structural slabs"
    ],
@@ -3101,7 +3101,7 @@
     "goal:fire-resistance",
     "goal:structure"
    ],
-   "type_words": "number"
+   "type_words": "load per area"
   },
   {
    "name": "OB_Guard_InfillOpeningMax",
@@ -3155,16 +3155,16 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Guard_LoadLineDesign",
+   "name": "OB_Guard_LoadLineHorizontal",
    "shared": true,
-   "guid": "39668d6f-941c-578e-889e-0d56029188ad",
-   "type": "NUMBER",
+   "guid": "e4a3b553-d55f-5364-bcf0-f39c3a3f11e1",
+   "type": "LINEAR_FORCE",
    "unit": "kN/m",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Design load",
    "label_fr": "Charge de calcul",
-   "fr": "OB_GardeCorps_ChargeLineaireCalcul",
+   "fr": "OB_GardeCorps_ChargeLineaireHorizontale",
    "elements": [
     "Railings, guards and handrails"
    ],
@@ -3176,7 +3176,7 @@
    "used_by": [
     "goal:structure"
    ],
-   "type_words": "number"
+   "type_words": "load per length"
   },
   {
    "name": "OB_Handrail_Diameter",
@@ -4308,7 +4308,7 @@
    ],
    "lod": "300",
    "example": "1.5 h",
-   "description": "Fire rating of the fire or fire/smoke damper.",
+   "description": "Revit's own fire rating field, as free text.",
    "ifc": "Pset_DamperTypeFireDamper.FireResistanceRating / Pset_DamperTypeFireSmokeDamper.FireResistanceRating",
    "status": "builtin",
    "used_by": [
@@ -4400,7 +4400,7 @@
    "guid": "",
    "type": "LENGTH",
    "unit": "mm",
-   "instance": "type",
+   "instance": "type or instance",
    "group": "02 Architecture",
    "label": "Nominal height",
    "label_fr": "Hauteur",
@@ -4760,11 +4760,11 @@
  "renames": [
   {
    "from": "OB_AirLeakageRate_Lsm2",
-   "to": "OB_Fenestration_AirLeakageRate"
+   "to": "OB_Fenestration_AirInfiltrationRate"
   },
   {
    "from": "OB_DesignLoad_kNm",
-   "to": "OB_Guard_LoadLineDesign"
+   "to": "OB_Guard_LoadLineHorizontal"
   },
   {
    "from": "OB_DetectorListing",

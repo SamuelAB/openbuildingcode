@@ -261,7 +261,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     shape(hr, [xzsolid([(0, rise + 860), (L, total + 860), (L, total + 900), (0, rise + 900)], width - 60 if flip else 60, 40)])
     props(hr, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False, 'Diameter': 38.0})
     props(hr, 'OpenBEP', {'Mark': mark + '-HR', 'Assembly Code': 'C2010', 'Type Mark': 'HR1', 'Railing Height': 900.0,
-                          'OB_Handrail_Diameter': 38.0, 'OB_Guard_LoadLineDesign': 0.9, 'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
+                          'OB_Handrail_Diameter': 38.0, 'OB_Guard_LoadLineHorizontal': 0.9, 'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
     # guard on the open side, 900 above the nosing line, 95 mm max gap between balusters
     g = entity('IfcRailing', name + ' guard (open side)', predefined_type='GUARDRAIL')
     g.Tag = mark + '-G'
@@ -270,7 +270,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     props(g, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False})
     props(g, 'OpenBuildingCode', {'guard_gap': 95.0, 'drop': total})
     props(g, 'OpenBEP', {'Mark': mark + '-G', 'Assembly Code': 'C2010', 'Type Mark': 'G1', 'Railing Height': 900.0,
-                         'OB_Guard_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineDesign': 0.75,
+                         'OB_Guard_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineHorizontal': 0.75,
                          'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
     api.run('aggregate.assign_object', f, relating_object=s, products=[hr, g])
     return s, L
@@ -297,7 +297,7 @@ def floor_guard(name, mark, key, x, y, length, drop, room):
     props(g, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False})
     props(g, 'OpenBuildingCode', {'guard_gap': 95.0, 'drop': float(drop)})
     props(g, 'OpenBEP', {'Mark': mark, 'Assembly Code': 'C2010', 'Type Mark': 'G1', 'Railing Height': 900.0,
-                         'OB_Guard_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineDesign': 0.75, 'Length': length / 1000.})
+                         'OB_Guard_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineHorizontal': 0.75, 'Length': length / 1000.})
 
 
 floor_guard('Guard at basement stair opening', 'G-101', 'G', 300, 3200 + WIDTH, LB + RUN, 2600, 'Entry hall')
@@ -341,7 +341,7 @@ for room, side, along, w, h, sill, egress in windows:
          'Description': 'Casement, egress hardware' if egress else ('Basement hopper' if key == 'B' else 'Fixed and awning'),
          'Width': float(w), 'Height': float(h), 'Sill Height': float(sill),
          'OB_Window_OperationPartitioning': 'SINGLE_PANEL', 'OB_Fenestration_GlazingMakeUp': '4 low-e / 16 argon / 4 clear',
-         'Heat Transfer Coefficient (U) - analytical properties': 1.6, 'OB_Fenestration_AirLeakageRate': 0.3, 'OB_Fenestration_PerformanceClass': 'R-PG35'}
+         'Heat Transfer Coefficient (U) - analytical properties': 1.6, 'OB_Fenestration_AirInfiltrationRate': 0.3, 'OB_Fenestration_PerformanceClass': 'R-PG35'}
     props(win, 'OpenBEP', d)
     if egress:
         props(win, 'OpenBuildingCode', {'window_opening_area': egress[0], 'window_opening_min_side': float(egress[1]),

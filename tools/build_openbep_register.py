@@ -33,7 +33,9 @@ ELEMENT_TYPES = {
 }
 TYPE_WORDS = {'TEXT': 'text', 'YESNO': 'yes or no', 'INTEGER': 'whole number', 'NUMBER': 'number', 'LENGTH': 'length', 'AREA': 'area',
               'VOLUME': 'volume', 'MULTILINETEXT': 'text', 'HVAC_TEMPERATURE': 'temperature', 'PIPING_TEMPERATURE': 'temperature',
-              'HVAC_AIR_FLOW': 'air flow', 'ANGLE': 'angle', 'FORCE': 'force'}
+              'HVAC_AIR_FLOW': 'air flow', 'ANGLE': 'angle', 'FORCE': 'force', 'MASS': 'mass',
+              'SPEED': 'speed', 'HVAC_VELOCITY': 'speed', 'AREA_FORCE': 'load per area', 'LINEAR_FORCE': 'load per length',
+              'ELECTRICAL_ILLUMINANCE': 'illuminance', 'HVAC_AIRFLOW_DENSITY': 'air flow per area'}
 
 
 def main():
