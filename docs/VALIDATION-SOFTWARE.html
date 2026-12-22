@@ -80,7 +80,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>One engine.</strong> Each check is one plain JavaScript file in <code>assets/</code>, with no dependencies: <a href="../assets/spatial.js?v=996c8ce8">spatial.js</a> (fire spread to neighbours), <a href="../assets/firerating.js?v=d1436c3e">firerating.js</a> (Appendix D), <a href="../assets/engine.js?v=d9122854">engine.js</a> (rule checks), <a href="../assets/walk3d.js?v=33f78d62">walk3d.js</a> (walk-through). The browser loads them as scripts. Node loads them with <code>require</code> for tests. .NET runs them unchanged through <a href="https://github.com/sebastienros/jint">Jint</a>, a JavaScript interpreter written in C# that also runs on .NET Framework 4.8 (Revit 2024 and older). <code>tools/dotnet/ProofHost</code> proves it: it runs the full Node test file inside .NET and gets the same 94 results.</p>
+<p><strong>One engine.</strong> Each check is one plain JavaScript file in <code>assets/</code>, with no dependencies: <a href="../assets/spatial.js?v=996c8ce8">spatial.js</a> (fire spread to neighbours), <a href="../assets/firerating.js?v=56830739">firerating.js</a> (Appendix D), <a href="../assets/engine.js?v=d9122854">engine.js</a> (rule checks), <a href="../assets/walk3d.js?v=f9b0869c">walk3d.js</a> (walk-through). The browser loads them as scripts. Node loads them with <code>require</code> for tests. .NET runs them unchanged through <a href="https://github.com/sebastienros/jint">Jint</a>, a JavaScript interpreter written in C# that also runs on .NET Framework 4.8 (Revit 2024 and older). <code>tools/dotnet/ProofHost</code> proves it: it runs the full Node test file inside .NET and gets the same 94 results.</p>
 <h2>Ranking</h2>
 <p>Order = how simple the method is, how big the gap in the market, and how much harm the goal covers.</p>
 <div class="table-wrap"><table>
@@ -176,11 +176,11 @@
 <ul>
 <li><code>OB_Wall_FramingSpacing</code>, <code>OB_Floor_FramingSpacing</code>, <code>OB_Roof_FramingSpacing</code> (mm), on wall, floor and roof types. Without it, 600 mm is assumed. The older <code>OB_FramingSpacing</code> is still read.</li>
 <li>Revit's built-in Structural / Structural Usage on walls (OpenBEP's Part 9 code review now asks for it). Revit's default "Non-bearing" is rarely set on purpose, so it is read as unknown. The older <code>OB_LoadBearing</code> (yes/no) is still read.</li>
-<li><code>OB_FireResistanceRating</code> (min), declared, to compare with the calculated value.</li>
+<li><code>OB_Element_FireResistanceRating_min</code> (min), declared, to compare with the calculated value.</li>
 <li><code>OB_Door_GlazingArea</code> (m²), on doors.</li>
 <li>"Type X" in gypsum board material names, or <code>OB_Wall_GypsumType</code> / <code>OB_Floor_GypsumType</code> / <code>OB_Ceiling_GypsumType</code> (Type X or Type C) on the type.</li>
 <li>A property line in the model (Revit property lines are not in VIM exports yet). Until then it is placed on the plan.</li>
-<li>From the project: <code>OB_Sprinklered</code> and <code>OB_Site_FireStationDriveTime</code>, used for Sentence 9.10.15.4.(7) and Article 9.10.15.3.</li>
+<li>From the project: <code>OB_Code_Sprinklered</code> and <code>OB_Site_FireStationDriveTime</code>, used for Sentence 9.10.15.4.(7) and Article 9.10.15.3.</li>
 </ul>
 <h2>What still needs a test in Revit or VIM</h2>
 <ul>

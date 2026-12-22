@@ -14,7 +14,7 @@
   },
   "parameters": [
     {
-      "name": "OB_MajorOccupancy",
+      "name": "OB_Code_MajorOccupancy",
       "on": "Rooms",
       "type": "Text",
       "binding": "instance",
@@ -35,14 +35,14 @@
       "guid": "openbep"
     },
     {
-      "name": "OB_SpaceClassification",
+      "name": "OB_Room_Classification",
       "on": "Rooms",
       "type": "Text",
       "binding": "instance",
       "guid": "openbep"
     },
     {
-      "name": "OB_Sprinklered",
+      "name": "OB_Code_Sprinklered",
       "on": "Rooms",
       "type": "YesNo",
       "binding": "instance",
@@ -50,7 +50,7 @@
       "defect": "wrong-guid"
     },
     {
-      "name": "OB_OccupantLoad",
+      "name": "OB_Room_OccupantLoad",
       "on": "Rooms",
       "type": "Text",
       "binding": "instance",
@@ -81,11 +81,11 @@
       "x_mm": 1750,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Use": "Bedroom",
         "OB_Room_Sleeping": 1,
-        "OB_SpaceClassification": "13-55 11 11",
-        "OB_OccupantLoad": "2"
+        "OB_Room_Classification": "13-55 11 11",
+        "OB_Room_OccupantLoad": "2"
       }
     },
     {
@@ -93,10 +93,10 @@
       "x_mm": 5000,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "Residential",
+        "OB_Code_MajorOccupancy": "Residential",
         "OB_Room_Use": "TBD",
         "OB_Room_Sleeping": 1,
-        "OB_SpaceClassification": "Den"
+        "OB_Room_Classification": "Den"
       }
     },
     {
@@ -104,7 +104,7 @@
       "x_mm": 7750,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C"
+        "OB_Code_MajorOccupancy": "C"
       }
     }
   ],
@@ -122,14 +122,14 @@
   "expected": {
     "quality": [
       {
-        "param": "OB_Sprinklered",
+        "param": "OB_Code_Sprinklered",
         "kind": "wrong-guid",
         "routes": [
           "native"
         ]
       },
       {
-        "param": "OB_OccupantLoad",
+        "param": "OB_Room_OccupantLoad",
         "kind": "wrong-type",
         "routes": [
           "native"
@@ -143,7 +143,7 @@
         ]
       },
       {
-        "param": "OB_MajorOccupancy",
+        "param": "OB_Code_MajorOccupancy",
         "kind": "not-allowed",
         "value": "Residential"
       },
@@ -161,7 +161,7 @@
         ]
       },
       {
-        "param": "OB_SpaceClassification",
+        "param": "OB_Room_Classification",
         "kind": "bad-pattern",
         "value": "Den"
       }

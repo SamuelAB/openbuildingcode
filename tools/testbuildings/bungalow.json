@@ -6,7 +6,7 @@
   "families": { "smoke_alarm": "C:/Users/Sam-Beast/Architecture/testbuildings/families/Smoke Alarm.rfa" },
   "walls": { "width_mm": 12000, "depth_mm": 8000, "height_mm": 2700, "partitions_x_mm": [4000, 8000], "partitions_y_mm": [4000] },
   "parameters": [
-    { "name": "OB_MajorOccupancy", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Code_MajorOccupancy", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Room_Use", "on": "Rooms", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Room_Sleeping", "on": "Rooms", "type": "YesNo", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Window_OpeningClearArea", "on": "Windows", "type": "Area", "binding": "instance", "guid": "openbep" },
@@ -16,19 +16,19 @@
     { "name": "OB_Building_StoreysAboveGrade", "on": "ProjectInformation", "type": "Integer", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Building_Area", "on": "ProjectInformation", "type": "Area", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Building_SecondarySuite", "on": "ProjectInformation", "type": "YesNo", "binding": "instance", "guid": "openbep" },
-    { "name": "OB_Site_ProvinceTerritory", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
+    { "name": "OB_Site_Region", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Site_Municipality", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Code_Applicable", "on": "ProjectInformation", "type": "Text", "binding": "instance", "guid": "openbep" },
     { "name": "OB_Hardwired", "on": "FireAlarmDevices", "type": "YesNo", "binding": "instance", "guid": "none", "defect": "not-shared",
       "why": "Lives in Smoke Alarm.rfa as an ordinary family parameter, so it has no GUID and cannot be scheduled or tagged. OpenBEP has no hardwired parameter yet." }
   ],
   "rooms": [
-    { "name": "Bedroom 1", "x_mm": 2000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Use": "Bedroom", "OB_Room_Sleeping": 1 } },
-    { "name": "Hall", "x_mm": 6000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Use": "Hallway", "OB_Room_Sleeping": 0 } },
-    { "name": "Bedroom 2", "x_mm": 10000, "y_mm": 2000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Use": "Bedroom", "OB_Room_Sleeping": 1 } },
-    { "name": "Living", "x_mm": 2000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Use": "Living", "OB_Room_Sleeping": 0 } },
-    { "name": "Dining", "x_mm": 6000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Use": "Dining Room", "OB_Room_Sleeping": 0 } },
-    { "name": "Kitchen", "x_mm": 10000, "y_mm": 6000, "values": { "OB_MajorOccupancy": "C", "OB_Room_Sleeping": 0 } }
+    { "name": "Bedroom 1", "x_mm": 2000, "y_mm": 2000, "values": { "OB_Code_MajorOccupancy": "C", "OB_Room_Use": "Bedroom", "OB_Room_Sleeping": 1 } },
+    { "name": "Hall", "x_mm": 6000, "y_mm": 2000, "values": { "OB_Code_MajorOccupancy": "C", "OB_Room_Use": "Hallway", "OB_Room_Sleeping": 0 } },
+    { "name": "Bedroom 2", "x_mm": 10000, "y_mm": 2000, "values": { "OB_Code_MajorOccupancy": "C", "OB_Room_Use": "Bedroom", "OB_Room_Sleeping": 1 } },
+    { "name": "Living", "x_mm": 2000, "y_mm": 6000, "values": { "OB_Code_MajorOccupancy": "C", "OB_Room_Use": "Living", "OB_Room_Sleeping": 0 } },
+    { "name": "Dining", "x_mm": 6000, "y_mm": 6000, "values": { "OB_Code_MajorOccupancy": "C", "OB_Room_Use": "Dining Room", "OB_Room_Sleeping": 0 } },
+    { "name": "Kitchen", "x_mm": 10000, "y_mm": 6000, "values": { "OB_Code_MajorOccupancy": "C", "OB_Room_Sleeping": 0 } }
   ],
   "windows": [
     { "in_room": "Bedroom 1", "wall": "south", "x_mm": 2000, "sill_mm": 900, "type": "0915 x 1220", "values": { "OB_Window_OpeningClearArea": 0.45, "OB_Window_OpeningClearDimensionMin": 450 } },
@@ -46,11 +46,11 @@
     "name": "Test bungalow",
     "number": "TB-02",
     "values": { "OB_Building_DwellingUnits": 1, "OB_Building_StoreysAboveGrade": 1, "OB_Building_Area": 96, "OB_Building_SecondarySuite": 0,
-                "OB_Site_ProvinceTerritory": "Quebec", "OB_Site_Municipality": "Montréal", "OB_Code_Applicable": "NBC 2020" }
+                "OB_Site_Region": "Quebec", "OB_Site_Municipality": "Montréal", "OB_Code_Applicable": "NBC 2020" }
   },
   "expected": {
     "quality": [
-      { "param": "OB_Site_ProvinceTerritory", "kind": "not-allowed", "value": "Quebec" },
+      { "param": "OB_Site_Region", "kind": "bad-pattern", "value": "Quebec" },
       { "param": "OB_Room_Use", "kind": "not-allowed", "value": "Dining Room" },
       { "param": "OB_Room_Use", "kind": "empty", "room": "Kitchen", "routes": ["native"] }
     ],

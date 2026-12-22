@@ -1,6 +1,6 @@
 {
  "name": "fourplex",
- "about": "Two-storey four-unit building: two suites per floor off a shared public corridor, one exit stair hall. Corridor and stair walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. Seeded code problems: Level 2 south corridor wall rated 45 min (needs 1 h), Level 2 corridor 1000 mm clear (needs 1100 mm), U202 entry door 760 mm clear (needs 800 mm). Parameter set-up mistake: OB_Room_Suite and OB_Room_WidthClear are not yet in the OpenBEP library (proposed in the open OpenBEP branch).",
+ "about": "Two-storey four-unit building: two suites per floor off a shared public corridor, one exit stair hall. Corridor and stair walls are 1 h fire separations flagged with OB_Assembly_FireCompartmentBoundary. Seeded code problems: Level 2 south corridor wall rated 45 min (needs 1 h), Level 2 corridor 1000 mm clear (needs 1100 mm), U202 entry door 760 mm clear (needs 800 mm). Parameter set-up mistake: OB_Room_Suite and OB_Room_WidthClear are not yet in the OpenBEP library (proposed in the open OpenBEP branch).",
  "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
  "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/fourplex.rvt",
  "levels": [
@@ -88,8 +88,8 @@
    "height_mm": 2800,
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
-    "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_Assembly_FireCompartmentBoundary": 1,
+    "OB_Damper_FireResistanceRating": "1 h"
    }
   },
   {
@@ -106,8 +106,8 @@
    "height_mm": 2800,
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
-    "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_Assembly_FireCompartmentBoundary": 1,
+    "OB_Damper_FireResistanceRating": "1 h"
    }
   },
   {
@@ -124,8 +124,8 @@
    "height_mm": 2800,
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
-    "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_Assembly_FireCompartmentBoundary": 1,
+    "OB_Damper_FireResistanceRating": "1 h"
    }
   },
   {
@@ -232,8 +232,8 @@
    "height_mm": 2700,
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
-    "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "30 min"
+    "OB_Assembly_FireCompartmentBoundary": 1,
+    "OB_Damper_FireResistanceRating": "30 min"
    }
   },
   {
@@ -250,8 +250,8 @@
    "height_mm": 2700,
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
-    "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_Assembly_FireCompartmentBoundary": 1,
+    "OB_Damper_FireResistanceRating": "1 h"
    }
   },
   {
@@ -268,8 +268,8 @@
    "height_mm": 2700,
    "type": "Interior - 138mm Partition (1-hr)",
    "values": {
-    "OB_FireCompartmentBoundary": 1,
-    "OB_FireResistanceRating": "1 h"
+    "OB_Assembly_FireCompartmentBoundary": 1,
+    "OB_Damper_FireResistanceRating": "1 h"
    }
   },
   {
@@ -305,7 +305,7 @@
  ],
  "parameters": [
   {
-   "name": "OB_MajorOccupancy",
+   "name": "OB_Code_MajorOccupancy",
    "on": "Rooms",
    "type": "Text",
    "binding": "instance",
@@ -347,14 +347,14 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_FireCompartmentBoundary",
+   "name": "OB_Assembly_FireCompartmentBoundary",
    "on": "Walls",
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_FireResistanceRating",
+   "name": "OB_Damper_FireResistanceRating",
    "on": "Walls",
    "type": "Text",
    "binding": "instance",
@@ -382,14 +382,14 @@
    "guid": "openbep"
   },
   {
-   "name": "OB_Sprinklered",
+   "name": "OB_Code_Sprinklered",
    "on": "ProjectInformation",
    "type": "YesNo",
    "binding": "instance",
    "guid": "openbep"
   },
   {
-   "name": "OB_Site_ProvinceTerritory",
+   "name": "OB_Site_Region",
    "on": "ProjectInformation",
    "type": "Text",
    "binding": "instance",
@@ -410,7 +410,7 @@
    "x_mm": 3250,
    "y_mm": 2100,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Bedroom",
     "OB_Room_Sleeping": 1,
     "OB_Room_Suite": "U101"
@@ -422,7 +422,7 @@
    "x_mm": 9750,
    "y_mm": 2100,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Living room",
     "OB_Room_Sleeping": 0,
     "OB_Room_Suite": "U101"
@@ -434,7 +434,7 @@
    "x_mm": 3250,
    "y_mm": 7900,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Bedroom",
     "OB_Room_Sleeping": 1,
     "OB_Room_Suite": "U102"
@@ -446,7 +446,7 @@
    "x_mm": 9750,
    "y_mm": 7900,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Living room",
     "OB_Room_Sleeping": 0,
     "OB_Room_Suite": "U102"
@@ -458,7 +458,7 @@
    "x_mm": 6500,
    "y_mm": 5000,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Public corridor",
     "OB_Room_Sleeping": 0,
     "OB_Room_WidthClear": 1600
@@ -470,7 +470,7 @@
    "x_mm": 14500,
    "y_mm": 5000,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Exit stair",
     "OB_Room_Sleeping": 0
    }
@@ -481,7 +481,7 @@
    "x_mm": 3250,
    "y_mm": 2100,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Bedroom",
     "OB_Room_Sleeping": 1,
     "OB_Room_Suite": "U201"
@@ -493,7 +493,7 @@
    "x_mm": 9750,
    "y_mm": 2100,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Living room",
     "OB_Room_Sleeping": 0,
     "OB_Room_Suite": "U201"
@@ -505,7 +505,7 @@
    "x_mm": 3250,
    "y_mm": 7900,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Bedroom",
     "OB_Room_Sleeping": 1,
     "OB_Room_Suite": "U202"
@@ -517,7 +517,7 @@
    "x_mm": 9750,
    "y_mm": 7900,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Living room",
     "OB_Room_Sleeping": 0,
     "OB_Room_Suite": "U202"
@@ -529,7 +529,7 @@
    "x_mm": 6500,
    "y_mm": 5000,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Public corridor",
     "OB_Room_Sleeping": 0,
     "OB_Room_WidthClear": 1000
@@ -541,7 +541,7 @@
    "x_mm": 14500,
    "y_mm": 5000,
    "values": {
-    "OB_MajorOccupancy": "C",
+    "OB_Code_MajorOccupancy": "C",
     "OB_Room_Use": "Exit stair",
     "OB_Room_Sleeping": 0
    }
@@ -637,8 +637,8 @@
    "OB_Building_DwellingUnits": 4,
    "OB_Building_StoreysAboveGrade": 2,
    "OB_Building_Area": 160,
-   "OB_Sprinklered": 0,
-   "OB_Site_ProvinceTerritory": "QC",
+   "OB_Code_Sprinklered": 0,
+   "OB_Site_Region": "CA-QC",
    "OB_Code_Applicable": "NBC 2020"
   }
  },

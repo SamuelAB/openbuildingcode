@@ -44,7 +44,7 @@
     const add = (name, value, type, from, label, unit, builtin) => { if (value !== undefined && value !== null && value !== '') out.push({ name, value, type, from, label, ...(unit ? { unit } : {}), ...(builtin ? { builtin } : {}) }); };
     add('Project Address', s.address, 'text', 'typed', 'Site address', undefined, 'Project Address');
     add('OB_Site_Municipality', s.town, 'text', 'address', 'City or town that issues the permit');
-    add('OB_Site_ProvinceTerritory', s.province, 'text', 'address', 'Province or territory');
+    add('OB_Site_Region', s.region || s.province, 'text', 'address', 'Province or territory (ISO 3166-2 code)');
     // Latitude and longitude are Revit's own site location (Manage > Location), not OpenBEP parameters: the register
     // says to use the built-in rather than copy it (data/openbep/needs.json, builtin_to_add). IFC: IfcSite.RefLatitude.
     add('Latitude', s.lat, 'number', 'address', 'Latitude of the site (Revit site location)', 'degrees', LOC);
@@ -52,17 +52,17 @@
     add('OB_Code_Applicable', s.code, 'text', 'address', 'Building code in force');
     const c = classify(a);
     add('OB_Code_Part', c.part ? 'Part ' + c.part : undefined, 'text', 'worked-out', 'Part of the code that applies');
-    add('OB_MajorOccupancy', a.use, 'text', 'typed', 'Major occupancy group');
+    add('OB_Code_MajorOccupancy', a.use, 'text', 'typed', 'Major occupancy group');
     add('OB_Building_Area', a.area, 'number', 'typed', 'Footprint (building area)', 'm2');
-    add('OB_SiteArea', a.lot, 'number', 'typed', 'Lot area', 'm2');
+    add('OB_Site_Area', a.lot, 'number', 'typed', 'Lot area', 'm2');
     add('OB_Building_StoreysAboveGrade', a.storeys, 'integer', 'typed', 'Storeys above ground');
     if (a.use === 'C') {
       add('OB_Building_DwellingUnits', a.homes, 'integer', 'typed', 'Homes in the building');
       add('OB_Building_SecondarySuite', a.homes === 2 ? !!a.suite : false, 'yesno', 'typed', 'One of the homes is a secondary suite');
-      add('OB_OccupantLoad', a.bedrooms ? a.bedrooms * 2 : undefined, 'number', 'worked-out', 'People the building is designed for (two per bedroom)');
+      add('OB_Room_OccupantLoad', a.bedrooms ? a.bedrooms * 2 : undefined, 'number', 'worked-out', 'People the building is designed for (two per bedroom)');
     }
-    add('OB_Sprinklered', !!a.sprinklered, 'yesno', 'typed', 'Sprinklers throughout');
-    add('OB_CombustibleConstruction', a.combustible === undefined ? undefined : !!a.combustible, 'yesno', 'typed', 'Wood or other combustible structure');
+    add('OB_Code_Sprinklered', !!a.sprinklered, 'yesno', 'typed', 'Sprinklers throughout');
+    add('OB_Assembly_CombustibleConstruction', a.combustible === undefined ? undefined : !!a.combustible, 'yesno', 'typed', 'Wood or other combustible structure');
     const zv = k => z[k] && z[k].value;
     add('OB_Zoning_Zone', zv('zone'), 'text', 'zoning', 'Zoning zone of the lot');
     add('OB_Zoning_Bylaw', s.zoning && s.zoning.bylaw && (s.zoning.bylaw.name || s.zoning.bylaw.title), 'text', 'zoning', 'Zoning by-law');
@@ -218,8 +218,8 @@ if missing:
     if (window.BCZoning) BCZoning.attach($('#pj-addr'), async hit => {
       const m = BCZoning.matchTown(hit, towns);
       site.address = hit.label; site.lat = +(+hit.lat).toFixed(5); site.lon = +(+hit.lon).toFixed(5);
-      if (!m) { $('#pj-site').innerHTML = '<p class="fine">We could not place that address in a Canadian city or town. The parameters below leave the town out.</p>'; site.town = site.province = undefined; site.zoning = site.fire = null; await setPlace(null); return render(); }
-      site.town = m.town.name; site.province = provName[m.town.prov] || m.town.prov;
+      if (!m) { $('#pj-site').innerHTML = '<p class="fine">We could not place that address in a Canadian city or town. The parameters below leave the town out.</p>'; site.town = site.province = site.region = undefined; site.zoning = site.fire = null; await setPlace(null); return render(); }
+      site.town = m.town.name; site.province = provName[m.town.prov] || m.town.prov; site.region = 'CA-' + m.town.prov;
       $('#pj-site').innerHTML = `<p class="ck-busy" role="status"><span class="ck-spin" aria-hidden="true"></span>Asking ${esc(m.town.name)}'s zoning map and finding the nearest fire station…</p>`;
       const [z, f] = await Promise.all([BCZoning.lookup(m.town.id, hit.lat, hit.lon), BCZoning.fire ? BCZoning.fire(hit.lat, hit.lon) : null, setPlace(m.town.id)]);
       site.zoning = z; site.fire = f;

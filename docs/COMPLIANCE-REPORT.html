@@ -167,7 +167,7 @@
 const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, valid_here }], elements });
 </code></pre>
 <p><code>tools/make_example_report.js</code> builds the example above, and <code>tools/build_applies.py</code> rebuilds the "what applies here" files from this site's data.</p>
-<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=26c23fa3">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
+<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=b4a2e45d">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
 <h2>What comes next</h2>
 <ul>
 <li>Read facts straight from an IFC model export: started with stairs, guards, smoke alarms and bedroom windows (<a href="../check.html">Check a house</a>). Next: doors, exits and fire separations.</li>
@@ -203,7 +203,7 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes (sets the place)</td>
 </tr>
 <tr>
-<td><code>OB_Site_ProvinceTerritory</code></td>
+<td><code>OB_Site_Region</code></td>
 <td>text</td>
 <td>Province or territory, name or two-letter code</td>
 <td>The address</td>
@@ -231,7 +231,7 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>no (worked out)</td>
 </tr>
 <tr>
-<td><code>OB_MajorOccupancy</code></td>
+<td><code>OB_Code_MajorOccupancy</code></td>
 <td>text</td>
 <td>Major occupancy group, for example "C"</td>
 <td>Room names</td>
@@ -273,21 +273,21 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_Sprinklered</code></td>
+<td><code>OB_Code_Sprinklered</code></td>
 <td>yes/no</td>
 <td>Sprinklers throughout</td>
 <td>Sprinkler heads in the model</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>OB_CombustibleConstruction</code></td>
+<td><code>OB_Assembly_CombustibleConstruction</code></td>
 <td>yes/no</td>
 <td>The structure is wood or another combustible material</td>
 <td>Wall and floor types</td>
 <td>no</td>
 </tr>
 <tr>
-<td><code>OB_OccupantLoad</code></td>
+<td><code>OB_Room_OccupantLoad</code></td>
 <td>number</td>
 <td>People the building is designed for</td>
 <td>Two per bedroom in homes</td>
@@ -364,7 +364,7 @@ const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, vali
 <td>yes (zoning rules)</td>
 </tr>
 <tr>
-<td><code>OB_SiteArea</code> (OpenBEP)</td>
+<td><code>OB_Site_Area</code> (OpenBEP)</td>
 <td>area</td>
 <td>Area of the lot, for lot coverage</td>
 <td>The city's parcel map, or a survey</td>

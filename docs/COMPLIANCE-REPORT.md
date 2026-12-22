@@ -115,19 +115,19 @@ Some facts belong to the whole project, not to one stair or door. Most models le
 |---|---|---|---|---|
 | `Project Address` (Revit built-in) | text | Street address of the site | Typed once by the designer | yes (shown) |
 | `OB_Site_Municipality` | text | City or town that issues the permit | The address | yes (sets the place) |
-| `OB_Site_ProvinceTerritory` | text | Province or territory, name or two-letter code | The address | yes (sets the place) |
+| `OB_Site_Region` | text | Province or territory, name or two-letter code | The address | yes (sets the place) |
 | Site location (Revit built-in, Manage > Location) | latitude, longitude | Where the site is. Not an OpenBEP parameter: Revit and IFC (`IfcSite.RefLatitude`) already hold it | The address | no |
 | `OB_Code_Applicable` | text | The code in force, for example "NBC 2020 as adopted by New Brunswick" | The place, from this site's "what applies here" files | no |
 | `OB_Code_Part` | text | "Part 9" (houses and small buildings) or "Part 3" | Occupancy, building area and storeys | no (worked out) |
-| `OB_MajorOccupancy` | text | Major occupancy group, for example "C" | Room names | yes |
+| `OB_Code_MajorOccupancy` | text | Major occupancy group, for example "C" | Room names | yes |
 | `OB_Building_Area` | number | Footprint: the largest area inside the outside walls, above ground | The model's outside walls | yes |
 | `OB_Building_StoreysAboveGrade` | whole number | Building height in storeys | The model's levels and the ground level | yes |
 | `OB_Site_GradeElevation` | number | Height of the ground at the building | A level named Grade, or the site surface | no (reads a level named Grade) |
 | `OB_Building_DwellingUnits` | whole number | Homes in the building | Kitchens, or spaces named Unit 1, Unit 2 | yes |
 | `OB_Building_SecondarySuite` | yes/no | One of the homes is a secondary suite | No: the designer declares it | yes |
-| `OB_Sprinklered` | yes/no | Sprinklers throughout | Sprinkler heads in the model | yes |
-| `OB_CombustibleConstruction` | yes/no | The structure is wood or another combustible material | Wall and floor types | no |
-| `OB_OccupantLoad` | number | People the building is designed for | Two per bedroom in homes | no (worked out) |
+| `OB_Code_Sprinklered` | yes/no | Sprinklers throughout | Sprinkler heads in the model | yes |
+| `OB_Assembly_CombustibleConstruction` | yes/no | The structure is wood or another combustible material | Wall and floor types | no |
+| `OB_Room_OccupantLoad` | number | People the building is designed for | Two per bedroom in homes | no (worked out) |
 | `OB_Building_SmokeAlarmsModelled` | yes/no | The model shows every smoke alarm, so "none found" means none | No: the designer declares it | yes |
 | `OB_Zoning_Zone` | text | Zoning zone of the lot | The address, from the city's zoning map | yes (shown) |
 | `OB_Zoning_Uses` | text | Uses the zone allows, as written, for example "H.2-4" in Montréal | The zone | yes (zoning rules) |
@@ -138,7 +138,7 @@ Some facts belong to the whole project, not to one stair or door. Most models le
 | `OB_Zoning_StoreysMin`, `OB_Zoning_StoreysMax` | whole number | Fewest and most storeys the zone allows | The zone | yes (zoning rules) |
 | `OB_Zoning_SetbackFront`, `OB_Zoning_SetbackSide`, `OB_Zoning_SetbackRear` | number | Distance the zone keeps between the building and each lot line | The zone | yes (zoning rules; the building's own distances are checked on the site plan) |
 | `OB_Zoning_LotCoverageMin`, `OB_Zoning_LotCoverageMax` | number | Share of the lot a building must and may cover | The zone | yes (zoning rules) |
-| `OB_SiteArea` (OpenBEP) | area | Area of the lot, for lot coverage | The city's parcel map, or a survey | yes (zoning rules) |
+| `OB_Site_Area` (OpenBEP) | area | Area of the lot, for lot coverage | The city's parcel map, or a survey | yes (zoning rules) |
 | `OB_Site_FireStationDriveTime` | number | Drive time from the nearest fire station, in minutes | The address | yes (fire spread) |
 | `OB_ExteriorWall_LimitingDistance` | number | Shortest distance from an outside wall to the lot line it faces. It sets how many windows that wall may have. | Lot lines drawn in the model | no |
 

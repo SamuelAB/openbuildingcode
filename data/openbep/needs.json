@@ -123,7 +123,7 @@
    "revit_category": "Walls / Floors",
    "family": "OB_Wall_..., OB_Floor_... types",
    "family_status": "exists",
-   "ifc": "IfcWall / IfcSlab FLOOR with OB_FireCompartmentBoundary",
+   "ifc": "IfcWall / IfcSlab FLOOR with OB_Assembly_FireCompartmentBoundary",
    "our_reader": "walls and floors between two homes, found from the rooms on each side"
   },
   {
@@ -287,7 +287,7 @@
    "elements": [
     "Sprinklers"
    ],
-   "why": "How fast a sprinkler opens. The smoke model needs the number; OB_Response only says standard or quick.",
+   "why": "How fast a sprinkler opens. The smoke model needs the number; OB_Sprinkler_Response only says standard or quick.",
    "fr": "OB_Gicleur_IndiceTempsReponse",
    "proposed_by": [
     "Simulate smoke and escape"
@@ -319,7 +319,7 @@
    "elements": [
     "Exterior walls"
    ],
-   "why": "Close to the property line the cladding must not burn. OB_CombustibleConstruction covers the whole assembly, not the face.",
+   "why": "Close to the property line the cladding must not burn. OB_Assembly_CombustibleConstruction covers the whole assembly, not the face.",
    "fr": "OB_MurExterieur_RevetementCombustible",
    "proposed_by": [
     "Prove it: neighbours"
@@ -583,7 +583,7 @@
   }
  },
  "extend": {
-  "OB_NonSlipSurface": {
+  "OB_Stair_NonSlipSurface": {
    "add": [
     "Floors and structural slabs",
     "Rooms and spaces"
@@ -593,7 +593,7 @@
     "Prove it: falls"
    ]
   },
-  "OB_NormallyOpen": {
+  "OB_Valve_NormallyOpen": {
    "add": [
     "Doors"
    ],
@@ -602,7 +602,7 @@
     "Simulate smoke and escape"
    ]
   },
-  "OB_PowerSource": {
+  "OB_CommunicationDevice_PowerSource": {
    "add": [
     "Fire alarm devices"
    ],
@@ -616,7 +616,7 @@
     "Check a house"
    ]
   },
-  "OB_SoundPressureLevelDBA": {
+  "OB_PowerTransformer_SoundPressureLevel": {
    "add": [
     "Fire alarm devices"
    ],
@@ -625,7 +625,7 @@
     "Gather all missing OpenBEP parameters"
    ]
   },
-  "OB_ListingCertification": {
+  "OB_FireAlarm_Listing": {
    "add": [
     "Boilers",
     "Domestic water heaters",
@@ -636,7 +636,7 @@
     "Prove it: ignition"
    ]
   },
-  "OB_MajorOccupancy": {
+  "OB_Code_MajorOccupancy": {
    "add": [
     "Project Information"
    ],
@@ -645,7 +645,7 @@
     "Check a house"
    ]
   },
-  "OB_Sprinklered": {
+  "OB_Code_Sprinklered": {
    "add": [
     "Project Information"
    ],
@@ -654,7 +654,7 @@
     "Check a house"
    ]
   },
-  "OB_CombustibleConstruction": {
+  "OB_Assembly_CombustibleConstruction": {
    "add": [
     "Project Information"
    ],
@@ -663,7 +663,7 @@
     "Check a house"
    ]
   },
-  "OB_OccupantLoad": {
+  "OB_Room_OccupantLoad": {
    "add": [
     "Project Information"
    ],
@@ -672,7 +672,7 @@
     "Check a house"
    ]
   },
-  "OB_SiteArea": {
+  "OB_Site_Area": {
    "add": [
     "Project Information"
    ],
@@ -705,10 +705,10 @@
   }
  },
  "use_existing_instead": {
-  "OB_LotArea_m2": "OB_SiteArea",
-  "OB_AirLeakageRate_Lsm2": "OB_AirLeakageRate",
+  "OB_LotArea_m2": "OB_Site_Area",
+  "OB_AirLeakageRate_Lsm2": "OB_Fenestration_AirLeakageRate",
   "OB_DesignLoad_kNm": "OB_Guard_LoadLineDesign",
-  "OB_DetectorListing": "OB_ListingCertification"
+  "OB_DetectorListing": "OB_FireAlarm_Listing"
  },
  "tools": [
   {
@@ -726,7 +726,7 @@
        true
       ],
       [
-       "OB_Site_ProvinceTerritory",
+       "OB_Site_Region",
        "sets the place",
        true
       ],
@@ -756,12 +756,12 @@
        true
       ],
       [
-       "OB_MajorOccupancy",
+       "OB_Code_MajorOccupancy",
        "Part 3 or Part 9",
        true
       ],
       [
-       "OB_Sprinklered",
+       "OB_Code_Sprinklered",
        "fire rules",
        true
       ],
@@ -781,12 +781,12 @@
        false
       ],
       [
-       "OB_CombustibleConstruction",
+       "OB_Assembly_CombustibleConstruction",
        "construction type",
        false
       ],
       [
-       "OB_OccupantLoad",
+       "OB_Room_OccupantLoad",
        "number of people",
        false
       ]
@@ -856,12 +856,12 @@
        true
       ],
       [
-       "OB_Headroom",
+       "OB_Stair_Headroom",
        "headroom",
        false
       ],
       [
-       "OB_PartOfAnExit",
+       "OB_Stair_PartOfExit",
        "exit stair rules (read as Pset_StairCommon.FireExit)",
        true
       ]
@@ -881,7 +881,7 @@
        false
       ],
       [
-       "OB_InfillType",
+       "OB_Guard_InfillType",
        "glass or pickets",
        false
       ],
@@ -911,12 +911,12 @@
        false
       ],
       [
-       "OB_SelfClosing",
+       "OB_Door_SelfClosing",
        "garage door to the home (read as Pset_DoorCommon.SelfClosing)",
        true
       ],
       [
-       "OB_FireExit",
+       "OB_Door_FireExit",
        "door on the way out",
        false
       ]
@@ -956,7 +956,7 @@
        true
       ],
       [
-       "OB_ListingCertification",
+       "OB_FireAlarm_Listing",
        "listed to CAN/ULC-S531",
        true
       ],
@@ -971,7 +971,7 @@
        false
       ],
       [
-       "OB_PowerSource",
+       "OB_CommunicationDevice_PowerSource",
        "wired, with battery backup",
        false
       ],
@@ -986,7 +986,7 @@
      "element": "separation",
      "params": [
       [
-       "OB_FireResistanceRating_min",
+       "OB_Element_FireResistanceRating_min",
        "fire rating in minutes, a number a program can compare",
        false
       ],
@@ -996,17 +996,17 @@
        true
       ],
       [
-       "OB_FireCompartmentBoundary",
+       "OB_Assembly_FireCompartmentBoundary",
        "is it a fire separation",
        false
       ],
       [
-       "OB_STC",
+       "OB_Assembly_STC",
        "sound between homes (STC 50)",
        false
       ],
       [
-       "OB_ASTC",
+       "OB_Assembly_ASTC",
        "sound between homes with flanking (ASTC 47)",
        false
       ],
@@ -1034,7 +1034,7 @@
        false
       ],
       [
-       "OB_OccupantLoad",
+       "OB_Room_OccupantLoad",
        "people in the room",
        false
       ],
@@ -1044,7 +1044,7 @@
        false
       ],
       [
-       "OB_MajorOccupancy",
+       "OB_Code_MajorOccupancy",
        "occupancy",
        false
       ],
@@ -1064,12 +1064,12 @@
        false
       ],
       [
-       "OB_FireExit",
+       "OB_Door_FireExit",
        "which doors lead out",
        false
       ],
       [
-       "OB_OperationType",
+       "OB_Door_OperationType",
        "swing or slide",
        false
       ]
@@ -1094,7 +1094,7 @@
        false
       ],
       [
-       "OB_PartOfAnExit",
+       "OB_Stair_PartOfExit",
        "exit stair",
        false
       ]
@@ -1129,7 +1129,7 @@
        false
       ],
       [
-       "OB_SoundPressureLevelDBA",
+       "OB_PowerTransformer_SoundPressureLevel",
        "loud enough to wake",
        false
       ]
@@ -1139,7 +1139,7 @@
      "element": "project",
      "params": [
       [
-       "OB_Sprinklered",
+       "OB_Code_Sprinklered",
        "fire growth stops",
        false
       ]
@@ -1197,12 +1197,12 @@
        false
       ],
       [
-       "OB_SelfClosing",
+       "OB_Door_SelfClosing",
        "door closes by itself",
        false
       ],
       [
-       "OB_SmokeStop",
+       "OB_Door_SmokeStop",
        "resists smoke",
        false
       ],
@@ -1212,12 +1212,12 @@
        false
       ],
       [
-       "OB_NormallyOpen",
+       "OB_Valve_NormallyOpen",
        "left open in normal use",
        false
       ],
       [
-       "OB_FireProtectionRating_min",
+       "OB_Closure_FireProtectionRating_min",
        "fire rating of the door",
        false
       ]
@@ -1227,17 +1227,17 @@
      "element": "separation",
      "params": [
       [
-       "OB_FireCompartmentBoundary",
+       "OB_Assembly_FireCompartmentBoundary",
        "fire separation",
        false
       ],
       [
-       "OB_FireResistanceRating_min",
+       "OB_Element_FireResistanceRating_min",
        "how long it holds",
        false
       ],
       [
-       "OB_SurfaceFlameSpreadRating",
+       "OB_Assembly_FlameSpreadRating",
        "how fast flame runs over the surface",
        false
       ]
@@ -1252,12 +1252,12 @@
        false
       ],
       [
-       "OB_DetectionSetPoint",
+       "OB_FireAlarm_DetectionSetPoint",
        "when it triggers",
        false
       ],
       [
-       "OB_CoverageArea",
+       "OB_FireProtection_CoverageArea",
        "area it watches",
        false
       ],
@@ -1272,12 +1272,12 @@
      "element": "sprinkler",
      "params": [
       [
-       "OB_SprinklerType",
+       "OB_Sprinkler_Type",
        "pendent, sidewall",
        false
       ],
       [
-       "OB_TemperatureRating",
+       "OB_Sprinkler_TemperatureRating",
        "when it opens",
        false
       ],
@@ -1287,12 +1287,12 @@
        false
       ],
       [
-       "OB_Response",
+       "OB_Sprinkler_Response",
        "standard or quick",
        false
       ],
       [
-       "OB_KFactor",
+       "OB_Sprinkler_KFactor",
        "water flow",
        false
       ]
@@ -1310,7 +1310,7 @@
      "element": "room",
      "params": [
       [
-       "OB_NonSlipSurface",
+       "OB_Stair_NonSlipSurface",
        "slippery floors",
        true
       ],
@@ -1320,7 +1320,7 @@
        false
       ],
       [
-       "OB_BarrierFreeFeatures",
+       "OB_Element_BarrierFree",
        "accessible room",
        false
       ],
@@ -1350,7 +1350,7 @@
        false
       ],
       [
-       "OB_BarrierFree",
+       "OB_Door_BarrierFree",
        "accessible door",
        false
       ]
@@ -1370,12 +1370,12 @@
        false
       ],
       [
-       "OB_NonSlipSurface",
+       "OB_Stair_NonSlipSurface",
        "slips",
        false
       ],
       [
-       "OB_Headroom",
+       "OB_Stair_Headroom",
        "bumps",
        false
       ]
@@ -1400,7 +1400,7 @@
        false
       ],
       [
-       "OB_HandrailDiameter",
+       "OB_Handrail_Diameter",
        "can be grasped",
        false
       ]
@@ -1443,7 +1443,7 @@
        true
       ],
       [
-       "OB_Site_ProvinceTerritory",
+       "OB_Site_Region",
        "",
        true
       ],
@@ -1458,12 +1458,12 @@
        false
       ],
       [
-       "OB_SiteIdentifier",
+       "OB_Site_Identifier",
        "lot number",
        false
       ],
       [
-       "OB_SiteArea",
+       "OB_Site_Area",
        "lot area, for lot coverage",
        false
       ],
@@ -1555,37 +1555,37 @@
  "goals": {
   "escape": [
    "OB_Room_Use",
-   "OB_OccupantLoad",
+   "OB_Room_OccupantLoad",
    "OB_Room_Sleeping",
    "OB_Door_WidthClear",
-   "OB_FireExit",
+   "OB_Door_FireExit",
    "Actual Riser Height",
    "Actual Tread Depth",
    "Actual Run Width / Width",
-   "OB_PartOfAnExit",
+   "OB_Stair_PartOfExit",
    "OB_Window_Egress",
-   "OB_Sprinklered"
+   "OB_Code_Sprinklered"
   ],
   "smoke": [
    "Volume",
    "OB_Room_Use",
    "OB_Room_FireGrowthRate",
    "OB_Room_FireLoadDensity",
-   "OB_SelfClosing",
-   "OB_SmokeStop",
+   "OB_Door_SelfClosing",
+   "OB_Door_SmokeStop",
    "OB_Door_HoldOpenDevice",
-   "OB_NormallyOpen",
-   "OB_FireCompartmentBoundary",
-   "OB_FireResistanceRating_min",
-   "OB_SurfaceFlameSpreadRating",
-   "OB_Sprinklered",
+   "OB_Valve_NormallyOpen",
+   "OB_Assembly_FireCompartmentBoundary",
+   "OB_Element_FireResistanceRating_min",
+   "OB_Assembly_FlameSpreadRating",
+   "OB_Code_Sprinklered",
    "OB_Sprinkler_ResponseTimeIndex"
   ],
   "access": [
    "OB_Door_WidthClear",
    "OB_Door_ThresholdHeight",
-   "OB_BarrierFree",
-   "OB_BarrierFreeFeatures",
+   "OB_Door_BarrierFree",
+   "OB_Element_BarrierFree",
    "Ramp Max Slope (1/x)",
    "Elevation from Level",
    "OB_Elevator_CarWidthClear",
@@ -1595,64 +1595,64 @@
    "Actual Riser Height",
    "Actual Tread Depth",
    "Railing Height",
-   "OB_InfillType",
+   "OB_Guard_InfillType",
    "OB_Guard_InfillOpeningMax",
    "OB_Guard_Climbable",
-   "OB_NonSlipSurface",
+   "OB_Stair_NonSlipSurface",
    "OB_Floor_SlipResistance",
    "OB_Stair_SlipResistance",
    "OB_Ramp_SlipResistance",
    "OB_Door_ThresholdHeight",
-   "OB_Headroom",
-   "OB_HandrailDiameter",
+   "OB_Stair_Headroom",
+   "OB_Handrail_Diameter",
    "OB_Room_WaterDepth",
    "OB_Equipment_WaterDepth"
   ],
   "neighbours": [
    "OB_ExteriorWall_LimitingDistance",
-   "OB_CombustibleConstruction",
+   "OB_Assembly_CombustibleConstruction",
    "OB_ExteriorWall_CombustibleCladding",
-   "OB_FireResistanceRating_min",
-   "OB_GlazingMakeUp",
-   "OB_FireProtectionRating_min",
-   "OB_Sprinklered"
+   "OB_Element_FireResistanceRating_min",
+   "OB_Fenestration_GlazingMakeUp",
+   "OB_Closure_FireProtectionRating_min",
+   "OB_Code_Sprinklered"
   ],
   "fire-resistance": [
    "Structure (compound structure)",
-   "OB_FireResistanceRating_min",
+   "OB_Element_FireResistanceRating_min",
    "Fire Rating",
-   "OB_FireRatingFromAbove_min",
-   "OB_FireRatingFromBelow_min",
-   "OB_CombustibleConstruction",
-   "OB_FireProtection",
+   "OB_Assembly_FireRatingFromAbove_min",
+   "OB_Assembly_FireRatingFromBelow_min",
+   "OB_Assembly_CombustibleConstruction",
+   "OB_Beam_FireProtection",
    "OB_Floor_LoadLiveDesign"
   ],
   "ignition": [
    "OB_Appliance_ClearanceToCombustibles",
-   "OB_ListingCertification",
-   "OB_CombustibleConstruction",
-   "OB_EnergySourceFuel"
+   "OB_FireAlarm_Listing",
+   "OB_Assembly_CombustibleConstruction",
+   "OB_Equipment_EnergySource"
   ],
   "alarm": [
    "OB_FireAlarmDevice_DetectorType",
-   "OB_ListingCertification",
+   "OB_FireAlarm_Listing",
    "OB_SmokeAlarm_Interconnected",
-   "OB_PowerSource",
-   "OB_SoundPressureLevelDBA",
+   "OB_CommunicationDevice_PowerSource",
+   "OB_PowerTransformer_SoundPressureLevel",
    "OB_FireAlarmDevice_AudibleSignalPattern",
-   "OB_VisualSignalIntensity",
-   "OB_DetectionSetPoint",
-   "OB_CoverageArea",
+   "OB_FireAlarm_VisualSignalIntensity",
+   "OB_FireAlarm_DetectionSetPoint",
+   "OB_FireProtection_CoverageArea",
    "Elevation from Level",
    "OB_Room_Sleeping",
-   "OB_STC",
+   "OB_Assembly_STC",
    "Unbounded Height"
   ],
   "moisture": [
    "Structure (compound structure)",
    "Thermal Resistance (R) - analytical properties",
    "OB_Material_VapourPermeance",
-   "OB_AirLeakageRate",
+   "OB_Fenestration_AirLeakageRate",
    "OB_Building_AirChangesAt50Pa"
   ],
   "air": [
@@ -1665,15 +1665,15 @@
   "hazards": [
    "OB_Appliance_SurfaceTemperatureMax",
    "OB_Door_Weatherstripped",
-   "OB_SelfClosing",
+   "OB_Door_SelfClosing",
    "OB_Room_Use"
   ],
   "security": [
    "OB_Door_ForcedEntryResistant",
    "OB_Window_ForcedEntryResistant",
-   "OB_HardwareSet",
+   "OB_Door_HardwareSet",
    "Sill Height",
-   "OB_OperationType"
+   "OB_Door_OperationType"
   ],
   "sanitation": [
    "Fixture Units (plumbing connector / family)",
@@ -1684,21 +1684,21 @@
    "Structural Material (material properties)",
    "OB_Floor_LoadLiveDesign",
    "OB_Guard_LoadLineDesign",
-   "OB_Span"
+   "OB_Structure_Span"
   ],
   "energy": [
    "Thermal Transmittance (U) - analytical properties",
    "Thermal Resistance (R) - analytical properties",
    "Solar Heat Gain Coefficient - analytical properties",
-   "OB_AirLeakageRate",
+   "OB_Fenestration_AirLeakageRate",
    "OB_Building_AirChangesAt50Pa",
-   "OB_ThermalEfficiencyPercent",
-   "OB_EnergySourceFuel"
+   "OB_Equipment_EfficiencyThermal",
+   "OB_Equipment_EnergySource"
   ],
   "sound": [
-   "OB_STC",
-   "OB_ASTC",
-   "OB_IIC",
+   "OB_Assembly_STC",
+   "OB_Assembly_ASTC",
+   "OB_Floor_IIC",
    "Structure (compound structure)"
   ],
   "comfort": [
@@ -1715,18 +1715,18 @@
    "where": "shared-parameters/OpenBEP_Parameters_Manifest_v0.1.csv"
   },
   {
-   "what": "OB_IIC has no French name of its own: the Quebec name is also OB_IIC and the French GUID is the same as the English one.",
-   "fix": "Add OB_IIC (indice d'isolation aux bruits d'impact) with its own GUID, like OB_ITS for OB_STC.",
+   "what": "OB_Floor_IIC has no French name of its own: the Quebec name is also OB_Floor_IIC and the French GUID is the same as the English one.",
+   "fix": "Add OB_Floor_IIC (indice d'isolation aux bruits d'impact) with its own GUID, like OB_Assemblage_ITS for OB_Assembly_STC.",
    "where": "names/openbep-parameters.csv"
   },
   {
-   "what": "OB_AcousticRating (text, 'STC / ASTC') and OB_STC (whole number) hold the same thing on the same element types.",
-   "fix": "Keep OB_STC and OB_ASTC (numbers a program can test) and retire OB_AcousticRating, or limit it to other ratings such as OITC.",
+   "what": "OB_Assembly_AcousticRating (text, 'STC / ASTC') and OB_Assembly_STC (whole number) hold the same thing on the same element types.",
+   "fix": "Keep OB_Assembly_STC and OB_Assembly_ASTC (numbers a program can test) and retire OB_Assembly_AcousticRating, or limit it to other ratings such as OITC.",
    "where": "names/openbep-parameters.csv"
   },
   {
-   "what": "OB_FireResistanceRating (text, dampers only), the built-in Fire Rating and OB_FireResistanceRating_min (minutes) overlap.",
-   "fix": "Say in each description which one a checker should trust. We read OB_FireResistanceRating_min first, then Fire Rating.",
+   "what": "OB_Damper_FireResistanceRating (text, dampers only), the built-in Fire Rating and OB_Element_FireResistanceRating_min (minutes) overlap.",
+   "fix": "Say in each description which one a checker should trust. We read OB_Element_FireResistanceRating_min first, then Fire Rating.",
    "where": "names/openbep-parameters.csv"
   },
   {
@@ -1735,7 +1735,7 @@
    "where": "names/openbep-families.csv"
   },
   {
-   "what": "The IFC export property set file (OpenBEP_IFC_PropertySets_v0.1.txt) is older than the parameter list: 164 shared parameters, among them OB_BuildingIdentifier, OB_SiteIdentifier and OB_EmbodiedCarbon, are not in it, so Revit does not export them to IFC.",
+   "what": "The IFC export property set file (OpenBEP_IFC_PropertySets_v0.1.txt) is older than the parameter list: 164 shared parameters, among them OB_Building_Identifier, OB_Site_Identifier and OB_Element_CarbonEmbodied, are not in it, so Revit does not export them to IFC.",
    "fix": "Regenerate the file with gen_ifc_psets.py from the current manifest.",
    "where": "shared-parameters/OpenBEP_IFC_PropertySets_v0.1.txt"
   }

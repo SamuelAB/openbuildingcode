@@ -5,7 +5,7 @@
   "version": "v0.1",
   "parameters": 525,
   "shared": 437,
-  "checked": "2026-12-16"
+  "checked": "2026-12-22"
  },
  "counts": {
   "new": 28,
@@ -137,7 +137,7 @@
    "revit_category": "Walls / Floors",
    "family": "OB_Wall_..., OB_Floor_... types",
    "family_status": "exists",
-   "ifc": "IfcWall / IfcSlab FLOOR with OB_FireCompartmentBoundary",
+   "ifc": "IfcWall / IfcSlab FLOOR with OB_Assembly_FireCompartmentBoundary",
    "our_reader": "walls and floors between two homes, found from the rooms on each side"
   },
   {
@@ -175,7 +175,7 @@
        "reads": true
       },
       {
-       "name": "OB_Site_ProvinceTerritory",
+       "name": "OB_Site_Region",
        "use": "sets the place",
        "reads": true
       },
@@ -205,12 +205,12 @@
        "reads": true
       },
       {
-       "name": "OB_MajorOccupancy",
+       "name": "OB_Code_MajorOccupancy",
        "use": "Part 3 or Part 9",
        "reads": true
       },
       {
-       "name": "OB_Sprinklered",
+       "name": "OB_Code_Sprinklered",
        "use": "fire rules",
        "reads": true
       },
@@ -230,12 +230,12 @@
        "reads": false
       },
       {
-       "name": "OB_CombustibleConstruction",
+       "name": "OB_Assembly_CombustibleConstruction",
        "use": "construction type",
        "reads": false
       },
       {
-       "name": "OB_OccupantLoad",
+       "name": "OB_Room_OccupantLoad",
        "use": "number of people",
        "reads": false
       }
@@ -305,12 +305,12 @@
        "reads": true
       },
       {
-       "name": "OB_Headroom",
+       "name": "OB_Stair_Headroom",
        "use": "headroom",
        "reads": false
       },
       {
-       "name": "OB_PartOfAnExit",
+       "name": "OB_Stair_PartOfExit",
        "use": "exit stair rules (read as Pset_StairCommon.FireExit)",
        "reads": true
       }
@@ -330,7 +330,7 @@
        "reads": false
       },
       {
-       "name": "OB_InfillType",
+       "name": "OB_Guard_InfillType",
        "use": "glass or pickets",
        "reads": false
       },
@@ -360,12 +360,12 @@
        "reads": false
       },
       {
-       "name": "OB_SelfClosing",
+       "name": "OB_Door_SelfClosing",
        "use": "garage door to the home (read as Pset_DoorCommon.SelfClosing)",
        "reads": true
       },
       {
-       "name": "OB_FireExit",
+       "name": "OB_Door_FireExit",
        "use": "door on the way out",
        "reads": false
       }
@@ -405,7 +405,7 @@
        "reads": true
       },
       {
-       "name": "OB_ListingCertification",
+       "name": "OB_FireAlarm_Listing",
        "use": "listed to CAN/ULC-S531",
        "reads": true
       },
@@ -420,7 +420,7 @@
        "reads": false
       },
       {
-       "name": "OB_PowerSource",
+       "name": "OB_CommunicationDevice_PowerSource",
        "use": "wired, with battery backup",
        "reads": false
       },
@@ -435,7 +435,7 @@
      "element": "separation",
      "params": [
       {
-       "name": "OB_FireResistanceRating_min",
+       "name": "OB_Element_FireResistanceRating_min",
        "use": "fire rating in minutes, a number a program can compare",
        "reads": false
       },
@@ -445,17 +445,17 @@
        "reads": true
       },
       {
-       "name": "OB_FireCompartmentBoundary",
+       "name": "OB_Assembly_FireCompartmentBoundary",
        "use": "is it a fire separation",
        "reads": false
       },
       {
-       "name": "OB_STC",
+       "name": "OB_Assembly_STC",
        "use": "sound between homes (STC 50)",
        "reads": false
       },
       {
-       "name": "OB_ASTC",
+       "name": "OB_Assembly_ASTC",
        "use": "sound between homes with flanking (ASTC 47)",
        "reads": false
       },
@@ -483,7 +483,7 @@
        "reads": false
       },
       {
-       "name": "OB_OccupantLoad",
+       "name": "OB_Room_OccupantLoad",
        "use": "people in the room",
        "reads": false
       },
@@ -493,7 +493,7 @@
        "reads": false
       },
       {
-       "name": "OB_MajorOccupancy",
+       "name": "OB_Code_MajorOccupancy",
        "use": "occupancy",
        "reads": false
       },
@@ -513,12 +513,12 @@
        "reads": false
       },
       {
-       "name": "OB_FireExit",
+       "name": "OB_Door_FireExit",
        "use": "which doors lead out",
        "reads": false
       },
       {
-       "name": "OB_OperationType",
+       "name": "OB_Door_OperationType",
        "use": "swing or slide",
        "reads": false
       }
@@ -543,7 +543,7 @@
        "reads": false
       },
       {
-       "name": "OB_PartOfAnExit",
+       "name": "OB_Stair_PartOfExit",
        "use": "exit stair",
        "reads": false
       }
@@ -578,7 +578,7 @@
        "reads": false
       },
       {
-       "name": "OB_SoundPressureLevelDBA",
+       "name": "OB_PowerTransformer_SoundPressureLevel",
        "use": "loud enough to wake",
        "reads": false
       }
@@ -588,7 +588,7 @@
      "element": "project",
      "params": [
       {
-       "name": "OB_Sprinklered",
+       "name": "OB_Code_Sprinklered",
        "use": "fire growth stops",
        "reads": false
       }
@@ -646,12 +646,12 @@
        "reads": false
       },
       {
-       "name": "OB_SelfClosing",
+       "name": "OB_Door_SelfClosing",
        "use": "door closes by itself",
        "reads": false
       },
       {
-       "name": "OB_SmokeStop",
+       "name": "OB_Door_SmokeStop",
        "use": "resists smoke",
        "reads": false
       },
@@ -661,12 +661,12 @@
        "reads": false
       },
       {
-       "name": "OB_NormallyOpen",
+       "name": "OB_Valve_NormallyOpen",
        "use": "left open in normal use",
        "reads": false
       },
       {
-       "name": "OB_FireProtectionRating_min",
+       "name": "OB_Closure_FireProtectionRating_min",
        "use": "fire rating of the door",
        "reads": false
       }
@@ -676,17 +676,17 @@
      "element": "separation",
      "params": [
       {
-       "name": "OB_FireCompartmentBoundary",
+       "name": "OB_Assembly_FireCompartmentBoundary",
        "use": "fire separation",
        "reads": false
       },
       {
-       "name": "OB_FireResistanceRating_min",
+       "name": "OB_Element_FireResistanceRating_min",
        "use": "how long it holds",
        "reads": false
       },
       {
-       "name": "OB_SurfaceFlameSpreadRating",
+       "name": "OB_Assembly_FlameSpreadRating",
        "use": "how fast flame runs over the surface",
        "reads": false
       }
@@ -701,12 +701,12 @@
        "reads": false
       },
       {
-       "name": "OB_DetectionSetPoint",
+       "name": "OB_FireAlarm_DetectionSetPoint",
        "use": "when it triggers",
        "reads": false
       },
       {
-       "name": "OB_CoverageArea",
+       "name": "OB_FireProtection_CoverageArea",
        "use": "area it watches",
        "reads": false
       },
@@ -721,12 +721,12 @@
      "element": "sprinkler",
      "params": [
       {
-       "name": "OB_SprinklerType",
+       "name": "OB_Sprinkler_Type",
        "use": "pendent, sidewall",
        "reads": false
       },
       {
-       "name": "OB_TemperatureRating",
+       "name": "OB_Sprinkler_TemperatureRating",
        "use": "when it opens",
        "reads": false
       },
@@ -736,12 +736,12 @@
        "reads": false
       },
       {
-       "name": "OB_Response",
+       "name": "OB_Sprinkler_Response",
        "use": "standard or quick",
        "reads": false
       },
       {
-       "name": "OB_KFactor",
+       "name": "OB_Sprinkler_KFactor",
        "use": "water flow",
        "reads": false
       }
@@ -759,7 +759,7 @@
      "element": "room",
      "params": [
       {
-       "name": "OB_NonSlipSurface",
+       "name": "OB_Stair_NonSlipSurface",
        "use": "slippery floors",
        "reads": true
       },
@@ -769,7 +769,7 @@
        "reads": false
       },
       {
-       "name": "OB_BarrierFreeFeatures",
+       "name": "OB_Element_BarrierFree",
        "use": "accessible room",
        "reads": false
       },
@@ -799,7 +799,7 @@
        "reads": false
       },
       {
-       "name": "OB_BarrierFree",
+       "name": "OB_Door_BarrierFree",
        "use": "accessible door",
        "reads": false
       }
@@ -819,12 +819,12 @@
        "reads": false
       },
       {
-       "name": "OB_NonSlipSurface",
+       "name": "OB_Stair_NonSlipSurface",
        "use": "slips",
        "reads": false
       },
       {
-       "name": "OB_Headroom",
+       "name": "OB_Stair_Headroom",
        "use": "bumps",
        "reads": false
       }
@@ -849,7 +849,7 @@
        "reads": false
       },
       {
-       "name": "OB_HandrailDiameter",
+       "name": "OB_Handrail_Diameter",
        "use": "can be grasped",
        "reads": false
       }
@@ -892,7 +892,7 @@
        "reads": true
       },
       {
-       "name": "OB_Site_ProvinceTerritory",
+       "name": "OB_Site_Region",
        "use": "",
        "reads": true
       },
@@ -907,12 +907,12 @@
        "reads": false
       },
       {
-       "name": "OB_SiteIdentifier",
+       "name": "OB_Site_Identifier",
        "use": "lot number",
        "reads": false
       },
       {
-       "name": "OB_SiteArea",
+       "name": "OB_Site_Area",
        "use": "lot area, for lot coverage",
        "reads": false
       },
@@ -1004,37 +1004,37 @@
  "goals": {
   "escape": [
    "OB_Room_Use",
-   "OB_OccupantLoad",
+   "OB_Room_OccupantLoad",
    "OB_Room_Sleeping",
    "OB_Door_WidthClear",
-   "OB_FireExit",
+   "OB_Door_FireExit",
    "Actual Riser Height",
    "Actual Tread Depth",
    "Actual Run Width / Width",
-   "OB_PartOfAnExit",
+   "OB_Stair_PartOfExit",
    "OB_Window_Egress",
-   "OB_Sprinklered"
+   "OB_Code_Sprinklered"
   ],
   "smoke": [
    "Volume",
    "OB_Room_Use",
    "OB_Room_FireGrowthRate",
    "OB_Room_FireLoadDensity",
-   "OB_SelfClosing",
-   "OB_SmokeStop",
+   "OB_Door_SelfClosing",
+   "OB_Door_SmokeStop",
    "OB_Door_HoldOpenDevice",
-   "OB_NormallyOpen",
-   "OB_FireCompartmentBoundary",
-   "OB_FireResistanceRating_min",
-   "OB_SurfaceFlameSpreadRating",
-   "OB_Sprinklered",
+   "OB_Valve_NormallyOpen",
+   "OB_Assembly_FireCompartmentBoundary",
+   "OB_Element_FireResistanceRating_min",
+   "OB_Assembly_FlameSpreadRating",
+   "OB_Code_Sprinklered",
    "OB_Sprinkler_ResponseTimeIndex"
   ],
   "access": [
    "OB_Door_WidthClear",
    "OB_Door_ThresholdHeight",
-   "OB_BarrierFree",
-   "OB_BarrierFreeFeatures",
+   "OB_Door_BarrierFree",
+   "OB_Element_BarrierFree",
    "Ramp Max Slope (1/x)",
    "Elevation from Level",
    "OB_Elevator_CarWidthClear",
@@ -1044,64 +1044,64 @@
    "Actual Riser Height",
    "Actual Tread Depth",
    "Railing Height",
-   "OB_InfillType",
+   "OB_Guard_InfillType",
    "OB_Guard_InfillOpeningMax",
    "OB_Guard_Climbable",
-   "OB_NonSlipSurface",
+   "OB_Stair_NonSlipSurface",
    "OB_Floor_SlipResistance",
    "OB_Stair_SlipResistance",
    "OB_Ramp_SlipResistance",
    "OB_Door_ThresholdHeight",
-   "OB_Headroom",
-   "OB_HandrailDiameter",
+   "OB_Stair_Headroom",
+   "OB_Handrail_Diameter",
    "OB_Room_WaterDepth",
    "OB_Equipment_WaterDepth"
   ],
   "neighbours": [
    "OB_ExteriorWall_LimitingDistance",
-   "OB_CombustibleConstruction",
+   "OB_Assembly_CombustibleConstruction",
    "OB_ExteriorWall_CombustibleCladding",
-   "OB_FireResistanceRating_min",
-   "OB_GlazingMakeUp",
-   "OB_FireProtectionRating_min",
-   "OB_Sprinklered"
+   "OB_Element_FireResistanceRating_min",
+   "OB_Fenestration_GlazingMakeUp",
+   "OB_Closure_FireProtectionRating_min",
+   "OB_Code_Sprinklered"
   ],
   "fire-resistance": [
    "Structure (compound structure)",
-   "OB_FireResistanceRating_min",
+   "OB_Element_FireResistanceRating_min",
    "Fire Rating",
-   "OB_FireRatingFromAbove_min",
-   "OB_FireRatingFromBelow_min",
-   "OB_CombustibleConstruction",
-   "OB_FireProtection",
+   "OB_Assembly_FireRatingFromAbove_min",
+   "OB_Assembly_FireRatingFromBelow_min",
+   "OB_Assembly_CombustibleConstruction",
+   "OB_Beam_FireProtection",
    "OB_Floor_LoadLiveDesign"
   ],
   "ignition": [
    "OB_Appliance_ClearanceToCombustibles",
-   "OB_ListingCertification",
-   "OB_CombustibleConstruction",
-   "OB_EnergySourceFuel"
+   "OB_FireAlarm_Listing",
+   "OB_Assembly_CombustibleConstruction",
+   "OB_Equipment_EnergySource"
   ],
   "alarm": [
    "OB_FireAlarmDevice_DetectorType",
-   "OB_ListingCertification",
+   "OB_FireAlarm_Listing",
    "OB_SmokeAlarm_Interconnected",
-   "OB_PowerSource",
-   "OB_SoundPressureLevelDBA",
+   "OB_CommunicationDevice_PowerSource",
+   "OB_PowerTransformer_SoundPressureLevel",
    "OB_FireAlarmDevice_AudibleSignalPattern",
-   "OB_VisualSignalIntensity",
-   "OB_DetectionSetPoint",
-   "OB_CoverageArea",
+   "OB_FireAlarm_VisualSignalIntensity",
+   "OB_FireAlarm_DetectionSetPoint",
+   "OB_FireProtection_CoverageArea",
    "Elevation from Level",
    "OB_Room_Sleeping",
-   "OB_STC",
+   "OB_Assembly_STC",
    "Unbounded Height"
   ],
   "moisture": [
    "Structure (compound structure)",
    "Thermal Resistance (R) - analytical properties",
    "OB_Material_VapourPermeance",
-   "OB_AirLeakageRate",
+   "OB_Fenestration_AirLeakageRate",
    "OB_Building_AirChangesAt50Pa"
   ],
   "air": [
@@ -1114,15 +1114,15 @@
   "hazards": [
    "OB_Appliance_SurfaceTemperatureMax",
    "OB_Door_Weatherstripped",
-   "OB_SelfClosing",
+   "OB_Door_SelfClosing",
    "OB_Room_Use"
   ],
   "security": [
    "OB_Door_ForcedEntryResistant",
    "OB_Window_ForcedEntryResistant",
-   "OB_HardwareSet",
+   "OB_Door_HardwareSet",
    "Sill Height",
-   "OB_OperationType"
+   "OB_Door_OperationType"
   ],
   "sanitation": [
    "Fixture Units (plumbing connector / family)",
@@ -1133,21 +1133,21 @@
    "Structural Material (material properties)",
    "OB_Floor_LoadLiveDesign",
    "OB_Guard_LoadLineDesign",
-   "OB_Span"
+   "OB_Structure_Span"
   ],
   "energy": [
    "Thermal Transmittance (U) - analytical properties",
    "Thermal Resistance (R) - analytical properties",
    "Solar Heat Gain Coefficient - analytical properties",
-   "OB_AirLeakageRate",
+   "OB_Fenestration_AirLeakageRate",
    "OB_Building_AirChangesAt50Pa",
-   "OB_ThermalEfficiencyPercent",
-   "OB_EnergySourceFuel"
+   "OB_Equipment_EfficiencyThermal",
+   "OB_Equipment_EnergySource"
   ],
   "sound": [
-   "OB_STC",
-   "OB_ASTC",
-   "OB_IIC",
+   "OB_Assembly_STC",
+   "OB_Assembly_ASTC",
+   "OB_Floor_IIC",
    "Structure (compound structure)"
   ],
   "comfort": [
@@ -1438,7 +1438,7 @@
     "Exterior walls"
    ],
    "values": [],
-   "why": "Close to the property line the cladding must not burn. OB_CombustibleConstruction covers the whole assembly, not the face.",
+   "why": "Close to the property line the cladding must not burn. OB_Assembly_CombustibleConstruction covers the whole assembly, not the face.",
    "fr": "OB_MurExterieur_RevetementCombustible",
    "proposed_by": [
     "Prove it: neighbours"
@@ -1769,7 +1769,7 @@
     "Sprinklers"
    ],
    "values": [],
-   "why": "How fast a sprinkler opens. The smoke model needs the number; OB_Response only says standard or quick.",
+   "why": "How fast a sprinkler opens. The smoke model needs the number; OB_Sprinkler_Response only says standard or quick.",
    "fr": "OB_Gicleur_IndiceTempsReponse",
    "proposed_by": [
     "Simulate smoke and escape"
@@ -1856,16 +1856,16 @@
    "type_words": "yes or no"
   },
   {
-   "name": "OB_CombustibleConstruction",
+   "name": "OB_Assembly_CombustibleConstruction",
    "shared": true,
-   "guid": "1e1420df-eddd-5289-a06e-d65008387d16",
+   "guid": "213136fd-0c21-5f7f-883b-a922864092df",
    "type": "YESNO",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Combustible construction",
    "label_fr": "Construction combustible",
-   "fr": "OB_ConstructionCombustible",
+   "fr": "OB_Assemblage_ConstructionCombustible",
    "elements": [
     "Interior walls / partitions",
     "Exterior walls",
@@ -1893,57 +1893,21 @@
    "type_words": "yes or no"
   },
   {
-   "name": "OB_ListingCertification",
+   "name": "OB_Code_MajorOccupancy",
    "shared": true,
-   "guid": "9c0ff299-afcc-55b2-b491-92f49ef8d0d2",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "group": "06 Electrical and communications",
-   "label": "Listing / certification",
-   "label_fr": "Homologation",
-   "fr": "OB_Homologation",
-   "elements": [
-    "Fire alarm devices"
-   ],
-   "lod": "300",
-   "example": "ULC-S529",
-   "description": "Standard to which the device is listed.",
-   "ifc": "",
-   "status": "extend",
-   "proposed_elements": [
-    "Boilers",
-    "Domestic water heaters",
-    "Specialty and owner equipment"
-   ],
-   "why": "Stoves, fireplaces and heaters must be listed to a standard, like alarms. Exists for fire alarm devices only.",
-   "values": [],
-   "proposed_by": [
-    "Prove it: ignition"
-   ],
-   "used_by": [
-    "goal:alarm",
-    "goal:ignition",
-    "tool:checker"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_MajorOccupancy",
-   "shared": true,
-   "guid": "5add8552-dd12-556b-8048-b29c114f9f5c",
+   "guid": "7926f60f-452f-5747-b538-a1f17a07d245",
    "type": "TEXT",
    "unit": "",
    "instance": "instance",
    "group": "02 Architecture",
    "label": "Major occupancy (NBC group)",
    "label_fr": "Usage principal (groupe du CNB)",
-   "fr": "OB_UsagePrincipal",
+   "fr": "OB_Code_UsagePrincipal",
    "elements": [
     "Rooms and spaces",
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "A-2",
    "description": "Occupancy classification used for code checks.",
    "ifc": "Pset_SpaceOccupancyRequirements.OccupancyType",
@@ -1963,118 +1927,53 @@
    "type_words": "text"
   },
   {
-   "name": "OB_NonSlipSurface",
+   "name": "OB_Code_Sprinklered",
    "shared": true,
-   "guid": "21d640c4-228a-56ca-8e22-478ee4f89e01",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Non-slip surface",
-   "label_fr": "Surface antidérapante",
-   "fr": "OB_SurfaceAntiderapante",
-   "elements": [
-    "Stairs",
-    "Ramps"
-   ],
-   "lod": "300",
-   "example": "true",
-   "description": "Walking surface or nosing is slip resistant.",
-   "ifc": "Pset_StairCommon.HasNonSkidSurface / Pset_RampCommon.HasNonSkidSurface / Pset_CoveringFlooring.HasNonSkidSurface",
-   "status": "extend",
-   "proposed_elements": [
-    "Floors and structural slabs",
-    "Rooms and spaces"
-   ],
-   "why": "Slips happen on floors, not only on stairs and ramps. The walk-through already reads it on rooms.",
-   "values": [],
-   "proposed_by": [
-    "Prove it: falls"
-   ],
-   "used_by": [
-    "goal:falls",
-    "tool:walk"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_NormallyOpen",
-   "shared": true,
-   "guid": "e1692a30-c5cd-52f7-9ef1-8676d56a2b84",
+   "guid": "65c7dc7b-cdbe-5938-a5e0-9cb0ac733182",
    "type": "YESNO",
    "unit": "",
    "instance": "instance",
-   "group": "05 Plumbing and fire protection",
-   "label": "Normally open",
-   "label_fr": "Normalement ouvert",
-   "fr": "OB_NormalementOuvert",
-   "elements": [
-    "Valves and pipe accessories"
-   ],
-   "lod": "300",
-   "example": "true",
-   "description": "Normal operating position of an isolating valve.",
-   "ifc": "Pset_ValveTypeIsolating.IsNormallyOpen",
-   "status": "extend",
-   "proposed_elements": [
-    "Doors"
-   ],
-   "why": "Whether a door stands open in normal use. Exists for valves only; the smoke simulation needs it for doors.",
-   "values": [],
-   "proposed_by": [
-    "Simulate smoke and escape"
-   ],
-   "used_by": [
-    "goal:smoke",
-    "tool:smoke"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_OccupantLoad",
-   "shared": true,
-   "guid": "5b1b1ff7-b404-5552-835c-c146696eb461",
-   "type": "NUMBER",
-   "unit": "",
-   "instance": "instance",
    "group": "02 Architecture",
-   "label": "Occupant load",
-   "label_fr": "Nombre de personnes",
-   "fr": "OB_NombrePersonnes",
+   "label": "Sprinklered",
+   "label_fr": "Protégé par gicleurs",
+   "fr": "OB_Code_ProtegeGicleurs",
    "elements": [
-    "Rooms and spaces"
+    "Rooms and spaces",
+    "Project information"
    ],
-   "lod": "300",
-   "example": "32",
-   "description": "Design occupant load.",
-   "ifc": "Pset_SpaceOccupancyRequirements.OccupancyNumber / Pset_SpaceOccupancyRequirements.AreaPerOccupant",
+   "lod": "100",
+   "example": "true",
+   "description": "Space is protected by sprinklers.",
+   "ifc": "Pset_SpaceFireSafetyRequirements.SprinklerProtection / Pset_SpaceFireSafetyRequirements.SprinklerProtectionAutomatic",
    "status": "extend",
    "proposed_elements": [
     "Project Information"
    ],
-   "why": "People the whole building is designed for. Exists on rooms only.",
+   "why": "Sprinklered throughout. Exists on rooms only; the checker already reads it on the building. IFC: Pset_BuildingCommon.SprinklerProtection.",
    "values": [],
    "proposed_by": [
     "Check a house"
    ],
    "used_by": [
     "goal:escape",
+    "goal:neighbours",
+    "goal:smoke",
     "tool:checker",
     "tool:escape"
    ],
-   "type_words": "number"
+   "type_words": "yes or no"
   },
   {
-   "name": "OB_PowerSource",
+   "name": "OB_CommunicationDevice_PowerSource",
    "shared": true,
-   "guid": "d05f6ea2-5e2e-524f-bb23-ef01f5f93c44",
+   "guid": "356a014b-5e93-59e3-8bca-018e66366a07",
    "type": "TEXT",
    "unit": "",
    "instance": "type",
    "group": "06 Electrical and communications",
    "label": "Power source",
    "label_fr": "Source d'alimentation",
-   "fr": "OB_SourceAlimentation",
+   "fr": "OB_AppareilCommunication_SourceAlimentation",
    "elements": [
     "Communication, data and security devices"
    ],
@@ -2102,49 +2001,52 @@
    "type_words": "text"
   },
   {
-   "name": "OB_SiteArea",
+   "name": "OB_FireAlarm_Listing",
    "shared": true,
-   "guid": "e69631c3-fe17-57cd-9da0-d4eea7b88a83",
-   "type": "AREA",
-   "unit": "m²",
-   "instance": "instance",
-   "group": "07 Site and civil",
-   "label": "Site area",
-   "label_fr": "Superficie du terrain",
-   "fr": "OB_SuperficieTerrain",
+   "guid": "b41c753e-35d3-5694-8675-5655f4581ce2",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "group": "06 Electrical and communications",
+   "label": "Listing / certification",
+   "label_fr": "Homologation",
+   "fr": "OB_AlarmeIncendie_Homologation",
    "elements": [
-    "Site, topography and earthworks"
+    "Fire alarm devices"
    ],
-   "lod": "200",
-   "example": "12500",
-   "description": "Total site area.",
-   "ifc": "Pset_SiteCommon.TotalArea / Qto_SiteBaseQuantities.GrossArea",
+   "lod": "300",
+   "example": "ULC-S529",
+   "description": "Standard to which the device is listed.",
+   "ifc": "",
    "status": "extend",
    "proposed_elements": [
-    "Project Information"
+    "Boilers",
+    "Domestic water heaters",
+    "Specialty and owner equipment"
    ],
-   "why": "Lot area, to work out lot coverage against OB_Zoning_LotCoverageMax. Exists on site elements only.",
+   "why": "Stoves, fireplaces and heaters must be listed to a standard, like alarms. Exists for fire alarm devices only.",
    "values": [],
    "proposed_by": [
-    "Check a house",
-    "Look up zoning"
+    "Prove it: ignition"
    ],
    "used_by": [
-    "tool:project"
+    "goal:alarm",
+    "goal:ignition",
+    "tool:checker"
    ],
-   "type_words": "area"
+   "type_words": "text"
   },
   {
-   "name": "OB_SoundPressureLevelDBA",
+   "name": "OB_PowerTransformer_SoundPressureLevel",
    "shared": true,
-   "guid": "50af4a31-d595-5108-916a-10d5a10a6967",
+   "guid": "bd40c724-2870-5415-90c7-dcaad1d4de8e",
    "type": "NUMBER",
    "unit": "dB(A)",
    "instance": "type",
    "group": "10 Power transmission and substations",
    "label": "Sound pressure level",
    "label_fr": "Niveau de pression acoustique",
-   "fr": "OB_NiveauPressionAcoustique",
+   "fr": "OB_TransformateurPuissance_NiveauPressionAcoustique",
    "elements": [
     "Power transformers and shunt reactors"
    ],
@@ -2168,39 +2070,137 @@
    "type_words": "number"
   },
   {
-   "name": "OB_Sprinklered",
+   "name": "OB_Room_OccupantLoad",
    "shared": true,
-   "guid": "d4979fa4-ae02-50be-944f-8a65cfedd4ce",
-   "type": "YESNO",
+   "guid": "e02594aa-8f93-560b-81d6-5bd606f81c6d",
+   "type": "NUMBER",
    "unit": "",
    "instance": "instance",
    "group": "02 Architecture",
-   "label": "Sprinklered",
-   "label_fr": "Protégé par gicleurs",
-   "fr": "OB_ProtegeParGicleurs",
+   "label": "Occupant load",
+   "label_fr": "Nombre de personnes",
+   "fr": "OB_Local_NombrePersonnes",
    "elements": [
-    "Rooms and spaces",
-    "Project information"
+    "Rooms and spaces"
    ],
-   "lod": "200",
-   "example": "true",
-   "description": "Space is protected by sprinklers.",
-   "ifc": "Pset_SpaceFireSafetyRequirements.SprinklerProtection / Pset_SpaceFireSafetyRequirements.SprinklerProtectionAutomatic",
+   "lod": "300",
+   "example": "32",
+   "description": "Design occupant load.",
+   "ifc": "Pset_SpaceOccupancyRequirements.OccupancyNumber / Pset_SpaceOccupancyRequirements.AreaPerOccupant",
    "status": "extend",
    "proposed_elements": [
     "Project Information"
    ],
-   "why": "Sprinklered throughout. Exists on rooms only; the checker already reads it on the building. IFC: Pset_BuildingCommon.SprinklerProtection.",
+   "why": "People the whole building is designed for. Exists on rooms only.",
    "values": [],
    "proposed_by": [
     "Check a house"
    ],
    "used_by": [
     "goal:escape",
-    "goal:neighbours",
-    "goal:smoke",
     "tool:checker",
     "tool:escape"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Site_Area",
+   "shared": true,
+   "guid": "284b58a3-e6d0-5ec9-9ee7-1044f588e381",
+   "type": "AREA",
+   "unit": "m²",
+   "instance": "instance",
+   "group": "07 Site and civil",
+   "label": "Site area",
+   "label_fr": "Superficie du terrain",
+   "fr": "OB_Site_Superficie",
+   "elements": [
+    "Site, topography and earthworks"
+   ],
+   "lod": "200",
+   "example": "12500",
+   "description": "Total site area.",
+   "ifc": "Pset_SiteCommon.TotalArea / Qto_SiteBaseQuantities.GrossArea",
+   "status": "extend",
+   "proposed_elements": [
+    "Project Information"
+   ],
+   "why": "Lot area, to work out lot coverage against OB_Zoning_LotCoverageMax. Exists on site elements only.",
+   "values": [],
+   "proposed_by": [
+    "Check a house",
+    "Look up zoning"
+   ],
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "area"
+  },
+  {
+   "name": "OB_Stair_NonSlipSurface",
+   "shared": true,
+   "guid": "90e2b35f-558b-57f3-90cb-88f6898156fd",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Non-slip surface",
+   "label_fr": "Surface antidérapante",
+   "fr": "OB_Escalier_SurfaceAntiderapante",
+   "elements": [
+    "Stairs",
+    "Ramps"
+   ],
+   "lod": "300",
+   "example": "true",
+   "description": "Walking surface or nosing is slip resistant.",
+   "ifc": "Pset_StairCommon.HasNonSkidSurface / Pset_RampCommon.HasNonSkidSurface / Pset_CoveringFlooring.HasNonSkidSurface",
+   "status": "extend",
+   "proposed_elements": [
+    "Floors and structural slabs",
+    "Rooms and spaces"
+   ],
+   "why": "Slips happen on floors, not only on stairs and ramps. The walk-through already reads it on rooms.",
+   "values": [],
+   "proposed_by": [
+    "Prove it: falls"
+   ],
+   "used_by": [
+    "goal:falls",
+    "tool:walk"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Valve_NormallyOpen",
+   "shared": true,
+   "guid": "9ecab9b4-da61-5bea-b095-3a7be19979a0",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "group": "05 Plumbing and fire protection",
+   "label": "Normally open",
+   "label_fr": "Normalement ouvert",
+   "fr": "OB_Robinet_NormalementOuvert",
+   "elements": [
+    "Valves and pipe accessories"
+   ],
+   "lod": "300",
+   "example": "true",
+   "description": "Normal operating position of an isolating valve.",
+   "ifc": "Pset_ValveTypeIsolating.IsNormallyOpen",
+   "status": "extend",
+   "proposed_elements": [
+    "Doors"
+   ],
+   "why": "Whether a door stands open in normal use. Exists for valves only; the smoke simulation needs it for doors.",
+   "values": [],
+   "proposed_by": [
+    "Simulate smoke and escape"
+   ],
+   "used_by": [
+    "goal:smoke",
+    "tool:smoke"
    ],
    "type_words": "yes or no"
   },
@@ -2247,42 +2247,16 @@
    "type_words": ""
   },
   {
-   "name": "OB_AirLeakageRate",
+   "name": "OB_Assembly_ASTC",
    "shared": true,
-   "guid": "63d4a6a0-a66c-5339-9fed-358eaccebf29",
-   "type": "NUMBER",
-   "unit": "L/(s·m²)",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Air leakage rate",
-   "label_fr": "Taux d'infiltration d'air",
-   "fr": "OB_TauxInfiltrationAir",
-   "elements": [
-    "Curtain walls and storefronts",
-    "Windows and skylights"
-   ],
-   "lod": "300",
-   "example": "0.3",
-   "description": "Tested air infiltration of the assembly.",
-   "ifc": "Pset_WindowCommon.Infiltration",
-   "status": "exists",
-   "used_by": [
-    "goal:energy",
-    "goal:moisture"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_ASTC",
-   "shared": true,
-   "guid": "d1ffbccf-01e0-503c-b2ae-3eb461d7140d",
+   "guid": "0c70a59d-e7f8-5bcd-8d33-034177dcec29",
    "type": "INTEGER",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Apparent sound transmission class (ASTC)",
    "label_fr": "Indice de transmission du son apparent (ITSA)",
-   "fr": "OB_ITSA",
+   "fr": "OB_Assemblage_ITSA",
    "elements": [
     "Interior walls / partitions",
     "Floors and structural slabs"
@@ -2299,57 +2273,165 @@
    "type_words": "whole number"
   },
   {
-   "name": "OB_BarrierFree",
+   "name": "OB_Assembly_FireCompartmentBoundary",
    "shared": true,
-   "guid": "86719345-13d1-5528-b048-2fa72ac7aa2c",
+   "guid": "437bc2bd-44b3-56e6-ae64-e992e11c4449",
    "type": "YESNO",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
-   "label": "Barrier-free (accessible)",
-   "label_fr": "Sans obstacles",
-   "fr": "OB_SansObstacles",
+   "label": "Fire compartment boundary",
+   "label_fr": "Séparation coupe-feu",
+   "fr": "OB_Assemblage_SeparationCoupeFeu",
    "elements": [
-    "Doors"
+    "Interior walls / partitions",
+    "Floors and structural slabs"
    ],
    "lod": "300",
    "example": "true",
-   "description": "Door meets barrier-free requirements.",
+   "description": "Wall is a fire separation / compartment boundary.",
    "ifc": "",
    "status": "exists",
    "used_by": [
-    "goal:access",
-    "tool:walk"
+    "goal:smoke",
+    "tool:checker",
+    "tool:smoke"
    ],
    "type_words": "yes or no"
   },
   {
-   "name": "OB_BarrierFreeFeatures",
+   "name": "OB_Assembly_FireRatingFromAbove_min",
    "shared": true,
-   "guid": "4e542bbf-e07e-5371-a871-b9e235bfe630",
-   "type": "YESNO",
+   "guid": "88b69aab-fab8-5ec4-803c-c57b2129b83d",
+   "type": "INTEGER",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
-   "label": "Barrier-free features",
-   "label_fr": "Conception sans obstacles",
-   "fr": "OB_ConceptionSansObstacles",
+   "label": "Fire-resistance rating, fire from above (min)",
+   "label_fr": "Degré de résistance au feu, feu par le dessus (min)",
+   "fr": "OB_Assemblage_DegreResistanceFeuDessus_min",
    "elements": [
-    "Stairs",
-    "Ramps",
-    "Rooms and spaces",
-    "Station platforms"
+    "Floors and structural slabs",
+    "Roofs",
+    "Ceilings"
    ],
    "lod": "300",
-   "example": "true",
-   "description": "Element meets the barrier-free design requirements that apply to it.",
-   "ifc": "Pset_StairCommon.HandicapAccessible / Pset_RampCommon.HandicapAccessible / Pset_SpaceCommon.HandicapAccessible",
+   "example": "60",
+   "description": "Fire-resistance rating with the fire above the assembly, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.",
+   "ifc": "",
    "status": "exists",
    "used_by": [
-    "goal:access",
-    "tool:walk"
+    "goal:fire-resistance"
    ],
-   "type_words": "yes or no"
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Assembly_FireRatingFromBelow_min",
+   "shared": true,
+   "guid": "8baf4401-16d2-5ac2-8ac7-9e8421552c89",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Fire-resistance rating, fire from below (min)",
+   "label_fr": "Degré de résistance au feu, feu par le dessous (min)",
+   "fr": "OB_Assemblage_DegreResistanceFeuDessous_min",
+   "elements": [
+    "Floors and structural slabs",
+    "Roofs",
+    "Ceilings"
+   ],
+   "lod": "300",
+   "example": "60",
+   "description": "Fire-resistance rating with the fire below the assembly, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:fire-resistance"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Assembly_FlameSpreadRating",
+   "shared": true,
+   "guid": "2284ec4e-9504-5a2f-9ec6-d6f8cafe7ee0",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Surface flame-spread rating",
+   "label_fr": "Indice de propagation de la flamme",
+   "fr": "OB_Assemblage_IndicePropagationFlamme",
+   "elements": [
+    "Interior walls / partitions",
+    "Exterior walls",
+    "Ceilings"
+   ],
+   "lod": "300",
+   "example": "FSR 25",
+   "description": "Flame-spread rating of the exposed surface.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:smoke",
+    "tool:smoke"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Assembly_STC",
+   "shared": true,
+   "guid": "57fe8e48-73d7-5469-9864-d988452ff28f",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Sound transmission class (STC)",
+   "label_fr": "Indice de transmission du son (ITS)",
+   "fr": "OB_Assemblage_ITS",
+   "elements": [
+    "Doors",
+    "Interior walls / partitions",
+    "Exterior walls",
+    "Floors and structural slabs",
+    "Curtain walls and storefronts",
+    "Windows and skylights"
+   ],
+   "lod": "300",
+   "example": "50",
+   "description": "Sound transmission class of the assembly, a whole number from 20 to 80.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:alarm",
+    "goal:sound",
+    "tool:checker"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Beam_FireProtection",
+   "shared": true,
+   "guid": "6174a702-cccb-5075-abfb-53221aa17d8a",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "group": "03 Structure",
+   "label": "Fire protection",
+   "label_fr": "Protection incendie",
+   "fr": "OB_Poutre_ProtectionIncendie",
+   "elements": [
+    "Beams and girders (building)"
+   ],
+   "lod": "300",
+   "example": "Intumescent, 1 h",
+   "description": "Applied fire protection (spray, board, intumescent) and rating.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:fire-resistance"
+   ],
+   "type_words": "text"
   },
   {
    "name": "OB_Building_Area",
@@ -2365,7 +2447,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "182",
    "description": "Building area as the building code defines it: the greatest horizontal area of the building above grade, within the outside walls. Decides Part 3 or Part 9 and many fire rules.",
    "ifc": "",
@@ -2389,7 +2471,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "3",
    "description": "Number of dwelling units in the building. Changes exits, separations, alarms and sound rules.",
    "ifc": "",
@@ -2437,13 +2519,40 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "3",
    "description": "Building height in storeys as the building code counts it (NBC 1.4.1.2). Not Pset_BuildingCommon.NumberOfStoreys, which counts every level.",
    "ifc": "",
    "status": "exists",
    "used_by": [
     "tool:checker"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Closure_FireProtectionRating_min",
+   "shared": true,
+   "guid": "d6bc9a49-a60f-5c94-af42-bdb869de1a80",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Fire-protection rating (min)",
+   "label_fr": "Degré pare-flammes (min)",
+   "fr": "OB_DispositifObturation_DegrePareFlammes_min",
+   "elements": [
+    "Doors",
+    "Windows and skylights",
+    "Dampers (fire, smoke, control, balancing)"
+   ],
+   "lod": "300",
+   "example": "45",
+   "description": "Fire-protection rating of the closure (door, window, damper), in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Blank means not filled in.",
+   "ifc": "Pset_DoorCommon.FireRating / Pset_WindowCommon.FireRating",
+   "status": "exists",
+   "used_by": [
+    "goal:neighbours",
+    "tool:smoke"
    ],
    "type_words": "whole number"
   },
@@ -2461,7 +2570,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "NBC 2020 as adopted by Quebec",
    "description": "The building code edition the design follows, as adopted where the building stands, for example NBC 2020 as adopted by New Brunswick.",
    "ifc": "",
@@ -2472,55 +2581,156 @@
    "type_words": "text"
   },
   {
-   "name": "OB_CoverageArea",
+   "name": "OB_Door_BarrierFree",
    "shared": true,
-   "guid": "f500b071-894a-5cfe-a994-76483d8206d0",
-   "type": "AREA",
-   "unit": "m²",
+   "guid": "88b8029e-b50a-5864-be7e-606319dd3809",
+   "type": "YESNO",
+   "unit": "",
    "instance": "type",
-   "group": "05 Plumbing and fire protection",
-   "label": "Coverage area",
-   "label_fr": "Surface de couverture",
-   "fr": "OB_SurfaceCouverture",
+   "group": "02 Architecture",
+   "label": "Barrier-free (accessible)",
+   "label_fr": "Sans obstacles",
+   "fr": "OB_Porte_SansObstacles",
    "elements": [
-    "Sprinklers",
-    "Fire alarm devices"
+    "Doors"
    ],
    "lod": "300",
-   "example": "81",
-   "description": "Area covered by the detector.",
-   "ifc": "Pset_SensorTypeSmokeSensor.CoverageArea / Pset_SensorTypeHeatSensor.CoverageArea",
+   "example": "true",
+   "description": "Door meets barrier-free requirements.",
+   "ifc": "",
    "status": "exists",
    "used_by": [
-    "goal:alarm",
-    "tool:smoke"
+    "goal:access",
+    "tool:walk"
    ],
-   "type_words": "area"
+   "type_words": "yes or no"
   },
   {
-   "name": "OB_DetectionSetPoint",
+   "name": "OB_Door_FireExit",
    "shared": true,
-   "guid": "af0d7b05-3b1e-5736-895b-72c4868da022",
+   "guid": "45c876db-2cba-5a80-8e49-3e30e2b44dc2",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Fire exit",
+   "label_fr": "Issue",
+   "fr": "OB_Porte_IssueSecours",
+   "elements": [
+    "Doors"
+   ],
+   "lod": "300",
+   "example": "true",
+   "description": "Door is on a means of egress / exit.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:escape",
+    "tool:checker",
+    "tool:escape"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Door_HardwareSet",
+   "shared": true,
+   "guid": "147dd927-c770-57c1-8329-31b1f1b9eb09",
    "type": "TEXT",
    "unit": "",
    "instance": "type",
-   "group": "06 Electrical and communications",
-   "label": "Detection set point",
-   "label_fr": "Seuil de détection",
-   "fr": "OB_SeuilDetection",
+   "group": "02 Architecture",
+   "label": "Hardware set",
+   "label_fr": "Groupe de quincaillerie",
+   "fr": "OB_Porte_GroupeQuincaillerie",
    "elements": [
-    "Fire alarm devices"
+    "Doors"
    ],
    "lod": "300",
-   "example": "57 °C fixed / rate of rise",
-   "description": "Set point of heat, smoke or fire detection.",
-   "ifc": "Pset_SensorTypeHeatSensor.SetPointTemperature / Pset_SensorTypeHeatSensor.RateOfTemperatureRise / Pset_SensorTypeSmokeSensor.SetPointConcentration / Pset_SensorTypeFireSensor.FireSensorSetPoint",
+   "example": "HW-07",
+   "description": "Reference to the hardware schedule group.",
+   "ifc": "",
    "status": "exists",
    "used_by": [
-    "goal:alarm",
-    "tool:smoke"
+    "goal:security"
    ],
    "type_words": "text"
+  },
+  {
+   "name": "OB_Door_OperationType",
+   "shared": true,
+   "guid": "845aafeb-f8ac-5fbf-a8a4-4ea08ebf72a1",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Operation type",
+   "label_fr": "Mode d'ouverture",
+   "fr": "OB_Porte_ModeOuverture",
+   "elements": [
+    "Doors"
+   ],
+   "lod": "300",
+   "example": "SINGLE_SWING_LEFT",
+   "description": "Swing / sliding / folding operation.",
+   "ifc": "IfcDoorType.OperationType",
+   "status": "exists",
+   "used_by": [
+    "goal:security",
+    "tool:escape"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Door_SelfClosing",
+   "shared": true,
+   "guid": "c56dbd5d-85ba-59f2-a5ec-12ec3e0ebff2",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Self-closing",
+   "label_fr": "Fermeture automatique",
+   "fr": "OB_Porte_FermetureAutomatique",
+   "elements": [
+    "Doors"
+   ],
+   "lod": "350",
+   "example": "true",
+   "description": "Door is fitted with a closer.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:hazards",
+    "goal:smoke",
+    "tool:checker",
+    "tool:smoke"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Door_SmokeStop",
+   "shared": true,
+   "guid": "2eb2f6b9-9daf-5039-96fd-ae77aff72a05",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Smoke stop",
+   "label_fr": "Coupe-fumée",
+   "fr": "OB_Porte_CoupeFumee",
+   "elements": [
+    "Doors"
+   ],
+   "lod": "350",
+   "example": "false",
+   "description": "Door is designed to resist smoke passage.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:smoke",
+    "tool:smoke"
+   ],
+   "type_words": "yes or no"
   },
   {
    "name": "OB_Door_WidthClear",
@@ -2552,247 +2762,44 @@
    "type_words": "length"
   },
   {
-   "name": "OB_Elevator_CarDepthClear",
+   "name": "OB_Element_BarrierFree",
    "shared": true,
-   "guid": "f5bbfd41-7588-589d-b2cd-38bf1d97da43",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Car clear depth",
-   "label_fr": "Profondeur libre de la cabine",
-   "fr": "OB_ProfondeurLibreCabine",
-   "elements": [
-    "Elevators, escalators and moving walks"
-   ],
-   "lod": "300",
-   "example": "2400",
-   "description": "Clear depth inside the car.",
-   "ifc": "Pset_TransportElementElevator.ClearDepth",
-   "status": "exists",
-   "used_by": [
-    "goal:access"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_Elevator_CarWidthClear",
-   "shared": true,
-   "guid": "ea8cbb13-211f-5a02-95c6-c32915739595",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Car clear width",
-   "label_fr": "Largeur libre de la cabine",
-   "fr": "OB_LargeurLibreCabine",
-   "elements": [
-    "Elevators, escalators and moving walks"
-   ],
-   "lod": "300",
-   "example": "1600",
-   "description": "Clear width inside the car.",
-   "ifc": "Pset_TransportElementElevator.ClearWidth",
-   "status": "exists",
-   "used_by": [
-    "goal:access"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_EnergySourceFuel",
-   "shared": true,
-   "guid": "93a71903-5b8d-5f70-9e56-11483977b131",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "group": "01 Identity and asset",
-   "label": "Energy source / fuel",
-   "label_fr": "Source d'énergie",
-   "fr": "OB_SourceEnergie",
-   "elements": [
-    "Boilers",
-    "Domestic water heaters",
-    "Generators and emergency power"
-   ],
-   "lod": "200",
-   "example": "GAS",
-   "description": "Fuel or energy source used by the equipment.",
-   "ifc": "Pset_BoilerTypeCommon.EnergySource / Pset_EngineTypeCommon.EnergySource / Pset_EnergyRequirements.EnergySourceLabel",
-   "status": "exists",
-   "used_by": [
-    "goal:energy",
-    "goal:ignition"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_FireCompartmentBoundary",
-   "shared": true,
-   "guid": "5f5fe7db-e041-5c4e-b50c-26b5fda16662",
+   "guid": "db6f3635-e82f-54a7-96c2-3828cf295ca0",
    "type": "YESNO",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
-   "label": "Fire compartment boundary",
-   "label_fr": "Séparation coupe-feu",
-   "fr": "OB_SeparationCoupeFeu",
+   "label": "Barrier-free features",
+   "label_fr": "Conception sans obstacles",
+   "fr": "OB_Element_SansObstacles",
    "elements": [
-    "Interior walls / partitions",
-    "Floors and structural slabs"
+    "Stairs",
+    "Ramps",
+    "Rooms and spaces",
+    "Station platforms"
    ],
    "lod": "300",
    "example": "true",
-   "description": "Wall is a fire separation / compartment boundary.",
-   "ifc": "",
+   "description": "Element meets the barrier-free design requirements that apply to it.",
+   "ifc": "Pset_StairCommon.HandicapAccessible / Pset_RampCommon.HandicapAccessible / Pset_SpaceCommon.HandicapAccessible",
    "status": "exists",
    "used_by": [
-    "goal:smoke",
-    "tool:checker",
-    "tool:smoke"
+    "goal:access",
+    "tool:walk"
    ],
    "type_words": "yes or no"
   },
   {
-   "name": "OB_FireExit",
+   "name": "OB_Element_FireResistanceRating_min",
    "shared": true,
-   "guid": "357a74a9-a1ca-5692-b532-166da706f40c",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "instance",
-   "group": "02 Architecture",
-   "label": "Fire exit",
-   "label_fr": "Issue",
-   "fr": "OB_Issue",
-   "elements": [
-    "Doors"
-   ],
-   "lod": "300",
-   "example": "true",
-   "description": "Door is on a means of egress / exit.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:escape",
-    "tool:checker",
-    "tool:escape"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_FireProtection",
-   "shared": true,
-   "guid": "c3533fc8-a506-5e8a-9fe3-879ef8d3799b",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "group": "03 Structure",
-   "label": "Fire protection",
-   "label_fr": "Protection incendie",
-   "fr": "OB_ProtectionIncendie",
-   "elements": [
-    "Beams and girders (building)"
-   ],
-   "lod": "300",
-   "example": "Intumescent, 1 h",
-   "description": "Applied fire protection (spray, board, intumescent) and rating.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:fire-resistance"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_FireProtectionRating_min",
-   "shared": true,
-   "guid": "d9d7febd-b4a9-5567-ab44-9c543ff3b52c",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Fire-protection rating (min)",
-   "label_fr": "Degré pare-flammes (min)",
-   "fr": "OB_DegrePareFlammes_min",
-   "elements": [
-    "Doors",
-    "Windows and skylights",
-    "Dampers (fire, smoke, control, balancing)"
-   ],
-   "lod": "300",
-   "example": "45",
-   "description": "Fire-protection rating of the closure (door, window, damper), in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Blank means not filled in.",
-   "ifc": "Pset_DoorCommon.FireRating / Pset_WindowCommon.FireRating",
-   "status": "exists",
-   "used_by": [
-    "goal:neighbours",
-    "tool:smoke"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_FireRatingFromAbove_min",
-   "shared": true,
-   "guid": "9c16bee3-1e37-57f8-bdbd-ef79b338d5aa",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Fire-resistance rating, fire from above (min)",
-   "label_fr": "Degré de résistance au feu, feu par le dessus (min)",
-   "fr": "OB_DegreResistanceFeuDessus_min",
-   "elements": [
-    "Floors and structural slabs",
-    "Roofs",
-    "Ceilings"
-   ],
-   "lod": "300",
-   "example": "60",
-   "description": "Fire-resistance rating with the fire above the assembly, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:fire-resistance"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_FireRatingFromBelow_min",
-   "shared": true,
-   "guid": "d8a76398-bcbd-5cb5-8ce9-da3ea7fb4abf",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Fire-resistance rating, fire from below (min)",
-   "label_fr": "Degré de résistance au feu, feu par le dessous (min)",
-   "fr": "OB_DegreResistanceFeuDessous_min",
-   "elements": [
-    "Floors and structural slabs",
-    "Roofs",
-    "Ceilings"
-   ],
-   "lod": "300",
-   "example": "60",
-   "description": "Fire-resistance rating with the fire below the assembly, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:fire-resistance"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_FireResistanceRating_min",
-   "shared": true,
-   "guid": "bfeb7680-37fc-51c0-b00b-f85a3f61cde4",
+   "guid": "13209d38-32a4-567c-8bf6-a53e967e1d0e",
    "type": "INTEGER",
    "unit": "",
    "instance": "type",
    "group": "01 Identity and asset",
    "label": "Fire-resistance rating (min)",
    "label_fr": "Degré de résistance au feu (min)",
-   "fr": "OB_DegreResistanceFeu_min",
+   "fr": "OB_Element_DegreResistanceFeu_min",
    "elements": [
     "Interior walls / partitions",
     "Exterior walls",
@@ -2822,41 +2829,142 @@
    "type_words": "whole number"
   },
   {
-   "name": "OB_Floor_LoadLiveDesign",
+   "name": "OB_Elevator_CarDepthClear",
    "shared": true,
-   "guid": "4184e3e5-7ae3-5822-960b-2217fc11208f",
-   "type": "NUMBER",
-   "unit": "kPa",
-   "instance": "instance",
-   "group": "03 Structure",
-   "label": "Design live load",
-   "label_fr": "Surcharge d'utilisation",
-   "fr": "OB_SurchargeUtilisation",
+   "guid": "f5bbfd41-7588-589d-b2cd-38bf1d97da43",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Car clear depth",
+   "label_fr": "Profondeur libre de la cabine",
+   "fr": "OB_Ascenseur_ProfondeurLibreCabine",
    "elements": [
-    "Floors and structural slabs"
+    "Elevators, escalators and moving walks"
    ],
    "lod": "300",
-   "example": "4.8",
-   "description": "Specified live load used in design (NBC Part 4). Owner property set.",
+   "example": "2400",
+   "description": "Clear depth inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearDepth",
+   "status": "exists",
+   "used_by": [
+    "goal:access"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Elevator_CarWidthClear",
+   "shared": true,
+   "guid": "ea8cbb13-211f-5a02-95c6-c32915739595",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Car clear width",
+   "label_fr": "Largeur libre de la cabine",
+   "fr": "OB_Ascenseur_LargeurLibreCabine",
+   "elements": [
+    "Elevators, escalators and moving walks"
+   ],
+   "lod": "300",
+   "example": "1600",
+   "description": "Clear width inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearWidth",
+   "status": "exists",
+   "used_by": [
+    "goal:access"
+   ],
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Equipment_EfficiencyThermal",
+   "shared": true,
+   "guid": "32d995b7-487f-5e31-abf9-ee1e4a8f22fb",
+   "type": "NUMBER",
+   "unit": "%",
+   "instance": "type",
+   "group": "04 Mechanical",
+   "label": "Thermal efficiency",
+   "label_fr": "Rendement thermique",
+   "fr": "OB_Equipement_RendementThermique",
+   "elements": [
+    "Boilers",
+    "Domestic water heaters"
+   ],
+   "lod": "300",
+   "example": "95",
+   "description": "Rated thermal or seasonal efficiency used for energy modelling.",
    "ifc": "",
    "status": "exists",
    "used_by": [
-    "goal:fire-resistance",
-    "goal:structure"
+    "goal:energy"
    ],
    "type_words": "number"
   },
   {
-   "name": "OB_GlazingMakeUp",
+   "name": "OB_Equipment_EnergySource",
    "shared": true,
-   "guid": "27e8f099-c062-55ec-b2d5-f6d8986fb157",
+   "guid": "d6932ee8-81ba-5d18-bab1-32e48aa925b7",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "group": "01 Identity and asset",
+   "label": "Energy source / fuel",
+   "label_fr": "Source d'énergie",
+   "fr": "OB_Equipement_SourceEnergie",
+   "elements": [
+    "Boilers",
+    "Domestic water heaters",
+    "Generators and emergency power"
+   ],
+   "lod": "200",
+   "example": "GAS",
+   "description": "Fuel or energy source used by the equipment.",
+   "ifc": "Pset_BoilerTypeCommon.EnergySource / Pset_EngineTypeCommon.EnergySource / Pset_EnergyRequirements.EnergySourceLabel",
+   "status": "exists",
+   "used_by": [
+    "goal:energy",
+    "goal:ignition"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_Fenestration_AirLeakageRate",
+   "shared": true,
+   "guid": "4ed04b09-c214-58b8-90b1-c35240068349",
+   "type": "NUMBER",
+   "unit": "L/(s·m²)",
+   "instance": "type",
+   "group": "02 Architecture",
+   "label": "Air leakage rate",
+   "label_fr": "Taux d'infiltration d'air",
+   "fr": "OB_Fenetrage_TauxInfiltrationAir",
+   "elements": [
+    "Curtain walls and storefronts",
+    "Windows and skylights"
+   ],
+   "lod": "300",
+   "example": "0.3",
+   "description": "Tested air infiltration of the assembly.",
+   "ifc": "Pset_WindowCommon.Infiltration",
+   "status": "exists",
+   "used_by": [
+    "goal:energy",
+    "goal:moisture"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_Fenestration_GlazingMakeUp",
+   "shared": true,
+   "guid": "33bd7261-596c-55f2-93f7-f89c192722ce",
    "type": "TEXT",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Glazing make-up",
    "label_fr": "Composition du vitrage",
-   "fr": "OB_CompositionVitrage",
+   "fr": "OB_Fenetrage_CompositionVitrage",
    "elements": [
     "Curtain walls and storefronts",
     "Windows and skylights"
@@ -2870,6 +2978,130 @@
     "goal:neighbours"
    ],
    "type_words": "text"
+  },
+  {
+   "name": "OB_FireAlarm_DetectionSetPoint",
+   "shared": true,
+   "guid": "e9ccc192-f306-510c-b622-ff4cd48038e7",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "type",
+   "group": "06 Electrical and communications",
+   "label": "Detection set point",
+   "label_fr": "Seuil de détection",
+   "fr": "OB_AlarmeIncendie_SeuilDetection",
+   "elements": [
+    "Fire alarm devices"
+   ],
+   "lod": "300",
+   "example": "57 °C fixed / rate of rise",
+   "description": "Set point of heat, smoke or fire detection.",
+   "ifc": "Pset_SensorTypeHeatSensor.SetPointTemperature / Pset_SensorTypeHeatSensor.RateOfTemperatureRise / Pset_SensorTypeSmokeSensor.SetPointConcentration / Pset_SensorTypeFireSensor.FireSensorSetPoint",
+   "status": "exists",
+   "used_by": [
+    "goal:alarm",
+    "tool:smoke"
+   ],
+   "type_words": "text"
+  },
+  {
+   "name": "OB_FireAlarm_VisualSignalIntensity",
+   "shared": true,
+   "guid": "9d16d204-0c86-542c-9f1f-69b9578a966c",
+   "type": "NUMBER",
+   "unit": "cd",
+   "instance": "type",
+   "group": "06 Electrical and communications",
+   "label": "Visual signal intensity",
+   "label_fr": "Intensité du signal visuel",
+   "fr": "OB_AlarmeIncendie_IntensiteSignalVisuel",
+   "elements": [
+    "Fire alarm devices"
+   ],
+   "lod": "300",
+   "example": "75",
+   "description": "Strobe intensity of visual signal appliances.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:alarm"
+   ],
+   "type_words": "number"
+  },
+  {
+   "name": "OB_FireProtection_CoverageArea",
+   "shared": true,
+   "guid": "1c7bb875-765c-5d06-bbe1-ef95beba41a0",
+   "type": "AREA",
+   "unit": "m²",
+   "instance": "type",
+   "group": "05 Plumbing and fire protection",
+   "label": "Coverage area",
+   "label_fr": "Surface de couverture",
+   "fr": "OB_ProtectionIncendie_SurfaceCouverture",
+   "elements": [
+    "Sprinklers",
+    "Fire alarm devices"
+   ],
+   "lod": "300",
+   "example": "81",
+   "description": "Area covered by the detector.",
+   "ifc": "Pset_SensorTypeSmokeSensor.CoverageArea / Pset_SensorTypeHeatSensor.CoverageArea",
+   "status": "exists",
+   "used_by": [
+    "goal:alarm",
+    "tool:smoke"
+   ],
+   "type_words": "area"
+  },
+  {
+   "name": "OB_Floor_IIC",
+   "shared": true,
+   "guid": "70f37962-7510-5085-a067-3a251cff5622",
+   "type": "INTEGER",
+   "unit": "",
+   "instance": "type",
+   "group": "03 Structure",
+   "label": "Impact insulation class (IIC)",
+   "label_fr": "Indice d’isolation aux bruits d’impact (IIC)",
+   "fr": "OB_Plancher_IIC",
+   "elements": [
+    "Floors and structural slabs"
+   ],
+   "lod": "300",
+   "example": "55",
+   "description": "Impact insulation class of the floor assembly, a whole number from 20 to 80.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:sound"
+   ],
+   "type_words": "whole number"
+  },
+  {
+   "name": "OB_Floor_LoadLiveDesign",
+   "shared": true,
+   "guid": "4184e3e5-7ae3-5822-960b-2217fc11208f",
+   "type": "NUMBER",
+   "unit": "kPa",
+   "instance": "instance",
+   "group": "03 Structure",
+   "label": "Design live load",
+   "label_fr": "Surcharge d'utilisation",
+   "fr": "OB_Plancher_SurchargeUtilisation",
+   "elements": [
+    "Floors and structural slabs"
+   ],
+   "lod": "300",
+   "example": "4.8",
+   "description": "Specified live load used in design (NBC Part 4). Owner property set.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "goal:fire-resistance",
+    "goal:structure"
+   ],
+   "type_words": "number"
   },
   {
    "name": "OB_Guard_InfillOpeningMax",
@@ -2898,140 +3130,16 @@
    "type_words": "length"
   },
   {
-   "name": "OB_Guard_LoadLineDesign",
+   "name": "OB_Guard_InfillType",
    "shared": true,
-   "guid": "39668d6f-941c-578e-889e-0d56029188ad",
-   "type": "NUMBER",
-   "unit": "kN/m",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Design load",
-   "label_fr": "Charge de calcul",
-   "fr": "OB_ChargeCalcul",
-   "elements": [
-    "Railings, guards and handrails"
-   ],
-   "lod": "300",
-   "example": "0.75",
-   "description": "Horizontal design load on the guard. Owner property set.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:structure"
-   ],
-   "type_words": "number"
-  },
-  {
-   "name": "OB_HandrailDiameter",
-   "shared": true,
-   "guid": "8952c99d-fb15-5c69-bb0f-6fcf3bb7e4c4",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Handrail diameter",
-   "label_fr": "Diamètre de la main courante",
-   "fr": "OB_DiametreMainCourante",
-   "elements": [
-    "Railings, guards and handrails"
-   ],
-   "lod": "300",
-   "example": "38",
-   "description": "Outside diameter of the handrail (graspability).",
-   "ifc": "Pset_RailingCommon.Diameter",
-   "status": "exists",
-   "used_by": [
-    "goal:falls",
-    "tool:walk"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_HardwareSet",
-   "shared": true,
-   "guid": "9164580f-95dd-5822-ba6a-aa945cceb29b",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Hardware set",
-   "label_fr": "Groupe de quincaillerie",
-   "fr": "OB_GroupeQuincaillerie",
-   "elements": [
-    "Doors"
-   ],
-   "lod": "300",
-   "example": "HW-07",
-   "description": "Reference to the hardware schedule group.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:security"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_Headroom",
-   "shared": true,
-   "guid": "d52a136c-cedd-5a8a-b775-e20baa13f6cc",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "instance",
-   "group": "02 Architecture",
-   "label": "Headroom",
-   "label_fr": "Échappée",
-   "fr": "OB_Echappee",
-   "elements": [
-    "Stairs",
-    "Ramps"
-   ],
-   "lod": "300",
-   "example": "2050",
-   "description": "Clear headroom above the walking surface.",
-   "ifc": "Pset_StairCommon.RequiredHeadroom / Pset_StairFlightCommon.Headroom / Pset_RampCommon.RequiredHeadroom / Pset_RampFlightCommon.Headroom",
-   "status": "exists",
-   "used_by": [
-    "goal:falls",
-    "tool:checker",
-    "tool:walk"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_IIC",
-   "shared": true,
-   "guid": "a0e15cf3-6a6b-5534-a353-137b3ec58afc",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "type",
-   "group": "03 Structure",
-   "label": "Impact insulation class (IIC)",
-   "label_fr": "Indice d’isolation aux bruits d’impact (IIC)",
-   "fr": "OB_IIB",
-   "elements": [
-    "Floors and structural slabs"
-   ],
-   "lod": "300",
-   "example": "55",
-   "description": "Impact insulation class of the floor assembly, a whole number from 20 to 80.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:sound"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_InfillType",
-   "shared": true,
-   "guid": "0f5e80d1-99d2-573e-b5cd-5558f1580c97",
+   "guid": "20be391d-530e-572a-9fa6-cba0c929ef80",
    "type": "TEXT",
    "unit": "",
    "instance": "type",
    "group": "02 Architecture",
    "label": "Infill type",
    "label_fr": "Type de remplissage",
-   "fr": "OB_TypeRemplissage",
+   "fr": "OB_GardeCorps_TypeRemplissage",
    "elements": [
     "Railings, guards and handrails"
    ],
@@ -3047,104 +3155,53 @@
    "type_words": "text"
   },
   {
-   "name": "OB_KFactor",
+   "name": "OB_Guard_LoadLineDesign",
    "shared": true,
-   "guid": "0637c71c-0f62-5165-b8d0-6306102a6733",
+   "guid": "39668d6f-941c-578e-889e-0d56029188ad",
    "type": "NUMBER",
-   "unit": "",
+   "unit": "kN/m",
    "instance": "type",
-   "group": "05 Plumbing and fire protection",
-   "label": "K-factor",
-   "label_fr": "Facteur K",
-   "fr": "OB_FacteurK",
+   "group": "02 Architecture",
+   "label": "Design load",
+   "label_fr": "Charge de calcul",
+   "fr": "OB_GardeCorps_ChargeLineaireCalcul",
    "elements": [
-    "Sprinklers"
+    "Railings, guards and handrails"
    ],
    "lod": "300",
-   "example": "80 (metric)",
-   "description": "Discharge coefficient of the sprinkler.",
-   "ifc": "Pset_FireSuppressionTerminalTypeSprinkler.DischargeCoefficient",
+   "example": "0.75",
+   "description": "Horizontal design load on the guard. Owner property set.",
+   "ifc": "",
    "status": "exists",
    "used_by": [
-    "tool:smoke"
+    "goal:structure"
    ],
    "type_words": "number"
   },
   {
-   "name": "OB_OperationType",
+   "name": "OB_Handrail_Diameter",
    "shared": true,
-   "guid": "dea5b738-1317-5850-b57b-86f311b0bf71",
-   "type": "TEXT",
-   "unit": "",
+   "guid": "c5ba4e15-94eb-54d6-a33f-cb141a895028",
+   "type": "LENGTH",
+   "unit": "mm",
    "instance": "type",
    "group": "02 Architecture",
-   "label": "Operation type",
-   "label_fr": "Mode d'ouverture",
-   "fr": "OB_ModeOuverture",
+   "label": "Handrail diameter",
+   "label_fr": "Diamètre de la main courante",
+   "fr": "OB_MainCourante_Diametre",
    "elements": [
-    "Doors"
+    "Railings, guards and handrails"
    ],
    "lod": "300",
-   "example": "SINGLE_SWING_LEFT",
-   "description": "Swing / sliding / folding operation.",
-   "ifc": "IfcDoorType.OperationType",
+   "example": "38",
+   "description": "Outside diameter of the handrail (graspability).",
+   "ifc": "Pset_RailingCommon.Diameter",
    "status": "exists",
    "used_by": [
-    "goal:security",
-    "tool:escape"
+    "goal:falls",
+    "tool:walk"
    ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_PartOfAnExit",
-   "shared": true,
-   "guid": "5b00a6d7-619e-5e77-9db8-dbe3193c3508",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "instance",
-   "group": "02 Architecture",
-   "label": "Part of an exit",
-   "label_fr": "Fait partie d'une issue",
-   "fr": "OB_FaitPartieIssue",
-   "elements": [
-    "Stairs",
-    "Ramps"
-   ],
-   "lod": "300",
-   "example": "true",
-   "description": "Stair or ramp is part of a required exit.",
-   "ifc": "Pset_StairCommon.FireExit / Pset_RampCommon.FireExit",
-   "status": "exists",
-   "used_by": [
-    "goal:escape",
-    "tool:checker",
-    "tool:escape"
-   ],
-   "type_words": "yes or no"
-  },
-  {
-   "name": "OB_Response",
-   "shared": true,
-   "guid": "f1a22acd-b545-56f2-8824-f2ee1b79d17a",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "group": "05 Plumbing and fire protection",
-   "label": "Response",
-   "label_fr": "Réponse",
-   "fr": "OB_TypeReponse",
-   "elements": [
-    "Sprinklers"
-   ],
-   "lod": "300",
-   "example": "QUICK",
-   "description": "Standard or quick response.",
-   "ifc": "Pset_FireSuppressionTerminalTypeSprinkler.Response",
-   "status": "exists",
-   "used_by": [
-    "tool:smoke"
-   ],
-   "type_words": "text"
+   "type_words": "length"
   },
   {
    "name": "OB_Room_Sleeping",
@@ -3160,7 +3217,7 @@
    "elements": [
     "Rooms and spaces"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "true",
    "description": "People sleep in this room. Smoke alarms, escape windows and escape routes depend on where people sleep, which is wider than bedrooms (hotel rooms, care rooms, dormitories).",
    "ifc": "",
@@ -3187,7 +3244,7 @@
    "elements": [
     "Rooms and spaces"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "U101",
    "description": "The suite (dwelling unit or tenancy) the room belongs to, the same text on every room of that suite. Rooms shared by several suites (public corridors, exit stairs, common laundry) take COMMON. A checker reads it to find shared corridors, suite doors and the separations between suites.",
    "ifc": "",
@@ -3211,7 +3268,7 @@
    "elements": [
     "Rooms and spaces"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "Bedroom",
    "description": "What the room is used for, from a closed list, so a code checker knows which room is a bedroom, kitchen, garage, public corridor or exit stair without guessing from the room name. Coded values stay in English in every language.",
    "ifc": "",
@@ -3252,33 +3309,6 @@
    "type_words": "length"
   },
   {
-   "name": "OB_SelfClosing",
-   "shared": true,
-   "guid": "b2486136-9dda-5640-99c1-c62ae5f969fd",
-   "type": "YESNO",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Self-closing",
-   "label_fr": "Fermeture automatique",
-   "fr": "OB_FermetureAutomatique",
-   "elements": [
-    "Doors"
-   ],
-   "lod": "350",
-   "example": "true",
-   "description": "Door is fitted with a closer.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:hazards",
-    "goal:smoke",
-    "tool:checker",
-    "tool:smoke"
-   ],
-   "type_words": "yes or no"
-  },
-  {
    "name": "OB_Site_FireStationDriveTime",
    "shared": true,
    "guid": "775843fc-63ca-551d-b4b4-73ebcbbd3425",
@@ -3303,6 +3333,30 @@
    "type_words": "number"
   },
   {
+   "name": "OB_Site_Identifier",
+   "shared": true,
+   "guid": "51877f33-09b0-5a62-ab3c-c63c4624722e",
+   "type": "TEXT",
+   "unit": "",
+   "instance": "instance",
+   "group": "01 Identity and asset",
+   "label": "Site identifier",
+   "label_fr": "Identifiant du site",
+   "fr": "OB_Site_Identifiant",
+   "elements": [
+    "Project information"
+   ],
+   "lod": "",
+   "example": "1 234 567",
+   "description": "The lot number of the site in the land register, as written in the BIM execution plan.",
+   "ifc": "",
+   "status": "exists",
+   "used_by": [
+    "tool:project"
+   ],
+   "type_words": "text"
+  },
+  {
    "name": "OB_Site_Municipality",
    "shared": true,
    "guid": "a2c0077c-b581-5ccc-844f-4e2feb65ecce",
@@ -3316,7 +3370,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "Montréal",
    "description": "The municipality that grants the building permit. Picks the local by-laws. In IFC it is also IfcPostalAddress.Town.",
    "ifc": "",
@@ -3328,50 +3382,26 @@
    "type_words": "text"
   },
   {
-   "name": "OB_Site_ProvinceTerritory",
+   "name": "OB_Site_Region",
    "shared": true,
-   "guid": "168b94b3-684d-5cae-b5f8-010d0970da96",
+   "guid": "ef93dcc7-520e-5975-8aed-a4a50790cce4",
    "type": "TEXT",
    "unit": "",
    "instance": "instance",
    "group": "01 Identity and asset",
-   "label": "Province or territory",
-   "label_fr": "Province ou territoire",
-   "fr": "OB_Site_ProvinceTerritoire",
+   "label": "Region (ISO 3166-2)",
+   "label_fr": "Région (ISO 3166-2)",
+   "fr": "OB_Site_Region",
    "elements": [
     "Project information"
    ],
-   "lod": "200",
-   "example": "QC",
-   "description": "Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.",
+   "lod": "100",
+   "example": "CA-QC",
+   "description": "The province, state or prefecture of the site as an ISO 3166-2 code: CA-QC for Quebec, US-NY for New York, JP-13 for Tokyo. The country is the two letters before the dash. In IFC it is also IfcPostalAddress.Region.",
    "ifc": "",
    "status": "exists",
    "used_by": [
     "tool:checker",
-    "tool:project"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_SiteIdentifier",
-   "shared": true,
-   "guid": "7445348a-88aa-5b50-bf7f-ac169193cc37",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "instance",
-   "group": "01 Identity and asset",
-   "label": "Site identifier",
-   "label_fr": "Identifiant du site",
-   "fr": "OB_IdentifiantSite",
-   "elements": [
-    "Project information"
-   ],
-   "lod": "",
-   "example": "Lot 1 234 567",
-   "description": "The lot number of the site in the land register, as written in the BIM execution plan.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
     "tool:project"
    ],
    "type_words": "text"
@@ -3404,73 +3434,47 @@
    "type_words": "yes or no"
   },
   {
-   "name": "OB_SmokeStop",
+   "name": "OB_Sprinkler_KFactor",
    "shared": true,
-   "guid": "90dbd9a7-ef10-5672-9c09-5cc351cfaae7",
-   "type": "YESNO",
+   "guid": "2ab2fad6-74d7-5dc8-8823-f494664e3105",
+   "type": "NUMBER",
    "unit": "",
    "instance": "type",
-   "group": "02 Architecture",
-   "label": "Smoke stop",
-   "label_fr": "Coupe-fumée",
-   "fr": "OB_CoupeFumee",
+   "group": "05 Plumbing and fire protection",
+   "label": "K-factor",
+   "label_fr": "Facteur K",
+   "fr": "OB_Gicleur_FacteurK",
    "elements": [
-    "Doors"
+    "Sprinklers"
    ],
-   "lod": "350",
-   "example": "false",
-   "description": "Door is designed to resist smoke passage.",
-   "ifc": "",
+   "lod": "300",
+   "example": "80 (metric)",
+   "description": "Discharge coefficient of the sprinkler.",
+   "ifc": "Pset_FireSuppressionTerminalTypeSprinkler.DischargeCoefficient",
    "status": "exists",
    "used_by": [
-    "goal:smoke",
     "tool:smoke"
    ],
-   "type_words": "yes or no"
+   "type_words": "number"
   },
   {
-   "name": "OB_Span",
+   "name": "OB_Sprinkler_Response",
    "shared": true,
-   "guid": "82f59833-01b7-5c30-a602-dc5676f2f269",
-   "type": "LENGTH",
-   "unit": "mm",
-   "instance": "instance",
-   "group": "03 Structure",
-   "label": "Span",
-   "label_fr": "Portée",
-   "fr": "OB_Portee",
-   "elements": [
-    "Beams and girders (building)",
-    "Bridge superstructure (girders, deck, barriers)"
-   ],
-   "lod": "200",
-   "example": "9000",
-   "description": "Clear or design span between supports.",
-   "ifc": "Pset_BeamCommon.Span / Pset_MemberCommon.Span",
-   "status": "exists",
-   "used_by": [
-    "goal:structure"
-   ],
-   "type_words": "length"
-  },
-  {
-   "name": "OB_SprinklerType",
-   "shared": true,
-   "guid": "af9b1f8c-d4ea-562b-8101-4e1c5f333e21",
+   "guid": "df41c1df-7715-58fd-b1a7-c621ab5fc439",
    "type": "TEXT",
    "unit": "",
    "instance": "type",
    "group": "05 Plumbing and fire protection",
-   "label": "Sprinkler type",
-   "label_fr": "Type de gicleur",
-   "fr": "OB_TypeGicleur",
+   "label": "Response",
+   "label_fr": "Réponse",
+   "fr": "OB_Gicleur_Reponse",
    "elements": [
     "Sprinklers"
    ],
-   "lod": "200",
-   "example": "PENDANT",
-   "description": "Pendent, upright, sidewall, concealed ...",
-   "ifc": "Pset_FireSuppressionTerminalTypeSprinkler.SprinklerType",
+   "lod": "300",
+   "example": "QUICK",
+   "description": "Standard or quick response.",
+   "ifc": "Pset_FireSuppressionTerminalTypeSprinkler.Response",
    "status": "exists",
    "used_by": [
     "tool:smoke"
@@ -3478,74 +3482,16 @@
    "type_words": "text"
   },
   {
-   "name": "OB_STC",
+   "name": "OB_Sprinkler_TemperatureRating",
    "shared": true,
-   "guid": "9886d4d5-7706-5ec7-8a28-125fe7c31aef",
-   "type": "INTEGER",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Sound transmission class (STC)",
-   "label_fr": "Indice de transmission du son (ITS)",
-   "fr": "OB_ITS",
-   "elements": [
-    "Doors",
-    "Interior walls / partitions",
-    "Exterior walls",
-    "Floors and structural slabs",
-    "Curtain walls and storefronts",
-    "Windows and skylights"
-   ],
-   "lod": "300",
-   "example": "50",
-   "description": "Sound transmission class of the assembly, a whole number from 20 to 80.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:alarm",
-    "goal:sound",
-    "tool:checker"
-   ],
-   "type_words": "whole number"
-  },
-  {
-   "name": "OB_SurfaceFlameSpreadRating",
-   "shared": true,
-   "guid": "04405714-aa0d-50d2-9707-2d5523352390",
-   "type": "TEXT",
-   "unit": "",
-   "instance": "type",
-   "group": "02 Architecture",
-   "label": "Surface flame-spread rating",
-   "label_fr": "Indice de propagation de la flamme",
-   "fr": "OB_IndicePropagationFlamme",
-   "elements": [
-    "Interior walls / partitions",
-    "Exterior walls",
-    "Ceilings"
-   ],
-   "lod": "300",
-   "example": "FSR 25",
-   "description": "Flame-spread rating of the exposed surface.",
-   "ifc": "",
-   "status": "exists",
-   "used_by": [
-    "goal:smoke",
-    "tool:smoke"
-   ],
-   "type_words": "text"
-  },
-  {
-   "name": "OB_TemperatureRating",
-   "shared": true,
-   "guid": "3f19d3af-4b65-56a0-a2b5-687349515861",
+   "guid": "6c00959d-7177-552f-9f48-e268b4333790",
    "type": "PIPING_TEMPERATURE",
    "unit": "°C",
    "instance": "type",
    "group": "05 Plumbing and fire protection",
    "label": "Temperature rating",
    "label_fr": "Température de déclenchement",
-   "fr": "OB_TemperatureActivation",
+   "fr": "OB_Gicleur_TemperatureDeclenchement",
    "elements": [
     "Sprinklers"
    ],
@@ -3560,53 +3506,107 @@
    "type_words": "temperature"
   },
   {
-   "name": "OB_ThermalEfficiencyPercent",
+   "name": "OB_Sprinkler_Type",
    "shared": true,
-   "guid": "d6e50c52-f996-5ed4-b393-6f8f38bf7e3b",
-   "type": "NUMBER",
-   "unit": "%",
+   "guid": "2a5d76da-ba5f-52d3-9247-382572aed5c9",
+   "type": "TEXT",
+   "unit": "",
    "instance": "type",
-   "group": "04 Mechanical",
-   "label": "Thermal efficiency",
-   "label_fr": "Rendement thermique",
-   "fr": "OB_RendementThermique",
+   "group": "05 Plumbing and fire protection",
+   "label": "Sprinkler type",
+   "label_fr": "Type de gicleur",
+   "fr": "OB_Gicleur_Type",
    "elements": [
-    "Boilers",
-    "Domestic water heaters"
+    "Sprinklers"
    ],
-   "lod": "300",
-   "example": "95",
-   "description": "Rated thermal or seasonal efficiency used for energy modelling.",
-   "ifc": "",
+   "lod": "200",
+   "example": "PENDANT",
+   "description": "Pendent, upright, sidewall, concealed ...",
+   "ifc": "Pset_FireSuppressionTerminalTypeSprinkler.SprinklerType",
    "status": "exists",
    "used_by": [
-    "goal:energy"
+    "tool:smoke"
    ],
-   "type_words": "number"
+   "type_words": "text"
   },
   {
-   "name": "OB_VisualSignalIntensity",
+   "name": "OB_Stair_Headroom",
    "shared": true,
-   "guid": "bf3d4bda-a2db-5214-acea-2ddd481da703",
-   "type": "NUMBER",
-   "unit": "cd",
-   "instance": "type",
-   "group": "06 Electrical and communications",
-   "label": "Visual signal intensity",
-   "label_fr": "Intensité du signal visuel",
-   "fr": "OB_IntensiteSignalVisuel",
+   "guid": "f193edc0-9d60-5309-b52b-f41f8536eba1",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Headroom",
+   "label_fr": "Échappée",
+   "fr": "OB_Escalier_Echappee",
    "elements": [
-    "Fire alarm devices"
+    "Stairs",
+    "Ramps"
    ],
    "lod": "300",
-   "example": "75",
-   "description": "Strobe intensity of visual signal appliances.",
-   "ifc": "",
+   "example": "2050",
+   "description": "Clear headroom above the walking surface.",
+   "ifc": "Pset_StairCommon.RequiredHeadroom / Pset_StairFlightCommon.Headroom / Pset_RampCommon.RequiredHeadroom / Pset_RampFlightCommon.Headroom",
    "status": "exists",
    "used_by": [
-    "goal:alarm"
+    "goal:falls",
+    "tool:checker",
+    "tool:walk"
    ],
-   "type_words": "number"
+   "type_words": "length"
+  },
+  {
+   "name": "OB_Stair_PartOfExit",
+   "shared": true,
+   "guid": "7ddd659b-66f4-5eac-860e-53136a086dc4",
+   "type": "YESNO",
+   "unit": "",
+   "instance": "instance",
+   "group": "02 Architecture",
+   "label": "Part of an exit",
+   "label_fr": "Fait partie d'une issue",
+   "fr": "OB_Escalier_PartieIssue",
+   "elements": [
+    "Stairs",
+    "Ramps"
+   ],
+   "lod": "300",
+   "example": "true",
+   "description": "Stair or ramp is part of a required exit.",
+   "ifc": "Pset_StairCommon.FireExit / Pset_RampCommon.FireExit",
+   "status": "exists",
+   "used_by": [
+    "goal:escape",
+    "tool:checker",
+    "tool:escape"
+   ],
+   "type_words": "yes or no"
+  },
+  {
+   "name": "OB_Structure_Span",
+   "shared": true,
+   "guid": "283ed44b-554b-572b-b0f4-efcfd86c5930",
+   "type": "LENGTH",
+   "unit": "mm",
+   "instance": "instance",
+   "group": "03 Structure",
+   "label": "Span",
+   "label_fr": "Portée",
+   "fr": "OB_Structure_Portee",
+   "elements": [
+    "Beams and girders (building)",
+    "Bridge superstructure (girders, deck, barriers)"
+   ],
+   "lod": "200",
+   "example": "9000",
+   "description": "Clear or design span between supports.",
+   "ifc": "Pset_BeamCommon.Span / Pset_MemberCommon.Span",
+   "status": "exists",
+   "used_by": [
+    "goal:structure"
+   ],
+   "type_words": "length"
   },
   {
    "name": "OB_Wall_SeparatesSuites",
@@ -3721,7 +3721,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "01-277",
    "description": "Name or number of the zoning by-law that applies to the lot.",
    "ifc": "",
@@ -3793,7 +3793,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "12.5",
    "description": "Building height the zone allows.",
    "ifc": "",
@@ -3817,7 +3817,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "70",
    "description": "Share of the lot the building may cover, in percent.",
    "ifc": "",
@@ -3865,7 +3865,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "3",
    "description": "Minimum distance the zone keeps between the building and the front lot line.",
    "ifc": "",
@@ -3889,7 +3889,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "3",
    "description": "Minimum distance the zone keeps between the building and the rear lot line.",
    "ifc": "",
@@ -3913,7 +3913,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "1.5",
    "description": "Minimum distance the zone keeps between the building and each side lot line. 0 is a real value where the zone allows building on the lot line.",
    "ifc": "",
@@ -3937,7 +3937,7 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "3",
    "description": "Number of storeys the zone allows.",
    "ifc": "",
@@ -4009,9 +4009,9 @@
    "elements": [
     "Project information"
    ],
-   "lod": "200",
+   "lod": "100",
    "example": "0443",
-   "description": "The zone of the lot on the municipality’s zoning map. Not OB_ZoneType, which is for fire and HVAC zones inside the building.",
+   "description": "The zone of the lot on the municipality’s zoning map. Not OB_Zone_Type, which is for fire and HVAC zones inside the building.",
    "ifc": "",
    "status": "exists",
    "used_by": [
@@ -4760,7 +4760,7 @@
  "renames": [
   {
    "from": "OB_AirLeakageRate_Lsm2",
-   "to": "OB_AirLeakageRate"
+   "to": "OB_Fenestration_AirLeakageRate"
   },
   {
    "from": "OB_DesignLoad_kNm",
@@ -4768,7 +4768,7 @@
   },
   {
    "from": "OB_DetectorListing",
-   "to": "OB_ListingCertification"
+   "to": "OB_FireAlarm_Listing"
   },
   {
    "from": "OB_ExteriorWall_LimitingDistance",
@@ -4784,7 +4784,7 @@
   },
   {
    "from": "OB_LotArea_m2",
-   "to": "OB_SiteArea"
+   "to": "OB_Site_Area"
   },
   {
    "from": "OB_SiteAddress",
@@ -4844,18 +4844,18 @@
    "where": "shared-parameters/OpenBEP_Parameters_Manifest_v0.1.csv"
   },
   {
-   "what": "OB_IIC has no French name of its own: the Quebec name is also OB_IIC and the French GUID is the same as the English one.",
-   "fix": "Add OB_IIC (indice d'isolation aux bruits d'impact) with its own GUID, like OB_ITS for OB_STC.",
+   "what": "OB_Floor_IIC has no French name of its own: the Quebec name is also OB_Floor_IIC and the French GUID is the same as the English one.",
+   "fix": "Add OB_Floor_IIC (indice d'isolation aux bruits d'impact) with its own GUID, like OB_Assemblage_ITS for OB_Assembly_STC.",
    "where": "names/openbep-parameters.csv"
   },
   {
-   "what": "OB_AcousticRating (text, 'STC / ASTC') and OB_STC (whole number) hold the same thing on the same element types.",
-   "fix": "Keep OB_STC and OB_ASTC (numbers a program can test) and retire OB_AcousticRating, or limit it to other ratings such as OITC.",
+   "what": "OB_Assembly_AcousticRating (text, 'STC / ASTC') and OB_Assembly_STC (whole number) hold the same thing on the same element types.",
+   "fix": "Keep OB_Assembly_STC and OB_Assembly_ASTC (numbers a program can test) and retire OB_Assembly_AcousticRating, or limit it to other ratings such as OITC.",
    "where": "names/openbep-parameters.csv"
   },
   {
-   "what": "OB_FireResistanceRating (text, dampers only), the built-in Fire Rating and OB_FireResistanceRating_min (minutes) overlap.",
-   "fix": "Say in each description which one a checker should trust. We read OB_FireResistanceRating_min first, then Fire Rating.",
+   "what": "OB_Damper_FireResistanceRating (text, dampers only), the built-in Fire Rating and OB_Element_FireResistanceRating_min (minutes) overlap.",
+   "fix": "Say in each description which one a checker should trust. We read OB_Element_FireResistanceRating_min first, then Fire Rating.",
    "where": "names/openbep-parameters.csv"
   },
   {
@@ -4864,7 +4864,7 @@
    "where": "names/openbep-families.csv"
   },
   {
-   "what": "The IFC export property set file (OpenBEP_IFC_PropertySets_v0.1.txt) is older than the parameter list: 164 shared parameters, among them OB_BuildingIdentifier, OB_SiteIdentifier and OB_EmbodiedCarbon, are not in it, so Revit does not export them to IFC.",
+   "what": "The IFC export property set file (OpenBEP_IFC_PropertySets_v0.1.txt) is older than the parameter list: 164 shared parameters, among them OB_Building_Identifier, OB_Site_Identifier and OB_Element_CarbonEmbodied, are not in it, so Revit does not export them to IFC.",
    "fix": "Regenerate the file with gen_ifc_psets.py from the current manifest.",
    "where": "shared-parameters/OpenBEP_IFC_PropertySets_v0.1.txt"
   }

@@ -56,7 +56,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   ok(flex.report.results.length > 0 && flex.report.summary.pass > 0, 'the sample house has results, some passing');
   // 2a. the place: a model that names Quebec is checked on the national rules with Quebec's changes referred
   const qc = OBCFlex.placeFor({ province: 'Québec' }, D.places);
-  ok(qc && qc.id === 'QC' && qc.changed.length > 100 && OBCFlex.placeFor({ province: 'QC' }, D.places) === qc, 'OB_Site_ProvinceTerritory "Québec" or "QC" finds Quebec and the articles it changes');
+  ok(qc && qc.id === 'QC' && qc.changed.length > 100 && OBCFlex.placeFor({ province: 'QC' }, D.places) === qc, 'OB_Site_Region "Québec" or "QC" finds Quebec and the articles it changes');
   ok(!OBCFlex.placeFor({ province: 'TBD' }, D.places) && !OBCFlex.placeFor({}, D.places), 'no province, no place');
   const qcReport = await OBCEngine.check({ place: { id: 'QC', name: 'Quebec', ruleset_stack: qc.ruleset_stack }, rulesets: [OBCFlex.rulesetFor(D, qc)], elements: web.elements, created });
   const hit = qcReport.results.filter(r => r.source.amended_here && r.status !== 'not-applicable');
@@ -74,14 +74,14 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   ok(qy && Array.isArray(qy.params) && qy.summary.found > 0, 'the quality check finds OpenBEP parameters in the sample house');
   ok(qy.limits.length >= 2 && /GUID/.test(qy.limits.join()) && /data type/.test(qy.limits.join()), 'and says it cannot check sharing or data types in this file: ' + qy.limits.join(' | '));
   ok(!qy.params.some(p => p.problems.some(x => ['not-shared', 'wrong-guid', 'wrong-type', 'instance-type'].includes(x.kind))), 'so it flags no sharing or type problems');
-  ok(D.reference && D.reference.OB_Headroom && D.referenceVersion, 'the OpenBEP reference is built into data.js');
+  ok(D.reference && D.reference.OB_Stair_Headroom && D.referenceVersion, 'the OpenBEP reference is built into data.js');
 
   // 3. presence
   const pr = flex.presence, by = Object.fromEntries(pr.map(g => [g.element, g]));
   ok(pr.length === D.groups.length, 'one presence row per checker group');
   ok(by.project.elements.length >= 1, 'project parameters are found on some element');
-  const occ = by.project.params.find(p => p.name === 'OB_MajorOccupancy');
-  ok(occ && occ.state === 'filled', 'OB_MajorOccupancy is filled on the project, as the sample sets it');
+  const occ = by.project.params.find(p => p.name === 'OB_Code_MajorOccupancy');
+  ok(occ && occ.state === 'filled', 'OB_Code_MajorOccupancy is filled on the project, as the sample sets it');
   ok(by.stair.elements.length > 0, 'the sample has stairs');
   ok(pr.every(g => g.element === 'project' || g.params.every(p => p.filled + p.empty + p.absent === g.elements.length)), 'every element counts once per parameter');
   ok(by.project.params.every(p => p.filled + p.empty + p.absent === 1), 'a project parameter is filled, empty or absent once for the building');

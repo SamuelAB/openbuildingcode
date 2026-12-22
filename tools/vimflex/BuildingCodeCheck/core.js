@@ -59,16 +59,16 @@
     return data.zoning && { id: 'clear-code/zoning', title: 'Clear Code: zoning limits read from the model', code: 'Zoning', based_on: "The zone's by-law, as carried by the model's OpenBEP parameters", url: 'https://openbuildingcode.ca/data/code/zoning.json', valid_here: 'yes', doc: data.zoning };
   }
 
-  // The province or territory a model names (OB_Site_ProvinceTerritory: a code such as QC, or a name such as Québec).
+  // The province or territory a model names (OB_Site_Region: the ISO 3166-2 code CA-QC; older models say QC or Québec).
   const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
   function placeFor(project, places) {
-    const p = plain(project && project.province);
+    const p = plain(String(project && project.province || '').replace(/^\s*CA-/i, ''));
     if (!p || !places) return null;
     return Object.values(places).find(x => plain(x.id) === p || plain(x.name) === p || (x.id === 'QC' && p === 'quebec')) || null;
   }
 
   // cols -> { parsed, report, presence, quality, notes }. notes: what the place and the zoning mean for this check. Same engine call as assets/check.js: the place comes from the model's
-  // OB_Site_ProvinceTerritory and OB_Site_Municipality, and the articles that province changes are referred to a person.
+  // OB_Site_Region and OB_Site_Municipality, and the articles that province changes are referred to a person.
   async function run(cols, fileName, deps) {
     const { OBCVim, OBCEngine, OBCPresence, data } = deps;
     const parsed = OBCVim.build(cols, fileName);
@@ -79,14 +79,14 @@
       : { id: 'canada', name: 'Canada (National Building Code 2020, no local changes applied)', ruleset_stack: 'NBC2020' };
     const notes = [];
     if (pl && pl.valid_here !== 'yes') notes.push(`No ${pl.name} ruleset is encoded yet: the checker runs the national Part 9 rules. ${pl.why} Results that rest on those articles are marked "changed here" and the decision is "refer" until a person checks them against the ${pl.name} code.`);
-    else if (!pl) notes.push('The model does not name its province or territory (OB_Site_ProvinceTerritory), so it was checked against the national code with no local changes.');
+    else if (!pl) notes.push('The model does not name its province or territory (OB_Site_Region), so it was checked against the national code with no local changes.');
     const rulesets = [rulesetFor(data, pl)];
     const z = zoningRuleset(data);
     if (z) rulesets.push(z);
     if (z && !parsed.elements.some(e => e.kind === 'home' && e.facts.zone_code !== undefined)) notes.push('The model does not name its zone (OB_Zoning_Zone), so the zoning rules were not checked. Start a project (openbuildingcode.ca/project.html) fills the zone and its limits.');
     const report = await OBCEngine.check({ place, rulesets, elements: parsed.elements, created: deps.created });
-    const presence = OBCPresence.presence(cols, data.groups, data.categories, data.statuses);
-    const quality = deps.OBCQuality && data.reference ? deps.OBCQuality.quality(cols, data.reference) : null;
+    const presence = OBCPresence.presence(cols, data.groups, data.categories, data.statuses, OBCVim.OLD_NAMES);
+    const quality = deps.OBCQuality && data.reference ? deps.OBCQuality.quality(cols, data.reference, OBCVim.OLD_NAMES) : null;
     return { parsed, report, presence, quality, notes };
   }
 

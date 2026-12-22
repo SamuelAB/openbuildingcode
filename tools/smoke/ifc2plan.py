@@ -4,7 +4,7 @@ storeys, rooms, doors, open connections between rooms, windows, stairs and smoke
 
 Rooms come from IfcSpace, as rectangles (the bounding box of the space), because the smoke model
 (CFAST) treats every room as a box. Parameters come from the OpenBEP property set where it has
-them (OB_Room_Use, OB_Room_Sleeping, OB_OccupantLoad, OB_NormallyOpen, OB_SelfClosing,
+them (OB_Room_Use, OB_Room_Sleeping, OB_Room_OccupantLoad, OB_Valve_NormallyOpen, OB_Door_SelfClosing,
 OB_Door_WidthClear, From Room: Name, To Room: Name). Anything missing is filled with a default
 and listed under "assumed", so the page can show what was not in the model.
 
@@ -84,13 +84,13 @@ def main(src, dst):
             if sleeping is None:
                 sleeping = use == 'BEDROOM'
                 assumed.append('%s: sleeping room guessed from its use. Missing OB_Room_Sleeping.' % name)
-            people = ob.get('OB_OccupantLoad')
+            people = ob.get('OB_Room_OccupantLoad')
             if people is None:
                 people = 1 if use == 'BEDROOM' else 0
-                assumed.append('%s: number of people guessed. Missing OB_OccupantLoad.' % name)
+                assumed.append('%s: number of people guessed. Missing OB_Room_OccupantLoad.' % name)
             hs.append(b[5] - b[2])
             rooms.append({'id': 'R%d' % sp.id(), 'ifc': sp.GlobalId, 'number': sp.Name, 'name': name, 'storey': key, 'use': use,
-                          'sleeping': bool(sleeping), 'people': int(people), 'sprinklered': bool(ob.get('OB_Sprinklered', False)),
+                          'sleeping': bool(sleeping), 'people': int(people), 'sprinklered': bool(ob.get('OB_Code_Sprinklered', False)),
                           'x': r3(b[0]), 'y': r3(b[1]), 'dx': r3(b[3] - b[0]), 'dy': r3(b[4] - b[1])})
         h = (top - elev[i]) if top is not None else max(hs)
         out_storeys.append({'name': s.Name, 'elev': r3(elev[i]), 'height': r3(h), 'ifc': s.GlobalId})
@@ -140,17 +140,17 @@ def main(src, dst):
         if clear is None:
             clear = width * 1000 - 50
             assumed.append('Door %s: clear width taken as the leaf width less 50 mm. Missing OB_Door_WidthClear.' % (d.Tag or d.Name))
-        nopen = ob.get('OB_NormallyOpen')
+        nopen = ob.get('OB_Valve_NormallyOpen')
         exterior = bool(common.get('IsExternal')) or not (a and c)
         if nopen is None:
             nopen = not exterior
-            assumed.append('Door %s: assumed normally %s. Missing OB_NormallyOpen.' % (d.Tag or d.Name, 'open' if nopen else 'shut'))
+            assumed.append('Door %s: assumed normally %s. Missing OB_Valve_NormallyOpen.' % (d.Tag or d.Name, 'open' if nopen else 'shut'))
         doors.append({'id': 'D%d' % d.id(), 'ifc': d.GlobalId, 'mark': d.Tag or d.Name, 'name': d.Name, 'storey': k,
                       'x': r3(cx), 'y': r3(cy), 'along': 'x' if along_x else 'y', 'width': r3(width),
                       'clear': r3(clear / 1000.0), 'height': r3((d.OverallHeight or 2032 / unit) * unit),
                       'a': a['id'] if a else None, 'b': c['id'] if c else None, 'exterior': exterior,
-                      'exit': bool(ob.get('OB_FireExit', common.get('FireExit', exterior))),
-                      'normally_open': bool(nopen), 'self_closing': bool(ob.get('OB_SelfClosing', common.get('SelfClosing', False)))})
+                      'exit': bool(ob.get('OB_Door_FireExit', common.get('FireExit', exterior))),
+                      'normally_open': bool(nopen), 'self_closing': bool(ob.get('OB_Door_SelfClosing', common.get('SelfClosing', False)))})
 
     # open connections: two rooms side by side with no wall between them
     def uncovered(lo, hi, cover):
@@ -246,7 +246,7 @@ def main(src, dst):
 
     bl = f.by_type('IfcBuilding')[0]
     out = {'source': src.replace('\\', '/').split('/')[-1], 'building': bl.Name,
-           'sprinklered': bool(pset(bl, 'OpenBEP').get('OB_Sprinklered', False)),
+           'sprinklered': bool(pset(bl, 'OpenBEP').get('OB_Code_Sprinklered', False)),
            'storeys': out_storeys, 'rooms': rooms, 'doors': doors, 'openings': opens, 'windows': windows, 'stairs': stairs,
            'alarms': alarms, 'assumed': assumed}
     json.dump(out, open(dst, 'w'), indent=1)
