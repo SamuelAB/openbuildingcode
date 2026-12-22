@@ -18,11 +18,11 @@
    "simulation": {
     "how": "Put the expected number of people in every room (from the use of each space), start them moving after a realistic delay, and walk each one to the nearest exit along real paths, queueing at doors and stairs. Repeat with each exit blocked in turn. Compare the time with the same building laid out to the minimum rules.",
     "inputs": [
-     "room outlines and uses (OB_MajorOccupancy, OB_Room_Use)",
+     "room outlines and uses (OB_Code_MajorOccupancy, OB_Room_Use)",
      "door clear widths (OB_Door_WidthClear (new parameter to add))",
      "stair geometry (Actual Riser Height, Actual Tread Depth, Actual Run Width)",
-     "which doors are exits (OB_FireExit)",
-     "sprinklers (OB_Sprinklered)"
+     "which doors are exits (OB_Door_FireExit)",
+     "sprinklers (OB_Code_Sprinklered)"
     ],
     "measure": "Time for the last person to reach safety, with all exits open and with each exit blocked.",
     "benchmark": "The same building with the fewest, narrowest exits and longest walk the code allows."
@@ -89,10 +89,10 @@
     "how": "Start a design fire in each room in turn, grow it at a standard rate, and track smoke filling the room and leaking through doors, gaps and shafts into corridors and stairs. Check each person's path against the smoke at the time they pass.",
     "inputs": [
      "room volumes and openings",
-     "door types and whether they close by themselves (OB_OperationType)",
-     "separations and their ratings (Fire Rating, OB_FireCompartmentBoundary)",
-     "sprinklers (OB_Sprinklered)",
-     "wall and ceiling finishes (OB_SurfaceFlameSpreadRating)"
+     "door types and whether they close by themselves (OB_Door_OperationType)",
+     "separations and their ratings (Fire Rating, OB_Assembly_FireCompartmentBoundary)",
+     "sprinklers (OB_Code_Sprinklered)",
+     "wall and ceiling finishes (OB_Assembly_FlameSpreadRating)"
     ],
     "measure": "Time until smoke reaches head height on every escape path, compared with the time people pass.",
     "benchmark": "The same building with the minimum separations and closures the code requires."
@@ -158,7 +158,7 @@
      "door clear widths and thresholds (OB_Door_WidthClear, OB_Door_ThresholdHeight (new parameter to add))",
      "ramps and their slope",
      "lifts",
-     "barrier-free features (OB_BarrierFreeFeatures)",
+     "barrier-free features (OB_Element_BarrierFree)",
      "control and counter heights (Elevation from Level)"
     ],
     "measure": "Share of rooms reached; detour compared with walking; turning space in each room; controls within reach.",
@@ -201,10 +201,10 @@
     "inputs": [
      "floor levels of each space",
      "stair geometry (Actual Riser Height, Actual Tread Depth)",
-     "guards (Railing Height, OB_InfillType)",
-     "floor slip resistance (OB_NonSlipSurface, OB_Floor_SlipResistance (new parameter to add))",
+     "guards (Railing Height, OB_Guard_InfillType)",
+     "floor slip resistance (OB_Stair_NonSlipSurface, OB_Floor_SlipResistance (new parameter to add))",
      "threshold heights (OB_Door_ThresholdHeight (new parameter to add))",
-     "headroom (OB_Headroom)",
+     "headroom (OB_Stair_Headroom)",
      "pools and water"
     ],
     "measure": "Hazards found on each path, weighted by how many walks cross them.",
@@ -247,9 +247,9 @@
     "inputs": [
      "window and door sizes and positions (Width, Height)",
      "distance to the property line",
-     "wall construction and cladding (Structure, OB_CombustibleConstruction)",
-     "sprinklers (OB_Sprinklered)",
-     "glazing (OB_GlazingMakeUp)"
+     "wall construction and cladding (Structure, OB_Assembly_CombustibleConstruction)",
+     "sprinklers (OB_Code_Sprinklered)",
+     "glazing (OB_Fenestration_GlazingMakeUp)"
     ],
     "measure": "Peak heat reaching the property line or the neighbouring wall, in kilowatts per square metre.",
     "benchmark": "The same wall with the largest window area the spatial separation tables allow."
@@ -300,7 +300,7 @@
      "assembly layers and thicknesses (Structure)",
      "declared ratings (Fire Rating)",
      "load on each element",
-     "combustible or not (OB_CombustibleConstruction)",
+     "combustible or not (OB_Assembly_CombustibleConstruction)",
      "what each element supports (model connections)"
     ],
     "measure": "Minutes each assembly keeps its strength and keeps fire on one side; chains where a weaker support holds a stronger element.",
@@ -365,8 +365,8 @@
     "inputs": [
      "appliance and chimney positions",
      "clearance to combustibles (OB_Appliance_ClearanceToCombustibles (new parameter to add))",
-     "certification (OB_ListingCertification)",
-     "combustible elements (OB_CombustibleConstruction)"
+     "certification (OB_FireAlarm_Listing)",
+     "combustible elements (OB_Assembly_CombustibleConstruction)"
     ],
     "measure": "Combustible material inside a clearance zone; uncertified heat sources.",
     "benchmark": "The clearances in the code and in each product's certification."
@@ -407,9 +407,9 @@
    "simulation": {
     "how": "Grow a fire in each room and calculate when the nearest detector activates (ceiling jet), then trace the alarm sound from each sounder through walls and closed doors to every bed and compare it with the level needed to wake a sleeper.",
     "inputs": [
-     "detector and sounder positions and types (OB_ListingCertification, OB_FireAlarmDevice_DetectorType, OB_SmokeAlarm_Interconnected)",
+     "detector and sounder positions and types (OB_FireAlarm_Listing, OB_FireAlarmDevice_DetectorType, OB_SmokeAlarm_Interconnected)",
      "ceiling heights",
-     "door and wall sound reduction (OB_STC), and how loud the alarm is (sound output (new parameter to add))",
+     "door and wall sound reduction (OB_Assembly_STC), and how loud the alarm is (sound output (new parameter to add))",
      "bedroom locations (OB_Room_Sleeping)"
     ],
     "measure": "Detection time per room; sound level at every pillow.",
@@ -465,7 +465,7 @@
      "assembly layers in order (Structure)",
      "insulation (Thermal Resistance (R) - analytical properties)",
      "vapour permeance of each layer (OB_Material_VapourPermeance (new parameter to add))",
-     "air leakage (OB_AirLeakageRate)",
+     "air leakage (OB_Fenestration_AirLeakageRate)",
      "place (climate)"
     ],
     "measure": "Hours each layer stays above the moisture level where mould grows.",
@@ -518,7 +518,7 @@
     "inputs": [
      "room volumes and uses",
      "fans and their flow",
-     "air leakage (OB_AirLeakageRate)",
+     "air leakage (OB_Fenestration_AirLeakageRate)",
      "soil gas barrier (OB_Floor_SoilGasBarrier (new parameter to add))"
     ],
     "measure": "Fresh air per person in each room; peak carbon dioxide.",
@@ -566,7 +566,7 @@
     "inputs": [
      "surface temperatures of chimneys and appliances (OB_Appliance_SurfaceTemperatureMax (new parameter to add))",
      "positions of electrical equipment",
-     "air sealing between garage and house (OB_AirLeakageRate)",
+     "air sealing between garage and house (OB_Fenestration_AirLeakageRate)",
      "storage rooms and what they hold"
     ],
     "measure": "Hot or live surfaces within reach; gas reaching bedrooms.",
@@ -612,7 +612,7 @@
      "door and window positions and heights above grade",
      "hardware and strike plates (OB_Door_ForcedEntryResistant and OB_Window_ForcedEntryResistant (new parameters to add))",
      "viewers and sidelights",
-     "door operation (OB_OperationType)"
+     "door operation (OB_Door_OperationType)"
     ],
     "measure": "Reachable openings with weak hardware; entrance doors without a view; spaces with no way out from inside.",
     "benchmark": "Section 9.7 rules on forced entry, and the confined-space rules."
@@ -853,7 +853,7 @@
     "inputs": [
      "assemblies (Thermal Resistance (R) - analytical properties)",
      "windows (Heat Transfer Coefficient (U) - analytical properties)",
-     "air leakage (OB_AirLeakageRate)",
+     "air leakage (OB_Fenestration_AirLeakageRate)",
      "place (design temperature)"
     ],
     "measure": "Room temperature on the coldest day.",

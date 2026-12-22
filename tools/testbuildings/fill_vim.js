@@ -14,7 +14,7 @@ require(path.join(wf, 'data.js')); const D = global.OBC_DATA;
   const doc = await V.VimDocument.createFromBfast(new V.BFast({ buffer: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }));
   const cols = {};
   for (const [k, t, c] of OBCVim.COLUMNS) cols[k] = (doc[t] && doc[t]['getAll' + c]) ? Array.from((await doc[t]['getAll' + c]()) || []) : [];
-  const groups = OBCPresence.presence(cols, D.groups, D.categories, D.statuses);
+  const groups = OBCPresence.presence(cols, D.groups, D.categories, D.statuses, OBCVim.OLD_NAMES);
   const t = { all: [0, 0], reads: [0, 0] }, pp = { all: [0, 0], reads: [0, 0] };
   for (const g of groups) {
     const n = g.element === 'project' ? 1 : g.elements.length; if (!n) continue;

@@ -21,9 +21,9 @@
       ${ar(154, 190, 100)}
       ${box(190, 35, 220, 130, '1. Classify it', 'so a program finds it', code(202, 100, ['Fire Alarm Devices', 'OpenBEP_FireAlarmDevice_', '  Smoke-Alarm', 'IfcSensor SMOKESENSOR']), true)}
       ${ar(410, 446, 100)}
-      ${box(446, 4, 320, 192, '2. Fill its parameters', 'what the checks test', code(458, 70, ['OB_ListingCertification CAN/ULC-S531', 'OB_FireAlarmDevice_DetectorType Smoke-Photoelectric', 'OB_SmokeAlarm_Interconnected  yes', 'OB_PowerSource  Line-BatteryBackup', 'OB_SoundPressureLevelDBA  85', 'OB_FireAlarmDevice_AudibleSignalPattern Temporal-3', 'Elevation from Level  2400']), true)}
+      ${box(446, 4, 320, 192, '2. Fill its parameters', 'what the checks test', code(458, 70, ['OB_FireAlarm_Listing CAN/ULC-S531', 'OB_FireAlarmDevice_DetectorType Smoke-Photoelectric', 'OB_SmokeAlarm_Interconnected  yes', 'OB_CommunicationDevice_PowerSource  Line-BatteryBackup', 'OB_PowerTransformer_SoundPressureLevel  85', 'OB_FireAlarmDevice_AudibleSignalPattern Temporal-3', 'Elevation from Level  2400']), true)}
       ${ar(766, 802, 100)}
-      ${box(802, 35, 154, 130, '3. Checks use it', 'what reads it', code(814, 100, ['house checker', 'escape simulation (planned)', 'smoke simulation (planned)', 'alarm audibility', '(with door OB_STC)']))}
+      ${box(802, 35, 154, 130, '3. Checks use it', 'what reads it', code(814, 100, ['house checker', 'escape simulation (planned)', 'smoke simulation (planned)', 'alarm audibility', '(with door OB_Assembly_STC)']))}
     </svg>`;
   }
 

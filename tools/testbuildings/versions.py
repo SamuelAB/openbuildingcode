@@ -32,15 +32,15 @@ def nm(n): return RENAME.get(n, n)
 # ---------------------------------------------------------------- deferred (unbound) parameters, per version
 DEFER = {
     'triplex': {
-        1: ['OB_FireCompartmentBoundary', 'OB_FireResistanceRating_min', 'OB_STC', 'OB_ASTC', 'OB_FireExit'],
-        2: ['OB_STC', 'OB_ASTC', 'OB_FireExit'],
-        3: ['OB_ASTC'],
+        1: ['OB_Assembly_FireCompartmentBoundary', 'OB_Element_FireResistanceRating_min', 'OB_Assembly_STC', 'OB_Assembly_ASTC', 'OB_Door_FireExit'],
+        2: ['OB_Assembly_STC', 'OB_Assembly_ASTC', 'OB_Door_FireExit'],
+        3: ['OB_Assembly_ASTC'],
         4: [], 5: []},
     'walkup': {
-        1: ['OB_FireCompartmentBoundary', 'OB_FireResistanceRating', 'OB_FireResistanceRating_min', 'OB_STC', 'OB_ASTC',
-            'OB_Wall_SeparatesSuites', 'OB_OccupantLoad', 'OB_Sprinklered', 'OB_FireExit', 'OB_SelfClosing'],
-        2: ['OB_STC', 'OB_ASTC', 'OB_OccupantLoad', 'OB_Sprinklered', 'OB_FireExit'],
-        3: ['OB_ASTC', 'OB_Sprinklered'],
+        1: ['OB_Assembly_FireCompartmentBoundary', 'OB_Damper_FireResistanceRating', 'OB_Element_FireResistanceRating_min', 'OB_Assembly_STC', 'OB_Assembly_ASTC',
+            'OB_Wall_SeparatesSuites', 'OB_Room_OccupantLoad', 'OB_Code_Sprinklered', 'OB_Door_FireExit', 'OB_Door_SelfClosing'],
+        2: ['OB_Assembly_STC', 'OB_Assembly_ASTC', 'OB_Room_OccupantLoad', 'OB_Code_Sprinklered', 'OB_Door_FireExit'],
+        3: ['OB_Assembly_ASTC', 'OB_Code_Sprinklered'],
         4: [], 5: []},
 }
 
@@ -76,10 +76,10 @@ def drop_quality(s, test): s['expected']['quality'] = [q for q in s['expected'][
 
 # ---------------------------------------------------------------- the triplex story
 def triplex_english(s):
-    s['project']['values']['OB_Site_ProvinceTerritory'] = 'QC'
-    by(s['rooms'], 'name', 'F1 Kitchen')['values']['OB_MajorOccupancy'] = 'C'
+    s['project']['values']['OB_Site_Region'] = 'CA-QC'
+    by(s['rooms'], 'name', 'F1 Kitchen')['values']['OB_Code_MajorOccupancy'] = 'C'
     by(s['rooms'], 'name', 'F3 Bedroom 2')['values']['OB_Room_Use'] = 'Bedroom'
-    by(s['walls'], 'id', '2-west')['values']['OB_FireResistanceRating'] = '1 h'
+    by(s['walls'], 'id', '2-west')['values']['OB_Damper_FireResistanceRating'] = '1 h'
     drop_quality(s, lambda q: q.get('value') in ('Québec', 'Résidentiel', 'Chambre', '1 heure'))
 
 def triplex(s, n):
@@ -108,8 +108,8 @@ def triplex(s, n):
         for k, lv in ((1, 'Level 1'), (2, 'Level 2'), (3, 'Level 3')):
             h = 2900 if k == 3 else 3000
             s['walls'] += [
-                {'id': '%d-well-s' % k, 'level': lv, 'from': [5200, 6200], 'to': [6600, 6200], 'height_mm': h, 'type': 'Generic - 150mm', 'values': {'OB_CombustibleConstruction': 1}},
-                {'id': '%d-well-w' % k, 'level': lv, 'from': [5200, 6200], 'to': [5200, 7200], 'height_mm': h, 'type': 'Generic - 150mm', 'values': {'OB_CombustibleConstruction': 1}}]
+                {'id': '%d-well-s' % k, 'level': lv, 'from': [5200, 6200], 'to': [6600, 6200], 'height_mm': h, 'type': 'Generic - 150mm', 'values': {'OB_Assembly_CombustibleConstruction': 1}},
+                {'id': '%d-well-w' % k, 'level': lv, 'from': [5200, 6200], 'to': [5200, 7200], 'height_mm': h, 'type': 'Generic - 150mm', 'values': {'OB_Assembly_CombustibleConstruction': 1}}]
             s['windows'].append({'name': 'F%d Double bedroom window' % k, 'in_room': 'F%d Double bedroom' % k, 'wall': '%d-well-s' % k,
                                  'x_mm': 5900, 'sill_mm': 900, 'type': '0915 x 1220',
                                  'values': {'OB_Window_OpeningClearArea': 0.45, 'OB_Window_OpeningClearDimensionMin': 450, 'OB_Window_Egress': 1}})
@@ -137,7 +137,7 @@ def walkup(s, n):
     if n == 1:
         for k in ('windows', 'alarms', 'furniture'): s[k] = []
         s['project']['values']['OB_Building_SmokeAlarmsModelled'] = 0
-        # no wall carries OB_FireCompartmentBoundary yet, so the reader skips this rule (a reader warning, no result)
+        # no wall carries OB_Assembly_FireCompartmentBoundary yet, so the reader skips this rule (a reader warning, no result)
         drop_code(s, 'separate-residential-suites')
         for w in ('U001 Bedroom 1', 'U002 Bedroom 1'):
             code(s, 'bedroom-escape-size', w, result='fail or missing-info', why='No windows modelled yet')

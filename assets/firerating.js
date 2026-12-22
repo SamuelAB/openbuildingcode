@@ -236,11 +236,12 @@
       all('material', 'Name'), all('parameter', 'ElementIndex'), all('parameter', 'Value'), all('parameter', 'ParameterDescriptorIndex'), all('parameterDescriptor', 'Name')]);
     const layersOf = new Map();
     for (let i = 0; i < lW.length; i++) { let a = layersOf.get(lCS[i]); if (!a) layersOf.set(lCS[i], a = []); a.push({ o: lO[i], name: matName[lM[i]] || '', function: lF[i], thickness: Math.round(lW[i] * FT * 10) / 10 }); }
-    const WANT = /^(Structural|Structural Usage|Fire Rating|Function|OB_(Wall|Floor|Roof)_FramingSpacing|OB_(Wall|Floor|Ceiling)_GypsumType|OB_FramingSpacing|OB_FireResistanceRating|OB_LoadBearing)$/;
+    const WANT = /^(Structural|Structural Usage|Fire Rating|Function|OB_(Wall|Floor|Roof)_FramingSpacing|OB_(Wall|Floor|Ceiling)_GypsumType|OB_FramingSpacing|OB_Element_FireResistanceRating_min|OB_(?:Damper_)?FireResistanceRating|OB_LoadBearing)$/;
     const P = new Map();
     for (let i = 0; i < pEl.length; i++) { const nm = dName[pDesc[i]]; if (!WANT.test(nm || '')) continue; let m = P.get(pEl[i]); if (!m) P.set(pEl[i], m = {}); m[nm] = String(pVal[i] ?? ''); }
     const raw = v => { if (v == null) return ''; const k = v.indexOf('|'); return k >= 0 ? v.slice(k + 1) : v; };
     const num = v => { if (v == null) return null; const k = v.indexOf('|'); const x = parseFloat(k >= 0 ? v.slice(0, k) : v); return isFinite(x) ? x : null; };
+    const mins = p => { const x = num(p.OB_Element_FireResistanceRating_min); return x > 0 ? x + ' min' : ''; };   // OpenBEP's rating, in minutes
     const typeByName = new Map(); // Revit system families (walls, floors, roofs) carry their type's name
     ftEl.forEach((e, i) => { const cs = ftCS[i]; if (cs != null && cs >= 0 && layersOf.has(cs)) typeByName.set(`${catName[elCat[e]]}|${elName[e]}`, { el: e, cs }); });
     const KIND = { Walls: 'wall', Floors: 'floor', Roofs: 'roof', Ceilings: null };
@@ -261,7 +262,7 @@
       const sp = num(tp[fsp] || ip[fsp] || ip.OB_FramingSpacing || tp.OB_FramingSpacing);
       const gt = 'OB_' + (kind === 'roof' ? 'Ceiling' : subj) + '_GypsumType', gypsumType = raw(tp[gt]) || raw(ip[gt]) || '';
       out.push({ id: e, kind, name: nm, assembly: { kind, name: nm, loadbearing: lb, exterior: kind === 'wall' ? /exterior/i.test(raw(tp.Function)) : null,
-        spacing: sp != null ? Math.round(sp * FT) : null, gypsumType, declared: raw(ip.OB_FireResistanceRating) || raw(tp['Fire Rating']) || '',
+        spacing: sp != null ? Math.round(sp * FT) : null, gypsumType, declared: mins(ip) || mins(tp) || raw(tp['Fire Rating']) || raw(ip['OB_' + 'FireResistanceRating']) || raw(ip.OB_Damper_FireResistanceRating) || '',
         layers: layersOf.get(t.cs).sort((a, b) => a.o - b.o).map(({ o, ...L }) => L) } });
     });
     return out;

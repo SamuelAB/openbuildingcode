@@ -109,7 +109,7 @@ props(bldg, 'Pset_BuildingCommon', {'OccupancyType': 'Residential: single house'
                                      'GrossPlannedArea': LX * LY / 1e6, 'SprinklerProtection': False})
 props(bldg, 'OpenBuildingCode', {'group': 'C', 'is_house': True, 'secondary_suite': False, 'storeys': 2,
                                   'building_area': LX * LY / 1e6, 'off_grid': False})
-props(bldg, 'OpenBEP', {'OB_MajorOccupancy': 'C', 'OB_Sprinklered': False, 'Description': 'Detached house, two storeys and basement, NBC 2020 Part 9'})
+props(bldg, 'OpenBEP', {'OB_Code_MajorOccupancy': 'C', 'OB_Code_Sprinklered': False, 'Description': 'Detached house, two storeys and basement, NBC 2020 Part 9'})
 
 storey, height = {}, {}
 for key, name, elev, h in LEVELS + [('R', 'Roof', ROOF_ELEV, 0)]:
@@ -130,7 +130,7 @@ for key, name, thick in [('B', 'Basement slab on grade', 100), ('G', 'Ground flo
     props(sl, 'OpenBEP', {'Assembly Code': 'A1030' if key == 'B' else 'B1010', 'Type Mark': 'F1' if key == 'B' else 'F2',
                           'Default Thickness': float(thick),
                           'Structure': '100 concrete slab / 150 crushed stone' if key == 'B' else '19 subfloor / 241 wood I-joist @ 400 / 16 GWB',
-                          'Fire Rating': 'None', 'OB_FireCompartmentBoundary': False, 'Area': LX * LY / 1e6})
+                          'Fire Rating': 'None', 'OB_Assembly_FireCompartmentBoundary': False, 'Area': LX * LY / 1e6})
     slabs[key] = sl
 
 roof = entity('IfcSlab', 'Roof', predefined_type='ROOF')
@@ -139,7 +139,7 @@ box(roof, LX + 600, LY + 600, 300)
 contain(roof, storey['R'])
 props(roof, 'Pset_SlabCommon', {'IsExternal': True, 'LoadBearing': True, 'PitchAngle': 1.0})
 props(roof, 'OpenBEP', {'Assembly Code': 'B3010', 'Type Mark': 'R1', 'Structure': 'Membrane / 200 insulation / 19 sheathing / wood trusses @ 600',
-                        'OB_RoofingMembraneSystem': '2-ply SBS modified bitumen', 'Thermal Resistance (R) - analytical properties': 8.7,
+                        'OB_Roof_MembraneSystem': '2-ply SBS modified bitumen', 'Thermal Resistance (R) - analytical properties': 8.7,
                         'Area': (LX + 600) * (LY + 600) / 1e6})
 
 # ---------- walls ----------
@@ -154,10 +154,10 @@ def wall(name, key, x, y, dx, dy, external):
                              'Width': float(EXT), 'Fire Rating': 'None',
                              'Structure': '200 cast-in-place concrete foundation wall' if key == 'B'
                              else '16 GWB / 140 wood stud @ 400 + batt / 11 OSB / air barrier / siding',
-                             'OB_CombustibleConstruction': key != 'B', 'Area': max(dx, dy) * height[key] / 1e6})
+                             'OB_Assembly_CombustibleConstruction': key != 'B', 'Area': max(dx, dy) * height[key] / 1e6})
     else:
         props(w, 'OpenBEP', {'Assembly Code': 'C1010', 'Type Mark': 'P1', 'Width': float(INT), 'Fire Rating': 'None',
-                             'Structure': '13 GWB / 89 wood stud @ 400 / 13 GWB', 'OB_CombustibleConstruction': True,
+                             'Structure': '13 GWB / 89 wood stud @ 400 / 13 GWB', 'OB_Assembly_CombustibleConstruction': True,
                              'Area': max(dx, dy) * height[key] / 1e6})
     return w
 
@@ -220,9 +220,9 @@ for key, num, name, x, y, dx, dy in rooms:
     props(sp, 'Pset_SpaceCommon', {'IsExternal': False, 'Reference': num})
     use = ROOM_USE[name]
     props(sp, 'OpenBEP', {'Name': name, 'Number': num, 'Area': area, 'Unbounded Height': float(h),
-                          'Department': {'B': 'Basement', 'G': 'Living', 'U': 'Sleeping'}[key], 'OB_MajorOccupancy': 'C', 'OB_Sprinklered': False,
+                          'Department': {'B': 'Basement', 'G': 'Living', 'U': 'Sleeping'}[key], 'OB_Code_MajorOccupancy': 'C', 'OB_Code_Sprinklered': False,
                           # proposed OpenBEP parameters for smoke and escape simulation (not yet in the OpenBEP list)
-                          'OB_Room_Use': use, 'OB_Room_Sleeping': use == 'BEDROOM', 'OB_OccupantLoad': OCCUPANTS.get(name, 0)})
+                          'OB_Room_Use': use, 'OB_Room_Sleeping': use == 'BEDROOM', 'OB_Room_OccupantLoad': OCCUPANTS.get(name, 0)})
     space[name], geom[name] = sp, (key, x, y, dx, dy)
 
 
@@ -240,8 +240,8 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
                                   'RequiredHeadroom': float(headroom), 'HasNonSkidSurface': True, 'HandicapAccessible': False})
     props(s, 'OpenBEP', {'Mark': mark, 'Assembly Code': 'C2010', 'Type Mark': 'ST1', 'Description': 'Private stair, wood, closed risers',
                          'Actual Number of Risers': float(n), 'Actual Riser Height': rise, 'Actual Tread Depth': float(run),
-                         'Actual Run Width': float(width), 'OB_Headroom': float(headroom), 'OB_PartOfAnExit': False,
-                         'OB_NonSlipSurface': True, 'OB_BarrierFreeFeatures': False, 'Fire Rating': 'None'})
+                         'Actual Run Width': float(width), 'OB_Stair_Headroom': float(headroom), 'OB_Stair_PartOfExit': False,
+                         'OB_Stair_NonSlipSurface': True, 'OB_Element_BarrierFree': False, 'Fire Rating': 'None'})
     fl = entity('IfcStairFlight', name + ' flight', predefined_type='STRAIGHT')
     place(fl, 0, 0, 0, s)
     # one solid per tread: tread i (0-based) spans x run*i .. run*(i+1), top at rise*(i+1); the last riser lands on the floor above
@@ -252,7 +252,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     props(fl, 'OpenBuildingCode', {'stair_width': float(width), 'headroom': float(headroom), 'drop': total,
                                    'rise_diff_adjacent': 0.0, 'rise_diff_flight': 0.0, 'run_diff_adjacent': 0.0, 'run_diff_flight': 0.0})
     props(fl, 'OpenBEP', {'Mark': mark + '-1', 'Actual Number of Risers': float(n), 'Actual Riser Height': rise,
-                          'Actual Tread Depth': float(run), 'Actual Run Width': float(width), 'OB_Headroom': float(headroom)})
+                          'Actual Tread Depth': float(run), 'Actual Run Width': float(width), 'OB_Stair_Headroom': float(headroom)})
     L = run * (n - 1)
     # handrail on the wall side, 900 above the nosing line
     hr = entity('IfcRailing', name + ' handrail', predefined_type='HANDRAIL')
@@ -261,7 +261,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     shape(hr, [xzsolid([(0, rise + 860), (L, total + 860), (L, total + 900), (0, rise + 900)], width - 60 if flip else 60, 40)])
     props(hr, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False, 'Diameter': 38.0})
     props(hr, 'OpenBEP', {'Mark': mark + '-HR', 'Assembly Code': 'C2010', 'Type Mark': 'HR1', 'Railing Height': 900.0,
-                          'OB_HandrailDiameter': 38.0, 'OB_Guard_LoadLineDesign': 0.9, 'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
+                          'OB_Handrail_Diameter': 38.0, 'OB_Guard_LoadLineDesign': 0.9, 'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
     # guard on the open side, 900 above the nosing line, 95 mm max gap between balusters
     g = entity('IfcRailing', name + ' guard (open side)', predefined_type='GUARDRAIL')
     g.Tag = mark + '-G'
@@ -270,7 +270,7 @@ def stair(name, mark, key, x, y, rise, n, run, nosing, width, headroom, guard_ga
     props(g, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False})
     props(g, 'OpenBuildingCode', {'guard_gap': 95.0, 'drop': total})
     props(g, 'OpenBEP', {'Mark': mark + '-G', 'Assembly Code': 'C2010', 'Type Mark': 'G1', 'Railing Height': 900.0,
-                         'OB_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineDesign': 0.75,
+                         'OB_Guard_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineDesign': 0.75,
                          'Length': round(((L ** 2 + (total - rise) ** 2) ** .5) / 1000, 2)})
     api.run('aggregate.assign_object', f, relating_object=s, products=[hr, g])
     return s, L
@@ -297,7 +297,7 @@ def floor_guard(name, mark, key, x, y, length, drop, room):
     props(g, 'Pset_RailingCommon', {'Height': 900.0, 'IsExternal': False})
     props(g, 'OpenBuildingCode', {'guard_gap': 95.0, 'drop': float(drop)})
     props(g, 'OpenBEP', {'Mark': mark, 'Assembly Code': 'C2010', 'Type Mark': 'G1', 'Railing Height': 900.0,
-                         'OB_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineDesign': 0.75, 'Length': length / 1000.})
+                         'OB_Guard_InfillType': 'Wood balusters at 95 mm clear', 'OB_Guard_LoadLineDesign': 0.75, 'Length': length / 1000.})
 
 
 floor_guard('Guard at basement stair opening', 'G-101', 'G', 300, 3200 + WIDTH, LB + RUN, 2600, 'Entry hall')
@@ -340,8 +340,8 @@ for room, side, along, w, h, sill, egress in windows:
     d = {'Mark': mark, 'Assembly Code': 'B2020', 'Type Mark': 'WN-C' if egress else 'WN-F',
          'Description': 'Casement, egress hardware' if egress else ('Basement hopper' if key == 'B' else 'Fixed and awning'),
          'Width': float(w), 'Height': float(h), 'Sill Height': float(sill),
-         'OB_OperationPartitioning': 'SINGLE_PANEL', 'OB_GlazingMakeUp': '4 low-e / 16 argon / 4 clear',
-         'Heat Transfer Coefficient (U) - analytical properties': 1.6, 'OB_AirLeakageRate': 0.3, 'OB_PerformanceClass': 'R-PG35'}
+         'OB_Window_OperationPartitioning': 'SINGLE_PANEL', 'OB_Fenestration_GlazingMakeUp': '4 low-e / 16 argon / 4 clear',
+         'Heat Transfer Coefficient (U) - analytical properties': 1.6, 'OB_Fenestration_AirLeakageRate': 0.3, 'OB_Fenestration_PerformanceClass': 'R-PG35'}
     props(win, 'OpenBEP', d)
     if egress:
         props(win, 'OpenBuildingCode', {'window_opening_area': egress[0], 'window_opening_min_side': float(egress[1]),
@@ -357,8 +357,8 @@ o = opening(ext['G', 'S'], 8000, -10, 0, 915, EXT + 20, 2134)
 api.run('feature.add_filling', f, opening=o, element=door)
 props(door, 'Pset_DoorCommon', {'IsExternal': True, 'FireExit': True, 'ThermalTransmittance': 1.9})
 props(door, 'OpenBEP', {'Mark': 'D-101', 'Assembly Code': 'B2030', 'Type Mark': 'DR-E', 'Width': 915.0, 'Height': 2134.0,
-                        'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': True, 'OB_LeafMaterial': 'Insulated steel',
-                        'From Room: Name': 'Mudroom', 'To Room: Name': '', 'OB_Door_WidthClear': 865.0, 'OB_NormallyOpen': False})
+                        'OB_Door_OperationType': 'SINGLE_SWING_LEFT', 'OB_Door_FireExit': True, 'OB_Door_LeafMaterial': 'Insulated steel',
+                        'From Room: Name': 'Mudroom', 'To Room: Name': '', 'OB_Door_WidthClear': 865.0, 'OB_Valve_NormallyOpen': False})
 
 # ---------- interior doors ----------
 # (mark, partition index, distance along the wall from the storey origin, room, hall, width)
@@ -383,10 +383,10 @@ for mark, pi, along, room, hall, w in idoors:
     api.run('feature.add_filling', f, opening=o, element=d)
     props(d, 'Pset_DoorCommon', {'IsExternal': False, 'FireExit': False, 'SelfClosing': False, 'SmokeStop': False})
     props(d, 'OpenBEP', {'Mark': mark, 'Assembly Code': 'C1020', 'Type Mark': 'DR-I', 'Width': float(w), 'Height': 2032.0,
-                         'OB_OperationType': 'SINGLE_SWING_LEFT', 'OB_FireExit': False, 'OB_SelfClosing': False, 'OB_SmokeStop': False,
-                         'OB_LeafMaterial': 'Hollow-core wood', 'From Room: Name': room, 'To Room: Name': hall,
+                         'OB_Door_OperationType': 'SINGLE_SWING_LEFT', 'OB_Door_FireExit': False, 'OB_Door_SelfClosing': False, 'OB_Door_SmokeStop': False,
+                         'OB_Door_LeafMaterial': 'Hollow-core wood', 'From Room: Name': room, 'To Room: Name': hall,
                          # proposed OpenBEP parameters (not yet in the OpenBEP list)
-                         'OB_Door_WidthClear': float(w - 50), 'OB_NormallyOpen': True})
+                         'OB_Door_WidthClear': float(w - 50), 'OB_Valve_NormallyOpen': True})
 
 # ---------- smoke alarms ----------
 alarm_rooms = ['Bedroom 1', 'Bedroom 2', 'Bedroom 3', 'Bedroom 4', 'Upper hall', 'Entry hall', 'Basement hall', 'Recreation room']
@@ -405,7 +405,7 @@ for i, r in enumerate(alarm_rooms):
                                   'interconnected': True, 'on_ceiling': True})
     props(a, 'OpenBEP', {'Mark': mark, 'Assembly Code': 'D5030', 'Type Mark': 'SA1',
                          'Description': 'Photoelectric smoke alarm, 120 V with battery backup, interconnected',
-                         'OB_ListingCertification': 'CAN/ULC-S531', 'OB_OnEmergencyLifeSafetyPower': False,
+                         'OB_FireAlarm_Listing': 'CAN/ULC-S531', 'OB_Equipment_EmergencyPower': False,
                          'Elevation from Level': float(height[key] - 50), 'Manufacturer': 'Generic', 'Model': 'Hardwired photoelectric'})
     alarms.append(a)
 sysm = entity('IfcDistributionSystem', 'Interconnected smoke alarms', predefined_type='FIREPROTECTION')

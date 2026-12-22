@@ -49,7 +49,7 @@
     return 'obstacle';
   };
 
-  // IFC property sets read straight from the text, for OpenBEP parameters (OB_NonSlipSurface, Width, Railing Height...)
+  // IFC property sets read straight from the text, for OpenBEP parameters (OB_Stair_NonSlipSurface, Width, Railing Height...)
   function ifcProps(text) {
     const ent = new Map(), re = /#(\d+)\s*=\s*(IFC[A-Z0-9]+)\s*\(([\s\S]*?)\);\s*(?=#|ENDSEC)/g;
     let m; while ((m = re.exec(text))) if (/^IFC(RELDEFINESBYPROPERTIES|PROPERTYSET|PROPERTYSINGLEVALUE|ELEMENTQUANTITY|QUANTITYLENGTH)$/.test(m[2])) ent.set(+m[1], [m[2], m[3]]);
@@ -143,10 +143,12 @@
       all('category', 'Name'), all('element', 'CategoryIndex'), all('element', 'Name'), all('element', 'RoomIndex'), all('room', 'ElementIndex'),
       all('level', 'ElementIndex'), all('level', 'Elevation'), all('parameter', 'ElementIndex'), all('parameter', 'Value'), all('parameter', 'ParameterDescriptorIndex'),
       all('parameterDescriptor', 'Name'), all('familyInstance', 'ElementIndex'), all('familyInstance', 'FamilyTypeIndex'), all('familyType', 'ElementIndex'), all('node', 'ElementIndex')]);
-    const WANT = /^(OB_NonSlipSurface|Width|Railing Height|Height|Elevation from Level|Sill Height|OB_BarrierFreeFeatures)$/;
+    const WANT = /^(OB_Stair_NonSlipSurface|Width|Railing Height|Height|Elevation from Level|Sill Height|OB_Element_BarrierFree)$/;
+    // names OpenBEP used before, still in older models (in two pieces so tools/openbep_rename.py leaves them alone)
+    const OLD = { ['OB_' + 'NonSlipSurface']: 'OB_Stair_NonSlipSurface', ['OB_' + 'BarrierFreeFeatures']: 'OB_Element_BarrierFree' };
     const params = new Map();
     for (let i = 0; i < pEl.length; i++) {
-      const nm = dName[pDesc[i]]; if (!WANT.test(nm || '')) continue;
+      const nm = OLD[dName[pDesc[i]]] || dName[pDesc[i]]; if (!WANT.test(nm || '')) continue;
       const v = String(pVal[i] ?? ''), k = v.indexOf('|'), raw = k >= 0 ? v.slice(0, k) : v;
       let m = params.get(pEl[i]); if (!m) params.set(pEl[i], m = {});
       m[nm] = /^(true|false)$/i.test(raw) ? /^true$/i.test(raw) : isFinite(parseFloat(raw)) ? parseFloat(raw) * (/Width|Height|Elevation/.test(nm) ? FT : 1) : raw;
@@ -511,8 +513,8 @@
       return { what: low ? `a guard only ${Math.round(low.low)} mm high along a ${(drop / 1000).toFixed(1)} m drop, in ${where}` : `an open edge about ${(g.length * C / 1000).toFixed(1)} m long with a ${(drop / 1000).toFixed(1)} m drop and no guard, in ${where}`,
         why: `A guard at least 900 mm high is required where the drop is more than 600 mm (higher in most buildings that are not homes).` }; });
     // slips: floors the model marks as not slip-resistant
-    const slipCells = []; for (let i = 0; i < N; i++) if (isFinite(walk.dist[i]) && els[G.el[i]].props.OB_NonSlipSurface === false) slipCells.push(i);
-    group(slipCells, 'slip', g => g.length * C * C < 2e5 ? null : { what: `a floor not marked slip-resistant (${els[G.el[g[0]]].name}) in ${(main.find(r => r.id === roomOf[g[0]]) || {}).name || 'a room'}`, why: 'The model says this floor finish is not slip-resistant (OpenBEP parameter OB_NonSlipSurface is false).' });
+    const slipCells = []; for (let i = 0; i < N; i++) if (isFinite(walk.dist[i]) && els[G.el[i]].props.OB_Stair_NonSlipSurface === false) slipCells.push(i);
+    group(slipCells, 'slip', g => g.length * C * C < 2e5 ? null : { what: `a floor not marked slip-resistant (${els[G.el[g[0]]].name}) in ${(main.find(r => r.id === roomOf[g[0]]) || {}).name || 'a room'}`, why: 'The model says this floor finish is not slip-resistant (OpenBEP parameter OB_Stair_NonSlipSurface is false).' });
     // head bumps: something hangs lower than 1 950 mm over a place people walk
     const headCells = []; for (let i = 0; i < N; i++) if (isFinite(walk.dist[i]) && G.head[i] < HEAD) headCells.push(i);
     group(headCells, 'head', g => { const h = Math.min(...g.map(i => G.head[i])); return g.length < 2 ? null : { what: `only ${Math.round(h)} mm of headroom${G.kind(g[0]) === 'stair' ? ' over a stair' : ''}`, why: 'Stairs need at least 1 950 mm of headroom in homes (2 050 mm in other buildings); people hit their heads below that.' }; });

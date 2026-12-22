@@ -230,12 +230,12 @@
         const val = n => (pj.params || []).find(x => x.name === n);
         if (pj.site.place) { placeId = pj.site.place; showPlace(); }
         let again = false;
-        for (const [n, k] of [['OB_Building_DwellingUnits', 'dwelling_units'], ['OB_Building_SecondarySuite', 'secondary_suite'], ['OB_Sprinklered', 'sprinklered']]) if (val(n) && overrides[k] === undefined && !(parsed.provenance[(parsed.elements[0] || {}).id] || {})[k]?.from?.match(/^(ifc|obc)$/)) { overrides[k] = val(n).value; again = true; }
+        for (const [n, k] of [['OB_Building_DwellingUnits', 'dwelling_units'], ['OB_Building_SecondarySuite', 'secondary_suite'], ['OB_Code_Sprinklered', 'sprinklered']]) if (val(n) && overrides[k] === undefined && !(parsed.provenance[(parsed.elements[0] || {}).id] || {})[k]?.from?.match(/^(ifc|obc)$/)) { overrides[k] = val(n).value; again = true; }
         model.project = pj;
         if (again) { model.placed = true; return run(); }
       }
       if (pr.municipality || pr.province) {
-        const pc = pr.province && (Object.keys(provName).find(c => c.toLowerCase() === pr.province.trim().toLowerCase() || provName[c].toLowerCase() === pr.province.trim().toLowerCase()));
+        const pc = pr.province && (Object.keys(provName).find(c => c.toLowerCase() === pr.province.trim().toLowerCase().replace(/^ca-/, '') || provName[c].toLowerCase() === pr.province.trim().toLowerCase()));
         const t = pr.municipality && towns.find(x => x.name.toLowerCase() === pr.municipality.trim().toLowerCase() && (!pc || x.prov === pc));
         if (t || pc) { placeId = t ? t.id : pc; showPlace(); model.placedBy = true; }
       }

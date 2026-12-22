@@ -366,15 +366,15 @@
     const rows = [
       ['Rooms, their size and storey', plan.rooms.length + ' rooms on ' + plan.storeys.length + ' storeys', 'IfcSpace'],
       ['What each room is used for', [...new Set(plan.rooms.map(r => r.use.toLowerCase()))].join(', '), 'OB_Room_Use'],
-      ['Where people sleep, and how many', people, 'OB_Room_Sleeping, OB_OccupantLoad'],
+      ['Where people sleep, and how many', people, 'OB_Room_Sleeping, OB_Room_OccupantLoad'],
       ['Doors and the rooms they join', plan.doors.length + ' doors', 'From Room, To Room'],
       ['Clear width of each door', Math.min.apply(null, plan.doors.map(d => d.clear * 1000)) + ' to ' + Math.max.apply(null, plan.doors.map(d => d.clear * 1000)) + ' mm', 'OB_Door_WidthClear'],
-      ['Doors normally left open', plan.doors.filter(d => d.normally_open).length + ' of ' + plan.doors.length, 'OB_NormallyOpen, OB_SelfClosing'],
+      ['Doors normally left open', plan.doors.filter(d => d.normally_open).length + ' of ' + plan.doors.length, 'OB_Door_SelfClosing'],
       ['Rooms open to each other with no door', (plan.openings || []).length + ' (found from the walls)', 'geometry'],
       ['Windows and their sill heights', plan.windows.length + ' windows', 'IfcWindow'],
       ['Stairs and which way they climb', plan.stairs.map(s => s.name).join(', '), 'IfcStair'],
       ['Smoke alarms and whether they are wired together', plan.alarms.length + ' alarms, ' + (plan.alarms.every(a => a.interconnected) ? 'all wired together' : 'not all wired together'), 'IfcSensor'],
-      ['Sprinklers', plan.sprinklered ? 'yes' : 'none', 'OB_Sprinklered']
+      ['Sprinklers', plan.sprinklered ? 'yes' : 'none', 'OB_Code_Sprinklered']
     ];
     m.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Read from the model</th><th>Value in this house</th><th>Where it is in the model</th></tr></thead><tbody>' +
       rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td><code>' + esc(r[2]) + '</code></td></tr>').join('') + '</tbody></table></div>' +

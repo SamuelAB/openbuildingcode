@@ -1,6 +1,6 @@
 {
   "name": "house",
-  "about": "Two-storey house over a basement secondary suite (two dwelling units). Stair from Level 1 to Level 2 with railings on both sides. Parameter set-up mistakes: OB_Headroom has a home-made GUID, OB_Building_StoreysAboveGrade is misspelled OB_Building_StoreyAboveGrade, and OB_Guard_InfillOpeningMax is bound as an instance parameter. Value mistakes: OB_Site_Municipality is a placeholder and Kitchen on Level 1 has no OB_Room_Use. Code problems: stair risers about 215 mm, headroom 1900 mm, handrail 800 mm, guard 850 mm with 120 mm openings, Bedroom 2 window too small, suite bedroom alarm not interconnected.",
+  "about": "Two-storey house over a basement secondary suite (two dwelling units). Stair from Level 1 to Level 2 with railings on both sides. Parameter set-up mistakes: OB_Stair_Headroom has a home-made GUID, OB_Building_StoreysAboveGrade is misspelled OB_Building_StoreyAboveGrade, and OB_Guard_InfillOpeningMax is bound as an instance parameter. Value mistakes: OB_Site_Municipality is a placeholder and Kitchen on Level 1 has no OB_Room_Use. Code problems: stair risers about 215 mm, headroom 1900 mm, handrail 800 mm, guard 850 mm with 120 mm openings, Bedroom 2 window too small, suite bedroom alarm not interconnected.",
   "template": "C:/ProgramData/Autodesk/RVT 2020/Templates/Generic/Default_M_ENU.rte",
   "save_as": "C:/Users/Sam-Beast/Architecture/testbuildings/house.rvt",
   "families": {
@@ -258,7 +258,7 @@
   ],
   "parameters": [
     {
-      "name": "OB_MajorOccupancy",
+      "name": "OB_Code_MajorOccupancy",
       "on": "Rooms",
       "type": "Text",
       "binding": "instance",
@@ -321,7 +321,7 @@
       "guid": "openbep"
     },
     {
-      "name": "OB_Site_ProvinceTerritory",
+      "name": "OB_Site_Region",
       "on": "ProjectInformation",
       "type": "Text",
       "binding": "instance",
@@ -351,7 +351,7 @@
       "why": "Typo for OB_Building_StoreysAboveGrade (missing s), made from a home-made shared parameter file, so OB_Building_StoreysAboveGrade itself is missing."
     },
     {
-      "name": "OB_Headroom",
+      "name": "OB_Stair_Headroom",
       "on": "Stairs",
       "type": "Length",
       "binding": "instance",
@@ -376,7 +376,7 @@
       "x_mm": 2500,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 1,
         "OB_Room_Use": "Bedroom"
       }
@@ -387,7 +387,7 @@
       "x_mm": 7500,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Kitchen"
       }
@@ -398,7 +398,7 @@
       "x_mm": 2500,
       "y_mm": 6000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Bathroom"
       }
@@ -409,7 +409,7 @@
       "x_mm": 7500,
       "y_mm": 6000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Mechanical"
       }
@@ -420,7 +420,7 @@
       "x_mm": 2500,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Living"
       }
@@ -431,7 +431,7 @@
       "x_mm": 7500,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0
       }
     },
@@ -441,7 +441,7 @@
       "x_mm": 2500,
       "y_mm": 6000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Dining"
       }
@@ -452,7 +452,7 @@
       "x_mm": 7500,
       "y_mm": 6000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Stair"
       }
@@ -463,7 +463,7 @@
       "x_mm": 2500,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 1,
         "OB_Room_Use": "Bedroom"
       }
@@ -474,7 +474,7 @@
       "x_mm": 7500,
       "y_mm": 2000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 1,
         "OB_Room_Use": "Bedroom"
       }
@@ -485,7 +485,7 @@
       "x_mm": 2500,
       "y_mm": 6000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Bathroom"
       }
@@ -496,7 +496,7 @@
       "x_mm": 7500,
       "y_mm": 6000,
       "values": {
-        "OB_MajorOccupancy": "C",
+        "OB_Code_MajorOccupancy": "C",
         "OB_Room_Sleeping": 0,
         "OB_Room_Use": "Hallway"
       }
@@ -620,7 +620,7 @@
       "risers": 13,
       "tread_mm": 260,
       "values": {
-        "OB_Headroom": 1900
+        "OB_Stair_Headroom": 1900
       },
       "railings": [
         {
@@ -646,7 +646,7 @@
       "OB_Building_StoreyAboveGrade": 2,
       "OB_Building_Area": 160,
       "OB_Building_SecondarySuite": 1,
-      "OB_Site_ProvinceTerritory": "QC",
+      "OB_Site_Region": "CA-QC",
       "OB_Site_Municipality": "TBD",
       "OB_Code_Applicable": "NBC 2020"
     }
@@ -683,7 +683,7 @@
       {
         "check": "stair headroom",
         "result": "fail",
-        "why": "OB_Headroom 1900 mm is under 2050 mm",
+        "why": "OB_Stair_Headroom 1900 mm is under 2050 mm",
         "rule": "headroom",
         "routes": [
           "ifc"
@@ -738,7 +738,7 @@
     ],
     "cannot_see": [
       {
-        "param": "OB_Headroom",
+        "param": "OB_Stair_Headroom",
         "kind": "wrong-guid",
         "why": "Revit's VIM export leaves out stairs, and the IFC route drops shared-parameter GUIDs, so a home-made GUID cannot be told apart from OpenBEP's on either route."
       },

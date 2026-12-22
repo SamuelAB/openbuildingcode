@@ -14,7 +14,7 @@ for (const [slug, s] of Object.entries(SITES)) {
     uses: { value: s.uses }, units_min: { value: 2 }, units_max: { value: 8 }, storeys_min: { value: s.storeys_min }, coverage_min_pct: { value: 30 } };
   const site = { address: s.address, town: 'Montréal', province: 'QC', lat: s.lat, lon: s.lon, code: applies.ruleset_stack_label, place: 'QC-montreal',
     zoning: { status: 'found', bylaw: { name: "Règlement d'urbanisme de l'arrondissement du Plateau-Mont-Royal (01-277)" }, facts } };
-  // lot area (m2) from the lot size, so Start a project writes OB_SiteArea and lot coverage can be checked
+  // lot area (m2) from the lot size, so Start a project writes OB_Site_Area and lot coverage can be checked
   const params = P.build({ ...s.answers, lot: Math.round(s.lot_m[0] * s.lot_m[1] * 10) / 10 }, site);
   const spec = JSON.parse(fs.readFileSync(tb + `mtl_${slug}.json`, 'utf8'));
   const out = {

@@ -3,12 +3,13 @@
    find the model elements in its Revit categories and count, for each parameter, how many elements have it filled,
    have it but empty, or do not have it at all. A parameter on the element's family type counts for the element.
    cols: the same columns as OBCVim.COLUMNS (assets/vim.js). groups: the checker groups of data/openbep-register.json.
-   categories: element id -> Revit category text ("Walls / Floors"). statuses: parameter name -> register status. */
+   categories: element id -> Revit category text ("Walls / Floors"). statuses: parameter name -> register status.
+   oldNames: parameter name -> the names it had before (OBCVim.OLD_NAMES), so a model made before a rename still counts. */
 (function (root) {
   const ALT = { 'Actual Run Width / Width': ['Actual Run Width', 'Width'], 'Export to IFC As / IFC Predefined Type': ['Export to IFC As', 'IFC Predefined Type'] };
   const EXTRA = { project: ['Project Information', 'Informations sur le projet'] };
 
-  function presence(cols, groups, categories, statuses = {}) {
+  function presence(cols, groups, categories, statuses = {}, oldNames = {}) {
     const g = k => cols[k] || [];
     const catName = g('catName'), elCat = g('elCat'), pEl = g('pEl'), pVal = g('pVal'), pDesc = g('pDesc'), dName = g('dName');
     const fiEl = g('fiEl'), fiType = g('fiType'), ftEl = g('ftEl');
@@ -29,7 +30,7 @@
       if (!byCat.has(c)) byCat.set(c, []); byCat.get(c).push(i);
     }
     const value = (e, nm) => {
-      for (const n of ALT[nm] || [nm]) {
+      for (const n of ALT[nm] || [nm, ...(oldNames[nm] || [])]) {
         const own = (params.get(e) || {})[n]; if (own !== undefined) return own;
         const t = typeEl.get(e); const ty = t !== undefined ? (params.get(t) || {})[n] : undefined; if (ty !== undefined) return ty;
       }
@@ -41,7 +42,7 @@
     const project = gr => {
       const rows = gr.params.map(p => {
         let at, emptyAt;
-        for (const e of projFirst) { const v = (params.get(e) || {})[p.name]; if (v === undefined) continue; if (v !== '') { at = e; break; } if (emptyAt === undefined) emptyAt = e; }
+        for (const e of projFirst) { const own = params.get(e) || {}, v = [p.name, ...(oldNames[p.name] || [])].map(n => own[n]).find(x => x !== undefined); if (v === undefined) continue; if (v !== '') { at = e; break; } if (emptyAt === undefined) emptyAt = e; }
         const state = at !== undefined ? 'filled' : emptyAt !== undefined ? 'empty' : 'absent';
         return { name: p.name, use: p.use || '', reads: !!p.reads, status: statuses[p.name] || '', filled: state === 'filled' ? 1 : 0, empty: state === 'empty' ? 1 : 0, absent: state === 'absent' ? 1 : 0, state, missingAt: [], foundAt: at !== undefined ? [at] : emptyAt !== undefined ? [emptyAt] : [] };
       });

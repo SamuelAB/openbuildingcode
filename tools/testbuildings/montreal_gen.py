@@ -50,7 +50,7 @@ SMALL_WIN = {'OB_Window_OpeningClearArea': 0.30, 'OB_Window_OpeningClearDimensio
 
 
 def room(rooms, name, lv, x, y, use, sleep, occ='C', **extra):
-    v = dict(OB_MajorOccupancy=occ, OB_Room_Use=use, OB_Room_Sleeping=sleep)
+    v = dict(OB_Code_MajorOccupancy=occ, OB_Room_Use=use, OB_Room_Sleeping=sleep)
     v.update(extra)
     rooms.append(dict(name=name, level=lv, x_mm=x, y_mm=y, values={k: x for k, x in v.items() if x is not None}))
 
@@ -73,16 +73,16 @@ DINING = dict(family='M_Desk', type='1525 x 762mm', type_name='Dining table 1100
 # Floors and roof. Separating floors between suites are 1 h with STC 50 / ASTC 47 (NBC 9.10.9 and 9.11);
 # the floor on the ground is not a separation and gets no rating. GUIDs for STC/ASTC/rating in minutes are not in
 # this branch's register; they are the OpenBEP-style uuid5 ones the checker proposes.
-STC = '9886d4d5-7706-5ec7-8a28-125fe7c31aef'; ASTC = 'd1ffbccf-01e0-503c-b2ae-3eb461d7140d'; FRMIN = 'bfeb7680-37fc-51c0-b00b-f85a3f61cde4'
-SEP_FLOOR = {'OB_FireCompartmentBoundary': 1, 'OB_FireResistanceRating': '1 h', 'OB_FireResistanceRating_min': 60, 'OB_STC': 50, 'OB_ASTC': 47}
-ROOF = {'OB_RoofingMembraneSystem': 'Multi-ply bituminous membrane with gravel (BUR)', 'OB_SolarReflectanceIndex': 30}
+STC = '57fe8e48-73d7-5469-9864-d988452ff28f'; ASTC = '0c70a59d-e7f8-5bcd-8d33-034177dcec29'; FRMIN = '13209d38-32a4-567c-8bf6-a53e967e1d0e'
+SEP_FLOOR = {'OB_Assembly_FireCompartmentBoundary': 1, 'OB_Damper_FireResistanceRating': '1 h', 'OB_Element_FireResistanceRating_min': 60, 'OB_Assembly_STC': 50, 'OB_Assembly_ASTC': 47}
+ROOF = {'OB_Roof_MembraneSystem': 'Multi-ply bituminous membrane with gravel (BUR)', 'OB_Roof_SolarReflectanceIndex': 30}
 
 
 def sep_params():
-    return [P('OB_FireCompartmentBoundary', ['Walls', 'Floors'], 'YesNo'), P('OB_FireResistanceRating', ['Walls', 'Floors'], 'Text'),
-            P('OB_FireResistanceRating_min', ['Walls', 'Floors'], 'Integer', FRMIN), P('OB_STC', ['Walls', 'Floors'], 'Integer', STC),
-            P('OB_ASTC', ['Walls', 'Floors'], 'Integer', ASTC),
-            P('OB_RoofingMembraneSystem', 'Roofs', 'Text'), P('OB_SolarReflectanceIndex', 'Roofs', 'Number')]
+    return [P('OB_Assembly_FireCompartmentBoundary', ['Walls', 'Floors'], 'YesNo'), P('OB_Damper_FireResistanceRating', ['Walls', 'Floors'], 'Text'),
+            P('OB_Element_FireResistanceRating_min', ['Walls', 'Floors'], 'Integer', FRMIN), P('OB_Assembly_STC', ['Walls', 'Floors'], 'Integer', STC),
+            P('OB_Assembly_ASTC', ['Walls', 'Floors'], 'Integer', ASTC),
+            P('OB_Roof_MembraneSystem', 'Roofs', 'Text'), P('OB_Roof_SolarReflectanceIndex', 'Roofs', 'Number')]
 
 
 def slabs(levels, outline, roof_level, roof_offset):
@@ -115,14 +115,14 @@ def triplex():
     for lv, k, _, h in L:
         def W(i, a, b, t='Generic - 200mm', v=None):
             walls.append(dict(id=k + '-' + i, level=lv, **{'from': a}, to=b, height_mm=h, type=t, values=v or {}))
-        party = {'OB_FireCompartmentBoundary': 1, 'OB_FireResistanceRating': '1 h', 'OB_FireResistanceRating_min': 60, 'OB_STC': 50, 'OB_ASTC': 47}
+        party = {'OB_Assembly_FireCompartmentBoundary': 1, 'OB_Damper_FireResistanceRating': '1 h', 'OB_Element_FireResistanceRating_min': 60, 'OB_Assembly_STC': 50, 'OB_Assembly_ASTC': 47}
         # Seeded value mistake: a French rating on the level 2 west party wall, not OpenBEP's "1 h" pattern
         W('south', [0, 0], [7620, 0])
         W('east', [7620, 0], [7620, 10200], RATED, party)
         W('jog', [7620, 10200], [4600, 10200])
         W('wing-e', [4600, 10200], [4600, 15000])
         W('north', [4600, 15000], [0, 15000])
-        W('west', [0, 15000], [0, 0], RATED, dict(party, OB_FireResistanceRating='1 heure' if k == '2' else '1 h'))
+        W('west', [0, 15000], [0, 0], RATED, dict(party, OB_Damper_FireResistanceRating='1 heure' if k == '2' else '1 h'))
         W('salon', [0, 4200], [7620, 4200], 'Generic - 150mm')
         W('hall', [6600, 4200], [6600, 10200], 'Generic - 150mm')
         W('arch', [0, 7200], [6600, 7200], 'Generic - 150mm')
@@ -215,31 +215,31 @@ def triplex():
         families={'smoke_alarm': SA_FAMILY},
         levels=[dict(name=n, elev_mm=e) for n, _, e, _ in L],
         walls=walls, floors=FL, roofs=RF, wall_colour=[205, 195, 180],
-        parameters=[P('OB_MajorOccupancy', 'Rooms', 'Text'), P('OB_Room_Use', 'Rooms', 'Text'), P('OB_Room_Sleeping', 'Rooms', 'YesNo'),
+        parameters=[P('OB_Code_MajorOccupancy', 'Rooms', 'Text'), P('OB_Room_Use', 'Rooms', 'Text'), P('OB_Room_Sleeping', 'Rooms', 'YesNo'),
                     P('OB_Room_WidthClear', 'Rooms', 'Length'), P('OB_Door_WidthClear', 'Doors', 'Length'),
                     P('OB_Window_OpeningClearArea', 'Windows', 'Area'), P('OB_Window_OpeningClearDimensionMin', 'Windows', 'Length'),
                     P('OB_SmokeAlarm_Interconnected', 'FireAlarmDevices', 'YesNo'),
                     *sep_params(),
-                    P('OB_Headroom', 'Stairs', 'Length'), P('OB_Guard_InfillOpeningMax', 'Railings', 'Length'),
+                    P('OB_Stair_Headroom', 'Stairs', 'Length'), P('OB_Guard_InfillOpeningMax', 'Railings', 'Length'),
                     P('OB_Building_DwellingUnit', 'ProjectInformation', 'Integer', 'random', defect='near-miss', of='OB_Building_DwellingUnits'),
                     P('OB_Building_StoreysAboveGrade', 'ProjectInformation', 'Integer'), P('OB_Building_Area', 'ProjectInformation', 'Area'),
-                    P('OB_Sprinklered', 'ProjectInformation', 'YesNo'), P('OB_Building_SecondarySuite', 'ProjectInformation', 'YesNo'),
-                    P('OB_Site_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Site_Municipality', 'ProjectInformation', 'Text'),
+                    P('OB_Code_Sprinklered', 'ProjectInformation', 'YesNo'), P('OB_Building_SecondarySuite', 'ProjectInformation', 'YesNo'),
+                    P('OB_Site_Region', 'ProjectInformation', 'Text'), P('OB_Site_Municipality', 'ProjectInformation', 'Text'),
                     P('OB_Code_Applicable', 'ProjectInformation', 'Text')] + zoning_params(),
         rooms=rooms, windows=windows, doors=doors, alarms=alarms, openings=openings, furniture=furn,
         # Outdoor front stair: 15 risers of 203 mm from the sidewalk up to the level 2 landing, in front of the facade
         stairs=[dict(name='EXT-FRONT', base_level='Level 1', top_level='Level 2', start=[6600, -3600], direction='y', width_mm=900,
-                     risers=15, tread_mm=230, values={'OB_Headroom': 2100},
+                     risers=15, tread_mm=230, values={'OB_Stair_Headroom': 2100},
                      railings=[dict(kind='Handrail', height_mm=800, values={}), dict(kind='Guard', height_mm=920, values={'OB_Guard_InfillOpeningMax': 120})])],
         project=dict(name='Triplex, Plateau-Mont-Royal (test)', number='TB-MTL-1', address='4389-4391, rue Marquette, Montréal (Québec), lot 2 316 860 (fictional project)', values=dict(
-            OB_Building_DwellingUnit=3, OB_Building_StoreysAboveGrade=3, OB_Building_Area=100, OB_Sprinklered=0, OB_Building_SecondarySuite=0,
-            OB_Site_ProvinceTerritory='Québec', OB_Site_Municipality='TBD', OB_Code_Applicable='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
+            OB_Building_DwellingUnit=3, OB_Building_StoreysAboveGrade=3, OB_Building_Area=100, OB_Code_Sprinklered=0, OB_Building_SecondarySuite=0,
+            OB_Site_Region='Québec', OB_Site_Municipality='TBD', OB_Code_Applicable='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
             **zoning_values('0443', 2))),
         expected=dict(
-            quality=[dict(param='OB_Site_ProvinceTerritory', kind='not-allowed', value='Québec'),
-                     dict(param='OB_MajorOccupancy', kind='not-allowed', value='Résidentiel'),
+            quality=[dict(param='OB_Site_Region', kind='bad-pattern', value='Québec'),
+                     dict(param='OB_Code_MajorOccupancy', kind='not-allowed', value='Résidentiel'),
                      dict(param='OB_Room_Use', kind='not-allowed', value='Chambre'),
-                     dict(param='OB_FireResistanceRating', kind='bad-pattern', value='1 heure'),
+                     dict(param='OB_Damper_FireResistanceRating', kind='bad-pattern', value='1 heure'),
                      dict(param='OB_Building_DwellingUnits', kind='near-miss'),
                      dict(param='OB_Site_Municipality', kind='placeholder')],
             code=[dict(check='bedroom window opening', rule='bedroom-escape-size', where_has='F3 Bedroom 2', result='fail', why='Seeded: 0.30 m2 and 300 mm clear', routes=['ifc']),
@@ -265,7 +265,7 @@ def walkup():
     for lv, k, _, h in L:
         def W(i, a, b, t='Generic - 200mm', v=None):
             walls.append(dict(id=k + '-' + i, level=lv, **{'from': a}, to=b, height_mm=h, type=t, values=v or {}))
-        sep = lambda r: {'OB_FireCompartmentBoundary': 1, 'OB_FireResistanceRating': r, 'OB_FireResistanceRating_min': 30 if r == '30 min' else 60, 'OB_STC': 50, 'OB_ASTC': 47}
+        sep = lambda r: {'OB_Assembly_FireCompartmentBoundary': 1, 'OB_Damper_FireResistanceRating': r, 'OB_Element_FireResistanceRating_min': 30 if r == '30 min' else 60, 'OB_Assembly_STC': 50, 'OB_Assembly_ASTC': 47}
         W('south', [0, 0], [13400, 0]); W('east', [13400, 0], [13400, 12200]); W('north', [13400, 12200], [0, 12200]); W('west', [0, 12200], [0, 0])
         # seeded: level 3 west stair-hall wall marked 30 min where 45 min is needed around suites and exits
         # OB_Wall_SeparatesSuites (proposed by Open Building Code) says what the wall stands between, e.g. "U101 / Public corridor"
@@ -274,7 +274,7 @@ def walkup():
         W('landing', [5800, 6000], [7600, 6000], 'Generic - 150mm')
         # The stair enclosure opens on the corridor through a self-closing exit door in the landing wall, every level
         doors.append(dict(name='Stair door ' + k, wall=k + '-landing', x_mm=7050, type=DOOR,
-                          values={'OB_Door_WidthClear': 820, 'OB_FireExit': 1, 'OB_SelfClosing': 1}))
+                          values={'OB_Door_WidthClear': 820, 'OB_Door_FireExit': 1, 'OB_Door_SelfClosing': 1}))
         for side, x0, x1 in (('w', 0, 5800), ('e', 7600, 13400)):
             W(side + '-front', [x0, 4600], [x1, 4600], 'Generic - 150mm')
             W(side + '-back', [x0, 8400], [x1, 8400], 'Generic - 150mm')
@@ -339,12 +339,12 @@ def walkup():
         name='mtl_walkup',
         about='Montreal walk-up, 1960s: three storeys over a half-basement, 13.4 x 12.2 m, eight 4 1/2 flats (living room on '
               'the street, kitchen in the middle, two bedrooms at the back), two per floor on each side of one stair hall '
-              'that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_FireCompartmentBoundary. '
+              'that is also the exit. Stair-hall walls are 1 h fire separations flagged with OB_Assembly_FireCompartmentBoundary. '
               'Renovation: a storage closet built into the level 3 landing. Seeded code problems: the level 3 west hall '
               'wall marked 30 min; the level 3 landing 1000 mm clear; U202 entry door 760 mm clear; U001 basement bedroom '
               'window 0.30 m2 and 300 mm; no alarm in U302 Bedroom 2; U201 living room alarm not interconnected. Seeded '
-              'parameter mistakes: OB_OccupantLoad as text, OB_Sprinklered with a home-made GUID, a French room use '
-              '(Chambre), U002 Kitchen with no OB_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the '
+              'parameter mistakes: OB_Room_OccupantLoad as text, OB_Code_Sprinklered with a home-made GUID, a French room use '
+              '(Chambre), U002 Kitchen with no OB_Code_MajorOccupancy. Also exposes a mismatch to fix: the checker reads the '
               'room uses "Public corridor" and "Exit stair", which are not on OpenBEP\'s OB_Room_Use list. The stair enclosure opens on the corridor through a self-closing exit door on every level. Fitted out as lived-in '
               'flats: a bathroom per flat, swing doors (813 mm, bathroom 711 mm), a kitchen window, a balcony door at the back '
               '(levels 1-3), and furniture at real sizes (Sam\'s families), including a TV unit, a bookcase and a floor lamp in the living room. '
@@ -355,24 +355,24 @@ def walkup():
         families={'smoke_alarm': SA_FAMILY},
         levels=[dict(name=n, elev_mm=e) for n, _, e, _ in L],
         walls=walls, floors=FL, roofs=RF,
-        parameters=[P('OB_MajorOccupancy', 'Rooms', 'Text'), P('OB_Room_Use', 'Rooms', 'Text'), P('OB_Room_Sleeping', 'Rooms', 'YesNo'),
+        parameters=[P('OB_Code_MajorOccupancy', 'Rooms', 'Text'), P('OB_Room_Use', 'Rooms', 'Text'), P('OB_Room_Sleeping', 'Rooms', 'YesNo'),
                     P('OB_Room_Suite', 'Rooms', 'Text', SUITE), P('OB_Room_WidthClear', 'Rooms', 'Length'), P('OB_Door_WidthClear', 'Doors', 'Length'),
-                    P('OB_OccupantLoad', 'Rooms', 'Text', defect='wrong-type'),
+                    P('OB_Room_OccupantLoad', 'Rooms', 'Text', defect='wrong-type'),
                     P('OB_Window_OpeningClearArea', 'Windows', 'Area'), P('OB_Window_OpeningClearDimensionMin', 'Windows', 'Length'),
                     P('OB_SmokeAlarm_Interconnected', 'FireAlarmDevices', 'YesNo'),
                     *sep_params(),
                     P('OB_Building_DwellingUnits', 'ProjectInformation', 'Integer'), P('OB_Building_StoreysAboveGrade', 'ProjectInformation', 'Integer'),
-                    P('OB_Building_Area', 'ProjectInformation', 'Area'), P('OB_Sprinklered', 'ProjectInformation', 'YesNo', 'random', defect='wrong-guid'),
-                    P('OB_Site_ProvinceTerritory', 'ProjectInformation', 'Text'), P('OB_Site_Municipality', 'ProjectInformation', 'Text'),
+                    P('OB_Building_Area', 'ProjectInformation', 'Area'), P('OB_Code_Sprinklered', 'ProjectInformation', 'YesNo', 'random', defect='wrong-guid'),
+                    P('OB_Site_Region', 'ProjectInformation', 'Text'), P('OB_Site_Municipality', 'ProjectInformation', 'Text'),
                     P('OB_Code_Applicable', 'ProjectInformation', 'Text'),
                     P('OB_Wall_SeparatesSuites', 'Walls', 'Text', PR14['OB_Wall_SeparatesSuites']),
-                    P('OB_FireExit', 'Doors', 'YesNo'), P('OB_SelfClosing', 'Doors', 'YesNo')] + zoning_params(),
+                    P('OB_Door_FireExit', 'Doors', 'YesNo'), P('OB_Door_SelfClosing', 'Doors', 'YesNo')] + zoning_params(),
         rooms=rooms, windows=windows, doors=doors, alarms=alarms, furniture=furn,
         stairs=[dict(name='ST-%d' % i, base_level=a, top_level=b, start=[6300, 6400], direction='y', width_mm=1100, risers=r, tread_mm=255, values={})
                 for i, (a, b, r) in enumerate([('Level 1', 'Level 2', 15), ('Level 2', 'Level 3', 15)], 1)],
         project=dict(name='Walk-up, Montréal (test)', number='TB-MTL-2', address='4365-4375, rue Fabre, Montréal (Québec), lot 1 884 836 (fictional project)', values=dict(
-            OB_Building_DwellingUnits=8, OB_Building_StoreysAboveGrade=3, OB_Building_Area=163, OB_Sprinklered=0,
-            OB_Site_ProvinceTerritory='QC', OB_Site_Municipality='Montréal', OB_Code_Applicable='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
+            OB_Building_DwellingUnits=8, OB_Building_StoreysAboveGrade=3, OB_Building_Area=163, OB_Code_Sprinklered=0,
+            OB_Site_Region='CA-QC', OB_Site_Municipality='Montréal', OB_Code_Applicable='Code de construction du Québec, chapitre I (CNB 2015 modifié)',
             **zoning_values('0390', 3))),
         # Assumed lot 13.7 x 17.5 m (plans/mtl_walkup.obc-project.json). Street side is y < 0 (the living rooms face it).
         # Building 13.4 x 12.2 m, 2.6 m back from the street line, 0.15 m from each side line: rear yard 2.7 m, 3.0 m
@@ -381,11 +381,11 @@ def walkup():
         site=dict(lot_mm=[[-150, -2600], [13550, -2600], [13550, 14900], [-150, 14900]],
                   address='4365-4375, rue Fabre, Montréal (Québec)', cadastre_lot='1 884 836', front_setback_mm=2600, rear_yard_mm=2700),
         expected=dict(
-            quality=[dict(param='OB_OccupantLoad', kind='wrong-type'),
-                     dict(param='OB_Sprinklered', kind='wrong-guid'),
+            quality=[dict(param='OB_Room_OccupantLoad', kind='wrong-type'),
+                     dict(param='OB_Code_Sprinklered', kind='wrong-guid'),
                      dict(param='OB_Room_Use', kind='not-allowed', value='Chambre'),
                      dict(param='OB_Room_Use', kind='not-allowed', value='Public corridor'),
-                     dict(param='OB_MajorOccupancy', kind='empty', room='U002 Kitchen', routes=['native'])],
+                     dict(param='OB_Code_MajorOccupancy', kind='empty', room='U002 Kitchen', routes=['native'])],
             code=[dict(check='public corridor width', rule='corridor-width', where_has='Corridor 3', result='fail', why='Seeded: closet in the landing, 1000 mm clear, under 1100 mm'),
                   dict(check='public corridor width', rule='corridor-width', where_has='Corridor 1', result='pass', why='1700 mm'),
                   dict(check='suite entry door width', rule='door-width', where_has='U202 Living', result='fail', why='Seeded: 760 mm clear, under 800 mm', routes=['ifc']),
@@ -408,22 +408,22 @@ def more_values(s, triplex):
     Both are wood-frame (brick veneer) Part 9 houses, so walls are combustible construction. Seeded defects stay."""
     have = {p['name'] for p in s['parameters']}
     def bind(*ps): s['parameters'].extend(p for p in ps if p['name'] not in have)
-    bind(P('OB_CombustibleConstruction', 'Walls', 'YesNo', b='type'),
+    bind(P('OB_Assembly_CombustibleConstruction', 'Walls', 'YesNo', b='type'),
          P('OB_Window_Egress', 'Windows', 'YesNo'),
-         P('OB_ListingCertification', 'FireAlarmDevices', 'Text', b='type'),
+         P('OB_FireAlarm_Listing', 'FireAlarmDevices', 'Text', b='type'),
          P('OB_FireAlarmDevice_DetectorType', 'FireAlarmDevices', 'Text', b='type'),
-         P('OB_PowerSource', 'FireAlarmDevices', 'Text', b='type'),
-         P('OB_PartOfAnExit', 'Stairs', 'YesNo'),
-         P('OB_InfillType', 'Railings', 'Text', b='type'), P('OB_Guard_Climbable', 'Railings', 'YesNo', b='type'),
+         P('OB_CommunicationDevice_PowerSource', 'FireAlarmDevices', 'Text', b='type'),
+         P('OB_Stair_PartOfExit', 'Stairs', 'YesNo'),
+         P('OB_Guard_InfillType', 'Railings', 'Text', b='type'), P('OB_Guard_Climbable', 'Railings', 'YesNo', b='type'),
          P('OB_Building_SmokeAlarmsModelled', 'ProjectInformation', 'YesNo'), P('OB_Site_GradeElevation', 'ProjectInformation', 'Length'),
          P('OB_Building_SecondarySuite', 'ProjectInformation', 'YesNo'))
     if triplex:
-        bind(P('OB_OccupantLoad', 'Rooms', 'Number'), P('OB_FireExit', 'Doors', 'YesNo'), P('OB_SelfClosing', 'Doors', 'YesNo', b='type'))
+        bind(P('OB_Room_OccupantLoad', 'Rooms', 'Number'), P('OB_Door_FireExit', 'Doors', 'YesNo'), P('OB_Door_SelfClosing', 'Doors', 'YesNo', b='type'))
     for w in s['walls']:
-        w['values'] = dict(w['values'], OB_CombustibleConstruction=1)
+        w['values'] = dict(w['values'], OB_Assembly_CombustibleConstruction=1)
     for r in s['rooms']:
         if r['values'].get('OB_Room_Sleeping') == 1:   # two people per bedroom (NBC 3.1.17.1); the walk-up's Text binding stays the seeded wrong type
-            r['values']['OB_OccupantLoad'] = 2 if triplex else '2'
+            r['values']['OB_Room_OccupantLoad'] = 2 if triplex else '2'
     for w in s['windows']:   # bedroom windows are the designated escape windows (the seeded small ones too)
         w['values'] = dict(w['values'], OB_Window_Egress=1 if 'Bedroom' in w['in_room'] else 0)
     widths = {}
@@ -432,14 +432,14 @@ def more_values(s, triplex):
         key = (dr['type'], dr.get('width_mm'))
         assert widths.setdefault(key, cw) == cw, ('one door type, two clear widths', key)
         v = dict(dr['values'])
-        if triplex: v.update(OB_FireExit=1 if dr['name'].endswith(' entry') else 0, OB_SelfClosing=0)
+        if triplex: v.update(OB_Door_FireExit=1 if dr['name'].endswith(' entry') else 0, OB_Door_SelfClosing=0)
         dr['values'] = v
     for a in s['alarms']:
-        a['values'] = dict(a['values'], OB_ListingCertification='CAN/ULC-S531', OB_FireAlarmDevice_DetectorType='Smoke-Photoelectric', OB_PowerSource='120 V')
+        a['values'] = dict(a['values'], OB_FireAlarm_Listing='CAN/ULC-S531', OB_FireAlarmDevice_DetectorType='Smoke-Photoelectric', OB_CommunicationDevice_PowerSource='120 V')
     # Railings are Revit's 900mm Pipe: horizontal pipe rails, a 25 mm baluster every 1000 mm, so climbable
-    rail = {'OB_InfillType': 'Horizontal rails', 'OB_Guard_Climbable': 1}
+    rail = {'OB_Guard_InfillType': 'Horizontal rails', 'OB_Guard_Climbable': 1}
     for st in s['stairs']:
-        st['values'] = dict(st['values'], OB_PartOfAnExit=1)
+        st['values'] = dict(st['values'], OB_Stair_PartOfExit=1)
         if st.get('railings'):
             for rl in st['railings']: rl['values'] = dict(rl['values'], **rail)
         else: st['rail_values'] = rail

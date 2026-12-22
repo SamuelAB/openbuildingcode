@@ -40,7 +40,7 @@ def cid(room):
 
 
 def build_input(plan, fire_room, doors, title, oxygen_limit=0.10):
-    """doors: 'open' = interior doors as the model says (OB_NormallyOpen); 'shut' = doors of sleeping rooms shut."""
+    """doors: 'open' = interior doors as the model says (OB_Valve_NormallyOpen); 'shut' = doors of sleeping rooms shut."""
     S, R = plan['storeys'], {r['id']: r for r in plan['rooms']}
     o = ["&HEAD VERSION = 8000, TITLE = '%s' /" % title,
          '&TIME SIMULATION = %d PRINT = 60 SMOKEVIEW = 60 SPREADSHEET = %d /' % (SIM_S, STEP_S),

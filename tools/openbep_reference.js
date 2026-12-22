@@ -83,5 +83,5 @@ const out = { about: `OpenBEP parameter list ${V} as a Revit model must carry it
 fs.writeFileSync(path.join(root, 'data/openbep/reference.json'), JSON.stringify(out, null, 0).replace(/},"/g, '},\n"') + '\n');
 const all = Object.values(params);
 console.log(`openbep_reference: ${all.length} parameters (${all.filter(p => p.shared && p.status === 'openbep').length} shared, ${all.filter(p => !p.shared).length} built-in, ${proposed} proposed)`);
-if (require.main === module && openbepGuid('OB_BarcodeAssetLabel') !== 'd24e1c2e-c37e-58b2-80df-9757b1599fd2') { console.error('GUID scheme no longer matches OpenBEP'); process.exit(1); }
+if (require.main === module && openbepGuid('OB_Asset_Barcode') !== 'c087d7e7-4840-532d-9b97-2c77523cf6e0') { console.error('GUID scheme no longer matches OpenBEP'); process.exit(1); }
 module.exports = { openbepGuid };

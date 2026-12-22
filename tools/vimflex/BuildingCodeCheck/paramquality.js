@@ -56,13 +56,16 @@
   }
 
   // cols: the reader's columns (vim.js COLUMNS, with dGuid, dShared, dInst, dStorage when the host has them).
-  // ref: reference.json's params. Returns { params: [...], summary }.
-  function quality(cols, ref) {
+  // ref: reference.json's params. oldNames: OpenBEP name -> the names it had before (OBCVim.OLD_NAMES). Returns { params: [...], summary }.
+  function quality(cols, ref, oldNames = {}) {
     const c = k => cols[k] || [];
     const dName = c('dName'), dType = c('dType'), dGuid = c('dGuid'), dShared = c('dShared'), dInst = c('dInst'), dStorage = c('dStorage');
     const pEl = c('pEl'), pVal = c('pVal'), pDesc = c('pDesc');
     const byNorm = new Map(), byGuid = new Map(), names = Object.keys(ref);
     for (const n of names) { const r = ref[n]; if (/^OB_/.test(n)) byNorm.set(norm(n), n); if (r.guid) byGuid.set(r.guid, n); }
+    // names OpenBEP retired: a model that still carries one is told the new name
+    const was = new Map();
+    for (const [n, olds] of Object.entries(oldNames)) if (ref[n]) for (const o of olds) { was.set(o, [...(was.get(o) || []), n]); if (!byNorm.has(norm(o))) byNorm.set(norm(o), n); }
     const out = new Map();   // OpenBEP name -> { name, status, descriptors, problems: Map kind -> { kind, text, elements: Set, values: Map } }
     const entry = n => { let e = out.get(n); if (!e) out.set(n, e = { name: n, status: ref[n].status, builtin: !ref[n].shared, descriptors: [], problems: new Map() }); return e; };
     const add = (e, kind, text, el, val) => { let p = e.problems.get(kind); if (!p) e.problems.set(kind, p = { kind, title: SHOWN[kind], text, elements: new Set(), values: new Map() }); if (el !== undefined && el >= 0) p.elements.add(el); if (val !== undefined) p.values.set(val, (p.values.get(val) || 0) + 1); };
@@ -94,6 +97,7 @@
       if (!n && hasGuid && byGuid.has(g)) { n = byGuid.get(g); how = 'guid'; }
       if (!n) {
         if (!/^ob[_ .-]/i.test(nm)) continue;   // only names meant to be OpenBEP's: Revit's own names are left alone
+        if (was.has(nm) && !ref[nm]) { const to = was.get(nm); add(entry(to[0]), 'near-miss', `"${nm}" is an older OpenBEP name: rename it to ${to.join(' or ')}`, undefined, nm); continue; }
         const k = norm(nm); let m = byNorm.get(k);
         if (!m && k.length > 4) for (const [kk, v] of byNorm) if (lev(k, kk, 2) <= 2) { m = v; break; }
         if (m && m !== nm) add(entry(m), 'near-miss', `"${nm}" looks like ${m}: rename it to ${m} (OpenBEP shared parameter)`, undefined, nm);
