@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=c2c7f3e2">
-<link rel="stylesheet" href="assets/check.css?v=dc72b3d2">
+<link rel="stylesheet" href="assets/check.css?v=f2e0ef35">
 </head>
 <body>
 <header class="top">
@@ -67,7 +67,7 @@
   <section class="hero">
     <div>
       <h1>Start a project</h1>
-      <p class="lede">Type the address and answer five questions. You get the code in force, the zone and its limits, which set of rules applies, and all of it written as OpenBEP project parameters that go straight into your Revit or IFC model.</p>
+      <p class="lede">Type the address and answer five questions. You get the code in force, the zone and its limits, which set of rules applies, and all of it written as OpenBEP project parameters that go straight into your Revit, IFC or VIM model.</p>
     </div>
     <div data-art="project"></div>
   </section>
@@ -82,16 +82,18 @@
 
   <h2 class="ck-own">2. What is the building?</h2>
   <div class="box pj-form">
-    <label class="pj-wide">What is it used for? <select id="pj-use"></select></label>
+    <fieldset class="pj-wide pj-usebox"><legend>What is it used for? <span class="fine">Choose every use the building holds, for example shops under homes.</span></legend><div id="pj-uses" class="pj-uses"></div></fieldset>
     <label id="pj-homes-row">Homes in the building <input type="number" id="pj-homes" min="1" max="200" step="1"></label>
     <label id="pj-suite-row" class="pj-check"><input type="checkbox" id="pj-suite"> One of the two homes is a secondary suite <span class="fine">(a second, smaller home inside a house)</span></label>
     <label>Storeys above ground <input type="number" id="pj-storeys" min="1" max="80" step="1"></label>
-    <label>Footprint <span class="fine">(the largest floor, in m²)</span> <input type="number" id="pj-area" min="1" step="1"></label>
+    <label>Footprint <span class="fine">(the largest floor)</span> <span class="pj-unit"><input type="number" id="pj-area" min="1" step="1" inputmode="decimal"><select id="pj-area-unit" aria-label="Unit of the footprint"><option value="m2">m²</option><option value="ft2">ft²</option></select></span><span class="fine" id="pj-area-say"></span></label>
     <label>Bedrooms <span class="fine">(optional)</span> <input type="number" id="pj-bedrooms" min="0" step="1"></label>
     <label>Lot area <span class="fine">(optional, in m², for lot coverage)</span> <input type="number" id="pj-lot" min="1" step="1"></label>
     <label class="pj-check"><input type="checkbox" id="pj-spr"> Sprinklers throughout</label>
     <label class="pj-check"><input type="checkbox" id="pj-comb"> Wood or other combustible structure</label>
   </div>
+
+  <div id="pj-fig"></div>
 
   <div id="pj-out" aria-live="polite"></div>
 
@@ -110,7 +112,7 @@
 </footer>
 <script src="assets/art.js?v=3b66f44f"></script>
 <script src="assets/zoning.js?v=956fbcae"></script>
-<script src="assets/project.js?v=6d6e271c"></script>
+<script src="assets/project.js?v=2dabd0dd"></script>
 <script src="assets/menu.js?v=a99ada46"></script>
 </body>
 </html>
