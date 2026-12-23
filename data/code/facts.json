@@ -5,6 +5,7 @@
    "type": "enum",
    "values": [
     "A",
+    "A2",
     "B1",
     "B2",
     "B3",
@@ -17,7 +18,7 @@
     "F3"
    ],
    "label": "Major occupancy group",
-   "help": "A assembly, B care/treatment/detention, C residential, D offices and personal services, E shops, F industrial (1 high, 2 medium, 3 low hazard)."
+   "help": "A assembly (A2 restaurants, schools, halls and daycares), B care/treatment/detention, C residential, D offices and personal services, E shops, F industrial (1 high, 2 medium, 3 low hazard)."
   },
   "is_house": {
    "type": "bool",
@@ -272,7 +273,18 @@
   },
   "room_type": {
    "type": "enum",
-   "label": "What the room is"
+   "label": "What the room is",
+   "values": [
+    "bedroom",
+    "hallway",
+    "living",
+    "dining",
+    "kitchen",
+    "bathroom",
+    "entry",
+    "laundry",
+    "other"
+   ]
   },
   "room_area": {
    "type": "m2",
@@ -300,7 +312,13 @@
   },
   "door_role": {
    "type": "enum",
-   "label": "What the door serves"
+   "label": "What the door serves",
+   "values": [
+    "room",
+    "outside",
+    "bathroom",
+    "garage"
+   ]
   },
   "door_width": {
    "type": "mm",

@@ -28,3 +28,16 @@ Every page needs the full top menu with an icon on each item, a drawing, and tab
 python3 tools/stamp.py      # after any change to assets
 node tools/check_pages.js
 ```
+
+## Tests
+
+Every change is tested automatically (`.github/workflows/tests.yml`). To run the same tests yourself:
+
+```
+node tools/check_pages.js   # pages are well formed, menus and asset versions are current
+node tools/check_art.js     # lists any bug or fix with no drawing
+node tools/check_data.js    # the data files agree with each other
+for t in tools/test_*.js; do node "$t" || break; done   # calculations, model readers, and every page opened in a browser
+```
+
+`tools/test_pages.js` opens every page in a real browser and needs Playwright (`npm install --no-save playwright && npx playwright install chromium`).
