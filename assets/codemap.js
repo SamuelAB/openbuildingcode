@@ -161,6 +161,7 @@
     const full = Object.keys(P).filter(k => P[k].d === P[k].n), part = Object.keys(P).filter(k => P[k].d && P[k].d < P[k].n);
     return [full.length ? `Done: ${full.map(nm).join(', ')}.` : '', part.length ? `Under way: ${part.map(k => `${nm(k)} ${Math.floor(100 * P[k].d / P[k].n)}%`).join(', ')}.` : ''].join(' ');
   }
+  const VOLNAME = {'9': 'Part 9 book', '3': 'Part 3 book', a: 'Division A book', general: 'General rules book', '2': 'Part 2 book', '4': 'Part 4 book', '5': 'Part 5 book', '6': 'Part 6 book', '7-8': 'Parts 7 and 8 book'};
   const codeName = () => CODES.find(c => c.id === code).full;
   const partName = pk => LPARTS[pk] || M.parts[pk];
   function townHead(view, counts) {
@@ -231,6 +232,7 @@
   function open(k, focus) {
     const a = byKey[k] || added[k]; if (!a) return close();
     sel = k;
+    const [qd, qa] = k.split('|'); if (qd !== 'L') { $('#cm-q').value = (qd === 'B' ? '' : qd + ' ') + qa.replace(/\.$/, ''); $('#cm-go-msg').textContent = ''; }
     document.querySelectorAll('.cm-a.sel').forEach(r => r.classList.remove('sel'));
     const rect = document.querySelector(`.cm-a[data-k="${CSS.escape(k)}"]`); if (rect) rect.classList.add('sel');
     const view = views.find(v => v.id === cur), st = status(view, a), [d, num] = k.split('|'), pk = `${d}-${num.split('.')[0]}`;
@@ -244,10 +246,10 @@
     const where = view.c ? (view.c.kind === 'edition' ? 'diff.html' : `diff.html#${encodeURIComponent(view.c.code)}`) : '';
     det.innerHTML = `<button type="button" class="cm-x" aria-label="Close the details">×</button>
       <p class="cm-crumb">${esc(pk.startsWith('B-') ? 'Part ' + pk.slice(2) : 'Division ' + d + ', Part ' + pk.slice(2))} · ${esc(M.parts[pk] || '')} › Section ${esc(secNum)} ${esc(M.sections[`${d}|${secNum}`] || '')}</p>
-      <h2 tabindex="-1">${artName(k)} <span>${esc(a.t)}</span></h2>
+      <h2 tabindex="-1"><small class="cm-lbl">${code === 'NBC' ? 'National Building Code 2020' : esc(codeName())}</small>${artName(k)} <span>${esc(a.t)}</span></h2>
       <p class="cm-st-now"><i class="cm-a ${st}"></i><b>${esc(view.name)}:</b> ${esc(SNAME[st] || st)}${a.added ? '. This Article is not in the national code.' : ''}</p>
       <div class="cm-cols">
-        <section><h3>Clear Code</h3>${rules.length ? `<ul>${rules.map(id => `<li><a href="${bookUrl(id, k)}">Read rule <code>${esc(id)}</code></a></li>`).join('')}</ul>` : `<p class="muted">Not rewritten in plain words yet. Not yet: the rewrite goes Part by Part.</p>`}</section>
+        <section><h3>Clear Code</h3>${rules.length ? `<ul>${rules.map(id => { const [n, t] = (M.rinfo || {})[id] || ['', '']; return `<li><a href="${bookUrl(id, k)}">${n ? `<b class="cm-ccn">${esc(n)}</b> ` : ''}${t ? esc(t) : `Read rule <code>${esc(id)}</code>`}</a></li>`; }).join('')}</ul>${rules.some(id => (M.rinfo || {})[id]) ? `<p class="cm-sub">Clear Code numbers its rules by chapter, section and rule (like 1.1.10), in the order you design. They are not the national code's Article numbers.</p>` : ''}` : `<p class="muted">Not rewritten in plain words yet. Not yet: the rewrite goes Part by Part.</p>`}</section>
         <section><h3>Bugs</h3>${bugs.length || secBugs.length ? `${bugs.length ? `<ul>${bugList(bugs, {})}</ul>` : '<p class="muted">None logged on this Article.</p>'}${secBugs.length ? `<p class="cm-sub">About its whole Section or Subsection:</p><ul>${bugList(secBugs, {})}</ul>` : ''}` : '<p class="muted">None logged. <a href="report.html">Report one</a>.</p>'}</section>
         <section class="cm-wide"><h3>Standards it makes mandatory</h3>${stds.length ? `<ul class="cm-stds">${stds.map(s => `<li><span class="cm-acc ${s.a}">${ACCESS[s.a] || 'Not checked'}</span> <b>${esc(s.p)} ${esc(s.n)}</b> ${esc(s.t)}${s.guess ? ' <em>(access judged from the publisher)</em>' : ''}${s.a === 'paid' ? (s.cad != null ? ` <em>about ${money(s.cad)}</em>` : ' <em>price not published</em>') : s.a === 'view' ? ` <em>free to read on screen${s.cad != null ? `, about ${money(s.cad)} for a copy to keep` : ''}</em>` : ''}</li>`).join('')}</ul><p class="cm-sub"><a href="standards.html">How we checked access and prices</a></p>` : `<p class="muted">${a.added || (d !== 'B' && code === 'NBC') ? 'Not counted here: we only read the standards cited in Division B of the national code.' : 'Cites no outside standard.'}</p>`}</section>
         ${figs.length ? `<section class="cm-wide"><h3>Drawings</h3><div class="cm-figs">${figs.map(id => `<a href="${bookUrl(id, k)}" aria-label="Read rule ${esc(id)}">${BKArt.rule({id, title: a.t})}</a>`).join('')}</div></section>` : ''}
