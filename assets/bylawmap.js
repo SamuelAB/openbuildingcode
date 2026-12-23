@@ -8,8 +8,8 @@
   const areas = (bndDoc && bndDoc.places) || {}, ASCALE = (bndDoc && bndDoc.scale) || 1000;
   const size = id => { const a = areas[id]; return a ? Math.max(a.bb[2] - a.bb[0], a.bb[3] - a.bb[1]) : 0; };
   if (!tree || !muniDoc || !map) { host.textContent = 'The map could not be loaded.'; return; }
-  const ST = tree.statuses, SYM = { free: '✓', strings: '!', paid: '$', missing: '?', unchecked: '…' }, KEYS = ['free', 'strings', 'missing', 'paid', 'unchecked'];
-  const RANK = ['free', 'unchecked', 'strings', 'missing', 'paid'];
+  const ST = tree.statuses, SYM = { free: '✓', strings: '!', paid: '$', missing: '?', unchecked: '…', none: '–' }, KEYS = ['free', 'strings', 'missing', 'paid', 'unchecked', 'none'];
+  const RANK = ['none', 'free', 'unchecked', 'strings', 'missing', 'paid'];
   const worst = docs => docs.map(d => d.status).sort((a, b) => RANK.indexOf(b) - RANK.indexOf(a))[0] || 'unchecked';
   const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const pname = Object.fromEntries(((jurDoc && jurDoc.jurisdictions) || []).map(j => [j.code, j.name]));

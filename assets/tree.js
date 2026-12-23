@@ -4,8 +4,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const [tree, jurDoc, muniDoc, stdDoc] = await Promise.all(['data/access-tree.json', 'data/jurisdictions.json', 'data/municipalities.json', 'data/standards.json'].map(u => fetch(u).then(r => r.json()).catch(() => null)));
   if (!tree || !jurDoc) { $('#tree-sum').textContent = 'The tree could not be loaded.'; return; }
-  const ST = tree.statuses, SYM = { free: '✓', strings: '!', paid: '$', missing: '?', unchecked: '…' };
-  const RANK = ['free', 'unchecked', 'strings', 'missing', 'paid'];
+  const ST = tree.statuses, SYM = { free: '✓', strings: '!', paid: '$', missing: '?', unchecked: '…', none: '–' };
+  const RANK = ['none', 'free', 'unchecked', 'strings', 'missing', 'paid'];
   const worst = docs => docs.map(d => d.status).sort((a, b) => RANK.indexOf(b) - RANK.indexOf(a))[0] || 'free';
   const ORDER = ['BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU'];
   const jur = Object.fromEntries(jurDoc.jurisdictions.map(j => [j.code, j]));
