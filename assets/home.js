@@ -10,11 +10,13 @@
   const issues = issuesDoc.issues, name = Object.fromEntries(jurDoc.jurisdictions.map(j => [j.code, j.name]));
   const count = f => issues.filter(f).length;
   const nVer = count(i => i.status === 'verified');
+  // errors in the wording of the national codes (ids CA-300 and up) are counted apart from problems with the system
+  const nWord = count(i => i.kind ? i.kind === 'wording' : /^CA-[3-9]\d\d$/.test(i.id)), nSys = issues.length - nWord;
   $('#stats').innerHTML = [
-    [issues.length, 'bugs logged', 'Problems in how the codes are written, published or adopted, each with its source and a fix.'],
-    [count(i => i.severity === 'high'), 'are high severity', 'They affect most projects, or leave people unsure what the law says.'],
+    [nSys, 'problems with the system', `How the codes are published, adopted, priced and enforced, each with its source and a fix. We also list ${nWord} errors in the wording of the codes.`],
+    [count(i => i.severity === 'high'), 'of them are high severity', 'They affect most projects, or leave people unsure what the law says.'],
     [new Set(issues.map(i => i.jurisdiction).filter(c => c !== 'CA')).size, 'of 13 provinces and territories have a bug of their own', 'The national bugs reach all 13.'],
-    [nVer, 'are checked against an official source', `The other ${issues.length - nVer} were reported by others or still need a source.`]]
+    [nVer, `of all ${issues.length} bugs are checked against an official source`, `The other ${issues.length - nVer} were reported by others or still need a source.`]]
     .map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
   const short = s => s.length > 170 ? s.slice(0, s.lastIndexOf(' ', 170)) + '…' : s;
   const top = issues.filter(i => i.severity === 'high' && i.status === 'verified').slice(0, 3);
