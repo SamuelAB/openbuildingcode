@@ -35,7 +35,7 @@ Every change is tested automatically (`.github/workflows/tests.yml`). To run the
 
 ```
 node tools/check_pages.js   # pages are well formed, menus and asset versions are current
-node tools/check_art.js     # every bug and fix has a drawing
+node tools/check_art.js     # lists any bug or fix with no drawing
 node tools/check_data.js    # the data files agree with each other
 for t in tools/test_*.js; do node "$t" || break; done   # calculations, model readers, and every page opened in a browser
 ```
