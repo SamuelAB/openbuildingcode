@@ -29,11 +29,11 @@ const FACTS = [
 const pick = (attrs, names) => { for (const n of [].concat(names || [])) { const k = Object.keys(attrs).find(a => a.toLowerCase() === n.toLowerCase()); if (k && attrs[k] !== null && !/^\s*(<?null>?)?\s*$/i.test(String(attrs[k]))) return attrs[k]; } return null; };
 const day = ms => (ms && !isNaN(new Date(ms))) ? new Date(ms).toISOString().slice(0, 10) : null;
 
-let TRACE = null; // ?debug=1: what each city service answered, to fix field names
-async function getJSON(url, ttl = 3600) {
+// trace: with ?debug=1, a list for this one request of what each city service answered, to fix field names
+async function getJSON(url, ttl = 3600, trace = null) {
   const r = await fetch(url, { headers: UA, cf: { cacheTtl: ttl, cacheEverything: true } });
   const t = await r.text();
-  if (TRACE) TRACE.push({ url, status: r.status, body: t.slice(0, 1500) });
+  if (trace) trace.push({ url, status: r.status, body: t.slice(0, 1500) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = JSON.parse(t);
   if (d && d.error) throw new Error(d.error.message || 'service error');
@@ -41,55 +41,55 @@ async function getJSON(url, ttl = 3600) {
 }
 
 // ArcGIS: query the layer at the point; if the service only allows map drawing, use "identify" on it instead.
-async function arcgis(layer, lat, lon) {
+async function arcgis(layer, lat, lon, trace) {
   const base = layer.url.replace(/\/+$/, '');
   const q = `${base}/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json`;
   let feats = null, err = null;
-  try { feats = (await getJSON(q, 600)).features?.map(f => f.attributes); } catch (e) { err = e; }
+  try { feats = (await getJSON(q, 600, trace)).features?.map(f => f.attributes); } catch (e) { err = e; }
   if (!feats) {
     const m = base.match(/^(.*\/MapServer)\/(\d+)$/);
     if (!m) throw err || new Error('no result');
     const d = 0.0005;
     const id = `${m[1]}/identify?geometry=${lon},${lat}&geometryType=esriGeometryPoint&sr=4326&layers=all:${m[2]}&tolerance=0&mapExtent=${lon - d},${lat - d},${lon + d},${lat + d}&imageDisplay=200,200,96&returnGeometry=false&f=json`;
-    feats = (await getJSON(id, 600)).results?.map(r => r.attributes) || [];
+    feats = (await getJSON(id, 600, trace)).results?.map(r => r.attributes) || [];
   }
   let date = null;
   try {
-    const meta = await getJSON(`${base}?f=json`, 86400);
+    const meta = await getJSON(`${base}?f=json`, 86400, trace);
     date = day(meta.editingInfo?.dataLastEditDate || meta.editingInfo?.lastEditDate);
   } catch (e) { /* the date is optional */ }
   return { feats, date };
 }
 
 // Opendatasoft portals (Vancouver): records whose shape contains the point.
-async function ods(layer, lat, lon) {
+async function ods(layer, lat, lon, trace) {
   const base = layer.url.replace(/\/+$/, '');
   let feats = null, err;
   for (const g of [].concat(layer.geometry_field || ['geom', 'geo_shape'])) {
     try {
-      const d = await getJSON(`${base}/records?limit=5&where=${encodeURIComponent(`intersects(${g}, geom'POINT(${lon} ${lat})')`)}`, 600);
+      const d = await getJSON(`${base}/records?limit=5&where=${encodeURIComponent(`intersects(${g}, geom'POINT(${lon} ${lat})')`)}`, 600, trace);
       feats = (d.results || []).map(r => r); break;
     } catch (e) { err = e; }
   }
   if (!feats) throw err;
   let date = null;
-  try { const m = await getJSON(base, 86400); date = day(m.metas?.default?.data_processed || m.metas?.default?.modified); } catch (e) { }
+  try { const m = await getJSON(base, 86400, trace); date = day(m.metas?.default?.data_processed || m.metas?.default?.modified); } catch (e) { }
   return { feats, date };
 }
 
 // Socrata portals (Edmonton): rows whose shape contains the point.
-async function socrata(layer, lat, lon) {
+async function socrata(layer, lat, lon, trace) {
   const m = layer.url.match(/^(https:\/\/[^/]+)\/resource\/([\w-]+)/);
   let feats = null, err;
   for (const g of [].concat(layer.geometry_field || ['the_geom', 'geometry', 'multipolygon', 'geometry_multipolygon'])) {
     try {
-      const d = await getJSON(`${m[1]}/resource/${m[2]}.json?$limit=5&$where=${encodeURIComponent(`intersects(${g}, 'POINT (${lon} ${lat})')`)}`, 600);
+      const d = await getJSON(`${m[1]}/resource/${m[2]}.json?$limit=5&$where=${encodeURIComponent(`intersects(${g}, 'POINT (${lon} ${lat})')`)}`, 600, trace);
       if (Array.isArray(d)) { feats = d.map(r => Object.fromEntries(Object.entries(r).filter(([, v]) => typeof v !== 'object'))); break; }
     } catch (e) { err = e; }
   }
   if (!feats) throw err || new Error('no result');
   let date = null;
-  try { const v = await getJSON(`${m[1]}/api/views/${m[2]}.json`, 86400); date = day((v.rowsUpdatedAt || v.viewLastModified) * 1000); } catch (e) { }
+  try { const v = await getJSON(`${m[1]}/api/views/${m[2]}.json`, 86400, trace); date = day((v.rowsUpdatedAt || v.viewLastModified) * 1000); } catch (e) { }
   return { feats, date };
 }
 
@@ -164,7 +164,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const lat = +u.searchParams.get('lat'), lon = +u.searchParams.get('lon');
   if (!/^[A-Z]{2}(-[a-z0-9-]+)?$/.test(place) || !(lat > 41 && lat < 84) || !(lon > -142 && lon < -52)) return json({ error: 'bad-request', usage: '/api/zoning?place=ON-ottawa&lat=45.4215&lon=-75.6972' }, 400, 0);
   const debug = u.searchParams.get('debug') === '1';
-  TRACE = debug ? [] : null;
+  const trace = debug ? [] : null; // local to this request, so two visitors' lookups can never mix
   const cache = caches.default;
   const key = new Request(`https://cache.openbuildingcode.ca/zoning/v1/${place}/${lat.toFixed(5)},${lon.toFixed(5)}`);
   const hit = !debug && await cache.match(key);
@@ -182,7 +182,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const layers = await Promise.all((cfg.layers || []).map(async layer => {
     const meta = { id: layer.id, title: layer.title, publisher: layer.publisher, service_url: layer.url, dataset_url: layer.dataset_url || null, licence: layer.licence || null };
     try {
-      const { feats, date } = await ({ ods, socrata }[layer.kind] || arcgis)(layer, lat, lon);
+      const { feats, date } = await ({ ods, socrata }[layer.kind] || arcgis)(layer, lat, lon, trace);
       if (!feats.length) return { ...meta, status: 'outside', data_date: date };
       const r = readLayer(layer, feats[0]);
       return { ...meta, status: 'found', data_date: date || (layer.date_field ? day(Date.parse(String(pick(feats[0], layer.date_field) || '').replace(/(\d{4}).*$/, '$1') + ' 12:00 UTC')) : null), role: layer.role || 'zone', ...r, more: feats.length > 1 ? feats.length - 1 : 0 };
@@ -213,7 +213,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   }
   if (zoneLayer && zoneLayer.rules_url && !rules) rules = { url: zoneLayer.rules_url };
   const missing = FACTS.map(f => f[0]).filter(k => !facts[k]);
-  const res = json({ ...base, status: zoneLayer ? 'found' : layers.some(l => l.status === 'error') ? 'error' : 'outside', bylaw: cfg.bylaw || null, map: cfg.map || null, facts, missing, rules, layers, ...(debug ? { trace: TRACE } : {}) });
+  const res = json({ ...base, status: zoneLayer ? 'found' : layers.some(l => l.status === 'error') ? 'error' : 'outside', bylaw: cfg.bylaw || null, map: cfg.map || null, facts, missing, rules, layers, ...(debug ? { trace } : {}) });
   if (zoneLayer && !debug) waitUntil(cache.put(key, res.clone()));
   return res;
 }
