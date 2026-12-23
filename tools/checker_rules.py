@@ -95,15 +95,19 @@ NEW = [
    'require': [{'fact': 'handrail_count', 'min': 2, 'unit': 'handrails'}], 'source': {'article': '9.8.7.1.', 'sentences': ['(1)'], 'table': '9.8.7.1.'}}),
 ]
 
+# every value a list fact can take; code.html builds its drop-down lists from these, so a list fact with no values breaks the page
+ROOM_TYPES = ['bedroom', 'hallway', 'living', 'dining', 'kitchen', 'bathroom', 'entry', 'laundry', 'other']  # the room types assets/ifc.js checks
+DOOR_ROLES = ['room', 'outside', 'bathroom', 'garage']
+
 FACTS = {
  'dwelling_units': ('count', 'Homes in the building'), 'bedrooms': ('count', 'Bedrooms'), 'home_storeys': ('count', 'Floors one home has rooms on, basement included'),
  'storeys_to_way_out': ('count', 'Storeys from the farthest floor of a home to a floor with a way out'),
  'far_floor_escape': ('bool', 'The far floor has a balcony or a large, low, openable window'),
  'entrance_door_width': ('mm', 'Widest outside door of the home'),
- 'room': ('bool', 'Checking a room'), 'room_type': ('enum', 'What the room is'), 'room_area': ('m2', 'Room floor area'), 'ceiling_height': ('mm', 'Ceiling height'),
+ 'room': ('bool', 'Checking a room'), 'room_type': ('enum', 'What the room is', ROOM_TYPES), 'room_area': ('m2', 'Room floor area'), 'ceiling_height': ('mm', 'Ceiling height'),
  'hallway_width': ('mm', 'Narrowest clear width of the hallway'), 'public_corridor': ('bool', 'A corridor shared by several homes'),
  'hallway_narrow_ok': ('bool', 'Only bedrooms and bathrooms beyond, with a second way out'),
- 'door': ('bool', 'Checking a door'), 'door_role': ('enum', 'What the door serves'), 'door_width': ('mm', 'Door width'), 'door_height': ('mm', 'Door height'),
+ 'door': ('bool', 'Checking a door'), 'door_role': ('enum', 'What the door serves', DOOR_ROLES), 'door_width': ('mm', 'Door width'), 'door_height': ('mm', 'Door height'),
  'door_clear_width': ('mm', 'Clear opening of the door'), 'suite_exit': ('bool', 'A door on the way out of a home or building with several homes'),
  'opens_into_bedroom': ('bool', 'The garage door opens into a bedroom'), 'self_closing': ('bool', 'The door closes by itself'),
  'separation': ('bool', 'A wall or floor between two homes'), 'fire_rating': ('minutes', 'Fire-resistance rating'),
@@ -129,8 +133,8 @@ def main():
         "'only_if' limits an item to some cases, and 'else_site' sends it to the site inspection when the design does not hold the fact.")
     open(P, 'w', encoding='utf8').write(json.dumps(d, indent=1, ensure_ascii=False))
     f = json.load(open(FP, encoding='utf8'))
-    for k, (t, label) in FACTS.items():
-        f['facts'].setdefault(k, {}).update({'type': t, 'label': label})
+    for k, (t, label, *values) in FACTS.items():
+        f['facts'].setdefault(k, {}).update({'type': t, 'label': label, **({'values': values[0]} if values else {})})
     f['facts']['occupant_load']['label'] = 'Occupant load'
     f['element_kinds']['kinds'].update(KINDS)
     f['element_kinds']['kinds']['home'] = 'One home, or the whole building where it holds several'

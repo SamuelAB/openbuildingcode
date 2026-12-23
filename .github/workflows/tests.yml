@@ -1,0 +1,46 @@
+name: Site tests
+
+# Runs every check the site has on each change, so a broken page or a bad data record is caught before it is published.
+# 1. the pages are well formed and every bug has a drawing; 2. the data files agree with each other;
+# 3. the calculation tests (escape, smoke, fire, moisture, zoning, model readers); 4. every page opens in a real browser.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pages are well formed, menus and asset versions are current
+        run: node tools/check_pages.js
+      - name: Every bug and fix has a drawing
+        run: node tools/check_art.js
+      - name: Data files agree with each other
+        run: node tools/check_data.js
+      - name: Calculation and model-reader tests
+        run: |
+          fail=0
+          for t in tools/test_*.js; do
+            [ "$t" = tools/test_pages.js ] && continue
+            echo "::group::$t"
+            node "$t" || { fail=1; echo "::error::$t failed"; }
+            echo "::endgroup::"
+          done
+          exit $fail
+      - name: Install the test browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Every page opens with no script error and no missing file
+        run: node tools/test_pages.js

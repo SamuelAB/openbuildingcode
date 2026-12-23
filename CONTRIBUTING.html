@@ -71,7 +71,15 @@
 <p>Every page needs the full top menu with an icon on each item, a drawing, and tables inside <code>&lt;div class="table-wrap"&gt;</code> so their header row stays frozen. Check with:</p>
 <pre><code>python3 tools/stamp.py      # after any change to assets
 node tools/check_pages.js
-</code></pre></main>
+</code></pre>
+<h2>Tests</h2>
+<p>Every change is tested automatically (<code>.github/workflows/tests.yml</code>). To run the same tests yourself:</p>
+<pre><code>node tools/check_pages.js   # pages are well formed, menus and asset versions are current
+node tools/check_art.js     # every bug and fix has a drawing
+node tools/check_data.js    # the data files agree with each other
+for t in tools/test_*.js; do node &quot;$t&quot; || break; done   # calculations, model readers, and every page opened in a browser
+</code></pre>
+<p><code>tools/test_pages.js</code> opens every page in a real browser and needs Playwright (<code>npm install --no-save playwright &amp;&amp; npx playwright install chromium</code>).</p></main>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="about.html">About this site</a>.</p></footer>
 <script src="assets/art.js?v=3b66f44f"></script>
 <script src="assets/menu.js?v=a99ada46"></script>

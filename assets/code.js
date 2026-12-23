@@ -255,7 +255,7 @@
   $('#facts').innerHTML = keys.map(k => {
     const d = F[k], t = d.help ? ` title="${esc(d.help)}"` : '';
     if (d.type === 'bool') return `<label class="cb"${t}><input type="checkbox" name="${k}"> ${esc(d.label)}</label>`;
-    if (d.type === 'enum') return `<label${t}>${esc(d.label)}<select name="${k}"><option value="">(not set)</option>${d.values.map(v => `<option>${v}</option>`).join('')}</select></label>`;
+    if (d.type === 'enum') return `<label${t}>${esc(d.label)}<select name="${k}"><option value="">(not set)</option>${(d.values || []).map(v => `<option>${esc(v)}</option>`).join('')}</select></label>`;
     return `<label${t}>${esc(d.label)}${unit(k) ? ` (${unit(k).trim()})` : ''}<input type="number" step="any" min="0" name="${k}"></label>`;
   }).join('');
   const form = $('#facts');
