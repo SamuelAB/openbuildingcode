@@ -2,25 +2,36 @@
 
 kind "reading-error" marks a change that only comes from PDF text extraction; it is
 moved out of the substantive count (class "reading-error"). Rerun after publish_diff.py.
+
+Two more classes keep the substantive count honest for changes nobody has read by hand:
+"unpaired" = the two texts share under a fifth of their words, so the province may use this
+number for a different rule; "table" = the Article is an attribution table, not a rule.
+A hand-written note always wins over both.
 """
 import json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 notes = json.loads((root / 'data/diffs/notes.json').read_text())
-for code, items in notes.items():
-    if code == 'about':
+UNPAIRED = 0.2
+for p in sorted((root / 'data/diffs').glob('*.json')):
+    code = p.stem
+    if code in ('notes', 'overview'):
         continue
-    p = root / f'data/diffs/{code}.json'
+    items = notes.get(code, {})
     raw = p.read_text(); d = json.loads(raw)
-    ind = 2 if raw.startswith('{\n  "') else 1
+    ind = 2 if raw.startswith('{\n  "') else 1 if raw.startswith('{\n') else None
     for c in d['changed']:
         c.pop('plain', None); c.pop('note', None)
-        if c['class'] == 'reading-error':
+        if c['class'] in ('reading-error', 'unpaired', 'table'):
             c['class'] = 'substantive'
         n = items.get(c['art']) if c['div'] == 'B' else None
         if n:
             c['note'], c['plain'] = n
             if n[0] == 'reading-error':
                 c['class'] = 'reading-error'
+        elif c['class'] == 'substantive' and c['title'].startswith('Attributions to Acceptable Solutions'):
+            c['class'] = 'table'
+        elif c['class'] == 'substantive' and c['similarity'] < UNPAIRED:
+            c['class'] = 'unpaired'
     for part in d['parts'].values():
         part['substantive'] = 0
     for c in d['changed']:
@@ -30,6 +41,9 @@ for code, items in notes.items():
     t = d['totals']
     t['substantive'] = sum(c['class'] == 'substantive' for c in d['changed'])
     t['reading_errors'] = sum(c['class'] == 'reading-error' for c in d['changed'])
-    t['explained'] = sum(1 for c in d['changed'] if c.get('plain'))
+    t['unpaired'] = sum(c['class'] == 'unpaired' for c in d['changed'])
+    t['tables'] = sum(c['class'] == 'table' for c in d['changed'])
+    if items:
+        t['explained'] = sum(1 for c in d['changed'] if c.get('plain'))
     p.write_text(json.dumps(d, ensure_ascii=False, indent=ind) + ('\n' if raw.endswith('\n') else ''))
     print(code, t)

@@ -59,7 +59,7 @@
     const t = d.totals;
     $('#stats').innerHTML = stat([
       ['articles word for word the same', t.identical, 'An article is one numbered rule of the code.'],
-      ['articles with different wording', t.changed, `Of these, ${t.substantive} change what the rule requires; the rest are small edits to wording or numbering.`],
+      ['articles with different wording', t.changed, `Of these, ${t.substantive} differ by more than 15 words, which usually means the rule itself changed.${t.unpaired ? ` ${t.unpaired} more share less than a fifth of their words with the Article of the same number in the ${esc(d.base)}: they may be a different rule under that number, and nobody has read them side by side yet.` : ''}${t.tables ? ` ${t.tables} are attribution tables, not rules.` : ''} The rest are small edits to wording or numbering.`],
       ['articles added', t.added, `Rules ${d.name} has that the national code does not.`],
       ['articles removed', t.removed, `National rules ${d.name} left out.`]].concat(t.explained ? [['largest changes explained in plain words', t.explained, 'Read side by side with the national text. Open the list below.']] : []));
     const maxp = Math.max(...Object.values(d.parts).map(v => v.changed + v.added + v.removed));
@@ -72,12 +72,13 @@
       <p class="legend"><span class="seg ch"></span> changed <span class="seg ad"></span> added <span class="seg rm"></span> removed</p>
       <h3 id="list-h">Articles</h3>
       <div class="filters">
-        <div class="seg-btns" id="k">${[...(d.totals.explained ? [['explained', 'Explained']] : []), ['substantive', 'Substantive changes'], ['all', 'All changes'], ['added', 'Added'], ['removed', 'Removed']].map(([v, l], i) => `<button data-k="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+        <div class="seg-btns" id="k">${[...(d.totals.explained ? [['explained', 'Explained']] : []), ['substantive', 'Substantive changes'], ...(d.totals.unpaired ? [['unpaired', 'Not checked yet']] : []), ['all', 'All changes'], ['added', 'Added'], ['removed', 'Removed']].map(([v, l], i) => `<button data-k="${v}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
         <select id="p" aria-label="Part"><option value="">All Parts</option>${Object.keys(d.parts).map(p => `<option value="${p}">${esc(PART[p] || p)}</option>`).join('')}</select>
         <input id="q" type="search" placeholder="Search article titles…" aria-label="Search the changed provisions">
       </div>
       <div id="list"></div>`;
     let kind = d.totals.explained ? 'explained' : 'substantive';
+    const CLASS = {'reading-error': 'not a real change', unpaired: 'little shared text, not checked yet', table: 'attribution table, not a rule'};
     const NOTE = {rule: 'Real difference', renumbered: 'Different rule, same number', 'reading-error': 'Our reading error'};
     const list = () => {
       const part = $('#p').value, q = $('#q').value.toLowerCase();
@@ -89,11 +90,11 @@
         $('#list').innerHTML = items.length ? `<div class="table-wrap"><table><thead><tr><th>Article</th><th>Title</th></tr></thead><tbody>${items.map(a => `<tr><td>Division ${a.div}, ${a.art}</td><td>${esc(a.title)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Nothing matches.</p>';
         return;
       }
-      const items = d.changed.filter(c => kind === 'all' || (kind === 'explained' ? !!c.plain : c.class === 'substantive')).filter(inPart).filter(match).sort((a, b) => b.changed_words - a.changed_words);
+      const items = d.changed.filter(c => kind === 'all' || (kind === 'explained' ? !!c.plain : c.class === kind)).filter(inPart).filter(match).sort((a, b) => b.changed_words - a.changed_words);
       $('#list-h').textContent = `Changed articles (${items.length}), largest first`;
       $('#list').innerHTML = items.map(c => `
         <article class="issue ${c.class === 'substantive' ? 'medium' : 'low'}">
-          <div class="meta"><span>Division ${c.div}, ${c.art}</span><span class="pill">${c.class === 'reading-error' ? 'not a real change' : c.class}</span>${c.note ? `<span class="pill">${NOTE[c.note] || ''}</span>` : ''}<span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
+          <div class="meta"><span>Division ${c.div}, ${c.art}</span><span class="pill">${CLASS[c.class] || c.class}</span>${c.note ? `<span class="pill">${NOTE[c.note] || ''}</span>` : ''}<span class="pill">${c.changed_words} words differ</span><span class="pill">${Math.round(c.similarity * 100)}% similar</span></div>
           <h3>${esc(c.title)}</h3>${c.plain ? `
           <p class="note ${c.note === 'reading-error' ? 'err' : 'inf'}">${esc(c.plain)}</p>` : ''}
           <p class="muted">Read Article ${esc(c.art)} side by side in the official texts: <a href="${esc(d.base_url)}" rel="noopener">${esc(d.base)}</a> and <a href="${esc(d.other_url)}" rel="noopener">${esc(d.other)}</a>.</p>
