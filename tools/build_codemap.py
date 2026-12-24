@@ -117,7 +117,7 @@ for s in json.load(open('data/standards.json'))['standards']:
 std = {f"{d}|{a}": v for (d, a), v in std_of.items()}
 
 # ---- other codes: full diffs, amendment lists and national editions
-CLS = {'substantive': 'changed', 'minor': 'minor', 'editorial': 'minor', 'reading-error': 'minor', None: 'changed'}
+CLS = {'substantive': 'changed', 'minor': 'minor', 'editorial': 'minor', 'reading-error': 'minor', 'unreadable': 'minor', 'table': 'minor', None: 'changed'}
 def from_diff(d):
     st, added = {}, []
     for x in d.get('changed', []): st[f"{x['div']}|{x['art']}"] = CLS.get(x.get('class'), 'changed')
