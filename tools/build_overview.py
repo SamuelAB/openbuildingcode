@@ -35,9 +35,18 @@ for s in src['jurisdictions']:
     rows.append(r)
 order = {'own': 0, 'amend': 1, 'older': 2, 'city': 3}
 rows.sort(key=lambda r: (r['pct'] is None, -(r['pct'] or 0)))
+# national editions compared with 2020 (not a jurisdiction, so kept out of the ranking)
+editions = []
+for code, name, label, blurb in [('NBC2025', 'National code 2025', 'National Building Code 2025, compared with the 2020 edition',
+                                 'Published December 22, 2025. Find your code lists who has adopted it.')]:
+    f = ROOT / f'data/diffs/{code}.json'
+    if f.exists():
+        t = json.load(open(f))['totals']
+        editions.append({'code': code, 'name': name, 'label': label, 'blurb': blurb, 'edition': True, 'detail': 'diff',
+                         'changed': t['changed'], 'added': t['added'], 'removed': t['removed'], 'substantive': t['substantive']})
 doc = {'as_of': '2026-12-14', 'base': 'National Building Code 2020',
        'models': {'own': 'Publishes its own edition of the code', 'amend': 'Adopts the national code and lists its changes', 'older': 'Still on an older national edition', 'city': 'A city with its own code'},
        'note': 'Share of national articles changed or removed. For provinces that amend by regulation it counts provisions named in the amendments; a change to a whole Section or Part counts once, so the true share is higher (marked minimum).',
-       'rows': rows}
+       'rows': rows, 'editions': editions}
 json.dump(doc, open(ROOT / 'data/diffs/overview.json', 'w'), indent=1, ensure_ascii=False)
 for r in rows: print(r['code'], r.get('pct'), r.get('minimum'), r['model'])
