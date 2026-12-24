@@ -228,18 +228,54 @@
     const art = window.BKArt ? BKArt.rule(r) : '', tabs = tablesOf(r);
 
     const chips = (r.issues || []).filter(id => issById[id]).map(id => `<a class="chip bug" href="bugs.html#${id}" title="${esc(issById[id].title)}">bug ${id}</a>`).join(' ') + (r.applies_to ? ' <a class="chip ok" href="check.html" title="The house checker tests this rule on a 3D model">checked automatically</a>' : '');
-    return `<article class="bk-rule${art ? ' has-fig' : ''}" id="r-${r.id}" data-q="${esc((num + ' ' + r.title + ' ' + r.plain + ' ' + r.source.article).toLowerCase())}">
+    return `<article class="bk-rule${art ? ' has-fig' : ''}" id="r-${r.id}">
       <div class="bk-rt"><h4><a class="num" href="#r-${r.id}" title="Link to rule ${num}">${num}</a> ${esc(r.title)}</h4><p>${esc(r.plain)}</p>
       ${tabs.map(tableHtml).join('')}
       <p class="src">${chips}<span class="ncr"><a href="${doc.based_on.url}" title="${esc(doc.based_on.code)}, free from the National Research Council">${VOL.other ? esc(VOL.name) : 'National code'} ${cite(r)}</a></span></p></div>
       ${art ? `<figure class="bk-rf">${art}</figure>` : ''}
     </article>`;
   };
+  // ---- a section's rules are drawn when the reader comes near it (the whole book at once is about 18,000 elements).
+  // Until then the section is its heading over an empty box of about the right height.
+  // secOf: rule id -> its section; qOf: rule id -> the text the search box looks in; curQ: the search in force.
+  const EST = 150, secOf = {}, qOf = {}, secById = {};
+  let curQ = '';
+  chapters.forEach(c => c.secs.forEach((s, j) => { secById[s.id] = {c, s, j};
+    s.rules.forEach((r, k) => { secOf[r.id] = s.id; qOf[r.id] = `${c.n}.${j + 1}.${k + 1} ${r.title} ${r.plain} ${r.source.article}`.toLowerCase(); }); }));
+  const hit = r => !curQ || qOf[r.id].includes(curQ);
+  const anchors = !!(window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto'));
+  const fill = sid => {
+    const el = document.getElementById('s-' + sid), box = el && el.querySelector('.bk-rules');
+    if (!box || box.dataset.full) return;
+    const {c, s, j} = secById[sid], before = el.getBoundingClientRect();
+    box.innerHTML = s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('');
+    box.dataset.full = '1'; box.style.minHeight = '';
+    if (curQ) s.rules.forEach(r => { if (!hit(r)) document.getElementById('r-' + r.id).hidden = true; });
+    // a section above the window that changes height must not move what the reader is looking at
+    if (!anchors && before.bottom < 0) scrollBy(0, el.getBoundingClientRect().height - before.height);
+  };
+  const fillAll = () => { for (const sid in secById) fill(sid); };
+  const near = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target.id.slice(2)); } }, {rootMargin: '1200px 0px'}) : null;
+  // go to what the address names: a rule (drawn first if it is not there yet), a section or a chapter
+  const goHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    if (id.startsWith('r-') && secOf[id.slice(2)]) {
+      if (curQ && !qOf[id.slice(2)].includes(curQ)) { $('#bk-q').value = ''; search(''); }
+      fill(secOf[id.slice(2)]);
+    }
+    const t = document.getElementById(id); if (!t) return;
+    document.querySelectorAll('.bk-target').forEach(x => x.classList.remove('bk-target'));
+    if (t.classList.contains('bk-rule')) t.classList.add('bk-target');
+    t.scrollIntoView();
+    // sections drawn around it can shift the page once; land on it again when they have
+    let n = 0; const again = () => { if (Math.abs(t.getBoundingClientRect().top - 64) > 40 && n++ < 6) { t.scrollIntoView(); setTimeout(again, 120); } };
+    setTimeout(again, 120);
+  };
   $('#bk-body').innerHTML = chapters.map(c => `<section class="bk-ch" id="ch-${c.id}" data-here="${c.n} ${esc(c.title)}">
       <p class="bk-kicker">Chapter ${c.n}</p><h2>${esc(c.title)}</h2><p class="bk-q">${esc(c.q)}</p><p class="bk-intro">${esc(c.text)}</p>
       ${FIGS[c.id] ? `<figure class="bk-chfig">${FIGS[c.id]()}</figure>` : ''}
       ${c.secs.map((s, j) => `<section class="bk-sec" id="s-${s.id}" data-here="${c.n}.${j + 1} ${esc(s.title)}"><h3><span class="num">${c.n}.${j + 1}</span> ${esc(s.title)} <span class="cnt">${s.rules.length} rule${s.rules.length > 1 ? 's' : ''}</span></h3>
-        ${s.rules.map((r, k) => rule(r, `${c.n}.${j + 1}.${k + 1}`)).join('')}</section>`).join('')}
+        <div class="bk-rules" style="min-height:${s.rules.length * EST}px"></div></section>`).join('')}
     </section>`).join('') +
     (MAPVOL ?
     `<section class="bk-ch" id="to-do" data-here="${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}"><p class="bk-kicker">Coverage</p><h2>${cov.rewritten === cov.articles ? 'Coverage map' : 'Still to rewrite'}</h2>
@@ -271,17 +307,26 @@
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, {passive: true});
 
-  // ---- search
-  $('#bk-q').addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase(); let n = 0;
-    document.querySelectorAll('.bk-rule').forEach(a => { a.hidden = !!q && !a.dataset.q.includes(q); if (q && !a.hidden) n++; });
-    document.querySelectorAll('.bk-sec').forEach(s => { s.hidden = !!q && !s.querySelector('.bk-rule:not([hidden])'); });
+  // ---- search: looks in the rule text itself, so it also finds rules that are not drawn yet
+  function search(raw) {
+    const q = raw.trim().toLowerCase(); let n = 0; curQ = q;
+    for (const sid in secById) {
+      const {s} = secById[sid], el = document.getElementById('s-' + sid), box = el.querySelector('.bk-rules');
+      const m = q ? s.rules.filter(hit).length : s.rules.length; if (q) n += m;
+      el.hidden = !m;
+      if (box.dataset.full) s.rules.forEach(r => { document.getElementById('r-' + r.id).hidden = !hit(r); });
+      else box.style.minHeight = m * EST + 'px';
+    }
     document.querySelectorAll('.bk-ch').forEach(c => { if (c.id !== 'to-do') c.classList.toggle('dim', !!q && !c.querySelector('.bk-sec:not([hidden])')); });
     count.textContent = q ? `${n} rule${n === 1 ? '' : 's'}` : '';
     if (q) { const first = document.querySelector('.bk-ch:not(.dim)'); if (first && first.id !== 'to-do') window.scrollTo({top: first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 8}); }
     spy();
-  });
-  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+  $('#bk-q').addEventListener('input', e => search(e.target.value));
+  if (near) document.querySelectorAll('.bk-sec').forEach(el => near.observe(el)); else fillAll();
+  addEventListener('beforeprint', fillAll);
+  addEventListener('hashchange', goHash);
+  goHash();
   spy();
 
   // ---- still to rewrite: the code map graphic, housing part only
