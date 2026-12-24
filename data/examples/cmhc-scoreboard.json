@@ -4,25 +4,25 @@
  "owner": "Canada Mortgage and Housing Corporation (CMHC)",
  "built_by": "tools/score_catalogue.js",
  "run_on": "2026-12-24",
- "reader": "2.2.0",
+ "reader": "2.3.0",
  "engine": "1.2.0",
  "totals": {
   "designs": 52,
   "models": 53,
-  "checks": 7725,
-  "pass": 4124,
-  "fail": 102,
+  "checks": 7728,
+  "pass": 4130,
+  "fail": 99,
   "missing": 3373,
   "person": 126,
-  "designs_with_fail": 15,
+  "designs_with_fail": 14,
   "designs_without_rooms": 24,
   "designs_with_alarms": 0,
   "rules_automated": 100,
   "rules_reached": 84,
   "rules_answered": 53,
   "verdicts": {
-   "drawings": 11,
    "model": 82,
+   "drawings": 8,
    "person": 9
   },
   "agree": {
@@ -63,6 +63,13 @@
    ],
    "checks": 4,
    "what": "Two stairs that each lead to one upstairs home were taken for shared stairs. The checker now asks who uses them."
+  },
+  {
+   "designs": [
+    "cmhc-ab-rowhouse-01"
+   ],
+   "checks": 3,
+   "what": "A niche off the hall, 769 mm wide with no door in it, was taken for the hallway itself. The hallway is 879 mm or wider everywhere people walk."
   },
   {
    "designs": [
@@ -300,8 +307,8 @@
   {
    "id": "cmhc-ab-rowhouse-01",
    "file": 0,
-   "pass": 110,
-   "fail": 3,
+   "pass": 116,
+   "fail": 0,
    "missing": 70,
    "person": 1,
    "rooms": 40,
@@ -313,23 +320,7 @@
     "sprinklered": false,
     "sprinklers_stated": false
    },
-   "fails": [
-    {
-     "rule": "hallway-width",
-     "title": "Hallways inside a home",
-     "provision": "9.5.4.1.(1)",
-     "amended_here": false,
-     "checks": 3,
-     "fact": "hallway_width",
-     "actual": [
-      769
-     ],
-     "test": "min",
-     "required": 860,
-     "verdict": "drawings",
-     "note": "One spot in the hall, at an alcove, is 769 mm wide in the model and in the drawings. The rest is 900 mm. Whether an alcove counts as the hallway is a matter of reading."
-    }
-   ],
+   "fails": [],
    "title": "Rowhouse 01",
    "region": "ab",
    "region_name": "Alberta",

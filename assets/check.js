@@ -266,6 +266,14 @@
     render(last);
   }
 
+  // ---------- drawings of what was measured (assets/checkfig.js) ----------
+  // one per failed size; for a hallway also when it passes, so the widths can be checked by eye
+  function figure(parsed, e, checks, caption) {
+    const c = (checks || []).find(x => !x.ok && x.test !== 'condition') || (checks || []).find(x => x.fact === 'hallway_width');
+    const d = c && e && OBCFig.draw(parsed, { id: e.id, facts: e.facts }, c, unitOf(c.fact));
+    return d ? `<figure class="cf-fig">${d.svg}<figcaption>${caption ? `<b>${caption}</b>` : ''}${d.key.map(([k, t]) => `<span>${k ? `<i class="cf-k ${k}"></i>` : ''}${esc(t)}</span>`).join('')}</figcaption></figure>` : '';
+  }
+
   // ---------- render ----------
   function render({ parsed, report, ap, ms }) {
     const res = report.results.filter(r => r.status !== 'not-applicable');
@@ -330,8 +338,12 @@
         const rs = by('fail').filter(r => r.rule === id), r0 = rs[0];
         const items = rs.map(r => { const v = (r.checks || []).filter(c => !c.ok).map(c => c.test === 'condition' ? says(c) : typeof c.actual === 'boolean' ? '' : fmt(c.fact, c.actual)).filter(Boolean).join(', '); return go(r.element, elOf[r.element]?.label || 'part') + (v ? ': ' + esc(v) : ''); });
         const c0 = (r0.checks || []).find(c => !c.ok);
+        // the first four that look different; every other one is drawn beside its own check further down
+        const drawn = new Map();
+        for (const r of rs) { const e = elOf[r.element], fig = figure(parsed, e, r.checks), key = fig.replace(/cf\d+/g, ''); if (fig && !drawn.has(key)) drawn.set(key, figure(parsed, e, r.checks, esc(e.label))); }
+        const figs = drawn.size ? `<div class="cf-row">${[...drawn.values()].slice(0, 4).join('')}</div>` : '';
         const need = c0 && (c0.test === 'min' || c0.test === 'max') ? `${label(c0.fact)} must be ${c0.test === 'min' ? 'at least' : 'at most'} ${fmt(c0.fact, c0.required)}` : c0 && c0.test === 'equals' ? (typeof c0.required === 'boolean' ? `Required: ${label(c0.fact).replace(/^./, x => x.toLowerCase())}` : `${label(c0.fact)} must be ${fmt(c0.fact, c0.required)}`) : '';
-        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r0.title)}</a></b> <span class="ck-art">${esc(r0.source.provision)}</span>${r0.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br>${need ? esc(need) + '. ' : ''}Fails on ${items.slice(0, 6).join('; ')}${items.length > 6 ? `; and ${items.length - 6} more` : ''}.</li>`;
+        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r0.title)}</a></b> <span class="ck-art">${esc(r0.source.provision)}</span>${r0.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br>${need ? esc(need) + '. ' : ''}Fails on ${items.slice(0, 6).join('; ')}${items.length > 6 ? `; and ${items.length - 6} more` : ''}.${figs}</li>`;
       }).join('')}</ul></div>`;
     }
 
@@ -416,7 +428,7 @@
         const c = s => rs.filter(r => r.status === s).length;
         h += `<details class="ck-el ${st}" id="el-${esc(e.id)}"${st === 'no' || st === 'miss' ? ' open' : ''}>
           <summary><span class="ck-dot ${st}"></span><b>${esc(e.label)}</b> <span class="fine">${[c('fail') ? `<span class="ck-no">${c('fail')} failed</span>` : '', c('missing-info') ? `${c('missing-info')} waiting on a fact` : '', c('not-automated') ? `${c('not-automated')} unclear` : '', `${c('pass')} passed`].filter(Boolean).join(', ')}</span></summary>
-          <ul class="ck-rows">${rs.map(r => line(r)).join('')}</ul>
+          <ul class="ck-rows">${rs.map(r => line(r, r.status === 'fail' || k === 'hallway' ? figure(parsed, e, r.checks) : '')).join('')}</ul>
           ${shown.length ? `<details class="ck-facts"><summary>${plural(shown.length, 'fact')} read for this ${one}</summary><ul>${shown.map(k2 => `<li><span>${esc(label(k2))}</span> <b>${esc(fmt(k2, e.facts[k2]))}</b> ${chip(pv[k2])} <span class="fine">${pv[k2] ? esc(pv[k2].note || '') : ''}</span></li>`).join('')}</ul></details>` : ''}
         </details>`;
       }
@@ -503,7 +515,7 @@
 
 
   function provision(r) { const s = r.source || {}; return (s.division === 'A' ? 'Division A, ' : '') + (s.sentences || []).map(x => s.article + x).join(', ') || s.article; }
-  function line(r) {
+  function line(r, fig) {
     const [t, c] = STATUS[r.status];
     const fails = (r.checks || []).filter(x => !x.ok), oks = (r.checks || []).filter(x => x.ok);
     let what = '';
@@ -512,7 +524,7 @@
     else if (r.status === 'missing-info') what = `Waiting on: ${r.missing.map(m => esc(label(m))).join(', ')}`;
     else what = esc((r.not_automated || []).join(' ') + (oks.length ? ` The numbers pass: ${oks.map(says).join('. ')}.` : ''));
     if ((r.site_checks || []).length) what += ` <span class="ck-onsite">On site: ${esc(r.site_checks.join(' '))}</span>`;
-    return `<li class="ck-row ${c}"><span class="ck-chip ${c}">${t}</span><span class="ck-rule"><a href="code.html#r-${esc(r.rule)}">${esc(r.title)}</a> <span class="ck-art">${esc(r.source.provision)}</span>${r.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br><span class="ck-what">${what}</span></span></li>`;
+    return `<li class="ck-row ${c}"><span class="ck-chip ${c}">${t}</span><span class="ck-rule"><a href="code.html#r-${esc(r.rule)}">${esc(r.title)}</a> <span class="ck-art">${esc(r.source.provision)}</span>${r.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br><span class="ck-what">${what}</span>${fig || ''}</span></li>`;
   }
 
   function plans(parsed, res, elStatus) {
@@ -527,11 +539,15 @@
     const cen = p => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
     const bedFail = new Set(res.filter(r => r.rule === 'smoke-alarms-bedrooms' && r.status === 'fail').map(r => r.element));
     const storeyFail = new Map(res.filter(r => (r.rule === 'smoke-alarms-placement' || r.rule === 'smoke-alarms-hallway') && r.status === 'fail').map(r => [r.element + '|' + r.rule, true]));
+    const widthFail = new Map(res.filter(r => r.status === 'fail').flatMap(r => (r.checks || []).filter(c => !c.ok && c.fact === 'hallway_width').map(c => [r.element, c.required])));
     const svgs = P.map(p => {
       let s = '';
       for (const r of p.rooms) {
         const st = elStatus(r.id);
-        s += poly(r.pts, 'pl-room' + (st !== 'na' ? ' bed ' + st : ''), st !== 'na' ? `data-go="${esc(r.id)}"` : '');
+        // a hallway that is only too narrow in places: colour those places, not all of it
+        const narrow = r.widths && widthFail.get(r.id), only = narrow && res.filter(x => x.element === r.id && x.status === 'fail').length === 1;
+        s += poly(r.pts, 'pl-room' + (st !== 'na' ? ' bed ' + (only ? 'ok' : st) : ''), st !== 'na' ? `data-go="${esc(r.id)}"` : '');
+        if (narrow) for (const w of OBCFig.stretches(r, narrow)) if (w.counted && Math.round(w.w) < narrow) s += `<g data-go="${esc(r.id)}"><title>${Math.round(w.w)} mm wide, needs ${narrow} mm</title>${poly(w.rect, 'pl-narrow')}</g>`;
       }
       for (const i of p.items) {
         const st = elStatus(i.id);

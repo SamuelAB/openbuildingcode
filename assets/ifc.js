@@ -11,7 +11,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCIfc = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '2.2.0';
+  const VERSION = '2.3.0';
 
   // ---------- 1. STEP file: index every entity, parse attributes on demand ----------
   function index(text) {
@@ -234,29 +234,62 @@
   const bboxOf = pts => { if (!pts.length) return null; const b = { x0: Infinity, y0: Infinity, z0: Infinity, x1: -Infinity, y1: -Infinity, z1: -Infinity }; for (const p of pts) { b.x0 = Math.min(b.x0, p[0]); b.x1 = Math.max(b.x1, p[0]); b.y0 = Math.min(b.y0, p[1]); b.y1 = Math.max(b.y1, p[1]); b.z0 = Math.min(b.z0, p[2] || 0); b.z1 = Math.max(b.z1, p[2] || 0); } return b; };
   const polyArea = pts => { let a = 0; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) a += (pts[j][0] + pts[i][0]) * (pts[j][1] - pts[i][1]); return Math.abs(a) / 2; };
   const centroid = pts => [pts.reduce((s, q) => s + q[0], 0) / pts.length, pts.reduce((s, q) => s + q[1], 0) / pts.length];
-  // Narrowest clear width of a room outline: the smallest distance between two walls that face each other along at
-  // least `minRun` of their length. A pinch shorter than that (a door frame, a column) is not counted as the width.
-  function clearWidth(raw, minRun) {
+  // The clear widths along a hallway, from its outline in mm: every stretch where two walls face each other with nothing
+  // in between, as { w: width, run: length, rect: its four corners, line: the two ends of the measurement, counted, why }.
+  // Not counted as the hallway's width:
+  //   'short'    a pinch less than 900 mm long, such as a door recess or a column
+  //   'nook'     the same, in a corner nobody walks through
+  //   'dead-end' a small niche (up to 1.5 m deep) with no door, stair or open side in it, so nobody has to walk through it
+  // `openings` are the points where people enter or leave. With none known, nothing can be called a niche.
+  const RUN_MIN = 900, NICHE_MAX = 1500;
+  function passages(raw, openings) {
     // drop points that sit on a straight wall (exporters split one wall into several segments)
-    let pts = raw.filter((p, i) => { const q = raw[(i + 1) % raw.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6; });
+    let pts = raw.filter((p, i) => { const q = raw[(i + 1) % raw.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3; });
     pts = pts.filter((p, i) => { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length]; const cr = (p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0]); return Math.abs(cr) > 1e-3 * Math.hypot(p[0] - a[0], p[1] - a[1]) * Math.hypot(b[0] - p[0], b[1] - p[1]); });
-    let best = null; const n = pts.length;
+    const n = pts.length, out = [];
+    const crosses = (p, q, skip) => { for (let k = 0; k < n; k++) { if (skip.includes(k)) continue; const c = pts[k], d = pts[(k + 1) % n], s = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]); if (s(p, q, c) * s(p, q, d) < 0 && s(c, d, p) * s(c, d, q) < 0) return true; } return false; };
     for (let i = 0; i < n; i++) {
-      const a = pts[i], b = pts[(i + 1) % n]; const ux = b[0] - a[0], uy = b[1] - a[1]; const L = Math.hypot(ux, uy); if (L < minRun) continue;
-      const dx = ux / L, dy = uy / L;
+      const a = pts[i], b = pts[(i + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 300) continue;
+      const dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L, T = p => (p[0] - a[0]) * dx + (p[1] - a[1]) * dy, N = p => (p[0] - a[0]) * -dy + (p[1] - a[1]) * dx;
+      const at = (t, v) => [a[0] + dx * t - dy * v, a[1] + dy * t + dx * v];
       for (let j = i + 1; j < n; j++) {
-        const c = pts[j], d = pts[(j + 1) % n]; const vx = d[0] - c[0], vy = d[1] - c[1]; const L2 = Math.hypot(vx, vy); if (L2 < minRun) continue;
+        const c = pts[j], d = pts[(j + 1) % n], vx = d[0] - c[0], vy = d[1] - c[1], L2 = Math.hypot(vx, vy); if (L2 < 300) continue;
         if ((dx * vx + dy * vy) / L2 > -0.985) continue; // must run the opposite way: two sides of one passage
-        const t0 = (c[0] - a[0]) * dx + (c[1] - a[1]) * dy, t1 = (d[0] - a[0]) * dx + (d[1] - a[1]) * dy;
-        const lo = Math.max(0, Math.min(t0, t1)), hi = Math.min(L, Math.max(t0, t1)); if (hi - lo < minRun) continue;
-        const dist = Math.abs((c[0] - a[0]) * -dy + (c[1] - a[1]) * dx); if (dist < 1e-6) continue;
-        const tm = (lo + hi) / 2, sgn = ((c[0] - a[0]) * -dy + (c[1] - a[1]) * dx) > 0 ? 1 : -1;
-        const mid = [a[0] + dx * tm - dy * sgn * dist / 2, a[1] + dy * tm + dx * sgn * dist / 2];
-        if (!inside(mid, pts)) continue;
-        if (best === null || dist < best) best = dist;
+        const lo = Math.max(0, Math.min(T(c), T(d))), hi = Math.min(L, Math.max(T(c), T(d))), v = N(c); if (hi - lo < 300 || Math.abs(v) < 1) continue;
+        // where something sticks out between the two walls, the stretch stops and starts again after it
+        const cuts = [lo, ...pts.map(T).filter(t => t > lo + 1 && t < hi - 1).sort((x, y) => x - y), hi];
+        let from = null;
+        for (let k = 0; k < cuts.length; k++) {
+          const m = (cuts[k] + cuts[k + 1]) / 2, clear = k + 1 < cuts.length && inside(at(m, v / 2), pts) && !crosses(at(m, 0), at(m, v), [i, j]);
+          if (clear && from === null) from = cuts[k];
+          if (!clear && from !== null) { const to = cuts[k], run = to - from; if (run >= 300) out.push({ w: Math.abs(v), run, rect: [at(from, 0), at(to, 0), at(to, v), at(from, v)], line: [at((from + to) / 2, 0), at((from + to) / 2, v)], counted: run >= RUN_MIN, why: run >= RUN_MIN ? null : 'short' }); from = null; }
+        }
       }
     }
-    return best;
+    out.sort((x, y) => x.w - y.w);
+    if (openings && openings.length) {
+      // a coarse floor grid: take the stretch away and see from which of its two ends an opening can still be reached
+      const C = 50, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs) - C, y0 = Math.min(...ys) - C;
+      const W = Math.ceil((Math.max(...xs) - x0) / C) + 2, H = Math.ceil((Math.max(...ys) - y0) / C) + 2;
+      const cell = p => Math.floor((p[0] - x0) / C) + W * Math.floor((p[1] - y0) / C), mid = k => [x0 + (k % W + 0.5) * C, y0 + (Math.floor(k / W) + 0.5) * C];
+      let floor = null;
+      for (const s of out) {
+        if (s.run > NICHE_MAX || W * H > 4e5) continue;
+        floor = floor || Uint8Array.from({ length: W * H }, (_, k) => inside(mid(k), pts) ? 1 : 0);
+        const [p, q, , r] = s.rect, ux = (q[0] - p[0]) / s.run, uy = (q[1] - p[1]) / s.run, vx = (r[0] - p[0]) / s.w, vy = (r[1] - p[1]) / s.w;
+        const uv = z => [(z[0] - p[0]) * ux + (z[1] - p[1]) * uy, (z[0] - p[0]) * vx + (z[1] - p[1]) * vy], within = (z, e) => { const [t, o] = uv(z); return t > -e && t < s.run + e && o > -e && o < s.w + e; };
+        if (openings.some(o => within(o, C))) continue; // a door, a stair or an open side in the stretch itself
+        const goal = new Set(openings.map(cell)), leads = end => {
+          const seen = new Set(), todo = [];
+          for (let o = C / 2; o < s.w; o += C) { const t = end ? s.run + 1.5 * C : -1.5 * C, k = cell([p[0] + ux * t + vx * o, p[1] + uy * t + vy * o]); if (floor[k] && !seen.has(k)) { seen.add(k); todo.push(k); } }
+          while (todo.length) { const k = todo.pop(); if (goal.has(k)) return true; for (const m of [k - 1, k + 1, k - W, k + W]) if (floor[m] && !seen.has(m) && !within(mid(m), C / 2)) { seen.add(m); todo.push(m); } }
+          return false;
+        };
+        const ends = [leads(false), leads(true)];
+        if (ends[0] !== ends[1]) { s.why = s.counted ? 'dead-end' : 'nook'; s.counted = false; }
+      }
+    }
+    return out;
   }
   // Smallest rectangle around a set of plan points: [long side, short side]. Tries the direction of every hull edge.
   function minRect(pts2) {
@@ -811,6 +844,30 @@
       const over = ceilings.filter(k => k.x0 <= c[0] && c[0] <= k.x1 && k.y0 <= c[1] && c[1] <= k.y1 && k.z0 > bst.elev + 1500 && k.z0 < top).sort((x, y) => x.z0 - y.z0)[0];
       return over ? { v: Math.round(over.z0 - bst.elev), from: 'derived', note: `The ceiling drawn over the middle of the room (${over.name || 'IfcCovering'}) is ${Math.round(over.z0 - bst.elev)} mm above the floor level` } : null;
     }
+    // Where people enter or leave a room, as points in mm just inside it: its doors, stairs that start or end there, and
+    // sides it shares with another room with no wall between them.
+    const stairPts = [];
+    for (const x of M.all('IFCSTAIR', 'IFCSTAIRFLIGHT')) { const p = shapePoints(M, x).map(q => q.map(mm)), z = bboxOf(p); if (z) stairPts.push({ pts: p, z0: z.z0, z1: z.z1 }); }
+    function openingsOf(b) {
+      const O = b.outline.pts.map(p => [mm(p[0]), mm(p[1])]), out = [], st = storeys.find(s => s.id === b.storey);
+      for (const d of doors) if (d.rooms.includes(b)) {
+        const m = d.mid.map(mm), T = placementMatrix(M, M.deref(d.e.args[5])), o = apply(T, [0, 0, 0]), y = apply(T, [0, 1, 0]), v = [y[0] - o[0], y[1] - o[1]];
+        for (const k of [1, -1]) for (let t = 50; t <= 500; t += 50) { const q = [m[0] + v[0] * t * k, m[1] + v[1] * t * k]; if (inside(q, O)) { out.push(q); break; } }
+      }
+      if (st) for (const x of stairPts) if (Math.min(Math.abs(x.z0 - st.elev), Math.abs(x.z1 - st.elev)) < 400) for (const p of x.pts) {
+        if (Math.abs(p[2] - st.elev) > 400) continue; // the rest of the flight passes above or below this floor
+        if (inside(p, O)) out.push(p); else for (const [i, j] of [[100, 0], [-100, 0], [0, 100], [0, -100]]) if (inside([p[0] + i, p[1] + j], O)) out.push([p[0] + i, p[1] + j]);
+      }
+      const others = rooms.filter(r => r !== b && r.storey === b.storey && r.outline).map(r => r.outline.pts.map(p => [mm(p[0]), mm(p[1])]));
+      O.forEach((p, i) => {
+        const q = O[(i + 1) % O.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        for (let t = 50; t < L; t += 100) {
+          const m = [p[0] + (q[0] - p[0]) * t / L, p[1] + (q[1] - p[1]) * t / L], v = [(q[1] - p[1]) / L, (p[0] - q[0]) / L];
+          for (const k of [1, -1]) { const near = [m[0] + v[0] * 40 * k, m[1] + v[1] * 40 * k]; if (inside(near, O) && others.some(o => inside([m[0] - v[0] * 40 * k, m[1] - v[1] * 40 * k], o))) out.push(near); }
+        }
+      });
+      return out;
+    }
     const roomList = [];
     for (const b of rooms) {
       const stName = (storeys.find(s => s.id === b.storey) || {}).name || '';
@@ -823,8 +880,12 @@
       let kind = 'room', parts = [b.id];
       if (b.type === 'hallway') {
         kind = 'hallway';
-        const cw = b.outline ? clearWidth(b.outline.pts, 900 / S) : null;
-        if (cw !== null) { f.hallway_width = Math.round(mm(cw)); note(id, 'hallway_width', 'derived', 'The narrowest distance between two facing walls of the room outline, where they face each other for at least 900 mm (a shorter pinch, such as a door recess, is not counted)'); }
+        const widths = b.outline ? passages(b.outline.pts.map(p => [mm(p[0]), mm(p[1])]), openingsOf(b)) : [], cw = widths.find(w => w.counted);
+        if (cw) {
+          f.hallway_width = Math.round(cw.w); b.widths = widths;
+          const niche = widths.find(w => w.why === 'dead-end' && w.w < cw.w);
+          note(id, 'hallway_width', 'derived', 'The narrowest distance between two facing walls of the room outline, where they face each other for at least 900 mm (a shorter pinch, such as a door recess, is not counted)' + (niche ? `. A niche ${Math.round(niche.w)} mm wide is left out: it has no door or stair in it, so nobody walks through it` : ''));
+        }
         const [pc, from, why] = publicCorridor(b);
         if (pc !== undefined) { f.public_corridor = pc; b.public = pc; note(id, 'public_corridor', from, why); }
         // the bathroom doors off this hallway, and which kinds of fixture the wide ones lead to
@@ -1473,7 +1534,8 @@
     // drawing data: storeys with room outlines, alarm points, window points
     const plan = floors.map(st => ({
       id: st.id, guid: st.guid, name: st.name, elev: st.elev,
-      rooms: (rooms.length ? rooms : spaces).filter(s => s.storey === st.id && s.outline).map(s => ({ id: s.guid, label: s.label, type: s.type, bedroom: s.bedroom, hall: s.hall, pts: s.outline.pts.map(p => [mm(p[0]), mm(p[1])]) })),
+      rooms: (rooms.length ? rooms : spaces).filter(s => s.storey === st.id && s.outline).map(s => ({ id: s.guid, label: s.label, type: s.type, bedroom: s.bedroom, hall: s.hall, pts: s.outline.pts.map(p => [mm(p[0]), mm(p[1])]), ...(s.widths ? { widths: s.widths } : {}) })),
+      doors: doors.filter(d => d.storey === st.id && d.w !== null).map(d => { const T = placementMatrix(M, M.deref(d.e.args[5])), o = apply(T, [0, 0, 0]), x = apply(T, [1, 0, 0]); return { id: d.guid, w: d.w, pt: [mm(d.mid[0]), mm(d.mid[1])], dir: [x[0] - o[0], x[1] - o[1]], rooms: d.rooms.filter(Boolean).map(r => r.guid) }; }),
       alarms: alarms.filter(a => a.storey === st.id).map(a => ({ id: a.guid, name: a.name, pt: [mm(a.pt[0]), mm(a.pt[1])] })),
       items: elements.filter(e => e._storey === st.id && e._outline).map(e => ({ id: e.id, kind: e.kind, label: e.label, pts: e._outline.pts.map(p => [mm(p[0]), mm(p[1])]) }))
     }));
@@ -1492,5 +1554,5 @@
     };
   }
 
-  return { VERSION, read, index, parseArgs, ZONING_PARAMS };
+  return { VERSION, read, index, parseArgs, passages, ZONING_PARAMS };
 });
