@@ -80,3 +80,9 @@ Facts (`data/code/facts.json`) are the shared vocabulary: what a person enters, 
 5. **The 2025 national code,** once provinces adopt it.
 
 Each batch is checked against the official text before it is published, and every ambiguity found is logged as a bug.
+
+### Number check, December 24, 2026
+
+`tools/check_numbers.py` takes every number in the plain wording of the National Building Code rewrite (sizes, counts, temperatures, areas) and looks for it in the official Article the rule cites. Of 3,233 numbers in 1,425 rules, 3,127 are in the cited Article and 91 more are in the same Section, in a table or a neighbouring Article the rule also covers. The last 15 were read by hand: each is a unit conversion (600 mm written as 0.6 m, 1.3 kN as about 130 kg), a rounding (9.52 mm bolts written as 9.5) or an example taken from a table in another Part. No wrong number was found. The counts are in `data/code/number-check.json`.
+
+This check finds a mistyped or invented number. It does not show that a number sits beside the right condition, or that the rewrite left nothing out. Only a reader who knows the code can do that, and no code professional has reviewed Clear Code yet.
