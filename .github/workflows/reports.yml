@@ -1,0 +1,38 @@
+name: Bug reports waiting
+
+# Once a day, asks the site how many reports from its form nobody has handled yet (a number, never their text).
+# When there are some, it opens an issue assigned to the owner, so GitHub emails them; it closes the issue when the list is empty.
+
+on:
+  schedule:
+    - cron: '7 13 * * *'   # every day, 08:07 Montreal time (EST)
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  waiting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const r = await fetch('https://openbuildingcode.ca/api/report', { headers: { 'user-agent': 'openbuildingcode daily report check' } });
+            if (!r.ok) throw new Error(`The report form's server answered ${r.status}.`);
+            const { enabled, waiting } = await r.json();
+            if (!enabled) throw new Error('The report form is switched off: its database is not connected.');
+            const { owner, repo } = context.repo, label = 'reports-waiting';
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label })).data[0];
+            const title = `Bug reports waiting: ${waiting}`;
+            if (!waiting) {
+              if (open) await github.rest.issues.update({ owner, repo, issue_number: open.number, state: 'closed' });
+            } else if (!open) {
+              await github.rest.issues.create({ owner, repo, title, labels: [label], assignees: [owner],
+                body: 'People sent reports from the form on the site. Read them in the private viewer: https://visitor-log.samuelab.workers.dev/reports' });
+            } else if (open.title !== title) {
+              const before = Number(open.title.split(': ')[1]) || 0;
+              await github.rest.issues.update({ owner, repo, issue_number: open.number, title });
+              if (waiting > before) await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `${waiting} reports are waiting now.` });
+            }

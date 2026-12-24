@@ -251,6 +251,14 @@ form.report .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media (max-width:640px){form.report .row{grid-template-columns:1fr}}
 form.report .hp{position:absolute;left:-9999px}
 form.report button{font:inherit;cursor:pointer}
+form.report button:disabled{opacity:.55;cursor:default}
+form.report textarea.short{min-height:4rem}
+form.report [aria-invalid]{border-color:var(--bad)}
+form.report .pick{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+form.report .pick legend{font-weight:600;padding:0;margin-bottom:4px}
+form.report .pick label{font-weight:400;margin:0;display:flex;align-items:center;gap:8px;min-height:28px}
+form.report .pick input{width:auto}
+#r-captcha:not(:empty){margin-top:14px}
 .note{padding:10px 14px;border-radius:var(--r);margin:14px 0}
 .note.ok{background:var(--good-soft);color:var(--good)}
 .note.err{background:var(--bad-soft);color:var(--bad)}

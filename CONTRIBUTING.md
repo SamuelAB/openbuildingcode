@@ -2,7 +2,9 @@
 
 Anyone can report one: designers, contractors, inspectors, owners.
 
-**On GitHub:** open an issue with the [Building code bug form](https://github.com/SamuelAB/openbuildingcode/issues/new?template=code-bug.yml). You need a free GitHub account. Step-by-step help is on the [Report a bug](report.html) page.
+**On this site:** fill in the form on the [Report a bug](report.html) page. You do not need an account.
+
+**On GitHub:** open an issue with the [Building code bug form](https://github.com/SamuelAB/openbuildingcode/issues/new?template=code-bug.yml). You need a free GitHub account.
 
 **Directly:** add an entry to `data/issues.json` and open a pull request. Fields:
 
