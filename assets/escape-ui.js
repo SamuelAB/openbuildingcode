@@ -70,8 +70,11 @@
   function update() {
     const inp = read();
     $('bedrooms-row').hidden = inp.use !== 'apartments';
-    const bad = FIELDS.filter(f => $(f).type === 'number' && !(Number($(f).value) >= 0)).concat(inp.storeys < 1 || inp.exits < 1 ? ['storeys'] : []);
-    if (bad.length) { $('esc-out').innerHTML = '<p class="fine">Fill every number to see the result.</p>'; return; }
+    // every number must sit inside its box's own limits: a negative width or a million storeys has no answer
+    const bad = FIELDS.filter(f => { const el = $(f); if (el.type !== 'number') return false; const v = el.value === '' ? NaN : Number(el.value); return !isFinite(v) || v < +el.min || (el.max !== '' && v > +el.max); });
+    if (bad.length) {
+      const el = $(bad[0]), name = el.closest('label').firstChild.textContent.trim();
+      $('esc-out').innerHTML = `<p class="fine">${el.value === '' ? 'Fill every number to see the result.' : `"${esc(name)}" must be between ${el.min} and ${el.max}.`}</p>`; return; }
     const keep = meta();
     const r = E.run(inp); last = r;
     const ref = r.reference;

@@ -20,7 +20,7 @@
   const bugIds = [...new Set(rules.flatMap(r => r.issues || []))].filter(id => issById[id]);
   const pct = Math.round(100 * (1 - st.clear_words / st.original_words));
   $('#code-stats').innerHTML = [
-    [fmt(st.articles), 'articles of the rules for houses and small buildings (Part 9) on this page', 'An article is one numbered rule of the code, such as 9.8.4.1 on stair dimensions. All four national codes are rewritten in <a href="book.html">Clear Code</a>.'],
+    [fmt(Object.keys(st.original_words_by_article).concat(Object.keys(st.not_compared || {})).filter(a => a.startsWith('9.')).length), 'articles of the rules for houses and small buildings (Part 9) on this page', 'An article is one numbered rule of the code, such as 9.8.4.1 on stair dimensions. All four national codes are rewritten in <a href="book.html">Clear Code</a>.'],
     [fmt(rules.length), 'plain-language rules', 'Articles that say one thing together become one rule here.'],
     [pct + '%', 'shorter than the original', 'For the same articles, counted in words, leaving out the lookup table of objectives. The bars below show it.'],
     [bugIds.length, 'bugs tied to the rules on this page', 'Places where the national text is unclear or contradicts itself. All the wording errors we found are on the <a href="bugs.html?kind=wording">Bugs page</a>.']

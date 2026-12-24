@@ -18,7 +18,7 @@
   // element id -> worst bucket, then object id -> worst bucket
   function objectStatus(parts, results) {
     // a part fails if any check fails; is unclear if a fact is missing or no check could be made;
-    // otherwise it passes every check a computer can make (rules that need a person are listed apart)
+    // otherwise it passes every check this checker runs (rules that need a person are listed apart)
     const seen = {};
     for (const r of results) { const x = seen[r.element] || (seen[r.element] = {}); x[r.status] = true; }
     const byEl = {};

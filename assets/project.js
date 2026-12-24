@@ -261,19 +261,21 @@ if missing:
     ans.uses = usesOf(ans); delete ans.use;
     $('#pj-uses').innerHTML = USES.map(([k, n, eg, , col]) => `<label class="pj-use" style="--c:${col}"><input type="checkbox" value="${k}"${ans.uses.includes(k) ? ' checked' : ''}>${icon(k)}<span><b>${esc(n)}</b><small>${esc(eg)}</small></span></label>`).join('');
     $('#pj-uses').addEventListener('change', () => { ans.uses = [...document.querySelectorAll('#pj-uses input:checked')].map(i => i.value); render(); });
+    // a number outside the box's own limits (a negative area, 0 storeys) counts as not answered
+    const inRange = el => { const v = el.value === '' ? NaN : Number(el.value); return isFinite(v) && !(el.min !== '' && v < +el.min) && !(el.max !== '' && v > +el.max) ? v : undefined; };
     const F = { homes: $('#pj-homes'), suite: $('#pj-suite'), storeys: $('#pj-storeys'), bedrooms: $('#pj-bedrooms'), lot: $('#pj-lot'), sprinklered: $('#pj-spr'), combustible: $('#pj-comb') };
     for (const k in F) { if (F[k].type === 'checkbox') F[k].checked = !!ans[k]; else F[k].value = ans[k] ?? ''; }
     // every keystroke counts: nobody should have to press Enter to see the answer
     // ('input' only: a second redraw on 'change' would replace a button in the middle of a click)
     for (const k in F) for (const ev of ['input']) F[k].addEventListener(ev, () => {
-      ans[k] = F[k].type === 'checkbox' ? F[k].checked : (F[k].value === '' ? undefined : Number(F[k].value));
+      ans[k] = F[k].type === 'checkbox' ? F[k].checked : inRange(F[k]);
       render();
     });
     // footprint in square metres or square feet; the parameter is always written in m²
     const A = $('#pj-area'), AU = $('#pj-area-unit');
     const shownArea = () => ans.area === undefined ? '' : ans.area_unit === 'ft2' ? Math.round(ans.area / M2_PER_FT2) : +ans.area.toFixed(1);
     AU.value = ans.area_unit === 'ft2' ? 'ft2' : 'm2'; A.value = shownArea();
-    const readArea = () => { const v = A.value === '' ? undefined : Number(A.value); ans.area = v === undefined || !isFinite(v) ? undefined : ans.area_unit === 'ft2' ? +(v * M2_PER_FT2).toFixed(1) : v; render(); };
+    const readArea = () => { const v = inRange(A); ans.area = v === undefined ? undefined : ans.area_unit === 'ft2' ? +(v * M2_PER_FT2).toFixed(1) : v; render(); };
     A.addEventListener('input', readArea);
     AU.addEventListener('change', () => { ans.area_unit = AU.value; A.value = shownArea(); render(); });
 

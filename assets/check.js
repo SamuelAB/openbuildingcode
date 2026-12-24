@@ -219,7 +219,9 @@
       if (model.buf) { busy('Reading the VIM file…'); await needVim(); parsed = await OBCVim.read(model.buf, model.name, { overrides }); }
       else parsed = OBCIfc.read(model.text, model.name, { overrides });
     }
-    catch (e) { return problem('Could not read the file', e.message); }
+    catch (e) { return problem('Could not read the file', /Bfast|Cannot read|undefined/.test(e.message) ? 'This is not a VIM file, or it is damaged. Export the model again.' : e.message); }
+    // a file with no building in it must not come back as "no failures found"
+    { const c = parsed.counts || {}; if (!(c.spaces || c.doors || c.stairs || c.railings || c.windows || c.alarms)) return problem('Nothing to check', 'This file holds no rooms, doors, stairs, railings, windows or smoke alarms, so there is nothing to test. Export the whole building, with its rooms.'); }
     // a model that names its town (OpenBEP project parameters) sets the place, once
     if (!model.placed) {
       model.placed = true;
@@ -295,7 +297,7 @@
     const head = {
       reject: [`${plural(failRules.length, 'rule is', 'rules are')} broken`, 'no'],
       incomplete: [missKeys.length ? `No failures found, but ${plural(missKeys.length + (alarmWait ? 1 : 0), 'fact is', 'facts are')} missing` : 'No failures found, but the smoke alarms are not drawn', 'miss'],
-      refer: [amended.length ? 'Passes every national check a computer can make' : 'Passes every check a computer can make', 'ok'],
+      refer: [amended.length ? 'Passes every national check this checker runs' : 'Passes every check this checker runs', 'ok'],
       approve: ['Passes every check', 'ok']
     }[D];
     const sub = D === 'refer' && !personRules.length ? `No rule failed and no fact is missing. ${amended.length ? `${plural(amended.length, 'result rests', 'results rest')} on articles ${esc(prov(ap.a.place.province || ap.a.place.id))} changes, so read the local text for those.` : 'These rules have not yet been compared line by line with the code in force here, so confirm the local changes.'}`
@@ -496,7 +498,7 @@
     const BTN = [['fail', 'no', 'Not compliant'], ['pass', 'ok', 'Compliant'], ['unclear', 'miss', 'Unclear'], ['all', 'all', 'Show all']];
     box3d.innerHTML = `<div class="ck-3d-head"><p class="lbl">The model in 3D</p><div class="ck-3d-btns" role="group" aria-label="Show parts by result">${BTN.map(([m, c, t]) => `<button class="b3 ${c}${m === 'all' ? ' on' : ''}" data-m="${m}" aria-pressed="${m === 'all'}">${t}<b data-n="${m}"></b></button>`).join('')}</div></div>
       <div class="ck-3d-view"><p class="fine ck-3d-wait">Loading the 3D viewer…</p></div>
-      <p class="fine">Drag to turn, right-drag to move, scroll to zoom. Coloured: the rooms, doors, stairs, guards, windows and smoke alarms the rules checked. Red: at least one check fails. Green: passes every check a computer can make (some rules still need a person, listed below). Amber: unclear, because a fact is missing from the model or no rule could be checked by computer. Rules about the whole house aren't drawn. ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
+      <p class="fine">Drag to turn, right-drag to move, scroll to zoom. Coloured: the rooms, doors, stairs, guards, windows and smoke alarms the rules checked. Red: at least one check fails. Green: passes every check this checker runs (some rules still need a person, listed below). Amber: unclear, because a fact is missing from the model or no rule could be checked by computer. Rules about the whole house aren't drawn. ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
     const view = box3d.querySelector('.ck-3d-view');
     try {
       const v = await OBC3D.show(view, { kind: model.buf ? 'vim' : 'ifc', data: model.buf || model.text, parts: parsed.parts, results: report.results, base: { vim: href('vim-web'), ifc: href('ifc-view'), wasm: new URL('assets/vendor/', location.href).href } });
