@@ -20,6 +20,7 @@ MENU = [
         ('project.html', 'i-zone', 'Start a project'),
         ('check.html', 'i-permit', 'Check a house'),
         ('models.html', 'i-cube', '3D models'),
+        ('scoreboard.html', 'i-score', '52 designs tested'),
         ('code.html', 'i-check', 'Rules for your project'),
         ('prove.html', 'i-prove', 'Prove it'),
         ('walk.html', 'i-walk', 'Walk-through'),

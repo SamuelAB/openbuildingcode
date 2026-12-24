@@ -1815,6 +1815,13 @@
     G('pop', R(480, 30, 120, 102, 'f', 2) + R(494, 44, 22, 18, 's', 2) + R(529, 44, 22, 18, 's', 2) + R(564, 44, 22, 18, 's', 2) + R(494, 74, 22, 18, 's', 2) + R(529, 74, 22, 18, 's', 2) + R(564, 74, 22, 18, 's', 2) + R(529, 104, 22, 28, 's', 2), { d: 1.2, t: 6 }) +
     G('pop', T(100, 156, '73 pass', 'sm') + T(326, 156, '3 to fix', 'sm') + T(540, 156, 'turn it in 3D', 'sm tm'), { d: 1.8, t: 6 })];
 
+  W.scoreboard = ['Drawing: six small houses, each beside a bar. Part of each bar is filled for the checks that pass, part is dashed for what the model does not say, and two bars end with a short piece for a check that fails.',
+    [0, 1, 2, 3, 4, 5].map(i => { const x = i < 3 ? 14 : 334, y = 22 + (i % 3) * 46, ok = [120, 86, 104, 132, 70, 96][i], no = [0, 16, 0, 0, 12, 0][i], end = 226;
+      return P(`M${x} ${y + 26}V${y + 10}L${x + 17} ${y}L${x + 34} ${y + 10}V${y + 26}Z`, i % 2 ? 'as' : 's') + R(x + 13, y + 15, 8, 11, 'f', 1) +
+        G('pop', R(x + 48, y + 8, ok, 14, 'as', 2), { d: .2 + i * .2, t: 6 }) + P(`M${x + 48 + ok + no} ${y + 8}H${x + 48 + end}V${y + 22}H${x + 48 + ok + no}`, 'm dash') +
+        (no ? G('pop', R(x + 48 + ok, y + 8, no, 14, 'bf', 1), { d: .5 + i * .2, t: 6 }) : ''); }).join('') +
+    T(320, 162, 'filled: passes · dashed: the model does not say · short piece: fails', 'sm tm')];
+
   W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
     // section: slabs (heavy), walls, roof, ground line; level markers on the right
     P('M44 146H236M44 110H236M44 74H236M44 40H236', 's') + P('M48 146V40M232 146V40', 's') + P('M36 40L140 12L244 40', 's') +
