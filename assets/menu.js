@@ -14,3 +14,20 @@
     if (open) { open.open = false; open.querySelector('summary').focus(); }
   });
 })();
+
+// Tables wider or taller than their frame scroll inside it. A keyboard user can only scroll a frame that takes focus,
+// so every table frame gets a tab stop and a name. Pages draw tables late, so new frames are picked up as they appear.
+(function () {
+  function mark() {
+    [].forEach.call(document.querySelectorAll('.table-wrap:not([tabindex])'), function (w) {
+      w.tabIndex = 0; w.setAttribute('role', 'region');
+      var cap = w.querySelector('caption'), h = w.previousElementSibling;
+      w.setAttribute('aria-label', (cap && cap.textContent.trim()) || (h && /^H[2-4]$/.test(h.tagName) && h.textContent.trim()) || 'Table');
+    });
+  }
+  mark();
+  if (window.MutationObserver) {
+    var t = 0;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(mark, 200); }).observe(document.body, { childList: true, subtree: true });
+  }
+})();

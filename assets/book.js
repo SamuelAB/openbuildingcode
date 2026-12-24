@@ -192,7 +192,7 @@
 
   // ---- progress
   const pct = Math.round(100 * cov.rewritten / cov.articles), st = doc.stats;
-  $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
+  $('#bk-progress').innerHTML = `<div class="bk-bar" role="progressbar" aria-label="Articles rewritten" aria-valuemin="0" aria-valuemax="${cov.articles}" aria-valuenow="${cov.rewritten}"><span style="width:${pct}%"></span></div>
     <p><b>${fmt(cov.rewritten)} of ${fmt(cov.articles)}</b> ${VOL.name} Articles rewritten (${pct}%) as <b>${fmt(doc.rules.length)}</b> rules. Those Articles take ${fmt(st.original_words)} words in the national code and ${fmt(st.clear_words)} here.</p>`;
   $('#bk-cover').innerHTML = PART === 3 ? FIGS.building3() : COVERS[PKEY] ? COVERS[PKEY]() : VOL.other ? '' : FIGS.parts();
   if (PART === 3) {
