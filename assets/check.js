@@ -165,7 +165,7 @@
       const fr = new FileReader(); fr.onload = async () => { try { const got = await OBCCmhc.fromBuffer(fr.result); history.replaceState(null, '', location.pathname); load(got.text, got.name); } catch (e) { problem('Could not read the zip file', e.message); } };
       return fr.readAsArrayBuffer(f);
     }
-    if (!/\.(ifc|vim)$/i.test(f.name)) return problem('Not a model file', `${f.name} is not an .ifc or .vim file. Export one from your design program first.`);
+    if (!/\.(ifc|vim)$/i.test(f.name)) return problem('Not a model file', `${f.name} is not an .ifc or .vim file. Export one from your design program first (in Revit: File, Export, IFC).`);
     const fr = new FileReader(); fr.onload = () => { history.replaceState(null, '', location.pathname); load(fr.result, f.name); };
     isVim(f.name) ? fr.readAsArrayBuffer(f) : fr.readAsText(f);
   };

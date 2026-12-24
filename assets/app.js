@@ -21,7 +21,7 @@
     [count(i => i.severity === 'high'), 'of them are high severity', 'They affect most projects, or leave people unsure what the law says, across Canada.'],
     [nWord, 'errors in the wording of the national codes', 'Wrong cross-references, undefined terms and sentences that give two answers, found while rewriting the codes. Most are small.'],
     [`${nPlaces} of 13`, 'provinces and territories have a bug of their own', 'The bugs in the national codes reach every province that adopts them.'],
-    [nVer, `of all ${issues.length} are checked against an official source`, `The other ${issues.length - nVer} were reported by people in the industry, or still need their source added.`]
+    [nVer, `of all ${issues.length} are checked against an official source`, `For an error in the wording, that source is the code's own text, as we read it. The other ${issues.length - nVer} were reported by people in the industry, or still need their source added.`]
   ].map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
   const CAT = k => (issuesDoc.categories[k] || k).split(':')[0];
   const SEV = {high: 'High severity', medium: 'Medium severity', low: 'Low severity'};

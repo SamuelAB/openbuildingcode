@@ -10,6 +10,7 @@
   // what people type -> the words the codes use. The typed words still match too.
   const SAME = {
     'smoke detector': ['smoke alarm'], 'co detector': ['carbon monoxide'], 'co alarm': ['carbon monoxide'], 'railing': ['guard', 'handrail'], 'banister': ['guard', 'handrail'], 'stairway': ['stair'], 'staircase': ['stair'],
+    'backyard house': ['backyard home', 'house design'], 'backyard home': ['backyard', 'house design'], 'laneway house': ['backyard home', 'house design'], 'laneway home': ['backyard home', 'house design'], 'garden suite': ['backyard home', 'house design'], 'coach house': ['backyard home', 'house design'], 'accessory dwelling unit': ['backyard home', 'house design'], 'accessory dwelling': ['backyard home', 'house design'], 'adu': ['backyard home', 'house design'], 'tiny house': ['backyard home', 'house design'],
     'basement suite': ['secondary suite'], 'basement apartment': ['secondary suite'], 'granny flat': ['secondary suite'], 'in law suite': ['secondary suite'], 'egress window': ['escape window', 'bedroom window'], 'egress': ['exit', 'escape'],
     'bathroom': ['washroom', 'water closet'], 'toilet': ['water closet', 'washroom'], 'wheelchair': ['barrier free', 'accessib'], 'accessible': ['barrier free', 'accessib'], 'accessibility': ['barrier free', 'accessib'], 'drywall': ['gypsum'],
     'sewer backup': ['backwater'], 'rebar': ['reinforc'], 'ev charger': ['electric vehicle'], 'ev charging': ['electric vehicle'], 'bylaw': ['by law'], 'by law': ['bylaw'], 'wood stove': ['solid fuel'], 'air conditioning': ['cooling'],
