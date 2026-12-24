@@ -20,10 +20,10 @@
   const bugIds = [...new Set(rules.flatMap(r => r.issues || []))].filter(id => issById[id]);
   const pct = Math.round(100 * (1 - st.clear_words / st.original_words));
   $('#code-stats').innerHTML = [
-    [fmt(st.articles), 'national code articles rewritten', 'An article is one numbered rule of the code, such as 9.8.4.1 on stair dimensions.'],
+    [fmt(st.articles), 'articles of the rules for houses and small buildings (Part 9) on this page', 'An article is one numbered rule of the code, such as 9.8.4.1 on stair dimensions. All four national codes are rewritten in <a href="book.html">Clear Code</a>.'],
     [fmt(rules.length), 'plain-language rules', 'Articles that say one thing together become one rule here.'],
-    [pct + '%', 'shorter than the original', 'For the same articles, counted in words. The bars below show it.'],
-    [bugIds.length, 'bugs found in the original', 'Places where the national text is unclear or contradicts itself. Each is logged on the Bugs page.']
+    [pct + '%', 'shorter than the original', 'For the same articles, counted in words, leaving out the lookup table of objectives. The bars below show it.'],
+    [bugIds.length, 'bugs tied to the rules on this page', 'Places where the national text is unclear or contradicts itself. All the wording errors we found are on the <a href="bugs.html?kind=wording">Bugs page</a>.']
   ].map(([n, l, s]) => `<div class="stat"><b>${n}</b><span>${l}</span><small>${s}</small></div>`).join('');
   $('#squeeze').style.setProperty('--w', (100 * st.clear_words / st.original_words).toFixed(1) + '%');
   $('#squeeze .orig span').textContent = `National code 2020 text: ${fmt(st.original_words)} words`;

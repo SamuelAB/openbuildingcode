@@ -19,19 +19,25 @@
   const status = t => { $('#walk-status').textContent = t; };
 
   // ---------- gallery ----------
+  let auto = false; // true only while the page opens its first model by itself
   async function gallery() {
     let g; try { g = await (await fetch('data/examples/gallery.json')).json(); } catch (e) { return; }
     const items = g.items.filter(i => i.url && (i.kind === 'ifc' || i.kind === 'vim'));
     $('#walk-gallery').innerHTML = items.map(i => `<button type="button" class="walk-pick" data-id="${esc(i.id)}">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy">` : ''}<b>${esc(i.title)}</b><span>${esc(i.kind.toUpperCase())} · ${esc(i.by)}</span></button>`).join('');
     $('#walk-gallery').querySelectorAll('button').forEach(b => b.addEventListener('click', async () => {
+      const wasAuto = auto; auto = false;
       const it = items.find(i => i.id === b.dataset.id);
       document.querySelectorAll('.walk-pick').forEach(x => x.classList.toggle('on', x === b));
       try { status(`Downloading ${it.title}…`); const r = await fetch(it.url); if (!r.ok) throw new Error('HTTP ' + r.status); open(await r.arrayBuffer(), it.kind, it.title); }
-      catch (e) { status(`Could not download this model (${e.message}).`); }
+      catch (e) {
+        // the first model shown comes from someone else's server: if it is down, open our own sample house instead
+        const own = wasAuto && /^https?:/.test(it.url) && $('#walk-gallery button[data-id="sample"]');
+        if (own) own.click(); else status(`Could not download this model (${e.message}).`);
+      }
     }));
     const q = new URLSearchParams(location.search).get('model');
     const first = $(`#walk-gallery button[data-id="${q || 'duplex'}"]`) || $('#walk-gallery button');
-    if (first) first.click();
+    if (first) { auto = true; first.click(); }
   }
   $('#walk-file').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;

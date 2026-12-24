@@ -1569,7 +1569,7 @@
     big(40, 20, 1.6, doc(0, 0, '', 44, 56) + L(5, 27, 30, 27, 'b') + G('move', mag(10, 20, 8), { x: 14, y: 10, t: 2.5 })) + T(84, 140, '1. Spot it') + T(84, 156, 'a rule that makes no sense', 'sm tm') +
     P('M170 70h60', 'm dash') + G('go', C(170, 70, 4, 'af'), { x: 60, t: 2 }) +
     R(250, 16, 140, 104, 'f', 6) + [0, 1, 2].map(i => R(262, 28 + i * 22, 116, 14, 'ns', 3) + P(`M268 ${35 + i * 22}H${340 - i * 14}`, 'a draw', `pathLength="100" style="--d:${i * .6}s"`)).join('') + R(262, 96, 54, 16, 'af', 8) + T(289, 107.5, 'Send', 'tw sm') +
-    T(320, 140, '2. Tell us') + T(320, 156, 'two minutes, no account', 'sm tm') +
+    T(320, 140, '2. Tell us') + T(320, 156, 'a few minutes, free account', 'sm tm') +
     P('M410 70h60', 'm dash') + G('go', C(410, 70, 4, 'af'), { x: 60, t: 2, d: 1 }) +
     R(486, 26, 130, 84, 'gs', 6) + bugi(516, 62, 1.5) + G('pop', check(590, 40, 10), { t: 4 }) + T(566, 66, 'verified') + T(566, 82, 'published', 'sm tm') +
     T(551, 140, '3. We check it') + T(551, 156, 'sources linked, fix proposed', 'sm tm')];

@@ -14,17 +14,21 @@ arts, titles, order, _ = parse(sys.argv[1])
 path = sys.argv[2]
 doc = json.load(open(path))
 counts = {}
+not_compared = {}  # attribution tables: lookup tables, not rules, so they stay out of the word comparison
 for r in doc['rules']:
     div = r['source'].get('division', 'B')
     for a in [r['source']['article'], *r['source'].get('also', [])]:  # also = further Articles the same rule covers
         if a in counts or (div, a) not in arts: continue  # an Article the PDF parser merged into its neighbour
         body = '\n'.join(l for l in arts[(div, a)].split('\n') if not FOOT.match(l))
         body = re.split(r'\n\d+\.\d+\.\d+\.\n', body)[0]  # drop a following subsection heading
+        if r['id'].endswith('-objectives'):
+            not_compared[a] = words(titles[(div, a)] + '\n' + body); continue
         counts[a] = words(titles[(div, a)] + '\n' + body)
 doc['stats'] = {
-    'articles': len(counts),
+    'articles': len(counts) + len(not_compared),
     'original_words': sum(counts.values()),
-    'clear_words': sum(words(r['plain']) for r in doc['rules']),
+    'clear_words': sum(words(r['plain']) for r in doc['rules'] if not r['id'].endswith('-objectives')),
+    'not_compared': not_compared,
     'original_words_by_article': counts,
     'note': 'Original counts include article titles, sentence text and table text of the covered NBC articles, without page headers. Clear counts are the plain-language sentences only.'
 }
