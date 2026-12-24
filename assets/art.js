@@ -1850,8 +1850,32 @@
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)), { rootMargin: '80px' }) : null;
   function watch(root) { if (io) (root || document).querySelectorAll('svg.art').forEach(s => io.observe(s)); }
   function fill(root) {
-    (root || document).querySelectorAll('[data-art]').forEach(el => { if (!el.firstChild) el.innerHTML = svg(el.dataset.art); });
+    (root || document).querySelectorAll('[data-art]').forEach(el => { if (!el.firstChild) el.innerHTML = svg(el.dataset.art); zoomable(el); });
     watch(root);
+  }
+  // Phone: a wide drawing shrinks to half size and its labels get too small to read. A button on the drawing opens it
+  // large, on its own screen, where it can be dragged sideways. The button only shows on narrow screens (style.css).
+  let dlg = null;
+  function enlarge(el) {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'art-dlg';
+      dlg.innerHTML = '<div class="art-dlg-bar"><div><p></p><small>Drag sideways to see all of it.</small></div><button type="button" class="btn ghost">Close</button></div><div class="art-dlg-pan" tabindex="0"></div>';
+      dlg.querySelector('button').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    const src = el.querySelector('svg.art');
+    dlg.querySelector('p').textContent = src.getAttribute('aria-label') || '';
+    dlg.querySelector('.art-dlg-pan').innerHTML = src.outerHTML.replace('class="art wide', 'class="art wide big-view');
+    dlg.showModal(); dlg.querySelector('.art-dlg-pan').scrollLeft = 0;
+  }
+  function zoomable(el) {
+    if (!el.querySelector(':scope > svg.art.wide') || el.querySelector('.art-zoom') || !window.HTMLDialogElement) return;
+    el.classList.add('art-box');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'art-zoom'; b.setAttribute('aria-label', 'Enlarge this drawing');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+    b.addEventListener('click', () => enlarge(el));
+    el.appendChild(b);
   }
   window.BCArt = { svg, fill, watch, has: k => !!(S[k] || W[k]), keys: () => Object.keys(S), wideKeys: () => Object.keys(W) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => fill()); else fill();

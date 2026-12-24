@@ -6,7 +6,20 @@
   Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://openbep.com https://www.openbep.com
 
+# Files that almost never change are kept by the browser for a week. The first line of each block removes the rule above
+# for these files; without it Cloudflare joins the two values and the browser obeys the first one (no caching at all).
 /assets/flags/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+# The 3D model reader (three.js, web-ifc and its WebAssembly, the VIM reader): 1.2 MB over the wire, shared by the checker,
+# fire, walk-through and smoke pages. Kept for a week, so only the first of those pages a visitor opens downloads it.
+/assets/vendor/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/assets/fonts/*
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /data/*
