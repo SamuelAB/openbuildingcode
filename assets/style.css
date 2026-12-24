@@ -1026,3 +1026,22 @@ main summary{min-height:28px}
   .foot-links a{padding:8px 0}
   a.ob-p,a.tp-num,a.pill,a.chip,button.lr-open,button.linkish,.bk-here{padding-top:5px;padding-bottom:5px}
 }
+/* Phone: wide drawings open large on their own screen (assets/art.js) */
+.art-box{position:relative}
+.art-zoom{display:none}
+.art-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+.art-dlg[open]{display:flex;flex-direction:column}
+.art-dlg-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.art-dlg-bar p{margin:0;font-size:.92rem;line-height:1.35}.art-dlg-bar small{color:var(--muted)}
+.art-dlg-bar .btn{flex:none;padding:8px 16px;background:none;color:var(--accent);cursor:pointer;font:inherit;font-weight:600}
+.art-dlg-pan{flex:1;overflow:auto;display:flex;align-items:center;padding:14px;-webkit-overflow-scrolling:touch}
+.art-dlg-pan svg.art.big-view{flex:none;width:max(100%,1180px);margin:0}
+@media (max-width:700px){
+  .art-zoom{display:inline-flex;align-items:center;justify-content:center;position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);cursor:pointer;box-shadow:0 2px 8px rgba(10,20,18,.14)}
+  .art-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+}
+@media print{.art-zoom{display:none}}
+/* dark theme: the 3D pictures were rendered on a pale ground; dim them so they do not glare */
+@media (prefers-color-scheme: dark){img[src*="examples/thumbs/"]{filter:brightness(.78) contrast(1.08)}}
+/* a long menu group scrolls inside itself on a short screen instead of running off the bottom */
+@media (min-width:861px){.top-links .mg-p{max-height:calc(100vh - 110px);overflow-y:auto}}
