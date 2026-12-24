@@ -114,7 +114,7 @@
     const W = (b.x1 - b.x0 + 2 * pad) * K, H = (b.y1 - b.y0 + 2 * pad) * K;
     ui.cut.min = b.y0 + 0.4; ui.cut.max = b.y1 - 0.4; ui.cut.value = st.cut;
     plan.storeys.forEach((s, k) => {
-      const g = $('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'sm-plan', role: 'img', 'aria-label': 'Plan of the ' + s.name.toLowerCase() });
+      const g = $('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'sm-plan', role: 'group', 'aria-label': 'Plan of the ' + s.name.toLowerCase() });
       const rooms = plan.rooms.filter(r => r.storey === k);
       if (!rooms.length) return;
       const rb = { x0: Math.min.apply(null, rooms.map(a => a.x)) - 0.2, y0: Math.min.apply(null, rooms.map(a => a.y)) - 0.2, x1: Math.max.apply(null, rooms.map(a => a.x + a.dx)) + 0.2, y1: Math.max.apply(null, rooms.map(a => a.y + a.dy)) + 0.2 };

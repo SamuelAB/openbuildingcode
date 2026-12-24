@@ -178,10 +178,6 @@
   S['AB-002'] = ['Alberta changes about one in eight national articles and drops the farm building rules.',
     tiles(12, 18, 4, 2, [5]) + T(54, 62, '1 in 8 changed', 'tb') + barn(110, 60) + G('blink', P('M104 26l40 38M144 26l-40 38', 'b')) + T(124, 76, 'farm rules', 'tm') + T(124, 86, 'removed', 'tb')];
 
-  S['SK-001'] = ['Saskatchewan\'s code took effect before its amending regulation was approved.',
-    L(12, 74, 148, 74, 's') + L(40, 74, 40, 34, 's') + P('M40 34h28l-6 8l6 8h-28z', 'gs') + T(40, 90, 'in force', 'tg') + T(40, 100, 'Jan 2024', 'tm sm') +
-    G('blink', C(116, 50, 15, 'b dash') + T(116, 53, '?', 'big tb')) + T(116, 90, 'regulation', 'tb') + T(116, 100, 'still pending', 'tm sm') + arrow(102, 20, 62, 20, 'm dash') + T(82, 14, 'wrong order', 'tm sm')];
-
   S['NS-001'] = ['Nova Scotia phases in energy tiers on four different dates through 2029.',
     P('M12 98h30v-16h30v-16h30v-16h30v-16h18', 's') + ['2026', '2027', '2027', '2029'].map((t, i) => T(57 + i * 30, 94 - i * 16, t, 'tm sm')).join('') +
     G('move', C(27, 92, 5, 'af'), { x: 104, y: -60, t: 5 }) + G('blink', doc(126, 4, '2030', 26, 24, 'ws'), { t: 3 }) + T(40, 30, '4 steps', '') + T(40, 40, 'one code', 'tm')];
@@ -1586,6 +1582,13 @@
     L(320, 14, 320, 156, 'ml') +
     T(480, 20, 'The fix', 'tg') + big(370, 34, 1, win(0, 0, 220, 110, 'ontario.ca/laws')) + [0, 1, 2, 3].map(i => G('pop', big(384 + i * 50, 62, 1, doc(0, 0, ['2025', 'Apr 26', 'Jul 26', 'Oct 26'][i], 40, 50, 'gs')), { d: i * .4, t: 6 })).join('') + G('pulse', check(596, 44, 10)) + T(480, 160, 'every version, open terms', 'sm tg')];
 
+  W.search = ['Drawing: one search box in the middle. Lines run from it to five drawers: rules, bugs, by-laws, standards and towns.',
+    R(190, 16, 260, 36, 'f', 18) + C(214, 33, 7, 'a') + P('M219 38l7 7', 'a') + T(238, 39, 'stair width', 'big', 'start') + G('blink', L(330, 24, 330, 44, 'a'), { t: 1.4 }) +
+    P('M64 74H576', 'm') + P('M320 52V74', 'm') +
+    ['Rules', 'Bugs', 'By-laws', 'Standards', 'Towns'].map((t, i) => { const x = 64 + i * 128, k = ['as', 'bs', 'ws', 'ns', 'gs'][i];
+      return P(`M${x} 74V88`, 'm') + R(x - 50, 90, 100, 52, 'f', 4) + G('bob', [0, 1, 2].map(j => R(x - 36 + j * 5, 98 + j * 3, 62, 14, k, 2)).join(''), { d: i * .3, t: 3.6 }) + R(x - 50, 116, 100, 26, 'f', 4) + T(x, 133, t); }).join('') +
+    T(320, 162, 'one search, every drawer', 'sm tm')];
+
   W.find = ['Drawing: a pin drops on one province in a row of thirteen, and points to that place\'s code with a free official link.',
     ['BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU'].map((t, i) => R(24 + (i % 7) * 44 + (i > 6 ? 22 : 0), 70 + (i > 6 ? 36 : 0), 38, 28, t === 'QC' ? 'as' : 'ns', 4) + T(43 + (i % 7) * 44 + (i > 6 ? 22 : 0), 88 + (i > 6 ? 36 : 0), t)).join('') +
     G('bob', P('M263 62s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z', 'bf') + C(263, 39, 4.5, 'tk'), { t: 2 }) + T(160, 30, 'Where are you building?') +
@@ -1811,6 +1814,13 @@
     G('pop', P('M230 132V70L262 50L294 70L326 50L358 70L390 50L422 70V132Z', 'as') + R(248, 100, 20, 32, 's', 2) + R(312, 100, 20, 32, 's', 2) + R(376, 100, 20, 32, 's', 2), { d: .7, t: 6 }) +
     G('pop', R(480, 30, 120, 102, 'f', 2) + R(494, 44, 22, 18, 's', 2) + R(529, 44, 22, 18, 's', 2) + R(564, 44, 22, 18, 's', 2) + R(494, 74, 22, 18, 's', 2) + R(529, 74, 22, 18, 's', 2) + R(564, 74, 22, 18, 's', 2) + R(529, 104, 22, 28, 's', 2), { d: 1.2, t: 6 }) +
     G('pop', T(100, 156, '73 pass', 'sm') + T(326, 156, '3 to fix', 'sm') + T(540, 156, 'turn it in 3D', 'sm tm'), { d: 1.8, t: 6 })];
+
+  W.scoreboard = ['Drawing: six small houses, each beside a bar. Part of each bar is filled for the checks that pass, part is dashed for what the model does not say, and two bars end with a short piece for a check that fails.',
+    [0, 1, 2, 3, 4, 5].map(i => { const x = i < 3 ? 14 : 334, y = 22 + (i % 3) * 46, ok = [120, 86, 104, 132, 70, 96][i], no = [0, 16, 0, 0, 12, 0][i], end = 226;
+      return P(`M${x} ${y + 26}V${y + 10}L${x + 17} ${y}L${x + 34} ${y + 10}V${y + 26}Z`, i % 2 ? 'as' : 's') + R(x + 13, y + 15, 8, 11, 'f', 1) +
+        G('pop', R(x + 48, y + 8, ok, 14, 'as', 2), { d: .2 + i * .2, t: 6 }) + P(`M${x + 48 + ok + no} ${y + 8}H${x + 48 + end}V${y + 22}H${x + 48 + ok + no}`, 'm dash') +
+        (no ? G('pop', R(x + 48 + ok, y + 8, no, 14, 'bf', 1), { d: .5 + i * .2, t: 6 }) : ''); }).join('') +
+    T(320, 162, 'filled: passes · dashed: the model does not say · short piece: fails', 'sm tm')];
 
   W.permit = ['Drawing: a section through a house with a basement, two stairs, a guard and a smoke alarm on each ceiling. The model goes into the checker and, in a few milliseconds, each part comes back as pass or fail with the article it comes from.',
     // section: slabs (heavy), walls, roof, ground line; level markers on the right

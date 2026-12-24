@@ -25,6 +25,7 @@ TPL = """<!DOCTYPE html>
 <footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="{up}about.html">About this site</a>.</p></footer>
 <script src="{up}assets/art.js"></script>{scripts}
 <script src="{up}assets/menu.js"></script>
+<script src="{up}assets/search.js"></script>
 </body></html>
 """
 for rel in PAGES:

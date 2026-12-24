@@ -23,6 +23,7 @@
 ## Change it
 
 - The top menu is defined once in `tools/build_nav.py`. Never edit a page's menu by hand.
+- The site search reads `data/search-index.json` and `data/search-text.json`. After changing a rule, bug, by-law, standard, town or page title, run `python3 tools/build_search.py`.
 - After any change to a file in `assets/`, run `python3 tools/stamp.py`.
 - The pages in `docs/`, `CONTRIBUTING.html` and `tools/README.html` are built from their `.md` files by `python3 tools/build_docs.py` (needs `pip install markdown`).
 - Tests run on every pull request and every push to main (`.github/workflows/tests.yml`). To run them yourself, see the Tests section of [CONTRIBUTING.md](CONTRIBUTING.md).
