@@ -27,6 +27,12 @@ def norm(text, bp):
     t = re.sub(r'-\s+(?=[a-z])', '', t)  # de-hyphenate
     return re.findall(r"[\w’'.%/()-]+", t)
 
+BADTITLE = re.compile(r'[“”=Σ]| shall |\(see | – Part|^[A-Z]{1,4}\d+[/-]|Building Codes? \d{4}|^Reserved$')
+
+def suspect_title(t):
+    """A 'title' that is really a line of body text, a standard's name, an index entry or a page header: the parser misread the page."""
+    return bool(BADTITLE.search(t or ''))
+
 def run(base, other, label):
     ba, bt, bo, _ = parse.parse(base); oa, ot, oo, _ = parse.parse(other)
     def keep(k, t):
@@ -49,14 +55,49 @@ def run(base, other, label):
         if k in pairs: continue
         c = idx.get((part(k), tnorm(bt.get(k,''))), [])
         if len(c) == 1 and c[0] not in used: pairs[k] = c[0]; used.add(c[0])
-    for k in bo:  # same number, different title (retitled)
-        if k not in pairs and k in oa and k not in used: pairs[k] = k; used.add(k)
+    # Same number, different title. The province may have reworded the title, or it may use the number for
+    # another rule altogether. Pair the two only when the titles or the texts are clearly related; pairing on
+    # the number alone compared unrelated rules (British Columbia's ventilation and bracing Articles).
+    words = {}
+    def W(side, k):
+        if (side, k) not in words: words[(side, k)] = norm((ba if side == 'b' else oa)[k], bb if side == 'b' else ob)
+        return words[(side, k)]
+    def tsim(x, y):
+        return difflib.SequenceMatcher(None, re.findall(r'[a-z]+', x.lower()), re.findall(r'[a-z]+', y.lower())).ratio()
+    def xsim(k, k2):
+        a, b = W('b', k), W('o', k2)
+        if not a or not b: return 0.0
+        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        return sm.ratio() if sm.quick_ratio() >= 0.15 else 0.0
+    for k in bo:
+        if k in pairs or k not in oa or k in used: continue
+        x = xsim(k, k)
+        if x >= 0.35 or (x >= 0.15 and tsim(bt.get(k, ''), ot.get(k, '')) >= 0.5) or (suspect_title(bt.get(k, '')) or suspect_title(ot.get(k, ''))): pairs[k] = k; used.add(k)
+    # What is left on both sides: look for the same text under another number in the same Section (renumbered and retitled).
+    sect = lambda k: (k[0], '.'.join(k[1].split('.')[:2]))
+    left = defaultdict(list)
+    for k in oo:
+        if k not in used: left[sect(k)].append(k)
+    cands = []
+    for k in bo:
+        if k in pairs: continue
+        for k2 in left.get(sect(k), []):
+            r = xsim(k, k2)
+            if r >= 0.5: cands.append((r, k, k2))
+    for r, k, k2 in sorted(cands, reverse=True):
+        if k not in pairs and k2 not in used: pairs[k] = k2; used.add(k2)
     for k in oo:
         if k not in used:
-            res['added'].append({'div': k[0], 'art': k[1], 'title': ot.get(k, ''), 'words': len(norm(oa[k], ob))})
+            e = {'div': k[0], 'art': k[1], 'title': ot.get(k, ''), 'words': len(norm(oa[k], ob))}
+            if suspect_title(e['title']) and e['title'] != 'Reserved': e['suspect'] = 'title'
+            if e['title'] == 'Reserved': continue  # a number the other code keeps empty is not a new rule
+            res['added'].append(e)
     for k in bo:
         if k not in pairs:
-            res['removed'].append({'div': k[0], 'art': k[1], 'title': bt.get(k, '')}); continue
+            r0 = {'div': k[0], 'art': k[1], 'title': bt.get(k, '')}
+            if k in oa: r0['reused_for'] = ot.get(k, '')  # the other code has this number, for a different rule
+            if suspect_title(r0['title']) or (k in oa and suspect_title(ot.get(k, '')) and ot.get(k) != 'Reserved'): r0['suspect'] = 'title'
+            res['removed'].append(r0); continue
         k2 = pairs[k]
         if k2 != k: res['renumbered'].append({'div': k[0], 'art': k[1], 'new_art': k2[1], 'title': bt.get(k, '')})
         a, b = norm(ba[k], bb), norm(oa[k2], ob)
@@ -71,6 +112,9 @@ def run(base, other, label):
         res['changed'].append({'div': k[0], 'art': k[1], 'new_art': k2[1], 'title': bt.get(k, ''), 'new_title': ot.get(k2, ''),
                                'similarity': round(r, 3), 'changed_words': changed_words,
                                'words_base': len(a), 'words_other': len(b), 'ops': ops[:25]})
+        lo, hi = sorted((len(a), len(b)))
+        if suspect_title(bt.get(k, '')) or suspect_title(ot.get(k2, '')): res['changed'][-1]['suspect'] = 'title'
+        elif lo < 8 and hi >= 25 or (hi > 60 and lo < 0.12 * hi): res['changed'][-1]['suspect'] = 'length'  # one side lost most of its text: tables or a merged Article
     return res
 
 if __name__ == '__main__':
