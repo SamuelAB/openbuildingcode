@@ -65,7 +65,7 @@
   const wrap = (t, n) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l && (l + ' ' + w).length <= n) ? a[a.length - 1] = l + ' ' + w : a.push(w); return a; }, []);
   const lines = (t, x, y, n, cls) => `<text class="${cls || ''}" x="${x}" y="${y}">${wrap(t, n).map((l, i) => `<tspan x="${x}" dy="${i ? 11.5 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
   const pill = (x, y, s, short) => { const t = short || sh(s), w = t.length * 5.1 + 22; return `<g class="pl st-${s}"><rect x="${x - w / 2}" y="${y - 9}" width="${w}" height="14" rx="7"/><text x="${x - w / 2 + 9}" y="${y + 1.5}" class="sy">${SYM[s]}</text><text x="${x + 5}" y="${y + 1.5}">${esc(t)}</text></g>`; };
-  let s = `<svg viewBox="0 0 ${W} 480" role="img" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
+  let s = `<svg viewBox="0 0 ${W} 480" role="group" aria-labelledby="treeT"><title id="treeT">Tree of building codes in Canada. The national codes are free. The standards they make mandatory are paid, and that paywall reaches every province and territory. Details are in the list below.</title>`;
   // trunk and paywall lines first, so nodes sit on top
   s += `<path class="ln draw" d="M430 86V${BUS}M${X(0)} ${BUS}H${X(12)}${ORDER.map((c, i) => `M${X(i)} ${BUS}V${FY - 14}`).join('')}"/>`;
   s += `<path class="ln" d="M590 52H800"/><text class="cap" x="695" y="45">make mandatory</text>`;

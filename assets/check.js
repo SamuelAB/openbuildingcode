@@ -50,7 +50,7 @@
     const rows = [], fs = site.f;
     if (fs && fs.status === 'found' && fs.nearest.minutes != null) {
       const spr = hf.sprinklered === true, slow = fs.verdict === 'slow' || fs.verdict === 'likely-slow' || fs.verdict === 'unsure';
-      rows.push([spr || !slow ? 'ok' : 'miss', `Fire department: nearest station ${esc(fs.nearest.name)}, ${fs.nearest.minutes} min drive. ${spr ? 'The model is sprinklered, so the full limiting distance counts.' : fs.verdict === 'unsure' ? 'Not sure whether the department arrives within 10 minutes: the live station map did not answer and our backup list misses stations.' : slow ? 'Probably over 10 minutes from the call, so count half the distance to the property line when sizing windows and walls facing it (9.10.15.3), or sprinkler the house.' : 'Probably within 10 minutes, so the full distance to the property line counts.'}`]);
+      rows.push([spr || !slow ? 'ok' : 'miss', `Fire department: nearest station ${esc(fs.nearest.name)}, ${fs.nearest.minutes} min drive. ${spr ? 'The model is sprinklered, so the full limiting distance counts.' : fs.verdict === 'unsure' ? 'Not sure whether the department arrives within 10 minutes: the live station map did not answer and our backup list misses stations.' : slow ? 'Probably over 10 minutes from the call, so count half the distance to the property line when sizing windows and walls facing it (9.10.15.3), or sprinkler the house.' : 'Probably within 10 minutes, so the full distance to the property line counts.'}${fs.stations_from === 'overture' && fs.verdict !== 'unsure' ? ' The live station map did not answer, so this comes from our backup list of stations.' : ''}`]);
     }
     if (f.storeys_max) rows.push(hf.storeys != null ? [hf.storeys <= f.storeys_max.value ? 'ok' : 'no', `Storeys: ${hf.storeys} in the model; at most ${f.storeys_max.value} in zone ${esc(f.zone.value)}`] : ['miss', `Storeys: not in the model; at most ${f.storeys_max.value} in zone ${esc(f.zone.value)}`]);
     if (f.height_max_m) rows.push(['miss', `Height: at most ${f.height_max_m.value} m in zone ${esc(f.zone.value)}. The checker doesn't measure building height yet, so check it on the elevations.`]);
@@ -170,8 +170,7 @@
     isVim(f.name) ? fr.readAsArrayBuffer(f) : fr.readAsText(f);
   };
   file.addEventListener('change', () => readFile(file.files[0]));
-  drop.addEventListener('click', e => { if (e.target.tagName !== 'LABEL' && e.target.tagName !== 'A') file.click(); });
-  drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+  drop.addEventListener('click', e => { if (e.target.tagName !== 'A') file.click(); });
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
