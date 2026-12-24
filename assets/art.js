@@ -1,4 +1,4 @@
-/* Small animated drawings for the Building Code Bug Tracker.
+/* Small animated drawings for the Open Building Code.
    One per bug (data/issues.json id), one per fix (data/fixes.json id), one per page.
    Usage: BCArt.svg('CA-001') returns an SVG string; any <div data-art="KEY"> is filled on load.
    Colours and motion live in assets/style.css (.art ...). Motion stops under prefers-reduced-motion,
