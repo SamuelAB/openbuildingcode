@@ -259,6 +259,7 @@
     return `<label${t}>${esc(d.label)}${unit(k) ? ` (${unit(k).trim()})` : ''}<input type="number" step="any" min="0" name="${k}"></label>`;
   }).join('');
   const form = $('#facts');
+  form.addEventListener('submit', e => e.preventDefault()); // Enter in a field must not reload the page
   function read() {
     const f = {};
     for (const k of keys) {

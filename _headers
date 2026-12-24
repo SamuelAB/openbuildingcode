@@ -1,8 +1,10 @@
 # No other site may show these pages inside a frame (stops click-trapping); OpenBEP, the sister site, may.
+# Scripts run only from this site's own files (plus the IFC reader's WebAssembly and its worker, and Cloudflare's visitor counter),
+# so text injected into a page cannot run as a script. Pages must not use inline <script> or on...= attributes.
 # Pages, styles, scripts and data are always revalidated, so a visitor never sees a new page with an old stylesheet.
 /*
   Cache-Control: public, max-age=0, must-revalidate
-  Content-Security-Policy: frame-ancestors 'self' https://openbep.com https://www.openbep.com
+  Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://openbep.com https://www.openbep.com
 
 /assets/flags/*
   Cache-Control: public, max-age=604800
