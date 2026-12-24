@@ -11,7 +11,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCIfc = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '2.0.0';
+  const VERSION = '2.1.0';
 
   // ---------- 1. STEP file: index every entity, parse attributes on demand ----------
   function index(text) {
@@ -504,15 +504,23 @@
     const holds = new Map();
     for (const e of [...rooms.map(r => r.e), ...M.all('IFCDOOR', 'IFCWINDOW', 'IFCSTAIR', 'IFCSTAIRFLIGHT', 'IFCDOORSTANDARDCASE', 'IFCWINDOWSTANDARDCASE')]) { const st = storeyOf(e.id); if (st) holds.set(st, (holds.get(st) || 0) + 1); }
     const floorish = s => !NOT_FLOOR.test(s.name) && (!holds.size || holds.has(s.id));
-    const floors = storeys.filter(floorish).filter((s, i, a) => i === 0 || s.elev - a[i - 1].elev > 300);
+    // A level that holds only windows is a high window, not a storey, as long as other levels hold doors, stairs or rooms.
+    const lived = new Set([...rooms.map(r => r.e), ...M.all('IFCDOOR', 'IFCDOORSTANDARDCASE', 'IFCSTAIR')].map(e => storeyOf(e.id)).filter(Boolean));
+    const lowest = storeys.find(s => lived.has(s.id)); // storeys run from the lowest up
+    const onlyWindows = s => floorish(s) && !!lowest && s.elev > lowest.elev && !lived.has(s.id);
+    const floors = storeys.filter(s => floorish(s) && !onlyWindows(s)).filter((s, i, a) => i === 0 || s.elev - a[i - 1].elev > 300);
     // ground level: a level named grade, else 0
     const gradeLvl = storeys.find(s => /grade|sol fini|niveau du sol/i.test(s.name));
     const grade = gradeLvl ? gradeLvl.elev : null;
     const firstStorey = floors.filter(s => s.elev <= (grade === null ? 0 : grade) + 2000).pop() || floors[0];
-    const above = floors.filter(s => firstStorey && s.elev >= firstStorey.elev - 1);
+    const upFrom = floors.filter(s => firstStorey && s.elev >= firstStorey.elev - 1);
+    // A mezzanine counts as a storey only past the size limits in the code, so a level named one is left out and the note says so.
+    const mezz = upFrom.filter(s => s !== firstStorey && /mezzanine|mezz\b/i.test(s.name));
+    const highWindow = storeys.filter(onlyWindows);
+    const above = upFrom.filter(s => !mezz.includes(s));
     const nst = (building && prop(bid, ['OpenBuildingCode.storeys'])) || (pp('OB_Building_StoreysAboveGrade') && { v: Number(pp('OB_Building_StoreysAboveGrade').v), key: pp('OB_Building_StoreysAboveGrade').key });
     if (nst) setBase('storeys', nst.v, 'obc', nst.key + ' on the building');
-    else if (above.length) setBase('storeys', above.length, 'derived', `Counted ${above.length} floor${above.length > 1 ? 's' : ''} from the ${firstStorey.name} up${grade !== null ? ` (ground at ${Math.round(grade)} mm)` : ''}: ${above.map(s => s.name).join(', ')}`);
+    else if (above.length) setBase('storeys', above.length, 'derived', `Counted ${above.length} floor${above.length > 1 ? 's' : ''} from the ${firstStorey.name} up${grade !== null ? ` (ground at ${Math.round(grade)} mm)` : ''}: ${above.map(s => s.name).join(', ')}${mezz.length ? '. The mezzanine is not counted: check that it is small enough not to be a storey' : ''}${highWindow.length ? `. Not counted, as it holds no door, stair or room: ${highWindow.map(s => s.name).join(', ')}` : ''}`);
     else setBase('storeys', undefined);
     // footprint: the largest floor slab, else the rectangle the rooms and walls fit in (an upper bound)
     const ba = (pp('OB_Building_Area') && { v: Number(pp('OB_Building_Area').v), key: 'Open: ' + pp('OB_Building_Area').key }) || (building && prop(bid, ['OpenBuildingCode.building_area', 'Qto_BuildingBaseQuantities.FootprintArea']));
@@ -555,6 +563,13 @@
     // ---------- doors and windows: their size and the rooms on each side ----------
     const num = v => typeof v === 'number' ? v : null;
     const OPERABLE = /casement|awning|slid|hung|operable|ouvrant|battant|coulissant|guillotine|auvent|tilt|hopper/i, FIXED = /fixed|\bfixe\b|\bfb\b|picture/i;
+    // Revit names a window "Family:Type". The type says more than the family: "Fixed:800 x 2000 CASEMENT" is a casement
+    // window made from a family called Fixed. With no type to go by, the word "fixed" wins.
+    const opens = names => {
+      const types = names.map(x => x.split(':')[1] || '').join(' '), all = names.join(' ');
+      if (OPERABLE.test(types) && !FIXED.test(types)) return true;
+      return FIXED.test(all) ? false : OPERABLE.test(all) ? true : null;
+    };
     // Some exporters mark every door as inside. The IsExternal flag is used only where at least one door has it set.
     const extTrusted = M.all('IFCDOOR', 'IFCDOORSTANDARDCASE').some(d => (prop(d.id, ['Pset_DoorCommon.IsExternal']) || {}).v === true);
     const doors = M.all('IFCDOOR', 'IFCDOORSTANDARDCASE').map(d => {
@@ -569,9 +584,9 @@
     });
     const windows = M.all('IFCWINDOW', 'IFCWINDOWSTANDARDCASE').map(w => {
       const W = num(w.args[9]), H = num(w.args[8]); const sd = sides(w, W); const loc = locate(w);
-      const ty = typeOf.get(w.id) ? M.get(typeOf.get(w.id)) : null; const nm = name(w) + ' ' + str(w.args[4]) + ' ' + (ty ? str(ty.args[2]) : '');
+      const ty = typeOf.get(w.id) ? M.get(typeOf.get(w.id)) : null; const names = [name(w), str(w.args[4]), ty ? str(ty.args[2]) : ''], nm = names.join(' ');
       return { e: w, id: w.id, name: name(w).replace(/:\d+$/, ''), w: W === null ? null : mm(W), h: H === null ? null : mm(H), rooms: sd.rooms.filter(Boolean), storey: sd.storey || loc.storey, space: loc.space, pt: loc.pt, z: loc.z,
-        operable: FIXED.test(nm) ? false : OPERABLE.test(nm) ? true : null, style: /casement|battant/i.test(nm) ? 'casement' : /slid|coulissant/i.test(nm) ? 'slider' : /hung|guillotine/i.test(nm) ? 'hung' : /awning|auvent|hopper/i.test(nm) ? 'awning' : '' };
+        operable: opens(names), style: /casement|battant/i.test(nm) ? 'casement' : /slid|coulissant/i.test(nm) ? 'slider' : /hung|guillotine/i.test(nm) ? 'hung' : /awning|auvent|hopper/i.test(nm) ? 'awning' : '' };
     });
     const windowsPlaced = windows.some(w => w.rooms.length || w.space);
     // Clear opening of a window. A property wins. Otherwise an estimate from the frame size and the way it opens, which
@@ -809,6 +824,7 @@
       else if (types.includes('bathroom')) role = 'bathroom';
       else if (types.some(t => ['closet', 'storage', 'service', 'stair'].includes(t))) role = null;
       else if (d.outside && !types.includes('outdoor')) role = 'outside';
+      else if (ra && ra === rb) role = null; // the same room on both sides: a closet drawn inside the room's outline
       else if (!ra || !rb) role = null; // a room on one side only and not an outside door: most often a closet with no room drawn
       else role = 'room';
       if (!role) { doorsSkipped++; continue; }
@@ -907,6 +923,17 @@
     const TAPER = /(WINDING|SPIRAL|CURVED|FREEFORM)/;
     const stairs = M.all('IFCSTAIR');
     const flightsDone = new Set();
+    // Homes outlined only above the ground floor, and indoor stairs that start on the ground floor outside every outline.
+    // With at least one such stair per upstairs home, the model does not say whether each stair serves one home or all of them.
+    const lowUnits = new Set(namedUnits.filter(u => firstStorey && u.storey === firstStorey.id).map(u => unitName(u).toUpperCase()));
+    const upperHomes = unitNames.filter(u => !lowUnits.has(u)).length;
+    const isOutdoor = s => (prop(s.id, ['Pset_StairCommon.IsExternal']) || {}).v === true;
+    const entryStairs = !upperHomes ? 0 : stairs.filter(s => {
+      if (isOutdoor(s) || !firstStorey || storeyOf(s.id) !== firstStorey.id) return false;
+      const x = extent(s.id), at = x ? [(x.x0 + x.x1) / 2 / S, (x.y0 + x.y1) / 2 / S] : locate(s).pt;
+      return !unitAt(at, null);
+    }).length;
+    const oneStairPerUpperHome = upperHomes > 0 && entryStairs >= upperHomes;
     const desc = id => { const out = []; const st = [id]; while (st.length) { const x = st.pop(); for (const k of kids.get(x) || []) { out.push(k); st.push(k); } } return out; };
     function stairElement(stairE, flightE, label) {
       const sid = stairE ? stairE.id : flightE.id;
@@ -960,20 +987,25 @@
       // the home the stair sits in: by the middle of its shape, against the home outlines of its own floor, then of any floor
       const sEx = extent((flightE || stairE).id); const sMid = sEx ? [(sEx.x0 + sEx.x1) / 2 / S, (sEx.y0 + sEx.y1) / 2 / S] : sLoc.pt;
       const sUnit = unitAt(sMid, sLoc.storey) || unitAt(sLoc.pt, sLoc.storey) || unitAt(sMid, null) || unitAt(sLoc.pt, null);
-      const unitsOnFloor = namedUnits.some(u => u.storey === sLoc.storey);
+      const outlinedAll = namedUnits.some(u => u.storey === sLoc.storey) && unitNames.length >= base.dwelling_units;
       if (base.is_house) { one = !base.secondary_suite; oneWhy = one ? 'The building is one home' : 'A house with a secondary suite: the stair may serve both homes'; }
       else if (isSet(ov.stairs_shared)) { one = !ov.stairs_shared; oneFrom = 'user'; oneWhy = 'You set this'; }
       else if (sUnit) { one = true; oneWhy = `Inside ${sUnit}`; }
       else if (sRoom && sRoom.unit) { one = true; oneWhy = `Inside ${sRoom.unit}`; }
-      else if (namedUnits.length && unitsOnFloor && unitNames.length >= base.dwelling_units) { one = false; oneWhy = 'Outside every home outlined in the model, so it is shared'; }
+      else if (outlinedAll && kindHit && kindHit[2] === 'row of houses') { one = true; oneFrom = 'assumed'; oneWhy = 'Outside the homes outlined in the model, but taken to serve one home, as stairs in a row of houses do. Change it under About the building'; }
+      else if (outlinedAll && !oneStairPerUpperHome) { one = false; oneWhy = 'Outside every home outlined in the model, so it is shared'; }
+      else if (outlinedAll) one = undefined; // as many stairs as upstairs homes: each may serve one home, or all may be shared
       else if (kindHit && kindHit[2] === 'row of houses') { one = true; oneWhy = 'In a row of houses each stair is inside one home'; }
       else { one = true; oneFrom = 'assumed'; oneWhy = 'Assumed inside one home: the model does not outline its homes. Change it under About the building'; }
-      f.serves_one_home = one; n('serves_one_home', oneFrom, oneWhy);
-      f.homes_served = one ? 1 : base.dwelling_units; n('homes_served', 'derived', one ? 'One home' : 'Every home in the building');
-      f.within_home = !f.exterior && (base.is_house || one); n('within_home', 'derived', f.within_home ? 'An indoor stair inside a home' : f.exterior ? 'Outdoors' : 'Shared between homes');
+      if (one !== undefined) {
+        f.serves_one_home = one; n('serves_one_home', oneFrom, oneWhy);
+        f.homes_served = one ? 1 : base.dwelling_units; n('homes_served', 'derived', one ? 'One home' : 'Every home in the building');
+      }
+      if (one !== undefined || f.exterior) f.within_home = !f.exterior && (base.is_house || one);
+      if (f.within_home !== undefined) n('within_home', 'derived', f.within_home ? 'An indoor stair inside a home' : f.exterior ? 'Outdoors' : 'Shared between homes');
       const fe = prop(sid, ['Pset_StairCommon.FireExit']);
       f.exit_stair = fe ? !!fe.v : false; n('exit_stair', fe ? 'ifc' : 'assumed', fe ? fe.key : 'Assumed not a required exit stair (a stair inside a house usually is not)');
-      f.stair_class = base.service_only ? 'service' : (base.is_house || one) ? 'private' : 'public'; n('stair_class', 'derived', f.stair_class === 'private' ? (base.is_house && !one ? 'Private: inside a house with a secondary suite' : 'Private: it serves one home') : 'Public: it serves more than one home');
+      if (one !== undefined || base.service_only) f.stair_class = base.service_only ? 'service' : (base.is_house || one) ? 'private' : 'public'; if (f.stair_class) n('stair_class', 'derived', f.stair_class === 'private' ? (base.is_house && !one ? 'Private: inside a house with a secondary suite' : 'Private: it serves one home') : 'Public: it serves more than one home');
       const slope = obc(src.id, 'lands_on_slope');
       f.lands_on_slope = slope === undefined ? false : !!slope; n('lands_on_slope', slope !== undefined ? 'obc' : f.exterior ? 'assumed' : 'derived', slope !== undefined ? 'OpenBuildingCode.lands_on_slope' : f.exterior ? 'Assumed to land on level ground' : 'An indoor stair lands on level floors');
       const tp = stairE ? enumOf(stairE.args[8]) : '';
