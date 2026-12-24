@@ -16,7 +16,7 @@ for (const m of board.models) {
   for (const f of m.fails) ok(rev.verdict_kinds[f.verdict] && f.note, `${m.id} ${f.rule}: read the drawings and add a verdict to cmhc-reviews.json`);
 }
 for (const v of rev.verdicts) ok(board.models.some(m => m.id === v.id && m.fails.some(f => f.rule === v.rule)), `${v.id} ${v.rule}: a verdict for a check that no longer fails`);
-same(rev.first_run.failed - rev.fixed.reduce((s, f) => s + f.checks, 0), board.totals.fail, 'first run less our own mistakes is the count shown');
+same(rev.first_run.failed - rev.fixed.reduce((s, f) => s + f.checks, 0) + rev.later_rules.failed, board.totals.fail, 'first run, less our own mistakes, plus what the rules added since found, is the count shown');
 same(board.reader, reader.VERSION, 'the scoreboard was made with the current reader: run tools/score_catalogue.js again');
 
 // the reader fixes, on our own sample house

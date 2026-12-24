@@ -83,7 +83,7 @@ async function main() {
     totals: { designs: firsts.length, models: models.length, checks: sum('pass') + sum('fail') + sum('missing') + sum('person'), pass: sum('pass'), fail: sum('fail'), missing: sum('missing'), person: sum('person'),
       designs_with_fail: new Set(models.filter(m => m.fail).map(m => m.id)).size, designs_without_rooms: firsts.filter(m => !m.rooms).length, designs_with_alarms: firsts.filter(m => m.alarms).length,
       rules_automated: json('data/code/nbc2020-part9.json').rules.filter(r => Array.isArray(r.applies_to)).length, rules_reached: all.size, rules_answered: answered.size, verdicts, agree },
-    first_run: reviews.first_run, fixed: reviews.fixed, verdict_kinds: reviews.verdict_kinds,
+    first_run: reviews.first_run, fixed: reviews.fixed, later_rules: reviews.later_rules, verdict_kinds: reviews.verdict_kinds,
     missing: Object.values(missing).map(x => ({ ...x, designs: x.designs.size })).sort((a, b) => b.designs - a.designs || b.checks - a.checks).slice(0, 12),
     models
   };

@@ -19,7 +19,7 @@ This site. It lists the [bugs](../bugs.html), shows [which code applies where](.
 
 Designers draw buildings as three-dimensional models. We check an open, shared model format first, so the checker works with any design software, and plan a button inside Revit, the most common one.
 
-**Done so far:** [Check a house](../check.html) reads an IFC or VIM model in the browser and tests stairs, guards, hallways, doors, ways out, bedroom windows, smoke alarms and the walls between homes. That is 62 of the 736 house rules; the rest need facts a model does not hold yet, or judgment. The [walk-through](../walk.html), [fire checks](../fire.html) and [moisture check](../moisture.html) run on the same models, and [Buildings checked in 3D](../models.html) shows the results. None of it has been compared with real permit decisions yet.
+**Done so far:** [Check a house](../check.html) reads an IFC or VIM model in the browser and tests stairs, guards, hallways, doors, ways out, bedroom windows, alarms, the walls and floors between homes, and what the house is made of: foundation, slab, walls, floors, roof and columns. That is 100 of the 737 house rules; the rest need facts a model does not hold yet, or judgment. The [walk-through](../walk.html), [fire checks](../fire.html) and [moisture check](../moisture.html) run on the same models, and [Buildings checked in 3D](../models.html) shows the results. None of it has been compared with real permit decisions yet.
 
 **Next:** cover more of each of these, where rules are measurable and have one right answer:
 

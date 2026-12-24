@@ -11,7 +11,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCIfc = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
 
   // ---------- 1. STEP file: index every entity, parse attributes on demand ----------
   function index(text) {
@@ -543,6 +543,13 @@
       if (best > 1) setBase('building_area', Math.round(best), 'derived', what); else setBase('building_area', undefined);
     }
 
+    // is any home above another? Read from the outlines of the homes, where the model has them
+    if (base.is_house || base.dwelling_units === 1) setBase('homes_stacked', false, 'derived', 'The building is one house');
+    else if (new Set(namedUnits.map(unitName)).size > 1) {
+      const over = namedUnits.some(a => namedUnits.some(b => a.storey !== b.storey && unitName(a) !== unitName(b) && [centroid(a.outline.pts), centroid(b.outline.pts)].some(q => inside(q, a.outline.pts) && inside(q, b.outline.pts))));
+      setBase('homes_stacked', over, 'derived', over ? 'One home outlined in the model is above another' : 'No home outlined in the model is above another');
+    } else if (kindHit && kindHit[2] === 'row of houses') setBase('homes_stacked', false, 'derived', 'A row of houses: the homes are side by side');
+
     const elements = [];
     const tidy = {};
     const add = (kind, e, label, facts, extra = {}) => {
@@ -553,10 +560,10 @@
         const sn = (storeys.find(x => x.id === extra._storey) || {}).name;
         label = `${kind === 'stair' ? 'Stair' : 'Guard'} ${tidy[kind]}${sn ? ', ' + sn.toLowerCase().replace(/^./, c => c.toUpperCase()) : ''} (Revit id ${rv[3]})`;
       }
-      const id = e ? gid(e) : 'home';
+      const id = extra.id || (e ? gid(e) : 'home');
       const f = { ...base, ...facts };
       prov[id] = { ...baseProv, ...(prov[id] || {}) };
-      elements.push({ id, kind, label, source: { kind: 'ifc', file: fileName || 'model.ifc', ...(e ? { ifc_guid: id } : {}) }, facts: f, ...extra });
+      elements.push({ id, kind, label, source: { kind: 'ifc', file: fileName || 'model.ifc', ...(e ? { ifc_guid: gid(e) } : {}) }, facts: f, ...extra });
       return id;
     };
 
@@ -707,6 +714,35 @@
       if (roofs.length) { const top = roofs.reduce((a, b) => b.elev > a.elev ? b : a); homeFacts.building_height = Math.round(top.elev - firstStorey.elev) / 1000; nh('building_height', 'derived', `From the ${firstStorey.name} storey to the highest roof storey (${top.name}); the by-law may measure from the ground`); }
     }
     if (homeFacts.lot_area > 0 && base.building_area > 0) { homeFacts.lot_coverage = Math.round(base.building_area / homeFacts.lot_area * 1000) / 10; nh('lot_coverage', 'derived', `Building area ${base.building_area} m² on a lot of ${homeFacts.lot_area} m²`); }
+    // plumbing fixtures, by name. Fewer of a fixture than there are homes is taken as not drawn for every home, not as missing from the design.
+    const FIXTURE = [['toilet', /toilet|water ?closet|\bwc\b|toilette/i], ['bath', /bath ?tub|\btub\b|shower(?! ?(head|curtain))|baignoire|douche/i], ['sink', /\bsinks?\b|lavator|wash ?basin|vanity|[ée]vier|lavabo/i]];
+    const fixtures = M.all('IFCFLOWTERMINAL', 'IFCSANITARYTERMINAL', 'IFCBUILDINGELEMENTPROXY', 'IFCFURNISHINGELEMENT', 'IFCFURNITURE').map(e => {
+      const nm = name(e) + ' ' + str(e.args[4]), k = (FIXTURE.find(x => x[1].test(nm)) || [])[0];
+      if (!k || /paper|holder|partition|grab|exhaust|\bfan\b|w\/? ?o(ut)? sink/i.test(nm)) return null;
+      const at = locate(e), r = at.space && spaceById.get(at.space);
+      return { kind: k === 'sink' ? (r ? (r.type === 'kitchen' ? 'kitchen_sink' : r.type === 'bathroom' ? 'basin' : 'sink') : /kitchen/i.test(nm) ? 'kitchen_sink' : /lavator|basin|vanity|washroom|lavabo/i.test(nm) ? 'basin' : 'sink') : k, room: r };
+    }).filter(Boolean);
+    for (const [fact, k, what] of [['toilets', 'toilet', 'toilet'], ['baths', 'bath', 'tub or shower'], ['kitchen_sinks', 'kitchen_sink', 'kitchen sink'], ['basins', 'basin', 'washbasin']]) {
+      const n = fixtures.filter(x => x.kind === k).length, o = building ? obc(bid, fact) : undefined;
+      if (o !== undefined) { homeFacts[fact] = o; nh(fact, 'obc', 'OpenBuildingCode.' + fact); }
+      else if (n && n >= (base.dwelling_units || 1)) { homeFacts[fact] = n; nh(fact, 'ifc', `${n} part${n > 1 ? 's' : ''} of the model named as a ${what}`); }
+    }
+    // a secondary suite and the main home, from their outlines on every floor
+    if (base.secondary_suite) {
+      const by = new Map(); for (const u of namedUnits) { const k = unitName(u).toUpperCase(); by.set(k, (by.get(k) || 0) + (u.area || 0)); }
+      const two = [...by].sort((a, b) => a[1] - b[1]);
+      for (const [k, i] of [['suite_area', 0], ['main_home_area', 1]]) {
+        const o = building ? obc(bid, k) : undefined;
+        if (o !== undefined) { homeFacts[k] = o; nh(k, 'obc', 'OpenBuildingCode.' + k); }
+        else if (two.length === 2 && two[i][1] > 0) { homeFacts[k] = Math.round(two[i][1] * 10) / 10; nh(k, 'derived', `Unit ${two[i][0]}, the ${i ? 'larger' : 'smaller'} of the two homes outlined in the model, on all its floors`); }
+      }
+    }
+    // carbon monoxide: is there something that makes it?
+    const burner = M.all('IFCBUILDINGELEMENTPROXY', 'IFCFLOWTERMINAL', 'IFCENERGYCONVERSIONDEVICE', 'IFCUNITARYEQUIPMENT', 'IFCBOILER', 'IFCBURNER', 'IFCSPACEHEATER', 'IFCFLOWSTORAGEDEVICE').find(e => /(gas|propane|oil|wood|pellet)[ _-]*(fired|burning)?[ _-]*(furnace|boiler|stove|fireplace|range|water heater|heater)|wood ?stove|fireplace|po[êe]le [àa] bois|foyer au/i.test(name(e) + ' ' + str(e.args[4])));
+    const attached = rooms.find(r => r.type === 'garage' && doors.some(d => d.rooms.includes(r) && d.rooms.some(x => x && x !== r && x.type !== 'outdoor')));
+    const coNeed = building ? obc(bid, 'co_source') : undefined;
+    const CO = coNeed !== undefined ? [!!coNeed, 'obc', 'OpenBuildingCode.co_source on the building'] : burner ? [true, 'ifc', `${name(burner).replace(/:\d+$/, '')} burns fuel`] : attached && base.is_house ? [true, 'derived', 'A garage is attached to the home'] : [false, 'assumed', 'Assumed none: the model shows no fuel-burning appliance and no garage opening into the home'];
+    const coAlarms = alarmCands.filter(e => /carbon monoxide|\bco2?[ _-]*(alarm|detector|sensor)|smoke[ _]*(and|&|\/|\+)[ _]*co\b|monoxyde/i.test(name(e) + ' ' + str(e.args[4]))).map(e => ({ e, name: name(e), ...locate(e) }));
     add('home', building, base.is_house ? 'The whole house' : 'The whole building', homeFacts);
 
     // ---------- storeys ----------
@@ -734,6 +770,20 @@
           }
         }
       }
+      const ix = above.findIndex(x => x.id === st.id), low = !!firstStorey && st.elev < firstStorey.elev;
+      if (ix >= 0 || low) { f.storey_number = low ? 0 : ix + 1; note(id, 'storey_number', 'derived', low ? 'Below the first storey' : `Counted from the ${firstStorey.name}`); }
+      const mineW = windows.filter(w => w.storey === st.id && w.w !== null && w.h !== null);
+      if (!base.is_house && (f.storey_number === 0 || f.storey_number === 2 || f.storey_number === 3)) {
+        // a window tall, wide and low enough for a firefighter; frame sizes, so a window that is too small is certain
+        const o = obc(st.id, 'firefighter_opening'), big = mineW.find(w => w.h >= 1100 && w.w >= 550 && w.z - st.elev <= 900), dr = doors.find(d => d.outside && d.storey === st.id);
+        if (o !== undefined) { f.firefighter_opening = !!o; note(id, 'firefighter_opening', 'obc', 'OpenBuildingCode.firefighter_opening'); }
+        else if (big || dr) { f.firefighter_opening = true; note(id, 'firefighter_opening', 'derived', big ? `${big.name || 'A window'} is ${Math.round(big.w)} × ${Math.round(big.h)} mm with its sill ${Math.round(big.z - st.elev)} mm above the floor` : 'A door leads outside from this storey'); }
+        else if (mineW.length) { f.firefighter_opening = false; note(id, 'firefighter_opening', 'derived', `None of the ${mineW.length} windows on this storey is at least 550 × 1 100 mm with its sill within 900 mm of the floor`); }
+      }
+      if (low && !base.is_house) {
+        const pts = sps.filter(r => r.outline).flatMap(r => r.outline.pts), bx = pts.length ? minRect(pts) : null;
+        if (bx) { f.basement_length = Math.round(mm(bx[0])); note(id, 'basement_length', 'derived', 'The longer side of the rectangle that holds every room of the basement'); }
+      }
       add('storey', st.e, st.name, f, { _storey: st.id });
     }
 
@@ -749,6 +799,18 @@
     };
     const ceilings = M.all('IFCCOVERING').filter(c => { const t = enumOf(c.args[8]); return t === 'CEILING' || (!t || t === 'NOTDEFINED' || t === 'USERDEFINED') && /ceiling|plafond/i.test(name(c) + ' ' + str(c.args[4])); }).filter(c => !/soffit|soffite/i.test(name(c)))
       .map(c => { const b = bboxOf(shapePoints(M, c, 400).map(p => [mm(p[0]), mm(p[1]), mm(p[2])])); return b && { ...b, name: name(c).replace(/:\d+$/, '') }; }).filter(Boolean);
+    // Ceiling height: a property that says so, else the ceiling drawn over the room. The height of the room object
+    // itself is not used: in Revit it is a default (often 8 feet), not the ceiling.
+    function ceilingOf(b) {
+      const chp = prop(b.id, ['OpenBuildingCode.ceiling_height', 'Qto_SpaceBaseQuantities.FinishCeilingHeight', /\.(Finish ?)?Ceiling ?Height$/i, /\.Clear ?Height$/i]);
+      const bst = storeys.find(s => s.id === b.storey);
+      if (chp && typeof chp.v === 'number' && chp.v > 0) return { v: Math.round(lenOf(chp)), from: chp.key.startsWith('Open') ? 'obc' : 'ifc', note: chp.key };
+      if (!b.outline || !bst || !ceilings.length) return null;
+      const c = centroid(b.outline.pts).map(v => mm(v));
+      const nextUp = storeys.filter(x => x.elev > bst.elev + 1800 && !/ceiling|plafond/i.test(x.name)).map(x => x.elev)[0]; const top = Math.min(bst.elev + 4500, nextUp === undefined ? Infinity : nextUp + 50);
+      const over = ceilings.filter(k => k.x0 <= c[0] && c[0] <= k.x1 && k.y0 <= c[1] && c[1] <= k.y1 && k.z0 > bst.elev + 1500 && k.z0 < top).sort((x, y) => x.z0 - y.z0)[0];
+      return over ? { v: Math.round(over.z0 - bst.elev), from: 'derived', note: `The ceiling drawn over the middle of the room (${over.name || 'IfcCovering'}) is ${Math.round(over.z0 - bst.elev)} mm above the floor level` } : null;
+    }
     const roomList = [];
     for (const b of rooms) {
       const stName = (storeys.find(s => s.id === b.storey) || {}).name || '';
@@ -757,17 +819,7 @@
       const id = b.guid, f = { room: true, room_type: b.type };
       note(id, 'room_type', 'derived', `Named "${b.label}" in the model`);
       if (b.area !== null) { f.room_area = b.area; note(id, 'room_area', 'derived', 'Area of the room outline'); }
-      // Ceiling height: a property that says so, else the ceiling drawn over the room. The height of the room object
-      // itself is not used: in Revit it is a default (often 8 feet), not the ceiling.
-      const chp = prop(b.id, ['OpenBuildingCode.ceiling_height', 'Qto_SpaceBaseQuantities.FinishCeilingHeight', /\.(Finish ?)?Ceiling ?Height$/i, /\.Clear ?Height$/i]);
-      const bst = storeys.find(s => s.id === b.storey);
-      if (chp && typeof chp.v === 'number' && chp.v > 0) { f.ceiling_height = Math.round(lenOf(chp)); note(id, 'ceiling_height', chp.key.startsWith('Open') ? 'obc' : 'ifc', chp.key); }
-      else if (b.outline && bst && ceilings.length) {
-        const c = centroid(b.outline.pts).map(v => mm(v));
-        const nextUp = storeys.filter(x => x.elev > bst.elev + 1800 && !/ceiling|plafond/i.test(x.name)).map(x => x.elev)[0]; const top = Math.min(bst.elev + 4500, nextUp === undefined ? Infinity : nextUp + 50);
-        const over = ceilings.filter(k => k.x0 <= c[0] && c[0] <= k.x1 && k.y0 <= c[1] && c[1] <= k.y1 && k.z0 > bst.elev + 1500 && k.z0 < top).sort((x, y) => x.z0 - y.z0)[0];
-        if (over) { f.ceiling_height = Math.round(over.z0 - bst.elev); note(id, 'ceiling_height', 'derived', `The ceiling drawn over the middle of the room (${over.name || 'IfcCovering'}) is ${Math.round(over.z0 - bst.elev)} mm above the floor level`); }
-      }
+      const ch = ceilingOf(b); if (ch) { f.ceiling_height = ch.v; note(id, 'ceiling_height', ch.from, ch.note); }
       let kind = 'room', parts = [b.id];
       if (b.type === 'hallway') {
         kind = 'hallway';
@@ -775,6 +827,15 @@
         if (cw !== null) { f.hallway_width = Math.round(mm(cw)); note(id, 'hallway_width', 'derived', 'The narrowest distance between two facing walls of the room outline, where they face each other for at least 900 mm (a shorter pinch, such as a door recess, is not counted)'); }
         const [pc, from, why] = publicCorridor(b);
         if (pc !== undefined) { f.public_corridor = pc; b.public = pc; note(id, 'public_corridor', from, why); }
+        // the bathroom doors off this hallway, and which kinds of fixture the wide ones lead to
+        const wcs = doors.filter(d => d.w !== null && d.rooms.includes(b) && d.rooms.some(r => r && r.type === 'bathroom')).map(d => ({ w: Math.round(d.w), r: d.rooms.find(r => r && r.type === 'bathroom') }));
+        if (wcs.length) {
+          const kindsIn = l => new Set(fixtures.filter(x => (x.kind === 'toilet' || x.kind === 'bath') && l.some(d => d.r === x.room)).map(x => x.kind));
+          const top = Math.max(...wcs.map(d => d.w)), wide = wcs.filter(d => d.w >= 760), all = kindsIn(wcs), got = kindsIn(wide);
+          f.widest_bathroom_door = top; note(id, 'widest_bathroom_door', 'ifc', `The widest of ${wcs.length} door${wcs.length > 1 ? 's' : ''} from this hallway to a bathroom`);
+          if (!wide.length || new Set(wide.map(d => d.r)).size === new Set(wcs.map(d => d.r)).size) { f.wide_door_reaches_all = !!wide.length; note(id, 'wide_door_reaches_all', 'derived', wide.length ? 'Every bathroom off this hallway has a door at least 760 mm wide' : 'No bathroom door off this hallway is 760 mm wide'); }
+          else if (all.size && [...new Set(wcs.map(d => d.r))].every(r => fixtures.some(x => x.room === r))) { f.wide_door_reaches_all = [...all].every(k => got.has(k)); note(id, 'wide_door_reaches_all', 'derived', `Fixtures drawn in the bathrooms: ${[...all].map(k => k === 'bath' ? 'tub or shower' : k).join(', ')}; behind a wide door: ${[...got].map(k => k === 'bath' ? 'tub or shower' : k).join(', ') || 'none'}`); }
+        }
         const nok = obc(b.id, 'hallway_narrow_ok');
         f.hallway_narrow_ok = nok === undefined ? false : !!nok; note(id, 'hallway_narrow_ok', nok === undefined ? 'derived' : 'obc', nok === undefined ? 'The model does not mark a second way out at the bedroom end of this hallway, so the full 860 mm applies' : 'OpenBuildingCode.hallway_narrow_ok');
       }
@@ -784,6 +845,15 @@
         const al = alarms.filter(a => a.space === b.id);
         if (alarmsDrawn) f.alarm_in_room = al.length > 0;
         if (alarmsDrawn) note(id, 'alarm_in_room', 'derived', al.length ? `${al[0].name || 'Smoke alarm'} (${al[0].how})` : 'No smoke alarm found in this room');
+        f.co_source = CO[0]; note(id, 'co_source', CO[1], CO[2]);
+        const cod = obc(b.id, 'co_alarm_distance');
+        if (cod !== undefined) { f.co_alarm_distance = cod; f.co_alarm_on_floor = true; note(id, 'co_alarm_on_floor', 'obc', 'A distance to an alarm is given'); note(id, 'co_alarm_distance', 'obc', 'OpenBuildingCode.co_alarm_distance'); }
+        else if (coAlarms.some(a => a.space === b.id)) { f.co_alarm_distance = 0; f.co_alarm_on_floor = true; note(id, 'co_alarm_on_floor', 'derived', 'A carbon monoxide alarm is in this bedroom'); note(id, 'co_alarm_distance', 'derived', 'A carbon monoxide alarm is in this bedroom'); }
+        else {
+          const bd = doors.filter(d => d.rooms.includes(b) && !d.outside), near5 = coAlarms.filter(a => a.storey === b.storey).flatMap(a => bd.map(d => Math.hypot(a.pt[0] - d.mid[0], a.pt[1] - d.mid[1])));
+          if (coAlarms.length) { f.co_alarm_on_floor = near5.length > 0; note(id, 'co_alarm_on_floor', 'derived', near5.length ? 'A carbon monoxide alarm is on this floor' : `The model has ${coAlarms.length} carbon monoxide alarm${coAlarms.length > 1 ? 's' : ''}, none of them on this floor`); }
+          if (near5.length) { f.co_alarm_distance = Math.round(mm(Math.min(...near5))); note(id, 'co_alarm_distance', 'derived', 'In a straight line from the bedroom door to the nearest carbon monoxide alarm on this floor. The code measures along hallways and through doorways, which can be longer'); }
+        }
         const ws = windows.filter(w => w.space === b.id || (boundaries.get(w.id) || new Set()).has(b.id) || w.rooms.some(r => r.id === b.id));
         const outDoors = doors.filter(d => d.outside && d.rooms.some(r => r && r.id === b.id));
         const eo = obc(b.id, 'has_escape_opening');
@@ -850,7 +920,54 @@
     if (doorsSkipped) warnings.push(`${doorsSkipped} door${doorsSkipped > 1 ? 's' : ''} to closets, storage, service rooms, stairs and garages ${doorsSkipped > 1 ? 'were' : 'was'} not checked for size: the code's door table names "walk-in closets" and "utility rooms" without defining them (bug CA-036).`);
     if (doors.length && !rooms.some(r => r.outline)) warnings.push(`The model has ${doors.length} doors but no room outlines, so the checker can't tell which room each door serves. Only the main entrance was checked.`);
 
-    // ---------- walls between homes (fire separations) ----------
+    // ---------- what the walls, floors and roofs are made of ----------
+    // Layers from the outside in (walls) or from the top down (floors and roofs), as the model lists them. A part with no layers of its own takes its type's.
+    const matOf = new Map();
+    for (const r of M.all('IFCRELASSOCIATESMATERIAL')) for (const o of r.args[4] || []) if (r.args[5] && !matOf.has(o.ref)) matOf.set(o.ref, r.args[5].ref);
+    const near = (v, ...sizes) => { const hit = sizes.find(s => Math.abs(v - s) <= 0.75); return hit === undefined ? v : hit; };
+    const layerSetOf = id => {
+      let e = M.get(matOf.get(id) || matOf.get(typeOf.get(id))); if (!e) return null;
+      if (e.type === 'IFCMATERIALLAYERSETUSAGE') e = M.deref(e.args[0]);
+      if (!e || e.type !== 'IFCMATERIALLAYERSET') return null;
+      const out = (e.args[0] || []).map(x => M.deref(x)).filter(x => x && typeof x.args[1] === 'number').map(x => { const m = M.deref(x.args[0]); return { name: m ? str(m.args[0]).replace(/_+/g, ' ').trim() : '', t: mm(x.args[1]) }; });
+      return out.length ? out : null;
+    };
+    const materialName = id => { const e = M.get(matOf.get(id) || matOf.get(typeOf.get(id))); if (!e) return ''; return e.type === 'IFCMATERIAL' ? str(e.args[0]) : e.type === 'IFCMATERIALLIST' ? (e.args[0] || []).map(x => str((M.deref(x) || { args: [] }).args[0])).join(' ') : (layerSetOf(id) || []).map(l => l.name).join(' '); };
+    const IS = {
+      gypsum: n => /gypsum(?! ?crete)|drywall|\bgwb\b|gypse|placo/i.test(n), concrete: n => /concrete|b[ée]ton/i.test(n) && !/block|bloc\b|cmu|topping/i.test(n), block: n => /(concrete|cinder) ?block|\bcmu\b|bloc de b[ée]ton/i.test(n),
+      brick: n => /brick|brique|stone veneer/i.test(n), air: n => /\bair\b|cavity|lame d'air/i.test(n) && !/barrier|vapou?r/i.test(n), furring: n => /furring|strapping|fourrure/i.test(n),
+      wood: n => /wood fram|lumber|2x fram|\bstud|colombage|joist|rafter/i.test(n), steel: n => /(metal|steel) stud|metal fram/i.test(n),
+      foam: n => /rigid|\bxps\b|\beps\b|polystyrene|polyiso|polyurethane|spray ?foam|foamed|polystyr[èe]ne/i.test(n) && !/mineral|rock ?wool|fibre board|fireproof|vinyl|pvc/i.test(n),
+      panel: n => /plywood|\bosb\b|waferboard|contreplaqu/i.test(n), gravel: n => /gravel|crushed stone|granular|gravier|pierre concass/i.test(n),
+      membrane: n => /polyethylene|vapou?r (barrier|retarder)|membrane|\bpoly\b|pare-vapeur/i.test(n)
+    };
+    const has = (L, k) => L.some(l => IS[k](l.name));
+    const typeName = e => (str(e.args[4]) || name(e)).replace(/^(Basic Wall|Floor|Basic Roof|Foundation Slab|Compound Ceiling|Wall Foundation):/, '').replace(/:\d{4,}.*$/, '').trim() || name(e);
+    const NOT_BUILDING = /^x?site\b|\bsite\b|grass|asphalt|walkway|sidewalk|driveway|paving|paver|landscap|patio|terrain|gazon|trottoir/i;
+    // spacing of studs, joists or rafters, where the type or material name gives it ("16in O.C.", "@ 400 mm")
+    const spacingIn = text => {
+      let m = text.match(/(\d+(?:\.\d+)?)\s*(?:in\b|"|po\b)\s*(?:o\.?\s*c|c\/c)/i); if (m) return near(Math.round(+m[1] * 25.4), 400, 600, 300);
+      m = text.match(/(\d{3})\s*(?:mm)?\s*(?:o\.?\s*c|c\/c)/i) || text.match(/@\s*(\d{3})\s*mm/i); return m ? +m[1] : null;
+    };
+    const sp16 = v => v === null ? null : Math.abs(v - 406) < 8 ? 400 : Math.abs(v - 610) < 12 ? 600 : Math.abs(v - 305) < 8 ? 300 : v;
+    const groupBy = (list, key) => { const m = new Map(); for (const e of list) { const k = key(e); if (k === null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(e); } return m; };
+    const many = (list, one) => `${list.length} ${one}${list.length > 1 ? 's' : ''}`;
+    const floorIndex = st => { const i = above.findIndex(x => x.id === st); return i < 0 ? null : i; };
+    const zTop = e => { const x = outline(M, e); if (x) return mm(x.z0 + x.height); const p = shapePoints(M, e, 400); return p.length ? mm(Math.max(...p.map(q => q[2]))) : null; };
+    const zBottom = e => { const x = outline(M, e); if (x) return mm(x.z0); const p = shapePoints(M, e, 400); return p.length ? mm(Math.min(...p.map(q => q[2]))) : null; };
+    const planPts = e => { const o = outline(M, e); return o ? o.pts : shapePoints(M, e, 400).map(p => [p[0], p[1]]); };
+    const allWalls = M.all('IFCWALL', 'IFCWALLSTANDARDCASE', 'IFCWALLELEMENTEDCASE');
+    const isExternal = id => { const p = prop(id, ['Pset_WallCommon.IsExternal']); return p && typeof p.v === 'boolean' ? p.v : null; };
+    // no layer says how a panel is stamped or how its edges are held, so only the project's own properties can
+    const askPanels = (e, f, id) => { for (const k of ['panel_rated', 'panel_edges_supported', 'wood_strip_floor']) { const v = obc(e.id, k); if (v !== undefined) { f[k] = !!v; note(id, k, 'obc', 'OpenBuildingCode.' + k); } } };
+    const askSpacing = (e, f, id, L) => {
+      const o = obc(e.id, 'support_spacing'), s = sp16(spacingIn(typeName(e) + ' ' + L.filter(l => IS.wood(l.name) || IS.steel(l.name)).map(l => l.name).join(' ')));
+      if (o !== undefined) { f.support_spacing = o; note(id, 'support_spacing', 'obc', 'OpenBuildingCode.support_spacing'); }
+      else if (s) { f.support_spacing = s; note(id, 'support_spacing', 'ifc', 'The type or material name gives the spacing'); }
+    };
+    const layerText = L => L.map(l => `${l.name.replace(/^C[HM]{2}C *(- )?/, '') || 'unnamed'} ${l.t}`).join(', ');
+
+    // ---------- walls and floors between homes (fire separations) ----------
     // A fire rating as minutes, from a property ("45MIN", "1", "1 HR") or a wall type name ("Demising Wall - 1 HR FRR").
     const rating = v => {
       const t = String(v === null || v === undefined ? '' : v).trim(); if (!t) return null;
@@ -861,7 +978,7 @@
       return null;
     };
     const separations = new Map();
-    if (!base.is_house && namedUnits.length > 0) {
+    if ((!base.is_house || base.secondary_suite) && namedUnits.length > 0) {
       for (const w of M.all('IFCWALL', 'IFCWALLSTANDARDCASE')) {
         const o = outline(M, w); if (!o || o.pts.length < 3) continue;
         const st = storeyOf(w.id); if (!st || !namedUnits.some(u => u.storey === st)) continue;
@@ -880,16 +997,279 @@
         if (!separations.has(key)) separations.set(key, { e: w, pair: [ua, ub].sort(), tn, ids: [], fromProp, fromName, pkey: pr && pr.key, storey: st });
         separations.get(key).ids.push(w.id);
       }
+      // the sound rating, and the thinnest gypsum board on each face that needs it
+      const soundAndBoard = (e, tn, id, f, faces) => {
+        for (const [k, re] of [['stc', /(?:^|[^A])STC\s*[:=]?\s*(\d{2})/i], ['astc', /ASTC\s*[:=]?\s*(\d{2})/i]]) {
+          const o = obc(e.id, k), ac = prop(e.id, ['Pset_WallCommon.AcousticRating', 'Pset_SlabCommon.AcousticRating']), m = tn.match(re) || (ac && String(ac.v).match(re)) || (k === 'stc' && ac && String(ac.v).match(/^\s*(\d{2})\s*(dB)?\s*$/));
+          if (o !== undefined) { f[k] = o; note(id, k, 'obc', 'OpenBuildingCode.' + k); } else if (m) { f[k] = +m[1]; note(id, k, 'ifc', tn.match(re) ? `The type is named "${tn}"` : ac.key); }
+        }
+        const L = layerSetOf(e.id), g = L && faces(L);
+        if (g) { f.gypsum_each_side = Math.min(...g.map(s => s.length ? Math.max(...s.map(x => near(x[1], 12.7, 15.9))) : 0)); note(id, 'gypsum_each_side', 'ifc', `Layers: ${layerText(L)} mm`); }
+      };
       const unitStoreys = u => new Set(namedUnits.filter(x => 'Unit ' + unitName(x).toUpperCase() === u).map(x => x.storey)).size;
       for (const sp of separations.values()) {
         const id = gid(sp.e), f = { separation: true };
         const r = sp.fromProp !== null && sp.fromName !== null ? Math.max(sp.fromProp, sp.fromName) : sp.fromProp !== null ? sp.fromProp : sp.fromName;
         if (r !== null) { f.fire_rating = r; note(id, 'fire_rating', 'ifc', sp.fromName !== null && sp.fromName !== sp.fromProp ? `The wall type is named "${sp.tn}"${sp.pkey ? `; its ${sp.pkey} property says ${sp.fromProp === null ? 'nothing' : sp.fromProp + ' min'}` : ''}` : sp.pkey); }
         f.home_storeys = Math.max(...sp.pair.filter(u => /^Unit /.test(u)).map(unitStoreys)); note(id, 'home_storeys', 'derived', 'The most floors any home beside this wall is outlined on');
+        f.separation_part = 'wall'; note(id, 'separation_part', 'derived', 'A wall with a home on at least one side');
+        f.beside_corridor = sp.pair.some(u => /hallway/.test(u)); note(id, 'beside_corridor', 'derived', f.beside_corridor ? 'A shared hallway is on one side of this wall' : 'A home, or a shared stair or entrance, is on each side');
+        soundAndBoard(sp.e, sp.tn, id, f, L => { const g = L.map((l, i) => IS.gypsum(l.name) ? [i, l.t] : null).filter(Boolean), k = L.findIndex(l => (IS.wood(l.name) || IS.steel(l.name)) && l.t >= 60); return k < 0 ? null : [g.filter(x => x[0] < k), g.filter(x => x[0] > k)]; });
         add('separation', sp.e, `Wall between ${sp.pair.join(' and ')}: ${sp.tn} (${sp.ids.length} wall${sp.ids.length > 1 ? 's' : ''})`, f, { _storey: sp.storey, _parts: sp.ids });
+      }
+      // floors with a different home above and below
+      const decks = M.all('IFCSLAB', 'IFCSLABSTANDARDCASE').filter(x => enumOf(x.args[8]) !== 'ROOF' && !NOT_BUILDING.test(typeName(x))).map(x => ({ x, o: outline(M, x) })).filter(x => x.o).map(d => ({ ...d, z1: mm(d.o.z0 + d.o.height), z0: mm(d.o.z0) }));
+      const stacked = new Map();
+      for (const up of namedUnits) for (const lo of namedUnits) {
+        const a = floors.findIndex(s => s.id === up.storey), c = floors.findIndex(s => s.id === lo.storey);
+        if (c < 0 || a !== c + 1 || unitName(up).toUpperCase() === unitName(lo).toUpperCase()) continue;
+        const at = [centroid(up.outline.pts), centroid(lo.outline.pts)].find(q => inside(q, up.outline.pts) && inside(q, lo.outline.pts));
+        const d = at && decks.filter(d => Math.abs(d.z1 - floors[a].elev) < 250 && inside(at, d.o.pts)).sort((x, y) => (y.z1 - y.z0) - (x.z1 - x.z0))[0];
+        if (!d) continue;
+        const pair = ['Unit ' + unitName(lo).toUpperCase(), 'Unit ' + unitName(up).toUpperCase()], key = pair.join('|') + '|' + typeName(d.x);
+        if (!stacked.has(key)) stacked.set(key, { d, pair, storey: up.storey });
+      }
+      for (const [key, q] of stacked) {
+        const e = q.d.x, tn = typeName(e), id = gid(e) + '-' + q.pair.map(u => u.slice(5)).join('-'), f = { separation: true, separation_part: 'floor', beside_corridor: false };
+        note(id, 'separation_part', 'derived', 'A floor with a different home above and below');
+        const pr = prop(e.id, ['OpenBuildingCode.fire_rating', 'Pset_SlabCommon.FireRating']), a = pr ? rating(pr.v) : null, c = rating((tn.match(/\d+(?:[.,]\d+)?\s*(?:h\b|hr|hour|heure|min)[^,;]*/i) || [''])[0]);
+        if (a !== null || c !== null) { f.fire_rating = Math.max(a || 0, c || 0); note(id, 'fire_rating', 'ifc', a !== null ? pr.key : `The floor type is named "${tn}"`); }
+        f.home_storeys = Math.max(...q.pair.map(unitStoreys)); note(id, 'home_storeys', 'derived', 'The most floors either home is outlined on');
+        soundAndBoard(e, tn, id, f, L => { const k = L.findIndex(l => IS.wood(l.name) && l.t >= 80); return k < 0 ? null : [L.map((l, i) => IS.gypsum(l.name) && i > k ? [i, l.t] : null).filter(Boolean)]; });
+        add('separation', e, `Floor between ${q.pair.join(' and ')}: ${tn}`, f, { id, _storey: q.storey, _parts: [e.id] });
       }
     }
     if (!base.is_house && !separations.size) warnings.push(namedUnits.length ? 'No wall was found between two of the homes outlined in the model, so fire separations were not checked.' : 'Fire separations between homes were not checked: the model does not outline each home. Add a space named UNIT 1, UNIT 2 and so on around each home.');
+
+    // A foundation is often drawn as a wall below the floor and another above it. The top is the top of the upper one.
+    let castWalls = null;
+    const topOf = w => {
+      castWalls = castWalls || allWalls.filter(x => (layerSetOf(x.id) || []).some(l => (IS.concrete(l.name) || IS.block(l.name)) && l.t >= 100)).map(x => { const p = planPts(x); return p.length ? { b: bboxOf(p), z0: zBottom(x), z1: zTop(x) } : null; }).filter(Boolean);
+      const p = planPts(w), t = zTop(w); if (!p.length || t === null) return t;
+      const b = bboxOf(p), pad = 150 / S;
+      return Math.max(t, ...castWalls.filter(x => x.z0 > t - 700 && x.z0 < t + 700 && x.b.x0 - pad < b.x1 && b.x0 - pad < x.b.x1 && x.b.y0 - pad < b.y1 && b.y0 - pad < x.b.y1).map(x => x.z1));
+    };
+
+    // walls, one element for each wall type
+    for (const [tn, ws] of groupBy(allWalls, w => { const n = typeName(w); return NOT_BUILDING.test(n) ? null : n; })) {
+      const e = ws.find(w => layerSetOf(w.id)), L = e && layerSetOf(e.id);
+      if (!L) continue;
+      const cast = L.filter(l => IS.concrete(l.name) && l.t >= 100), block = L.filter(l => IS.block(l.name) && l.t >= 100);
+      const ext = ws.map(w => isExternal(w.id)), id = gid(e) + '-type', f = { wall_type: true };
+      const outer = /demising|party wall|mitoyen|\bint(erior)?\b|partition/i.test(tn) ? false : ext.some(x => x === true) ? true : ext.every(x => x === false) ? false : null; // a wall between homes is often flagged as external
+      if (outer !== null) { f.exterior = outer; note(id, 'exterior', 'ifc', outer || ext.every(x => x === false) ? 'Pset_WallCommon.IsExternal' : 'The type is named as an inside wall or a wall between homes'); }
+      const frame = L.filter(l => (IS.wood(l.name) || IS.steel(l.name)) && !IS.furring(l.name) && l.t >= 60).sort((a, b) => b.t - a.t)[0];
+      if (frame) {
+        f.framing = IS.steel(frame.name) ? 'steel' : 'wood'; note(id, 'framing', 'ifc', `Layer "${frame.name}"`);
+        f.framing_depth = near(frame.t, 64, 89, 140, 184, 235); note(id, 'framing_depth', 'ifc', `Layer "${frame.name}", ${frame.t} mm`);
+        if (outer) {
+          const at = ws.map(w => floorIndex(storeyOf(w.id))).filter(i => i !== null);
+          if (at.length) { const n = above.length - 1 - Math.min(...at); f.floors_supported = n; note(id, 'floors_supported', 'derived', `Used from the ${above[Math.min(...at)].name}, with ${n} floor${n === 1 ? '' : 's'} above it: the most this wall can carry besides the roof`); }
+        }
+      }
+      askSpacing(e, f, id, L); askPanels(e, f, id);
+      const gyp = L.filter(l => IS.gypsum(l.name) && l.t >= 6 && l.t < 30);
+      const inner = gyp.filter(l => !/sheath|exterior|densglass/i.test(l.name));
+      if (inner.length && frame) { const t = Math.min(...inner.map(l => near(l.t, 9.5, 12.7, 15.9))); f.gypsum_thickness = t; note(id, 'gypsum_thickness', 'ifc', `The thinnest gypsum board in the wall (${layerText(inner)} mm). A board drawn within 0.75 mm of a stock size is taken as that size`); }
+      const fi = frame ? L.indexOf(frame) : -1;
+      if (outer && fi >= 0) {
+        const gypAfter = L.slice(fi + 1).some(l => IS.gypsum(l.name)), gypBefore = L.slice(0, fi).some(l => IS.gypsum(l.name));
+        const out = gypAfter && !gypBefore ? L.slice(0, fi) : gypBefore && !gypAfter ? L.slice(fi + 1) : L;
+        const sh = out.filter(l => IS.panel(l.name) && l.t >= 3);
+        if (sh.length) { f.sheathing_thickness = Math.max(...sh.map(l => l.t)); note(id, 'sheathing_thickness', 'ifc', `Layer "${sh[0].name}"`); }
+        // the drained space behind the cladding: an air space or furring outside the sheathing
+        const gap = out.filter(l => (IS.air(l.name) || IS.furring(l.name)) && l.t < 80 && L.indexOf(l) > 0 && L.indexOf(l) < L.length - 1);
+        if (gap.length) { f.cladding_gap = Math.max(...gap.map(l => l.t)); note(id, 'cladding_gap', 'ifc', `Layer "${gap[0].name}" outside the framing`); }
+      }
+      const br = L.filter(l => IS.brick(l.name))[0];
+      if (br && outer && frame) {
+        f.veneer_thickness = br.t; note(id, 'veneer_thickness', 'ifc', `Layer "${br.name}"`);
+        const i = L.indexOf(br), beside = [L[i - 1], L[i + 1]].find(l => l && IS.air(l.name));
+        if (beside) { f.veneer_air_space = beside.t; note(id, 'veneer_air_space', 'ifc', `Layer "${beside.name}" beside the brick`); }
+      }
+      const foam = L.filter(l => IS.foam(l.name) && l.t >= 10);
+      if (!foam.length) f.foam_in_wall = false;
+      if (!foam.length) note(id, 'foam_in_wall', 'ifc', 'No foam layer in this wall type');
+      if (foam.length) {
+        f.foam_in_wall = true; note(id, 'foam_in_wall', 'ifc', `Layer "${foam[0].name}"`);
+        const i0 = L.indexOf(foam[0]), i1 = L.indexOf(foam[foam.length - 1]);
+        const cover = l => IS.gypsum(l.name) && l.t >= 12 || IS.concrete(l.name) && l.t >= 50 || IS.block(l.name) || IS.panel(l.name) && l.t >= 11;
+        const o = obc(e.id, 'foam_covered');
+        const boardSide = [L.slice(0, i0), L.slice(i1 + 1)].find(s => s.some(l => IS.gypsum(l.name) && l.t >= 12)), bothSides = L.slice(0, i0).some(cover) && L.slice(i1 + 1).some(cover);
+        if (o !== undefined) { f.foam_covered = !!o; note(id, 'foam_covered', 'obc', 'OpenBuildingCode.foam_covered'); }
+        else if (boardSide) { f.foam_covered = true; note(id, 'foam_covered', 'derived', 'Gypsum board covers the foam on the room side'); }
+        else if (bothSides) { f.foam_covered = true; note(id, 'foam_covered', 'derived', 'Concrete, block or panels cover the foam on both sides'); }
+      }
+      if (frame || foam.length || br) add('wall-type', e, `Wall type: ${tn} (${many(ws, 'wall')})`, f, { id, _storey: storeyOf(e.id), _parts: ws.map(w => w.id) });
+
+      // concrete and block walls that hold back soil
+      const mass = cast.length ? cast : block;
+      if (mass.length && !frame && (outer !== false || /foundation|fondation/i.test(tn))) {
+        const low = ws.filter(w => { const b = zBottom(w); return b !== null && b < (grade === null ? 0 : grade); });
+        if (!low.length) continue;
+        const g = { foundation_wall: true }, fid = gid(e) + '-foundation';
+        const n = (k, from, t) => note(fid, k, from, t);
+        if (outer !== null) { g.exterior = outer; n('exterior', 'ifc', 'Pset_WallCommon.IsExternal'); }
+        g.foundation_material = cast.length ? 'concrete' : 'block'; n('foundation_material', 'ifc', `Layer "${mass[0].name}"`);
+        g.wall_thickness = Math.max(...mass.map(l => near(l.t, 150, 190, 200, 240, 250, 290, 300))); n('wall_thickness', 'ifc', `Layer "${mass[0].name}", ${mass[0].t} mm`);
+        const hs = low.map(w => { const a = zTop(w), b = zBottom(w); return a !== null && b !== null ? a - b : null; }).filter(v => v !== null && v > 0);
+        if (hs.length) { g.wall_height = Math.round(Math.max(...hs)); n('wall_height', 'derived', `The tallest of ${many(low, 'wall')} of this type`); }
+        const so = obc(e.id, 'soil_height');
+        if (so !== undefined) { g.soil_height = so; n('soil_height', 'obc', 'OpenBuildingCode.soil_height'); }
+        else if (grade !== null && floors.length) { const d = Math.max(0, Math.round(grade - floors[0].elev)); g.soil_height = d; n('soil_height', 'derived', d ? `Ground (${Math.round(grade)} mm) above the lowest floor, ${floors[0].name}` : `The lowest floor, ${floors[0].name}, is above the ground, so there is soil of the same height on both sides. Over a crawl space, measure from its ground cover`); }
+        const ts = obc(e.id, 'wall_top_supported');
+        g.wall_top_supported = ts === undefined ? true : !!ts; n('wall_top_supported', ts === undefined ? 'assumed' : 'obc', ts === undefined ? 'Assumed the floor above braces the top of the wall' : 'OpenBuildingCode.wall_top_supported');
+        for (const k of ['concrete_strength', 'wall_reinforced']) { const v = obc(e.id, k); if (v !== undefined) { g[k] = v; n(k, 'obc', 'OpenBuildingCode.' + k); } }
+        if (g.concrete_strength === undefined) { const m = mass[0].name.match(/(\d{2})\s*MPa/i); if (m) { g.concrete_strength = +m[1]; n('concrete_strength', 'ifc', `The material is named "${mass[0].name}"`); } }
+        const top = obc(e.id, 'foundation_above_ground');
+        if (top !== undefined) { g.foundation_above_ground = top; n('foundation_above_ground', 'obc', 'OpenBuildingCode.foundation_above_ground'); }
+        else if (grade !== null && outer) {
+          const ts2 = low.map(topOf).filter(v => v !== null);
+          if (ts2.length) { g.foundation_above_ground = Math.round(Math.max(...ts2) - grade); n('foundation_above_ground', 'derived', `Top of the foundation here (this wall and any concrete wall standing on it), against the ground level drawn in the model (${gradeLvl.name}, ${Math.round(grade)} mm)`); }
+        }
+        add('foundation-wall', e, `Foundation wall: ${tn} (${many(low, 'wall')})`, g, { _storey: storeyOf(e.id), _parts: low.map(w => w.id), id: fid });
+      }
+    }
+
+    // floors, slabs on the ground and roofs, one element for each type
+    const roofPart = e => e.type === 'IFCROOF' || enumOf(e.args[8]) === 'ROOF';
+    const LANDING = /landing|palier/i, DECK = /deck|balcon|porch|terrace|patio|canopy|soffit|fascia|ramp|awning/i, PAD = /footing|semelle|\bpad\b/i;
+    const slabs = M.all('IFCSLAB', 'IFCSLABSTANDARDCASE', 'IFCROOF').filter(e => !NOT_BUILDING.test(typeName(e)) && enumOf(e.args[8]) !== 'LANDING' && !(e.type === 'IFCROOF' && (kids.get(e.id) || []).length)); // a roof made of parts is read from its parts
+    for (const [tn, ss] of groupBy(slabs.filter(e => !roofPart(e)), typeName)) {
+      if (LANDING.test(tn) || PAD.test(tn)) continue;
+      const e = ss.find(s => layerSetOf(s.id)), L = e && layerSetOf(e.id);
+      if (!L) continue;
+      const id = gid(e) + '-type', frame = L.find(l => (IS.wood(l.name) || IS.steel(l.name)) && l.t >= 80);
+      const conc = L.filter(l => IS.concrete(l.name) && l.t >= 25);
+      const onGround = !frame && conc.length && !/exterior|ext[eé]rieur/i.test(tn) && (/grade|ground|\bsog\b|basement|foundation|sous-sol|garage/i.test(tn) || has(L, 'gravel') || (storeyOf(e.id) && floors[0] && storeyOf(e.id) === floors[0].id));
+      if (onGround) {
+        const f = { slab_on_ground: true };
+        f.concrete_thickness = Math.round(conc.reduce((a, l) => a + l.t, 0) * 10) / 10; note(id, 'concrete_thickness', 'ifc', `Concrete layer "${conc[0].name}"`);
+        const gr = L.filter(l => IS.gravel(l.name));
+        if (gr.length) { f.gravel_thickness = gr.reduce((a, l) => a + l.t, 0); note(id, 'gravel_thickness', 'ifc', `Layer "${gr[0].name}" under the slab`); }
+        const below = L.slice(L.indexOf(conc[0]) + 1).find(l => IS.membrane(l.name) || IS.foam(l.name)) || L.find(l => IS.membrane(l.name) || IS.foam(l.name));
+        if (below) { f.slab_dampproofed = true; note(id, 'slab_dampproofed', 'ifc', `Layer "${below.name}" with the slab`); }
+        const inGarage = /garage|carport/i.test(tn); f.garage_slab = inGarage; note(id, 'garage_slab', 'derived', inGarage ? 'The slab is named as a garage slab' : 'The slab is not named as a garage slab');
+        for (const k of ['concrete_thickness', 'gravel_thickness', 'slab_dampproofed']) { const v = obc(e.id, k); if (v !== undefined) { f[k] = v; note(id, k, 'obc', 'OpenBuildingCode.' + k); } }
+        add('slab', e, `Slab on the ground: ${tn} (${many(ss, 'slab')})`, f, { id, _storey: storeyOf(e.id), _parts: ss.map(s => s.id) });
+      } else if (frame && !DECK.test(tn) && !/roof|toit/i.test(tn)) {
+        const i = L.indexOf(frame), up = L.slice(0, i), sub = up.filter(l => IS.panel(l.name));
+        if (!sub.length) continue;
+        const f = { floor_type: true }; f.framing_depth = frame.t; note(id, 'framing_depth', 'ifc', `Layer "${frame.name}"`);
+        f.subfloor_thickness = Math.max(...sub.map(l => l.t)); note(id, 'subfloor_thickness', 'ifc', `Layer "${sub[0].name}" over the joists`);
+        const top = up.find(l => /topping|gypcrete|gyp-?crete|underlay|chape/i.test(l.name)); f.subfloor_topping = !!top || sub.length > 1; note(id, 'subfloor_topping', 'ifc', top ? `Layer "${top.name}"` : sub.length > 1 ? 'Two layers of panel' : 'No topping or underlay layer over the subfloor');
+        const strip = up.find(l => /hardwood|wood strip|wood floor|bois franc/i.test(l.name) && !/engineered|laminate/i.test(l.name) && l.t >= 19);
+        if (strip) { f.wood_strip_floor = true; note(id, 'wood_strip_floor', 'ifc', `Layer "${strip.name}"`); }
+        askSpacing(e, f, id, L); askPanels(e, f, id);
+        add('floor-type', e, `Floor type: ${tn} (${many(ss, 'floor')})`, f, { id, _storey: storeyOf(e.id), _parts: ss.map(s => s.id) });
+      }
+    }
+    const COVERING = [['asphalt-shingles', /asphalt shingle|bardeau d'asphalte|\bshingle/i], ['wood-shingles', /(wood|cedar) shingle|bardeau de c/i], ['shakes', /shake/i], ['tile-slate', /slate|clay tile|ardoise/i], ['membrane', /membrane|modified bitumen|sbs|sopra|\btpo\b|\bepdm\b/i], ['metal', /metal roof|standing seam|corrugated|profiled metal|tôle|steel roof/i]];
+    // The slope of a roof part drawn as one flat plane: the plane that fits its corners, if every corner lies within the roof's thickness of it.
+    const planeSlope = e => {
+      const p = shapePoints(M, e, 400).map(q => [mm(q[0]), mm(q[1]), mm(q[2])]); if (p.length < 6) return null;
+      const m = [0, 1, 2].map(k => p.reduce((a, q) => a + q[k], 0) / p.length); let xx = 0, yy = 0, xy = 0, xz = 0, yz = 0;
+      for (const q of p) { const x = q[0] - m[0], y = q[1] - m[1], z = q[2] - m[2]; xx += x * x; yy += y * y; xy += x * y; xz += x * z; yz += y * z; }
+      const det = xx * yy - xy * xy; if (!(det > 1e-6 * xx * yy)) return null;
+      const a = (xz * yy - yz * xy) / det, b = (yz * xx - xz * xy) / det, v = Math.round(Math.hypot(a, b) * 1000) / 1000;
+      const T = (layerSetOf(e.id) || []).reduce((t, l) => t + l.t, 0) * Math.hypot(1, v), off = Math.max(...p.map(q => Math.abs(q[2] - m[2] - a * (q[0] - m[0]) - b * (q[1] - m[1]))));
+      return v >= 0.005 && v < 5 && off <= T * 0.6 + 5 ? { v, key: 'Measured from the shape: every corner lies on one sloped plane', from: 'derived' } : null;
+    };
+    const slopeOf = e => { const p = prop(e.id, ['OpenBuildingCode.roof_slope']); if (p) return { v: +p.v, key: p.key, from: 'obc' }; const a = prop(e.id, ['Pset_SlabCommon.PitchAngle', 'Pset_RoofCommon.ProjectedPitch']); if (a && typeof a.v === 'number' && a.v > 0 && a.v < 80) return { v: Math.round(Math.tan(a.v * Math.PI / 180) * 1000) / 1000, key: `${a.key}, ${Math.round(a.v * 10) / 10}°`, from: 'ifc' }; return planeSlope(e); };
+    for (const [key, rs] of groupBy(slabs.filter(e => roofPart(e) && !DECK.test(typeName(e))), e => { const s = slopeOf(e); return layerSetOf(e.id) ? typeName(e) + '|' + (s ? s.v : '') : null; })) {
+      const e = rs[0], tn = typeName(e), L = layerSetOf(e.id), id = gid(e) + '-type', f = { roof_type: true }, s = slopeOf(e);
+      const cov = L.map(l => ({ l, k: (COVERING.find(c => c[1].test(l.name) && !(c[0] === 'membrane' && IS.membrane(l.name) && /vapou?r|air/i.test(l.name))) || [])[0] })).find(x => x.k);
+      const wood = cov && COVERING[1][1].test(cov.l.name) ? 'wood-shingles' : cov && cov.k; // "cedar shingle" also matches the shingle pattern
+      // on Z-girts the membrane is the layer under the real roofing, which goes on the girts
+      if (cov && L.indexOf(cov.l) <= 2 && !(cov.k === 'membrane' && /z[- ]?gi?ri?t/i.test(tn))) { f.roof_covering = wood; note(id, 'roof_covering', 'ifc', `Layer "${cov.l.name}"`); }
+      if (s && !(s.v === 0 && s.from === 'ifc')) { f.roof_slope = s.v; note(id, 'roof_slope', s.from, s.key); }
+      const sh = L.filter(l => IS.panel(l.name) && l.t >= 3);
+      if (sh.length) { f.sheathing_thickness = Math.max(...sh.map(l => l.t)); note(id, 'sheathing_thickness', 'ifc', `Layer "${sh[0].name}"`); }
+      askSpacing(e, f, id, L); askPanels(e, f, id);
+      for (const k of ['low_slope_system']) { const v = obc(e.id, k); if (v !== undefined) { f[k] = v; note(id, k, 'obc', 'OpenBuildingCode.' + k); } }
+      if (f.roof_covering || f.sheathing_thickness) add('roof-type', e, `Roof: ${tn}${s && s.v ? `, slope ${Math.round(s.v * 100) / 100} in 1` : ''} (${many(rs, 'part')})`, f, { id, _storey: storeyOf(e.id), _parts: rs.map(r => r.id) });
+    }
+
+    // ---------- footings and columns ----------
+    const sizeIn = t => { const m = t.match(/(\d+(?:\.\d+)?)\s*(mm|"|in)?\s*x\s*(\d+(?:\.\d+)?)\s*(mm|"|in)?/i); if (!m) return null; const k = /"|in/i.test((m[2] || '') + (m[4] || '')) ? 25.4 : 1; return [+m[1] * k, +m[3] * k]; };
+    const footSize = e => {
+      const o = outline(M, e), r = o && minRect(o.pts), h = o && mm(o.height), nm = sizeIn(typeName(e));
+      if (nm && Math.min(...nm) >= 90) return { w: Math.round(Math.max(...nm)), t: Math.round(Math.min(...nm)), from: 'ifc', note: `The footing type is named "${typeName(e)}": the larger number is its width` };
+      return r && h > 0 ? { w: Math.round(mm(r[1])), t: Math.round(h), from: 'derived', note: 'Measured from the footing\'s shape' } : null;
+    };
+    const wallsLow = allWalls.map(w => ({ w, o: outline(M, w) })).filter(x => x.o);
+    const wallOver = e => { // the wall standing on a footing, found near the footing's middle
+      const p = planPts(e); if (!p.length) return null;
+      const c = centroid(p), top = zTop(e), r = minRect(p); if (!r) return null;
+      return wallsLow.map(x => ({ ...x, r: minRect(x.o.pts), z: mm(x.o.z0) })).filter(x => x.r && Math.abs(x.z - top) < 400 && (inside(c, x.o.pts) || inside(centroid(x.o.pts), p))).sort((a, b) => b.r[0] - a.r[0])[0] || null;
+    };
+    const strips = M.all('IFCFOOTING').filter(e => !/PAD|PILE/.test(enumOf(e.args[8])));
+    const underSlab = !!firstStorey && floors[0].id === firstStorey.id && elements.some(x => x.kind === 'slab' && x._storey === firstStorey.id); // the ground floor is a slab on the ground
+    const carried = above.length ? Math.min(3, Math.max(1, above.length - (underSlab ? 1 : 0))) : null;
+    for (const [key, fs] of groupBy(strips.map(e => { const s = footSize(e), w = s && wallOver(e); return s && { e, s, w, use: w ? isExternal(w.w.id) : null }; }).filter(Boolean), x => `${x.s.w}|${x.s.t}|${x.use}`)) {
+      const { e, s, w, use } = fs[0], id = gid(e), f = { footing: true };
+      f.footing_width = s.w; note(id, 'footing_width', s.from, s.note); f.footing_thickness = s.t; note(id, 'footing_thickness', s.from, s.note);
+      if (use !== null) { f.footing_under = use ? 'outside wall' : 'inside wall'; note(id, 'footing_under', 'derived', `The wall standing on it is ${use ? '' : 'not '}marked as an outside wall`); }
+      if (w) { const p = Math.max(0, Math.round((s.w - mm(w.r[1])) / 2)); f.footing_projection = p; note(id, 'footing_projection', 'derived', `Half of the footing width less the wall's ${Math.round(mm(w.r[1]))} mm, taking the wall as centred`); }
+      const o = obc(e.id, 'floors_supported');
+      if (o !== undefined) { f.floors_supported = o; note(id, 'floors_supported', 'obc', 'OpenBuildingCode.floors_supported'); }
+      else if (carried) { f.floors_supported = carried; note(id, 'floors_supported', 'derived', `${above.length} storey${above.length > 1 ? 's' : ''} above ground${underSlab ? '; the ground floor is taken to rest on the ground, not on the footing' : ', the ground floor included, as no slab on the ground is drawn for it'}`); }
+      add('footing', e, `Strip footing ${s.w} × ${s.t} mm${use === null ? '' : use ? ', under outside walls' : ', under inside walls'} (${many(fs, 'footing')})`, f, { _storey: storeyOf(e.id), _parts: fs.map(x => x.e.id) });
+    }
+    const cols = M.all('IFCCOLUMN', 'IFCCOLUMNSTANDARDCASE').map(e => {
+      const o = outline(M, e), pts = o ? o.pts : shapePoints(M, e, 300).map(p => [p[0], p[1]]), r = pts.length >= 3 && minRect(pts); if (!r) return null;
+      const text = typeName(e) + ' ' + str(e.args[2]) + ' ' + materialName(e.id);
+      const kind = /steel|\bhss\b|\bcft|pipe|metal(?!.*wood)|acier|\bw\d+x/i.test(text) && !/lumber|timber|wood/i.test(text) ? 'steel' : /block|\bcmu\b|masonry/i.test(text) ? 'block' : /concrete|b[ée]ton/i.test(text) ? 'concrete' : /lumber|timber|wood|bois|\bply\b|glulam/i.test(text) ? 'wood' : null;
+      const long = mm(r[0]), short = mm(r[1]), round = o && o.pts.length > 8 && Math.abs(long - short) < 4;
+      return kind && short > 30 && long < 1200 ? { e, kind, long: near(long, 89, 140, 184, 190, 200, 240, 290, 300), short: near(short, 89, 140, 184, 190, 200, 240, 290, 300), round, tn: typeName(e) } : null;
+    }).filter(Boolean);
+    for (const [key, cs] of groupBy(cols, c => `${c.kind}|${c.tn}|${Math.round(c.long)}|${Math.round(c.short)}`)) {
+      const c = cs[0], id = gid(c.e), f = { column: true, column_material: c.kind }, loc = locate(c.e), r = loc.space && spaceById.get(loc.space);
+      note(id, 'column_material', 'ifc', `Read from the type and material names: ${c.tn}`);
+      f.column_width = Math.round(c.short); note(id, 'column_width', 'derived', `Measured from the column's shape: ${Math.round(c.long)} × ${Math.round(c.short)} mm${c.round ? ', round' : ''}`);
+      f.column_depth = Math.round(c.long); note(id, 'column_depth', 'derived', 'Measured from the column\'s shape');
+      f.column_round = !!c.round; note(id, 'column_round', 'derived', c.round ? 'A round shape' : 'Not a round shape');
+      const wt = obc(c.e.id, 'column_wall_thickness'); if (wt !== undefined) { f.column_wall_thickness = wt; note(id, 'column_wall_thickness', 'obc', 'OpenBuildingCode.column_wall_thickness'); }
+      else { const m = c.tn.match(/(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)$/i); if (c.kind === 'steel' && m && +m[2] < 20) { f.column_wall_thickness = +m[2]; note(id, 'column_wall_thickness', 'ifc', `The type is named "${c.tn}"`); } }
+      const ok = obc(c.e.id, 'column_calculated'); if (ok !== undefined) { f.column_calculated = !!ok; note(id, 'column_calculated', 'obc', 'OpenBuildingCode.column_calculated'); }
+      f.garage_column = !!(r && r.type === 'garage'); note(id, 'garage_column', 'derived', f.garage_column ? `Stands in ${r.label}` : 'Not in a garage or carport drawn in the model');
+      add('column', c.e, `${c.kind[0].toUpperCase() + c.kind.slice(1)} column: ${c.tn} (${many(cs, 'column')})`, f, { _storey: loc.storey, _parts: cs.map(x => x.e.id) });
+    }
+
+    // ---------- garages ----------
+    for (const g of rooms.filter(r => r.type === 'garage')) {
+      const id = g.guid, f = { garage: true }, st = storeys.find(s => s.id === g.storey);
+      const ch = ceilingOf(g); if (ch) { f.ceiling_height = ch.v; note(id, 'ceiling_height', ch.from, ch.note); }
+      const link = doors.find(d => d.rooms.includes(g) && d.rooms.some(r => r && r !== g && r.type !== 'outdoor'));
+      const step = obc(g.id, 'garage_floor_step');
+      if (step !== undefined) { f.garage_floor_step = step; note(id, 'garage_floor_step', 'obc', 'OpenBuildingCode.garage_floor_step'); }
+      else if (link && g.outline) { const d = mm(link.mid[2]) - mm(g.outline.z0); if (Math.abs(d) < 1500) { f.garage_floor_step = Math.round(d); note(id, 'garage_floor_step', 'derived', 'The bottom of the door to the home, above the garage floor'); } }
+      f.garage_attached = !!link; note(id, 'garage_attached', 'derived', link ? 'A door leads from the garage to the home' : 'No door leads from the garage to the home');
+      const dr = obc(g.id, 'garage_drained'); if (dr !== undefined) { f.garage_drained = !!dr; note(id, 'garage_drained', 'obc', 'OpenBuildingCode.garage_drained'); }
+      add('garage', g.e, g.label + (st ? ` (${st.name.toLowerCase()})` : ''), f, { _space: g.id, _storey: g.storey, _parts: [g.id] });
+    }
+
+    // ---------- ramps ----------
+    for (const r of M.all('IFCRAMP', 'IFCRAMPFLIGHT').filter(r => !(r.type === 'IFCRAMP' && (kids.get(r.id) || []).some(k => (M.get(k) || {}).type === 'IFCRAMPFLIGHT')))) {
+      const id = gid(r), f = { ramp: true }, pts = shapePoints(M, r, 800), box = pts.length >= 6 ? minRect(pts.map(p => [p[0], p[1]])) : null;
+      let geo = null;
+      if (box) { // the top surface at each end, along the longer side of the ramp
+        const c = centroid(pts.map(p => [p[0], p[1]])), far = pts.reduce((a, b) => Math.hypot(b[0] - c[0], b[1] - c[1]) > Math.hypot(a[0] - c[0], a[1] - c[1]) ? b : a);
+        const bb = bboxOf(pts), dir = bb.x1 - bb.x0 >= bb.y1 - bb.y0 ? [1, 0] : [0, 1], at = p => p[0] * dir[0] + p[1] * dir[1];
+        const lo = Math.min(...pts.map(at)), hi = Math.max(...pts.map(at)), tip = v => Math.max(...pts.filter(p => Math.abs(at(p) - v) < (hi - lo) * 0.02).map(p => p[2]));
+        const rise = Math.abs(mm(tip(lo)) - mm(tip(hi))), len = mm(hi - lo);
+        if (rise > 20 && len > 300 && far) geo = { rise: Math.round(rise), slope: Math.round(rise / len * 1000) / 1000, width: Math.round(mm(box[1])) };
+      }
+      const got = (k, v, from, t) => { const o = obc(r.id, k); if (o !== undefined) { f[k] = o; note(id, k, 'obc', 'OpenBuildingCode.' + k); } else if (v !== undefined && v !== null) { f[k] = v; note(id, k, from, t); } };
+      const ang = prop(r.id, ['Pset_RampFlightCommon.Slope', 'Pset_RampCommon.RequiredSlope']);
+      got('ramp_slope', geo ? geo.slope : ang && typeof ang.v === 'number' && ang.v > 0 && ang.v < 45 ? Math.round(Math.tan(ang.v * Math.PI / 180) * 1000) / 1000 : null, geo ? 'derived' : 'ifc', geo ? 'Rise over length of the ramp\'s top surface' : ang && ang.key);
+      got('ramp_rise', geo && geo.rise, 'derived', 'Difference in height between the two ends of the ramp');
+      got('ramp_width', geo && geo.width, 'derived', 'The shorter side of the ramp in plan');
+      const h = prop(r.id, [/\.(Headroom|RequiredHeadroom)$/i]); got('headroom', h ? lenOf(h) : null, 'ifc', h && h.key);
+      const ex = prop(r.id, ['Pset_RampCommon.IsExternal']); if (ex) { f.exterior = !!ex.v; note(id, 'exterior', 'ifc', ex.key); }
+      const af = obc(r.id, 'barrier_free_ramp'); f.barrier_free_ramp = !!af; note(id, 'barrier_free_ramp', af === undefined ? 'assumed' : 'obc', af === undefined ? 'Assumed not part of a barrier-free path, which has stricter limits (Section 3.8)' : 'OpenBuildingCode.barrier_free_ramp');
+      add('ramp', r, name(r) || 'Ramp', f, { _storey: storeyOf(r.id), _outline: outline(M, r), _parts: [r.id, ...(kids.get(r.id) || [])] });
+    }
 
     // ---------- stairs and guards ----------
     const railConflicts = [];
@@ -1014,6 +1394,9 @@
       else if (STRAIGHT.test(tp)) { f.tapered_treads = false; n('tapered_treads', 'ifc', `Stair type ${tp.toLowerCase().replace(/_/g, ' ')}: no tapered treads`); }
       else if (TAPER.test(tp)) { f.tapered_treads = true; n('tapered_treads', 'ifc', `Stair type ${tp.toLowerCase().replace(/_/g, ' ')}`); }
       else if (straightShape) { f.tapered_treads = false; n('tapered_treads', 'derived', 'The flight is a straight rectangle in plan, as long as its treads: no tapered treads'); }
+      f.spiral = /SPIRAL/.test(tp) || /spiral|colima[çc]on/i.test(label); n('spiral', 'derived', f.spiral ? 'The stair is typed or named as a spiral stair' : 'Not typed or named as a spiral stair');
+      const opr = obc(src.id, 'open_risers') ?? (prop(sid, [/Open ?Risers?$/i]) || {}).v;
+      if (typeof opr === 'boolean') { f.open_risers = opr; n('open_risers', 'ifc', 'A property of the stair says so'); }
       // railings that belong to this stair
       const mine = desc(sid).map(x => railById.get(x)).filter(Boolean);
       // railings drawn beside the stair but not grouped with it (Revit exports them apart): match them by position
@@ -1057,6 +1440,20 @@
       fl.forEach((x, i) => { flightsDone.add(x.id); stairElement(s, x, (name(s) || 'Stair') + (fl.length > 1 ? `, flight ${i + 1}` : '')); });
     }
     for (const x of M.all('IFCSTAIRFLIGHT')) if (!flightsDone.has(x.id)) stairElement(null, x, name(x) || 'Stair flight');
+    // the landings that belong to a stair, against the widest flight of that stair
+    for (const s of stairs) for (const x of desc(s.id).map(k => M.get(k)).filter(k => k && k.type.startsWith('IFCSLAB') && enumOf(k.args[8]) === 'LANDING')) {
+      const id = gid(x), pts = planPts(x), r = pts.length >= 3 && minRect(pts); if (!r || mm(r[1]) < 200) continue;
+      const mineF = elements.filter(e => e.kind === 'stair' && desc(s.id).some(k => M.get(k) && M.get(k).type === 'IFCSTAIRFLIGHT' && gid(M.get(k)) === e.id));
+      const f = { landing: true, landing_size: Math.round(mm(r[1])) }; note(id, 'landing_size', 'derived', `The shorter side of the landing in plan: ${Math.round(mm(r[0]))} × ${Math.round(mm(r[1]))} mm`);
+      const wd = mineF.map(e => e.facts.stair_width).filter(v => v !== undefined); const wide = Math.max(...wd);
+      // a width measured from the flight's shape includes its stringers, so a landing just short of it is not surely too small
+      const measured = mineF.some(e => e.facts.stair_width === wide && ((prov[e.id] || {}).stair_width || {}).from === 'derived');
+      if (wd.length && !(measured && f.landing_size < wide && f.landing_size > wide - 100)) { f.stair_width = wide; note(id, 'stair_width', 'derived', 'The widest flight of the stair this landing belongs to'); }
+      if (mineF[0] && mineF[0].facts.serves_one_home !== undefined) { f.serves_one_home = mineF[0].facts.serves_one_home; note(id, 'serves_one_home', 'derived', 'As its stair'); }
+      const lt = obc(x.id, 'landing_turns'); if (lt !== undefined) { f.landing_turns = !!lt; note(id, 'landing_turns', 'obc', 'OpenBuildingCode.landing_turns'); }
+      else { const t = enumOf(s.args[8]); if (/STRAIGHT/.test(t)) { f.landing_turns = false; note(id, 'landing_turns', 'ifc', 'The stair goes straight on after the landing'); } else if (/QUARTER|HALF|DOUBLE/.test(t)) { f.landing_turns = true; note(id, 'landing_turns', 'ifc', 'The stair turns at the landing'); } }
+      add('landing', x, `Landing of ${(mineF[0] && mineF[0].label.replace(/, flight.*$/, '').replace(/ \(Revit.*$/, '')) || name(s) || 'a stair'}`, f, { _storey: storeyOf(s.id), _outline: outline(M, x), _parts: [x.id] });
+    }
 
     for (const r of railings.filter(r => !r.used)) {
       if (r.kind === 'handrail') { warnings.push(`${name(r.e) || 'A handrail'} is not linked to a stair in the model, so it was not checked. Group it with its stair (IfcRelAggregates).`); continue; }

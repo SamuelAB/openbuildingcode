@@ -845,11 +845,17 @@
     {
      "fact": "is_house",
      "is": false
+    },
+    {
+     "fact": "separation_part",
+     "is": "floor"
     }
    ],
    "require": [
     {
-     "manual": "45 min floors; mezzanines and roofs as in national code Table 9.10.8.1."
+     "fact": "fire_rating",
+     "min": 45,
+     "unit": "min"
     }
    ],
    "source": {
@@ -858,7 +864,10 @@
      "(1)"
     ],
     "table": "9.10.8.1."
-   }
+   },
+   "applies_to": [
+    "separation"
+   ]
   },
   {
    "id": "floor-fire-rating-houses",
@@ -1053,7 +1062,23 @@
    ],
    "require": [
     {
-     "manual": "12.7 mm gypsum board, both sides of walls and under floors, or a 45 min fire separation."
+     "test": {
+      "any": [
+       {
+        "fact": "gypsum_each_side",
+        "min": 12.7
+       },
+       {
+        "fact": "fire_rating",
+        "min": 45
+       }
+      ]
+     },
+     "fact": "gypsum_each_side",
+     "say": "12.7 mm gypsum board on both sides of the wall or under the floor, or a 45 minute rating"
+    },
+    {
+     "site": "That the board is continuous and smoke-tight is checked on site."
     }
    ],
    "source": {
@@ -1061,7 +1086,10 @@
     "sentences": [
      "(4)"
     ]
-   }
+   },
+   "applies_to": [
+    "separation"
+   ]
   },
   {
    "id": "garage-door",
@@ -2987,7 +3015,8 @@
    "plain": "A garage for parked cars needs at least 2 m of clear height.",
    "require": [
     {
-     "manual": "2 m clear height."
+     "fact": "ceiling_height",
+     "min": 2000
     }
    ],
    "source": {
@@ -2996,7 +3025,10 @@
      "(1)"
     ]
    },
-   "when": []
+   "when": [],
+   "applies_to": [
+    "garage"
+   ]
   },
   {
    "id": "hallway-width",
@@ -3244,11 +3276,34 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "public_corridor",
+     "is": false
+    },
+    {
+     "fact": "widest_bathroom_door",
+     "present": true
+    },
+    {
+     "fact": "hallway_width",
+     "min": 860
     }
    ],
    "require": [
     {
-     "manual": "One 760 mm doorway that reaches each kind of fixture (toilet, tub or shower)."
+     "fact": "widest_bathroom_door",
+     "min": 760
+    },
+    {
+     "fact": "wide_door_reaches_all",
+     "is": true,
+     "only_if": [
+      {
+       "fact": "widest_bathroom_door",
+       "min": 760
+      }
+     ]
     }
    ],
    "source": {
@@ -3257,7 +3312,10 @@
      "(1)",
      "(2)"
     ]
-   }
+   },
+   "applies_to": [
+    "hallway"
+   ]
   },
   {
    "id": "glass-scope",
@@ -3792,13 +3850,18 @@
    "plain": "Leave at least 2.1 m clear height in exits and corridors (2 m in parking garages). Stairs, ramps, landings and doors have their own headroom rules.",
    "when": [
     {
-     "fact": "serves_one_home",
+     "fact": "is_house",
      "is": false
+    },
+    {
+     "fact": "public_corridor",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "2.1 m clear (2 m in garages)."
+     "fact": "ceiling_height",
+     "min": 2100
     }
    ],
    "source": {
@@ -3807,7 +3870,10 @@
      "(1)",
      "(2)"
     ]
-   }
+   },
+   "applies_to": [
+    "hallway"
+   ]
   },
   {
    "id": "exit-fire-scope",
@@ -5386,7 +5452,9 @@
    "plain": "Public corridors need 45 minute walls. Outside homes, with supervised sprinklers that call the fire department, the walls need no rating, and corridors wider than 5 m need no separation at all. In a house with a secondary suite, a smoke-tight 12.7 mm drywall barrier is enough. Washrooms opening off a sprinklered corridor can share its separation.",
    "require": [
     {
-     "manual": "45 min, or the listed exceptions."
+     "fact": "fire_rating",
+     "min": 45,
+     "unit": "min"
     }
    ],
    "source": {
@@ -5399,7 +5467,19 @@
      "(5)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "is_house",
+     "is": false
+    },
+    {
+     "fact": "beside_corridor",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "separation"
+   ]
   },
   {
    "id": "garage-separation",
@@ -6560,7 +6640,8 @@
    "plain": "Foam plastic insulation in a wall or ceiling must be covered on the room side: with an approved interior finish such as 12.7 mm drywall; outside residential buildings, with 0.38 mm sheet metal fastened on its own; or with a tested thermal barrier. Hidden spaces (attics, crawl spaces, inside walls) are exempt. Walk-in coolers with metal-skinned foam panels and insulated garage doors of single homes (foil-faced, rated 200) are allowed.",
    "require": [
     {
-     "manual": "Thermal barrier over foam on the room side."
+     "fact": "foam_covered",
+     "is": true
     }
    ],
    "source": {
@@ -6571,7 +6652,15 @@
      "(3)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "foam_in_wall",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "wall-type"
+   ]
   },
   {
    "id": "bathroom-finishes",
@@ -6865,13 +6954,24 @@
      "is": false
     },
     {
-     "fact": "storeys",
-     "min": 2
+     "fact": "storey_number",
+     "is": [
+      2,
+      3
+     ]
+    },
+    {
+     "fact": "homes_stacked",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "1 100 × 550 mm opening, sill 900 mm, street side."
+     "fact": "firefighter_opening",
+     "is": true
+    },
+    {
+     "site": "That one such window faces a street, and opens or has plain glass, is checked against the site plan."
     }
    ],
    "source": {
@@ -6881,7 +6981,10 @@
      "(2)",
      "(3)"
     ]
-   }
+   },
+   "applies_to": [
+    "storey"
+   ]
   },
   {
    "id": "basement-access",
@@ -6896,11 +6999,28 @@
     {
      "fact": "sprinklered",
      "is": false
+    },
+    {
+     "fact": "storey_number",
+     "is": 0
     }
    ],
    "require": [
     {
-     "manual": "Direct outdoor access to a street."
+     "test": {
+      "any": [
+       {
+        "fact": "basement_length",
+        "max": 25000
+       },
+       {
+        "fact": "firefighter_opening",
+        "is": true
+       }
+      ]
+     },
+     "fact": "basement_length",
+     "say": "no longer than 25 m, or with a door or a large, low window to the outside"
     }
    ],
    "source": {
@@ -6910,7 +7030,10 @@
      "(2)",
      "(3)"
     ]
-   }
+   },
+   "applies_to": [
+    "storey"
+   ]
   },
   {
    "id": "fire-truck-access",
@@ -7208,7 +7331,51 @@
    ],
    "require": [
     {
-     "manual": "ASTC 47 or STC 50 with flanking details (secondary suite: ASTC 40 / STC 43 / listed build-up; elevator: STC 55)."
+     "test": {
+      "any": [
+       {
+        "fact": "stc",
+        "min": 50
+       },
+       {
+        "fact": "astc",
+        "min": 47
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": false
+      }
+     ],
+     "fact": "stc",
+     "say": "STC 50 or more, or ASTC 47 or more"
+    },
+    {
+     "test": {
+      "any": [
+       {
+        "fact": "stc",
+        "min": 43
+       },
+       {
+        "fact": "astc",
+        "min": 40
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "secondary_suite",
+       "is": true
+      }
+     ],
+     "fact": "stc",
+     "say": "STC 43 or more, or ASTC 40 or more"
+    },
+    {
+     "site": "With the STC route, the details that stop sound going around the wall or floor are checked on the drawings and on site."
     }
    ],
    "source": {
@@ -7218,7 +7385,10 @@
      "(2)",
      "(3)"
     ]
-   }
+   },
+   "applies_to": [
+    "separation"
+   ]
   },
   {
    "id": "sound-how-rated",
@@ -7420,7 +7590,35 @@
    ],
    "require": [
     {
-     "manual": "Sink, basin, tub or shower, toilet, hot water."
+     "fact": "toilets",
+     "min": {
+      "fact": "dwelling_units"
+     },
+     "unit": "toilets"
+    },
+    {
+     "fact": "baths",
+     "min": {
+      "fact": "dwelling_units"
+     },
+     "unit": "tubs or showers"
+    },
+    {
+     "fact": "basins",
+     "min": {
+      "fact": "dwelling_units"
+     },
+     "unit": "washbasins"
+    },
+    {
+     "fact": "kitchen_sinks",
+     "min": {
+      "fact": "dwelling_units"
+     },
+     "unit": "kitchen sinks"
+    },
+    {
+     "site": "Hot water at the sink, washbasin and tub is checked on site."
     }
    ],
    "source": {
@@ -7428,7 +7626,10 @@
     "sentences": [
      "(1)"
     ]
-   }
+   },
+   "applies_to": [
+    "home"
+   ]
   },
   {
    "id": "hot-water-required",
@@ -7995,11 +8196,33 @@
     {
      "fact": "group",
      "is": "C"
+    },
+    {
+     "fact": "co_source",
+     "is": true
     }
    ],
    "require": [
     {
-     "manual": "CO alarm within 5 m of each bedroom door; interconnected in houses with a suite."
+     "fact": "co_alarm_on_floor",
+     "is": true
+    },
+    {
+     "fact": "co_alarm_distance",
+     "max": 5000,
+     "only_if": [
+      {
+       "fact": "co_alarm_on_floor",
+       "present": true
+      },
+      {
+       "fact": "co_alarm_on_floor",
+       "is": true
+      }
+     ]
+    },
+    {
+     "site": "The distance along hallways and through doorways, the CSA 6.19 listing and (with a suite) the interconnection are checked on site."
     }
    ],
    "source": {
@@ -8013,7 +8236,10 @@
      "(6)",
      "(7)"
     ]
-   }
+   },
+   "applies_to": [
+    "bedroom"
+   ]
   },
   {
    "id": "fan-ratings",
@@ -9254,7 +9480,20 @@
    "plain": "If the house floor is less than 50 mm above an attached garage floor, slope the garage floor to the outside, or (garages for up to 3 cars) add an airtight curb at least 50 mm high where it meets the house.",
    "require": [
     {
-     "manual": "Slope out, or 50 mm curb."
+     "test": {
+      "any": [
+       {
+        "fact": "garage_floor_step",
+        "min": 50
+       },
+       {
+        "fact": "garage_drained",
+        "is": true
+       }
+      ]
+     },
+     "fact": "garage_floor_step",
+     "say": "the house floor at least 50 mm above the garage floor, or a garage floor that slopes out or has a 50 mm curb"
     }
    ],
    "source": {
@@ -9263,7 +9502,15 @@
      "(1)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "garage_attached",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "garage"
+   ]
   },
   {
    "id": "garage-foundation",
@@ -9366,7 +9613,8 @@
    "plain": "Garage and carport columns follow the column rules, but 89 × 89 mm wood posts are allowed.",
    "require": [
     {
-     "manual": "89 × 89 mm minimum wood."
+     "fact": "column_width",
+     "min": 89
     }
    ],
    "source": {
@@ -9375,7 +9623,19 @@
      "(1)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "column_material",
+     "is": "wood"
+    },
+    {
+     "fact": "garage_column",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "column"
+   ]
   },
   {
    "id": "garage-anchorage",
@@ -11149,7 +11409,11 @@
    "plain": "Under a slab: 0.15 mm polyethylene or roll roofing lapped 100 mm, or rigid foam strong enough with sealed joints. Between a slab and a finished floor: rigid foam, or 0.05 mm polyethylene lapped 100 mm.",
    "require": [
     {
-     "manual": "Poly 0.15 mm under; 0.05 mm on top."
+     "fact": "slab_dampproofed",
+     "is": true
+    },
+    {
+     "site": "Polyethylene of 0.15 mm under the slab (0.05 mm on top), laps of 100 mm and sealed foam joints are checked on site."
     }
    ],
    "source": {
@@ -11159,7 +11423,15 @@
      "(2)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "garage_slab",
+     "is": false
+    }
+   ],
+   "applies_to": [
+    "slab"
+   ]
   },
   {
    "id": "waterproof-where",
@@ -11864,7 +12136,81 @@
    "plain": "Strip footings under outside walls: 250 mm wide for 1 floor, 350 for 2, 450 for 3. Under inside walls: 200, 350, 500. Column pads at 3 m spacing: 0.4, 0.75, 1.0 m². Longer joist spans scale up by formula. If the water table is within a footing width below it in sand, gravel or silt, double the sizes.",
    "require": [
     {
-     "manual": "Width or area from the table."
+     "test": {
+      "any": [
+       {
+        "fact": "footing_width",
+        "min": 250
+       },
+       {
+        "all": [
+         {
+          "fact": "footing_under",
+          "is": "inside wall"
+         },
+         {
+          "fact": "footing_width",
+          "min": 200
+         }
+        ]
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "floors_supported",
+       "max": 1
+      }
+     ],
+     "fact": "footing_width",
+     "say": "at least 250 mm wide under outside walls, 200 mm under inside walls, for 1 floor"
+    },
+    {
+     "test": {
+      "fact": "footing_width",
+      "min": 350
+     },
+     "only_if": [
+      {
+       "fact": "floors_supported",
+       "is": 2
+      }
+     ],
+     "fact": "footing_width",
+     "say": "at least 350 mm wide for 2 floors"
+    },
+    {
+     "test": {
+      "any": [
+       {
+        "fact": "footing_width",
+        "min": 500
+       },
+       {
+        "all": [
+         {
+          "fact": "footing_under",
+          "is": "outside wall"
+         },
+         {
+          "fact": "footing_width",
+          "min": 450
+         }
+        ]
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "floors_supported",
+       "min": 3
+      }
+     ],
+     "fact": "footing_width",
+     "say": "at least 450 mm wide under outside walls, 500 mm under inside walls, for 3 floors"
+    },
+    {
+     "site": "These widths are for joists spanning up to 4.9 m and dry ground. Longer spans, brick walls and a high water table need wider footings: confirm with the framing plan and the soil on site."
     }
    ],
    "source": {
@@ -11876,7 +12222,10 @@
     ],
     "table": "9.15.3.4."
    },
-   "when": []
+   "when": [],
+   "applies_to": [
+    "footing"
+   ]
   },
   {
    "id": "footing-outside-extra",
@@ -11940,7 +12289,20 @@
    "plain": "A footing is at least 100 mm thick, and at least as thick as it sticks out past the wall or column.",
    "require": [
     {
-     "manual": "100 mm or the projection."
+     "fact": "footing_thickness",
+     "min": 100
+    },
+    {
+     "fact": "footing_thickness",
+     "min": {
+      "fact": "footing_projection"
+     },
+     "only_if": [
+      {
+       "fact": "footing_projection",
+       "present": true
+      }
+     ]
     }
    ],
    "source": {
@@ -11949,7 +12311,10 @@
      "(1)"
     ]
    },
-   "when": []
+   "when": [],
+   "applies_to": [
+    "footing"
+   ]
   },
   {
    "id": "step-footings",
@@ -11994,7 +12359,524 @@
    "plain": "For walls up to 3 m tall, the table sets thickness by how high the outside ground is above the basement floor and whether the top is braced. For example, a 200 mm, 15 MPa concrete wall braced at the top can hold back 2.15 m of soil; unbraced, 1.2 m. 190 mm plain block braced holds 1.2 m. ICF cores: at least 150 mm and as thick as the wall above. Reinforced block walls follow the bar table: vertical bars at corners, ends, openings and joints, from footing to top (50 mm into the footing if the slab does not brace the base), and a bond beam with a 15M bar at the top, over openings wider than 1.2 m and at floors.",
    "require": [
     {
-     "manual": "Thickness and reinforcement from the tables."
+     "fact": "wall_thickness",
+     "min": 150,
+     "only_if": [
+      {
+       "fact": "foundation_material",
+       "is": "concrete"
+      }
+     ]
+    },
+    {
+     "fact": "wall_thickness",
+     "min": 140,
+     "only_if": [
+      {
+       "fact": "foundation_material",
+       "is": "block"
+      }
+     ]
+    },
+    {
+     "test": {
+      "any": [
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 150
+         },
+         {
+          "fact": "soil_height",
+          "max": 1400
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 150
+         },
+         {
+          "fact": "soil_height",
+          "max": 1500
+         },
+         {
+          "fact": "wall_height",
+          "max": 2750
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 200
+         },
+         {
+          "fact": "soil_height",
+          "max": 2100
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 200
+         },
+         {
+          "fact": "soil_height",
+          "max": 2150
+         },
+         {
+          "fact": "wall_height",
+          "max": 2750
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 250
+         },
+         {
+          "fact": "soil_height",
+          "max": 2300
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 250
+         },
+         {
+          "fact": "soil_height",
+          "max": 2500
+         },
+         {
+          "fact": "wall_height",
+          "gt": 2500
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 250
+         },
+         {
+          "fact": "soil_height",
+          "max": 2600
+         },
+         {
+          "fact": "wall_height",
+          "gt": 2500
+         },
+         {
+          "fact": "wall_height",
+          "max": 2750
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 300
+         },
+         {
+          "fact": "soil_height",
+          "max": 2600
+         },
+         {
+          "fact": "wall_height",
+          "gt": 2500
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 300
+         },
+         {
+          "fact": "soil_height",
+          "max": 2850
+         },
+         {
+          "fact": "wall_height",
+          "gt": 2750
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 150
+         },
+         {
+          "fact": "soil_height",
+          "max": 1600
+         },
+         {
+          "fact": "concrete_strength",
+          "min": 20
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 150
+         },
+         {
+          "fact": "soil_height",
+          "max": 1800
+         },
+         {
+          "fact": "wall_height",
+          "max": 2500
+         },
+         {
+          "fact": "concrete_strength",
+          "min": 20
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 200
+         },
+         {
+          "fact": "soil_height",
+          "max": 2200
+         },
+         {
+          "fact": "concrete_strength",
+          "min": 20
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 200
+         },
+         {
+          "fact": "soil_height",
+          "max": 2300
+         },
+         {
+          "fact": "wall_height",
+          "max": 2750
+         },
+         {
+          "fact": "concrete_strength",
+          "min": 20
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 250
+         },
+         {
+          "fact": "soil_height",
+          "max": 2850
+         },
+         {
+          "fact": "wall_height",
+          "gt": 2750
+         },
+         {
+          "fact": "concrete_strength",
+          "min": 20
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 150
+         },
+         {
+          "fact": "soil_height",
+          "max": 800
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 200
+         },
+         {
+          "fact": "soil_height",
+          "max": 1200
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 250
+         },
+         {
+          "fact": "soil_height",
+          "max": 1400
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 300
+         },
+         {
+          "fact": "soil_height",
+          "max": 1500
+         }
+        ]
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "foundation_material",
+       "is": "concrete"
+      },
+      {
+       "fact": "wall_thickness",
+       "min": 150
+      }
+     ],
+     "fact": "soil_height",
+     "say": "no more soil against the wall than the table allows for its thickness"
+    },
+    {
+     "test": {
+      "any": [
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_height",
+          "max": 2500
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 140
+         },
+         {
+          "fact": "soil_height",
+          "max": 800
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_height",
+          "max": 2500
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 190
+         },
+         {
+          "fact": "soil_height",
+          "max": 1200
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_height",
+          "max": 2500
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 240
+         },
+         {
+          "fact": "soil_height",
+          "max": 1800
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_top_supported",
+          "is": true
+         },
+         {
+          "fact": "wall_height",
+          "max": 2500
+         },
+         {
+          "fact": "wall_thickness",
+          "min": 290
+         },
+         {
+          "fact": "soil_height",
+          "max": 2200
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 140
+         },
+         {
+          "fact": "soil_height",
+          "max": 600
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 190
+         },
+         {
+          "fact": "soil_height",
+          "max": 900
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 240
+         },
+         {
+          "fact": "soil_height",
+          "max": 1200
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "wall_thickness",
+          "min": 290
+         },
+         {
+          "fact": "soil_height",
+          "max": 1400
+         }
+        ]
+       },
+       {
+        "fact": "wall_reinforced",
+        "is": true
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "foundation_material",
+       "is": "block"
+      },
+      {
+       "fact": "wall_thickness",
+       "min": 140
+      }
+     ],
+     "fact": "soil_height",
+     "say": "no more soil against the wall than the table allows for plain block, or reinforced block"
     }
    ],
    "source": {
@@ -12010,7 +12892,15 @@
     ],
     "table": "9.15.4.2.-A, 9.15.4.2.-B"
    },
-   "when": []
+   "when": [
+    {
+     "fact": "wall_height",
+     "max": 3000
+    }
+   ],
+   "applies_to": [
+    "foundation-wall"
+   ]
   },
   {
    "id": "braced-at-top",
@@ -12081,7 +12971,8 @@
    "plain": "Outside foundation walls rise at least 150 mm above finished ground.",
    "require": [
     {
-     "manual": "150 mm above grade."
+     "fact": "foundation_above_ground",
+     "min": 150
     }
    ],
    "source": {
@@ -12090,7 +12981,15 @@
      "(1)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "exterior",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "foundation-wall"
+   ]
   },
   {
    "id": "foundation-notch",
@@ -12358,7 +13257,11 @@
    "plain": "Put at least 100 mm of clean coarse gravel (at most 10% passing a 4 mm sieve) under the floor. Not needed in garages, carports, sheds, or factories that keep big doors open in winter.",
    "require": [
     {
-     "manual": "100 mm clean gravel."
+     "fact": "gravel_thickness",
+     "min": 100
+    },
+    {
+     "site": "That the gravel is clean and coarse is checked on site."
     }
    ],
    "source": {
@@ -12368,7 +13271,15 @@
      "(2)"
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "garage_slab",
+     "is": false
+    }
+   ],
+   "applies_to": [
+    "slab"
+   ]
   },
   {
    "id": "slab-fill",
@@ -12420,7 +13331,11 @@
    "plain": "A concrete slab is at least 75 mm thick, troweled smooth, with no dry cement thrown on to soak up water. A topping, if used, is at least 20 mm of 1 part cement to 2.5 parts sand. Put a bond break between the slab and footings or rock.",
    "require": [
     {
-     "manual": "75 mm; bond break."
+     "fact": "concrete_thickness",
+     "min": 75
+    },
+    {
+     "site": "The bond break against footings or rock, and the finish, are checked on site."
     }
    ],
    "source": {
@@ -12434,7 +13349,10 @@
      "9.16.4.4."
     ]
    },
-   "when": []
+   "when": [],
+   "applies_to": [
+    "slab"
+   ]
   },
   {
    "id": "slab-wood",
@@ -12518,7 +13436,31 @@
    "plain": "Steel pipe columns: at least 73 mm across with 4.76 mm walls, unless shown adequate. End plates at least 100 × 100 × 6.35 mm; under a wood beam the top plate spans the full beam width (not needed on a steel beam with a fastening). Paint outdoor steel columns with rust-inhibiting paint. Adjustable columns carrying up to 36 kN meet the CGSB standard (7.2); others are engineered.",
    "require": [
     {
-     "manual": "73 mm pipe, 100 mm plates."
+     "test": {
+      "any": [
+       {
+        "all": [
+         {
+          "fact": "column_width",
+          "min": 73
+         },
+         {
+          "fact": "column_wall_thickness",
+          "min": 4.76
+         }
+        ]
+       },
+       {
+        "fact": "column_calculated",
+        "is": true
+       }
+      ]
+     },
+     "fact": "column_width",
+     "say": "at least 73 mm across with a 4.76 mm wall, unless calculated"
+    },
+    {
+     "site": "End plates, fastening to the beam and rust protection outdoors are checked on site."
     }
    ],
    "source": {
@@ -12533,7 +13475,15 @@
      "9.17.3.4."
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "column_material",
+     "is": "steel"
+    }
+   ],
+   "applies_to": [
+    "column"
+   ]
   },
   {
    "id": "wood-columns",
@@ -12542,7 +13492,35 @@
    "plain": "A wood column is at least as wide as the beam it holds and at least 184 mm round or 140 × 140 mm square (unless calculated, or for carports). Solid, glulam or built up from full-length 38 mm pieces bolted (9.5 mm bolts at 450 mm) or nailed (76 mm nails at 300 mm). Separate from concrete on the ground with polyethylene or roll roofing.",
    "require": [
     {
-     "manual": "140 × 140 mm minimum."
+     "test": {
+      "any": [
+       {
+        "all": [
+         {
+          "fact": "column_round",
+          "is": false
+         },
+         {
+          "fact": "column_width",
+          "min": 140
+         }
+        ]
+       },
+       {
+        "fact": "column_width",
+        "min": 184
+       },
+       {
+        "fact": "column_calculated",
+        "is": true
+       }
+      ]
+     },
+     "fact": "column_width",
+     "say": "at least 140 × 140 mm, or 184 mm round, unless calculated"
+    },
+    {
+     "site": "The column is at least as wide as the beam it holds, and built-up columns are bolted or nailed as the code lists."
     }
    ],
    "source": {
@@ -12556,7 +13534,18 @@
      "9.17.4.3."
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "column_material",
+     "is": "wood"
+    }
+   ],
+   "applies_to": [
+    "column"
+   ],
+   "overridden_by": [
+    "garage-columns"
+   ]
   },
   {
    "id": "masonry-columns",
@@ -12565,7 +13554,64 @@
    "plain": "Block columns: 15 MPa block, at least 290 × 290 or 240 × 380 mm. Concrete columns: at least 200 × 200 mm or 230 mm round.",
    "require": [
     {
-     "manual": "Minimum sizes."
+     "test": {
+      "any": [
+       {
+        "fact": "column_width",
+        "min": 230
+       },
+       {
+        "all": [
+         {
+          "fact": "column_round",
+          "is": false
+         },
+         {
+          "fact": "column_width",
+          "min": 200
+         }
+        ]
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "column_material",
+       "is": "concrete"
+      }
+     ],
+     "fact": "column_width",
+     "say": "at least 200 × 200 mm, or 230 mm round"
+    },
+    {
+     "test": {
+      "any": [
+       {
+        "fact": "column_width",
+        "min": 290
+       },
+       {
+        "all": [
+         {
+          "fact": "column_width",
+          "min": 240
+         },
+         {
+          "fact": "column_depth",
+          "min": 380
+         }
+        ]
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "column_material",
+       "is": "block"
+      }
+     ],
+     "fact": "column_width",
+     "say": "at least 290 × 290 mm or 240 × 380 mm"
     }
    ],
    "source": {
@@ -12579,7 +13625,18 @@
      "9.17.6.2."
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "column_material",
+     "is": [
+      "concrete",
+      "block"
+     ]
+    }
+   ],
+   "applies_to": [
+    "column"
+   ]
   },
   {
    "id": "crawl-scope",
@@ -12966,6 +14023,44 @@
     ]
    },
    "when": []
+  },
+  {
+   "id": "masonry-veneer-thickness",
+   "group": "masonry",
+   "title": "Brick veneer over a wood frame",
+   "plain": "Brick or stone veneer over a wood frame is at least 75 mm thick, solid units, with an air space of at least 25 mm behind it.",
+   "when": [
+    {
+     "fact": "veneer_thickness",
+     "present": true
+    },
+    {
+     "fact": "framing",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "wall-type"
+   ],
+   "require": [
+    {
+     "fact": "veneer_thickness",
+     "min": 75
+    },
+    {
+     "fact": "veneer_air_space",
+     "min": 25
+    },
+    {
+     "site": "Unraked joints on units under 90 mm thick are checked on site."
+    }
+   ],
+   "source": {
+    "article": "9.20.6.4.",
+    "sentences": [
+     "(1)"
+    ]
+   }
   },
   {
    "id": "chases",
@@ -13758,7 +14853,111 @@
    "plain": "Stud size and spacing come from the stud table by load and wall type. Brace unfinished loadbearing studs at mid-height. Studs stand square to the wall, except on the flat in gables, light partitions, or under a light attic with glued sheathing (2.1 m of roof). Studs run full height, spliced only by glued finger joints. Corners have at least 2 studs and back up finishes. At openings: double studs (triple over 3 m lintels); single studs allowed in some partitions and for narrow openings.",
    "require": [
     {
-     "manual": "Wall studs."
+     "test": {
+      "any": [
+       {
+        "all": [
+         {
+          "fact": "floors_supported",
+          "max": 0
+         },
+         {
+          "fact": "framing_depth",
+          "min": 89
+         },
+         {
+          "fact": "support_spacing",
+          "max": 600
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "floors_supported",
+          "max": 1
+         },
+         {
+          "fact": "framing_depth",
+          "min": 89
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "floors_supported",
+          "max": 1
+         },
+         {
+          "fact": "framing_depth",
+          "min": 140
+         },
+         {
+          "fact": "support_spacing",
+          "max": 600
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "floors_supported",
+          "max": 2
+         },
+         {
+          "fact": "framing_depth",
+          "min": 89
+         },
+         {
+          "fact": "support_spacing",
+          "max": 300
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "floors_supported",
+          "max": 2
+         },
+         {
+          "fact": "framing_depth",
+          "min": 140
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "floors_supported",
+          "max": 3
+         },
+         {
+          "fact": "framing_depth",
+          "min": 140
+         },
+         {
+          "fact": "support_spacing",
+          "max": 300
+         }
+        ]
+       }
+      ]
+     },
+     "fact": "framing_depth",
+     "say": "the stud size and spacing the table asks for under this many floors"
+    },
+    {
+     "site": "Inside loadbearing walls, double studs at openings and corner studs are checked on the framing plan and on site."
     }
    ],
    "source": {
@@ -13773,7 +14972,31 @@
     ],
     "table": "9.23.10.1."
    },
-   "when": []
+   "when": [
+    {
+     "fact": "exterior",
+     "is": true
+    },
+    {
+     "fact": "framing",
+     "present": true
+    },
+    {
+     "fact": "framing",
+     "is": "wood"
+    },
+    {
+     "fact": "floors_supported",
+     "present": true
+    },
+    {
+     "fact": "floors_supported",
+     "max": 3
+    }
+   ],
+   "applies_to": [
+    "wall-type"
+   ]
   },
   {
    "id": "plates",
@@ -13943,7 +15166,73 @@
    "plain": "Put a subfloor under flooring that cannot carry the loads itself. Panels meet the plywood or OSB standards (particleboard only in factory-built homes, sealed in wet rooms). Support edges with tongue and groove or 38 × 38 blocking. Lay panels across the joists with staggered joints, thickness or rating from the tables (12.5 mm is enough under 19 mm strip flooring or under an underlay on joists at 400 mm). Ring nails under resilient flooring. Board subfloors run at 45°, fully supported, at most 184 mm wide.",
    "require": [
     {
-     "manual": "Subfloor."
+     "test": {
+      "any": [
+       {
+        "fact": "subfloor_thickness",
+        "min": 18.5
+       },
+       {
+        "all": [
+         {
+          "fact": "subfloor_thickness",
+          "min": 15.5
+         },
+         {
+          "fact": "support_spacing",
+          "max": 500
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "subfloor_thickness",
+          "min": 12.5
+         },
+         {
+          "fact": "subfloor_topping",
+          "is": true
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "subfloor_thickness",
+          "min": 12.5
+         },
+         {
+          "fact": "wood_strip_floor",
+          "is": true
+         }
+        ]
+       },
+       {
+        "fact": "panel_rated",
+        "is": true
+       }
+      ]
+     },
+     "fact": "subfloor_thickness",
+     "say": "plywood of 18.5 mm on joists up to 600 mm apart, 15.5 mm up to 500 mm, 12.5 mm under an underlay or topping up to 400 mm or under 19 mm wood strip flooring, or a panel stamped for the spacing"
+    },
+    {
+     "fact": "support_spacing",
+     "max": 600,
+     "only_if": [
+      {
+       "fact": "support_spacing",
+       "present": true
+      }
+     ]
+    },
+    {
+     "site": "The panel stamp, tongue-and-groove edges and nailing are checked on site. OSB of the weaker grade is slightly thicker. Where the model gives no spacing, supports are taken to be no more than 600 mm apart, the widest the table covers."
     }
    ],
    "source": {
@@ -13959,7 +15248,10 @@
     ],
     "table": "9.23.15.5.-A and -B"
    },
-   "when": []
+   "when": [],
+   "applies_to": [
+    "floor-type"
+   ]
   },
   {
    "id": "roof-sheathing",
@@ -13968,7 +15260,85 @@
    "plain": "Sheathe roofs under the roofing (optional only where both wind and earthquake loads are low). Panels meet the plywood or OSB standards, across the rafters, staggered, 2 mm gaps, edges on H-clips or blocking where needed, thickness or rating from the tables (walking decks as subfloors). Boards up to 286 mm wide with ends supported, laid diagonally in windy or seismic areas, engineered in the strongest. 11.1 mm asphalt fibreboard works under continuous metal roofing on supports at 400 mm.",
    "require": [
     {
-     "manual": "Roof sheathing."
+     "test": {
+      "any": [
+       {
+        "fact": "sheathing_thickness",
+        "min": 12.5
+       },
+       {
+        "all": [
+         {
+          "fact": "sheathing_thickness",
+          "min": 9.5
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "sheathing_thickness",
+          "min": 7.5
+         },
+         {
+          "fact": "support_spacing",
+          "max": 300
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "sheathing_thickness",
+          "min": 9.5
+         },
+         {
+          "fact": "panel_edges_supported",
+          "is": true
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "sheathing_thickness",
+          "min": 7.5
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         },
+         {
+          "fact": "panel_edges_supported",
+          "is": true
+         }
+        ]
+       },
+       {
+        "fact": "panel_rated",
+        "is": true
+       }
+      ]
+     },
+     "fact": "sheathing_thickness",
+     "say": "plywood of 12.5 mm on supports up to 600 mm apart, 9.5 mm up to 400 mm, 7.5 mm up to 300 mm (9.5 mm up to 600 mm and 7.5 mm up to 400 mm with the edges on clips or blocking), or a panel stamped for the spacing"
+    },
+    {
+     "fact": "support_spacing",
+     "max": 600,
+     "only_if": [
+      {
+       "fact": "support_spacing",
+       "present": true
+      }
+     ]
+    },
+    {
+     "site": "OSB of the weaker grade is slightly thicker. The panel stamp and the edges are checked on site. Where the model gives no spacing, supports are taken to be no more than 600 mm apart, the widest the table covers."
     }
    ],
    "source": {
@@ -13984,7 +15354,15 @@
     ],
     "table": "9.23.16.7.-A and -B"
    },
-   "when": []
+   "when": [
+    {
+     "fact": "sheathing_thickness",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "roof-type"
+   ]
   },
   {
    "id": "wall-sheathing",
@@ -13993,7 +15371,45 @@
    "plain": "Sheathe walls where the cladding needs fastening between studs or solid backing, with materials and thicknesses from the tables. Do not fix cladding to gypsum, foam or fibreboard sheathing. Board sheathing has supported, staggered ends; panels have 2 mm gaps. Framing behind vented mansard slopes is treated like wall studs.",
    "require": [
     {
-     "manual": "Wall sheathing."
+     "test": {
+      "any": [
+       {
+        "fact": "sheathing_thickness",
+        "min": 7.5
+       },
+       {
+        "all": [
+         {
+          "fact": "sheathing_thickness",
+          "min": 6
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         }
+        ]
+       },
+       {
+        "fact": "panel_rated",
+        "is": true
+       }
+      ]
+     },
+     "fact": "sheathing_thickness",
+     "say": "plywood or OSB of 7.5 mm on studs up to 600 mm apart, 6 mm up to 400 mm, or a panel stamped for the spacing"
+    },
+    {
+     "fact": "support_spacing",
+     "max": 600,
+     "only_if": [
+      {
+       "fact": "support_spacing",
+       "present": true
+      }
+     ]
+    },
+    {
+     "site": "Gaps between panels, edge support and the panel stamp are checked on site. Where the model gives no spacing, supports are taken to be no more than 600 mm apart, the widest the table covers."
     }
    ],
    "source": {
@@ -14008,7 +15424,27 @@
     ],
     "table": "9.23.17.2.-A and -B"
    },
-   "when": []
+   "when": [
+    {
+     "fact": "exterior",
+     "is": true
+    },
+    {
+     "fact": "framing",
+     "present": true
+    },
+    {
+     "fact": "framing",
+     "is": "wood"
+    },
+    {
+     "fact": "sheathing_thickness",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "wall-type"
+   ]
   },
   {
    "id": "steel-stud-scope",
@@ -14323,7 +15759,106 @@
    "plain": "Minimum slopes: asphalt shingles 1 in 3 (1 in 6 low-slope method), shakes 1 in 3, wood and metal shingles and metal or fibreglass panels 1 in 4, clay tile and slate 1 in 2, selvage roll roofing 1 in 6, built-up asphalt 1 in 25 (1 in 50 gravelled), modified bitumen 1 in 50. Some have maximums (for example gravelled asphalt built-up 1 in 4). Gravel roofs may be flatter with drains at the low points; low-slope metal systems per the maker. Roofs and decks slope away from walls and solid guards, and still do after the frame shrinks or the cantilever deflects.",
    "require": [
     {
-     "manual": "Roof slope limits."
+     "test": {
+      "fact": "roof_slope",
+      "min": 0.166
+     },
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "asphalt-shingles"
+      }
+     ],
+     "fact": "roof_slope",
+     "say": "at least 1 in 6 for asphalt shingles (1 in 3 without the low-slope method)"
+    },
+    {
+     "test": {
+      "fact": "roof_slope",
+      "min": 0.25
+     },
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "wood-shingles"
+      }
+     ],
+     "fact": "roof_slope",
+     "say": "at least 1 in 4 for wood shingles"
+    },
+    {
+     "test": {
+      "fact": "roof_slope",
+      "min": 0.333
+     },
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "shakes"
+      }
+     ],
+     "fact": "roof_slope",
+     "say": "at least 1 in 3 for shakes"
+    },
+    {
+     "test": {
+      "fact": "roof_slope",
+      "min": 0.5
+     },
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "tile-slate"
+      }
+     ],
+     "fact": "roof_slope",
+     "say": "at least 1 in 2 for clay tile and slate"
+    },
+    {
+     "test": {
+      "fact": "roof_slope",
+      "min": 0.02,
+      "max": 0.25
+     },
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "membrane"
+      }
+     ],
+     "fact": "roof_slope",
+     "say": "between 1 in 50 and 1 in 4 for modified bitumen membranes"
+    },
+    {
+     "test": {
+      "any": [
+       {
+        "fact": "roof_slope",
+        "min": 0.25
+       },
+       {
+        "fact": "low_slope_system",
+        "is": true
+       }
+      ]
+     },
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "metal"
+      }
+     ],
+     "fact": "roof_slope",
+     "say": "at least 1 in 4 for metal roofing, unless the maker designed it for a lower slope"
+    },
+    {
+     "site": "Asphalt shingles on slopes under 1 in 3 need the low-slope method, checked on site.",
+     "only_if": [
+      {
+       "fact": "roof_covering",
+       "is": "asphalt-shingles"
+      }
+     ]
     }
    ],
    "source": {
@@ -14334,7 +15869,15 @@
    "issues": [
     "CA-033"
    ],
-   "when": []
+   "when": [
+    {
+     "fact": "roof_covering",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "roof-type"
+   ]
   },
   {
    "id": "roof-flashing",
@@ -14594,14 +16137,30 @@
    "plain": "A drained, vented air space at least 9.5 mm deep behind the cladding; or 10 mm of drainage mat at least 80% open; or loosely fixed siding with 10 mm of air at the bottom and 6 mm over most of each piece; or a masonry cavity wall or brick veneer; or drained EIFS. Furring may cover up to 20%. The space must not connect to hidden spaces in projections above it.",
    "require": [
     {
-     "manual": "What counts as a capillary break."
+     "fact": "cladding_gap",
+     "min": 9.5
+    },
+    {
+     "site": "That the space drains and is vented is checked on site."
     }
    ],
    "source": {
     "article": "9.27.2.2.",
     "sentences": []
    },
-   "when": []
+   "when": [
+    {
+     "fact": "exterior",
+     "is": true
+    },
+    {
+     "fact": "cladding_gap",
+     "present": true
+    }
+   ],
+   "applies_to": [
+    "wall-type"
+   ]
   },
   {
    "id": "cladding-clearance",
@@ -15098,7 +16657,41 @@
    "plain": "Space supports for single-layer gypsum board by Table 9.29.5.3. 9.5 mm board must run across the framing at most 400 mm apart, and is not listed under water-based texture. Thicker board may span 600 mm on walls and across ceiling framing, but only 400 mm along ceiling framing. Under water-based texture, board must run across the framing: 400 mm for 12.7 mm board, 600 mm for 15.9 mm or 12.7 mm ceiling board. Board that carries insulation must be at least 12.7 mm thick.",
    "require": [
     {
-     "manual": "Gypsum board support spacing."
+     "test": {
+      "any": [
+       {
+        "fact": "gypsum_thickness",
+        "min": 12.7
+       },
+       {
+        "all": [
+         {
+          "fact": "gypsum_thickness",
+          "min": 9.5
+         },
+         {
+          "fact": "support_spacing",
+          "max": 400
+         }
+        ]
+       }
+      ]
+     },
+     "fact": "gypsum_thickness",
+     "say": "gypsum board of 12.7 mm on studs up to 600 mm apart, or 9.5 mm across studs up to 400 mm"
+    },
+    {
+     "fact": "support_spacing",
+     "max": 600,
+     "only_if": [
+      {
+       "fact": "support_spacing",
+       "present": true
+      }
+     ]
+    },
+    {
+     "site": "Which way the boards run, and ceilings, are checked on site. Where the model gives no spacing, supports are taken to be no more than 600 mm apart, the widest the table covers."
     }
    ],
    "source": {
@@ -15109,7 +16702,12 @@
     ],
     "table": "9.29.5.3."
    },
-   "when": [],
+   "when": [
+    {
+     "fact": "gypsum_thickness",
+     "present": true
+    }
+   ],
    "table": {
     "caption": "Table 9.29.5.3. Spacing of supports for single-layer gypsum board",
     "cols": [
@@ -15187,7 +16785,10 @@
      ]
     ],
     "note": "\"Gypsum board\" is board meeting Sentence 9.29.5.2.(1), except Sections 9 and 12 of ASTM C1396/C1396M. \"Gypsum ceiling board\" is board meeting Clause 9.29.5.2.(1)(b), only Section 12 of ASTM C1396/C1396M. A dash means the table gives no spacing, so that board and orientation is not listed for that use."
-   }
+   },
+   "applies_to": [
+    "wall-type"
+   ]
   },
   {
    "id": "finish-gypsum-fastener-length",
@@ -15434,14 +17035,32 @@
    "plain": "A secondary suite may total no more than 80 m2, and no more than 80% of the floor area of the main dwelling unit, whichever is smaller. Leave out the garage and any shared spaces when measuring the main unit.",
    "require": [
     {
-     "manual": "Size limit for a secondary suite."
+     "fact": "suite_area",
+     "max": 80,
+     "unit": "m²"
+    },
+    {
+     "fact": "suite_area",
+     "max": {
+      "fact": "main_home_area",
+      "times": 0.8
+     },
+     "unit": "m²"
     }
    ],
    "source": {
     "article": "9.1.2.1.",
     "sentences": []
    },
-   "when": []
+   "when": [
+    {
+     "fact": "secondary_suite",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "home"
+   ]
   },
   {
    "id": "part9-definitions",
@@ -16158,14 +17777,47 @@
    "plain": "A spiral stair needs handrails on both sides, the outer one at least 1 070 mm high, and at least 660 mm clear between them. Risers are at most 240 mm. Treads must be at least 190 mm deep at 300 mm from the handrail centre line on the narrow side, all the same size and angle, and all turning the same way. Clear height is at least 1 980 mm. It may be the only way out for up to 3 people, but it can never be an exit.",
    "require": [
     {
-     "manual": "Spiral stairs."
+     "fact": "rise",
+     "max": 240
+    },
+    {
+     "fact": "headroom",
+     "min": 1980
+    },
+    {
+     "fact": "stair_width",
+     "min": 660
+    },
+    {
+     "fact": "handrail_count",
+     "min": 2,
+     "unit": "handrails"
+    },
+    {
+     "fact": "exit_stair",
+     "is": false
+    },
+    {
+     "site": "The tread depth of 190 mm at 300 mm from the narrow handrail, and the outer handrail at 1 070 mm, are measured on site."
     }
    ],
    "source": {
     "article": "9.8.4.7.",
     "sentences": []
    },
-   "when": []
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "spiral",
+     "is": true
+    }
+   ],
+   "applies_to": [
+    "stair"
+   ]
   },
   {
    "id": "stair-nosing-edge",
@@ -16190,14 +17842,39 @@
    "plain": "Stairs must have closed risers. Open risers are allowed only in stairs serving one home or a house with a secondary suite, fire escapes, stairs mainly for maintenance, stairs to service rooms, and stairs in industrial occupancies other than storage garages.",
    "require": [
     {
-     "manual": "Open risers."
+     "fact": "open_risers",
+     "is": false
     }
    ],
    "source": {
     "article": "9.8.4.9.",
     "sentences": []
    },
-   "when": []
+   "when": [
+    {
+     "fact": "stair",
+     "is": true
+    },
+    {
+     "fact": "group",
+     "is": "C"
+    },
+    {
+     "fact": "serves_one_home",
+     "is": false
+    },
+    {
+     "fact": "secondary_suite",
+     "is": false
+    },
+    {
+     "fact": "service_only",
+     "is": false
+    }
+   ],
+   "applies_to": [
+    "stair"
+   ]
   },
   {
    "id": "ramp-width-height",
@@ -16206,7 +17883,82 @@
    "plain": "Barrier-free ramps and their landings follow Article 3.8.3.5 instead. A ramp must be at least 1 100 mm wide, or 860 mm if it serves only one home or a house with a secondary suite. Clear height over a ramp is at least 2 050 mm, or 1 950 mm for one home or a house with a secondary suite.",
    "require": [
     {
-     "manual": "Ramp width and headroom."
+     "fact": "ramp_width",
+     "min": 860,
+     "only_if": [
+      {
+       "any": [
+        {
+         "fact": "serves_one_home",
+         "is": true
+        },
+        {
+         "fact": "is_house",
+         "is": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "fact": "ramp_width",
+     "min": 1100,
+     "only_if": [
+      {
+       "not": {
+        "any": [
+         {
+          "fact": "serves_one_home",
+          "is": true
+         },
+         {
+          "fact": "is_house",
+          "is": true
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "fact": "headroom",
+     "min": 1950,
+     "only_if": [
+      {
+       "any": [
+        {
+         "fact": "serves_one_home",
+         "is": true
+        },
+        {
+         "fact": "is_house",
+         "is": true
+        }
+       ]
+      }
+     ],
+     "else_site": "Clear height of 1 950 mm over the ramp is measured on site."
+    },
+    {
+     "fact": "headroom",
+     "min": 2050,
+     "only_if": [
+      {
+       "not": {
+        "any": [
+         {
+          "fact": "serves_one_home",
+          "is": true
+         },
+         {
+          "fact": "is_house",
+          "is": true
+         }
+        ]
+       }
+      }
+     ],
+     "else_site": "Clear height of 2 050 mm over the ramp is measured on site."
     }
    ],
    "source": {
@@ -16217,7 +17969,15 @@
      "9.8.5.3."
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "barrier_free_ramp",
+     "is": false
+    }
+   ],
+   "applies_to": [
+    "ramp"
+   ]
   },
   {
    "id": "ramp-slope",
@@ -16226,7 +17986,19 @@
    "plain": "Maximum ramp slope is 1 in 10 outdoors and for indoor ramps in residential occupancies, 1 in 6 in industrial occupancies, and 1 in 8 everywhere else. A ramp steeper than 1 in 12 may rise no more than 1 500 mm between floors or landings.",
    "require": [
     {
-     "manual": "Ramp slope and rise."
+     "fact": "ramp_slope",
+     "max": 0.1,
+     "unit": "rise over length"
+    },
+    {
+     "fact": "ramp_rise",
+     "max": 1500,
+     "only_if": [
+      {
+       "fact": "ramp_slope",
+       "gt": 0.0834
+      }
+     ]
     }
    ],
    "source": {
@@ -16236,7 +18008,15 @@
      "9.8.5.5."
     ]
    },
-   "when": []
+   "when": [
+    {
+     "fact": "group",
+     "is": "C"
+    }
+   ],
+   "applies_to": [
+    "ramp"
+   ]
   },
   {
    "id": "landing-where",
@@ -16264,14 +18044,59 @@
    "plain": "A landing is at least as wide and long as its stair or ramp. If it turns under 90°, length may stop at the required width or 1 100 mm, measured square to the nosings at mid-landing. Where flights of different widths meet, use the larger required width, or the smaller actual width if all exceed requirements. A door swinging toward a stair must swing over the landing. A door or stair onto a ramp's side needs 300 mm of landing each side. Slope is at most 1 in 50.",
    "require": [
     {
-     "manual": "Landing size and slope."
+     "test": {
+      "any": [
+       {
+        "fact": "landing_size",
+        "min": {
+         "fact": "stair_width"
+        }
+       },
+       {
+        "all": [
+         {
+          "fact": "landing_turns",
+          "is": false
+         },
+         {
+          "fact": "landing_size",
+          "min": 1100
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "fact": "landing_turns",
+          "is": false
+         },
+         {
+          "fact": "serves_one_home",
+          "is": true
+         },
+         {
+          "fact": "landing_size",
+          "min": 860
+         }
+        ]
+       }
+      ]
+     },
+     "fact": "landing_size",
+     "say": "at least as wide and as long as the stair is wide, or 1 100 mm (860 mm in one home) where the stair does not turn"
+    },
+    {
+     "site": "A slope of no more than 1 in 50, and doors that swing over the landing, are checked on site."
     }
    ],
    "source": {
     "article": "9.8.6.3.",
     "sentences": []
    },
-   "when": []
+   "when": [],
+   "applies_to": [
+    "landing"
+   ]
   },
   {
    "id": "landing-headroom",
