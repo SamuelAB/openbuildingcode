@@ -281,6 +281,8 @@
     ui.head.className = 'sm-head ' + (s.result === 'out' ? 'good' : s.result === 'harm' ? 'bad' : '');
     ui.head.innerHTML = '<b>Fire in the ' + esc(r.name.toLowerCase()) + ', ' + (st.when === 'night' ? 'everyone asleep' : 'everyone awake') + ', bedroom doors ' + st.doors + '.</b> ' +
       (s.first_alarm == null ? 'No smoke alarm sounds. ' : 'The first smoke alarm sounds at ' + clock(s.first_alarm) + '. ') + end +
+      // a house that meets the code can still lose everyone here: say which assumption does it, beside the result
+      (st.when === 'night' && s.people && s.result !== 'out' ? ' <span class="note">Why this can happen in a house that meets the code: the code asks for smoke alarms and a way out, not for a time to get out. Here a sleeping person outside the room on fire is assumed to wait 5 minutes after the alarm before moving, a cautious figure from New Zealand\'s fire design method. Switch to "Awake" to see the same fire with a 1 minute wait.</span>' : '') +
       (st.run.complete ? '' : ' <span class="note">The smoke simulation stopped at ' + clock(st.run.reached) + ' and shows nothing after that.</span>') +
       (st.run.oxygen_limit != null && st.run.oxygen_limit < 0.1 ? ' <span class="note">In this fire the flames were allowed to burn down to ' + Math.round(st.run.oxygen_limit * 100) + '% oxygen instead of 10%.</span>' : '');
   }

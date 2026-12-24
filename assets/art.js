@@ -124,7 +124,7 @@
     G('shake', P('M110 60L138 24', 's') + P('M110 60l1-9M110 60l9-2', 's') + P('M138 24l-7 1M138 24l-1 7M134 29l-7 1M134 29l-1 7', 'm'), { t: 1.4 }) +
     G('blink', T(132, 76, 'missed', 'tb'))];
 
-  S['ON-001'] = ['Ontario wrote its own full code until late 2025, then switched to the national code plus amendments.',
+  S['ON-001'] = ['Ontario wrote its own full code until the end of 2024, then switched to the national code plus amendments.',
     L(14, 36, 148, 36, 'a') + T(14, 28, 'National code', 'ta', 'start') + P('M14 80H84C104 80 100 36 122 36', 'b draw', 'pathLength="100"') +
     T(14, 94, 'Ontario\'s own code', 'tb', 'start') + G('pulse', C(122, 36, 5, 'bf')) + T(124, 54, '2025', '')];
 

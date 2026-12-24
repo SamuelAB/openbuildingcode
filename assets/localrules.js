@@ -191,7 +191,7 @@
       [...shapes, ...dots].forEach(el => { const p = pts[+el.dataset.i], v = p.read ? C[p.k].n[mode] : -1;
         el.setAttribute('class', (v < 0 ? 'unread' : v === 0 ? 'zero' : 'vd-' + mode) + (p.k === sel ? ' on' : '')); el.style.setProperty('--o', v > 0 ? (.3 + .6 * v / max).toFixed(2) : ''); });
       const have = seen.filter(p => C[p.k].n[mode]).length;
-      $('#lm-legend').innerHTML = `<span class="lm-key vd-${mode}"><i></i><b>${have}</b> towns with at least one ${K[mode][0].toLowerCase()}; darker means more (up to ${max})</span><span class="lm-key zero"><i></i><b>${seen.length - have}</b> read, none found</span><span class="lm-key unread"><i></i><b>${pts.length - seen.length}</b> not read yet</span>`;
+      $('#lm-legend').innerHTML = `<span class="lm-key vd-${mode}"><i></i><b>${have}</b> towns on the map with at least one ${K[mode][0].toLowerCase()}; darker means more (up to ${max})</span><span class="lm-key zero"><i></i><b>${seen.length - have}</b> read, none found</span><span class="lm-key unread"><i></i><b>${pts.length - seen.length}</b> not read yet</span>`;
     };
     const names = () => { const u = upp(); if (vb[2] > 260) { namesG.innerHTML = ''; return; } const put = [];
       for (const p of seen.filter(p => p.x > vb[0] && p.x < vb[0] + vb[2] && p.y > vb[1] && p.y < vb[1] + vb[3]).sort((a, b) => C[b.k].n[mode] - C[a.k].n[mode])) { if (put.length >= 30) break; const w = T[p.k].town.length * 6.5 * u; if (!put.some(o => Math.abs(o.y - p.y) < 15 * u && Math.abs(o.x - p.x) < (o.w + w) / 2 + 6 * u)) put.push({ x: p.x, y: p.y, w, name: T[p.k].town }); }

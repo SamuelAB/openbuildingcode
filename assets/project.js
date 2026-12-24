@@ -320,7 +320,7 @@ if missing:
       const rs = ap && (ap.rulesets || []).find(r => r.id === 'clear-code/nbc2020-part9');
       let h = `<div class="box ck-verdict ${c.part === 9 ? 'ok' : c.part === 3 ? 'miss' : ''}">
         <p class="lbl">Which rules apply</p>
-        <h2>${c.part === 9 ? 'Part 9: the rules for houses and small buildings' : c.part === 3 ? 'Part 3: the rules for larger and higher-risk buildings' : 'Not decided yet'}</h2>
+        <h2>${c.part === 9 ? 'Part 9: the <a href="code.html">rules for houses and small buildings</a>' : c.part === 3 ? 'Part 3: the rules for larger and higher-risk buildings' : 'Not decided yet'}</h2>
         <p>${esc(c.why.join('; '))}. ${c.part === 9 ? 'Part 9 is a set of ready-made answers: follow its sizes and spacings and no engineer has to prove fire safety or structure from scratch.' : c.part === 3 ? 'Part 3 needs an architect and engineers. The house checker on this site does not cover it yet.' : ''} <span class="ck-art">National code Division A 1.3.3.2. and 1.3.3.3.</span></p>
         ${c.notes.length ? `<ul class="pj-notes">${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
         ${ap ? `<p><b>${esc(site.town || ap.place.name)}:</b> ${esc(ap.ruleset_stack_label || ap.ruleset_stack)}.${rs && rs.why ? ' ' + esc(rs.why) : ''} <a href="find.html">Official sources</a>.</p>` : '<p class="fine">Add the address to see which edition of the code is in force and what the town changes.</p>'}

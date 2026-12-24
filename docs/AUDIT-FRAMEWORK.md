@@ -28,6 +28,8 @@ The [code tree](../tree.html) shows all of these layers in one picture.
 | Transition | Can two editions be used legally at the same time, and for how long? | Two versions live at once |
 | Ambiguity | Would two competent officials reach different answers on the same facts? | Instructions with no defined result |
 | Process | Are changes justified, costed and open to public review? | No review, no tests |
+| Divergence | Does a province's text depart from the national one without saying where or why? | A fork with no change log |
+| Cost and benefit | Does a rule add cost with no shown gain in safety? | Work with no measured result |
 | Stale information | Do official sources contradict each other? | Out-of-date manual |
 
 Kinds we plan to add as we read the text more closely: two rules that cannot both be met, a reference to a standard that was withdrawn or an article that does not exist, a rule that can never apply, and a rule whose result defeats its own purpose (the sprinklers required over a public pool in Granby, Quebec are the example).
