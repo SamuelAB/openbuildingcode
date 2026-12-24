@@ -36,10 +36,10 @@ for p in sorted((root / 'data/diffs').glob('*.json')):
         elif not n and c['class'] == 'substantive' and c['similarity'] < UNPAIRED:
             c['class'] = 'unpaired'
     # a rule the province dropped while reusing its number: the hand note explains what sits there now
-    for r in d.get('removed', []):
-        r.pop('plain', None)
+    for r in d.get('removed', []) + d.get('added', []):
+        r.pop('plain', None); r.pop('note', None)
         n = items.get(r['art']) if r['div'] == 'B' else None
-        if n: r['plain'] = n[1]
+        if n: r['note'], r['plain'] = n
     for part in d['parts'].values():
         part['substantive'] = 0
     for c in d['changed']:
@@ -53,6 +53,6 @@ for p in sorted((root / 'data/diffs').glob('*.json')):
     t['unpaired'] = sum(c['class'] == 'unpaired' for c in d['changed'])
     t['tables'] = sum(c['class'] == 'table' for c in d['changed'])
     if items:
-        t['explained'] = sum(1 for c in d['changed'] + d.get('removed', []) if c.get('plain'))
+        t['explained'] = sum(1 for c in d['changed'] + d.get('removed', []) + d.get('added', []) if c.get('plain'))
     p.write_text(json.dumps(d, ensure_ascii=False, indent=ind) + ('\n' if raw.endswith('\n') else ''))
     print(code, t)
