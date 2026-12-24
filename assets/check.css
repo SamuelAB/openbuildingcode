@@ -203,3 +203,30 @@ a.btn.primary{text-decoration:none}
 .pj-t{fill:var(--muted);font-family:var(--f-body)}.pj-t.lim{fill:var(--accent)}.pj-t.you{fill:var(--ink)}.pj-t.b{font-weight:600}
 .pj-notes{margin:8px 0 0;padding-left:20px}.pj-notes li{margin:3px 0}
 .pj-out .lbl{display:flex;align-items:center;gap:8px}
+
+.pl-narrow{fill:var(--bad);fill-opacity:.3;stroke:var(--bad);stroke-width:1.4;cursor:pointer}
+
+/* What was measured, drawn to scale (checkfig.js): red is too small or too big, green meets the rule, dashed is the limit */
+.cf-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 4px}
+.cf-fig{margin:8px 0 4px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);width:fit-content;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.cf-fig svg{display:block;max-width:100%;height:auto}
+.cf-fig figcaption{font-size:.85rem;font-weight:400;color:var(--muted);display:grid;gap:3px;max-width:27rem}
+.cf-fig figcaption b{color:var(--ink)}
+.cf-k{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;background:var(--good)}
+.cf-k.no{background:var(--bad)}.cf-k.na{background:repeating-linear-gradient(45deg,var(--muted) 0 1px,transparent 1px 4px);outline:1px solid var(--muted);outline-offset:-1px}
+.cf-k.need{height:0;border-top:2px dashed var(--ink);background:none;border-radius:0;vertical-align:4px}
+.cf-wall{fill:none;stroke:var(--muted);stroke-linejoin:miter}
+.cf-room{fill:var(--sunk)}.cf-room.main{fill:var(--surface)}
+.cf-door{fill:var(--surface)}.cf-leaf{stroke:var(--ink);stroke-width:1}
+.cf-stair{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:5 3}
+.cf-hatch{stroke:var(--muted);stroke-width:1;fill:none}
+.cf-zone{stroke-width:1}.cf-zone.ok{fill:var(--good-soft);stroke:var(--good)}.cf-zone.no{fill:var(--bad-soft);stroke:var(--bad)}.cf-zone.na{stroke:var(--muted);stroke-dasharray:3 2}
+.cf-name{font:11px var(--f-body);fill:var(--muted)}
+.cf-dim path{fill:none;stroke-width:1.6}.cf-dim text,.cf-t{font:700 12.5px var(--f-body)}
+.cf-dim text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.cf-dim.ok path{stroke:var(--good)}.cf-dim.no path{stroke:var(--bad)}.cf-dim.na path{stroke:var(--muted)}.cf-dim.need path{stroke:var(--ink);stroke-dasharray:4 3}
+.cf-dim.ok text,.cf-t.ok{fill:var(--good)}.cf-dim.no text,.cf-t.no{fill:var(--bad)}.cf-dim.na text{fill:var(--muted)}.cf-dim.need text,.cf-t.need{fill:var(--ink)}
+.cf-ground{fill:none;stroke:var(--ink);stroke-width:1.6}
+.cf-thick{fill:none;stroke-width:4}.cf-thick.ok{stroke:var(--good)}.cf-thick.no{stroke:var(--bad)}
+.cf-need{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
+@media (max-width:560px){.cf-dim text,.cf-t{font-size:17px}.cf-name{font-size:14px}}
