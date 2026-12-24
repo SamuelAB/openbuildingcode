@@ -178,10 +178,6 @@
   S['AB-002'] = ['Alberta changes about one in eight national articles and drops the farm building rules.',
     tiles(12, 18, 4, 2, [5]) + T(54, 62, '1 in 8 changed', 'tb') + barn(110, 60) + G('blink', P('M104 26l40 38M144 26l-40 38', 'b')) + T(124, 76, 'farm rules', 'tm') + T(124, 86, 'removed', 'tb')];
 
-  S['SK-001'] = ['Saskatchewan\'s code took effect before its amending regulation was approved.',
-    L(12, 74, 148, 74, 's') + L(40, 74, 40, 34, 's') + P('M40 34h28l-6 8l6 8h-28z', 'gs') + T(40, 90, 'in force', 'tg') + T(40, 100, 'Jan 2024', 'tm sm') +
-    G('blink', C(116, 50, 15, 'b dash') + T(116, 53, '?', 'big tb')) + T(116, 90, 'regulation', 'tb') + T(116, 100, 'still pending', 'tm sm') + arrow(102, 20, 62, 20, 'm dash') + T(82, 14, 'wrong order', 'tm sm')];
-
   S['NS-001'] = ['Nova Scotia phases in energy tiers on four different dates through 2029.',
     P('M12 98h30v-16h30v-16h30v-16h30v-16h18', 's') + ['2026', '2027', '2027', '2029'].map((t, i) => T(57 + i * 30, 94 - i * 16, t, 'tm sm')).join('') +
     G('move', C(27, 92, 5, 'af'), { x: 104, y: -60, t: 5 }) + G('blink', doc(126, 4, '2030', 26, 24, 'ws'), { t: 3 }) + T(40, 30, '4 steps', '') + T(40, 40, 'one code', 'tm')];
