@@ -71,7 +71,7 @@
     <div>
       <p><span class="tag">Demonstration · not a permit</span></p>
       <h1>Check a house in a second</h1>
-      <p class="lede">Give it a building model and a computer checks the stairs, guards, hallways, doors, ways out, bedroom windows, smoke alarms and the walls between homes against the national code, as changed where you build. Same model, same rules, same answer, every time.</p>
+      <p class="lede">Give it a building model and a computer checks the stairs, guards, hallways, doors, ways out, bedroom windows, alarms, foundation, walls, floors and roof against the national code, as changed where you build. Same model, same rules, same answer, every time.</p>
     </div>
     <div data-art="permit"></div>
   </section>
@@ -133,15 +133,20 @@
         <tr><td>Hallways and corridors</td><td>Clear width between the walls: 860 mm inside a home, 1 100 mm in a corridor shared by several homes.</td><td>9.5.4.1., 9.9.3.3.</td></tr>
         <tr><td>Doors</td><td>Entrance 810 mm wide, room doors 760 mm, bathroom doors 610 mm, all 1 980 mm high. Doors from a home onto a shared corridor: 800 mm clear.</td><td>9.5.5.1., 9.9.6.2., 9.9.6.3.</td></tr>
         <tr><td>Ways out</td><td>No floor of a home more than one storey from a door to the outside, unless that floor has a window or balcony to escape by. Every bedroom has an outside window or door that opens, at least 0.35 m² and 380 mm.</td><td>9.9.9.1., 9.9.10.1.</td></tr>
-        <tr><td>Walls between homes</td><td>Fire-resistance rating of each wall between two homes: 45 minutes, or 1 hour where a home has two storeys or more.</td><td>9.10.9.16.</td></tr>
-        <tr><td>Smoke alarms</td><td>One on every storey, in every bedroom and in the hallway outside the bedrooms; wired, with battery backup, linked together.</td><td>9.10.19.</td></tr>
+        <tr><td>Walls and floors between homes</td><td>Fire-resistance rating of each wall or floor between two homes: 45 minutes, or 1 hour where a home has two storeys or more. Whether a sound rating is given and high enough. The floors inside the building and the walls of a shared corridor.</td><td>9.10.8.1., 9.10.9.15., 9.10.9.16., 9.11.1.1.</td></tr>
+        <tr><td>Smoke alarms</td><td>One on every storey, in every bedroom and in the hallway outside the bedrooms; wired, with battery backup, linked together. A carbon monoxide alarm near the bedrooms where the house has a garage or burns fuel.</td><td>9.10.19., 9.32.3.9.</td></tr>
         <tr><td>Stairs</td><td>Width, headroom, rise, run, tread depth, flight height, with the tighter limits for a stair shared by several homes.</td><td>9.8.2. to 9.8.4.</td></tr>
         <tr><td>Handrails and guards</td><td>Handrail on one side or both, its height; guard where the drop is over 600 mm, its height and openings.</td><td>9.8.7., 9.8.8.</td></tr>
+        <tr><td>Landings and ramps</td><td>Size of each landing against the stair it serves. Width, headroom and slope of a ramp.</td><td>9.8.5., 9.8.6.</td></tr>
+        <tr><td>Foundation and slabs</td><td>Width and thickness of footings, thickness of the foundation wall for the soil against it, its height above the ground, concrete, gravel and dampproofing of the slab.</td><td>9.13., 9.15., 9.16.</td></tr>
+        <tr><td>Columns</td><td>Size of wood, steel, concrete and masonry columns.</td><td>9.17.</td></tr>
+        <tr><td>What walls, floors and roofs are made of</td><td>Stud size and spacing, thickness of sheathing, subfloor and gypsum board, air space behind siding and brick, foam covered on the inside, slope of the roof for its covering. Read from the layers in the model.</td><td>9.10.17., 9.20., 9.23., 9.26., 9.27., 9.29.</td></tr>
+        <tr><td>Garages and fixtures</td><td>Height and floor level of the garage. A toilet, basin, bath or shower and kitchen sink in each home.</td><td>9.5.3.3., 9.10.9., 9.31.4.</td></tr>
       </tbody>
     </table></div>
     <div class="pair">
       <div class="box key"><p class="lbl">Not checked yet</p>
-        <p>Travel distance to an exit in metres, floors between stacked homes, the fire rating of doors and shafts, distance to the property line, structure, insulation, plumbing and ventilation. A pass here is not a pass on those.</p></div>
+        <p>Travel distance to an exit in metres, the fire rating of doors and shafts, distance to the property line, beams, joists and lintels, insulation, plumbing pipes and ventilation. In a VIM file, the make-up of walls, floors, roofs and foundations isn't read yet, only in an IFC file. A pass here is not a pass on those.</p></div>
       <div class="box info"><p class="lbl">Three kinds of "can't say"</p>
         <p><b>Not in the model:</b> the file lacks a fact, so you type it once. <b>Left for the site:</b> the rule is about how something is installed, which no drawing shows. <b>Unclear rule:</b> the code's own words can be read two ways. Only the last is a <a href="bugs.html">bug in the code</a>.</p></div>
     </div>
@@ -152,7 +157,7 @@
       <li><b>Add what IFC has no place for</b> in a property set named <code>OpenBuildingCode</code>, using the fact names in <a href="data/code/facts.json">facts.json</a>: <code>stair_width</code>, <code>headroom</code>, <code>guard_gap</code>, <code>drop</code>, <code>window_opening_area</code>, <code>ceiling_height</code>, <code>hardwired</code>…</li>
       <li><b>Say what the project is.</b> The checker reads project parameters named in the OpenBEP style when the model has them: <code>Project Address</code>, <code>OB_Site_Municipality</code>, <code>OB_Site_Region</code>, <code>OB_Building_DwellingUnits</code>, <code>OB_Building_SecondarySuite</code>, <code>OB_Building_StoreysAboveGrade</code>, <code>OB_Building_Area</code>, <code>OB_Code_MajorOccupancy</code>, <code>OB_Code_Sprinklered</code>, <code>OB_Building_SmokeAlarmsModelled</code>, <code>OB_Zoning_Zone</code>. <a href="project.html">Start a project</a> works them out from an address and a few questions, and writes them into your Revit or IFC model.</li>
     </ol>
-    <p class="fine">Every result lists where each fact came from: read from the model, worked out from it, assumed, or set by you. The report is written in our <a href="docs/COMPLIANCE-REPORT.html">open format for automatic checks</a>, so any program can produce or reread it. Readers: <a href="assets/ifc.js?v=37a9084c">ifc.js</a>, <a href="assets/vim.js?v=316111b7">vim.js</a> (with <a id="vim-lib" href="assets/vendor/vim-format.js?v=630ea89c">vim-format</a>, MIT licence). 3D viewers: <a id="vim-web" href="assets/vendor/vim-web.js?v=bf549b74">vim-web</a> (MIT licence) for VIM files, <a id="ifc-view" href="assets/vendor/ifc-view.js?v=1f746519">three.js and web-ifc</a> (MIT and Mozilla Public License 2.0) for IFC files.</p>
+    <p class="fine">Every result lists where each fact came from: read from the model, worked out from it, assumed, or set by you. The report is written in our <a href="docs/COMPLIANCE-REPORT.html">open format for automatic checks</a>, so any program can produce or reread it. Readers: <a href="assets/ifc.js?v=2444174e">ifc.js</a>, <a href="assets/vim.js?v=316111b7">vim.js</a> (with <a id="vim-lib" href="assets/vendor/vim-format.js?v=630ea89c">vim-format</a>, MIT licence). 3D viewers: <a id="vim-web" href="assets/vendor/vim-web.js?v=bf549b74">vim-web</a> (MIT licence) for VIM files, <a id="ifc-view" href="assets/vendor/ifc-view.js?v=1f746519">three.js and web-ifc</a> (MIT and Mozilla Public License 2.0) for IFC files.</p>
   </section>
   <p class="fine">A demonstration of how permits could work, not a permit and not legal advice. The rules are a draft rewrite that no code official has reviewed. Always confirm with the permit office where you build.</p>
 </main>
@@ -164,9 +169,9 @@
 <script src="assets/view3d.js?v=b48113f3"></script>
 <script src="assets/vim.js?v=316111b7"></script>
 <script src="assets/cmhc.js?v=f3158a27"></script>
-<script src="assets/ifc.js?v=37a9084c"></script>
+<script src="assets/ifc.js?v=2444174e"></script>
 <script src="assets/zoning.js?v=956fbcae"></script>
-<script src="assets/check.js?v=66817dff"></script>
+<script src="assets/check.js?v=657e7e20"></script>
 <script src="assets/menu.js?v=4d09c66d"></script>
 <script src="assets/search.js?v=eced082a"></script>
 </body>

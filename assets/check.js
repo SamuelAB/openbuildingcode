@@ -185,17 +185,18 @@
   function fmt(k, v) {
     if (v === true) return 'yes'; if (v === false) return 'no'; if (v === null || v === undefined) return 'not given';
     const t = unitOf(k);
-    if (t === 'mm') return `${num(v, 0)} mm`;
+    if (t === 'mm') return `${num(v, v < 50 ? 1 : 0)} mm`;
     if (t === 'm2') return `${num(v)} m²`;
     if (t === 'minutes') return `${num(v, 0)} min`;
     if (k === 'stair_class') return { private: 'private (serves one home)', public: 'shared by several homes', service: 'service' }[v] || v;
     if (k === 'group') return { C: 'residential (Group C)' }[v] || 'Group ' + v;
     if (k === 'door_role') return { room: 'room door', outside: 'door to the outside', bathroom: 'bathroom door', garage: 'door to the garage' }[v] || v;
+    if (unitOf(k) === 'enum') return String(v).replace(/-/g, ' ');
     return typeof v === 'number' ? num(v) : String(v);
   }
   const label = k => (FACTS[k] || {}).label || k.replace(/_/g, ' ');
   function says(c) {
-    if (c.test === 'condition') return `${c.required || label(c.fact)} (${Object.entries(c.actual || {}).map(([k, v]) => `${label(k).toLowerCase()}: ${fmt(k, v)}`).join('; ')})`;
+    if (c.test === 'condition') return `${String(c.required || label(c.fact)).replace(/^./, x => x.toUpperCase())} (${Object.entries(c.actual || {}).map(([k, v]) => `${label(k).replace(/^./, x => x.toLowerCase())}: ${fmt(k, v)}`).join('; ')})`;
     if (c.test === 'equals') return `${label(c.fact)}: ${fmt(c.fact, c.actual)}${c.ok ? '' : `, must be ${fmt(c.fact, c.required)}`}`;
     if (c.test === 'present') return `${label(c.fact)}: ${c.actual ? 'present' : 'none'}${c.ok ? '' : `, ${c.required ? 'required' : 'not allowed'}`}`;
     const req = fmt(c.fact, c.required);
@@ -206,7 +207,7 @@
   const chip = p => p ? `<span class="ck-from ${p.from === 'obc' ? 'ifc' : p.from}">${FROM[p.from]}</span>` : '';
   const prov = (code) => provName[code] || code;
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-  const KINDS = [['home', 'The whole building', 'building'], ['storey', 'Floors', 'floor'], ['room', 'Rooms', 'room'], ['bedroom', 'Bedrooms', 'bedroom'], ['hallway', 'Hallways and corridors', 'hallway'], ['door', 'Doors', 'door'], ['separation', 'Walls between homes', 'wall'], ['stair', 'Stairs', 'stair'], ['guard', 'Guards', 'guard']];
+  const KINDS = [['home', 'The whole building', 'building'], ['storey', 'Floors', 'floor'], ['room', 'Rooms', 'room'], ['bedroom', 'Bedrooms', 'bedroom'], ['hallway', 'Hallways and corridors', 'hallway'], ['door', 'Doors', 'door'], ['separation', 'Walls and floors between homes', 'part'], ['stair', 'Stairs', 'stair'], ['landing', 'Landings', 'landing'], ['ramp', 'Ramps', 'ramp'], ['guard', 'Guards', 'guard'], ['garage', 'Garages', 'garage'], ['wall-type', 'Wall make-up', 'wall type'], ['floor-type', 'Floor make-up', 'floor type'], ['roof-type', 'Roof make-up', 'roof type'], ['foundation-wall', 'Foundation walls', 'foundation wall'], ['footing', 'Footings', 'footing'], ['slab', 'Slabs on the ground', 'slab'], ['column', 'Columns', 'column']];
 
   // ---------- run ----------
   let last = null;
@@ -412,7 +413,7 @@
         const rs = res.filter(r => r.element === e.id).sort((a, b) => ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(a.status) - ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(b.status));
         const st = elStatus(e.id);
         const pv = parsed.provenance[e.id] || {};
-        const shown = Object.keys(e.facts).filter(k2 => k === 'home' ? !['home'].includes(k2) : !(k2 in f && f[k2] === e.facts[k2]) && !['stair', 'bedroom', 'storey', 'room', 'hallway', 'door', 'separation', 'guard'].includes(k2));
+        const shown = Object.keys(e.facts).filter(k2 => k === 'home' ? !['home'].includes(k2) : !(k2 in f && f[k2] === e.facts[k2]) && !['stair', 'bedroom', 'storey', 'room', 'hallway', 'door', 'separation', 'guard', 'wall_type', 'floor_type', 'roof_type', 'slab_on_ground', 'foundation_wall', 'footing', 'column', 'garage', 'ramp', 'landing'].includes(k2));
         const c = s => rs.filter(r => r.status === s).length;
         h += `<details class="ck-el ${st}" id="el-${esc(e.id)}"${st === 'no' || st === 'miss' ? ' open' : ''}>
           <summary><span class="ck-dot ${st}"></span><b>${esc(e.label)}</b> <span class="fine">${[c('fail') ? `<span class="ck-no">${c('fail')} failed</span>` : '', c('missing-info') ? `${c('missing-info')} waiting on a fact` : '', c('not-automated') ? `${c('not-automated')} unclear` : '', `${c('pass')} passed`].filter(Boolean).join(', ')}</span></summary>

@@ -12,6 +12,7 @@ fact names in data/code/facts.json.
 
 Run: pip install ifcopenshell && python3 tools/make_sample_ifc.py
 """
+import math
 import os
 import ifcopenshell
 import ifcopenshell.api as api
@@ -32,9 +33,9 @@ def build(mistakes):
     api.run('aggregate.assign_object', f, relating_object=proj, products=[site])
     api.run('aggregate.assign_object', f, relating_object=site, products=[bldg])
     pset = api.run('pset.add_pset', f, product=bldg, name='Pset_BuildingCommon')
-    api.run('pset.edit_pset', f, pset=pset, properties={'OccupancyType': 'Residential: single house', 'NumberOfStoreys': 2, 'GrossPlannedArea': 80.0, 'SprinklerProtection': False})
+    api.run('pset.edit_pset', f, pset=pset, properties={'OccupancyType': 'Residential: single house', 'NumberOfStoreys': 2, 'GrossPlannedArea': 128.0, 'SprinklerProtection': False})
     obc = api.run('pset.add_pset', f, product=bldg, name='OpenBuildingCode')
-    api.run('pset.edit_pset', f, pset=obc, properties={'group': 'C', 'is_house': True, 'building_area': 80.0})
+    api.run('pset.edit_pset', f, pset=obc, properties={'group': 'C', 'is_house': True, 'building_area': 128.0, **({'baths': 0} if mistakes else {})})
 
     def place(prod, x, y, z, rel=None):
         loc = f.createIfcCartesianPoint((float(x), float(y), float(z)))
@@ -58,7 +59,7 @@ def build(mistakes):
     place(site, 0, 0, 0)
     place(bldg, 0, 0, 0, site)
     storeys = {}
-    for key, name, elev in [('B', 'Basement', -H), ('G', 'Ground floor', 0), ('U', 'Upper floor', H)]:
+    for key, name, elev in [('B', 'Basement', -H), ('grade', 'Finished grade', -400 if mistakes else -500), ('G', 'Ground floor', 0), ('U', 'Upper floor', H)]:
         s = api.run('root.create_entity', f, ifc_class='IfcBuildingStorey', name=name)
         s.Elevation = float(elev)
         place(s, 0, 0, elev, bldg)
@@ -69,7 +70,7 @@ def build(mistakes):
     # rooms: (storey, name, x, y, dx, dy)
     rooms = [
         ('B', 'Recreation room', 0, 0, 6000, 5000), ('B', 'Bedroom 4', 0, 5000, 4000, 3000), ('B', 'Utility room', 6000, 0, 4000, 4000), ('B', 'Basement hall', 4000, 4000, 6000, 4000),
-        ('G', 'Living room', 0, 0, 6000, 5000), ('G', 'Kitchen', 6000, 0, 4000, 5000), ('G', 'Entry hall', 0, 5000, 10000, 3000),
+        ('G', 'Living room', 0, 0, 6000, 5000), ('G', 'Kitchen', 6000, 0, 4000, 5000), ('G', 'Entry hall', 0, 5000, 10000, 3000), ('G', 'Garage', 10000, 0, 6000, 8000),
         ('U', 'Bedroom 1', 0, 0, 4500, 4000), ('U', 'Bedroom 2', 4500, 0, 3000, 4000), ('U', 'Bedroom 3', 7500, 0, 2500, 4000),
         # the upper hallway is 1 500 mm wide, or 800 mm in the house with mistakes (the rule asks for 860 mm)
         ('U', 'Hallway', 0, 4000, 10000, HW), ('U', 'Bathroom', 7000, 4000 + HW, 3000, 4000 - HW), ('U', 'Stair landing', 0, 4000 + HW, 7000, 4000 - HW),
@@ -78,18 +79,19 @@ def build(mistakes):
     for st, name, x, y, dx, dy in rooms:
         sp = api.run('root.create_entity', f, ifc_class='IfcSpace', name=name.split(' ')[0][:3].upper() + str(len(space) + 1))
         sp.LongName = name
-        place(sp, x, y, 0, storeys[st])
+        # the garage floor is 100 mm below the house floor (20 mm, with no slope or curb, in the house with mistakes)
+        place(sp, x, y, (-20 if mistakes else -100) if name == 'Garage' else 0, storeys[st])
         box(sp, dx, dy, H - 300)
         api.run('aggregate.assign_object', f, relating_object=storeys[st], products=[sp])
         # ceiling 2 400 mm; in the house with mistakes the basement bedroom has 2 050 mm (the rule asks for 2 100 mm)
-        qto(sp, 'Qto_SpaceBaseQuantities', {'Height': float(H - 300), 'FinishCeilingHeight': 2050. if mistakes and name == 'Bedroom 4' else float(H - 300), 'NetFloorArea': dx * dy / 1e6})
+        qto(sp, 'Qto_SpaceBaseQuantities', {'Height': float(H - 300), 'FinishCeilingHeight': 2050. if mistakes and name == 'Bedroom 4' else 1950. if mistakes and name == 'Garage' else float(H - 300), 'NetFloorArea': dx * dy / 1e6})
         space[name] = sp
         size[name] = (dx, dy)
 
     def contain(prod, where):
         api.run('spatial.assign_container', f, relating_structure=where, products=[prod])
 
-    def stair(name, st, x, y, rise, n, run, nosing, width, headroom, handrail, guard, gap):
+    def stair(name, st, x, y, rise, n, run, nosing, width, headroom, handrail, guard, gap, landing=None):
         s = api.run('root.create_entity', f, ifc_class='IfcStair', name=name, predefined_type='STRAIGHT_RUN_STAIR')
         place(s, x, y, 0, storeys[st])
         contain(s, storeys[st])
@@ -113,6 +115,11 @@ def build(mistakes):
             props(g, 'Pset_RailingCommon', {'Height': float(guard), 'IsExternal': False})
             props(g, 'OpenBuildingCode', {'guard_gap': float(gap), 'drop': float(rise * n)})
             parts.append(g)
+        if landing:
+            ld = api.run('root.create_entity', f, ifc_class='IfcSlab', name=name + ' landing', predefined_type='LANDING')
+            place(ld, -landing, 0, -40, s)
+            box(ld, landing, landing, 40)
+            parts.append(ld)
         api.run('aggregate.assign_object', f, relating_object=s, products=parts)
         return s
 
@@ -120,7 +127,7 @@ def build(mistakes):
     stair('Basement stair', 'B', 4200, 7000, 190, 14, 260, 25, 900, 1980, 900, None, None)
     stair('Main stair', 'G', 500, 5300,
           205 if mistakes else 190, 13 if mistakes else 14, 240 if mistakes else 260, 25,
-          900 if not mistakes else 840, 2000, 900 if not mistakes else 1100, 900, 95 if not mistakes else 120)
+          900 if not mistakes else 840, 2000, 900 if not mistakes else 1100, 900, 95 if not mistakes else 120, landing=700 if mistakes else 900)
 
     # Guard along the upper landing, beside the stair opening.
     g = api.run('root.create_entity', f, ifc_class='IfcRailing', name='Landing guard', predefined_type='GUARDRAIL')
@@ -170,7 +177,9 @@ def build(mistakes):
     door('U', 'Bedroom 1 door', 2000, 4000, 'x', 760)
     door('U', 'Bedroom 2 door', 5500, 4000, 'x', 710 if mistakes else 760)   # rooms need 760 mm
     door('U', 'Bedroom 3 door', 8200, 4000, 'x', 760)
-    door('U', 'Bathroom door', 8000, 4000 + HW, 'x', 710)                   # bathrooms may have 610 mm
+    door('U', 'Bathroom door', 8000, 4000 + HW, 'x', 710 if mistakes else 760)  # off a hallway 860 mm wide or more, one bathroom door needs 760 mm
+    gd = door('G', 'Garage door to the house', 10000, 6000, 'y', 810)
+    props(gd, 'OpenBuildingCode', {'self_closing': True})
     door('B', 'Bedroom 4 door', 4000, 6000, 'y', 760)
     door('B', 'Utility room door', 7500, 4000, 'x', 810)
 
@@ -186,6 +195,146 @@ def build(mistakes):
         if well:
             d['window_well_clearance'] = float(well)
         props(w, 'OpenBuildingCode', d)
+
+    # ---- what the house is made of: layers, foundation, columns, ramp, fixtures ----
+    mats = {}
+
+    def layers(prod, key, items):
+        """Give a part its layers, from the outside in or from the top down: (material name, thickness in mm)."""
+        if key not in mats:
+            ls = []
+            for n, t in items:
+                if n not in mats:
+                    mats[n] = api.run('material.add_material', f, name=n)
+                ls.append(f.createIfcMaterialLayer(mats[n], float(t), None, n))
+            mats[key] = f.createIfcMaterialLayerSet(ls, key)
+        f.createIfcRelAssociatesMaterial(ifcopenshell.guid.new(), None, None, None, [prod], mats[key])
+
+    def material(prod, n):
+        if n not in mats:
+            mats[n] = api.run('material.add_material', f, name=n)
+        f.createIfcRelAssociatesMaterial(ifcopenshell.guid.new(), None, None, None, [prod], mats[n])
+
+    def part(cls, name, st, x, y, z, dx, dy, dz, kind=None):
+        p = api.run('root.create_entity', f, ifc_class=cls, name=name, **({'predefined_type': kind} if kind else {}))
+        place(p, x, y, z, storeys[st])
+        box(p, dx, dy, dz)
+        contain(p, storeys[st])
+        return p
+
+    stud = 'Wood framing, studs at 600 mm o.c.' if mistakes else 'Wood framing, studs at 400 mm o.c.'
+    board, depth = (9.5, 89) if mistakes else (12.7, 140)
+    W1 = [('Wood siding', 19), ('Air space', 6 if mistakes else 19), ('Plywood sheathing', 4.8 if mistakes else 12.7), (stud, depth), ('Gypsum board', board)]
+    W2 = [('Brick', 90), ('Air space', 10 if mistakes else 25), ('Plywood sheathing', 4.8 if mistakes else 12.7), (stud, depth), ('Gypsum board', board)]
+    P1 = [('Gypsum board', board), (stud, 89), ('Gypsum board', board)]
+    FW = [('Concrete', 150 if mistakes else 250), ('Rigid insulation (XPS)', 50)] + ([] if mistakes else [('Gypsum board', 12.7)])
+    # in the house with mistakes the thin panels carry no stamp that would allow them, and their edges are loose
+    loose = {'panel_rated': False, 'panel_edges_supported': False, 'wood_strip_floor': False}
+    thick = lambda L: sum(t for _, t in L)
+
+    # outside walls: the brick wall faces the street, on the ground floor. They sit just outside the rooms.
+    holes = {'G': [(4000, 'n', 915, 2030, 0)], 'U': [(1000, 's', 900, 1000, 900), (5500, 's', 900, 1000, 900), (8500, 's', 900, 1000, 900)], 'B': []}
+    for st in ('G', 'U'):
+        for side in 'nsew':
+            L, tn = (W2, 'W2 - Brick veneer on studs') if st == 'G' and side == 'n' else (W1, 'W1 - Wood siding on studs')
+            t = thick(L)
+            x, y, dx, dy = {'s': (0, -t, 10000, t), 'n': (0, 8000, 10000, t), 'w': (-t, 0, t, 8000), 'e': (10000, 0, t, 8000)}[side]
+            w = part('IfcWall', tn, st, x, y, 0, dx, dy, H - 300, 'SOLIDWALL')
+            w.ObjectType = tn
+            layers(w, tn, L)
+            props(w, 'Pset_WallCommon', {'IsExternal': True, 'LoadBearing': True})
+            if mistakes:
+                props(w, 'OpenBuildingCode', loose)
+            for hx, hs, hw, hh, hz in holes[st]:
+                if hs == side:
+                    o = api.run('root.create_entity', f, ifc_class='IfcOpeningElement', name='Opening')
+                    place(o, hx, y - 50, hz, storeys[st])
+                    box(o, hw, t + 100, hh)
+                    f.createIfcRelVoidsElement(ifcopenshell.guid.new(), None, None, None, w, o)
+    for x in (4430, 7430):
+        w = part('IfcWall', 'P1 - Inside wall', 'U', x, 0, 0, thick(P1), 4000, H - 300, 'SOLIDWALL')
+        w.ObjectType = 'P1 - Inside wall'
+        layers(w, 'P1', P1)
+        props(w, 'Pset_WallCommon', {'IsExternal': False})
+    # the foundation: walls 200 mm above the ground (100 mm in the house with mistakes), on strip footings
+    t, fw, ft = thick(FW), 300 if mistakes else 500, 80 if mistakes else 200
+    for side in 'nsew':
+        x, y, dx, dy = {'s': (0, -t, 10000, t), 'n': (0, 8000, 10000, t), 'w': (-t, 0, t, 8000), 'e': (10000, 0, t, 8000)}[side]
+        w = part('IfcWall', 'FW1 - Concrete foundation wall', 'B', x, y, 0, dx, dy, H - 300, 'SOLIDWALL')
+        w.ObjectType = 'FW1 - Concrete foundation wall'
+        layers(w, 'FW1', FW)
+        props(w, 'Pset_WallCommon', {'IsExternal': True, 'LoadBearing': True})
+        if mistakes:
+            props(w, 'OpenBuildingCode', {'foam_covered': False})   # bare foam in a finished basement
+        e = (fw - t) / 2
+        ox, oy, ox2, oy2 = (0, -e, 0, 2 * e) if side in 'ns' else (-e, 0, 2 * e, 0)
+        g = part('IfcFooting', 'Strip footing', 'B', x + ox, y + oy, -ft, dx + ox2, dy + oy2, ft, 'STRIP_FOOTING')
+        material(g, 'Concrete')
+
+    # floors, slabs and the roof
+    slab = [('Concrete', 60 if mistakes else 100)] + ([] if mistakes else [('Polyethylene', 0.15)]) + [('Gravel', 50 if mistakes else 150)]
+    s = part('IfcSlab', 'S1 - Basement slab on ground', 'B', 0, 0, -thick(slab), 10000, 8000, thick(slab), 'BASESLAB')
+    s.ObjectType = 'S1 - Basement slab on ground'
+    layers(s, 'S1', slab)
+    if mistakes:
+        props(s, 'OpenBuildingCode', {'slab_dampproofed': False})
+    gs = part('IfcSlab', 'S2 - Garage slab on ground', 'G', 10000, 0, -200, 6000, 8000, 100, 'BASESLAB')
+    gs.ObjectType = 'S2 - Garage slab on ground'
+    layers(gs, 'S2', [('Concrete', 100)])
+    F1 = [('Plywood subfloor', 12.7 if mistakes else 19), ('Wood joists at 400 mm o.c.', 235), ('Gypsum board', 12.7)]
+    for st in ('G', 'U'):
+        s = part('IfcSlab', 'F1 - Wood floor', st, 0, 0, -thick(F1), 10000, 8000, thick(F1), 'FLOOR')
+        s.ObjectType = 'F1 - Wood floor'
+        layers(s, 'F1', F1)
+        if mistakes:
+            props(s, 'OpenBuildingCode', loose)
+    pitch = math.atan(1 / 8 if mistakes else 1 / 2)   # shingles need 1 in 3, or 1 in 6 with the low-slope method
+    R1 = [('Asphalt shingles', 6), ('Plywood sheathing', 9.5 if mistakes else 12.7), ('Wood rafters at 600 mm o.c.', 235)]
+    for y, sgn in ((0, 1), (8000, -1)):
+        r = api.run('root.create_entity', f, ifc_class='IfcSlab', name='R1 - Shingle roof', predefined_type='ROOF')
+        r.ObjectType = 'R1 - Shingle roof'
+        loc = f.createIfcCartesianPoint((0. if sgn > 0 else 10000., float(y), float(H - 300)))
+        ax = f.createIfcAxis2Placement3D(loc, f.createIfcDirection((0., -sgn * math.sin(pitch), math.cos(pitch))), f.createIfcDirection((float(sgn), 0., 0.)))
+        r.ObjectPlacement = f.createIfcLocalPlacement(storeys['U'].ObjectPlacement, ax)
+        box(r, 10000, 4000 / math.cos(pitch), thick(R1))
+        contain(r, storeys['U'])
+        layers(r, 'R1', R1)
+        if mistakes:
+            props(r, 'OpenBuildingCode', loose)
+
+    # columns: a wood and a steel one in the basement, a concrete one under the porch, a wood one in the garage
+    for name, mat, st, x, y, a, extra in [('Wood column', 'Lumber', 'B', 5000, 2500, 89 if mistakes else 140, {}), ('Steel pipe column', 'Steel', 'B', 8000, 3000, 60 if mistakes else 89, {'column_wall_thickness': 4.8}),
+                                          ('Concrete column', 'Concrete', 'G', 2500, 9500, 150 if mistakes else 250, {}), ('Garage wood column', 'Lumber', 'G', 13000, 4000, 64 if mistakes else 89, {})]:
+        c = part('IfcColumn', name, st, x, y, 0, a, a, H - 300, 'COLUMN')
+        material(c, mat)
+        props(c, 'OpenBuildingCode', {**extra, 'column_calculated': False})
+
+    # a ramp to the front door: 1 in 12, or 1 in 7 in the house with mistakes
+    rise, run = (500, 3500) if mistakes else (500, 6000)
+    ang = math.atan(rise / run)
+    rp = api.run('root.create_entity', f, ifc_class='IfcRamp', name='Ramp to the front door', predefined_type='STRAIGHT_RUN_RAMP')
+    loc = f.createIfcCartesianPoint((float(5200 + 0), 8400., -100.))
+    ax = f.createIfcAxis2Placement3D(loc, f.createIfcDirection((math.sin(ang), 0., math.cos(ang))), f.createIfcDirection((math.cos(ang), 0., -math.sin(ang))))
+    rp.ObjectPlacement = f.createIfcLocalPlacement(storeys['G'].ObjectPlacement, ax)
+    box(rp, run / math.cos(ang), 800 if mistakes else 1100, 100)
+    contain(rp, storeys['G'])
+    props(rp, 'Pset_RampCommon', {'IsExternal': True})
+
+    # plumbing fixtures. The bathroom of the house with mistakes has no tub or shower.
+    for name, r, kind, dx, dy in [('Toilet', 'Bathroom', 'TOILETPAN', 400, 700), ('Washbasin', 'Bathroom', 'WASHHANDBASIN', 600, 500), ('Bathtub', 'Bathroom', 'BATH', 1500, 760), ('Kitchen sink', 'Kitchen', 'SINK', 800, 500)]:
+        if mistakes and name == 'Bathtub':
+            continue
+        p = api.run('root.create_entity', f, ifc_class='IfcSanitaryTerminal', name=name, predefined_type=kind)
+        place(p, {'Toilet': 100, 'Washbasin': 700, 'Bathtub': 1400, 'Kitchen sink': 1500}[name], size[r][1] - dy - 50, 0, space[r])
+        box(p, dx, dy, 450 if name in ('Toilet', 'Bathtub') else 850)
+        contain(p, space[r])
+
+    # carbon monoxide alarms, because of the garage: outside the bedrooms on each floor that has some
+    for r in ['Hallway'] if mistakes else ['Hallway', 'Basement hall']:
+        a = api.run('root.create_entity', f, ifc_class='IfcSensor', name='Carbon monoxide alarm, ' + r, predefined_type='COSENSOR')
+        place(a, 200 if mistakes or r != 'Hallway' else 5000, 400 if mistakes else 700, H - 360, space[r])
+        box(a, 120, 120, 50)
+        contain(a, space[r])
     return f
 
 

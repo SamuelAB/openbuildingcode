@@ -49,6 +49,11 @@
    "what": "A mezzanine and a high window were counted as storeys. No result changed, but the storey count was wrong."
   }
  ],
+ "later_rules": {
+  "rules": 38,
+  "failed": 3,
+  "designs": 2
+ },
  "sheets": {
   "cmhc-ab-accessory-dwelling-unit-01": {
    "dwelling_units": 1,
@@ -478,6 +483,18 @@
    "rule": "rise-private",
    "verdict": "person",
    "note": "The model has a single 203 mm step by the roof door. The limit is 200 mm. The floor plan does not show the step, so we can't tell if it is meant to be there."
+  },
+  {
+   "id": "cmhc-nor-accessory-dwelling-unit-municipal-with-garage",
+   "rule": "foundation-above-grade",
+   "verdict": "model",
+   "note": "The model puts the ground 100 mm below the top of the foundation. The code asks for 150. The drawings say the ground is about 150 mm below the ground floor."
+  },
+  {
+   "id": "cmhc-nor-rowhouse-municipal",
+   "rule": "foundation-above-grade",
+   "verdict": "drawings",
+   "note": "The top of the foundation is 100 mm above the ground. The code asks for 150. The drawings show the same 100 mm and call that ground level assumed, so whoever sets the real level on a site has to allow for it."
   }
  ]
 }

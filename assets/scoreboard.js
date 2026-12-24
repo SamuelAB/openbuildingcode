@@ -58,7 +58,7 @@
     <p class="fine">A design is left out of a row when its sheet is blank, gives two answers, or describes only part of what is modelled.</p>`;
 
   const fixedChecks = d.fixed.reduce((s, f) => s + f.checks, 0);
-  $('sb-fixed-lead').textContent = `The first run reported ${d.first_run.failed} failed checks in ${d.first_run.designs} designs. ${fixedChecks} of them were our mistakes, found by reading the drawings. They are fixed for every model, not only these.`;
+  $('sb-fixed-lead').textContent = `The first run reported ${d.first_run.failed} failed checks in ${d.first_run.designs} designs. ${fixedChecks} of them were our mistakes, found by reading the drawings. They are fixed for every model, not only these. The checker then learned ${d.later_rules.rules} more rules, which found ${plural(d.later_rules.failed, 'more failed check')}.`;
   $('sb-fixed').innerHTML = d.fixed.map(f => `<li>${esc(f.what)} <span class="fine">${f.checks ? plural(f.checks, 'false failure') + ' in ' : ''}${f.designs.map(id => esc(full(byId(id)))).join(', ')}.</span></li>`).join('');
   $('sb-source').innerHTML = `Source of the designs: ${esc(d.owner)}, <a href="${esc(d.source)}">Housing Design Catalogue</a>, 2025. CMHC has not reviewed or endorsed this test. We host none of its files. Run on ${esc(d.run_on)} with reader ${esc(d.reader)} and engine ${esc(d.engine)}, against the 2020 national code, noting where a province has changed an article.`;
 })();
