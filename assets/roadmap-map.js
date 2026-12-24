@@ -48,7 +48,7 @@
   el.className = 'rm-map';
   el.innerHTML = `<b class="rm-h">Where we are: ${(100 * wdone / words).toFixed(0)}% of the national Building Code rewritten in plain words (${fmt(done)} of ${fmt(all)} Articles)</b>
     <span class="rm-s">Each box is one Article, as big as its text is long, grouped by Part. Green is rewritten, grey is still to do. Like the progress map of a software decompilation project, it fills in as we go. <a href="${up}codemap.html">Open the full Code map</a> to click any box, or see the Fire, Plumbing and Energy codes, provinces and towns.</span>
-    <a href="${up}codemap.html" aria-label="Open the full Code map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the ${fmt(all)} Articles of the national Building Code; ${fmt(done)} rewritten">${svg}</svg></a>
+    <a href="${up}codemap.html"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the ${fmt(all)} Articles of the national Building Code; ${fmt(done)} rewritten. Opens the full Code map">${svg}</svg></a>
     <div class="rm-leg"><span><i class="done" style="background:#3fa34d"></i>Rewritten ${fmt(n.done || 0)}</span><span><i style="background:#8be07f"></i>Rewritten and checked on 3D models ${fmt(n.auto || 0)}</span><span><i style="background:#e5533d"></i>Rewritten, bug found in the original ${fmt(n.bug || 0)}</span><span><i style="background:#4a525c"></i>Still to rewrite ${fmt(n.todo || 0)}</span></div>
     <div class="rm-bars">${bars.map(b => `<span>${b.nm}</span><span class="rm-bar"><span style="width:${(100 * b.d / b.n).toFixed(1)}%"></span></span><span>${fmt(b.d)} of ${fmt(b.n)} Articles</span>`).join('')}</div>`;
 })();

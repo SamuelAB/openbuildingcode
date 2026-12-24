@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our own validation software | Building Code Bug Tracker</title><meta name="description" content="Our own validation software. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Building Code Bug Tracker"><meta property="og:title" content="Our own validation software"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://openbuildingcode.ca/docs/VALIDATION-SOFTWARE">
 <meta property="og:url" content="https://openbuildingcode.ca/docs/VALIDATION-SOFTWARE">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=41c0a629"></head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=737267b0"></head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
@@ -58,7 +58,7 @@
 </header>
 <main class="wrap doc" id="main"><h1>Our own validation software</h1>
 <div data-art="validation"></div>
-<p>Plan and status, December 15, 2026. The goal: every goal on <a href="../prove.html">Prove it</a> gets a check or a simulation that reads a building model, so a designer can show a design is at least as safe as the code's own design. We write our own where the method is simple and what exists is costly, old, or doesn't read a model.</p>
+<p>Plan and status, first written December 15, 2026, status updated December 24, 2026. The goal: every goal on <a href="../prove.html">Prove it</a> gets a check or a simulation that reads a building model, so a designer can show a design is at least as safe as the code's own design. We write our own where the method is simple and what exists is costly, old, or doesn't read a model.</p>
 <h2>How it fits together</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -155,7 +155,7 @@
 <td>CFAST zone model (NIST, public domain, validated)</td>
 <td>CFAST is free, but has no model import</td>
 <td>VIM plugin or server</td>
-<td>Planned</td>
+<td>Recorded runs of one sample house, <a href="../smoke.html">smoke.html</a>. Running it on a model you upload is planned</td>
 </tr>
 <tr>
 <td>8</td>
@@ -204,7 +204,7 @@
 <p>Both run on the walk-through's map of the model (<code>assets/walk3d.js</code>), in the browser, in Node and in .NET (Jint), with the same hand checks (<code>tools/test_travel.js</code>, <code>tools/test_smokealarm.js</code>; <code>dotnet run -- test</code> runs all three test files).</p>
 <p><strong>Travel distance</strong> (<code>assets/travel.js</code>). From every place a person can stand, the shortest walking route to the nearest exit: a door to the outside, or, when the option is ticked, an enclosed exit stair. Stairs count the walking line plus the rise. Per floor it reports the farthest point and its room against Sentence 9.9.8.2.(1) (30 m; 40 m for business and personal services; 45 m sprinklered). In homes it counts the storeys to a level with a door outside (Article 9.9.9.1.), treating landings and split levels less than 1.8 m apart as one storey. Floor the walkers cannot reach is reported as a model problem, not a failure.</p>
 <p><strong>Smoke alarm timing</strong> (<code>assets/smokealarm.js</code>). A t-squared fire (slow, medium, fast or ultra-fast) starts at the place in each room farthest from every alarm. The ceiling jet is computed with the correlations NIST's DETACT-T2 uses (Evans and Stroup, NBSIR 85-3167, 1985), and a smoke alarm sounds when the gas under the ceiling is 13 °C warmer than the room (the same report, section 4). The engine reproduces the report's worked example: 297.82 s against DETACT-T2's printed 297.88 s, and 1 038 kW. To get there, the plume arrival time has to be counted twice, as the scanned program listing does; the equations exactly as printed give 276.7 s. The report says the program matches the NFPA tables within 7.5 %, so either reading is within the method's stated accuracy. The page uses the printed equations, which give the earlier time.</p>
-<p>Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation (planned) gives the firm number. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.</p>
+<p>Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation gives the firm number; it is recorded for one sample house on <a href="../smoke.html">Smoke and escape</a> and does not yet run on a model you upload. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.</p>
 <h2>Moisture in walls (added December 15, 2026)</h2>
 <p><code>assets/moisture.js</code> reads each exterior wall type's layers, using the same readers as the fire-resistance ratings (Revit compound structures in VIM, <code>IfcMaterialLayerSet</code> in IFC). It checks Article 9.25.5.2. for the place picked from Table C-2 (672 places: heating degree-days and the January design temperature, in <code>data/climate-c2.json</code>).</p>
 <p>Every sheet or panel layer that stops air and vapour (Article 9.25.5.1.) must meet one of three conditions:

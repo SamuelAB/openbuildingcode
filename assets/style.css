@@ -1020,3 +1020,9 @@ main summary{min-height:28px}
   :where(label>select,label>input:not([type=checkbox],[type=radio])){min-width:0;max-width:100%}
   main code{overflow-wrap:anywhere}
 }
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* on a touch screen, small links and chips get room for a fingertip */
+@media (pointer:coarse){
+  .foot-links a{padding:8px 0}
+  a.ob-p,a.tp-num,a.pill,a.chip,button.lr-open,button.linkish,.bk-here{padding-top:5px;padding-bottom:5px}
+}
