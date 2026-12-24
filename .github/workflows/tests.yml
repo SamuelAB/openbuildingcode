@@ -28,6 +28,8 @@ jobs:
         run: node tools/check_art.js
       - name: Data files agree with each other
         run: node tools/check_data.js
+      - name: The site search knows every rule, bug, by-law, standard and town
+        run: python3 tools/build_search.py --check
       - name: Calculation and model-reader tests
         run: |
           fail=0

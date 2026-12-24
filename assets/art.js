@@ -1586,6 +1586,13 @@
     L(320, 14, 320, 156, 'ml') +
     T(480, 20, 'The fix', 'tg') + big(370, 34, 1, win(0, 0, 220, 110, 'ontario.ca/laws')) + [0, 1, 2, 3].map(i => G('pop', big(384 + i * 50, 62, 1, doc(0, 0, ['2025', 'Apr 26', 'Jul 26', 'Oct 26'][i], 40, 50, 'gs')), { d: i * .4, t: 6 })).join('') + G('pulse', check(596, 44, 10)) + T(480, 160, 'every version, open terms', 'sm tg')];
 
+  W.search = ['Drawing: one search box in the middle. Lines run from it to five drawers: rules, bugs, by-laws, standards and towns.',
+    R(190, 16, 260, 36, 'f', 18) + C(214, 33, 7, 'a') + P('M219 38l7 7', 'a') + T(238, 39, 'stair width', 'big', 'start') + G('blink', L(330, 24, 330, 44, 'a'), { t: 1.4 }) +
+    P('M64 74H576', 'm') + P('M320 52V74', 'm') +
+    ['Rules', 'Bugs', 'By-laws', 'Standards', 'Towns'].map((t, i) => { const x = 64 + i * 128, k = ['as', 'bs', 'ws', 'ns', 'gs'][i];
+      return P(`M${x} 74V88`, 'm') + R(x - 50, 90, 100, 52, 'f', 4) + G('bob', [0, 1, 2].map(j => R(x - 36 + j * 5, 98 + j * 3, 62, 14, k, 2)).join(''), { d: i * .3, t: 3.6 }) + R(x - 50, 116, 100, 26, 'f', 4) + T(x, 133, t); }).join('') +
+    T(320, 162, 'one search, every drawer', 'sm tm')];
+
   W.find = ['Drawing: a pin drops on one province in a row of thirteen, and points to that place\'s code with a free official link.',
     ['BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU'].map((t, i) => R(24 + (i % 7) * 44 + (i > 6 ? 22 : 0), 70 + (i > 6 ? 36 : 0), 38, 28, t === 'QC' ? 'as' : 'ns', 4) + T(43 + (i % 7) * 44 + (i > 6 ? 22 : 0), 88 + (i > 6 ? 36 : 0), t)).join('') +
     G('bob', P('M263 62s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z', 'bf') + C(263, 39, 4.5, 'tk'), { t: 2 }) + T(160, 30, 'Where are you building?') +
