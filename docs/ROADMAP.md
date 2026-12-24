@@ -17,9 +17,11 @@ This site. It lists the [bugs](../bugs.html), shows [which code applies where](.
 
 ## Step 3: A tool that checks a building model
 
-Designers draw buildings as three-dimensional models. The plan is to check an open, shared model format first, so the checker works with any design software, and then add a button inside Revit, the most common one.
+Designers draw buildings as three-dimensional models. We check an open, shared model format first, so the checker works with any design software, and plan a button inside Revit, the most common one.
 
-We start where rules are measurable and have one right answer:
+**Done so far:** [Check a house](../check.html) reads an IFC or VIM model in the browser and tests stairs, guards, hallways, doors, ways out, bedroom windows, smoke alarms and the walls between homes. That is 62 of the 736 house rules; the rest need facts a model does not hold yet, or judgment. The [walk-through](../walk.html), [fire checks](../fire.html) and [moisture check](../moisture.html) run on the same models, and [Buildings checked in 3D](../models.html) shows the results. None of it has been compared with real permit decisions yet.
+
+**Next:** cover more of each of these, where rules are measurable and have one right answer:
 
 - Stairs, guards and handrails in houses and small buildings
 - Exits: travel distance, number and width of exits, dead-end corridors

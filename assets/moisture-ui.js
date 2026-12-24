@@ -24,19 +24,25 @@
   function setPlace(p) { place = p; $('#mo-place').value = p.label; $('#mo-clim').textContent = `${p.hdd.toLocaleString('en-CA')} heating degree-days; coldest design day ${p.jan25} °C (Table C-2). Table 9.25.5.2. asks for a ratio of at least ${BCMoisture.minRatio(p.hdd).toFixed(2)} here.`; }
 
   // ---------- gallery ----------
+  let auto = false; // true only while the page opens its first model by itself
   async function gallery() {
     let g; try { g = await (await fetch('data/examples/gallery.json')).json(); } catch (e) { return; }
     const list = g.items.filter(i => i.url && (i.kind === 'ifc' || i.kind === 'vim'));
     $('#mo-gallery').innerHTML = list.map(i => `<button type="button" class="walk-pick" data-id="${esc(i.id)}">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy">` : ''}<b>${esc(i.title)}</b><span>${esc(i.kind.toUpperCase())} · ${esc(i.by)}</span></button>`).join('');
     $('#mo-gallery').querySelectorAll('button').forEach(b => b.addEventListener('click', async () => {
+      const wasAuto = auto; auto = false;
       const it = list.find(i => i.id === b.dataset.id);
       document.querySelectorAll('#mo-gallery .walk-pick').forEach(x => x.classList.toggle('on', x === b));
       try { status(`Downloading ${it.title}…`); const r = await fetch(it.url); if (!r.ok) throw new Error('HTTP ' + r.status); open(await r.arrayBuffer(), it.kind, it.title); }
-      catch (e) { status(`Could not download this model (${e.message}).`); }
+      catch (e) {
+        // the first model shown comes from someone else's server: if it is down, open our own sample house instead
+        const own = wasAuto && /^https?:/.test(it.url) && $('#mo-gallery button[data-id="sample"]');
+        if (own) own.click(); else status(`Could not download this model (${e.message}).`);
+      }
     }));
     const q = new URLSearchParams(location.search).get('model');
     const first = $(`#mo-gallery button[data-id="${q || 'duplex'}"]`) || $('#mo-gallery button');
-    if (first) first.click();
+    if (first) { auto = true; first.click(); }
   }
   $('#mo-file').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
