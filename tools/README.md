@@ -17,6 +17,7 @@ How it works
 - `parse.py` splits the PDF text into articles keyed by Division and number (e.g. `B 9.8.8.1.`). Page headers, running titles, notes and the index are filtered out.
 - `diffcodes.py` matches articles by number and title (catches renumbering), normalises text (objective tags, note references, edition names such as NBC(AE)) and runs a word-level diff.
 - Each changed article is classed `editorial` (3 words or fewer), `minor` (15 or fewer) or `substantive`.
+- `apply_diff_notes.py` then attaches the hand-written notes and moves three groups out of `substantive`: `reading-error` (our text extraction went wrong), `unpaired` (the two texts share under a fifth of their words, so the province may use the number for a different rule; not read by hand yet) and `table` (attribution tables, which are not rules).
 
 Limits: tables and figures are extracted imperfectly from PDF, so some "changes" inside tables are layout noise. Treat results as leads to verify against the official text, not as legal findings. Accuracy will jump once codes are published as structured data (see [What needs to change](../changes.html#F2), fix 2).
 
