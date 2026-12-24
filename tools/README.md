@@ -15,7 +15,7 @@ python3 tools/publish_diff.py qc_raw.json data/diffs/QC.json QC Quebec "NBC 2020
 
 How it works
 - `parse.py` splits the PDF text into articles keyed by Division and number (e.g. `B 9.8.8.1.`). Page headers, running titles, notes and the index are filtered out.
-- `diffcodes.py` matches articles by number and title (catches renumbering), normalises text (objective tags, note references, edition names such as NBC(AE)) and runs a word-level diff.
+- `diffcodes.py` pairs articles by number and title, then by title within a Part. Two articles that share only a number are paired only if their titles or texts are clearly related; otherwise it looks for the same text under another number in the same Section (`new_art`), and failing that lists the national article as removed, with `reused_for` naming the rule that now sits at that number. It normalises text (objective tags, note references, edition names such as NBC(AE)) and runs a word-level diff. Articles whose title is really a line of body text, or that lost most of their text on one side, are marked `suspect` and published as `unreadable`.
 - Each changed article is classed `editorial` (3 words or fewer), `minor` (15 or fewer) or `substantive`.
 - `apply_diff_notes.py` then attaches the hand-written notes and moves three groups out of `substantive`: `reading-error` (our text extraction went wrong), `unpaired` (the two texts share under a fifth of their words, so the province may use the number for a different rule; not read by hand yet) and `table` (attribution tables, which are not rules).
 
