@@ -51,6 +51,13 @@ for (const f of pages) if (!f.startsWith('docs/') && !OFF_MENU.has(f) && !menu.s
 { const g = global, keep = [g.window, g.document]; g.window = {}; g.document = { addEventListener() {}, querySelectorAll() { return []; } };
   require(path.join(root, 'assets/art.js')); const has = g.window.BCArt.has; [g.window, g.document] = keep;
   for (const x of [...JSON.parse(read('data/issues.json')).issues, ...JSON.parse(read('data/fixes.json')).fixes]) if (!has(x.id)) bad.push(`assets/art.js: no drawing for ${x.id} (${x.title})`); }
+// the site's script policy (_headers) blocks inline scripts and on...= attributes, so a page that uses one would break silently
+for (const rel of fs.readdirSync(root).filter(f => f.endsWith('.html')).concat(fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.html')).map(f => 'docs/' + f), ['tools/README.html'])) {
+  const html = read(rel);
+  if (/<script(?![^>]*\bsrc=)[^>]*>\s*[^<\s]/i.test(html.replace(/<script[^>]*type="application\/(ld\+)?json"[^>]*>[\s\S]*?<\/script>/gi, ''))) bad.push(`${rel}: has an inline <script>. The script policy blocks it; move the code to a file in assets/`);
+  const on = html.match(/<[a-z][^>]*\son[a-z]+\s*=\s*["'][^>]*>/i);
+  if (on) bad.push(`${rel}: has an inline event attribute (${on[0].slice(0, 60)}…). The script policy blocks it; use addEventListener in a script file`);
+}
 // a failed merge must never be published: no conflict markers in any page, script, style or data file
 for (const dir of ['', 'docs', 'tools', 'assets', 'data']) for (const f of fs.readdirSync(path.join(root, dir)).filter(f => /\.(html|js|css|json|svg|py|md)$/.test(f))) {
   const rel = dir ? dir + '/' + f : f; if (rel === 'tools/check_pages.js') continue;
