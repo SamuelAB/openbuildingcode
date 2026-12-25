@@ -21,7 +21,7 @@ USES = {'house', 'two-family', 'semi', 'row', 'multi', 'mobile', 'accessory', 'g
 def norm(s):
     s = unicodedata.normalize('NFKD', s)
     s = ''.join(c for c in s if not unicodedata.combining(c)).lower()
-    s = re.sub(r'<[^>]+>|[*_#|~]', '', s)          # markdown and html left by the PDF reader
+    s = re.sub(r'</?[a-z][a-z0-9]{0,9}>|[*_#|~]', '', s)   # markdown and html tags left by the PDF reader (not a bare "<")
     s = re.sub(r'[’‘`´]', "'", s).replace('«', '"').replace('»', '"').replace('“', '"').replace('”', '"')
     s = re.sub(r'-\s*\n\s*', '', s)                 # a word cut at a line end
     return re.sub(r'[^a-z0-9]+', '', s)             # compare letters and digits only
