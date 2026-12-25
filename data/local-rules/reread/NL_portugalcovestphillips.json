@@ -1,0 +1,451 @@
+{
+ "key": "NL|portugalcovestphillips",
+ "doc": "Town of Portugal Cove-St. Philip's Development Regulations 2014-2024 (September 2014); copy in the provincial registry",
+ "adopted": "Gazetted 17 October 2014 (the registry copy says it is not consolidated; later amendments were not read)",
+ "read_on": "2026-12-25",
+ "pages": 159,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4",
+   "v": "'The Building Code', with the Plumbing, Fire and Electrical codes, any ancillary code and the town's building regulations, applies to the whole planning area. The text does not say 'National' and names no edition.",
+   "q": "The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code and any Building Regulations",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "\"The Building Code\", no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, general condition (6); RMD tables",
+   "v": "Two figures are printed for a single dwelling. The general conditions of Schedule C say at least 79.0 m² of finished floor area for a single dwelling, 60.0 per unit for a double dwelling and 47.0 m² for a unit in a multi-unit building; the Residential Medium Density tables say a minimum floor area of 80 m² for single and double dwellings and 65 m² per unit for row dwellings. Both are shown and no test is recorded for the single dwelling.",
+   "q": "79.0 square metres (850.3 square feet) of finished floor area of the residential building."
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, RMD development standards",
+   "v": "Residential Medium Density zone, single dwelling on a fully serviced lot: lot at least 470 m² on an existing street, 690 m² on a new street, 3,000 m² on a pond; frontage 15, 23 and 30 m; front yard at least 6 m and at most 32 m (30 m on a pond); side yards 2.5 m and 1 m on existing streets, 2.5 m on new streets, 3 m on a pond; rear yard 9 m; lot coverage at most 33%; height at most 10 m. Lots without both municipal services need 1,400 to 8,000 m².",
+   "q": "| Min. Lot Area (m2) | 470 | 690 | 3,000 | 390* | 350* | 200 | 200 | 250 | 300 |",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 470,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "fully serviced lot on an existing street",
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "fully serviced lot on an existing street",
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "fully serviced lot",
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "and at most 32 m (30 m on a pond)"
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "fully or semi-serviced lot",
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "25% on un-serviced lots"
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 10,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "39; Schedule C, RMD condition (1)",
+   "v": "No rule on accessory building foundations. Residential Medium Density zone: floor area at most 56 m² or 9% of the lot, whichever is less, on lots under 1,860 m² (70 m² up to 4,000 m², 94 m² above); height at most 4.0 m (4.5 m, 5.0 m); at least 9.0 m from the front, 1.5 m from side and rear lot lines, 3.0 m from another building and 1.5 m from a utility easement. One accessory building per residential lot unless council authorizes more; rear or side yard only; not more than 50% of the available rear and side yards; not built before the main building. Its character, style and exterior finish must be complementary to the main building.",
+   "q": "| Max. Floor Area | 56m2 or 9% of total lot size (whichever is less) | 70m2 | 94m2 |",
+   "t": [
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 56,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "lots under 1,860 m²",
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "or 9% of the lot if less"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 4.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "lots under 1,860 m²",
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 3.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "accessory.count",
+     "op": "<=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "more if authorized by council"
+    },
+    {
+     "p": "accessory.in-front-of-building-line",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "council may approve under section 39(3)"
+    },
+    {
+     "p": "cladding.accessory-matches-house",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "the text says complementary in character, use, style and exterior finish"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "63; Schedule C, RMD condition (1)(d)",
+   "v": "No truck, bus, semi-trailer, freight container, other vehicle body or tent may be used as a dwelling in any zone (camping in recreational vehicles, trailers and tents on a temporary seasonal basis is excepted), nor as an accessory building.",
+   "q": "No truck, bus, semi-trailer, freight container, other vehicle body, or a structure of any similar nature, or a tent or similar use, shall be used as a residential dwelling unit for human habitation in any zone.",
+   "t": [
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "Schedule C, general condition (7); Schedule A",
+   "v": "Not allowed. No new building or occupancy permit may be issued to use a mobile home or trailer as a dwelling or as living or sleeping quarters anywhere in the planning area. A double-wide mobile home on a permanent concrete foundation may be considered as a discretionary use in the Rural Residential zone.",
+   "q": "No new building permits or occupancy permits to use or to occupy a mobile home or trailer as a dwelling unit or as living or sleeping quarters shall be permitted within the planning area of the Town.",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "double-wide on a permanent concrete foundation, discretionary, Rural Residential zone only"
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "Schedule C, general condition (7); Schedule A",
+   "v": "Allowed in all applicable zones as a permitted dwelling. A modular home is defined as at least 6.5 m wide, factory-built in finished sections to CSA standards and placed on a poured concrete foundation.",
+   "q": "Modular Homes, as defined by Schedule A, are allowed in all applicable zones as a permitted dwelling unit.",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.width",
+     "op": ">=",
+     "val": 6.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "by definition of a modular home"
+    },
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "poured concrete",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "modular homes"
+     },
+     "except": "by definition of a modular home"
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "Schedule C, RMD condition (8)",
+   "v": "Residential Medium Density zone (the same condition is repeated in the other zones): a pool goes in the rear yard, off easements, not under power lines and at least 2 metres from any property boundary. The pool and its deck must be fully enclosed by a fence 'approximately two metres in height'.",
+   "q": "The area surrounding the swimming pool and pool deck must be fully enclosed by a fence",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool.setback",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule A, definition of fence",
+   "v": "No barbed or razor wire on fences in residential areas, except for an agricultural or farm use for livestock. The rule is written into the definition of 'fence'.",
+   "q": "no fences within residential areas are to use barbed or razor wire materials.",
+   "t": [
+    {
+     "p": "fence.barbed-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "residential areas"
+     },
+     "except": "agricultural or farm use for livestock"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "65; Schedule E",
+   "v": "Land within 15.0 metres of watercourses, within 30.0 metres of bodies of water and coastlines, in designated flood risk areas, in wetlands and on steep slopes (over 25% across five metres) is shown on the Environmental Protection Overlay, and development there is allowed only on the terms of Schedule E. Schedule E says no buildings, structures or fill on steep slopes that are not 'minor' (minor means under one hectare), and that work in the two designated flood risk areas 'should' follow the province's floodplain policy.",
+   "q": "Land located within fifteen (15.0) metres (49.2 feet) of watercourses; thirty (30.0) metres (98.4 feet) of bodies of water and coastlines; designated flood risk areas; wetlands; and steep slopes shall be indicated on the map contained in Schedule E: Environmental Protection Overlay.",
+   "t": [
+    {
+     "p": "setback.watercourse",
+     "op": ">=",
+     "val": 15.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "development inside the overlay is subject to the terms of Schedule E rather than flatly banned"
+    },
+    {
+     "p": "setback.seashore",
+     "op": ">=",
+     "val": 30.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "also bodies of water; development inside the overlay is subject to the terms of Schedule E"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "64",
+   "v": "No building or development on a site that is marshy, geologically unstable, excessively steep or otherwise unsuitable, as shown on the overlay, assessed by a qualified consultant or determined by council.",
+   "q": "where the proposed site is marshy, geologically unstable, excessively steep, or otherwise unsuitable for a proposed purpose"
+  },
+  {
+   "s": "other",
+   "art": "49(2); 49(3)(c)",
+   "v": "A non-conforming building may not be rebuilt or repaired for the same non-conforming use once 50% or more of its value has been destroyed, except as 49(3)(h) provides. The right to resume a discontinued non-conforming use lapses after 12 months.",
+   "q": "50% or more of the value of that building, structure or development has been destroyed, except as provided for in Regulation 49(3)(h);",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "except as provided in 49(3)(h)"
+    },
+    {
+     "p": "non-conforming-use.lapses-after",
+     "op": "=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21(4)",
+   "v": "A permit is valid for the period stated in it, at most two years. If development has not started it may be renewed once, for up to one more year.",
+   "q": "the permit may be renewed for a further period not in excess of one year, but a permit shall not be renewed more than once",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one renewal of up to one year if development has not commenced"
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the 159-page copy in the provincial registry (the link on file was dead; this copy was found by search). The registry page says the copy is not consolidated, so amendments made since October 2014 are not reflected, and the regulations' own title covers 2014 to 2024. Read: sections 4, 21, 39, 49, 60, 63 to 65, the definitions of fence, mobile home and modular home, the general conditions of Schedule C, the Residential Medium Density tables and conditions (1) and (8), and parts of Schedule E. Not read: the other zones (Residential Low Density, Residential Rural and others), parking, signs and subdivision standards. The town's separate building regulations, which section 4 mentions, were not found. These regulations set no construction rules of their own on alarms, stairs or materials."
+}
