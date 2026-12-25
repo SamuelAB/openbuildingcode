@@ -1,0 +1,567 @@
+{
+ "key": "QC|louiseville",
+ "doc": "Règlement de construction numéro 624 (consolidated version, April 2023)",
+ "adopted": "Dates left blank in the copy; text dated 10 January 2019; amended by by-law 739 (in force 29 March 2023)",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 32,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "The by-law adopts no building code. Neither the National Building Code nor the Quebec Construction Code is named anywhere in it. Its only stated authority is section 118 of the Act respecting land use planning and development.",
+   "q": "CONSIDÉRANT QUE** la Ville a le pouvoir, en vertu de l’article 118 de la *Loi sur l’aménagement"
+  },
+  {
+   "s": "code-houses",
+   "art": "whole by-law",
+   "v": "No. The by-law adopts no building code, so it applies none to houses. It sets its own rules on foundations, backflow, flood-proofing, armouring, sites, demolition and upkeep.",
+   "q": "Le présent règlement s'applique à l'ensemble du territoire de la Ville de Louiseville.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.1.4, 1.1.5",
+   "v": "Where the construction by-law and the zoning by-law conflict, the zoning by-law prevails. Articles 3.1.1, 3.1.2, 3.1.3, 3.2.3, 3.2.5, 3.2.6 and 3.2.7 (lot markers, sewer backup, check valve, foundations, flood-proofing, armouring, cameras) do not apply to a forest shelter.",
+   "q": "Les articles 3.1.1, 3.1.2, 3.1.3, 3.2.3, 3.2.5, 3.2.6 et 3.2.7 ne s'appliquent pas à un abri forestier."
+  },
+  {
+   "s": "other",
+   "art": "3.1.1",
+   "v": "Before excavating and building the foundations of a new building or an extension, the permit applicant must make sure markers set by a land surveyor are in place to define the lot limits, and must supply a siting plan to the town if required. Replaced in 2023 by by-law 739.",
+   "q": "des repères installés par un arpenteur-géomètre soient en",
+   "t": [
+    {
+     "p": "site.surveyor-markers",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new building or extension, before foundations"
+     },
+     "except": "forest shelter"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.1.2",
+   "v": "Worded as a condition of the town's liability, not as a flat requirement: the town cannot be held responsible for sewer backup damage in a cellar or basement unless the underside of the cellar or basement floor is at least 60 cm higher than the top of the sewer's inside crown, and a safety valve is installed.",
+   "q": "être au moins 60 cm plus haut que le haut de la",
+   "n": 60,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement; condition for the town to be liable for backup damage"
+     },
+     "except": "forest shelter"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.1.2, 3.1.3",
+   "v": "Every property owner must install a safety valve to stop sewer backup; if not, the town is not liable for flood damage from backup. A safety device or check valve must be installed on every horizontal branch that receives waste water from any plumbing fixture, including a floor drain, retention pit, oil separator, tank or any other trap located in a basement or cellar, and must be reachable at all times.",
+   "q": "Un dispositif de sûreté ou clapet de retenue doit être installé sur",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal branches serving fixtures in a basement or cellar"
+     },
+     "except": "forest shelter"
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.1.4, 3.1.5",
+   "v": "Where work is done less than 2 m from the street line, or where the municipal officer sees fit, the site must be closed off on the street side. Cranes, hoists, site trailers and other equipment must be removed within 30 days after the work ends. When a new main building is built, a waste container of at least 15 m³ must be on site.",
+   "q": "de 2 m de la ligne de la rue, ou lorsque l’officier municipal le",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 2 m from the street line"
+     }
+    },
+    {
+     "p": "site.waste-container-volume",
+     "op": ">=",
+     "val": 15,
+     "unit": "m3",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction of a new main building"
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.1.4, 3.2.2, 3.3.4",
+   "v": "Any excavation more than 2 m deep whose sides slope 1:1 or steeper must be surrounded by a fence at least 2 m high. Unused foundations of an unfinished, burned, demolished or moved building that include a cellar or basement must be surrounded within 30 days by a solid fence of wood boards or other material at least 2 m high. After a demolition, excavations left open with sides at 1:1 or steeper must be filled to ground level or the land fenced so no one can get in.",
+   "q": "entourée d’une clôture d’au moins 2 m de hauteur de façon à",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation more than 2 m deep with sides at 1:1 or steeper"
+     }
+    },
+    {
+     "p": "unused-foundation.fence-height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.2.1, 3.2.2, 3.4.5",
+   "v": "Every unoccupied or unfinished building must be properly closed or barricaded. Foundations left unused for more than 6 consecutive months must be filled in, inside and around, to ground level; where they were built under a permit still in force, the time runs from the permit's expiry. The openings of an unfinished or unused building in an apparent state of abandonment must be barricaded with boards or wood panels painted the same colour as the façade, and the building kept clean and free of graffiti.",
+   "q": "6 mois consécutifs doivent être comblées. Le remblai doit",
+   "n": 6,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.filled-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.2.3",
+   "v": "A main building must have a permanent, continuous foundation wall around its whole perimeter. Mobile homes are exempt. Concrete tube piles or metal screw piles are allowed as foundations for a modular home (built off site, assembled on site), or for one extension of a detached house of up to 25% of the main building's ground area or 25 m², whichever is less restrictive; cladding like the building's walls must hide the gap. Porches, carports and lean-tos may also use these piles.",
+   "q": "Un bâtiment principal doit comporter un mur de fondation",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "permanent continuous foundation wall around the whole perimeter",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes; forest shelters; modular homes and one extension of a detached house (up to 25% of ground area or 25 m2) may use concrete or metal screw piles"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2.3",
+   "v": "Not allowed below ground: from the footing up to finished grade, the foundation wall must be built of concrete poured in place. Above finished grade, a foundation wall made of concrete blocks is allowed but must be covered with an authorized exterior cladding material.",
+   "q": "jusqu'au niveau fini du sol, le mur de fondation doit être",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, foundation wall from the footing to finished grade"
+     },
+     "except": "mobile homes; forest shelters"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.2.3",
+   "v": "On the front façade, the visible part of the foundation wall may not be more than 1 metre, except for flood-proofing works in a flood zone under article 3.2.5.",
+   "q": "fondation apparente ne pourra être de plus 1 mètre, à",
+   "n": 1,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, front façade"
+     },
+     "except": "flood-proofing works under article 3.2.5"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.2.3",
+   "v": "No depth is set for foundation walls. Piles, concrete or metal, must go at least 1.83 m into the ground and have a polyethylene sleeve. Where rock is less than 1.83 m down they may still be used if special measures against frost are taken, validated by an engineer when the piles carry the main building.",
+   "q": "dans le sol à une profondeur minimale de 1,83 m et doivent",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "concrete or metal piles"
+     },
+     "except": "rock at less than 1.83 m, with frost measures (validated by an engineer for a main building)"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.2.4",
+   "v": "Wherever unfinished concrete construction blocks are used as exterior facing, they must be covered with stucco or poured cement. The by-law has no other list of cladding materials.",
+   "q": "Dans tous les cas où des blocs de béton non finis de",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.2.5",
+   "v": "Works allowed in a flood plain must be flood-proofed: no opening (window, door, garage) may be reached by the 100-year flood, except in a crawl space; no ground floor may be reached by it; drains need check valves; for any structure below the 100-year level an engineer's study must show waterproofing, stability, reinforcement, pumping capacity and concrete strength; fill should be limited to the immediate surroundings with an average slope no steeper than 1 vertical to 3 horizontal. An engineer's flood-proofing certificate must be given to the town. Buildings on piles or on a crawl space need only meet conditions 2, 4 b), c) and e), and 5.",
+   "q": "2) aucun plancher de rez-de-chaussée ne peut être atteint par",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.2.6",
+   "v": "Any material or assembly meant to armour a residential building, or part of one, or part of a commercial building where alcoholic drinks are served, against gunfire or explosives is prohibited. In particular: laminated (H-6) or other bulletproof glass in windows and doors; steel shutters inside or outside; armoured or specially reinforced doors; and walls or an observation tower of concrete, reinforced or not, or armoured steel, specially reinforced against gunfire. No exemption for banks or public buildings is written, but the rule covers only residential buildings and premises serving alcohol.",
+   "q": "résidentiel, ou d’une partie de bâtiment commercial où l’on sert",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential buildings; commercial premises where alcoholic drinks are served"
+     },
+     "except": "forest shelter"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.2.7",
+   "v": "Allowed. The whole article reads: surveillance cameras or night-vision systems are permitted. No number, placement or direction limit is given. The article was replaced in 2023 by by-law 739.",
+   "q": "Les caméras de surveillance ou des systèmes de vision",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.2.8",
+   "v": "A guardhouse, gate, carriage gate or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a residential site is prohibited. No exception for large lots or deep setbacks is given.",
+   "q": "Une guérite, portail, porte-cochère ou toute autre installation",
+   "t": [
+    {
+     "p": "gates.vehicle-access-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.2.9",
+   "v": "Walls meant to hold back earth or rock must be strong and stable enough to carry a hydrostatic pressure equal to their height or a live load; masonry retaining walls must be protected by a coping; wire mesh (gabion) walls are allowed. A plan approved by an engineer must be submitted when a retaining wall is more than one and a half metres high.",
+   "q": "Un plan approuvé par un ingénieur doit être soumis quand les",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "retaining-wall.engineer-plan",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "retaining wall more than 1.5 m high"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.10",
+   "v": "A street may be used for materials or equipment in front of a site if no more than one third of its width is taken, pedestrians have a clear and protected way, the space is fenced and lit from sunset to sunrise, materials are no higher than 2 m and no wider than the lot's frontage, and all materials and waste are removed within 7 days after the work ends.",
+   "q": "-les matériaux placés dans la rue n'excèdent pas une"
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.2.11",
+   "v": "The exterior finish (cladding materials) of a main building must be completed within 12 months of the date the building permit or renovation certificate was issued, and within 6 months for an accessory building.",
+   "q": "bâtiment principal doit être complétée dans un délai de 12 mois",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.2.12, 3.2.3",
+   "v": "Mobile homes must meet the same zoning, construction and subdivision rules as other housing, except that the continuous foundation wall rule does not apply to them. The space between the ground and the underside must be closed with a skirt of materials identical to the home; the ground beneath must be drained and levelled (asphalt or compacted gravel); the home must be anchored to the ground.",
+   "q": "3. La maison mobile doit être ancrée au sol.",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.2.3",
+   "v": "Not banned. A modular home, described as a house made off site but assembled on site, is named only to give it a wider choice of foundation: it may stand on concrete tube piles or metal screw piles in place of the continuous poured wall. No certification requirement is written.",
+   "q": "modulaire (maison fabriquée à l’extérieur du site, mais",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.3.1, 3.3.2, 3.4.4",
+   "v": "After a fire or other disaster, the land must be cleared of all debris within 60 days and any unoccupied construction left standing closed or barricaded without delay. A building destroyed, made dangerous or having lost at least half its assessed value must be rebuilt in conformity with the by-laws in force at that time; it may nonetheless be rebuilt on its original foundations, whatever the loss of value, if they are intact and an engineer certifies their structural integrity and capacity. Where a building endangers life and safety the town may order the work; repairs must begin within 30 days.",
+   "q": "60 jours suivant le sinistre et, s'il subsiste une construction",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.debris-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.repairs-begin-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.3 to 3.3.6",
+   "v": "Demolition needs a certificate of authorization; debris goes in a waste container, must be watered against dust and may not be burned on site; the land must be cleaned within 15 days after the work. In the downtown 'CV' zones a main building may not be demolished without prior approval of the planning advisory committee, a preliminary reuse programme for the land, and a money guarantee of 15% of the programme's cost, not more than the building's assessed value. Moving a building over town streets needs a certificate and a 500 $ deposit.",
+   "q": "municipalité, préalablement à la délivrance du certificat"
+  },
+  {
+   "s": "other",
+   "art": "3.4.1 to 3.4.3",
+   "v": "Owners must keep buildings in good repair and clean, and lots free of scrap, waste and brush that could spread fire. Every owner must mow their land at least twice a year between 15 June and 25 August; this does not apply in agricultural zones.",
+   "q": "Tout propriétaire doit faucher son terrain au moins deux fois par"
+  },
+  {
+   "s": "other",
+   "art": "2.1.2",
+   "v": "Fines: 100 $ to 1,000 $ for a person (200 $ to 2,000 $ for a repeat offence) and 200 $ to 2,000 $ for a company (400 $ to 4,000 $ for a repeat offence), plus costs; each day of a continuing offence counts separately.",
+   "q": "d'une amende minimale de 100,00 $ et maximale de"
+  }
+ ],
+ "notes": "The only copy online is a consolidated working version (file name dated April 2023) in which the notice, adoption and coming-into-force dates and the signatures are blank; it is recorded as the town publishes it. Article numbers sit in the margin of the original and were scattered by the text extraction, so each number was matched to its heading in order. The by-law has no rule of its own on smoke alarms, sprinklers, party walls, guards, ceiling heights, insulation or lighting, and adopts no code that would supply them."
+}
