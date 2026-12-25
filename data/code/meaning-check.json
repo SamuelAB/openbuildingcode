@@ -2,7 +2,7 @@
  "checked": "2026-12-25",
  "source": "National Building Code of Canada 2020, NRC archive PDF (text and table layout)",
  "method": "Every Part 9 rule was read twice against the cited Article, Sentence by Sentence, by two independent AI readers. The second reader verified each change the first proposed and rechecked table values, thresholds, exceptions and the machine-readable conditions. A change was kept only with the line numbers of the official text that support it.",
- "limits": "Both readers are AI models, not code professionals. Part 9 was read twice; Divisions A and C and Parts 1 to 8 of Division B were read once (December 25, 2026). The Fire, Plumbing and Energy codes have not had this check. Sentences that no rule mentions are listed under not_covered and are not yet written.",
+ "limits": "Both readers are AI models, not code professionals. Part 9 was read twice; the rest of the Building Code and the Fire, Plumbing and Energy codes were read once (December 25, 2026). For the Fire, Plumbing and Energy codes the readers had plain text only, so equations and many table cells could not be read; those are listed under open_questions_other_codes. Some entries under not_covered_other_codes sit at the edge of a reader's range and may be covered by a neighbouring rule. Sentences that no rule mentions are not yet written.",
  "totals": {
   "rules_checked": 737,
   "rules_changed": 148,
@@ -1484,6 +1484,25 @@
     "source": 7,
     "force": 7
    }
+  },
+  "other_codes": {
+   "codes": [
+    "NFC 2020",
+    "NPC 2020",
+    "NECB 2020"
+   ],
+   "rules_checked": 2056,
+   "rules_changed": 20,
+   "changes": 20,
+   "passes": 1,
+   "by_kind": {
+    "wrong": 4,
+    "scope": 6,
+    "missing-exception": 5,
+    "source": 3,
+    "force": 1,
+    "table": 1
+   }
   }
  },
  "fixes_other_parts": [
@@ -2229,5 +2248,471 @@
   "6.3.2.9.(6) combustible grilles, diffusers and other covers on supply, return, intake and exhaust openings must meet Article 3.6.5.7. (lines 58290-58291)",
   "6.3.2.10.(13) exhaust ducts carrying conditioned air through or beside unconditioned spaces must be built to prevent condensation inside or outside the duct (lines 58355-58357); only loosely covered by 'ducts that handle condensation'",
   "6.3.2.9.(2)(a) outdoor air intakes must be located so entering air meets the air quality of Sentences 6.2.1.2.(2) and (3) (lines 58233-58235)"
+ ],
+ "fixes_other_codes": [
+  {
+   "rule": "nfc-receptacle-clearance",
+   "code": "NFC",
+   "article": "2.4.1.3.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "The rule said the 1 m clearance does not apply if the receptacle meets Sentence (4). But Sentences (1) and (2) require every such receptacle to meet Sentence (4), so the rule cancelled itself. The code keeps the 1 m clearance and only excepts what Sentence (4) permits, which is standing on combustible flooring with a flanged bottom or 50 mm legs (reading of 'Except as permitted in Sentence (4)').",
+   "official_lines": "NFC Div. B 2.4.1.3.(1)-(4), src-02.txt lines 41-58"
+  },
+  {
+   "rule": "nfc-flaming-food-extinguisher",
+   "code": "NFC",
+   "article": "2.4.3.2.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule applied to any place flaming food is served. The code ties it to the flaming meals and drinks of Sentences (2) and (3), which cover assembly occupancies only.",
+   "official_lines": "NFC Div. B 2.4.3.2.(2)-(4), src-02.txt lines 109-117"
+  },
+  {
+   "rule": "nfc-flammable-gas-room",
+   "code": "NFC",
+   "article": "3.2.8.2.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule states the dedicated-room requirement as absolute; the Sentence opens with an exception for Sentences (2) and (3) (lighter-than-air gases within 60/170 m3, and single-trip cylinders in mercantile occupancies).",
+   "official_lines": "NFC Div. B 3.2.8.2.(1)-(3), src-03.txt lines 1910-1938"
+  },
+  {
+   "rule": "nfc-outdoor-general-application",
+   "code": "NFC",
+   "article": "3.3.2.1.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The source listed no Sentence; the rule restates Sentence 3.3.2.1.(1).",
+   "official_lines": "NFC Div. B 3.3.2.1.(1), src-04.txt lines 8-10"
+  },
+  {
+   "rule": "nfc-outdoor-clearance-to-buildings",
+   "code": "NFC",
+   "article": "3.3.3.2.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule gave the 5 m2 case as the only exception to the 15 m clear space; Sentence (2) is also subject to the Sentence (3) waiver (2 h wall, 3 m / 6 m from unprotected openings).",
+   "official_lines": "NFC Div. B 3.3.3.2.(2)-(4), src-04.txt lines 161-163 and 211-222"
+  },
+  {
+   "rule": "nfc-tank-overfill-general",
+   "code": "NFC",
+   "article": "4.3.1.8.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule said every storage tank may rely on staff supervision or an S661 device. Sentence (1) opens with an exception for Sentences (2) and (3), where a positive shut-off device or an overfill device is mandatory and supervision alone does not comply.",
+   "official_lines": "NFC Div. B 4.3.1.8.(1)-(3), src-06.txt lines 108-123"
+  },
+  {
+   "rule": "nfc-tank-low-pressure-standards",
+   "code": "NFC",
+   "article": "4.3.1.3.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The source listed no Sentences. The rule restates Sentences (1) (low pressure tanks: API STD 620 or ASME BPVC), (2) (pressure vessels: CSA B51) and (3) (either may serve as an atmospheric tank).",
+   "official_lines": "NFC Div. B 4.3.1.3.(1)-(3), src-06.txt lines 63-71"
+  },
+  {
+   "rule": "nfc-leak-remedial-action",
+   "code": "NFC",
+   "article": "4.4.1.3.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule offered repair and retest for any leaking tank or piping. Sentence (1) opens with an exception for Sentence (2): a leaking single-walled underground tank or piping system may only be replaced (double-walled) or taken out of service, not repaired.",
+   "official_lines": "4.4.1.3.(1) and (2), src-07.txt lines 388-398"
+  },
+  {
+   "rule": "nfc-fds-attendant-required",
+   "code": "NFC",
+   "article": "4.6.8.1.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule said every station open to the public needs an attendant on duty. The code also permits unattended self-service outlets that use card- or key-activated dispensers (4.6.8.4.(1)), so the rule read as absolute would forbid something the code allows.",
+   "official_lines": "NFC Div. B 4.6.8.1.(1),(2) and 4.6.8.4.(1): src-08.txt lines 325-329 and 371-373"
+  },
+  {
+   "rule": "nfc-lab-max-quantities",
+   "code": "NFC",
+   "article": "5.5.5.1.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule applied the 300 L / 50 L cap to any Group A, Division 2 occupancy; the code limits it to a Group A, Division 2 educational occupancy (or Group D).",
+   "official_lines": "NFC Div. B 5.5.5.1.(1)(b)(i), src-09.txt lines 820-828"
+  },
+  {
+   "rule": "nfc-lab-excess-storage",
+   "code": "NFC",
+   "article": "5.5.5.1.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The one-cabinet cap applies to the laboratories of Clause (1)(b): Group A, Division 2 educational, Group B or Group D. Rule dropped 'educational'.",
+   "official_lines": "NFC Div. B 5.5.5.1.(2)(a) and (1)(b), src-09.txt lines 823-836"
+  },
+  {
+   "rule": "nfc-fumigation-access",
+   "code": "NFC",
+   "article": "5.4.3.6.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule read as if the attendant at each entrance is needed only for fumigation; Sentence (3) requires it for fumigation and thermal insecticidal fogging (only the signs of Sentence (2) are worded for fumigation alone).",
+   "official_lines": "NFC Div. B 5.4.3.6.(2),(3), src-09.txt lines 531-535"
+  },
+  {
+   "rule": "npc-corrosive-conditions-materials",
+   "code": "NPC",
+   "article": "2.2.1.1.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule limited Sentence (1) to corrosive soil or water. The code applies it to any unusual conditions and gives corrosive soil or water only as an example.",
+   "official_lines": "Division B 2.2.1.1.(1), src-02.txt lines 149-150"
+  },
+  {
+   "rule": "npc-underground-pipe-cover",
+   "code": "NPC",
+   "article": "2.3.5.1.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said the concrete must extend at least 200 mm beyond the pipe width, which reads as 200 mm past each side. The code asks only that the concrete be at least 200 mm wider than the pipe in total.",
+   "official_lines": "NPC Div. B 2.3.5.1.(1)(b), src-02.txt lines 1826-1827"
+  },
+  {
+   "rule": "npc-part2-objectives",
+   "code": "NPC",
+   "article": "2.8.1.1.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The rule cited Article 2.8.1.1. with no Sentence; the text it restates is Sentence (1), the only Sentence of the Article. Meaning unchanged.",
+   "official_lines": "NPC Div B 2.8.1.1.(1), src-05.txt lines 1474-1478"
+  },
+  {
+   "rule": "necb-tradeoff-ua-equation",
+   "code": "NECB",
+   "article": "3.3.1.2.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said the proposed sum of U×A must be less than the reference sum; the code only requires it to be not more than the reference, so an equal sum complies.",
+   "official_lines": "NECB Div. B 3.3.1.2.(2), src-02.txt lines 642-645"
+  },
+  {
+   "rule": "necb-supply-air-no-reheat",
+   "code": "NECB",
+   "article": "5.2.8.8.",
+   "kind": "force",
+   "pass": 1,
+   "what": "The rule joined the two reheat allowances with \"and\", which reads as one allowance needing both conditions. The code gives two separate allowances: reheat for humidity control where set humidity levels are required (Sentence 2), and any reheat that does not raise energy use (Sentence 3).",
+   "official_lines": "NECB Div. B 5.2.8.8.(1)-(3), src-05.txt lines 773-783"
+  },
+  {
+   "rule": "necb-perf-envelope-areas-above-ground",
+   "code": "NECB",
+   "article": "8.4.2.8.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "The rule read as leaving out the perimeter areas of intersecting interior walls along with the slab-edge areas. The code excludes only the areas where floor or roof slabs interrupt the wall and requires the perimeter areas of intersecting interior walls to be included.",
+   "official_lines": "NECB Div. B 8.4.2.8.(6)(a)-(c), src-07.txt lines 190-201"
+  },
+  {
+   "rule": "necb-swh-pool-cover-insulation",
+   "code": "NECB",
+   "article": "6.2.7.2.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule applied the 0.48 limit to the cover of any pool or tub heated above 32°C. The code applies it only to the covers required by Sentence (1), which are those on heated outdoor pools and tubs.",
+   "official_lines": "NECB Div. B 6.2.7.2.(1)-(2), src-06.txt lines 1250-1254"
+  },
+  {
+   "rule": "necb-perf-ref-hvac-system-descriptions",
+   "code": "NECB",
+   "article": "8.4.4.7.",
+   "kind": "table",
+   "pass": 1,
+   "what": "The table note tied the separate system for underground thermal blocks only to buildings over 4 above-ground storeys. Note (3) to Table 8.4.4.7.-B states it as a stand-alone sentence that applies to System 6 whatever the storey count.",
+   "official_lines": "Table 8.4.4.7.-B Note (3), src-07.txt lines 924-927"
+  }
+ ],
+ "open_questions_other_codes": [
+  {
+   "id": "nfc-ref-editions-table",
+   "question": "Plain adds \"a later or earlier edition does not satisfy the Code\". Div B 1.3.1.2.(1) (src-01.txt 558-560) only says referenced documents are the editions in Table 1.3.1.2., and 1.3.1.1.(1) (551-554) adds amendments effective to 15 July 2019. The added sentence is an inference (a newer edition could still be accepted as an alternative solution); consider softening. Table 1.3.1.2. itself (lines 561-1069) was not cell-checked: the rule restates no values from it."
+  },
+  {
+   "id": "nfc-defs-building-geometry",
+   "question": "The official definition of Vertical service space is cut off in the text file (src-01.txt line 122 ends at \"...that is provided in a building\"), so the listed examples (mechanical, electrical, plumbing, elevators, refuse and linen chutes) could not be verified. All other definitions in the rule match line 122."
+  },
+  {
+   "id": "nfc-voice-communication",
+   "question": "src-01.txt line 1179 is cut after \"Subsection 3.2.6. of\"; the rule completes it as \"Division B of the NBC\", which could not be confirmed from the text here."
+  },
+  {
+   "id": "nfc-defs-dispensing-plants",
+   "question": "Process plant definition is cut off mid cross-reference in line 122 (\"(See Table 3.2.7.1. of\"); the defining words before the cut match the rule."
+  },
+  {
+   "id": "nfc-interconnected-floor-combustibles",
+   "question": "The official line for 2.3.1.4.(1) is cut off after 'Subsection 3.2.8. of' (src-01.txt lines 1449-1450), so the rule's 'Division B of the NBC' ending could not be confirmed from the text supplied."
+  },
+  {
+   "id": "nfc-plan-kept-in-building",
+   "question": "Sentence 2.8.2.12.(2) is cut off in the official text (src-02.txt line 780 ends at \"Subsection 3.2.6. of\"), so the claim that a high building keeps its plan at the central alarm and control facility could not be confirmed. Sentences (1) and (3) (lines 778-779, 781-782) match the rule."
+  },
+  {
+   "id": "nfc-dg-separation-chart",
+   "question": "Table 3.2.7.6. cells could not be verified: the official table is scrambled in src-03.txt (about lines 1240-1420). The rule table is internally symmetric and its legend and class-selection notes match the text (src-03.txt lines ~1310-1345), but no cell was confirmed against the source."
+  },
+  {
+   "id": "nfc-dg-small-quantity-table",
+   "question": "Table 3.2.7.1. (src-03.txt lines 730-830) is scrambled. Legible values agree (25 kg, 150 kg, 75 kg, 250 kg/L, 100 kg/L, 500/1 000/2 000 kg/L, notes 6, 9, 10). Could not confirm which rows carry 100 kg and 50 kg (flammable solids / pyrophoric / water-reactive: only one 100 kg (6) and one 50 kg are printed, probably a merged cell) or the exact row of each 0 and 1 000 kg entry in the Class 6 block."
+  },
+  {
+   "id": "nfc-aerosol-storage-scope",
+   "question": "Meaning is right, but the classification half comes from Sentence 3.2.5.2.(1) (src-03.txt lines 520-523), while source cites only 3.2.5.1.(1). The source key holds one Article, so it was left unchanged."
+  },
+  {
+   "id": "nfc-fibre-storage-scope",
+   "question": "Meaning is right, but the baled-fibre construction requirement (NBC 3.1.2.6.) is Sentence 3.2.6.2.(1) (src-03.txt lines 640-642), while source cites only 3.2.6.1.(1). Left unchanged for the same reason."
+  },
+  {
+   "id": "nfc-mercantile-unsprinklered-limit",
+   "question": "Rule says a SUITE under 250 m2 counts as 250 m2; 4.2.5.2.(4) (src-05.txt lines 224-225) says a MERCANTILE OCCUPANCY of less than 250 m2 floor area is assumed to be 250 m2. Probably the same thing in practice (limits are per suite), left unchanged. Same wording in nfc-mercantile-sprinklered-limit."
+  },
+  {
+   "id": "nfc-assembly-residential-limits",
+   "question": "The mixed-class formula of 4.2.4.2.(3) is an image missing from the text (src-05.txt lines 143-150 give only the variable definitions); the rule's qI/30 + qII/150 + qIIIA/600 <= 1 could not be verified against the official formula, though it is consistent with the single-class limits on lines 135-142."
+  },
+  {
+   "id": "nfc-separate-other-dangerous-goods",
+   "question": "Rule reads \"B3 liquids\" in 4.2.2.3.(2) (src-05.txt lines 59-60) as WHMIS Class B3 combustible liquids; that reading rests on Note A-4.2.2.3.(2), which I did not locate in the text files."
+  },
+  {
+   "id": "nfc-industrial-mixed-class-formula",
+   "question": "The equation in 4.2.7.5.(4) is an image missing from the text (src-05.txt line 675 is blank). The legend at lines 677-685 defines one combined variable \"qIA, IB or IC\" / \"QIA, IB, IC\" plus qII and qIIIA, each \"present in a rack or solid pile\"; the rule writes separate IA, IB and IC terms and a racks sum plus a solid-pile sum <= 1. Could not confirm the term structure or the <= 1 form; check against the printed equation."
+  },
+  {
+   "id": "nfc-general-storage-area-limits",
+   "question": "The equation in 4.2.8.4.(5) is an image missing from the text (src-05.txt line 798 is blank). The rule gives qI/2 500 + qII/5 000 + qIIIA/10 000 <= 1; the legend (lines 800-802) and the Sentence (4) limits (lines 793-795) are consistent with that, but the equation itself could not be read."
+  },
+  {
+   "id": "nfc-tank-indoor-fuel-quantities",
+   "question": "Table 4.3.13.4.-B is scrambled in src-06.txt lines 962-987. The rule table matches the order the values appear in (first storey: >2 500 / >20 000, aggregate 200 000; basement and upper storeys: >2 500 -> 20 000, >20 000 -> 45 000), but the row/column pairing cannot be confirmed from this text. Check against the printed table."
+  },
+  {
+   "id": "nfc-tank-indoor-rooms-quantities",
+   "question": "Table 4.3.13.4.-A (src-06.txt lines 926-956): all 12 cells match the order of values in the scrambled text and the header order Protected then Unprotected; layout could not be seen, so the column assignment is inferred, not read."
+  },
+  {
+   "id": "nfc-tank-indoor-mixed",
+   "question": "The formula line itself is missing from the text (src-06.txt line 1045 is blank); the rule states qI/QI + q(II+IIIA)/Q(II+IIIA) <= 1, which fits the definitions on lines 1047-1050 but could not be read directly."
+  },
+  {
+   "id": "nfc-leak-table-ust",
+   "question": "Table 4.4.1.2.-A is scrambled (src-07.txt lines 53-105). Only one \"every 2 years\", one \"every 5 years\" and two \"None required\" cells appear, so some periodic cells are merged. Cannot confirm that SIR pairs with a precision test every 5 years (rule row 3) rather than \"None required\"; text order (lines 79-83) puts the 5-year cell right after SIR, which is consistent with the rule but not conclusive. Check against the printed table."
+  },
+  {
+   "id": "nfc-leak-table-ug-piping",
+   "question": "Table 4.4.1.2.-C is scrambled (src-07.txt lines 187-258). \"Pipe leak detection test every 5 years (annually for mechanical connections)\" appears once (lines 224-226); cannot confirm it covers the monitoring-wells, SIR and single-check-valve rows as the rule table shows. Check against the printed table."
+  },
+  {
+   "id": "nfc-leak-table-exposed-piping",
+   "question": "Table 4.4.1.2.-D is scrambled (src-07.txt lines 282-325). \"Pipe Leak Detection Test\" as commissioning test appears once (line 303); cannot confirm it is a merged cell covering the double-walled and contained-open rows, nor that the single-walled row has visual inspection as continuous monitoring. Check against the printed table."
+  },
+  {
+   "id": "nfc-leak-table-ast",
+   "question": "Table 4.4.1.2.-B is scrambled (src-07.txt lines 120-169). Cannot confirm cell pairing for the horizontal contained-open tank (periodic \"None required\", leak suspected \"Visual inspection\") or that the double-walled row has no inventory reconciliation. Values all appear in the text."
+  },
+  {
+   "id": "nfc-leak-inventory-investigate",
+   "question": "4.4.4.1.(3) (src-07.txt lines 625-633) joins conditions (a), (b) and (c) with \"and\"; the rule keeps \"and\". It is not clear from the text alone whether each condition triggers investigation on its own (likely intent) or all three are needed. Left unchanged."
+  },
+  {
+   "id": "nfc-bulk-extinguishers",
+   "question": "require says two 80-B:C extinguishers at EACH hazardous location; 4.7.5.1.(1) (src-08.txt lines 674-676) says at least 2 \"at hazardous locations\" in the plant, which could mean 2 in total. Plain text mirrors the code; left unchanged."
+  },
+  {
+   "id": "nfc-spray-coating",
+   "question": "The official text of 5.4.5.2.(1) is cut off after 'Standard for Spray Application Using' (src-09.txt lines 593-596, tail at line 638); the NFPA 33 title could only be confirmed in part."
+  },
+  {
+   "id": "nfc-site-emtc-two-stairs",
+   "question": "Sentence 5.6.3.7.(3) is cut by a page break in src-10.txt (lines 1734-1741): the words between 'conforming to Article 3.2.2.48. or 3.2.2.57. of' and 'Sentences 5.6.1.4.(2) and (3)' are missing. The rule's 'during construction' and 'besides meeting' match the parallel wording of Sentence (1) (lines 1718-1720) but could not be read directly."
+  },
+  {
+   "id": "npc-defs-building-terms",
+   "question": "The rule says all its terms come from the NBC. In src-01.txt lines 181-184 \"Care or detention occupancy\" carries no asterisk (the NBC marker, line 147), while the others do. Possibly a lost asterisk in the text extract; not changed."
+  },
+  {
+   "id": "npc-compliance-alt-objectives",
+   "question": "Wording \"acceptable solutions in Subsection 1.1.2. of Division B\" can be read as placing the acceptable solutions in 1.1.2.; the code (src-01.txt lines 37-40) says the objectives and functional statements are those referred to in Subsection 1.1.2. Ambiguous phrasing rather than a clear error; not changed."
+  },
+  {
+   "id": "npc-cpvc-pressure-temperature",
+   "question": "Table 2.2.5.8. is flattened in src-02.txt (temperatures at lines 439-446, pressures at lines 451-458, split by a misplaced Article header at line 450). The 8 pairs in the rule's table match when the two lists are read in order (10/3 150 ... 82/690); pairing is by order only, not by a readable row layout."
+  },
+  {
+   "id": "npc-pe-rt-tube",
+   "question": "Table 2.2.5.15. is scrambled (src-02.txt lines 560-617). Read as 5 N (drainage above ground, drainage underground, building sewer, venting above and below ground) then 4 P (potable cold, hot, under building, outside building), which agrees with the rule; column order could not be confirmed from a table layout."
+  },
+  {
+   "id": "npc-stainless-uses",
+   "question": "Table 2.2.6.15. is scrambled (src-02.txt lines 789-851). Read as pipe = 7 P, tube = P, P, N, N, N, N, N with water distribution as the first two columns, which agrees with the rule; column order could not be confirmed from a table layout."
+  },
+  {
+   "id": "npc-stainless-steel-tube",
+   "question": "The rule cites ASME B16.9 for stainless steel tube. That is what the official text says (src-02.txt line 780), although B16.9 is a buttwelding fittings standard; the rule already carries issue CA-506. Left unchanged."
+  },
+  {
+   "id": "npc-horizontal-pipe-support-spacing",
+   "question": "Table 2.3.4.5. text is scrambled (src-02.txt lines 1642-1770). All spacing values match, but the Additional supports column cannot be tied to rows with confidence for copper hard temper, galvanized, lead and stainless rows (the rule shows None; lead shows spacing as Throughout length of pipe). Left unchanged."
+  },
+  {
+   "id": "npc-vent-terminal-clearances",
+   "question": "Sentence 2.5.6.5.(4)(a) and (b) (src-04.txt lines 1071-1076) join the two distances with 'and' ('not less than 1 m above and not less than 3.5 m in any other direction'); the rule joins them with 'or'. The 'or' reading is the usual one (1 m if the terminal is above the opening, 3.5 m in every other direction) and no explanatory Note text is in the source files to settle it, so the rule is left unchanged. Confirm the wording is acceptable, or reword as '1 m if above it, 3.5 m in every other direction'."
+  },
+  {
+   "id": "npc-stack-vent-sizing",
+   "question": "Table 2.5.8.4. is scrambled in src-04.txt (about lines 1420-1990): the stack-size column and the first eight rows (stacks NPS 1 1/4 to 3) cannot be read row by row. Every value in those rows does appear in the text and rows from load 43 upward match in order, but the stack size assigned to each load could not be confirmed."
+  },
+  {
+   "id": "npc-fixture-hydraulic-loads",
+   "question": "Table 2.6.3.2.-A is scrambled in src-05.txt (lines 447-1110). The values that can be matched to a row label (bathroom groups, lavatories, kitchen and laboratory sinks, shower heads, urinal with flush tank, water closets, clinic sinks) agree, but the two Hose bibb rows (NPS 1/2: 2.5/-/2.5 private and public; NPS 3/4: 3/-/3 private, 6/-/6 public), Bidet, Bedpan washer and Clothes washer rows cannot be tied to row and column with confidence. Left unchanged; check against the printed Table."
+  },
+  {
+   "id": "npc-divc-term-meanings",
+   "question": "The rule cites only Div C 1.2.1.1.(1) but its second sentence restates 1.2.1.2.(1) (italicized terms) and 1.2.2.1.(1) (symbols), src-05.txt lines 4376-4388. Meaning is right; the source could list those two Articles as well. Left unchanged because source holds one Article."
+  },
+  {
+   "id": "necb-unconditioned-enclosure",
+   "question": "The require text says the enclosure is credited at \"no better than\" 6.25 W/(m2xK). Sentence 3.1.1.7.(4) (src-01.txt lines 2041-2044) only says the enclosure may be considered to have that value; it states no cap. The plain text is right. Should the require text read \"may be credited at 6.25\" instead?"
+  },
+  {
+   "id": "necb-parameters-covered",
+   "question": "The rule says process loads are not covered, as a general statement. In Sentence 1.1.1.2.(1) (src-01.txt lines 15-22) the words \"excluding process loads\" sit only in Clause (c), electrical power systems and motors. Left unchanged as a summary; confirm that reading is intended."
+  },
+  {
+   "id": "necb-two-paths",
+   "question": "The rule cites Subsection 1.1.2. of Division B for the attributed objectives and functional statements, which matches the official text (src-01.txt line 58, sentence cut off there). The attributions Article is actually B 1.1.3.1. (line 678). Left unchanged because the official text says 1.1.2."
+  },
+  {
+   "id": "necb-spaces-different-temperatures",
+   "question": "The U1 equation is an image missing from the text (src-02.txt lines 35-37) and Note A-3.2.1.3.(1) is not in the files. The rule gives U1 = [(t2 − t0)/(t2 − 0.5×t1 − 0.5×t0)] × U; could not confirm the denominator against the official equation (rule already carries issue CA-608). Variable definitions (lines 38-43) match."
+  },
+  {
+   "id": "necb-max-fdwr",
+   "question": "The FDWR equation is an image missing from the text (src-02.txt lines 48-51). Could not confirm 0.40 / (2000 − 0.2×HDD)/3000 / 0.20 or the HDD break points; the rule also leaves HDD of exactly 7000 unstated (the formula gives 0.20 there, so no practical effect)."
+  },
+  {
+   "id": "necb-exterior-specific-applications",
+   "question": "Table 4.2.3.1.-C is scrambled (src-03.txt lines 3234-3312). Zones 1-4 cells agree with the text, but I cannot confirm that the Zone 0 single-luminaire (25 W) note applies to all six rows: in the scrambled text it follows only the first four application labels (facades, ATM, guarded entrances, emergency loading, lines 3242-3270); Drive-up windows and Parking near 24-hour retail entrances appear later (3304-3312) with no visible Zone 0 cell."
+  },
+  {
+   "id": "necb-iile-space-energy",
+   "question": "The equations of Sentences 4.3.2.1.(1)-(2), 4.3.2.2.(1), 4.3.2.4.(1) and 4.3.2.5.(1)-(3) are missing from the text (src-04.txt lines 98, 106, 128, 148, 156, 166-170, 179 are blank). The formulas in rules necb-iile-total, necb-iile-space-energy, necb-iile-lighting-power-density, necb-iile-non-daylighted-area, necb-iile-effective-time-daylighted and necb-iile-effective-time-other agree with the variable lists (lines 100-122, 131-132, 150-151, 158-185) but the operators could not be checked."
+  },
+  {
+   "id": "necb-space-type-table",
+   "question": "Table 4.2.1.6. (src-03.txt lines 292-2848) is scrambled; only the legend was checked (A/B line 2637, dash line 2841, building-specific precedence line 2846). The rule reproduces no cell values."
+  },
+  {
+   "id": "necb-iile-operating-hours",
+   "question": "Tables 4.3.2.6.-A/-B are scrambled in src-04.txt (lines 203-990); the \"on the hour\" start/end pairs and the 250-day basis (line 194) look right but the grid itself could not be read."
+  },
+  {
+   "id": "necb-iile-operating-days-adjustment",
+   "question": "Equation image is missing from src-04.txt (line 196); the days/250 scaling is consistent with \"linearly adjusted\" and the 250-day default (lines 194-199) but the printed formula could not be read."
+  },
+  {
+   "id": "necb-sidelighting-supply-factor",
+   "question": "Equation for fobst is missing from src-04.txt (line 1104); cos(1.5 x angle) under 60 degrees and 0 at 60 degrees or more could not be confirmed from the text."
+  },
+  {
+   "id": "necb-toplighting-utilization-factor",
+   "question": "RCR equation is missing from src-04.txt (line 1204); 5 x H x (L+W)/(L x W) could not be confirmed from the text."
+  },
+  {
+   "id": "necb-duct-leakage-test",
+   "question": "Equation is missing from src-05.txt (line 76); Lmax = CL x (P/249)^0.65 could not be confirmed. Table 5.2.2.4. cells do match lines 89-116."
+  },
+  {
+   "id": "necb-fan-power-constant-volume",
+   "question": "Equation is missing from src-05.txt (line 256); W = 0.001 x F x SP / eta is dimensionally right but unconfirmed. Plain text has a stray double comma (\"in watts,,\")."
+  },
+  {
+   "id": "necb-swh-pipe-insulation",
+   "question": "Table 6.2.3.1. is scrambled (src-06.txt lines 1098-1152): only six thickness values appear (25.4, 38.1, 38.1, 63.5, 76.2, 88.9) for ten diameter rows, so merged cells cannot be mapped. Please confirm against the laid-out table that conditioned space is 25.4/25.4/25.4/38.1/38.1 and unconditioned is 38.1 (runouts)/63.5/63.5/76.2/88.9."
+  },
+  {
+   "id": "necb-swh-equipment-efficiency",
+   "question": "Table 6.2.2.1. is scrambled (src-06.txt lines 599-979). Every formula and limit in the rule table appears in the text, but the column placement of several cells cannot be confirmed: \"<= 454\" (Vr or Vs) for gas > 22 to 30.5 kW and oil > 30.5 to 41 kW, \"<= 7.6\" and \">= 310\" for gas instantaneous, \"> 76\" for oil storage, \"< 37.8 / >= 37.8\" for oil instantaneous."
+  },
+  {
+   "id": "necb-heat-rejection-efficiency",
+   "question": "Table 5.2.12.2. is scrambled (src-05.txt lines 1354-1472). All nine limits appear and their pairing matches the equivalent ASHRAE 90.1 values, but the pairing of 0.019/0.016 to propeller evaporative condensers (R-717/R-448A) and of 0.013/0.026 to propeller towers and fluid coolers could not be read directly from row and column."
+  },
+  {
+   "id": "necb-hvac-equipment-efficiency",
+   "question": "Captions of Tables 5.2.12.1.-A to -K match the list in the rule (src-05.txt line 1337), but the text is cut before Tables -L to -P, so the descriptions for L, M (heat pump and heat-recovery chiller packages), N (boilers), O (furnaces, duct furnaces, unit heaters) and P (other fuel-burning equipment) could not be checked."
+  },
+  {
+   "id": "necb-perf-air-leakage-adjust",
+   "question": "The equation in Sentence 8.4.2.9.(2) is missing from the text (src-07.txt lines 221-224 show only 'where'). The rule's IAGW = C × I75Pa × S / AAGW agrees with the variable definitions at lines 225-241 but the formula itself could not be read; confirm against the printed code."
+  },
+  {
+   "id": "necb-swh-objectives",
+   "question": "Table 6.5.1.1. and Table 7.5.1.1. are scrambled; a grep of the table regions (src-06.txt lines 1330-1500 and 1636-1690) found only OE1.1 attributions (37 hits), which supports 'all under OE1.1' for both necb-swh-objectives and necb-elec-objectives, but rows were not read one by one."
+  },
+  {
+   "id": "necb-perf-ref-hvac-by-space-type",
+   "question": "Table 8.4.4.7.-A: the rule (and its note) put the sentence 'where the reference is a single zone, it can be divided into multiple units matching the proposed units' in the Industrial Area row. In the scrambled text (src-07.txt lines 750-777) Industrial reads 'All sizes / System 3' and that sentence comes directly after the Residential/Accommodation row's 'All sizes', ahead of the heated-only/System 1 text, which suggests it belongs to the Residential row. Cannot confirm the cell from the scrambled table; not changed. Check against the printed table."
+  },
+  {
+   "id": "necb-perf-ref-outside-air-cooling",
+   "question": "Table 8.4.4.12.: the 'Applicable Article' cells are blank in the text (src-07.txt lines 1125-1146), so the mapping (Systems 1, 3, 4, 6 and heat pumps -> 5.2.2.8.; Systems 2 and 5 -> 5.2.2.9.) could not be verified. Not changed."
+  },
+  {
+   "id": "necb-perf-ref-air-source-heat-pump",
+   "question": "Table 8.4.4.13. is scrambled (src-07.txt lines 1197-1224); the reading 'Systems 1 and 3 to 6: packaged unitary rooftop heat pump, constant volume; System 2: see Table 8.4.4.7.-B' is the likely one but whether 'See Table 8.4.4.7.-B' covers all System 2 columns or only the auxiliary heating column cannot be confirmed."
+  },
+  {
+   "id": "necb-perf-curve-chiller-capacity",
+   "question": "Tables 8.4.5.5.-A, -B and -C are scrambled (src-07.txt lines 1803-1906, 1946-2005, 2041-2150): the air-cooled Screw and Centrifugal rows are interleaved, so I could not confirm from the text alone that the values belong to Screw and the dashes to Centrifugal (the rule assumes so, which is the plausible reading). Same applies to necb-perf-curve-chiller-part-load and necb-perf-curve-chiller-temperature. All values are present and in the rule order otherwise."
+  },
+  {
+   "id": "necb-perf-curve-absorption-steam",
+   "question": "Table 8.4.5.8.-C column headers are scrambled (src-07.txt lines 2429-2469: headers read c, d, a, b, then e, f). The rule assigns a=0.652273/1.65875, b=0, c=0, d=-0.000545/-0.29, e=0.000055/0.00025, f=0; the value order supports this but the column mapping cannot be confirmed from the text."
+  },
+  {
+   "id": "necb-admin-hvac-swh-documents",
+   "question": "Meaning is correct, but the rule cites only Division C 2.2.2.5.(1) while its service water heating half comes from 2.2.2.6.(1) (src-08.txt lines 1376-1382). source has room for one Article, so left unchanged."
+  },
+  {
+   "id": "necb-divc-defined-terms",
+   "question": "Meaning is correct, but the symbols and abbreviations half comes from Division C 1.2.2.1.(1) (src-08.txt lines 1200-1202), not the cited 1.2.1.2.(1). Left unchanged."
+  }
+ ],
+ "not_covered_other_codes": [
+  "NFC Div B 2.1.5.1.(3): portable extinguishers must be selected and installed following NFPA 10, unless the Code requires otherwise (src-01.txt 1292-1294)",
+  "NFC Div B 2.1.5.1.(4): extinguishers must meet the applicable CAN/ULC performance standards S503, S504, S507, S512-M, S554, S566 (src-01.txt 1295-1304)",
+  "NFC Div B 2.1.5.1.(5): extinguishers must be rated and identified following CAN/ULC-S508 (src-01.txt 1305-1307)",
+  "NFC Div B 2.1.5.1.(6): an extinguisher near a fire hazard must be placed so it can be reached without undue risk to the operator (src-01.txt 1313-1314)",
+  "NFC Div B 2.1.5.1.(7): extinguishers subject to corrosion must not be installed in a corrosive environment without corrosion protection (src-01.txt 1315-1316)",
+  "4.2.7.5.(3) (src-05.txt 669-671): where liquids with different flash points share one individual storage area, the limit is that of the liquid with the lowest flash point; no rule in this batch states it.",
+  "4.2.7.5.(4) (src-05.txt 672-685): mixed solid-pile/rack storage in one fire compartment must satisfy a sum-of-ratios formula against the Table A/B limits; no rule in this batch states it.",
+  "4.2.7.5.(2): no limit on total quantity per fire compartment where a building or part designed for liquid storage is separated by a 4 h firewall or by spatial separation to the NBC (src-05.txt lines 662-667); no rule in this batch mentions it (Sentences (1)-(2) may sit in the previous batch).",
+  "4.4.1.2.(3): commissioning test must be done at installation, after backfill/surfacing (underground) or final surface materials (sumps) and before service (src-07.txt lines 24-32); not in this batch, may be in the next",
+  "4.4.1.2.(4): in-service monitoring frequency counts from the commissioning test date (src-07.txt lines 38-39)",
+  "4.4.1.2.(5): act immediately when a leak is suspected (src-07.txt line 40 onward)",
+  "4.4.1.1.(2): Section 4.4. does not apply to storage tanks taken out of service under Subsection 4.3.16. (src-07.txt lines 8-9) - only relevant if no rule outside this batch covers 4.4.1.1.",
+  "4.4.1.2.(2): the methods in the tables must conform to Subsections 4.4.2. to 4.4.4. (src-07.txt lines 22-23) - not stated as a rule, though the method rules exist.",
+  "5.6.1.11.(4) (src-10.txt lines 1542-1545): tanks, piping and reservoirs that once held flammable or combustible liquids or flammable gases must be purged with inert materials before demolition; no rule in this batch covers it (may sit in the next batch).",
+  "5.6.1.11.(1) to (3) (src-10.txt 1533-1541): tanks at a demolition site must be taken out of service under Subsection 4.3.16., drained and removed before demolition, or identified and removed as soon as possible. Only Sentence (4) is in this batch; these may be covered in the previous batch.",
+  "NPC Div B 2.2.7.4.(1): copper tube must meet ASTM B88 (seamless water tube) or ASTM B306 (DWV drainage tube); no rule in the batch states this (src-02.txt lines 890-892)",
+  "NPC Div. B 2.4.5.1.(6) (src-03.txt lines 218-223): a domestic dishwasher with a drainage pump that discharges directly into the fixture outlet pipe of an adjacent kitchen sink or disposal unit must have its discharge line rise to just under the counter and connect on the inlet side of the sink trap with a Y fitting, or to the disposal unit. No rule in this batch covers it (it may sit in the next batch).",
+  "2.4.5.1.(1)-(5) (src-03.txt lines 201-217): every fixture needs its own trap, the shared-trap allowances, and the 38 mm interceptor water seal are not restated in this batch (only Sentence (6) is); they may be in the preceding batch.",
+  "2.5.6.5.(4) vent terminal clearances (1 m above / 3.5 m from air inlets, openable windows, doors; 2 m above / 3.5 m from occupied roof; 2 m above ground; 1.8 m from property line) - src-04.txt lines 1070-1077; no rule in this batch (may be in the next batch)",
+  "2.5.6.5.(5) vent through roof must end at least 150 mm above roof or ponded storm water and be flashed - src-04.txt lines 1079-1084; no rule in this batch (may be in the next batch)",
+  "2.5.6.5.(6) frost closure protection for vent through roof (enlarge one NPS and to at least NPS 3, insulate, or other protection) - src-04.txt lines 1085-1090; no rule in this batch (may be in the next batch)",
+  "Division B 3.2.1.2.(2): joints between envelope components (expansion or construction joints, joints between walls and doors or fenestration) must be insulated so the insulation is continuous across them (src-02.txt lines 23-25). No rule in this batch covers it; it may be in the next batch.",
+  "3.2.1.1.(1)-(2) Protection of insulation materials (src-02.txt lines 4-13): not in this batch; may sit in the previous batch.",
+  "3.2.1.2.(1) Ducts, chases and electrical components placed in and parallel to the envelope must not raise its U-value (src-02.txt lines 18-22): not in this batch; may sit in the previous batch."
  ]
 }
