@@ -1,0 +1,188 @@
+{
+ "key": "NL|happyvalleygoosebay",
+ "doc": "Town of Happy Valley-Goose Bay Building and Occupancy Regulations, 2013 (the copy on the town's website carries a 'Public Consultation Package, November 2013' footer and the signed adoption page)",
+ "adopted": "Signed and in effect 17 December 2013. It repealed the town's Building Regulations of 22 February 2001",
+ "read_on": "2026-12-25",
+ "pages": 9,
+ "articles": 18,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "13(a)(i)",
+   "v": "The town adopts the National Building Code of Canada and its supplements 'as adopted pursuant to the Fire Protection Services Regulations' of the province, as part of the regulations as if repeated in full. No edition is named: 'successive future editions of the National Building Code shall replace the current code in effect'. The National Fire Code and the NFPA 101 Life Safety Code are adopted the same way.",
+   "q": "Successive future editions of the National Building Code shall replace the current code in effect",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, current edition as adopted by the province",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "13(a); 4(a)",
+   "v": "Yes. The code applies 'to all Permits issued under these Regulations', and no one may carry out any building without a building permit. Nothing excepts houses.",
+   "q": "adopts the following as being applicable to all Permits issued under these Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4; 5; 8",
+   "v": "A building permit is required for all new construction, for extensions, additions, repair, relocation and demolition of existing buildings, and for building, moving or repairing a fence. 'Repair' does not include maintenance or improvement work that affects only the interior or does not materially change the outside appearance or use. The application gives owner, builder, use, plans with dimensions and height in duplicate, the lot, and where applicable proof of the province's fire and life safety plan review. A building permit expires unless construction starts within six months of issue.",
+   "q": "Any Building Permit shall expire unless Building construction is started within six months from the date of issue",
+   "t": [
+    {
+     "p": "permit.expires-if-not-started-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9(c)",
+   "v": "The town does not inspect. Council 'will not undertake a process of site inspections of the property for the purposes of a Permit under this regulation either during or after construction', and no permit is to be read as a guarantee by the town of oversight, site inspections or assurance of building construction.",
+   "q": "will not undertake a process of site inspections of the property for the purposes of a Permit under this regulation either during or after construction",
+   "t": [
+    {
+     "p": "municipal-inspection",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4(c) to (e); 6",
+   "v": "No building that has been erected, altered, extended or repaired may be occupied until an occupancy permit is issued, and none may change use without one. Before the occupancy permit: a final electrical certificate if electrical work was done; where the province reviewed fire and life safety, proof of its permits, including an accessibility inspection order and a fire and life safety inspection under the town fire chief; proof that ditches, driveways and culverts were installed as permitted; and completion of the building permit's other conditions. A conditional occupancy permit is possible where there is no immediate hazard.",
+   "q": "No Building erected, constructed, changed, altered, extended or repaired shall be occupied in whole or in part until an occupancy Permit has been issued",
+   "t": [
+    {
+     "p": "occupancy-permit",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "6(c)(iv)",
+   "v": "A civic address must be posted in a location clearly visible from the street before an occupancy permit is issued.",
+   "q": "Posting of a civic address in a location clearly visible from the street",
+   "t": [
+    {
+     "p": "street-number",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2(k); 4(e); 6(d)",
+   "v": "'Vacant' means a dwelling or structure that has been unoccupied and not maintained for 6 months or more. A building that has been vacant needs an occupancy permit before it is occupied again, and for that a professional engineer or architect registered in the province must give written assurance that the building is in good condition and repair under the provincial Occupancy and Maintenance Regulations.",
+   "q": "A written assurance by a professional engineer or architect registered in the Province of Newfoundland and Labrador that the Building is currently in good condition and repair",
+   "t": [
+    {
+     "p": "vacant-building.engineer-assurance-before-reoccupancy",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building unoccupied and not maintained for 6 months or more"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7",
+   "v": "Council may require a financial guarantee covering the cost of completing a permit's requirements, and may use it to remedy what is not completed in time; any excess is returned.",
+   "q": "Any excess funds not necessary for the remediation of the deficiency shall be returned to the depositor of the financial guarantee"
+  },
+  {
+   "s": "other",
+   "art": "10",
+   "v": "Demolition under a permit must include fencing or barriers around the building to keep the public out, keeping materials and debris within the property, removal of all foundation and footings, disposal in an approved location, and backfilling with suitable material graded to match, with a ground cover such as seed or sod.",
+   "q": "Erection of fencing or barriers surrounding the Building to be demolished to restrict public access to the site",
+   "t": [
+    {
+     "p": "demolition.site-fenced",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.foundation-removed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "11",
+   "v": "The permit holder must keep the site clean and remove rubbish in a timely way; immediately after the work ends or the permit lapses, remove all unused materials, construction trailers and debris and restore the site; and keep all excavated material on the property, not on any street or public property without the town's written approval.",
+   "q": "All excavated material shall be contained on the subject property and not placed or stored on any street or public property"
+  },
+  {
+   "s": "other",
+   "art": "14; 15",
+   "v": "Council may revoke a permit for non-compliance, when construction is discontinued for one year, where the permit was issued in error or on incorrect information, or where continuing becomes dangerous. Breaches can bring a stop order, an order under the Municipalities Act, a violation notice or ticket, and penalties under the provincial Occupancy and Maintenance Regulations and the Urban and Rural Planning Act.",
+   "q": "When construction is discontinued for a period of one year"
+  }
+ ],
+ "notes": "Read in full from the 9-page copy on the town's website. Every page carries the footer 'Public Consultation Package, Building and Occupancy Regulations November 2013', and the last page carries the adoption date of 17 December 2013 and the signature block; the record takes the text as the regulations adopted. The regulations are procedural. They have no building rule of their own on foundations, concrete block, alarms, sprinklers, party walls, cladding, excavation fences or mobile homes; the town's development regulations were not read here."
+}
