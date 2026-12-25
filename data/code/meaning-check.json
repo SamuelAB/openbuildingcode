@@ -2,7 +2,7 @@
  "checked": "2026-12-25",
  "source": "National Building Code of Canada 2020, NRC archive PDF (text and table layout)",
  "method": "Every Part 9 rule was read twice against the cited Article, Sentence by Sentence, by two independent AI readers. The second reader verified each change the first proposed and rechecked table values, thresholds, exceptions and the machine-readable conditions. A change was kept only with the line numbers of the official text that support it.",
- "limits": "Both readers are AI models, not code professionals. The check covers Part 9 only. Sentences that no rule mentions are listed under not_covered and are not yet written.",
+ "limits": "Both readers are AI models, not code professionals. Part 9 was read twice; Divisions A and C and Parts 1 to 8 of Division B were read once (December 25, 2026). The Fire, Plumbing and Energy codes have not had this check. Sentences that no rule mentions are listed under not_covered and are not yet written.",
  "totals": {
   "rules_checked": 737,
   "rules_changed": 148,
@@ -1463,5 +1463,771 @@
   "No whole Article in 9.36.5.2. to 9.36.8.11. is without a rule.",
   "9.36.5.10.(8) (line 129768-129769): the house as built must sit within 22.5 degrees of the orientation used in the model; no rule mentions it.",
   "9.36.7.3.(9) (lines 130757-130762): for tier modelling the untested airtightness is 3.2 ACH50 or a design value until measured; tiers-calc cites only (1) to (8)."
+ ],
+ "parts": {
+  "part9": {
+   "rules_checked": 737,
+   "rules_changed": 148,
+   "changes": 155,
+   "passes": 2
+  },
+  "other_parts": {
+   "rules_checked": 2069,
+   "rules_changed": 72,
+   "changes": 72,
+   "passes": 1,
+   "by_kind": {
+    "missing-exception": 22,
+    "scope": 24,
+    "structured": 3,
+    "wrong": 9,
+    "source": 7,
+    "force": 7
+   }
+  }
+ },
+ "fixes_other_parts": [
+  {
+   "rule": "p3-nc-combustible-cladding",
+   "article": "3.1.5.5.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule made a CAN/ULC-S134 test the only way to satisfy the fire-spread criteria. Sentence (4) accepts wall assemblies built to Section D-6 of Appendix D as meeting Clause (1)(b) without that test.",
+   "official_lines": "3.1.5.5.(1)(b) and (4), lines 13938-13947 and 13956-13957 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-nc-combustible-wall-components",
+   "article": "3.1.5.6.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule gave only two ways to qualify (S134 test limits or 25 mm masonry/concrete). Sentence (2) also accepts assemblies built to Section D-6 of Appendix D as meeting the test limits.",
+   "official_lines": "3.1.5.6.(1)(b) and (2), lines 13968-13974 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-fire-damper-waived-branch",
+   "article": "3.1.8.8.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule said the small-duct waiver covers ducts serving 'air-conditioning or heating units', which lets in heating-only units. The code allows only air-conditioning units or combined air-conditioning and heating units; the reworded list also makes clear the 0.013 m² limit belongs to that option alone.",
+   "official_lines": "3.1.8.8.(2)(a)(i), (a)(ii), (b): /tmp/nbc/nbc.txt lines 15236-15249"
+  },
+  {
+   "rule": "p3-closure-wired-glass-untested",
+   "article": "3.1.8.16.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule let Appendix D wired glass go untested in any vertical fire separation. The code gives this only to wired glass 'permitted by Sentence (1)', that is in separations rated not more than 1 h (and subject to the exit limits).",
+   "official_lines": "3.1.8.16.(1) and (2): /tmp/nbc/nbc.txt lines 15431-15438"
+  },
+  {
+   "rule": "p3-fireblock-floor-roof-unsprinklered",
+   "article": "3.1.11.5.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule was keyed to the building being unsprinklered (when: sprinklered=false), so it vanished for sprinklered buildings. The code keys it to concealed spaces in which sprinklers are not installed, whatever the building; plain text clarified and the when clause removed.",
+   "official_lines": "3.1.11.5.(1), nbc.txt lines 15979-15988"
+  },
+  {
+   "rule": "p3-size-a1-1storey-sprinklered",
+   "article": "3.2.2.22.",
+   "kind": "structured",
+   "pass": 1,
+   "what": "`require` capped the building's occupant_load at 300. The code caps only the occupant load of the auditorium floor at 300, as the plain text already says; a building with more people elsewhere would be wrongly failed.",
+   "official_lines": "3.2.2.22.(1)(e), nbc.txt line 17329"
+  },
+  {
+   "rule": "p3-size-a1-1storey-limited-sprinklered-ratings",
+   "article": "3.2.2.21.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Plain text said floors 'rated 45 min' with no direction; the code sets 45 min as a minimum (require already said 'at least').",
+   "official_lines": "3.2.2.21.(2)(a)-(b), nbc.txt lines 17310-17316"
+  },
+  {
+   "rule": "p3-size-a3-2storey-sprinklered-ratings",
+   "article": "3.2.2.31.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Plain text dropped the rating requirement for loadbearing walls, columns and arches and kept only the heavy-timber arch allowance; the code requires them rated as the supported assembly (require already said so).",
+   "official_lines": "3.2.2.31.(2)(c), nbc.txt lines 17590-17592"
+  },
+  {
+   "rule": "p3-size-b1-sprinklered-any",
+   "article": "3.2.2.36.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule said every building of this group 'must be noncombustible and sprinklered throughout' as an absolute. The code makes this the default only when the building does not fit one of the alternative options in Article(s) 3.2.2.37. (some of which allow combustible construction, and for Group C under 3.2.2.50. no sprinklers).",
+   "official_lines": "3.2.2.36.(1), lines 17673-17674 in /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-b2-sprinklered-any",
+   "article": "3.2.2.38.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule said every building of this group 'must be noncombustible and sprinklered throughout' as an absolute. The code makes this the default only when the building does not fit one of the alternative options in Article(s) 3.2.2.39. to 3.2.2.41. (some of which allow combustible construction, and for Group C under 3.2.2.50. no sprinklers).",
+   "official_lines": "3.2.2.38.(1), lines 17719-17720 in /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-b3-sprinklered-any",
+   "article": "3.2.2.42.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule said every building of this group 'must be noncombustible and sprinklered throughout' as an absolute. The code makes this the default only when the building does not fit one of the alternative options in Article(s) 3.2.2.43. to 3.2.2.46. (some of which allow combustible construction, and for Group C under 3.2.2.50. no sprinklers).",
+   "official_lines": "3.2.2.42.(1), lines 17795-17796 in /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-c-sprinklered-any",
+   "article": "3.2.2.47.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule said every building of this group 'must be noncombustible and sprinklered throughout' as an absolute. The code makes this the default only when the building does not fit one of the alternative options in Article(s) 3.2.2.48. to 3.2.2.55. (some of which allow combustible construction, and for Group C under 3.2.2.50. no sprinklers). Also added the two alternative options present in this batch (3.2.2.50. and 3.2.2.51.) to overridden_by, which listed only 3.2.2.47.(3), 3.2.2.48. and 3.2.2.49.",
+   "official_lines": "3.2.2.47.(1), lines 17891-17892 in /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-d-any-size",
+   "article": "3.2.2.56.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The plain text stated the sprinkler requirement as absolute, while Clause (2)(a) makes it subject to Sentences 3.2.2.7.(1) and 3.2.2.18.(2); the rule's own require entry and the sibling rules for 3.2.2.52. and 3.2.2.55. already carry this pointer. Minor.",
+   "official_lines": "3.2.2.56.(2)(a), /tmp/nbc/nbc.txt lines 18296-18297 (compare 3.2.2.52.(1)(a) at 18104-18105)"
+  },
+  {
+   "rule": "p3-size-f1-1-storey-construction",
+   "article": "3.2.2.75.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The rule cites Sentence (2), but Article 3.2.2.75. has only Sentence (1), which both sets the 1 storey / 800 m2 limits and permits combustible or noncombustible construction.",
+   "official_lines": "3.2.2.75.(1), lines 18963-18969 of /tmp/nbc/nbc.txt (next Article starts at 18971)"
+  },
+  {
+   "rule": "p3-size-f2-sprinklered-4-storeys-increased-area-construction",
+   "article": "3.2.2.77.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The rule states two things: the building must be sprinklered throughout, and its construction type. It cites only Sentence (2), but the sprinkler condition is in Sentence (1)(a); Sentence (2) gives only the construction type.",
+   "official_lines": "3.2.2.77.(1)(a) and (2), lines 18990-19000 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-f2-sprinklered-4-storeys-construction",
+   "article": "3.2.2.79.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The rule states two things: the building must be sprinklered throughout, and its construction type. It cites only Sentence (2), but the sprinkler condition is in Sentence (1)(a); Sentence (2) gives only the construction type.",
+   "official_lines": "3.2.2.79.(1)(a) and (2), lines 19081-19092 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-f2-sprinklered-2-storeys-construction",
+   "article": "3.2.2.81.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The rule states two things: the building must be sprinklered throughout, and its construction type. It cites only Sentence (2), but the sprinkler condition is in Sentence (1)(a); Sentence (2) gives only the construction type.",
+   "official_lines": "3.2.2.81.(1)(a) and (2), lines 19161-19170 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-f3-sprinklered-6-storeys-construction",
+   "article": "3.2.2.84.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The rule states two things: the building must be sprinklered throughout, and its construction type. It cites only Sentence (2), but the sprinkler condition is in Sentence (1)(a); Sentence (2) gives only the construction type.",
+   "official_lines": "3.2.2.84.(1)(a) and (2), lines 19284-19298 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-f2-3-storeys-ratings",
+   "article": "3.2.2.78.",
+   "kind": "structured",
+   "pass": 1,
+   "what": "The plain text correctly gives the 1-storey fire-retardant-treated wood roof waiver, but the `require` entry stated the 45 min roof rating with no exception, so the two disagreed.",
+   "official_lines": "3.2.2.78.(2)(c), lines 19067-19071 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-size-f3-1-storey-area-1-street",
+   "article": "3.2.2.89.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule gave the 5 600 m² limit for any Group F, Division 3 building facing 1 street, with no storey condition in the text or in when. The code gives this area only for a building not more than 1 storey high (heavy timber or noncombustible construction).",
+   "official_lines": "3.2.2.89.(1)(a) and (b)(i), /tmp/nbc/nbc.txt lines 19486-19492"
+  },
+  {
+   "rule": "p3-size-f3-1-storey-area-2-streets",
+   "article": "3.2.2.89.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule gave the 7 000 m² limit for any Group F, Division 3 building facing 2 streets, with no storey condition in the text or in when. The code gives this area only for a building not more than 1 storey high (heavy timber or noncombustible construction).",
+   "official_lines": "3.2.2.89.(1)(a) and (b)(ii), /tmp/nbc/nbc.txt lines 19486-19492"
+  },
+  {
+   "rule": "p3-size-f3-1-storey-area-3-streets",
+   "article": "3.2.2.89.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule gave the 8 400 m² limit for any Group F, Division 3 building facing 3 streets, with no storey condition in the text or in when. The code gives this area only for a building not more than 1 storey high (heavy timber or noncombustible construction).",
+   "official_lines": "3.2.2.89.(1)(a) and (b)(iii), /tmp/nbc/nbc.txt lines 19486-19492"
+  },
+  {
+   "rule": "p3-facing-openings-between-compartments",
+   "article": "3.2.3.14.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said Do equals the larger required limiting distance when the walls face squarely. The formula is Do = 2D - (angle/90 x D): parallel facing walls (0 degrees) need twice the larger limiting distance, and Do only drops to D at a 90 degree corner.",
+   "official_lines": "3.2.3.14.(1), nbc.txt lines 22330-22353 (formula is an image; read from PDF page 229: Do = 2D - (theta/90 x D), not less than 1 m)"
+  },
+  {
+   "rule": "p3-exterior-exit-door-other-compartment",
+   "article": "3.2.3.13.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said the opening must be 'less than 3 m' from the exit door; the code says 'within 3 m', so an opening exactly 3 m away is also caught (the two sibling rules already say 'within 3 m').",
+   "official_lines": "3.2.3.13.(3), nbc.txt lines 22312-22315"
+  },
+  {
+   "rule": "p3-walkway-heavy-timber",
+   "article": "3.2.3.19.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "'Such a walkway' follows the mass timber rule and reads as if the heavy timber option covers only that case; Sentence (4) also covers walkways joined to a building that must be noncombustible.",
+   "official_lines": "3.2.3.19.(4), nbc.txt lines 22447-22452"
+  },
+  {
+   "rule": "p3-alarm-call-fd-notice",
+   "article": "3.2.4.7.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule waived the notice whenever the system \"does not have to notify the fire department\". The code waives it only where Sentence (1) applies (single-stage system, assembly building, occupant load over 300); a partly sprinklered building whose system notifies the fire department under Sentence (2) because it has waterflow devices still needs the notice.",
+   "official_lines": "3.2.4.7.(5), with (1) and (2): /tmp/nbc/nbc.txt lines 22649-22654 and 22660-22665"
+  },
+  {
+   "rule": "p3-standpipe-low-pressure",
+   "article": "3.2.5.9.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "The rule said fire department equipment must deliver full demand at 690 kPa \"there\", which reads as the sprinkler riser base named just before. The code sets the 690 kPa point at the topmost hose connection of the standpipe.",
+   "official_lines": "3.2.5.9.(4)(c), nbc.txt lines 23395-23405"
+  },
+  {
+   "rule": "p3-extinguishers-b1-secure",
+   "article": "3.2.5.16.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule made the key or remote-release condition apply to secure areas as well as locked cabinets. In the code the condition (identical keys for all cabinets, or remote releases) attaches only to lockable cabinets; secure areas are allowed without it.",
+   "official_lines": "3.2.5.16.(2), /tmp/nbc/nbc.txt lines 23606-23611"
+  },
+  {
+   "rule": "p3-conductor-protection-scope",
+   "article": "3.2.7.10.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule read as if fire alarm and emergency lighting wiring needs this protection in any building; the code limits all three items in Clause (1)(a) to buildings within Article 3.2.6.1. (high buildings). It also dropped that Sentences (7) and (9) cut the protected run short.",
+   "official_lines": "3.2.7.10.(1)(a) and (5), lines 24070-24082, 24102-24106"
+  },
+  {
+   "rule": "p3-floor-opening-separation",
+   "article": "3.2.8.1.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule stated the edge separation as absolute; the code opens with exceptions for Article 3.2.8.2. and for floors inside a dwelling unit under Sentence 3.3.4.2.(3), and the second is mentioned nowhere in the batch.",
+   "official_lines": "3.2.8.1.(1), lines 24142-24149; 3.3.4.2.(3), lines 25561-25566"
+  },
+  {
+   "rule": "p3-barrier-free-zones-option",
+   "article": "3.3.1.7.",
+   "kind": "force",
+   "pass": 1,
+   "what": "Rule said each zone 'must hold people with physical disabilities'; the code requires that each zone be able to accommodate them, and sets the travel distance by the zone's occupancy.",
+   "official_lines": "3.3.1.7.(1)(b), lines 24542-24549"
+  },
+  {
+   "rule": "p3-door-swing-vertical-axis",
+   "article": "3.3.1.11.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule stated the vertical-axis swing as absolute; the code exempts doors of storage suites of 28 m2 or less in warehousing buildings (Sentence (5)) and the sliding doors allowed by Article 3.3.1.12.",
+   "official_lines": "3.3.1.11.(1) and (5), lines 24622-24624, 24634-24635"
+  },
+  {
+   "rule": "p3-guard-required",
+   "article": "3.3.1.18.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule gave 1 070 mm as the guard height everywhere. Sentence (1) opens with an exception for Article 3.3.2.9., which sets other (lower) guard heights in assembly seating; only the Sentence (5) exception had its own rule.",
+   "official_lines": "3.3.1.18.(1), lines 24772-24783 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "p3-garage-edge-protection",
+   "article": "3.3.5.4.",
+   "kind": "force",
+   "pass": 1,
+   "what": "The rule listed \"a curb, a guard and a vehicle guardrail, or a full-height wall\" in one run, which can be read as three alternatives (curb alone). The code requires curb AND guard AND vehicle guardrail together, or a full-height wall; the curb must also be continuous. Low severity: wording made unambiguous, no number changed.",
+   "official_lines": "3.3.5.4.(6)(a),(b), /tmp/nbc/nbc.txt lines 25774-25780"
+  },
+  {
+   "rule": "p3-two-exits",
+   "article": "3.4.2.1.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule states 2 exits as absolute with an unconditional min of 2; Sentence (1) begins 'Except as permitted by Sentences (2) to (4)' (single-exit option, dwelling units).",
+   "official_lines": "3.4.2.1.(1), lines 26101-26102"
+  },
+  {
+   "rule": "p3-horizontal-exits-half",
+   "article": "3.4.1.6.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule states the one-half limit as absolute; Sentence (1) is 'Except as permitted by Sentence (2)' (two thirds for patients' sleeping rooms in a hospital or nursing home with treatment).",
+   "official_lines": "3.4.1.6.(1)-(2), lines 26063-26067"
+  },
+  {
+   "rule": "p3-exit-width-per-person",
+   "article": "3.4.3.2.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule applied the 6.1 / 8 / 9.2 mm factors to all assembly use including Group A, Division 4; Sentence (1) is 'Except as permitted by Sentence (3)', which gives Division 4 its own 1.8 / 2.4 mm factors.",
+   "official_lines": "3.4.3.2.(1) and (3), lines 26405-26415, 26419-26435"
+  },
+  {
+   "rule": "p3-exit-min-widths-b2",
+   "article": "3.4.3.2.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said stairs are 1 100 mm 'if serving more than 2 storeys above or 1 storey below'; the table note is more than 2 storeys above or MORE THAN 1 storey below. A stair serving exactly 1 storey below stays at 900 mm.",
+   "official_lines": "Table 3.4.3.2.-B notes (2) and (3), lines 26598-26599"
+  },
+  {
+   "rule": "p3-exit-min-widths-b3",
+   "article": "3.4.3.2.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said stairs are 1 100 mm 'if serving more than 2 storeys above or 1 storey below'; the table note is more than 2 storeys above or MORE THAN 1 storey below. A stair serving exactly 1 storey below stays at 900 mm.",
+   "official_lines": "Table 3.4.3.2.-B notes (2) and (3), lines 26598-26599"
+  },
+  {
+   "rule": "p3-exit-fire-separation",
+   "article": "3.4.4.1.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule states the exit separation as absolute ('every exit', 'never less than 45 min'); Sentence (1) lists exceptions in Sentences (2), 3.3.5.4.(3), 3.4.4.2.(2) and 3.4.4.3.(1), e.g. an exterior exit passageway at least 50% open with a stair at each end.",
+   "official_lines": "3.4.4.1.(1), lines 26646-26651; 3.4.4.3.(1), lines 26702-26705"
+  },
+  {
+   "rule": "p3-exit-not-through-lobby",
+   "article": "3.4.4.2.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule states the ban as absolute; Sentence (1) is 'Except as permitted by Sentence (2)', which lets one exit lead through a lobby under conditions.",
+   "official_lines": "3.4.4.2.(1)-(2), lines 26661-26664"
+  },
+  {
+   "rule": "p3-exit-through-lobby",
+   "article": "3.4.4.2.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule dropped condition (2)(e): the lobby itself must meet the requirements for exits (with listed relaxations). Following the rule as written, an ordinary unprotected lobby would qualify.",
+   "official_lines": "3.4.4.2.(2)(e), lines 26681-26694"
+  },
+  {
+   "rule": "p3-flight-max-rise-b2",
+   "article": "3.4.6.3.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Title said 'care occupancies', but the 2.4 m limit applies to exit flights in Group B, Division 2, which is the treatment occupancy (care is Division 3). The plain text was already right; only the title misdirects.",
+   "official_lines": "3.4.6.3.(1), nbc.txt lines 26844-26846"
+  },
+  {
+   "rule": "p3-exit-guard-openings",
+   "article": "3.4.6.6.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said a 100 mm ball must not pass; the code bars openings that pass a sphere of MORE than 100 mm, so an opening of exactly 100 mm is allowed (matches the rule's own guard_gap max 100).",
+   "official_lines": "3.4.6.6.(5), nbc.txt lines 26982-26984"
+  },
+  {
+   "rule": "p3-door-hardware-height-c11",
+   "article": "3.4.6.16.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule gave the 900-1 100 mm height as absolute; the code exempts the keyed or special locks allowed on bank and retail doors by Sentence 3.4.6.17.(9).",
+   "official_lines": "3.4.6.16.(7), lines 27346-27348; 3.4.6.17.(9), lines 27384-27398"
+  },
+  {
+   "rule": "p3-maglock-signs-delay",
+   "article": "3.4.6.16.",
+   "kind": "force",
+   "pass": 1,
+   "what": "Rule read as if a test bypass switch is required; the code only sets conditions where one is installed, and says the switch may block the alarm release during the test.",
+   "official_lines": "3.4.6.16.(5)(g) to (k), lines 27274-27289"
+  },
+  {
+   "rule": "p3-maglock-care-signs",
+   "article": "3.4.6.16.",
+   "kind": "force",
+   "pass": 1,
+   "what": "Rule read as if a test bypass switch is required; the code applies the signalling rule only where a bypass switch is provided.",
+   "official_lines": "3.4.6.16.(6)(d) to (g), lines 27324-27344"
+  },
+  {
+   "rule": "p3-access-path-exempt-small-upper",
+   "article": "3.8.2.3.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule said the other level counts if it holds facilities integral to \"its\" main function, which reads as the function of that upper or lower level. The code ties the test to the principal function of the entrance level.",
+   "official_lines": "3.8.2.3.(2)(g)(iii), /tmp/nbc/nbc.txt lines 28790-28799"
+  },
+  {
+   "rule": "p3-access-door-force",
+   "article": "3.8.3.6.",
+   "kind": "structured",
+   "pass": 1,
+   "what": "The machine-readable limit set one maximum of 38 N for every door, so an interior swinging or sliding door at up to 38 N would pass. The code allows 38 N only for exterior swinging doors and 22 N for interior swinging and sliding doors. The plain text was already right; the single 38 N clause is replaced by a manual check stating both limits (no new fact names).",
+   "official_lines": "3.8.3.6.(8)(a) to (c), /tmp/nbc/nbc.txt lines 29262-29268"
+  },
+  {
+   "rule": "gen-b-application",
+   "article": "1.1.1.1.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule said Division B applies to every building. Article 1.1.1.1. of Division B only says Part 1 of Division B applies to every building; Parts 2 to 6 and 9 apply only to the buildings named in Division A 1.3.3.2. to 1.3.3.5.",
+   "official_lines": "Div B 1.1.1.1.(1) lines 3729-3730; 1.1.2.1.(1) lines 3739-3743; Div A 1.3.3.1. to 1.3.3.5. lines 1371-1442"
+  },
+  {
+   "rule": "gen-energy-scope",
+   "article": "2.2.8.1.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule said 'residential buildings whose common spaces are at most 20% of floor area'. The code limits it to buildings that hold only dwelling units plus common spaces of at most 20% of the building's total floor area, so other residential buildings (hotels, dormitories) are not covered.",
+   "official_lines": "Div C 2.2.8.1.(1) lines 95066-95071"
+  },
+  {
+   "rule": "gen-seal",
+   "article": "2.2.4.2.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule stated the seal, signature and calculation duties for all structural drawings. Subsection 2.2.4. applies only to buildings covered by Part 4 of Division B.",
+   "official_lines": "Div C 2.2.4.1.(1) lines 94899-94900; 2.2.4.2. lines 94905-94907; 2.2.4.4. lines 94927-94929; 2.2.4.5. lines 94943-94945"
+  },
+  {
+   "rule": "gen-struct-info",
+   "article": "2.2.4.3.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule listed the content of structural drawings without saying it applies only to buildings covered by Part 4 of Division B (2.2.4.1.).",
+   "official_lines": "Div C 2.2.4.1.(1) lines 94899-94900; 2.2.4.3.(1) lines 94912-94922"
+  },
+  {
+   "rule": "gen-foundation-info",
+   "article": "2.2.4.6.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule listed the content of foundation drawings without saying it applies only to buildings covered by Part 4 of Division B (2.2.4.1.).",
+   "official_lines": "Div C 2.2.4.1.(1) lines 94899-94900; 2.2.4.6. lines 94950-94959; 2.2.4.7. lines 94964-94966"
+  },
+  {
+   "rule": "farm-egress-doorways",
+   "article": "2.2.6.2.",
+   "kind": "force",
+   "pass": 1,
+   "what": "Rule said two doorways are needed in sprinklered areas at \"300 m2 and 25 m\", which reads as both conditions; the code makes either one enough (area over 300 m2 OR travel over 25 m). It also stated the 2.2.7.5. travel limit for every room, but 2.2.6.3. applies it only where more than one egress doorway is required.",
+   "official_lines": "2.2.6.2.(2)(c) lines 10351-10356; 2.2.6.3.(1) lines 10365-10367 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "farm-egress-access",
+   "article": "2.2.6.5.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule banned fuel-fired appliances from any access to exit; the code bans them only from a corridor serving as access to exit (open floor areas such as a heated barn aisle are not covered).",
+   "official_lines": "2.2.6.5.(2) lines 10387-10388 of /tmp/nbc/nbc.txt"
+  },
+  {
+   "rule": "load-live-table",
+   "article": "4.1.5.3.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule let any converted dining area up to 100 m2 use 2.4 kPa. The code allows it only if the dining area will not be used for other assembly purposes, including dancing.",
+   "official_lines": "4.1.5.6.(1), lines 42395-42398"
+  },
+  {
+   "rule": "load-guards",
+   "article": "4.1.5.14.",
+   "kind": "force",
+   "pass": 1,
+   "what": "Rule said handrails take 0.9 kN 'or' 0.7 kN/m outside dwelling units, which reads as a choice. The code requires both load cases for handrails outside dwelling units (0.9 kN for all handrails, plus 0.7 kN/m), each checked separately.",
+   "official_lines": "4.1.5.14.(7), lines 42638-42643"
+  },
+  {
+   "rule": "load-solar-snow",
+   "article": "4.1.6.16.",
+   "kind": "wrong",
+   "pass": 1,
+   "what": "Rule said Ca = 0 on flush panels in all cases and on raised panels' roof. The code gives Ca = 0 on the whole flush panel only where the gap is at least the panel width; with narrower gaps only the strip within wg of the upslope panel edge is 0 and the rest of the panel is 1.0. For raised panels the Ca = 0 roof zone is for flat roofs, and the panels themselves take 1.0.",
+   "official_lines": "4.1.6.16.(4)(b),(c) lines 43798-43813; 4.1.6.16.(5)(a) lines 43817-43824"
+  },
+  {
+   "rule": "load-low-bldg",
+   "article": "4.1.7.6.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule said foundations take 70% of the load. The code's 70% allowance excludes the anchorages to the frame, which take the full load.",
+   "official_lines": "Note (2) to Figure 4.1.7.6.-A, lines 44361-44362"
+  },
+  {
+   "rule": "quake-system-restrictions",
+   "article": "4.1.8.10.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule said High Importance buildings have 'similar limits in SC4' and that weak storeys are allowed in SC1; the code bans a Type 6 (weak storey) irregularity for High Importance buildings in every Seismic Category, and the soft-storey limits for both classes were dropped.",
+   "official_lines": "4.1.8.10.(1)-(3), nbc.txt lines 47767-47802"
+  },
+  {
+   "rule": "quake-foundations",
+   "article": "4.1.8.16.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule let a rocking foundation resist 75% of the overturning capacity; the code also requires the design moment to be at least the force found with RdRo = 2.0. The 0.15 tension anchorage does not apply to wood piles.",
+   "official_lines": "4.1.8.16.(4) and (6)(c), nbc.txt lines 48643-48652 and 48663-48665"
+  },
+  {
+   "rule": "quake-nonstructural",
+   "article": "4.1.8.18.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule said 'ordinary buildings' in SC1 and SC2 may skip categories 6 to 22; the code gives this relief to all buildings except post-disaster, seismically isolated and supplementally damped ones. The 0.06 s rigid test applies to Categories 11 and 12.",
+   "official_lines": "4.1.8.18.(2) and (3), nbc.txt lines 49034-49042"
+  },
+  {
+   "rule": "quake-isolation-analysis",
+   "article": "4.1.8.19.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule required a site-specific spectrum only where Vs30 is 360 m/s or less; the code also requires it for site designations XD, XE and XF.",
+   "official_lines": "4.1.8.19.(4)(b), nbc.txt lines 49287-49294"
+  },
+  {
+   "rule": "found-sls",
+   "article": "4.2.4.14.",
+   "kind": "source",
+   "pass": 1,
+   "what": "Most of the rule (ULS/SLS geotechnical values, settlement limits, coordination) restates Sentences 4.2.4.1.(3) to (6), but the source cited only 4.2.4.14. Added 4.2.4.1. under 'also'; text unchanged.",
+   "official_lines": "4.2.4.1.(3)-(6), nbc.txt lines 49725-49736; 4.2.4.14.(1), lines 49840-49842"
+  },
+  {
+   "rule": "found-deep-install",
+   "article": "4.2.7.5.",
+   "kind": "source",
+   "pass": 1,
+   "what": "The first sentence (laterally supported / unsupported compression member, driving and handling stresses) restates Sentences 4.2.7.2.(4) to (6), but the source cited only 4.2.7.5. Added 4.2.7.2. under 'also'; text unchanged.",
+   "official_lines": "4.2.7.2.(4)-(6), nbc.txt lines 49993-49998; 4.2.7.5.(1), lines 50028-50032"
+  },
+  {
+   "rule": "env-air-assemblies",
+   "article": "5.4.1.2.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "The rule read as if only below-grade assemblies need structural design for air pressure loads. Sentence 5.4.1.1.(5) requires it for all air barrier assemblies and their junctions that are subject to air pressure loads (and it sits in 5.4.1.1., not 5.4.1.2.).",
+   "official_lines": "5.4.1.1.(5), lines 54834-54836; 5.4.1.2.(4), lines 54878-54879"
+  },
+  {
+   "rule": "env-site-drainage",
+   "article": "5.7.1.2.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "The rule said ponding of surface water must be prevented outright. The code lets you either prevent the accumulation or accommodate it.",
+   "official_lines": "5.7.1.2.(1), lines 55034-55036"
+  },
+  {
+   "rule": "hvac-exhaust",
+   "article": "6.3.2.10.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule let rooms reached only from a garage exhaust into it with no further condition, let any non-mechanical exhausts combine below the outlet, and made washroom/kitchen exhaust separation absolute. Code also requires the 6.3.2.7.(3) conditions (continuous garage exhaust of equal capacity, smoke/fire damper), limits combining to similar occupancies, and exempts self-contained systems serving one dwelling unit.",
+   "official_lines": "6.3.2.10.(1),(2) lines 58295-58310; (6) lines 58316-58320; (10)-(12) lines 58337-58354"
+  },
+  {
+   "rule": "hvac-garage-vent",
+   "article": "6.3.1.3.",
+   "kind": "force",
+   "pass": 1,
+   "what": "Rule said 'Halve the rates for mechanical parking' as an instruction; the code only permits the ventilation requirements to be reduced by one half where vehicles are parked by mechanical means.",
+   "official_lines": "6.3.1.3.(4) lines 58077-58079"
+  },
+  {
+   "rule": "hvac-air-intakes",
+   "article": "6.3.2.9.",
+   "kind": "missing-exception",
+   "pass": 1,
+   "what": "Rule stated the 15 mm screen mesh as an absolute maximum; the code allows larger openings where experience shows the climate needs them to stop the screen icing over.",
+   "official_lines": "6.3.2.9.(4) lines 58284-58288"
+  },
+  {
+   "rule": "hvac-chimneys",
+   "article": "6.3.3.2.",
+   "kind": "scope",
+   "pass": 1,
+   "what": "Rule read as if the 120 kW limit also applied to fireplaces ('fireplaces or appliances totalling 120 kW or less'); in the code the limit applies only to appliances, and a chimney serving fireplaces follows Part 9 regardless.",
+   "official_lines": "6.3.3.2.(1) lines 58560-58563"
+  }
+ ],
+ "open_questions_other_parts": [
+  {
+   "id": "p3-nc-glazing-fsr-150",
+   "question": "Sentence (4) relaxes the 75 limit of Sentence (3), which applies only to vertical glazing no higher than the second storey (3.1.5.4.(2)-(3), lines 13903-13906; (4) at 13918-13925). The rule says only \"combustible glazing\"; read alone, a reader could think a sprinklered building may have 150-rated combustible glazing on any storey. The neighbouring rule p3-nc-vertical-glazing states the second-storey limit, so I left it; consider adding \"(no higher than the second storey)\"."
+  },
+  {
+   "id": "p3-air-structure-backup-air",
+   "question": "The when clause is only occupant_load > 200, with no condition that the building is an air-supported structure used for assembly (3.1.18.6.(1), nbc.txt lines 16796-16801). The plain text is correct; a machine evaluation could fire this rule for any building over 200 occupants. No existing fact name for air-supported structures was visible in this batch, so it was left unchanged."
+  },
+  {
+   "id": "p3-size-a1-sprinklered-any",
+   "question": "Systematic: the main rule of each size Article cites only Sentence (1), but in 3.2.2.20., .21., .22., .23., .24., .25., .26., .29., .30., .31. and .32. the construction type (and in .20., .23., .29. the sprinkler requirement) sits in Sentence (2) (e.g. lines 17271-17274). Article is right; should `sentences` add '(2)'? Left unchanged."
+  },
+  {
+   "id": "p3-size-a1-sprinklered-any",
+   "question": "All 'sprinklered throughout' rules (3.2.2.20.-.24., .26., .27., .29., .31.) omit the code's 'except as permitted by Sentences 3.2.2.7.(1) and 3.2.2.18.(2)' (e.g. line 17273). Treated as narrow detail covered by other rules; confirm a rule for 3.2.2.7.(1) exists elsewhere."
+  },
+  {
+   "id": "p3-size-c-sprinklered-any",
+   "question": "overridden_by listed only multilevel-units, 12storey and 6storey-noncombustible. Line 17891 excepts Articles 3.2.2.48. to 3.2.2.55.; I added the 3.2.2.50. and 3.2.2.51. rule ids from this batch, but the ids for the 3.2.2.52. to 3.2.2.55. options are outside this batch and should be added too. Same applies to p3-size-c-sprinklered-any-ratings (left unchanged)."
+  },
+  {
+   "id": "p3-size-c-noncombustible-3-storeys",
+   "question": "Plain says only that area is not limited at 1 storey. Table 3.2.2.50. (lines 18006-18026; layout 11171-11173) also gives 'not limited' at 2 storeys facing 2 or 3 streets; there is no rule for those two cells. Not a meaning error, but worth stating in the summary rule."
+  },
+  {
+   "id": "p3-size-a3-1storey-sprinklered",
+   "question": "All 'sprinklered throughout' rules in this batch (3.2.2.33., .36.-.47., .49.) omit the exception for Sentences 3.2.2.7.(1) and 3.2.2.18.(2) (e.g. line 17639). Treated as narrow detail and not changed; confirm that is the intended policy."
+  },
+  {
+   "id": "p3-size-d-6-storeys",
+   "question": "The header says the area is not limited at 1 storey. Table 3.2.2.58. (nbc.txt 18364-18378) also gives no limit at 2 storeys facing 2 or 3 streets. Not wrong as written, but confirm the next batch has no area rule for those two cells and consider adding the words to this header."
+  },
+  {
+   "id": "p3-size-d-sprinklered-noncombustible-6-storeys-construction",
+   "question": "The parenthetical says Article 3.2.2.16. allows a heavy timber roof without saying that 3.2.2.16.(1) only applies to buildings up to 2 storeys (nbc.txt lines 17182-17185), while this option runs to 6 storeys. Treated as an acceptable pointer; consider adding \"in a building up to 2 storeys\"."
+  },
+  {
+   "id": "p3-openings-table-reading",
+   "question": "The rule says 100% applies past the last listed limiting distance. Each table row ends at 100 (e.g. lines 21934-21952) but no Sentence or table note states this in words; confirm it is intended as a reading aid."
+  },
+  {
+   "id": "p3-standpipe-required-area",
+   "question": "Table 3.2.5.8. (lines 23331-23382) has rows only for Groups A, C, D, F2 and F3; the rule and its when-clause limit Clause (1)(c) to those groups. The code does not say what applies to Groups B, E and F1 at 14 m or less; left unchanged."
+  },
+  {
+   "id": "p3-interconnected-sprinklered",
+   "question": "Rule states sprinklering as absolute for any building with an interconnected floor space; 3.2.8.2.(4) to (6) exempt some spaces from 3.2.8.3. (lines 24173-24194). The neighbouring exception rules say so, so left unchanged; add a pointer if rules are shown alone."
+  },
+  {
+   "id": "p3-guard-required",
+   "question": "Clause 3.3.1.18.(1)(c) (lines 24778-24783) is ambiguous on whether the 600 mm drop / 1 in 2 slope conditions also qualify raised floors, mezzanines, balconies, galleries and vehicle ramps. The rule keeps the same ambiguity as the code; left as is."
+  },
+  {
+   "id": "p3-door-opens-without-keys",
+   "question": "3.3.1.13.(2) (line 24677) opens with exceptions for Sentences (6) and (7). The rule states it without them, but the two exceptions are the neighbouring rules p3-door-locks-contained-use and p3-door-electromagnetic-lock, so not changed. Add a cross-reference if rules are shown one at a time."
+  },
+  {
+   "id": "p3-telescopic-bleacher-steps",
+   "question": "require sets aisle_riser_height max 250 mm with an empty when, the same fact p3-aisle-step-risers limits to 110-200 mm (3.3.2.5.(11), nbc.txt 25065-25067). The 250 mm limit is only for telescopic bleachers (3.3.2.12.(1), 25251-25253) and 3.3.2.5.(1) (25043) makes 3.3.2.12. override 3.3.2.5. No existing fact name expresses telescopic bleachers, so left unchanged; consider making this require manual or adding a condition so the 200 mm maximum is not applied to telescopic bleachers."
+  },
+  {
+   "id": "p3-travel-distance-business",
+   "question": "Clauses 3.4.2.5.(1)(b) (40 m, Group D) and (c) (45 m, any sprinklered floor area other than F1) overlap for a sprinklered Group D floor area (lines 26346-26348). The rule set gives such a floor both a 40 m and a 45 m limit; the code text has the same overlap and does not say which governs. Should the Group D rule be limited to unsprinklered floor areas?"
+  },
+  {
+   "id": "p3-one-exit-care-residential",
+   "question": "Sentence (3) is 'Except as permitted by Sentence (4)' (dwelling units, line 26205). The rule does not mention this, though the separate dwelling-unit waiver rule covers it in effect. Left unchanged."
+  },
+  {
+   "id": "p3-exit-min-widths-b3",
+   "question": "Rule glosses Group B, Division 3 as 'care homes' and the B2 rule glosses Division 2 as 'treatment and care where people cannot leave without help'; the code terms are care occupancy and treatment occupancy (Division A 1.4.1.2.). Glosses left unchanged."
+  },
+  {
+   "id": "p3-exterior-exit-stair-snow",
+   "question": "The `when` has only exterior and exit_stair; the 'more than 10 m high' condition (3.4.6.1.(2), lines 26832-26833) is only in the plain text. No existing fact clearly means stair height, so I did not add one. Should `when` carry a height condition?"
+  },
+  {
+   "id": "p3-exit-guard-not-climbable",
+   "question": "`when` is drop > 4200 only; the code trigger is 'more than one storey or 4.2 m' (3.4.6.6.(7), lines 26996-26997). Plain text is right; the structured condition misses the one-storey alternative and there is no fact for it."
+  },
+  {
+   "id": "p3-lobby-as-exit",
+   "question": "This rule restates only 3.4.4.2.(2)(e). The other conditions for an exit through a lobby (only one exit; lobby floor not more than 4.5 m above grade; travel through the lobby not more than 15 m; no care, residential or industrial occupancy opening onto it; not in an interconnected floor space; separation from other exits; lines 26661-26697) are not in this batch. Confirm another rule covers them."
+  },
+  {
+   "id": "p3-store-keyed-locks",
+   "question": "Rule says the doors must not lead 'into or out of exit stairs'; the code (3.4.6.17.(9)(a),(b), lines 27387-27388) bars doors leading into exit stairs and doors leading from exit stairs to the exterior only. The rule is slightly stricter than the code; left unchanged."
+  },
+  {
+   "id": "p3-stair-reentry",
+   "question": "3.4.6.18.(1) opens with 'Except as permitted in Sentence (2)' (line 27412); the exception is restated in the next rule p3-stair-reentry-maglock but this rule has no overridden_by link to it. Add the link?"
+  },
+  {
+   "id": "p3-revolving-door-powered",
+   "question": "Rule cites the force in Sentence 3.4.6.16.(2), exactly as the code does (line 27200), but that Sentence states no force (the 90 N is in 3.4.6.16.(4)); apparent cross-reference slip in the code itself. Left as the code reads."
+  },
+  {
+   "id": "p3-supply-duct-clearance",
+   "question": "The rule points to a table named supply-duct-clearance, but the batch carries no table cells, so the table values (3.6.5.6.(2)-(4), lines 28290-28320) were not checked; only the plain text was, and it agrees."
+  },
+  {
+   "id": "p3-access-bf-stall-required",
+   "question": "3.8.2.8.(2) (lines 28920-28924) says \"a combination of more than one water closet and one urinal\". The rule keeps the same ambiguous wording (\"more than 1 water closet plus 1 urinal\"); the code does not make clear whether the threshold is 2 water closets plus 1 urinal or more than 2 fixtures in total. Left unchanged."
+  },
+  {
+   "id": "p3-access-ramp-end-landings",
+   "question": "3.8.3.5.(1)(c) (lines 29184-29191) can be read as requiring the 1 700 mm by 1 700 mm level area at the top and bottom of every ramp plus intermediate levels leading to a door (as the rule reads it), or only on ramps that lead to a door. Note A-3.8.3.5.(1)(c) (line 40534) is only a figure of a landing at a doorway. Left unchanged."
+  },
+  {
+   "id": "a-key-definitions",
+   "question": "The rule lists 'alternative solution' among the words defined in 1.4.1.2.; it is not in that list (its meaning comes from 1.4.1.1.(4) and 1.2.1.1.(1)(b), lines 1495-1496, 1285-1288). Meaning given is right; change the source note?"
+  },
+  {
+   "id": "a-part-3-to-6",
+   "question": "Rule says any Group B building of any size uses Parts 3 to 6 (faithful to 1.3.3.2.(1)(b)(ii), lines 1380-1383), while 1.3.3.3.(1)(a) (line 1407) puts small Group B, Division 4 home-type care buildings under Part 9. Add a pointer to the Part 9 rule? (Already tagged CA-401.)"
+  },
+  {
+   "id": "a-obj-safety",
+   "question": "Title says Safety objectives (OS) but the text also covers OH1 and OH2; no rule mentions OP or OH4. Summary is accurate as far as it goes."
+  },
+  {
+   "id": "farm-explosion",
+   "question": "Rule says manure-pit barns \"instead follow Article 2.2.8.3.\" Note A-2.2.8.2.(3) (lines 11863-11868) says that exemption covers only manure gases; other dust or vapour hazards in the same barn still need 2.2.8.2.(1) and (2). The Sentence itself (lines 10671-10673) is unqualified, so left unchanged; consider adding \"for manure gases only\"."
+  },
+  {
+   "id": "farm-floor-openings-guards",
+   "question": "\"holes that a 100 mm ball cannot pass\": 2.2.6.9.(2) (lines 10441-10442) bars passage of a sphere of MORE than 100 mm diameter, i.e. holes may be up to 100 mm. Left as is (usual shorthand); \"holes no larger than 100 mm\" would be exact."
+  },
+  {
+   "id": "quake-static-force",
+   "question": "Rule says 'Add ±10% accidental torsion and check torsional sensitivity'. The code (4.1.8.11.(10)-(11), lines 48395-48419) applies forces at ±0.10Dnx (10% of the plan dimension) and, where B > 1.7 in SC3 or SC4, requires a dynamic analysis instead. Left as an honest summary; consider wording it as '±0.10Dnx' and naming the dynamic-analysis trigger."
+  },
+  {
+   "id": "site-covered-way-when",
+   "question": "Clause 8.2.1.1.(1)(c) (lines 60411-60417) lists 'site conditions warrant a distance greater than 2 m' as a third exception to the covered way; the rule reads it as 'the larger distance governs'. The official wording is ambiguous; the rule's reading is reasonable and already tagged CA-409, so left unchanged."
+  },
+  {
+   "id": "hvac-fuel-bins",
+   "question": "6.2.3.1.(2) (lines 58011-58013) literally says the air temperature in the bin OR the surface temperature of the floor or walls must be below 50 C; the rule requires both air and surfaces. Left as is (the stricter, likely intended reading), but the code's wording is 'or'."
+  },
+  {
+   "id": "hvac-outdoor-conditions",
+   "question": "Rule says local pollution is handled under 6.3.2.14.(2); 6.2.1.2.(3) (lines 57931-57934) puts provincial or territorial requirements first and 6.3.2.14.(2) only in their absence. Treated as an acceptable summary."
+  }
+ ],
+ "not_covered_other_parts": [
+  "Div A 2.2.1.1. Objective OP (fire and structural protection of the building, OP1 to OP4, lines 3228-3278): no rule mentions it",
+  "Div A 2.2.1.1. Objective OH4 Vibration and Deflection Limitation (line 3165): no rule mentions it",
+  "Div A 1.4.2.1. Symbols and other abbreviations (lines 2112-2175): only cross-referenced, content not restated",
+  "2.2.6.11. Signage: warning signs must be installed per Subsection 2.14.2. of Division B of the NFC (lines 10487-10489); only the controlled-atmosphere sign is mentioned in the batch.",
+  "4.1.8.1.(5): in the simplified earthquake method, an SFRS designed to CSA S136 (cold-formed steel) must be less than 15 m high above grade (lines 46125-46128)",
+  "4.1.8.1.(13) to (15): simplified method lateral force Vsp for parapets, cantilever walls, ornamentation, appendages, towers, chimneys and penthouses (lines 46194-46208)",
+  "4.1.8.3.(7): stiffness from elements outside the SFRS may not resist earthquake deflections but must be counted for period (if it shortens it by more than 15%), irregularity and adverse effects (lines 46380-46389)",
+  "4.1.8.4.(5): structures on liquefiable soil with period Ta of 0.5 s or less may take site designation as if the soil were not liquefiable (lines 46629-46632)",
+  "4.1.3.2.(9): saturated soil weight takes a principal-load factor of 1.5 in load case 1 (1.4D) (lines 41844-41845)",
+  "4.1.5.3. Table: exterior balconies 4.8 kPa, attics 1.4 or 0.5 kPa, equipment and service rooms 3.6 kPa, operating rooms and laboratories 3.6 kPa, library reading rooms 2.9 kPa, toilet areas 2.4 kPa, sidewalks and driveways over areaways 12.0 kPa are not stated (lines 42171-42318)",
+  "4.1.7.3.(6) and (7): how to take reference height h for Ce (mid-height of roof but at least 6 m for low buildings; actual height on windward wall otherwise) and Cei (lines 44028-44047)",
+  "4.1.7.5.(6): balcony guards whose top is 2.0 m or less below the roof use the parapet coefficients, not ±0.9/±1.2 (lines 44253-44255)",
+  "4.1.8.23.(4): Normal Importance buildings in SC4 over 30 m high have extra requirements for framing outside the SFRS (lines 49518 onward)",
+  "4.1.6.2.(9): for roof shapes not covered, Ca must come from field observations, special analysis or model tests (lines 42967-42970)",
+  "4.1.8.23. Additional performance requirements: post-disaster buildings (SC2-SC4) and High Importance buildings (SC3-SC4) must stay elastic and keep drift to 0.005hs under a lower-level earthquake; Normal Importance SC4 buildings over 30 m have a gravity-frame check (lines 49487-49541).",
+  "6.3.2.9.(6) combustible grilles, diffusers and other covers on supply, return, intake and exhaust openings must meet Article 3.6.5.7. (lines 58290-58291)",
+  "6.3.2.10.(13) exhaust ducts carrying conditioned air through or beside unconditioned spaces must be built to prevent condensation inside or outside the duct (lines 58355-58357); only loosely covered by 'ducts that handle condensation'",
+  "6.3.2.9.(2)(a) outdoor air intakes must be located so entering air meets the air quality of Sentences 6.2.1.2.(2) and (3) (lines 58233-58235)"
  ]
 }
