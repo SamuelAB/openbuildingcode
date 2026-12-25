@@ -1,0 +1,577 @@
+{
+ "key": "QC|daveluyville",
+ "doc": "Règlement de construction no 2025-139, Ville de Daveluyville",
+ "adopted": "The copy on the Town's site leaves the dates of notice of motion, adoption and coming into force blank and is not marked as a draft. It replaces construction by-law 482 of the former Ville de Daveluyville and by-law 240 of the former Municipalité de Sainte-Anne-du-Sault. The table of amendments is empty",
+ "read_on": "2026-12-25",
+ "pages": 13,
+ "articles": 33,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1.1",
+   "v": "No code is adopted or named. A permit or certificate does not release the owner or applicant from the obligation to satisfy the laws, regulations and codes applicable to construction, with their amendments in force, 'for which the Town gives itself neither the power nor the duty to have them applied'. Where a government law or regulation requires it, a plan must be signed and sealed by a professional authorized to do so.",
+   "q": "relatifs à la construction pour lesquels la Ville ne se donne ni le pouvoir ni le devoir de les faire appliquer",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1",
+   "v": "The Town does not check a house against a building code. Owners remain bound by whatever codes apply to them, but the by-law states the Town takes on neither the power nor the duty to apply them.",
+   "q": "La délivrance d’un permis ou d’un certificat ne soustrait pas le propriétaire, ni son requérant, de l’obligation de satisfaire aux lois, aux règlements et aux codes applicables",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1.2",
+   "v": "Every main building must have continuous foundations of monolithic concrete poured in place, or sit on a concrete slab, or on a pile foundation. Pile foundations must be approved by a professional competent in the matter and be hidden by a skirt or another authorized material; no limit on the share of the building on piles. Any other type of foundation may be accepted on three conditions: a competent professional attests that poured concrete, piles or (for an existing one) concrete block are not advisable; a building professional attests and recommends the other type; and it respects the construction codes in force.",
+   "q": "Tout bâtiment principal doit avoir des fondations continues de béton monolithe coulé en place ou être sur dalle de béton ou sur une fondation sur pieu",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete with continuous walls",
+      "concrete slab",
+      "piles approved by a professional"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "another type on a professional's attestation and recommendation; existing block foundations may be extended"
+    },
+    {
+     "p": "foundation-type.pile-skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on piles"
+     }
+    },
+    {
+     "p": "foundation-type.piles-professional-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1.2",
+   "v": "Not allowed for a new main building, since block is not among the listed foundations, but not prohibited by name either: any foundation made of concrete block before the by-law came into force may be repaired, renovated or enlarged with the same foundation structure, and another type of foundation can be accepted on professional attestations.",
+   "q": "toute fondation fabriquée de bloc de béton avant l’entrée en vigueur du présent règlement peut être réparée, rénovée ou agrandie selon la même structure de fondation existante",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building",
+      "new_only": true
+     },
+     "except": "not listed rather than prohibited by name; existing block foundations may be repaired, renovated or enlarged in block"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.1.3",
+   "v": "A mobile home may be installed on a foundation conforming to the section or anchored to the ground. It must be anchored so as to resist wind, with an anchoring mechanism recommended by a professional at the time of the permit or certificate application. The space between the ground and the underside must be closed in. Wheels, hitching devices and all other running gear must be removed within at most 30 days after the mobile home is placed on the lot.",
+   "q": "Les roues, les dispositifs d'accrochage et tous les autres équipements de roulement doivent être enlevés dans un délai maximum de 30 jours après la mise en place de la maison mobile sur le terrain",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1.4",
+   "v": "Allowed. Every prefabricated main building intended for housing must meet Canadian Standards Association standards and carry its seal of approval.",
+   "q": "Tout bâtiment principal préfabriqué et destiné à l'habitation doit satisfaire aux normes de l'association canadienne de normalisation et en porter le sceau d'approbation",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.1.5",
+   "v": "A backwater valve must be installed on all horizontal branches of any fixture installed in a cellar or basement, notably the floor drain, sump, interceptor, tank and any other trap. It must be kept in working order and installed inside the building so that access and maintenance are easy. Not limited to sewered sectors or to new buildings.",
+   "q": "Une soupape de retenue doit être installée sur tous les branchements horizontaux de tout appareil installé dans une cave ou un sous-sol",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal branches of fixtures in a cellar or basement"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "2.1.6",
+   "v": "Across the whole municipal territory, the downpipes carrying water from roof gutters must discharge onto the ground, to let as much roof water as possible soak in. Downpipes that go down to the foundation drain are prohibited and must be reinstalled to discharge on the ground; so must downpipes that empty directly into a basement garage ramp or a depressed driveway. No distance from the building is given.",
+   "q": "Les colonnes qui descendent jusqu'au drain de fondation sont prohibées",
+   "t": [
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.discharge-on-ground",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.1.7",
+   "v": "A lamp post more than 2.5 metres high is prohibited on a property in residential use. Outdoor lighting by an adjustable fixture throwing a beam of more than 150 watts is limited to two such fixtures, installed on a facade or on the entrance side of the residential building.",
+   "q": "Un lampadaire d’une hauteur de plus de 2,5 mètres est prohibé sur une propriété à usage résidentiel",
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "outdoor-lighting.adjustable-floodlights-over-150w",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.1.8",
+   "v": "Across the whole territory, using or assembling materials to armour or fortify any building against explosives, impact, firearm projectiles or any other assault is prohibited, such as: steel plates, perforated or solid; bullet-proof protection shutters; armoured doors; metal grilles or bars on doors and windows, except those in the building's basement; and bullet-proof glass. The article does not apply where fortification is required by a provincial or federal law or regulation, nor to a financial institution, a jewellery store or a government body. No delay is given for existing buildings.",
+   "q": "Les grillages ou barreaux de métal installés aux portes et fenêtres, à l’exception de celles situées au sous-sol du bâtiment",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "fortification required by provincial or federal law; financial institutions, jewellery stores, government bodies"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement doors and windows"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.1.8",
+   "v": "No rule on surveillance cameras. The fortification article lists plates, shutters, doors, bars and glass; the lighting article does not mention cameras.",
+   "q": "Il est prohibé, sur l’ensemble du territoire, l’utilisation ou l’assemblage de matériaux visant à assurer le blindage ou la fortification de tout bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.1.9",
+   "v": "Any building whose roof is sloped and of metal and could send avalanches of snow or ice toward a street, a lane or a private or public parking area must have snow guards solidly attached to the wall or roof so that snow or ice cannot fall. Signs must also be put up to warn of the danger. Sloped roofs in other materials are not covered.",
+   "q": "Tout édifice dont le toit est en pente et en métal et qui pourrait causer des avalanches de neige ou de glace vers une rue, une ruelle ou un stationnement privé ou public",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped metal roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    },
+    {
+     "p": "snow-guards.warning-sign",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same roofs"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "2.1.10",
+   "v": "Every site must be clean and well kept at all times; leaving rubbish, or disorderly or flammable construction materials, on the lot is forbidden. For any construction or demolition project the owner or the person doing the work must have a container for construction or demolition debris. Where work is done less than 2 metres from the right-of-way of the public road, the site must be closed off on the street side. All apparatus and equipment must be removed within 7 days after the work ends.",
+   "q": "tout chantier doit être clos du côté de la rue pour assurer la protection du public",
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 2 m from the public road right-of-way"
+     }
+    },
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.2.1",
+   "v": "Any construction that is dangerous, destroyed or burned, in whole or in part, must be completely closed or barricaded without delay, and the lot ringed by a safety fence at least 1.80 metres high. The owner must file a permit or certificate application to rebuild or renovate within 60 days of the disaster; failing that ('le cas échéant'), the foundations, structures and materials must be removed from the lot.",
+   "q": "Le propriétaire doit déposer une demande de permis ou de certificat pour la reconstruction ou la rénovation de la construction dans les 60 jours suivant le sinistre",
+   "t": [
+    {
+     "p": "damaged-building.barricaded-immediately",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.2.2",
+   "v": "A construction unfinished or unoccupied for more than 60 days after the end of the validity of its permit or certificate must be completely closed and barricaded without delay, and the lot ringed by a safety fence at least 1.80 metres high. The owner must file an application to complete the construction within the following 60 days; failing that, the foundations, structures and materials must be removed.",
+   "q": "Une construction inachevée ou inoccupée depuis plus de 60 jours suivant la fin de la durée de validité du permis ou du certificat relatif à cette construction doit être complètement fermée et barricadée sans délai",
+   "t": [
+    {
+     "p": "vacant-building.barricade-after",
+     "op": "<=",
+     "val": 60,
+     "unit": "days after the permit expires",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.3",
+   "v": "A dilapidated ('vétuste') construction must be repaired, put back in good condition or demolished. Where a construction may endanger persons or has lost half of its value on the assessment roll through age, fire or explosion, the Superior Court may, at the Town's request, order the work needed for safety or, if there is no other useful remedy, demolition at the owner's cost.",
+   "q": "Une construction vétuste doit être réparée, remise en bon état ou être démolie"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.2.5",
+   "v": "Any excavation or foundation abandoned, unfinished, burned or destroyed for more than 10 days must be ringed by an opaque safety fence at least 1.80 metres high. An excavation must be backfilled within at most 60 days and a foundation removed within the same delay, unless the owner has filed a permit or certificate application to complete the construction within that delay.",
+   "q": "doivent être ceinturées d’une clôture de sécurité opaque d’une hauteur minimale de 1,80 mètre",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.open-foundation-fenced-after",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a permit application to complete the construction filed within the delay"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.2.4, 2.2.6",
+   "v": "When a construction is demolished, the foundations, structures and materials must be removed from the lot within 60 days of the demolition; debris must go to a recognized site and may not be burned. At the latest 15 days after demolition work ends, and at the latest 30 days after a disaster or after a construction is moved, the land must be cleaned of all debris and materials, with demolition debris taken to an authorized landfill within those delays.",
+   "q": "les fondations, structures et matériaux doivent être retirés du terrain dans les 60 jours suivant la démolition",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.foundations-removed-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a disaster or a move"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.3.2",
+   "v": "The responsible officer applies the planning by-laws and the other laws, regulations and codes 'for which powers have been delegated to municipalities', and may visit and examine any property and the outside and inside of any house or building between 7 a.m. and 7 p.m.; owners, tenants and occupants must receive the officer and answer questions. The officer may issue notices of contravention with a delay to correct, and statements of offence.",
+   "q": "L’officier responsable peut visiter et examiner, entre 7 et 19 heures, toute propriété mobilière ou immobilière"
+  },
+  {
+   "s": "other",
+   "art": "3.1.1, 3.1.2",
+   "v": "Fines: for a natural person 400 to 1,000 dollars, and 1,000 to 2,000 on a repeat offence; for a legal person 750 to 2,000 dollars, and 2,000 to 4,000 on a repeat offence, plus costs. Each day of a continuing offence is a separate offence. The court may also order the offender to comply, failing which the Town does the work at the offender's cost.",
+   "q": "il est passible d’une amende minimale de 400 $ et maximale de 1 000 $"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy on the Town's site (13 pages; three chapters, 33 numbered articles). The copy carries the by-law number 2025-139 but leaves the dates of notice, adoption and coming into force blank, and the signature block unsigned; it is not labelled a draft. Whether the text was adopted as it stands is not known from this file. References to other by-laws are 'open' (they follow later amendments, article 1.1.7). The text does not name the regional county. No rule in this by-law on: foundation depth, concrete block for accessory buildings, floor levels above the sewer, sump pumps, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, insulation, cladding, building shape, cameras, gates, water fixtures, finish deadlines, retaining walls, pool fences, street numbers."
+}
