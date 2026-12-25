@@ -1,0 +1,926 @@
+{
+ "key": "QC|montsainthilaire",
+ "doc": "Règlement de construction numéro 1233 (administrative codification updated to 1 October 2025, with by-laws 1233-1, 1365 and 1233-2)",
+ "adopted": "adopted 1 May 2017, in force 20 September 2017; last amendment 1233-2 in force 29 September 2025",
+ "read_on": "2026-12-25",
+ "pages": 20,
+ "articles": 45,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5",
+   "v": "The by-law adopts no building code and names no edition. It says only that its interaction with the provincial construction regime is governed by the Building Act. Its sustainable-building article refers in passing to homes 'not subject to the Quebec Construction Code in force'.",
+   "q": "de la *Loi sur le bâtiment* (RLRQ, c. B-1.1)",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3, 5",
+   "v": "No code is applied to houses by this by-law. Its own rules apply to the design, construction, installation and moving of any building.",
+   "q": "Les dispositions du présent règlement s’appliquent à la conception, à la construction, à l’installation, au déplacement et à tout type",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "lot-line-wall",
+   "art": "13",
+   "v": "No door or window may be planned or opened in a facade less than 1.5 m from a property line, unless plans and specifications signed by a competent professional confirm that the openings are not a fire-spread risk to neighbouring buildings.",
+   "q": "Aucune porte ou fenêtre ne peut être prévue ou ouverte dans une façade située à moins de 1,5 mètre d’une ligne de propriété",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "lot-line-wall.openings-min-distance",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "plans signed by a competent professional showing no fire-spread risk"
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "13.1",
+   "v": "Any platform, including a balcony, a gallery or a stair step, whose floor is at least 60 cm above the ground needs a guard. The guard must be at least 90 cm high where the floor is less than 180 cm above the ground or floor, and at least 107 cm where it is 180 cm or more. No opening may let a 10 cm sphere pass, the guard must be permanently fixed, and nothing may make it easy to climb. The article does not limit itself to outside platforms.",
+   "q": "60 centimètres par rapport au niveau du sol, doit être munie d’un garde-corps répondant aux conditions suivantes",
+   "n": 60,
+   "t": [
+    {
+     "p": "guards.required-above-drop",
+     "op": ">=",
+     "val": 600,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 900,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "platform floor less than 1.8 m above the ground or floor"
+     }
+    },
+    {
+     "p": "guards.height-high",
+     "op": ">=",
+     "val": 1070,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "platform floor 1.8 m or more above the ground or floor"
+     }
+    },
+    {
+     "p": "guards.opening",
+     "op": "<=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "13.2",
+   "v": "An inside stair with more than 2 risers, or an outside stair with more than 3 risers, must have a permanently fixed handrail.",
+   "q": "Un escalier intérieur de plus de 2 contremarches ou un escalier extérieur de plus de 3 contremarches doit être pourvu d’une main",
+   "t": [
+    {
+     "p": "handrail.required-above-risers-inside",
+     "op": ">=",
+     "val": 3,
+     "unit": "risers",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "handrail.required-above-risers-outside",
+     "op": ">=",
+     "val": 4,
+     "unit": "risers",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "13.3",
+   "v": "An inside door between habitable floor area and a garage must have a seal that forms a barrier to fuel vapour and exhaust gas, and a self-closing device.",
+   "q": "barrière étanche aux vapeurs de carburant et aux gaz d’échappement et doit être équipée d’un dispositif de fermeture automatique",
+   "t": [
+    {
+     "p": "garage-door-to-house.gas-seal",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "garage-door-to-house.self-closing",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "13.4",
+   "v": "Any construction whose sloped roof could drop snow or ice onto a space used by people or vehicles (street, lane, sidewalk, footpath, parking) must have a snow guard solidly fixed to the roof.",
+   "q": "garde-neige attaché solidement à la toiture, de manière à empêcher la neige ou la glace de tomber",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed snow onto a street, lane, sidewalk, path or parking"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "14",
+   "v": "Every main building, and every accessory building with a footprint of 30 m² or more, must have a permanent foundation. Only these are allowed: (1) a poured-in-place concrete foundation with a basement or crawl space; (2) a monolithic poured concrete slab, with plans signed by an engineer; (3) piles or stilts of concrete, steel or wood, for a main building with plans signed by an engineer; (4) piles or stilts without an engineer for anything projecting from a main building and for a detached accessory building. Any other material or method is allowed if plans signed by an engineer describe it with regard to the soil.",
+   "q": "Une fondation avec sous-sol ou vide sanitaire, constituée de béton coulé sur place, doit respecter l’ensemble des conditions",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured-in-place concrete",
+      "monolithic concrete slab (engineer)",
+      "piles (engineer)"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "main buildings; accessory buildings of 30 m² or more"
+     },
+     "except": "another material or method with plans signed by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "14",
+   "v": "Poured foundation walls must be at least 20 cm thick. Footings must be at least 25 cm thick and at least 20 cm wider than the foundation wall; the owner and builder are responsible for adapting footing size to the soil.",
+   "q": "Les murs de fondations doivent avoir une épaisseur minimale de 20 centimètres",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 200,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "poured foundation with basement or crawl space"
+     }
+    },
+    {
+     "p": "footing.thickness",
+     "op": ">=",
+     "val": 250,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "poured foundation with basement or crawl space"
+     }
+    },
+    {
+     "p": "footing.projection-beyond-wall",
+     "op": ">=",
+     "val": 200,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "poured foundation with basement or crawl space"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "14",
+   "v": "Foundation walls must rest on footings below frost, at least 1.4 m below ground level, or directly on rock.",
+   "q": "profondeur minimale de 1,4 mètre sous le niveau du sol, ou doivent reposer directement sur le roc",
+   "n": 1.4,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "poured foundation with basement or crawl space"
+     },
+     "except": "walls resting on rock"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "14",
+   "v": "No foundation may be made of concrete blocks, except for an accessory building with a footprint under 30 m² or a farm building. The closing paragraph, which lets an engineer propose a material or method not listed, follows this ban and begins 'despite the foregoing', so on one reading an engineer's plans could also allow block; the text does not settle this.",
+   "q": "aucune fondation ne peut être constituée de blocs de béton, sauf pour un bâtiment accessoire",
+   "n": 30
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "14",
+   "v": "An accessory building under 30 m² of footprint needs no permanent foundation and may sit on concrete blocks. A detached accessory building of any size may be on piles or stilts without an engineer.",
+   "q": "dont la superficie d’implantation est inférieure à 30 mètres carrés ou pour un bâtiment agricole",
+   "n": 30,
+   "t": [
+    {
+     "p": "accessory-foundation.permanent-required-from",
+     "op": ">=",
+     "val": 30,
+     "unit": "m² footprint",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "15",
+   "v": "Stone fill under a slab or foundation must be free of swelling potential (certified DB under protocol CTQ-M 100 or a BNQ standard). Under slabs, 20-5 clean stone with at most 10% fines passing the 5 mm sieve must be used. A vapour barrier of a thickness meeting CAN/CGSB-51.34-2022 is required under slabs on ground inside buildings.",
+   "q": "La pierre doit être exempte de potentiel de gonflement (pierre certifiée DB par le protocole CTQ-M 100 ou par une norme BNQ)",
+   "t": [
+    {
+     "p": "fill-under-slab.non-swelling-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "slab-on-ground.vapour-barrier",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "inside buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "16",
+   "v": "Allowed constructions in a flood zone must be flood-proofed: no opening and no ground floor reached by the 100-year flood; check valves on drains; a study for any structure below that level; fill limited to the immediate surroundings with an average slope no steeper than 1 vertical to 3 horizontal. Where no 100-year level is set, the highest level of the reference flood plus 30 cm is used.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de cent (100) ans",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "17",
+   "v": "Repealed by by-law 1233-1. The construction by-law no longer has a backwater valve rule of its own; only the flood-zone article still asks for check valves on drains.",
+   "q": "Clapet de retenue antiretour"
+  },
+  {
+   "s": "other",
+   "art": "17.1",
+   "v": "Every building supplied by the municipal water main must have an access panel at least 30 cm wide and 60 cm high giving access to the main inside shut-off valve and the pipe just above it. The panel must be inside the main building and easy to reach at all times. Added by by-law 1233-2.",
+   "q": "d’accès d’une largeur minimale de 30 cm et d’une hauteur minimale de 60 cm situé de manière à donner accès au robinet d’arrêt",
+   "t": [
+    {
+     "p": "water-meter-access-panel.width",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "served by the municipal water main"
+     }
+    },
+    {
+     "p": "water-meter-access-panel.height",
+     "op": ">=",
+     "val": 600,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "served by the municipal water main"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "18",
+   "v": "A building on a lot served by a combined or sanitary sewer must be connected to the municipal sewer. On an unserved lot, wastewater must go to an installation that meets the Environment Quality Act and the provincial regulation on isolated dwellings.",
+   "q": "Lorsqu’un bâtiment est érigé sur un terrain desservi par un réseau d’égout combiné ou sanitaire, le branchement d’égout doit être",
+   "t": [
+    {
+     "p": "must-connect.sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot served by a combined or sanitary sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "19",
+   "v": "All types of insulation are allowed for the roof and walls of main buildings, except sawdust and straw that is not in bales. Straw-bale insulation is therefore allowed.",
+   "q": "Tous types de matériaux d’isolation sont autorisés, à l’exception du bran de scie et de la paille qui n’est pas en ballots",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "sawdust",
+      "loose straw"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof and walls of main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "20",
+   "v": "Green roofs, extensive or intensive, are allowed where the roof slope is under 35%, there is access to the roof (an outside access must be in the rear yard), a professional shows the roof's bearing capacity and designs the roof build-up, and a maintenance programme is followed.",
+   "q": "La pente du toit est inférieure à 35 %",
+   "t": [
+    {
+     "p": "green-roof.roof-slope",
+     "op": "<=",
+     "val": 35,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "21 (1)",
+   "v": "For any new residential building, toilets must use less than 4.8 litres per flush. This also applies in a renovation or when a toilet is replaced.",
+   "q": "les toilettes doivent avoir un débit d’eau inférieur à 4,8 litres par chasse",
+   "n": 4.8,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 4.8,
+     "unit": "L per flush",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "21 (2)",
+   "v": "For any dwelling, runoff and gutter water must be directed to the planted areas of the lot the dwelling is built on.",
+   "q": "Les eaux de ruissellement et l’eau des gouttières doivent être dirigées vers les zones végétalisées du terrain sur lequel est",
+   "t": [
+    {
+     "p": "downspouts.to-planted-areas-of-lot",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "radon",
+   "art": "21 (3)",
+   "v": "For any dwelling not subject to the Quebec Construction Code in force, a rough-in must be installed for a future sub-slab depressurization radon system: a T-shaped fitting at or near the centre of the floor slab with a sealed, labelled cover; or, with a crawl space, a polyethylene sheet at least 0.15 mm thick laid on the ground, run up the basement walls and sealed. It must be labelled and not placed inside a wall.",
+   "q": "manière à permettre l’installation d’un futur système d’atténuation du radon par dépressurisation sous la dalle de sous-sol",
+   "t": [
+    {
+     "p": "radon.rough-in",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwellings not subject to the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21.1 (1)",
+   "v": "For any dwelling: electrical outlets must be between 40 cm and 50 cm above the floor, and switches between 100 cm and 120 cm above the floor.",
+   "q": "Les prises de courant doivent être installées dans un espace situé entre 40 centimètres et 50 centimètres du plancher",
+   "t": [
+    {
+     "p": "outlet.height-min",
+     "op": ">=",
+     "val": 400,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "outlet.height-max",
+     "op": "<=",
+     "val": 500,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "switch.height-min",
+     "op": ">=",
+     "val": 1000,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "switch.height-max",
+     "op": "<=",
+     "val": 1200,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21.1 (2)",
+   "v": "For any dwelling: corridors on the ground floor, and on storeys reached by an elevator, must be at least 107 cm wide.",
+   "q": "sur les étages accessibles à l’aide d’un ascenseur doivent avoir une largeur",
+   "t": [
+    {
+     "p": "hallway.width",
+     "op": ">=",
+     "val": 1070,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "ground floor, and storeys served by an elevator"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21.1 (3)",
+   "v": "For any dwelling: every inside door must be at least 86 cm wide, except basement doors and closet and pantry doors. Each dwelling must have at least one outside door at least 91 cm wide giving access to the dwelling's main floor.",
+   "q": "doivent avoir une largeur minimale de 86 centimètres. Chaque logement doit avoir au moins une porte extérieure d’une largeur",
+   "t": [
+    {
+     "p": "interior-door.width",
+     "op": ">=",
+     "val": 860,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement doors; closet and pantry doors"
+    },
+    {
+     "p": "entrance-door.width",
+     "op": ">=",
+     "val": 910,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "at least one outside door to the main floor"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21.1 (4)",
+   "v": "For any dwelling: backing for future grab bars must be installed behind the gypsum board on walls next to a toilet when those walls are less than 30.5 cm from a bath or shower. The backing must be plywood at least 16 mm thick, or an equivalent able to carry at least 290 pounds. Side walls: at least 1.5 m high over at least 1.25 m from the wall behind the toilet. Behind the toilet: at least 0.9 m high and 1 m wide. Around a bath or shower: at least 1.8 m high over the full width of three sides. The text is worded so that the toilet-wall condition seems to govern all three cases; a reader could also take the bath and shower backing as required in every bathroom.",
+   "q": "derrière le gypse, sur les murs adjacents à une toilette, lorsque ceux-ci sont à moins de 30,5 centimètres d’un bain ou d’une",
+   "t": [
+    {
+     "p": "grab-bar-backing.plywood-thickness",
+     "op": ">=",
+     "val": 16,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "22, 22.1",
+   "v": "Any construction, renovation, demolition or landscaping work, including an excavation at least 2 m deep, that is a risk to public safety or makes dust must be surrounded by a metal site fence at least 2 m high covered with a dust screen, kept in good condition until the work ends. Every access must have a gate kept closed and locked when the site is unattended. An existing opaque fence can serve, and an existing open fence can serve if covered with a dust screen. The sight triangle must stay clear. Equipment and debris must be removed within 30 days of the end of work.",
+   "q": "Les travaux doivent être ceinturés par une clôture de chantier en métal d’une hauteur minimale de 2 mètres",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work that is a public safety risk or makes dust"
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23, 23.1",
+   "v": "During work the lot must not be cluttered with branches or waste, and no fill may contain wood, stone, concrete or other building material. All site waste must go in a container inside the lot, removed no later than 30 days after the site ends or after an interruption of more than 6 months in a row. Debris must be watered to keep dust down and covered with a weighted tarp for the whole of the work.",
+   "q": "Aucun remblai ne doit contenir du bois, naturel ou traité, de la pierre, du béton ou tout autre matériau de construction",
+   "t": [
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "24, 27",
+   "v": "Within 48 hours of deficiencies being found, work being abandoned, or a disaster, the owner or occupant of a dangerous, unfinished, damaged or destroyed construction must control access: every opening locked or barricaded, and where it cannot be barricaded, a solid fence 2 m high. The same fence applies to any excavation and unused foundation.",
+   "q": "Toute ouverture donnant à l’intérieur d’une construction dangereuse, inachevée, sinistrée ou détruite doit être verrouillée ou",
+   "t": [
+    {
+     "p": "vacant-building.secure-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "24 (2), 25.1",
+   "v": "Any excavation and any unused foundation must be surrounded by a solid fence 2 m high. An unfinished excavation must be backfilled no later than 90 days after the work ends or is abandoned.",
+   "q": "ainsi que toute excavation et toute fondation inutilisée, doit être entourée d’une clôture non ajourée de 2 mètres de hauteur",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation.backfill-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "25, 26",
+   "v": "A dangerous or destroyed construction must be repaired or rebuilt within 12 months, or demolished within the same time. For a burned or otherwise damaged construction, work must start within 9 months and finish within 18 months of the event; if no work is done it must be demolished, foundations included, within 12 months.",
+   "q": "Les travaux doivent commencer au plus tard 9 mois, et se terminer au plus tard 18 mois, après le sinistre",
+   "n": 12,
+   "t": [
+    {
+     "p": "damaged-building.repair-or-demolish-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dangerous or destroyed"
+     }
+    },
+    {
+     "p": "damaged-building.work-start-within",
+     "op": "<=",
+     "val": 9,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire or other disaster"
+     }
+    },
+    {
+     "p": "damaged-building.work-finish-within",
+     "op": "<=",
+     "val": 18,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire or other disaster"
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "25.1",
+   "v": "This is about abandoned work, not a general deadline to finish a house: an unfinished construction must be completed within 6 months of the work being abandoned, or demolished within the same time.",
+   "q": "Les travaux nécessaires à compléter une construction inachevée doivent être réalisés dans un délai d’au plus 6 mois suivant",
+   "n": 6,
+   "t": [
+    {
+     "p": "finish-deadline.after-abandonment",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "28, 29",
+   "v": "Armouring or fortifying a construction against gunfire, explosives, vehicle impact or other assault is forbidden, except for financial institutions and exchange offices (not pawnbrokers), bank machines, jewellers, vaults and secure rooms inside a business or industry, cash-transport depots, research or manufacturing sites needing protection under a law, and municipal or government establishments. Counted as fortification: laminated or reinforced glass and polycarbonate, steel shutters, armoured doors, steel plates, armoured or reinforced-concrete walls built to resist assault, observation posts on a roof, and other reinforced materials. Allowed fortification must be removed within 6 months of the use ending. Cameras are not mentioned.",
+   "q": "la poussée de véhicules ou un autre type d’assaut sont interdits sauf pour les constructions ou parties de celles-ci abritant les usages",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "banks, jewellers, vaults, cash-transport depots, protected research sites, government buildings"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "29.1",
+   "v": "Despite the fortification ban, burglar protection may be installed in a window, door or other opening: steel bars no more than 10 mm in diameter, or wrought or welded iron. In a bedroom window it must be movable so that the window can be fully cleared for escape, and it must unlock and open from the inside without special knowledge or tools.",
+   "q": "Des barreaux d’acier d’un diamètre d’au plus 10 millimètres",
+   "t": [
+    {
+     "p": "window-bars.bar-diameter",
+     "op": "<=",
+     "val": 10,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "window-bars.bedroom-openable-from-inside",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The by-law was largely rewritten by by-law 1233-1 (in force 28 November 2024). It has no rule on smoke alarms, sprinklers, party walls, wood stoves, cameras, gates, mobile or factory-built homes, cladding or minimum house size. Its accessibility rules (wide doors and corridors, outlet and switch heights, grab-bar backing) apply to every dwelling, including single houses. Fines run from $500 to $1,000 for a person's first offence."
+}
