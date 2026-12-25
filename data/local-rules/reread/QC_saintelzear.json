@@ -1,0 +1,575 @@
+{
+ "key": "QC|saintelzear",
+ "doc": "Règlement de construction numéro 2013-148-04, Municipalité de Saint-Elzéar (MRC de Bonaventure)",
+ "adopted": "Adopted 8 April 2013 (notice of motion 4 March 2013), replacing by-law 91-52. No coming-into-force date is given in the copy",
+ "read_on": "2026-12-25",
+ "pages": 12,
+ "articles": 30,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2, 4.1 to 4.17",
+   "v": "No building code is adopted or named. The by-law's own standards are the seventeen articles of Chapter 4.",
+   "q": "Le présent règlement a pour objet de préciser les matériaux à employer dans la construction et la façon de les assembler, les normes de résistance, de salubrité, de sécurité et d’isolation des constructions",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.5",
+   "v": "No. The by-law names no code; buildings must conform only to its own provisions.",
+   "q": "doivent l’être conformément aux dispositions du présent règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "4.2",
+   "v": "The exterior finish of every main building must be completed within eighteen (18) months of the building permit; twelve (12) months for a lot along the scenic corridor of Route 132 or along a salmon river. The exterior finish of every accessory building must be completed within six (6) months.",
+   "q": "pour un terrain situé en bordure du corridor panoramique de la route 132 ou en bordure d’une rivière à saumon, ce délai est de douze (12) mois",
+   "n": 18,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 18,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings on a lot along the Route 132 scenic corridor or a salmon river"
+     }
+    },
+    {
+     "p": "finish-deadline.accessory",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "4.1, 4.3",
+   "v": "No list of cladding materials. Exterior wood must be protected by paint, stain, varnish or another coating; cedar may be left natural. Exterior metal, except copper, must be protected by paint or another coating or treatment. The cladding must be kept in good condition and applied uniformly on the building.",
+   "q": "Le bois de cèdre peut toutefois être laissé à l’état naturel",
+   "t": [
+    {
+     "p": "cladding.wood-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "cedar"
+    },
+    {
+     "p": "cladding.metal-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "copper"
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "4.4",
+   "v": "Prohibited as insulation: urea formaldehyde foam; sawdust; wood shavings.",
+   "q": "Les matériaux suivants sont prohibés comme matériaux isolants",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "4.5",
+   "v": "Every new construction for housing, except mobile homes and cottages, must have foundation walls of pressure-treated wood, concrete or concrete blocks at least twenty (20) centimetres thick. Floating foundations, rafts, piers, screw piles and stilts are excepted.",
+   "q": "doit avoir des murs de fondation en bois traité sous pression, en béton ou en blocs de béton d’une épaisseur minimum de vingt (20) centimètres",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "pressure-treated wood",
+      "concrete",
+      "concrete block"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     },
+     "except": "mobile homes and cottages; floating foundations, rafts, piers, screw piles and stilts"
+    },
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 20,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     },
+     "except": "mobile homes and cottages; floating foundations, rafts, piers, screw piles and stilts"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.5",
+   "v": "The by-law does not require one foundation type. A new dwelling's foundation walls must be of treated wood, concrete or block 20 cm thick, but floating foundations, rafts, piers, screw piles and stilts are expressly excepted from that rule, as are mobile homes and cottages.",
+   "q": "à l’exception des fondations flottantes, des radiers, des piliers, des pieux vissés et des pilotis",
+   "t": [
+    {
+     "p": "foundation-type.piers-piles-or-stilts",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.5",
+   "v": "Allowed. Concrete blocks at least 20 cm thick are one of the three named materials for the foundation walls of a new dwelling.",
+   "q": "en béton ou en blocs de béton",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6, 4.7",
+   "v": "A sign must be solidly fixed or anchored, a ground sign on a concrete base large and deep enough to resist frost; its structure must resist corrosion and rot. A ground-mounted dish antenna needs a metal structure on a buried concrete base, a roof-mounted one a support fixed to the roof structure, and every antenna must be grounded against lightning.",
+   "q": "une antenne doit être pourvue d’une mise à la terre adéquate pour la protéger de la foudre"
+  },
+  {
+   "s": "downspouts",
+   "art": "4.8",
+   "v": "Discharging rainwater into the municipal sanitary sewer is formally forbidden. Roof drains may in no case be connected to it, except roofs that can only drain through the centre of the construction.",
+   "q": "Le déversement des eaux pluviales dans le réseau municipal d’égout sanitaire est formellement interdit",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "roofs that can only drain through the centre of the building"
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "4.8",
+   "v": "Where there is a storm sewer in the street, farm (foundation) drains must be connected to the storm sewer.",
+   "q": "Lorsqu’il y a un réseau d’égout pluvial dans la rue, le raccordement des drains agricoles doit se faire avec le réseau d’égout pluvial",
+   "t": [
+    {
+     "p": "sewer-connection.foundation-drain-to-storm-sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where the street has a storm sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.9",
+   "v": "In every building, existing, under construction or future, where the cellar or basement floor is more than 0.60 m below street level, every toilet, bathtub, washbasin or other fixture there, or every opening in the drain joining the house sewer to the municipal sewer, must have, singly or in groups, one or more automatic safety valves or check valves. Owners of existing buildings are put on notice to conform. Valves must be easy to reach, with stainless metal seats, and tight against back pressure. Failing this the municipality is not liable.",
+   "q": "lorsque le plancher de la cave ou du sous-sol est à plus de zéro mètre soixante (0,60 mètre) sous le niveau de la rue",
+   "n": 0.6,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement or cellar floor strictly more than 0.60 m below street level; existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "4.10",
+   "v": "Using and assembling materials to armour a building or part of one against gunfire, explosions, vehicle thrust or other assault is prohibited, except for a detention centre, a government administrative building, an electrical substation, a hydroelectric plant or a bank. Prohibited in particular for any building: steel protective plates; laminated (H-6) or other bullet-resistant glass; bullet-resistant shutters or blast- or impact-resistant material around openings; armoured or specially reinforced doors; metal grilles or bars at the entrance, doors or windows, except those of the basement or cellar. An observation tower is prohibited except for an airport or a recreational use tied to showcasing or interpreting the area. Non-conforming constructions had to be rebuilt or repaired within six (6) months of the coming into force.",
+   "q": "est prohibée sauf pour un centre de détention, un établissement administratif gouvernemental (municipal, provincial ou fédéral), un poste de transformation de l’électricité, une centrale hydroélectrique ou un établissement bancaire",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention centres, government administrative buildings, electrical substations, hydroelectric plants and banks"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the coming into force",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "4.10",
+   "v": "No rule. The fortification article does not mention cameras.",
+   "q": "Sans restreindre la généralité de ce qui précède, sont notamment prohibés pour tout bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "4.10",
+   "v": "A lamp post more than three (3) metres high is prohibited on a property with a residential use. Outdoor lighting by an adjustable device casting a beam of more than 150 watts is limited to two such devices, on the facade or on the entrance side of the residential building.",
+   "q": "Un lampadaire d’une hauteur de plus de trois (3) mètres est prohibé sur une propriété à usage résidentiel",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential properties"
+     }
+    },
+    {
+     "p": "outdoor-lighting.lights-over-150-watts",
+     "op": "<=",
+     "val": 2,
+     "unit": "adjustable lights",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential properties"
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "4.10",
+   "v": "A gatehouse, gate, carriage door or other installation meant to control or prevent vehicle access through the driveway entrance of a residential lot is prohibited, unless the lot of the main building is larger than 10,000 m² or the residence is more than fifty (50) metres from the right-of-way of the public road.",
+   "q": "que la résidence soit située à plus de cinquante (50) mètres de l’emprise de la voie publique",
+   "n": 50,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway entrance of a residential lot"
+     },
+     "except": "lot strictly larger than 10,000 m², or residence strictly more than 50 m from the public road right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.11",
+   "v": "Any construction unoccupied or struck by a disaster must be properly closed or barricaded; after a disaster, within two (2) days at the latest. Any construction still unfinished two (2) years after work began must be demolished or completed within the two (2) months that follow.",
+   "q": "Toute construction inachevée après deux (2) ans du début des travaux doit être démolie ou complétée dans les deux (2) mois qui suivent ce délai",
+   "n": 2,
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricade-after-disaster",
+     "op": "<=",
+     "val": 2,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.finished-within",
+     "op": "<=",
+     "val": 26,
+     "unit": "months from the start of work",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.12, 4.13",
+   "v": "Within thirty (30) days of a disaster, work must begin to renovate or raze any construction destroyed in whole or in part. After a demolition the lot must be completely cleaned. For a building destroyed, dangerous or having lost at least half its assessed value and in a state that may endanger people, a Superior Court judge may, on the municipality's application, order repair or demolition, and the municipality may do the work at the owner's cost.",
+   "q": "Dans les trente (30) jours suivant la date du sinistre, doivent être entrepris les travaux destinés à rénover ou à raser au sol toute construction détruite en tout ou en partie par un sinistre",
+   "n": 30,
+   "t": [
+    {
+     "p": "damaged-building.start-work",
+     "op": "<=",
+     "val": 30,
+     "unit": "days from the disaster",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.14.2, 4.15",
+   "v": "Foundations not immediately used of a burned, demolished or moved building that include a cellar must be surrounded by a solid wood plank fence at least 1.20 m high; if the owner does not act within ten (10) days of the inspector's notice, the municipality does the work at the owner's cost. After a demolition, the lot must be cleaned within ten (10) days and excavations filled to ground level; if not filled, the lot must be fenced within thirty (30) days so no one can enter.",
+   "q": "devront être entourées d’une clôture de planches de bois non ajourée d’au moins un mètre vingt (1,20 mètre) de hauteur",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m (solid wood planks)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar of a burned, demolished or moved building"
+     }
+    },
+    {
+     "p": "demolition.site-cleaned",
+     "op": "<=",
+     "val": 10,
+     "unit": "days after the demolition ends",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.14.1, 4.16",
+   "v": "A person asking for a demolition certificate must prove that electricity, telephone, cable and other affected services were notified at least ten (10) days before the work. Any construction likely to release sanitary sewage must be connected to a sewer system meeting provincial standards or to a system conforming to the provincial regulation on waste water from isolated dwellings (Q-2, r.22).",
+   "q": "qu’elle a avisé, au moins dix (10) jours avant les travaux de démolition ou de déplacement"
+  },
+  {
+   "s": "factory-built",
+   "art": "4.17",
+   "v": "Allowed. The construction elements of a modular building, a mobile home or a single-module house must be certified by the Canadian Standards Association.",
+   "q": "Les éléments de construction d’un bâtiment modulaire, d’une maison mobile ou d’une maison unimodulaire doivent être certifiés par l’Association canadienne de normalisation (ACNOR)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "4.5, 4.17",
+   "v": "Mobile homes are excepted from the foundation wall rule, and their construction elements must be CSA-certified. The by-law has no other rule on them.",
+   "q": "(à l’exception des maisons mobiles et des chalets)",
+   "t": [
+    {
+     "p": "mobile-homes.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the municipality's copy (12 pages) of the by-law of the Saint-Elzéar in the regional county of Bonaventure. The text was saved by hand from the reader's result: Chapter 4 in full, with the purpose, repeal and scope articles; Chapters 2, 3 and 5 only refer to the separate general and administrative by-law, where fines are set. The by-law has no rule of its own on foundation depth, accessory building foundations, exposed foundations, sump pumps, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling heights, bedroom windows, wood stoves or chimneys, building shapes, flood zones, site fences, street numbers, minimum house size or water fixtures."
+}

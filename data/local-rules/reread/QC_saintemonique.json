@@ -1,0 +1,674 @@
+{
+ "key": "QC|saintemonique",
+ "doc": "Règlement de construction numéro 09-2017, Municipalité de Sainte-Monique (MRC de Nicolet-Yamaska)",
+ "adopted": "By-law 09-2017; the copy read prints no adoption or in-force date. It replaces by-law 79-89 of the former Village and by-law 81 of the former Parish of Sainte-Monique",
+ "read_on": "2026-12-25",
+ "pages": 22,
+ "articles": 35,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "9, 10",
+   "v": "Every building permit application carries the owner's undertaking that the construction is and will be in conformity with the National Building Code of Canada 2005 (modified), 2008 edition, and with later amendments only if council orders their application by resolution on a date it sets. The 'authority having jurisdiction' in the code means the designated officer.",
+   "q": "conforme au Code national du bâtiment – Canada 2005 (modifié) édition 2008, publié par le",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada 2005 (modified), 2008 edition; later amendments only by council resolution",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "10",
+   "v": "Applies to every construction that needs a building permit, houses included: the by-law makes no exception by size or use. It works as an undertaking by the owner in the permit application rather than as a stated inspection duty of the municipality.",
+   "q": "Toute demande de permis de construction comporte l’engagement de la part du propriétaire ou",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "11, 28",
+   "v": "A construction seriously damaged, destroyed or dilapidated that is dangerous or has lost at least 50% of its assessed value by age, fire or explosion must be repaired or rebuilt, or demolished completely, foundations included. Repair or rebuilding must begin within 12 months of the event (or of the officer's notice, for dilapidation); demolition must be finished within the same period. The site must be completely cleaned within 3 months of the event, extended up to 12 months where there is demolition but never more than 30 days after the demolition ends. A non-conforming building with acquired rights that lost less than 50% of its value by a cause other than the owner may be rebuilt within the outside face of the old foundation walls, completed within 24 months; at 50% or more the rights are lost, except for one unit of a semi-detached or row building.",
+   "q": "Les travaux de réparation ou reconstruction doivent débuter dans une période de",
+   "n": 12,
+   "t": [
+    {
+     "p": "damaged-building.work-begun",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the event or notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleaned",
+     "op": "<=",
+     "val": 3,
+     "unit": "months from the event",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "up to 12 months where there is demolition, and never more than 30 days after demolition ends"
+    },
+    {
+     "p": "damaged-building.rebuild-non-conforming",
+     "op": "<=",
+     "val": 24,
+     "unit": "months from the destruction",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "non-conforming construction with acquired rights that lost less than 50% of its value"
+     }
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one unit of a semi-detached or row building"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "11",
+   "v": "Every unoccupied, unfinished, unused, abandoned or damaged construction must be properly closed and barricaded to prevent access and accidents, within 7 days of a notice from the designated officer.",
+   "q": "convenablement fermée et barricadée afin d’en interdire l’accès et de prévenir tout accident et",
+   "n": 7,
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricade-delay",
+     "op": "<=",
+     "val": 7,
+     "unit": "days from the notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "12",
+   "v": "An unused open excavation or foundation of a damaged, demolished, moved or unfinished construction must either be filled to ground level and covered with topsoil, or be surrounded by a solid fence of painted or stained wood planks at least 1.2 m high. The owner has 10 days from service of a notice to comply.",
+   "q": "de planches de bois peinturées ou teintes et non ajourée, d’une hauteur minimale de 1,2 m",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m (solid painted or stained plank fence)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "excavation filled to ground level and covered with topsoil"
+    },
+    {
+     "p": "excavation-fence.delay",
+     "op": "<=",
+     "val": 10,
+     "unit": "days from the notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "13",
+   "v": "Using and assembling materials to armour or fortify a building against gunfire, explosives, vehicle impact or other assault is forbidden for any building, except a bank, a detention establishment, a government establishment such as national defence or the national police school, and an industrial or commercial business that makes, handles or stores products needing a high degree of surveillance and security. Forbidden in particular: steel protection plates inside or outside; bullet-resistant shutters around openings; armoured or specially reinforced access doors; walls or parts of walls of reinforced concrete, armoured steel or other material prepared to resist gunfire; a watchtower or observation tower; metal grilles or bars on openings, except basement or cellar windows, and bullet-resistant glass; barbed wire on a building or elsewhere on a lot with a use other than agricultural. No delay is given for existing buildings.",
+   "q": "bâtiment contre les projectiles d’armes à feu, l’utilisation d’explosifs, le choc ou la poussée de",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a bank, a detention establishment, a government establishment such as national defence or the national police school, and an industrial or commercial business that makes, handles or stores products needing a high degree of surveillance and security"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "windows in the basement or cellar; the exempt uses"
+    },
+    {
+     "p": "fortification.barbed-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lots with a use other than agricultural"
+     },
+     "except": "the exempt uses"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "13 g)",
+   "v": "Installing more than 2 image-capture devices, including surveillance cameras and night-vision systems, outside a building is forbidden, except for the uses exempt from the fortification rule.",
+   "q": "l’installation de plus de 2 appareils de captage d’images, désignant entre autres les",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.count",
+     "op": "<=",
+     "val": 2,
+     "unit": "devices outside the building",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a bank, a detention establishment, a government establishment such as national defence or the national police school, and an industrial or commercial business that makes, handles or stores products needing a high degree of surveillance and security"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "13 i)",
+   "v": "Forbidden: a guardhouse or an access gate to the lot, including any portal or carriage door, of which more than 25% of the surface is steel plate thicker than 3 mm and/or which aims to control or prevent motor vehicle access by the driveway of a residential lot, unless the lot is larger than 10,000 m² or the residence is more than 30 m from the street line. The 'and/or' is as printed.",
+   "q": "porte cochère, dont plus de 25 % de sa surface est constituée de plaques d’acier d’une",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates.vehicle-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway of a residential lot"
+     },
+     "except": "lot strictly larger than 10,000 m²; residence strictly more than 30 m from the street line; the exempt uses"
+    },
+    {
+     "p": "gates.steel-plate-share",
+     "op": "<=",
+     "val": 25,
+     "unit": "% of the surface in steel plate thicker than 3 mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "14",
+   "v": "A foundation drain must be connected to the drainage system inside the building. Where water can flow by gravity: through a deep-seal trap at least 102 mm in diameter with a cleanout upstream. Where it cannot: through a holding pit built to the National Plumbing Code of Canada 1995, emptied by an automatic sump pump discharging either on the lot or to the ditch along the street or lot line, or into a discharge pipe tied to the plumbing above street level, with a check valve.",
+   "q": "évacuées au moyen d’une pompe d’assèchement automatique et être déversées",
+   "n": 102,
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where the foundation drain cannot flow by gravity"
+     }
+    },
+    {
+     "p": "foundation-drain.trap-diameter",
+     "op": ">=",
+     "val": 102,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "gravity connection"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "14",
+   "v": "Every construction must be connected independently to the storm sewer of the street it faces, or to another storm sewer the designated officer identifies. Oil and grease recovery pits must never be connected to or discharge into public sewers. Materials and fittings must meet the National Plumbing Code of Canada 1995.",
+   "q": "Toute construction doit être reliée de façon indépendante avec l’égout pluvial de la rue en face",
+   "t": [
+    {
+     "p": "sewer-connection.independent-storm",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "14",
+   "v": "In all zones, basements and cellars are allowed provided the floor level is at least 30 cm above the crown of the sewer pipes in place (sanitary and storm) where sewer connections are by gravity. Otherwise a pumping system may be authorized if it meets the National Plumbing Code of Canada 1995.",
+   "q": "excède d’au moins 30 cm la couronne des tuyaux d’égout en place (sanitaire et pluvial), dans le",
+   "n": 30,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the crown of the sewer pipes",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement or cellar floor, gravity connection"
+     },
+     "except": "a pumping system meeting the National Plumbing Code 1995"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "15",
+   "v": "Applies to all buildings served by the municipal sewer, built before or after the by-law. The owner must install a check valve on the horizontal branches receiving waste water from all plumbing fixtures, including floor drains, holding pits, interceptors, tanks and all other traps in basements and cellars. It must be easy to reach and kept working. No check valve of any type may be installed on a building drain. A threaded plug on a floor drain is allowed but does not replace the valve. If the owner fails, the municipality is not liable for backup damage.",
+   "q": "Une soupape de retenue doit être installée par le proprétaire sur les branchements horizontaux",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings served by the municipal sewer, existing ones included"
+     }
+    },
+    {
+     "p": "backwater-valve.on-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "16, 17, 18, 19, 20, 21, 22",
+   "v": "A level platform must be laid out on each mobile home lot, able to carry the home in all seasons without settling. Any foundation under a mobile home must not be more than 1 m high above the adjacent ground. Anchors (metal eyes cast in concrete, corkscrew anchors or arrowhead anchors) are required at every corner of the platform and wherever needed; each anchor and its connection must resist a pull of at least 2,180 kg. The whole area under the home and its extensions must be covered in asphalt or well-packed gravel, and the lot graded so that surface water drains away from the platform. Hitch and visible running gear must be removed, and the skirt closed, within 30 days of placing the unit. Every mobile home needs a skirt from the underside to the ground with a removable panel at least 90 cm wide and 60 cm high; the skirt must be painted, stained or varnished or clad in a material the zoning by-law allows. Projections and accessory buildings must be prefabricated or of equivalent quality and prefinished.",
+   "q": "Tout type de fondation sur laquelle repose une maison mobile ne doit pas avoir plus de 1 m de",
+   "n": 1,
+   "t": [
+    {
+     "p": "mobile-homes.foundation-height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m above the adjacent ground",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchor-strength",
+     "op": ">=",
+     "val": 2180,
+     "unit": "kg",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-delay",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after placing the unit",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "23",
+   "v": "Every main building must be built on permanent foundations: continuous foundations of stone, concrete, concrete blocks or other materials certified for the use by a body accredited by the Standards Council of Canada. It may also be installed on piles or stilts, but at most 25% of the building's ground area may rest on them inside the urbanization perimeter, 40% outside it, and with no limit for an agricultural main building. No main building may sit on piers of stone, concrete block, brick or wood. Exempt from all of this: a sugar shack or a rough shelter in the woods used as a main building; mobile homes follow their own rules.",
+   "q": "25 % de la superficie au sol du bâtiment principal peut être appuyée sur de tels pieux ou pilotis",
+   "n": 25,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation of stone, concrete, concrete block or certified material",
+      "piles or stilts for part of the ground area"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "sugar shacks and rough shelters in the woods; mobile homes"
+    },
+    {
+     "p": "foundation-type.share-on-piles",
+     "op": "<=",
+     "val": 25,
+     "unit": "% of ground area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings inside the urbanization perimeter"
+     },
+     "except": "agricultural main buildings (no limit)"
+    },
+    {
+     "p": "foundation-type.share-on-piles",
+     "op": "<=",
+     "val": 40,
+     "unit": "% of ground area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings outside the urbanization perimeter"
+     },
+     "except": "agricultural main buildings (no limit)"
+    },
+    {
+     "p": "foundation-type.piers",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings on piers of stone, concrete block, brick or wood"
+     },
+     "except": "sugar shacks and rough shelters in the woods"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "23",
+   "v": "Materials for the continuous foundation of a main building: stone, concrete, concrete blocks or other materials certified for the use by a body accredited by the Standards Council of Canada. No thickness or depth is given.",
+   "q": "fondations continues de pierre, de béton, de blocs de béton ou d’autres matériaux certifiés pour",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "stone",
+      "concrete",
+      "concrete block",
+      "certified material"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "23, 24",
+   "v": "Allowed in general, restricted for dwellings. A main building whose main use is in the H (residential) groups of the zoning by-law, group H5 included, may not be built on continuous concrete block foundations unless the space inside the foundation walls is backfilled, or the foundation walls are 1.83 m high or less. A private garage larger than 24 m² may not be built on continuous concrete block foundations at all.",
+   "q": "pas être construit sur des fondations continues de blocs de béton sauf si",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings other than dwellings"
+     }
+    },
+    {
+     "p": "block-foundation.wall-height",
+     "op": "<=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main buildings in the residential (H) use groups, on continuous block foundations"
+     },
+     "except": "no height limit where the space inside the foundation walls is backfilled"
+    },
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "private garage strictly larger than 24 m²"
+     },
+     "except": "garage in a high-risk ice-jam flood zone meeting zoning sub-article 81.2 a)"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "24",
+   "v": "Every private garage larger than 24 m² must be built on permanent foundations, meaning continuous concrete foundations, and may not be on continuous concrete block foundations. Exempt: a private garage in a high-risk ice-jam flood zone (zoning by-law, Annex I, Plan 3) that meets the conditions of zoning sub-article 81.2 a). The by-law sets no foundation rule for other accessory buildings.",
+   "q": "Tout garage privé, dont la superficie excède 24 m",
+   "n": 24,
+   "t": [
+    {
+     "p": "accessory-foundation.continuous-concrete",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "private garage strictly larger than 24 m²"
+     },
+     "except": "garage in a high-risk ice-jam flood zone meeting zoning sub-article 81.2 a)"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "25",
+   "v": "Where the zoning by-law calls for it, permitted works in a flood plain must be flood-proofed: no opening (window, basement window, access door, garage door) reachable by the 100-year flood; no ground-floor level reachable by the 100-year flood; drains fitted with check valves; for any structure below the 100-year flood level, a study by a qualified professional showing it can resist the flood (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill limited to the immediate surroundings of the protected work, with the average slope from the top of the fill to its foot printed as not less than 33% (1 vertical to 3 horizontal). A land surveyor must certify the first two rules. Where the flood plain was mapped without a 100-year level, the highest level reached by the reference flood plus 30 cm is used.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue de récurrence 100",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain, where the zoning by-law calls for flood-proofing"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain, where the zoning by-law calls for flood-proofing"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain, where the zoning by-law calls for flood-proofing"
+     }
+    },
+    {
+     "p": "flood-zone.freeboard-without-100-year-level",
+     "op": "=",
+     "val": 30,
+     "unit": "cm above the reference flood",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain mapped without a 100-year level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "26, 27",
+   "v": "A non-conforming construction keeps acquired rights if it was built in conformity with the rules in force at the time, or under a permit already issued. Demolition by the owner's will or inaction ends the rights; demolishing 50% or more of the structure counts as a demolition. Such a construction may be altered if the alteration meets the by-laws in force, and may be maintained and repaired; once made conforming it may not be made non-conforming again.",
+   "q": "présent alinéa, est considéré comme une démolition lorsque 50 % ou plus de la structure de"
+  },
+  {
+   "s": "other",
+   "art": "34",
+   "v": "Fines: a first offence costs an individual $500 to $1,000 and a legal person $1,000 to $2,000; a repeat offence $1,000 to $2,000 and $2,000 to $4,000. Each day of a continuing offence is a separate offence.",
+   "q": "d'une amende minimale de 500 $ et d'une amende maximale de 1 000 $ en plus des frais"
+  }
+ ],
+ "notes": "Read from the municipality's PDF (22 pages), converted to text. The by-law names the MRC de Nicolet-Yamaska on every page, so it is the by-law of Sainte-Monique in the Centre-du-Québec region; another Quebec municipality has the same name. The copy read ends at article 35 and prints no adoption date or signatures. The plumbing references are to the National Plumbing Code of Canada 1995. Article 23's rule on concrete block for dwellings is printed as 'ne peut pas être construit ... sauf si', with the two exceptions joined by 'ou'. The by-law has no rule of its own on foundation depth, exposed foundations, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, bedroom windows, guards, ceiling heights, wood stoves or chimneys, cladding materials (left to the zoning by-law), insulation, building shapes, factory-built homes, outdoor lighting, water-saving fixtures, street numbers, a deadline to finish the exterior or minimum house size."
+}
