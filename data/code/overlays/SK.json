@@ -5,25 +5,36 @@
  "base": "clear-code/nbc2020-part9",
  "code": "Saskatchewan Construction Codes Regulations",
  "title": "The Construction Codes Regulations (National Building Code 2020 with Saskatchewan amendments)",
- "source_url": "https://publications.saskatchewan.ca/#/products/142484",
- "read": "2026-12-24",
- "method": "Not read yet: the amendment guide could not be opened from our build machine, so the two Articles below keep the national value and are marked as changed.",
- "rules": [],
- "same": [],
- "open": [
+ "source_url": "https://pubsaskdev.blob.core.windows.net/pubsask-prod/142484/Construction-Codes-Amendment-2020-Guide-16JUL25.pdf",
+ "read": "2026-12-25",
+ "method": "The two amended Articles the checker tests were read in the province's amendment guide of July 2025, which reprints the Appendix of the regulations.",
+ "rules": [
   {
-   "article": "A:1.3.3.3.",
-   "rules": [
-    "part9-scope"
-   ],
-   "why": "Saskatchewan replaces Sentence 1.3.3.3.(1), the list of buildings Part 9 covers. We have not read the new sentence."
-  },
+   "op": "replace",
+   "id": "part9-scope",
+   "why": "Saskatchewan replaces Sentence 1.3.3.3.(1): its list of Part 9 uses has no home-type care (Group B, Division 4). The limits of 3 storeys and 600 m² are the same.",
+   "set": {
+    "plain": "In Saskatchewan, Part 9 covers buildings of 3 storeys or less with a footprint (building area) of 600 m² or less, used as homes and other residences (Group C), offices and personal services (Group D), shops (Group E), or medium- or low-hazard industry (Group F, Divisions 2 and 3). Home-type care (Group B, Division 4) is not on the list.",
+    "when": [
+     {
+      "fact": "group",
+      "is": [
+       "C",
+       "D",
+       "E",
+       "F2",
+       "F3"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "same": [
   {
    "article": "B:9.32.3.9.",
-   "rules": [
-    "co-alarms"
-   ],
-   "why": "Saskatchewan replaces the carbon monoxide alarm Article. We have not read the new text."
+   "why": "Saskatchewan replaces the Article to add care occupancies, alternative family care homes and child care homes. For homes the rule is word for word the national one: an alarm in each bedroom or within 5 m of its door where there is a fuel-burning appliance or a storage garage."
   }
- ]
+ ],
+ "open": []
 }
