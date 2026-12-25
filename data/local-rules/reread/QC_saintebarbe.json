@@ -1,0 +1,630 @@
+{
+ "key": "QC|saintebarbe",
+ "doc": "Règlement de construction numéro 2003-07, Municipalité de Sainte-Barbe (administrative codification, September 2023)",
+ "adopted": "Original adoption date not given in the copy. Ten amendments are listed, the first in force 10 February 2005 and the latest (2003-07-10) adopted 7 August 2023 and in force 21 September 2023",
+ "read_on": "2026-12-25",
+ "pages": 24,
+ "articles": 45,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.5.1",
+   "v": "No building code is adopted. Article 1.5.1 of 'laws, by-laws and collections that apply' was deleted by an amendment in force 14 September 2006; what remains refers only to the provincial rules on septic systems for isolated dwellings and on water wells.",
+   "q": "(S) Amendement 2003-05-07 – CAD#2 – entré en vigueur le 14 septembre 2006",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.5, 3.2",
+   "v": "No. The by-law names no building code; houses must meet only the by-law's own construction rules.",
+   "q": "Tout lot devant être occupé, de même que tout bâtiment ou partie de bâtiment et toute construction ou partie de construction devant être érigé, doit l'être conformément aux dispositions du présent règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.5.2, 1.5.3",
+   "v": "The owner, tenant or occupant of an isolated dwelling must make sure it is served by a waste-water system that conforms to the provincial regulation on isolated dwellings (Q-2, r.22) and by a water intake that conforms to the provincial water withdrawal regulation (Q-2, r.35.2).",
+   "q": "Tout propriétaire, locataire ou occupant d’une résidence isolée doit s’assurer que la résidence est desservie par un système d’évacuation et de traitement des eaux usées conformes"
+  },
+  {
+   "s": "other",
+   "art": "3.1",
+   "v": "The construction rules apply to siting, building, altering or enlarging any building; to rebuilding or repairing a building destroyed, made dangerous or having lost at least half its assessed value; to changes of use; and to removing dangerous conditions. They do not apply to public works in a street right-of-way, utility poles and antennas, or dams, which must still be approved by council resolution.",
+   "q": "ayant perdu au moins la moitié de sa valeur portée au rôle d’évaluation foncière",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.2.1.1",
+   "v": "Every main building must have continuous concrete foundations. A main building may rest on concrete piers on footings or on metal piles for up to 25% of the floor area concerned; these must be hidden by landscaping or an exterior finish where they are at the first storey in a front or secondary front yard. A main building may also be built on a concrete slab, provided it is protected from freeze-thaw movement and strong enough to carry the building.",
+   "q": "Tout bâtiment principal doit avoir des fondations continues de béton",
+   "n": 25,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous concrete foundation",
+      "concrete slab protected from freeze-thaw"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "concrete piers on footings or metal piles for up to 25% of the floor area concerned"
+    },
+    {
+     "p": "foundation-type.piers-or-piles-share",
+     "op": "<=",
+     "val": 25,
+     "unit": "% of the floor area concerned",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.2.1.1",
+   "v": "Foundations of a main building must be of concrete: continuous concrete foundations or a concrete slab. No thickness is given.",
+   "q": "Tout bâtiment principal peut être érigé sur une dalle de béton pourvu qu’elle soit à l’abri de tout comportement des cycles de gel-dégel",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2.1.1",
+   "v": "The by-law does not name block for foundations either way. It requires 'continuous concrete foundations' for main buildings without saying poured, so it can be read as allowing or as excluding concrete block; both readings are possible and no test is recorded.",
+   "q": "Tout bâtiment principal peut reposer sur des piliers de béton sur semelle ou des pieux métalliques"
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.2.1.1",
+   "v": "No depth is given. A slab must be protected from any movement due to freeze-thaw cycles.",
+   "q": "d’une solidité suffisante pour supporter le bâtiment"
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.2.1.1",
+   "v": "Detached garages must be built on continuous concrete foundations or on a concrete slab. Other accessory buildings and temporary buildings of a single storey may be built on concrete or wood piers, provided the gaps between piers are closed with lattice or another approved material. Galleries, balconies, patios, verandas, carports and similar structures may rest on concrete piers, metal piles, wood piers or concrete footings.",
+   "q": "Les garages isolés doivent être construits sur des fondations continues de béton ou sur une dalle de béton",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "continuous concrete foundation",
+      "concrete slab"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garages"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.2.1.1",
+   "v": "Piers or piles under a main building must be hidden by landscaping or by an exterior finish material where they are at the first storey in a front or secondary front yard. Gaps between piers under accessory buildings must be closed with lattice or another approved material.",
+   "q": "Ceux-ci doivent être dissimulés par un aménagement paysager ou par un matériau de finition extérieur",
+   "t": [
+    {
+     "p": "foundation-exposed.piers-hidden",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "piers or piles at the first storey in a front or secondary front yard"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.2.1.2",
+   "v": "Prohibited cladding materials: tar or mineralized paper or card, and paper imitating stone, brick, wood or other natural materials; rigid translucent plastics such as polycarbonate, except for roofs and walls of solariums, greenhouses, spa shelters and gazebos; concrete walls and blocks without an architectural finish; rigid or other insulation left exposed (foam board, sprayed urethane); polyethylene and other plastic sheeting, except for greenhouses, temporary shelters and in the agricultural zone; cotton canvas and fabrics; bare or galvanized sheet metal, except on farm buildings; corrugated sheet metal on buildings of the Housing use group; plywood or particle board, painted, stained or unfinished; asphalt shingles on walls; paints imitating natural or artificial materials; mortar coatings imitating stone or brick.",
+   "q": "les contreplaqués ou les bois agglomérés, qu’ils soient peinturés, teints ou sans finition",
+   "t": [
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "tar paper",
+      "imitation paper or card",
+      "rigid translucent plastic",
+      "concrete or block without architectural finish",
+      "exposed insulation",
+      "plastic sheeting",
+      "canvas or fabric",
+      "bare or galvanized sheet metal",
+      "corrugated sheet metal",
+      "plywood or particle board",
+      "asphalt shingles on walls",
+      "imitation paint",
+      "imitation mortar coating"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "listed exceptions for solariums, greenhouses, temporary shelters, the agricultural zone and farm buildings"
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "3.2.1.3",
+   "v": "Three insulating materials are prohibited: urea formaldehyde foam, sawdust and wood shavings.",
+   "q": "Sont prohibés comme matériaux isolants",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "3.2.1.4",
+   "v": "No building may be built or altered to take the shape of humans, animals, fruits, vegetables, tanks or similar objects. Using trailers, motor homes, boats, buses or other vehicles for residential, commercial, industrial, community or accessory purposes is prohibited. Railway cars, trams, containers, semi-trailers and truck boxes are prohibited on every lot, except containers and semi-trailers for storage only in CB (commercial and industrial) zones and containers for farm purposes in the agricultural zone. Living in a fishing hut is prohibited. A building shaped like a half-cylinder lying down (walls and roof forming one piece) is prohibited in all residential or cottage zones.",
+   "q": "Aucun bâtiment ne doit être construit ou modifié, en entier ou en partie, pour prendre la forme d'êtres humains, d'animaux, de fruits, de légumes, de réservoirs ou autres objets similaires",
+   "t": [
+    {
+     "p": "building-shape.half-cylinder",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "residential or cottage zones"
+     }
+    },
+    {
+     "p": "building-shape.vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.container",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "storage in CB zones; farm use in the agricultural zone"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.2.1.5.1",
+   "v": "Using, assembling and keeping materials to armour or fortify a building against gunfire, explosives, vehicle impact or other assault is forbidden for all buildings and uses except financial institutions and detention establishments. Prohibited: armoured or specially reinforced walls; metal or other bullet-, blast- or impact-resistant shutters around openings; laminated or other bullet-resistant glass in windows and doors; armoured or specially reinforced doors; metal grilles or bars at entrances, doors or windows, except those of the basement or cellar, unless they are a protection against theft; observation and surveillance posts set up on a roof and not open to the public, or watchtowers. The article setting a delay to conform (3.2.1.5.2) was deleted in 2023.",
+   "q": "sont interdits pour tous les bâtiments et tous les usages à l’exception des institutions financières et des établissement de détention",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial institutions and detention establishments"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings; bars that are a protection against theft"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.2.1.5.1",
+   "v": "No rule on cameras. The fortification article prohibits rooftop observation and surveillance posts and watchtowers, but does not mention cameras or other image-capture devices.",
+   "q": "les postes d’observation et de surveillance de lieux non-touristiques aménagés spécifiquement sur le toit d’un bâtiment et non accessibles au public",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.2.1.5.3",
+   "v": "A gatehouse or any other installation meant to control or prevent vehicle access through the driveway entrance of a residential lot is authorized at a distance of 5.5 m from the front line. Its height is the same as that of the fence allowed in the front yard.",
+   "q": "est autorisé à une distance de 5,5 mètres de la ligne avant",
+   "n": 5.5,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential lots"
+     }
+    },
+    {
+     "p": "gates.distance-from-front-line",
+     "op": "=",
+     "val": 5.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential lots"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.2.1, 3.2.2.2",
+   "v": "Every owner is responsible for making sure of the bearing capacity of the soil before any new construction. An owner building or altering a building for commercial, industrial or public uses must use plans signed and sealed by a professional, and no permit is issued before the municipality has a copy.",
+   "q": "Tout propriétaire a la responsabilité de s’assurer de la capacité portante du sol avant l’édification de toute nouvelle construction"
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.2.2.3",
+   "v": "The exterior cladding of a building must be completed within 12 months of the date the permit was issued, unless the permit says otherwise. Buildings must be kept in good condition and exterior wood surfaces protected by paint, creosote, varnish, oil or another recognized protection.",
+   "q": "La pose du parement extérieur d'un bâtiment doit être complétée dans les 12 mois suivant la date de l'émission du permis",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless the permit specifies otherwise"
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "3.2.2.4",
+   "v": "All galleries, balconies, stairs and ramps, inside or outside, must be kept in good condition to avoid accidents. Where the inspector finds one defective and a danger to the public, the owner is ordered to repair it within 7 days. No guard heights or other dimensions are given.",
+   "q": "il ordonnera au propriétaire de réparer cette ou ces défectuosités dans les 7 jours qui suivent",
+   "n": 7,
+   "t": [
+    {
+     "p": "balcony.repair-after-order",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "defective gallery, balcony, stair or ramp that is a danger"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.4",
+   "v": "Universal access, for uses of groups C1, C2, P1 and P2 in zones MX-1, MX-2, CA-1, CA-2 and PA-1 only: the first level must have a threshold of less than 13 mm or the main entrance must have a ramp; the main entrance door must have a clear width of at least 915 mm; more than 50% of the floor area of the use must be reachable by wheelchair; and there must be a 1,500 mm space to turn around. This does not apply to houses.",
+   "q": "la porte de l’entrée principale doit avoir une largeur libre d’au moins 915 millimètres",
+   "t": [
+    {
+     "p": "accessible-entrance.door-clear-width",
+     "op": ">=",
+     "val": 915,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "commercial",
+       "institutional"
+      ],
+      "zone": "MX-1, MX-2, CA-1, CA-2, PA-1"
+     }
+    },
+    {
+     "p": "accessible-entrance.turning-space",
+     "op": ">=",
+     "val": 1500,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "commercial",
+       "institutional"
+      ],
+      "zone": "MX-1, MX-2, CA-1, CA-2, PA-1"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.1, 3.3.1.1",
+   "v": "Lots must be free of stored materials, refuse, scrap, and abandoned, unregistered or non-running vehicles, and kept free of weeds (ragweed, poison ivy and giant hogweed are named). Lots must be levelled; tires, concrete, asphalt, refuse and containers are prohibited as fill. A container for construction refuse must be placed on a lot where a building is built, enlarged or altered, for at most 60 consecutive days in a year.",
+   "q": "Toutefois, ce conteneur est autorisé pour une durée maximale de 60 jours consécutifs à l’intérieur d’une même année",
+   "t": [
+    {
+     "p": "construction-waste-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot where a building is built, enlarged or altered"
+     }
+    },
+    {
+     "p": "construction-waste-container.duration",
+     "op": "<=",
+     "val": 60,
+     "unit": "consecutive days in a year",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.3.2",
+   "v": "Any construction that is unoccupied or has suffered a disaster must be properly closed or barricaded to prevent accidents; after a disaster this must be done within 7 days at the latest. Any construction unfinished 12 months after work began must have a new permit.",
+   "q": "Toute construction inachevée après 12 mois du début des travaux doit faire l’objet d’un nouveau permis",
+   "n": 7,
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricade-after-disaster",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.3.3, 3.3.3.1, 3.3.3.2",
+   "v": "Work to renovate or raze a construction destroyed in whole or in part by a disaster must begin within 30 days of the disaster, except for parts that still meet the by-law and are certified by a professional, and subject to the fire investigator's permission to demolish. The renovation or demolition must be completed within 1 year of the disaster. For a building destroyed, dangerous or having lost at least half its assessed value, the municipality may ask a Superior Court judge for an order; the copy read cuts that article off in mid-sentence.",
+   "q": "doivent être complétés dans un délai maximum de 1 an calculé à partir de la date du sinistre",
+   "n": 30,
+   "t": [
+    {
+     "p": "damaged-building.start-work",
+     "op": "<=",
+     "val": 30,
+     "unit": "days from the disaster",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.complete-work",
+     "op": "<=",
+     "val": 1,
+     "unit": "year from the disaster",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.3.4, 3.3.5.2",
+   "v": "Unused foundations with a hollow that served or will serve as a basement must be surrounded by a fence at least 1.20 m high, put up within 7 days. Unused foundations of a burned, demolished or moved building must be razed and filled within 90 days; if still usable they must be decked over within 3 months, closed so no opening is accessible, and have a working floor drain or other system so water does not collect. After a notice from the inspector the owner has 30 days. After a demolition, excavations left open must be filled to ground level, or the lot fenced within 7 days so no one can enter.",
+   "q": "doivent être entourées d'une clôture d'une hauteur minimale de 1,20 mètre",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a basement hollow"
+     }
+    },
+    {
+     "p": "excavation-fence.erected-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.razed-and-filled",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations of a burned, demolished or moved building that will not be reused"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.5.1, 3.3.5.2",
+   "v": "A person asking for a demolition or moving permit must be able to prove that the electricity, telephone, cable and other affected service providers were notified at least 10 days before the work. Within 10 days after the demolition ends, the owner must clean the lot of all debris; debris must go to a site approved by the Minister of the Environment.",
+   "q": "Dans les 10 jours suivant la fin des travaux de démolition, le propriétaire doit nettoyer le terrain de tout débris ou matériaux provenant du bâtiment démoli",
+   "t": [
+    {
+     "p": "demolition.site-cleaned",
+     "op": "<=",
+     "val": 10,
+     "unit": "days after the demolition ends",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.6",
+   "v": "Every dwelling must be supplied with water by pressurized piping (added 2016).",
+   "q": "Tout logement doit être alimenté en eau par une tuyauterie sous pression",
+   "t": [
+    {
+     "p": "dwelling.pressurized-water",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the administrative codification of September 2023 prepared by the planning service of the regional county (24 pages). The copy does not give the date the by-law itself was adopted. The text of article 3.3.3.2 stops in mid-sentence in the copy read, and the last line of article 4.2.3 is also cut. Fines are set in the separate permits and certificates by-law. The by-law has no rule of its own on backwater valves, sump pumps, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling heights, bedroom windows, wood stoves or chimneys, factory-built or mobile homes, flood zones, outdoor lighting, street numbers, minimum house size or water fixtures."
+}
