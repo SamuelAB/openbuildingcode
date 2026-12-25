@@ -14,9 +14,11 @@ const RULES = 'clear-code/nbc2020-part9';
 async function score(job, doc) {
   const parsed = reader.read(fs.readFileSync(job.path, 'utf8'), job.name, {});
   const a = json(`api/v1/applies/${job.place}.json`), rs = a.rulesets.find(r => r.id === RULES);
+  // the rules as they read in the design's province or territory (data/code/overlays), as on the web checker
+  const overlays = (rs.overlays || []).map(o => { const f = path.join(ROOT, 'data/code/overlays', o.place + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; }).filter(Boolean);
   const report = await engine.check({
     place: { id: job.place, name: a.place.name, ruleset_stack: a.ruleset_stack },
-    rulesets: [{ id: RULES, code: 'NBC 2020', valid_here: rs.valid_here, amended_articles: rs.changed_articles || [], doc }],
+    rulesets: [{ id: RULES, code: 'NBC 2020', valid_here: rs.valid_here, amended_articles: rs.changed_articles || [], doc: engine.localize(doc, overlays).doc, ...(rs.overlays ? { overlays: rs.overlays } : {}) }],
     elements: parsed.elements
   });
   const live = report.results.filter(r => r.status !== 'not-applicable');
@@ -26,7 +28,7 @@ async function score(job, doc) {
   for (const r of live) {
     if (r.status === 'missing-info') for (const f of new Set(r.missing || [])) missing[f] = (missing[f] || 0) + 1;
     if (r.status !== 'fail') continue;
-    const x = fails.get(r.rule) || { rule: r.rule, title: r.title, provision: r.source.provision, amended_here: !!r.source.amended_here, checks: 0, fact: null, actual: [], test: null, required: null };
+    const x = fails.get(r.rule) || { rule: r.rule, title: r.title, provision: r.source.provision, amended_here: !!r.source.amended_here, ...(r.layer && r.layer.how !== 'same' ? { tested_at: r.layer.code || r.layer.place } : {}), checks: 0, fact: null, actual: [], test: null, required: null };
     x.checks++;
     const c = (r.checks || []).find(k => !k.ok);
     if (c) { x.fact = c.fact; x.test = c.test; x.required = c.required; if (!x.actual.includes(c.actual)) x.actual.push(c.actual); }

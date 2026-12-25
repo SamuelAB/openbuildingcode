@@ -1,0 +1,87 @@
+{
+ "api": "local/1",
+ "place": {
+  "id": "QC-beloeil",
+  "name": "Beloeil",
+  "province": "QC"
+ },
+ "bylaw": {
+  "title": "Fixture construction by-law",
+  "url": "https://example.org/bylaw.pdf",
+  "read": "full",
+  "adopted": "2020"
+ },
+ "code": {
+  "v": "Fixture: adopts the National Building Code 2015 for houses.",
+  "art": "2.1"
+ },
+ "ruleset": {
+  "id": "local/QC-beloeil",
+  "title": "Fixture construction by-law",
+  "code": "Fixture by-law 1",
+  "rules": [
+   {
+    "id": "local-ceiling-height",
+    "title": "Minimum ceiling height",
+    "plain": "Fixture: ceilings at least 2.9 m.",
+    "applies_to": [
+     "room",
+     "bedroom"
+    ],
+    "require": [
+     {
+      "fact": "ceiling_height",
+      "min": 2900
+     }
+    ],
+    "source": {
+     "article": "art. 49"
+    },
+    "layer": {
+     "level": "local",
+     "place": "QC-beloeil",
+     "code": "Fixture by-law 1",
+     "how": "added"
+    },
+    "advisory": "unconfirmed"
+   },
+   {
+    "id": "local-door",
+    "title": "Door width",
+    "plain": "Fixture: doors at least 600 mm.",
+    "applies_to": [
+     "door"
+    ],
+    "require": [
+     {
+      "fact": "door_width",
+      "min": 600
+     }
+    ],
+    "source": {
+     "article": "art. 50"
+    },
+    "layer": {
+     "level": "local",
+     "place": "QC-beloeil",
+     "code": "Fixture by-law 1",
+     "how": "added"
+    }
+   }
+  ]
+ },
+ "paper": [
+  {
+   "subject": "backwater-valve",
+   "name": "Backwater valve",
+   "v": "Fixture: a backwater valve is required on every drain.",
+   "art": "3.2"
+  },
+  {
+   "subject": "downspouts",
+   "name": "Downspouts and roof water",
+   "v": "Fixture: downspouts discharge 1.5 m from the building.",
+   "art": "3.13"
+  }
+ ]
+}

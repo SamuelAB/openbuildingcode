@@ -26,7 +26,7 @@
     const notes = new Map();
     for (const m of d.models) for (const f of m.fails) if (f.verdict === k) { const x = notes.get(f.note) || { f, models: [], checks: 0 }; x.models.push(m); x.checks += f.checks; notes.set(f.note, x); }
     if (!notes.size) return '';
-    return `<div class="box sb-group"><h3>${HEAD[k]}: ${plural(t.verdicts[k], 'check')}</h3><ul>${[...notes.values()].map(x => `<li><b>${esc(x.f.title)}</b> (${esc(x.f.provision)}), ${plural(x.checks, 'check')}. ${esc(x.f.note)}${x.f.amended_here ? ' The province has changed this article, so check its own text.' : ''}<br><span class="fine">${x.models.map(m => `<a href="${run(m)}">${esc(full(m))}</a>`).join(' · ')}</span></li>`).join('')}</ul></div>`;
+    return `<div class="box sb-group"><h3>${HEAD[k]}: ${plural(t.verdicts[k], 'check')}</h3><ul>${[...notes.values()].map(x => `<li><b>${esc(x.f.title)}</b> (${esc(x.f.provision)}), ${plural(x.checks, 'check')}. ${esc(x.f.note)}${x.f.amended_here ? ' The province has changed this article and we have not read its text yet, so check it.' : x.f.tested_at ? ` Tested at the value in force there (${esc(x.f.tested_at)}).` : ''}<br><span class="fine">${x.models.map(m => `<a href="${run(m)}">${esc(full(m))}</a>`).join(' · ')}</span></li>`).join('')}</ul></div>`;
   }).join('');
 
   $('sb-miss-lead').textContent = `${t.designs_with_alarms ? `Only ${t.designs_with_alarms} of the ${t.designs} designs have` : 'No design has'} a smoke alarm in its model, and ${t.designs_without_rooms} have no rooms, so nothing about bedrooms or hallways can be checked there. The drawings may well show these things. The model is what software can read.`;
