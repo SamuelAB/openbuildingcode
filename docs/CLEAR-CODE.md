@@ -93,7 +93,9 @@ All 737 Part 9 rules were then read against the official Article they restate, S
 
 The rest of the Building Code rewrite (Divisions A and C, and Parts 1 to 8 of Division B, 2,069 rules) was then read once the same way. 72 rules were corrected, a much lower share than in Part 9: Part 3 had already been checked more closely when it was written. Examples: the distance between facing openings of two fire compartments was half what the formula in 3.2.3.14. gives for parallel walls; exit stairs in hospitals and care homes widen to 1 100 mm when they serve more than 1 storey below, not 1; three area limits for low-hazard industrial buildings were given without their 1-storey condition.
 
-Each correction, with the official lines that support it, is in `data/code/meaning-check.json`, along with the questions left open and the Sentences no rule covers yet. The Fire, Plumbing and Energy code rewrites have not had this check.
+Each correction, with the official lines that support it, is in `data/code/meaning-check.json`, along with the questions left open and the Sentences no rule covers yet.
+
+The Fire, Plumbing and Energy code rewrites (2,056 rules) were read once the same way, from plain text only. 20 rules were corrected. Examples: a gas station open to the public may run unattended where the dispensers are card or key activated (the rule required an attendant always); a leaking single-walled underground tank must be replaced or taken out of service, not repaired and retested; a trade-off of building envelope heat loss passes when the proposed total equals the reference total, not only when it is lower. Equations and many table cells could not be read in the plain text, so 64 questions stay open for these three codes.
 
 Both readers are AI models. No code professional has reviewed Clear Code yet, and only such a reader can settle what the code means where its own wording is unclear.
 
