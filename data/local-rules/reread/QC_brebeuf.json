@@ -1,0 +1,389 @@
+{
+ "key": "QC|brebeuf",
+ "doc": "Règlement de construction no 2004-02, Municipalité de Brébeuf: chapter 18 'Normes de construction' of the consolidated planning by-laws (the only chapter in this file)",
+ "adopted": "By-law 2004-02; no adoption date is printed in this chapter. The foundation article carries the mark of amendment 2004-02-01. Replaces by-law 120-90",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 14,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "18.2.1, 18.2.2",
+   "v": "The National Building Code of Canada, 1995 edition, is adopted as the construction by-law, with present and future amendments once confirmed by council resolution, a copy being attached as schedule A-3. It is adopted for the buildings the article lists, and for them only these parts apply: Parts 1 and 2, and from Part 9 sections 9.1, 9.2, 9.3, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10 except 9.10.21, 9.11, 9.13, 9.14, 9.15.6, 9.18, 9.19, 9.21, 9.22, 9.25, 9.29, 9.30, 9.31, 9.32, 9.33 and 9.35. Also applying, with all their amendments: the National Fire Code of Canada (1990), the Plumbing Code and the Safety Code for the construction industry; amendments to those codes after the by-law's coming into force apply from a date council sets by resolution.",
+   "q": "le Code national du bâtiment du Canada, édition 1995 publié par le Comité associé du Code national du bâtiment du Conseil national de recherches du Canada",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada 1995 (Parts 1 and 2 and listed sections of Part 9)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 1995,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "18.2.1",
+   "v": "Yes, in part. The 1995 code is adopted for a building that houses only one of the listed main uses, which include a dwelling building of at most two storeys or at most eight dwellings, rooming houses and boarding houses of at most nine rooms, small assembly, care and daycare occupancies of at most nine persons, business buildings of at most two storeys, stores of at most 300 m², agricultural uses and industrial establishments. For these, only Parts 1 and 2 and the listed sections of Part 9 apply. Sections of Part 9 that are not on the list, and so not adopted here, are 9.4, 9.10.21, 9.12, 9.15 other than 9.15.6, 9.16, 9.17, 9.20, 9.23, 9.24, 9.26, 9.27, 9.28 and 9.34. The foundation article nevertheless cites sections 9.15, 9.16 and 9.18 for foundation walls and slabs.",
+   "q": "Toutefois, seules les parties et sections suivantes du Code national du bâtiment (1995) s’appliquent aux bâtiments énumérés au premier paragraphe",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "only Parts 1 and 2 and the listed sections of Part 9 of the 1995 code"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "18.3.1",
+   "v": "Every building meant for a main use must rest on foundation walls at least one metre high, built in conformity with sections 9.15 and 9.18 of the National Building Code, or on a concrete slab built in conformity with section 9.16. Every foundation wall must rest on a poured concrete footing 200 mm thick and as wide as twice the thickness of the foundation walls.",
+   "q": "Tout mur de fondation doit reposer sur une semelle en béton coulé d’une épaisseur de deux cent (200) mm et d’une largeur égale au double de l’épaisseur des murs de fondation",
+   "t": [
+    {
+     "p": "foundation-wall.height",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main-use building on foundation walls"
+     },
+     "except": "a building on a concrete slab"
+    },
+    {
+     "p": "foundation-wall.footing-thickness",
+     "op": ">=",
+     "val": 200,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-wall.footing-width",
+     "op": ">=",
+     "val": 2,
+     "unit": "times the foundation wall thickness",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "18.3.1",
+   "v": "A main building rests on foundation walls or on a concrete slab. Wood foundations, wood stilts and concrete stilts ('pilotis') meant to carry a main building are prohibited, except for a mobile home. Concrete stilts are allowed only for building enlargements of no more than 20% of the building's area before the enlargement. Screw piles are not mentioned by name.",
+   "q": "Les fondations de bois ainsi que les pilotis de bois et pilotis de béton, destinés à supporter un bâtiment principal, sont interdits, sauf pour maison mobile",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "foundation walls on poured concrete footings",
+      "concrete slab"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes; enlargements on concrete stilts up to 20% of the building's area"
+    },
+    {
+     "p": "foundation-type.wood-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes"
+    },
+    {
+     "p": "foundation-type.piles-enlargement-share",
+     "op": "<=",
+     "val": 20,
+     "unit": "% of the building area before the enlargement",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "enlargement on concrete stilts"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "18.3.1",
+   "v": "Not addressed by name. Foundation walls must conform to sections 9.15 and 9.18 of the National Building Code; the by-law itself names no wall material, and only the footing must be poured concrete. Wood foundations are the only wall type prohibited.",
+   "q": "construits en conformité aux dispositions prévues aux sections 9.15 et 9.18 du Code National du Bâtiment",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "18.3.2",
+   "v": "For all metal pipes carrying drinking water inside and outside dwellings and businesses, only lead-free solder is allowed; the same applies to any metal drinking-water pipe for human consumption.",
+   "q": "seuls sont permis les fils de soudures exempts de plombs",
+   "t": [
+    {
+     "p": "plumbing.lead-free-solder",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "metal drinking-water pipes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "18.4",
+   "v": "Using or assembling building materials to armour or fortify a building against firearm projectiles, explosions, vehicle impact or thrust or another assault is prohibited for buildings used wholly or partly for: accommodation businesses; extensive outdoor recreation businesses; indoor recreation businesses; restaurants; personal and professional services and offices, specifically premises of organizations, social clubs and civic and friendly organizations, except jewellers, banks, credit unions and financial establishments; light arterial commerce, specifically motorcycle sale, rental and repair; and any use of the housing class, including mixed commercial and housing buildings. Prohibited in particular: laminated (H-6) or other bullet-proof glass in windows and doors; steel protection shutters inside or outside; armoured doors or doors specially reinforced against firearm projectiles. The list in this file stops at three items; window bars, towers and a delay for existing buildings are not mentioned.",
+   "q": "un usage de la classe d’usage habitation",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "housing and the listed commercial uses"
+     },
+     "except": "jewellers, banks, credit unions, financial establishments; uses not listed"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "18.4",
+   "v": "No rule on surveillance cameras, gates or outdoor lighting in this chapter.",
+   "q": "l'installation de portes blindées ou spécialement renforcées pour résister à l'impact de projectiles d'armes à feu",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "18.5",
+   "v": "Installing and occupying a mobile home, in zones that allow it, needs a building permit and an occupancy certificate. The finished floor must be at most 0.75 m above the adjacent finished ground. The skirt around the crawl space must be of a material similar to the mobile home's and finished with an acceptable protective coating. The site must be fully landscaped: driveways and walks paved or gravelled, the rest sodded or seeded. Anchors (metal eyes set in cast-in-place concrete, corkscrew anchors or arrowhead anchors) must be provided at every corner of the platform and wherever needed to secure the home against the wind, and the chassis tied to them by a cable or other approved device. No anchor capacity and no delay for the skirt are given.",
+   "q": "Le niveau du plancher fini doit être à une hauteur maximale de 0,75 m du sol fini adjacent",
+   "t": [
+    {
+     "p": "mobile-homes.floor-height",
+     "op": "<=",
+     "val": 0.75,
+     "unit": "m above the adjacent finished ground",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored-at-corners",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "18.6",
+   "v": "All new public buildings must have at least one main entrance conforming to the 1995 National Building Code, usable by persons with physical disabilities, opening at the level of the sidewalk, of a ramp to a sidewalk or of the parking area. Exterior walks must be non-slip, continuous and without abrupt changes of level such as steps or curbs, and pedestrian routes free of hazardous obstacles.",
+   "q": "Tous les nouveaux édifices publics doivent avoir au moins une (1) entrée principale qui soit conforme aux normes du Code national du bâtiment (1995)"
+  },
+  {
+   "s": "other",
+   "art": "18.7",
+   "v": "New rooming houses and boarding houses of nine rooms or fewer (not hotels or tourist establishments, bed and breakfasts, houses of ten rooms or more, or family-type and intermediate resources) must, besides the adopted Part 9 sections: give each room at least 7 m² of usable area per occupant and 9.2 m² for two, a glazed area of at least 5% of the area served and at least 0.35 m², a height of at least 2.3 m over 50% of the area, and at most two occupants; provide a full bathroom on each storey with rooms and one toilet per four persons; exit doors at least 810 mm wide (610 mm per leaf if several), opening from inside without a key; no room in a basement or upper storey without an exterior exit there; exit signs; exit access not through another dwelling, service room or room; a furnace room separated by a 1-hour fire separation or sprinklered, and the electrical panel separated by a 1-hour fire separation; emergency lighting in exits, main exit routes and common corridors; smoke alarms in every sleeping room and common space, interconnected; a 10 lb ABC extinguisher in a common space on each storey; finish materials with a flame-spread rating no higher than 150; and interior and exterior accessibility where residents use a wheelchair or are losing autonomy.",
+   "q": "Avoir une superficie utile d’au moins sept (7) mètres carrés par occupant et 9.2 mètres pour deux occupants",
+   "t": [
+    {
+     "p": "rooming-house.room-area-per-occupant",
+     "op": ">=",
+     "val": 7,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "new rooming or boarding house of 9 rooms or fewer",
+      "new_only": true
+     }
+    },
+    {
+     "p": "rooming-house.room-height",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m over 50% of the area",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "rooming-house.exit-door-width",
+     "op": ">=",
+     "val": 810,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "rooming-house.smoke-alarms-interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "rooming-house.flame-spread-rating",
+     "op": "<=",
+     "val": 150,
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "same"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "18.8",
+   "v": "The rebuilding or repair of a building destroyed, become dangerous or having lost at least half of its assessed value through fire or another cause must conform to the by-laws in force at that time. Despite that, a building destroyed, damaged or made dangerous by fire, explosion or otherwise to more than 50% of its assessed value may be rebuilt or repaired within twelve months of the disaster on these conditions: on the same foundations or parts of them; keeping the same width, depth and height as before, without worsening a non-conforming setback; any enlargement conforms to the zone's standards; the septic installation conforms to the provincial regulation for isolated dwellings; and all other planning rules apply in full. Nothing in this chapter on barricading, fencing or vacant buildings.",
+   "q": "peut être reconstruit ou réparé dans les douze (12) mois suivants le sinistre",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "rebuilding on the same foundations and dimensions within 12 months"
+    },
+    {
+     "p": "damaged-building.rebuilt-on-same-foundations-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the file on the Municipality's site, which holds chapter 18 only (17 pages). Its cover lists the construction by-law as chapters 18 and 19; chapter 19, 'standards relating to certain risks', is not in this file and was not found at the matching address, so anything it holds (for example on dangerous buildings, excavations or flood zones) is not recorded here. Penalties and inspection powers are in the by-law on the application of the planning by-laws, also not read. The code article speaks of 'the town' ('la ville') and lists a metro station among the uses, as printed. In chapter 18, no rule on: foundation depth, floor levels, backwater valves, sump pumps, downspouts, flood zones, smoke alarms in ordinary dwellings, carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height in dwellings, bedroom windows, cladding, building shape, factory-built homes, cameras, gates, outdoor lighting, snow guards, water fixtures, vacant buildings, excavation fences, site fences, finish deadlines, retaining walls, pool fences, street numbers."
+}

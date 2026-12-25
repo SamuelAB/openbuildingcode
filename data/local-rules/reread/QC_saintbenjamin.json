@@ -1,0 +1,436 @@
+{
+ "key": "QC|saintbenjamin",
+ "doc": "Règlement de construction no 316-07, Municipalité de Saint-Benjamin",
+ "adopted": "Adopted 4 September 2007, in force 17 October 2007. Replaces construction by-law 227-91. No amendment is marked in this copy",
+ "read_on": "2026-12-25",
+ "pages": 12,
+ "articles": 22,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted or named. The only outside rules cited are the 'Code de plomberie' for check valves (3.4) and CSA certification for prefabricated building sections (2.1).",
+   "q": "Les dispositions du présent règlement s’appliquent à l’ensemble du territoire sous juridiction de la municipalité de Saint-Benjamin",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "whole by-law",
+   "v": "Nothing in this by-law makes a house subject to a building code. Procedures, penalties and remedies are those of chapter 8 of the permits and certificates by-law, not printed here.",
+   "q": "Les dispositions prescrites par le Chapitre 8 du Règlement relatif aux permis et certificats",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1",
+   "v": "Allowed. The construction elements of a prefabricated (sectional) building must be certified by the Canadian Standards Association (A.C.N.O.R.).",
+   "q": "Les éléments de construction d’un bâtiment préfabriqué (en section) doivent être certifiés par l’Association canadienne de normalisation",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "prefabricated sectional building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2",
+   "v": "Any greenhouse used for commercial or private purposes must be covered with glass, plastic (plexiglas), transparent polyethylene at least 0.6 millimetre thick, or a similar material, and its structure must be uniform in its materials.",
+   "q": "de polyéthylène transparent d’une épaisseur minimale de 0,6 millimètres ou d’un matériau similaire",
+   "t": [
+    {
+     "p": "greenhouse.polyethylene-thickness",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "accessory",
+       "commercial"
+      ],
+      "where": "greenhouse covered in polyethylene"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.3",
+   "v": "No list of permitted or prohibited cladding in this by-law. Exterior wood surfaces of any construction must be protected by paint, stain, varnish or another coating not prohibited by this by-law or the zoning by-law; exterior metal surfaces by paint or another such coating. Exterior surfaces must be kept uniform in appearance, not stripped in places of their covering or weather protection, and undamaged.",
+   "q": "Les surfaces extérieures en bois de toute construction doivent être protégées par de la peinture, de la teinture, du vernis ou par tout autre enduit",
+   "t": [
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.metal-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.4.1, 2.4.2",
+   "v": "Using and assembling building materials to armour or fortify a construction or building is prohibited. As examples, strictly forbidden 'on the territory of the MRC': bullet-proof glass in doors and windows; steel protection plates inside or outside; bullet-proof shutters or any material resisting explosives or impact around openings; armoured doors or doors specially reinforced against firearm projectiles; walls or parts of walls designed to resist firearm projectiles, explosives or impact; metal grilles or bars on exterior doors or windows, except those of a basement; and an observation tower. Armouring and fortification are allowed for a use of the public authority, a detention centre, a municipal, provincial or federal administrative establishment and a bank. No delay is set for existing buildings to conform.",
+   "q": "l’installation de grillage ou de barreaux de métal aux portes extérieures ou aux fenêtres, à l’exception de celles pour un sous-sol",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public authority uses, detention centres, government administrative establishments, banks"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement; same exempt uses"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "same exempt uses"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.4.1",
+   "v": "No rule on surveillance cameras, gates or outdoor lighting. The anti-fortification article lists glass, plates, shutters, doors, walls, bars and an observation tower.",
+   "q": "l’installation d’une tour d’observation",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.1",
+   "v": "Any unfinished building must be the subject of appropriate measures so that no one can get in. Nothing on vacant finished buildings.",
+   "q": "Tout bâtiment inachevé doit faire l’objet de mesures appropriées afin qu’aucune personne ne puisse y avoir accès",
+   "t": [
+    {
+     "p": "vacant-building.unfinished-secured",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.2, 5.1",
+   "v": "Any damaged, partly destroyed, dilapidated or dangerous building must be repaired or demolished and secured so that no one can get in; no delay is given. Where a building is to be demolished, the land must be completely cleaned. Subject to article 18.2 of the zoning by-law, a building destroyed, become dangerous or having lost more than half of its assessed value through fire or another cause may be rebuilt or redone on the same footing, the same site and for the same use if the rebuilding work starts within 12 months of the destruction and the other by-laws in force are respected.",
+   "q": "si les travaux de reconstruction débutent à l’intérieur d’une période de 12 mois à compter de la date de destruction",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuild-started-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the destruction",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rebuilding on the same footing, site and use"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.3",
+   "v": "Any open excavation or foundation must be surrounded by a fence of solid (non-openwork) boards 1.25 metres high. This does not apply to the excavations or foundations of a building under construction. No excavation or foundation may stay open more than 6 months; after that it must be filled with earth.",
+   "q": "doit être entourée d’une clôture de planches non-ajourées de 1,25 mètres de hauteur",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "excavations or foundations of a building under construction"
+    },
+    {
+     "p": "excavation-fence.solid-wood-boards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.open-no-longer-than",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.4",
+   "v": "Every owner must install check valves ('soupapes de sûreté') on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, sumps, interceptors, tanks, toilets, bathtubs, sinks and traps, in conformity with the Plumbing Code. Not limited to fixtures below street level or to new buildings. If the owner fails to install or maintain them, the municipality is not liable for damage to the building or its contents from flooding caused by sewer backup.",
+   "q": "Tout propriétaire doit installer des soupapes de sûreté sur les branchements horizontaux recevant les eaux usées ou d’infiltration des appareils de plomberie",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal branches receiving waste or seepage water from plumbing fixtures; existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.5",
+   "v": "Satellite dishes fixed to the ground must be carried by a metal structure riveted to a concrete base buried deep enough for stability; dishes fixed to a roof must have a tripod-type support solidly fixed to the rafters. Guy wires or support cables are prohibited for any satellite dish.",
+   "q": "Les haubans ou câbles de soutien sont prohibés pour le maintien de toute antenne parabolique",
+   "t": [
+    {
+     "p": "antenna.guy-wires",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "satellite dish"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.1",
+   "v": "When building or rebuilding in the flood zones of schedule I of the zoning by-law: no opening (window, basement window, garage access door) below the 100-year flood level; for constructions without a concrete basement, no ground floor below that level; the whole outside of the vertical part of the foundations below the flood level covered with a rubberized-asphalt waterproof membrane at least 1.6 mm thick; the foundation floor built with a base slab covered with the same membrane; concrete for the whole foundation with a compressive strength of 20,000 kPa at 7 days and 27,000 kPa at 28 days; concrete block foundations (or the equivalent) prohibited; concrete foundations reinforced to resist the hydrostatic pressure of a 100-year flood; the structure and foundation heavy enough to resist uplift; drains fitted with check valves; a pump with a capacity of at least 150 litres per minute in every construction (for a building of about 8 m by 13 m); fill limited to the immediate protection around the construction, with an average slope of no less than 33 1/3%; where no 100-year level was established, the highest level reached by the reference flood plus 30 centimetres is used; and structures or parts below the 100-year level approved by a member of the Ordre des ingénieurs du Québec.",
+   "q": "les fondations en bloc de béton (ou l'équivalent) sont prohibées",
+   "t": [
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones of the zoning by-law"
+     }
+    },
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones, constructions without a concrete basement"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.membrane-thickness",
+     "op": ">=",
+     "val": 1.6,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones, foundations below the flood level"
+     }
+    },
+    {
+     "p": "flood-zone.concrete-strength-28-days",
+     "op": ">=",
+     "val": 27000,
+     "unit": "kPa",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.pump-capacity",
+     "op": ">=",
+     "val": 150,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "structures below the 100-year flood level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.1 (item 5)",
+   "v": "Prohibited only in flood zones: there, concrete block foundations or the equivalent are prohibited. Outside flood zones this by-law has no foundation article at all, so block is not restricted.",
+   "q": "le béton utilisé pour l'ensemble de la fondation doit avoir une résistance en compression de 20 000 kPa à 7 jours et de 27 000 kPa à 28 jours",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zones of the zoning by-law"
+     }
+    },
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "outside flood zones"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy in the Municipality's by-law library (12 pages, seven chapters). The fortification article speaks of 'the territory of the MRC' without naming it, so the text alone does not say which regional county this Saint-Benjamin is in. The by-law has no article on foundations outside flood zones. No rule in this by-law on: foundation type or depth outside flood zones, floor levels, sump pumps outside flood zones, downspouts, sewer connections, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, building shape, mobile homes, cameras, gates, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, retaining walls, pool fences, street numbers."
+}

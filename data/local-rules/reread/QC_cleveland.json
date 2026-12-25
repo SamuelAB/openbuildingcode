@@ -1,0 +1,448 @@
+{
+ "key": "QC|cleveland",
+ "doc": "Règlement de construction no 449, Municipalité du Canton de Cleveland (consolidated with by-laws 457 and 544)",
+ "adopted": "No adoption date for by-law 449 is printed in this copy. Amendments integrated: 457 (12 June 2006) and 544 (adopted 13 November 2017, in force 22 January 2018). Replaces by-law 293",
+ "read_on": "2026-12-25",
+ "pages": 10,
+ "articles": 23,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1",
+   "v": "The provisions of Part 9 of the National Building Code 1995, including the amendments made at the by-law's coming into force, are an integral part of the by-law. Later amendments to the Code become part of it as soon as council authorizes them by resolution. Only Part 9 is adopted. In case of conflict the order of precedence is the zoning by-law, then the construction by-law, then the codes.",
+   "q": "du Code natio nal du bâtiment 1995, y compris les amendements effectués à l’entrée en vigueur du présent règlement, font partie intégrante du présent règlement",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada 1995, Part 9",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 1995,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1",
+   "v": "Yes: Part 9 of the 1995 National Building Code, the part written for houses and small buildings, is part of the by-law, with no exemption for houses. The inspector's powers are in the permits and certificates by-law, not read here.",
+   "q": "Les amendements au Code effectués après l’entrée en vigueur du présent règlement en font également partie intégrante dès que le Conseil municipal l’autorise par résolution",
+   "n": "In the conversion the heading 'Recueils de normes 3.1' is printed after the first paragraph of the article.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "Part 9 of the 1995 edition"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.2",
+   "v": "Applies to every building in the municipality, new or existing, except a bank, a detention establishment or an industrial, commercial or public enterprise needing a high level of security and surveillance. Using, assembling and keeping building materials to fortify or protect a building against firearm projectiles, explosions, vehicle impact or thrust or other assaults is prohibited. Prohibited in particular for any building: laminated (H-6) or other bullet-proof glass in windows and doors; bullet-proof shutters or any material resisting explosives or impact, inside or outside; armoured doors or doors specially reinforced against firearm projectiles; an observation tower; and metal grilles or bars at the access drive, doors or windows, except those of the basement or cellar. A building not conforming at the coming into force must be redone or rebuilt to conform within six (6) months.",
+   "q": "l’installation d’une tour d’observation",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "banks, detention establishments, and industrial, commercial or public enterprises needing a high level of security"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar; same exempt uses"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "same exempt uses"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.2",
+   "v": "Allowed by name. Installing or using a surveillance camera is permitted provided it does not infringe a person's privacy as specified in the Civil Code of Québec. No limit on number, sides or night vision.",
+   "q": "caméra de surveillance est permise pourvu",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.3",
+   "v": "The rebuilding or repair of a building destroyed, become dangerous or having lost at least half of its value through fire or another cause must conform to the by-laws in force at that time. The building keeps its acquired right as to siting if the rebuilding or restoration is completed within 18 months of the destruction and the non-conformity is not made worse (it may be rebuilt in the same place or where the non-conformity is reduced). Where the building's use was non-conforming to the zoning by-law, that use keeps its acquired right if the building is rebuilt within twelve (12) months of the destruction. No barricading or fencing delays for damaged buildings.",
+   "q": "doivent être complétés dans les 18 mois suivant la destruction",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuilt-within",
+     "op": "<=",
+     "val": 18,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "to keep an acquired right on siting"
+     }
+    },
+    {
+     "p": "damaged-building.non-conforming-rebuilt-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "to keep an acquired right on a non-conforming use"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.4",
+   "v": "In a 0-20 year or 20-100 year flood risk zone identified in the zoning by-law, an authorized work or construction must be flood-proofed: no opening (window, basement window, access door, garage) may be reached by the 100-year flood; no ground floor may be reached by it; drains must have a check valve; for any structure or part below the 100-year flood level, a member of the Ordre des ingénieurs du Québec must approve the calculations on waterproofing, stability, reinforcement, pumping capacity for seepage and the concrete's compressive and tensile strength; fill limited to the immediate protection around the construction, with an average slope of no less than 33 1/3% (1 vertical to 3 horizontal). Where no 100-year level was established, the highest level reached by the reference flood plus 30 centimetres is used.",
+   "q": "aucun plancher de rez-de-chaussée ne peut être atteint par la crue de",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "0-20 and 20-100 year flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same zones"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same zones"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "structures below the 100-year flood level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.5",
+   "v": "Any unoccupied or unfinished building must be suitably closed or barricaded to prevent access. No delay or notice is mentioned.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être convenablement clos ou barricadé",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.6",
+   "v": "The unused foundations of a burned, demolished or moved building that include a cellar or basement must be surrounded by a solid (non-openwork) wood board fence at least 1.5 metres high. Any foundations left unused for more than six (6) months must be filled in; the fill must cover the whole area of the foundations and be level with the surrounding ground. Nothing on excavations during construction.",
+   "q": "doivent être entourées d’une clôture de planche de bois non ajourée d’une hauteur d’au moins 1,5 mètres",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    },
+    {
+     "p": "excavation-fence.solid-wood-boards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.7",
+   "v": "Every main building must be built on permanent continuous foundations of poured concrete. Exceptions: mobile and modular homes, forest shelters and agricultural buildings. Despite that, concrete piers (sonotube) or metal piles screwed into the ground may be used for certain parts of a building that are not habitable year-round, such as galleries, carports, balconies and three-season solariums. No depth, frost or engineer rule in the by-law itself.",
+   "q": "Tout bâtiment principal doit ê tre construit sur des fondations permanentes continues de béton coulé",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile and modular homes, forest shelters, agricultural buildings; piers or screw piles under parts not habitable year-round"
+    },
+    {
+     "p": "foundation-type.continuous",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "same exceptions"
+    },
+    {
+     "p": "foundation-type.piles-under-habitable-room",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile and modular homes, forest shelters, agricultural buildings"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.7",
+   "v": "Not allowed for a main building: its foundations must be of poured concrete. Block is not prohibited by name. Mobile and modular homes, forest shelters and agricultural buildings are exempt from the article.",
+   "q": "Font exception à cette règle les maisons mobiles et modulaires, les abris forestiers ainsi que les bâtiments agricoles",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "not listed rather than prohibited by name; mobile and modular homes, forest shelters and agricultural buildings are exempt"
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.7",
+   "v": "Not restricted. Modular homes are mentioned once, as exempt from the poured-concrete foundation rule. No certification requirement in this by-law.",
+   "q": "il est permis d’utiliser des pieux en béton (sonotube)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.8",
+   "v": "Every owner of any construction must, at their own cost, install and keep in good condition a drainage system fitted with a check valve to prevent any backup of drainage water. Every owner of a building served by the municipal sewer must likewise install and keep in good condition a sewer connection fitted with a check valve. The valves must be accessible at all times and installed and maintained to the National Plumbing Code of Canada 1995, including the amendments of August 1999 and March 2002. For a building already erected, the owner had one year from the coming into force to comply. If the owner fails, the municipality is not liable for damage to the building or its contents from a backup of drainage or sewer water.",
+   "q": "Dans les cas d’un bâtime nt déjà érigé, le propriétaire bénéficie d’un",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drainage system of every construction, and sewer connection of every building on the municipal sewer; existing buildings included"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "backwater-valve.existing-conform-within",
+     "op": "<=",
+     "val": 1,
+     "unit": "year",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings already erected"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.10",
+   "v": "Before excavating, building the foundations and connecting, the level of the sewer connection must be determined so as to know the elevation at which the cellar or basement floor must be planned. The cellar or basement floor must be sixty (60) centimetres higher than the inside crown of the sewer pipe at its highest point.",
+   "q": "Le niveau du plancher de cave ou du soussol doit être au soixante (60) centimètres plus haut que la couronne intérieure du tuyau d’égout à son point le plus élevé",
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm above the crown of the sewer pipes",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement floor of a building connected to the sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "3.9",
+   "v": "Septic installations are mandatory for any new construction not served by the municipal sewer and must conform to the provincial regulation on waste water disposal for isolated dwellings (c. Q-2, r. 22).",
+   "q": "Les installations septiques sont obligatoires pour toute nouvelle construction non desservie par le réseau d’égout municipal"
+  },
+  {
+   "s": "other",
+   "art": "2.3, 2.4",
+   "v": "Fines: for an individual $100 to $1,000 plus costs for a first offence and $200 to $2,000 for a repeat offence; for a legal person $200 to $2,000 and $400 to $4,000. Each day of a continuing offence is a separate contravention, and the municipality may use any other useful recourse.",
+   "q": "il est passible d’une amende minimale de 100$ et d’une amende maximale de 1000$"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the consolidated copy on the Municipality's site (10 pages, three chapters). The copy prints article numbers and headings in a margin column, so in the conversion several headings sit after or apart from their text; articles were matched by subject and order. No adoption date for by-law 449 itself is printed, and the first amendment in the table (457) has a date only in the adoption column. The text names no regional county. No rule in this by-law on: foundation depth, sump pumps, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, cladding, building shape, mobile home anchoring, gates, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, retaining walls, pool fences, street numbers (beyond what Part 9 of the 1995 code itself contains)."
+}
