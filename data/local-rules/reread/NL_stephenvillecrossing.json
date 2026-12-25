@@ -1,0 +1,525 @@
+{
+ "key": "NL|stephenvillecrossing",
+ "doc": "Town of Stephenville Crossing Development Regulations 2021 (approved by council 31 August 2021); copy in the provincial registry",
+ "adopted": "Adopted by council 8 July 2021; approved 31 August 2021",
+ "read_on": "2026-12-25",
+ "pages": 140,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4(1)",
+   "v": "Any building code, 'including the National Building Code', and the plumbing, fire and electrical codes apply to the whole planning area unless expressly exempted. No edition is named.",
+   "q": "Any building code, including the National Building Code, the Plumbing Code, the Fire Code, the Electrical Code and any other ancillary code apply to the entire municipal planning area unless expressly exempted.",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4(1)-(2)",
+   "v": "Yes, the code applies to houses; nothing excepts them. The town states that it does not review building design against the code, does not provide building inspection and does not issue occupancy permits.",
+   "q": "nor does the Authority provide building inspection services nor issue occupancy permits.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "inspection.by-town",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, Town-Urban (T-URB) table and condition 6",
+   "v": "Town-Urban zone: minimum floor area 80 m² for a single dwelling and per unit of a double dwelling, 65 m² per unit of a row dwelling; a subsidiary dwelling between 24 m² and 40 m². Every main wall of a dwelling at least 4.8 m long. A single dwelling or subsidiary dwelling may be built in phases, starting as a 'tiny home' below the minimum, where a site plan shows how later phases reach the minimum; the 4.8 m wall length must be met in the first phase.",
+   "q": "| Minimum length of main walls in dwelling structures (m) except subsidiary dwellings - see Condition 6 | 4.8 | 4.8 | 4.8 | 10 | 10 | 10 | 10 |",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "per dwelling unit; may be reached in phases under a site plan approved by council"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 65,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "row"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "per dwelling unit"
+    },
+    {
+     "p": "min-size.main-wall-length",
+     "op": ">=",
+     "val": 4.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "subsidiary dwellings"
+    },
+    {
+     "p": "subsidiary-dwelling.floor-area",
+     "op": ">=",
+     "val": 24,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "and at most 40 m²"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Town-Urban (T-URB) table",
+   "v": "Town-Urban zone, single dwelling or mobile home: lot at least 450 m², which council may reduce to 330 m²; frontage 15 m; building line setback 6 m; side yards 2 m and flankage yard 6 m; rear yard 8 m; all buildings together at most 33% of the lot; height at most 10 m.",
+   "q": "| Lot area (m2) minimum, down to 330 m2 at the discretion of Council—see Conditions 20 and 22 | 450 | 390* | 230*(average) |",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "council may reduce it to 330 m²"
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     }
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "6 m on a flankage yard"
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "reduced for mobile homes as the table shows"
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 10,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "38",
+   "v": "Accessory buildings: at most two on a lot; each at most 96 m², and all together no more than 96 m² or the floor area of the main building; main and accessory buildings together at most 33% of the lot; side yard 2 m, rear yard 2 m, at least 3 m from main buildings; same building line as the main building.",
+   "q": "c) The minimum separation between accessory buildings and main buildings shall be 3 metres.",
+   "t": [
+    {
+     "p": "accessory.count",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 96,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "unless a use zone table provides otherwise"
+    },
+    {
+     "p": "accessory.total-floor-area",
+     "op": "<=",
+     "val": 96,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "or the floor area of the main building"
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "flanking yard of a corner lot: the front yard required for a main building"
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "38(4)(d)",
+   "v": "A deck attached to a dwelling may not extend into the required front and side yards or the flanking road setback and must stay at least 1 m from the rear lot line. It does not count toward lot coverage.",
+   "q": "shall not be closer to the rear lot line than 1 metre.",
+   "t": [
+    {
+     "p": "deck.setback-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "39(8)(i)",
+   "v": "An outdoor swimming pool with 300 mm or more of water must have a security fence at least 1.8 m and at most 2.4 m high, with gates kept locked against unauthorised entry.",
+   "q": "a security fence with a minimum height of 1.8 metres and maximum height of 2.4 metres shall be erected and maintained, and any gates kept locked against entry by unauthorized persons, around any outdoor swimming pool",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "outdoor pools with 300 mm or more of water"
+     }
+    },
+    {
+     "p": "pool-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "outdoor pools with 300 mm or more of water"
+     },
+     "except": "and at most 2.4 m"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "39(8)",
+   "v": "Fences in the Town-Urban zone: at most 0.75 m high between a street line and the nearest main wall, and 1.8 m elsewhere (up to 2.4 m where the town requires or allows it for screening, security or safety). No electric fences except for livestock or crops. No barbed wire except above 2.1 m on a fence around a commercial or industrial lot that does not abut a residential lot. Fences must be kept in good repair.",
+   "q": "f. Electrical fences are prohibited except where required to contain livestock or protect crops from marauding animals.",
+   "t": [
+    {
+     "p": "fence.height-in-front-yard",
+     "op": "<=",
+     "val": 0.75,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "unless the town requires or authorises more"
+    },
+    {
+     "p": "fence.height",
+     "op": "<=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     },
+     "except": "up to 2.4 m where required or authorised for screening, security or safety"
+    },
+    {
+     "p": "fence.electric",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "to contain livestock or protect crops"
+    },
+    {
+     "p": "fence.barbed-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "above 2.1 m on commercial or industrial lots not abutting a residential lot"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "Schedule C, Town-Urban (T-URB) condition 3",
+   "v": "Mobile homes are allowed on the same standards as single dwellings, with a reduced rear yard; they must also have 80 m² of floor area and main walls of at least 4.8 m. Exterior finishes and features must be of a type found in conventional single dwelling construction in the community.",
+   "q": "Exterior finishes and features shall be of a type found in conventional single dwelling construction in the community.",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "zone": "Town-Urban (T-URB)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "51",
+   "v": "A structure on a site that may be subject to flooding, sea level rise, coastal erosion or another physical hazard must be certified by a professional engineer as safe over a one-hundred-year horizon. All development must be above the 2 m above mean sea level contour and at least 30 m from the seashore, or no less than 15 m where an engineer certifies the building is founded directly on bedrock; uses needing direct access to salt water, public works and trails are excepted. Buffer of 15 m along waterways and wetlands, measured from the top of the bank where it is steeper than 25%.",
+   "q": "All development must be above the current 2 metre above mean sea level contour, and set back at least 30 metres from the seashore to provide a buffer against coastal erosion and sea level rise",
+   "t": [
+    {
+     "p": "flood-zone.ground-elevation-above-sea-level",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "uses requiring direct access to salt water, public works and utilities, recreational open space and trails"
+    },
+    {
+     "p": "setback.seashore",
+     "op": ">=",
+     "val": 30,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "15 m where an engineer certifies the building is founded directly on bedrock; uses requiring direct access to salt water; public works"
+    },
+    {
+     "p": "setback.watercourse",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "measured from the top of the bank where the embankment exceeds 25% slope"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "49",
+   "v": "A non-conforming building may not be rebuilt or repaired for the same non-conforming use once 50% or more of its value has been destroyed, except that a building zoned and used mainly for residential purposes may be repaired or rebuilt in accordance with the plan and regulations. No deadline for repair or demolition is set.",
+   "q": "shall not be reconstructed or repaired for use in the same non-conforming manner where 50% or more of the value of that building, structure or development has been destroyed;",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "residential buildings may be rebuilt in accordance with the plan and regulations"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21(4)",
+   "v": "A permit is valid for the period it states, not more than two years. If work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one renewal of up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "This is a 140-page zoning-type regulation approved in 2021; later amendments were not looked for. Read: the code and permit sections, accessory buildings (38), fences and retaining walls (39), building heights (41), non-conforming uses (49), hazards (51), and the Town-Urban (T-URB) zone table and conditions 1 to 6. Not recorded: other zones (including the designated floodway zones), signs, parking, home businesses, wind turbines, subdivision design. No rule on heat pumps beside dwellings was found by search. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers or party walls in the parts read."
+}

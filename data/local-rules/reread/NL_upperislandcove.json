@@ -1,0 +1,187 @@
+{
+ "key": "NL|upperislandcove",
+ "doc": "Town of Upper Island Cove Development Regulations 2011-2021; copy in the provincial registry",
+ "adopted": "Adopted by council 2 April 2012; signed and sealed 19 June 2012; registered 10 August 2012",
+ "read_on": "2026-12-25",
+ "pages": 117,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4",
+   "v": "'The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code' apply to the whole planning area. The section does not say 'National' and names no edition.",
+   "q": "The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code and any Building Regulations, Waste Disposal Regulation",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4; 8(b)",
+   "v": "Yes. A permit is issued for development that meets the standards of the Building Code, and nothing in the parts read excepts houses.",
+   "q": "the standards set out in the Building Code and/or other ancillary codes, and any Building Regulations, Waste Disposal Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "38; Schedule C, Mixed Development condition 2",
+   "v": "Accessory buildings must be incidental to the main building and on the same lot and may not project in front of any building line; on two adjoining properties they may be built to the boundary if of fire-resistant construction with a common firewall. For a residential use in the Mixed Development zone: all together at most 7% of the lot or 75 m², whichever is less; at least 3 m from the main building and 1 m from side and rear lot lines; at most 5 m high. The same condition for the Residential zones came through as a heading only.",
+   "q": "Accessory buildings shall be located a minimum of 3 metres from the nearest part of the main building and a minimum of 1 metre from a side and rear lot line.",
+   "t": [
+    {
+     "p": "accessory.total-floor-area",
+     "op": "<=",
+     "val": 75,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory to a residential use",
+      "zone": "Mixed Development"
+     },
+     "except": "or 7% of the lot, whichever is less"
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory to a residential use",
+      "zone": "Mixed Development"
+     }
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory to a residential use",
+      "zone": "Mixed Development"
+     }
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory to a residential use",
+      "zone": "Mixed Development"
+     }
+    },
+    {
+     "p": "accessory.in-front-of-building-line",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Residential-I condition 1",
+   "v": "One subsidiary apartment may be permitted in a single dwelling in the Residential-I zone, with at least 40 m² for one bedroom plus ten square metres for each further bedroom, and two off-street parking spaces.",
+   "q": "plus ten square metres for each additional bedroom.",
+   "t": [
+    {
+     "p": "subsidiary-dwelling.floor-area",
+     "op": ">=",
+     "val": 40,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential-I"
+     },
+     "except": "one bedroom; plus 10 m² for each additional bedroom"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "49",
+   "v": "A non-conforming building may not be rebuilt or repaired for the same non-conforming use once 50% or more of its value has been destroyed, except that a building zoned and used mainly for residential purposes may be repaired or rebuilt in accordance with the plan and regulations. No deadline for repair or demolition is set.",
+   "q": "shall not be reconstructed or repaired for use in the same non-conforming manner where 50% or more of the value of that building, structure or development has been destroyed;",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "residential buildings may be rebuilt in accordance with the plan and regulations"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21(4)",
+   "v": "A permit is valid for the period it states, not more than two years. If work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one renewal of up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "Partial record. The registry copy is largely a scan: the use zone tables for the Residential zones (lot area, floor area, frontage, yards, height) and most of their conditions, including shoreline buffers and dwelling frontage, came through as headings only, so no minimum house size or lot standard is recorded here although the regulations set them. Read: the code and permit sections, accessory buildings (38), non-conforming uses (49) and the zone conditions that came through. The registry page says to check its list of amendments; none were looked for. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers or party walls in the parts read."
+}
