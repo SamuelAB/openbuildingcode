@@ -1,0 +1,842 @@
+{
+ "key": "QC|saintcharlesdebellechasse",
+ "doc": "Règlement de construction 23-374",
+ "adopted": "1 November 2023, in force 15 May 2024",
+ "read_on": "2026-12-25",
+ "pages": 23,
+ "articles": 61,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3, 20, 23, 45",
+   "v": "No edition is named anywhere. Article 3 says the municipality does not assume responsibility for applying the public buildings safety Act or the National Building Code. Article 20 says the owner must satisfy 'all the most recent codes governing construction', which the municipality 'gives itself neither the power nor the duty' to have applied. Yet article 23 makes construction subject to the National Fire Code of Canada in force, as part of the by-law, and article 45, in the seniors' residences chapter, says the Quebec Construction Code, the National Building Code and the National Fire Code in force 'form an integral part of this by-law', later amendments joining on the date the council sets by resolution. The articles are recorded as printed; the by-law does not reconcile them.",
+   "q": "tous les codes les plus récents régissant la construction pour lesquels la Municipalité de Saint-Charles-de-Bellechasse ne se donne ni le pouvoir ni le devoir de les faire appliquer.",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none named (codes in force)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3, 20",
+   "v": "For an ordinary house the municipality does not enforce a building code: it says it does not assume responsibility for applying the National Building Code, and a permit does not relieve the owner of satisfying the applicable laws and the most recent codes. The codes are made part of the by-law in the chapter on seniors' residences, whose projects must conform to them to be authorized.",
+   "q": "La municipalité n’assume pas la responsabilité de l’application de la Loi sur la sécurité dans les édifices publics, ainsi que le Code national du bâtiment et les modifications éventuelles qui",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "projects for a seniors' residence must conform to the codes"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "19",
+   "v": "The exterior finish of a main building must be completed within 12 months of the building permit's date of issue; that of an accessory building within 6 months.",
+   "q": "la finition extérieure de tout bâtiment principal doit être complétée dans un délai de 12 mois à partir de la date d'émission du permis de construction;",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21, 22",
+   "v": "Where a provincial law or regulation requires it, a plan or specification must be signed and sealed by an authorized professional. Any material or assembly not authorized by the by-law must be tested; where the officer has reason to believe part of a construction is not strong enough, tests and calculations by an authorized professional in a certified laboratory may be required, with a written report. A material that fails must be forbidden.",
+   "q": "Lorsqu'un essai de matériau montre qu'un matériau de construction ne rencontre pas les exigences de ce règlement, le fonctionnaire désigné doit interdire l'usage du matériau."
+  },
+  {
+   "s": "foundation-type",
+   "art": "24",
+   "v": "Main buildings, their enlargements included, must be built on continuous foundations of monolithic concrete poured in place, resting directly on rock or on a footing suited to the soil, waterproof and at a frost-free depth. 'Notwithstanding' this, the following may sit on purpose-made concrete or steel piles or on screw or driven piles: a main building (listed without qualification); the enlargement of an existing main building used as a dwelling, or an added glass room or four-season solarium; three-season solariums and galleries; a mobile home; and agricultural buildings. Where piles are used for main buildings, glass rooms and four-season solariums, continuous panels of painted concrete must close the space underneath 'and give the impression that a concrete foundation is present'. Piles must be removed if the construction is removed.",
+   "q": "Les bâtiments principaux, incluant leurs agrandissements, doivent être construits sur des fondations continues et conçues en béton monolithe coulé en place.",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous poured concrete",
+      "concrete or steel piles with painted concrete skirt panels",
+      "screw or driven piles with painted concrete skirt panels"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "24",
+   "v": "Prohibited in so many words: 'Foundations of concrete blocks are prohibited.' The sentence sits in the article on main buildings; accessory buildings have their own list (article 25), which does not include block.",
+   "q": "Les fondations en blocs de béton sont prohibées.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "24",
+   "v": "No figure. Every main building foundation must be set at a depth sufficient to protect it from frost.",
+   "q": "Toute fondation d’un bâtiment principal doit être à l’épreuve de l’eau et assise à une profondeur suffisante pour la protéger du gel."
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "25",
+   "v": "Accessory buildings must sit on piers of stone, brick or wood, on concrete slabs or on continuous concrete foundations. They may also sit on purpose-made concrete or steel piles or on screw or driven piles, which must be removed if the construction is removed.",
+   "q": "Les bâtiments complémentaires doivent être assis sur des piliers de pierre, de brique ou de bois, sur dalles de béton ou fondations de bétons continues.",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "stone, brick or wood piers",
+      "concrete slab",
+      "continuous concrete",
+      "concrete or steel piles",
+      "screw or driven piles"
+     ],
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "26",
+   "v": "Allowed. The by-law forbids building from an assembly of two or more mobile homes, single-module homes or trailers, and expressly excepts 'buildings made of factory-prefabricated modules originally meant to fit together into a coherent whole on the same foundations'. No certification is asked for.",
+   "q": "bâtiments constitués de modules préfabriqués en usine prévus à l'origine pour s'agencer les uns les autres en un tout cohérent sur les mêmes fondations.",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "26",
+   "v": "Railway cars, tramways, buses or disused vehicles may not be used as dwellings. Buildings with a half-cylinder structure or a curved roof, and A-frame buildings, are forbidden in all zones other than mainly agricultural or forestry zones.",
+   "q": "Les bâtiments dont la structure est demi-cylindrique, ou dont le toit est de forme courbe et les bâtiments en forme de A sont interdits dans toutes les zones autres que celles à dominance",
+   "t": [
+    {
+     "p": "building-shape.half-cylinder",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "all zones other than mainly agricultural or forestry zones"
+     }
+    },
+    {
+     "p": "building-shape.a-frame",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "all zones other than mainly agricultural or forestry zones"
+     }
+    },
+    {
+     "p": "building-shape.vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "28, 30",
+   "v": "Prohibited for all buildings: tar or mineral paper, except on flat roofs; imitation paper; sheet metal not factory enamelled, except on farm or forestry buildings; plywood and particle board; plain concrete block with no decorative finish, except on farm or forestry buildings; polyethylene, tarps and fibreglass panels, except farm domes, temporary shelters and awnings; asphalt shingles on walls; non-architectural steel or aluminium panels; interior finish materials; uncovered insulation; anything not sold as exterior finish; and vinyl siding on the front, inside the urban perimeter. At least two materials must be installed on the front. Accessory buildings must match the main building's roof shape, cladding and colours.",
+   "q": "Revêtement de vinyle en façade, à l’intérieur du périmètre urbain.",
+   "n": 2,
+   "t": [
+    {
+     "p": "cladding.materials-on-front",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.vinyl-on-front",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "inside the urban perimeter"
+     }
+    },
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "tar paper",
+      "imitation paper",
+      "unenamelled sheet metal",
+      "plywood",
+      "particle board",
+      "plain concrete block",
+      "polyethylene or tarp",
+      "fibreglass panel",
+      "asphalt shingles on walls",
+      "non-architectural metal panel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm and forestry buildings for sheet metal and block; flat roofs for tar paper; temporary shelters and awnings for tarps"
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "29",
+   "v": "Prohibited as insulation: urea-formaldehyde foam; sawdust; wood shavings; straw; and any other material not sold as insulation. No insulation values are set.",
+   "q": "tout autre matériau non vendu comme matériau isolant.",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood shavings",
+      "straw"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "31",
+   "v": "Greenhouses, private or commercial, must have a structure of sturdy material such as wood, steel or aluminium, solidly anchored to the ground or a concrete slab; plastic is forbidden for the structure. They must be covered in glass, polycarbonate panels or similar; polyethylene is forbidden.",
+   "q": "matériaux robustes tels que le bois, l’acier ou l’aluminium afin de résister aux vents et intempéries locales. L’utilisation de plastique pour la structure est formellement proscrite.",
+   "t": [
+    {
+     "p": "greenhouse.polyethylene-cover",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "33",
+   "v": "Discharging rain water into the municipal sanitary sewer is prohibited. Connecting gutters, or installing any drainage system that carries surface water to the street and the storm network in place, is strictly forbidden, as is altering or piercing a curb or sidewalk to let roof or pool water run off. Buildings already built must comply within one year of the by-law's adoption.",
+   "q": "Le raccordement de gouttières ou l’installation de tout système de drainage existant entraînant les eaux de surface vers la rue et le réseau pluvial en place est strictement interdit.",
+   "n": 1,
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-street-or-storm-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "34 to 37",
+   "v": "Kennels, pounds, boarding kennels and pet shops: a corridor at least 1.80 metres wide serving pens and cages; non-porous floor and finishes; insulated, heated, lit and continuously ventilated. Each indoor dog pen at least 2.60 m², with opaque partitions at least 1.80 metres high. Exercise yards fenced between 1.80 and 2.40 metres high.",
+   "q": "chaque enclos intérieur doit avoir une superficie minimale de 2,60 mètres carrés;"
+  },
+  {
+   "s": "flood-zone",
+   "art": "38",
+   "v": "Constructions permitted in a flood plain must be flood-proofed: no opening (window, basement window, door, garage) and no ground-floor level may be reached by the 100-year flood; drains must have check valves; for any structure below the 100-year flood level an engineer's study must show it can resist, with calculations for waterproofing, stability, reinforcement, pumping capacity and concrete strength. Fill is limited to the immediate protection of the construction, with an average slope of not less than 33 1/3% (1 vertical to 3 horizontal). Where no 100-year level has been set, the highest level reached by the reference flood plus 0.3 metre is used.",
+   "q": "aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de 100 ans ;",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "38",
+   "v": "The only backwater valve rule is in the flood plain chapter: drains must have check valves. Nothing is set for buildings elsewhere.",
+   "q": "les drains d’évacuation sont munis de clapets de retenue ;",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "39, 40",
+   "v": "All materials and assemblies meant to armour a building are prohibited across the territory, except for government establishments, commercial or industrial establishments whose substances or processes need protection by law, vaults and secure rooms under government jurisdiction, and financial institutions, cash-transport centres and exchange offices (pawn and consignment businesses excluded). Other than for those buildings, prohibited: laminated or bullet-proof glass in openings; steel shutters inside or out; metal grilles or bars at the entrance and openings, except basement openings that do not give onto a bedroom, or the cellar; armoured doors; and reinforced walls or observation towers. No compliance deadline for existing buildings is stated.",
+   "q": "Sont prohibés sur l’ensemble du territoire tous les matériaux et/ou tout assemblage de matériaux de construction en vue d’assurer le blindage à l’exception des usages reliés aux secteurs",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "government, protected commercial or industrial establishments, vaults, financial institutions, cash-transport centres, exchange offices"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement openings that do not give onto a bedroom; cellar openings"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "40",
+   "v": "A guardhouse, wicket, gate, carriage gate or other installation meant to control or prevent road vehicles' access to a residential lot is prohibited, unless the lot of the main building is at least 10,000 m² or the residence is more than 30 metres from the public road right-of-way.",
+   "q": "contrôler ou empêcher l’accès des véhicules routiers à un terrain résidentiel est prohibé, à moins que le terrain sur lequel est érigé le bâtiment principal soit d’une superficie d’au moins 10 000",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "lots under 10,000 m² with the residence 30 m or less from the road right-of-way"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "39, 40",
+   "v": "The by-law has no rule on cameras or outdoor lighting at houses. (Seniors' residences must light their entrances at night.)",
+   "q": "À l’exception de ceux installés aux fins des bâtiments visés à l’article précédent, les éléments de protection d’un bâtiment suivants sont prohibés :",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "41 to 46",
+   "v": "Seniors' residences. Any project must conform to the construction codes (article 45 lists the main National Building Code and Fire Code provisions looked at for a permit). A residence of up to 9 residents must be in a detached single-family house of no more than 2 storeys and at least 111 m² on the ground, run by an owner or tenant who lives there, with no more than 9 rooms. Bedrooms: not in a basement, except a half-height basement with two exits, one straight outside, a window at least 80 cm high and 90 cm wide in each room, no window wells and nobody with reduced mobility; interconnected electric smoke alarms; a call system at the bed head; glazing equal to 10% of the floor area; at least 11 m² for one person and 16.5 m² for two, with no dimension under 3.5 metres; soundproofed in new construction; no bars on windows. Bathrooms: one per 5 people, plus a basin and toilet in each room in new residences; grab bars; non-slip floor; a 1.5 metre turning circle where wheelchairs are received. Dining and living rooms on the ground floor. Handrails in stairs, ramps and corridors. Emergency lighting; entrances lit from 8 pm to 8 am in summer and 4 pm to 8 am in winter. Smoke detectors in every room, interconnected; carbon monoxide detectors with fuel-burning heating and in an attached garage; a heat detector in the laundry and service rooms. Doors 0.85 metre wide where wheelchairs are received. An outdoor space of at least 50 m². Article 44 cites these standards as 'articles 42 and 43', though they are printed in articles 45 and 46.",
+   "q": "La superficie minimale prévue pour loger une personne est de 11 mètres carrés alors qu’elle est de 16,5 mètres carrés pour deux personnes.",
+   "t": [
+    {
+     "p": "seniors-residence.bedroom-area",
+     "op": ">=",
+     "val": 11,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "seniors' residence of up to 9 residents in a detached house"
+     },
+     "except": "16.5 m² for two people"
+    },
+    {
+     "p": "seniors-residence.storeys",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "seniors' residence of up to 9 residents in a detached house"
+     }
+    },
+    {
+     "p": "seniors-residence.ground-area",
+     "op": ">=",
+     "val": 111,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "seniors' residence of up to 9 residents in a detached house"
+     }
+    },
+    {
+     "p": "seniors-residence.bedroom-glazing-share",
+     "op": ">=",
+     "val": 10,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "seniors' residence of up to 9 residents in a detached house"
+     }
+    },
+    {
+     "p": "seniors-residence.outdoor-space",
+     "op": ">=",
+     "val": 50,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "seniors' residence of up to 9 residents in a detached house"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "47, 48, 52",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished, and closed, barricaded or fenced in the meantime. Demolition or repair must begin within 60 days of the damage or of the council's request. If the owner demolishes, the lot must be cleared of debris and graded within 30 days of the start of demolition. A building that is a danger to its occupants or the public must be repaired without delay; an unfinished, dilapidated or non-conforming building must be completed or repaired in the time the officer sets.",
+   "q": "Les travaux de démolition ou de réparation doivent débuter dans les soixante (60) jours de la date à laquelle les dommages ont été causés ou de la demande du Conseil.",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "49",
+   "v": "Every gallery, balcony, stair, terrace, mezzanine and other surface accessible for purposes other than maintenance that is more than 0.6 metre above the ground must have a guard on each side not protected by a wall. A guard must be at least 0.9 metre high; where the surface is more than 1.8 metres above the ground and outside a building, at least 1.07 metres. No gap may let a 0.10 metre sphere pass, and the guard must have nothing that helps climbing.",
+   "q": "d’un garde-corps de chaque côté qui n’est pas protégé par un mur. Un garde-corps doit être d’une hauteur minimale de 0,9 mètre.",
+   "n": 0.9,
+   "t": [
+    {
+     "p": "guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "surfaces more than 0.6 m above the ground"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 0.9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "surfaces more than 0.6 m above the ground"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 1.07,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "outside, surface more than 1.8 m above the ground"
+     }
+    },
+    {
+     "p": "guards.opening",
+     "op": "<=",
+     "val": 0.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "50",
+   "v": "Each habitable room of a dwelling (bedroom, living room, kitchen and dining room) must have at least one window of 380 millimetres in height and in width; the text then says 'and at least an area of 35 cm²', a figure that does not fit a 380 mm window and is recorded as printed. The stated aim is evacuation in an emergency. Every window must open from inside without tools. The elevation of a main building facing a public or private road must have at least three separate openings on the ground floor, with windows equal to at least 10% of the wall area of the storey.",
+   "q": "doit comporter au moins une fenêtre de 380 millimètres en hauteur et en largeur et au moins",
+   "n": 380,
+   "t": [
+    {
+     "p": "bedroom-window.height",
+     "op": ">=",
+     "val": 380,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each bedroom, living room, kitchen and dining room"
+     }
+    },
+    {
+     "p": "bedroom-window.width",
+     "op": ">=",
+     "val": 380,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each bedroom, living room, kitchen and dining room"
+     }
+    },
+    {
+     "p": "facade.openings-on-ground-floor",
+     "op": ">=",
+     "val": 3,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building elevation facing a road"
+     }
+    },
+    {
+     "p": "facade.window-share-of-wall",
+     "op": ">=",
+     "val": 10,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building elevation facing a road"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "51",
+   "v": "Any unoccupied, unfinished or unused construction must be properly closed or barricaded.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement fermée ou barricadée afin de prévenir tout accident.",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "51",
+   "v": "Any excavation and any foundation not immediately used, of an unfinished or damaged construction, must be surrounded by a fence 1.8 metres high. No unused excavation or foundation may stay open more than 6 months without being demolished and filled with earth.",
+   "q": "inachevée ou endommagée doit être entouré d’une clôture de 1,8 mètre de hauteur. Aucune excavation ou fondation non utilisée ne peut demeurer à ciel ouvert plus de six (6) mois sans",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "53, 54",
+   "v": "No fence is required as such: all necessary safety measures must be taken on a building site, which 'may' include barricades around it and danger signs; the officer may require more. The site must be clean at all times, with debris placed in a container or vehicle or removed at the end of each working day, and the lot cleaned within 24 hours of a notice.",
+   "q": "être prises. Il peut s’agir, notamment, de disposer des barricades autour des chantiers et/ou d’installer bien en vue des affiches signalant le danger."
+  },
+  {
+   "s": "other",
+   "art": "55, 56",
+   "v": "Every dwelling must have heating, lighting, a drinking water supply and sanitary installations, be kept in good repair and periodically cleaned and repainted. Every dwelling must have, connected to the plumbing, a kitchen sink on a counter, a basin, a bath or shower and a toilet. Rooming houses and rented rooms must give access to drinking water and sanitary installations.",
+   "q": "Tout logement doit être pourvu des installations suivantes, raccordées directement au système de plomberie:",
+   "t": [
+    {
+     "p": "dwelling.kitchen-sink-basin-bath-toilet",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "46, 57",
+   "v": "The by-law sets no smoke alarm rule for ordinary houses. Home daycares must have at least one working smoke alarm per storey and follow the National Fire Code in force, with exits kept clear of snow. Seniors' residences need interconnected smoke detectors in every room.",
+   "q": "Tout service de garde en milieu familial doit comprendre au moins un avertisseur de fumée et un avertisseur de monoxyde de carbone en état de fonctionnement par étage.",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "home daycare: one per storey"
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "46, 57",
+   "v": "No rule for ordinary houses. Home daycares must have at least one working carbon monoxide alarm per storey. Seniors' residences need one where heating burns wood, oil, gas or another fuel, and in an attached garage.",
+   "q": "un détecteur de monoxyde de carbone est obligatoire et doit être installé, selon les spécifications du fabricant, lorsque la résidence est dotée d’appareils de",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "home daycare: one per storey"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "15, 16",
+   "v": "Where the by-law and another municipal by-law conflict, the more restrictive provision applies. Where the by-law and a referenced document differ, the by-law prevails.",
+   "q": "Dans le cas de divergences entre les dispositions du présent règlement et les dispositions de tout document de renvoi, les dispositions du présent règlement prévalent."
+  },
+  {
+   "s": "other",
+   "art": "60",
+   "v": "Fines are those of the permits and certificates by-law in force; none are printed here.",
+   "q": "Toute personne qui contrevient au présent règlement commet une infraction et se rend passible aux amendes prévues au Règlement sur les permis et certificats en vigueur."
+  }
+ ],
+ "notes": "Read from the copy in force on the municipality's site (adopted 1 November 2023, in force 15 May 2024). The by-law's statements about codes point different ways (articles 3 and 20 against articles 23 and 45) and are recorded side by side. Article 44 cites the wrong article numbers for the seniors' residence standards, and the chapter numbering jumps from 7 to 9. The list of constructions allowed on piles begins with 'main building' with no qualification, as printed. The by-law has no rule of its own on sprinklers, party walls, ceiling heights, mobile home installation, toilets, retaining walls or cameras."
+}

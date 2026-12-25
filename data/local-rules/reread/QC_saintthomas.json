@@ -1,0 +1,900 @@
+{
+ "key": "QC|saintthomas",
+ "doc": "Règlement de construction numéro 2021-07",
+ "adopted": "2021 (by-law 2021-07; the adoption date is not printed in this copy)",
+ "read_on": "2026-12-25",
+ "pages": 28,
+ "articles": 65,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "18 and whole by-law",
+   "v": "No building code is adopted and no edition is named. The by-law sets its own rules. It mentions the 'Construction Code' once, as the measure of the minimum openings on a façade facing a highway, and names product standards (CSA B415.1-10, EPA, EnergyStar, WaterSense).",
+   "q": "respecter toutes les dispositions des règlements de la Municipalité et les différents règlements et lois des différentes instances gouvernementales.",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "16, 18",
+   "v": "No code is applied to houses by the by-law. The owner, occupant or applicant is responsible for respecting the municipality's by-laws and the laws and regulations of the other governments; permits and inspections do not relieve the owner.",
+   "q": "inspections effectuées par l'autorité compétente ne libèrent aucunement le propriétaire ou le requérant de l'obligation d'exécuter ou de faire exécuter les travaux conformément aux",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "19",
+   "v": "Every main building, except a mobile home in a mobile home park, must have continuous concrete foundations. Any other type of foundation is authorized for one single enlargement of no more than 25 m². No depth, thickness or footing is set.",
+   "q": "Tout bâtiment principal, à l’exception d’une maison mobile érigée dans un parc de maisons mobiles, doit avoir des fondations continues de béton.",
+   "n": 25,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "mobile homes in a mobile home park; one enlargement of 25 m² or less on any type of foundation"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "19",
+   "v": "The article says 'continuous concrete foundations' and does not say poured, and does not mention block. Whether concrete block counts as 'concrete' is not settled by the text, so both readings are recorded and no test is given.",
+   "q": "Nonobstant le premier alinéa, il est autorisé tout autre type de fondations pour un seul agrandissement dont la superficie maximale est de 25 mètres carrés."
+  },
+  {
+   "s": "other",
+   "art": "20",
+   "v": "Every dwelling must include at least a kitchen or kitchenette with an added eating space, a bedroom, a living room, and a toilet and bath room. A living room may double as the sleeping room if it can be closed off from the other rooms (studios excepted) and is adequately lit and aired.",
+   "q": "Cependant, un salon ou un vivoir peut tenir lieu à la fois de pièce où l’on dort à la condition",
+   "t": [
+    {
+     "p": "dwelling.kitchen-bedroom-living-bathroom",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "21",
+   "v": "Where a dwelling is laid out in a basement (intergenerational or additional dwelling), rooms must be at least 2.4 metres high, and the clear height of the rooms must be 50% above ground. No height is set for other dwellings.",
+   "q": "supplémentaire), une hauteur minimale des pièces exigée est de 2,4 mètres.",
+   "n": 2.4,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling in a basement"
+     }
+    },
+    {
+     "p": "basement-dwelling.share-of-height-above-ground",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling in a basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "22",
+   "v": "Constructions permitted in a flood plain shown in schedule E of the zoning by-law must be flood-proofed: no opening and no ground-floor level may be reached by the 100-year flood; drains must have check valves; a study must show any structure below that level can resist the flood; fill is limited to the immediate protection of the construction. Where no 100-year level is set, the reference flood level plus 30 centimetres is used.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de 100 ans;",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain (schedule E of the zoning by-law)"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain (schedule E of the zoning by-law)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23",
+   "v": "Where the zoning by-law requires soundproofing in a road-noise zone: bedrooms, living rooms and dining rooms may not adjoin a façade facing highway 31 or route 158; on that façade, openings may not exceed the minimum the Construction Code requires, and balconies and ventilation outlets are forbidden; except on walls facing away, windows must have a sound transmission class of at least 45, doors must open onto a vestibule or sealed storm door or rate 45, and exterior walls must have masonry cladding, resilient channels or double framing, double gypsum board and acoustic insulation.",
+   "q": "Les fenêtres doivent avoir un indice de transmission sonore (ITS) d'au moins 45;",
+   "t": [
+    {
+     "p": "noise-zone.window-sound-transmission-class",
+     "op": ">=",
+     "val": 45,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "road-noise zones along highway 31 and route 158"
+     },
+     "except": "walls facing away from the road"
+    },
+    {
+     "p": "noise-zone.balcony-on-road-facade",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "road-noise zones along highway 31 and route 158"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "24",
+   "v": "Housing for seasonal farm workers: at least 8 m² of floor per person; rooms for sleeping; habitable rooms at least 2.13 metres high; glazing at least 8% of the floor area; lighting in each room; screens on doors and windows; heating able to keep 20 °C; an emergency exit besides the main entrance; a hot-water shower and a hot-water basin per 5 workers; connection to a conforming septic installation.",
+   "q": "La hauteur libre minimale des pièces habitables est fixée à 2,13 mètres;",
+   "t": [
+    {
+     "p": "farm-worker-housing.floor-area-per-person",
+     "op": ">=",
+     "val": 8,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "seasonal farm worker housing"
+     }
+    },
+    {
+     "p": "farm-worker-housing.room-height",
+     "op": ">=",
+     "val": 2.13,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "seasonal farm worker housing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "25, 26, 27",
+   "v": "The authority may require materials and assemblies to be tested by an approved laboratory at the owner's or builder's cost, and may require strength tests or calculations by an architect, engineer or technologist where it has reason to believe part of a building is not strong enough. It may also require percolation tests by a qualified person.",
+   "q": "Toute épreuve et tout calcul doivent être faits par un architecte, un ingénieur ou un technologue et un rapport écrit doit être soumis à l’autorité compétente."
+  },
+  {
+   "s": "must-connect",
+   "art": "28, 29",
+   "v": "The by-law does not order connection to the sewer. Every main building not connected to the municipal sanitary sewer must be connected to a septic installation meeting the Environment Quality Act and the regulation on isolated dwellings, and the tank must be emptied as that regulation requires.",
+   "q": "Tout bâtiment principal qui n’est pas relié à l’égout sanitaire municipal doit être raccordé à une installation septique conforme à la"
+  },
+  {
+   "s": "fortification",
+   "art": "30",
+   "v": "Materials to armour a building against gunfire or explosions are prohibited 'for buildings of the Habitation group and assigned to one of the following uses', followed by a table of use codes: rooming houses, residential hotels, restaurants, reception halls, bars, hotels, motels, inns, federal, provincial and municipal administration, civic and fraternal associations, bowling, other sports, lotteries and leisure. The sentence can be read as covering dwellings and the listed uses, or only buildings that are both; the text does not settle it, so no test is given. Named as prohibited: laminated or bullet-proof glass in windows and doors; steel shutters; armoured doors; an observation tower; metal grilles or bars at the driveway, doors or windows except those of the basement or cellar, and even there where the room is one where people sleep. No compliance deadline is stated.",
+   "q": "blindage d’un bâtiment contre les projectiles d’armes à feu ou les explosions, est prohibé pour les bâtiments du groupe « Habitation » et affectés à l’un des usages suivants :"
+  },
+  {
+   "s": "cameras",
+   "art": "30 (7°)",
+   "v": "For the buildings the armouring article covers, the list of prohibited items includes 'the installation of surveillance cameras and/or night-vision systems, except for commercial or industrial establishments and storage of goods or equipment, on condition that these cameras cannot be aimed at the public road'. As written this prohibits cameras on the buildings covered, with no number or placement allowed; whether ordinary dwellings are among those buildings depends on the reading of the opening sentence, so no test is given.",
+   "q": "L'installation de caméras de surveillance et/ou de systèmes de vision nocturne sauf en ce qui concerne les établissements commerciaux ou industriels, d'entreposage de"
+  },
+  {
+   "s": "damaged-building",
+   "art": "31, 38",
+   "v": "Where a building is destroyed in whole or part by fire or otherwise and is a danger to public health or safety, the owner must demolish or repair it; the work must be carried out within 6 months of the damage. An owner must do the upkeep or repairs set out in the authority's written notice within 30 days of receiving it.",
+   "q": "réalisés dans les 6 mois de la date à laquelle les dommages ont été causés.",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.work-completed-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "31, 37",
+   "v": "Cellars, excavations and foundations of a building burned, demolished or moved, or whose construction is interrupted, must be surrounded within 24 hours by a fence 2 metres high, or the building barricaded. Any unused foundation must be demolished and the excavation filled with earth, not construction or demolition waste, within 30 days of a notice. Any open foundation under a building permit must be surrounded by a temporary safety fence at least 2 metres high; an excavation or pool under construction that can hold water, by one at least 1.2 metres high.",
+   "q": "l’événement, d’une clôture de 2 mètres de hauteur, ou le bâtiment doit être barricadé et ce,",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation under a permit; cellars and foundations of a burned, demolished, moved or interrupted building"
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation or pool under construction that can hold water"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from notice"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "32",
+   "v": "Any construction unoccupied or unfinished for more than 6 months must be closed or barricaded.",
+   "q": "Toute construction inoccupée ou inachevée depuis plus de 6 mois doit être close ou barricadée.",
+   "n": 6,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unoccupied or unfinished for more than 6 months"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33 to 36",
+   "v": "Demolition: no later than 5 days after the work ends the land must be cleaned and excavations filled to the surrounding ground level with inert, rot-proof material, covered with topsoil and grass, and graded so water neither stands nor runs onto neighbours. Burning debris on site is prohibited. Debris must be watered against dust and lowered by cranes, cables or closed chutes. Once begun, demolition continues without interruption.",
+   "q": "Au plus tard 5 jours après la fin des travaux de démolition d’un bâtiment ou d’une partie de",
+   "t": [
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "37",
+   "v": "Where work is done less than 3 metres from the right-of-way of a traffic road, or where the authority judges it needed for public safety, the whole site must be surrounded by a temporary safety fence at least 1.2 metres high.",
+   "q": "être entouré d’une clôture de sécurité temporaire d’une hauteur minimale de 1,2 mètre.",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from a road right-of-way"
+     }
+    },
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from a road right-of-way"
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "39",
+   "v": "Balconies, porches, galleries, patios, stairs and other projecting elements must be kept in good condition and repaired or replaced as needed. Cladding and roofs likewise; rust on metal cladding, flaking paint, crumbling brick or stone, failing mortar joints, cracks in stucco and degraded coatings are deemed bad condition.",
+   "q": "Les balcons, perrons, galeries, patios, escaliers ou autres éléments architecturaux en saillie d’un bâtiment doivent être maintenus en bon état et entretenus, réparés ou remplacés au",
+   "t": [
+    {
+     "p": "balcony.kept-in-good-condition",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "40",
+   "v": "Every building must have a smoke detector on each storey, the basement included, as close as possible to the rooms where people sleep. Written for 'every building', with no exemption for existing ones; nothing on wiring.",
+   "q": "Tout bâtiment doit être pourvu d’un détecteur de fumée et ce, à chaque étage du bâtiment y compris au sous-sol et le plus près possible des pièces où l’on dort.",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "each storey including the basement, near sleeping rooms"
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "41",
+   "v": "New dwellings must have a carbon monoxide detector where they have a combustion appliance or a garage connected to the dwelling.",
+   "q": "Les habitations neuves doivent disposer d’un détecteur de monoxyde de carbone lorsqu’elles ont un appareil à combustion ou d’un garage relié à l’habitation.",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "with a combustion appliance or an attached garage",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "42",
+   "v": "Every window of a room where people sleep in a basement must have a clear opening of at least 0.35 m², with no dimension, once open, under 38 centimetres.",
+   "q": "Toute fenêtre d’une pièce où l’on dort située au sous-sol doit avoir une ouverture dégagée d’au moins 0,35 mètre carré, sans qu’aucune dimension, une fois ouverte, ne soit inférieure",
+   "n": 0.35,
+   "t": [
+    {
+     "p": "bedroom-window.opening-area",
+     "op": ">=",
+     "val": 0.35,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "sleeping rooms in a basement"
+     }
+    },
+    {
+     "p": "bedroom-window.opening-dimension",
+     "op": ">=",
+     "val": 380,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "sleeping rooms in a basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "43",
+   "v": "Porches, balconies, mezzanines, galleries, terraces and verandas must have a guard on each side not protected by a wall where the drop is more than 0.60 metre from the average ground level. Guards must be 1.07 metres high, except at least 0.90 metre inside dwellings, for outside guards serving at most one dwelling, and on flights of stairs. They must resist loads; bars must stop a 10 centimetre sphere and be vertical to prevent climbing.",
+   "q": "a une dénivellation de plus de 0,60 mètre par rapport au niveau moyen du sol. La hauteur des garde-corps doit être de 1,07 mètre, à l’exception des cas suivants :",
+   "n": 1.07,
+   "t": [
+    {
+     "p": "guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drop of more than 0.60 m"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 1.07,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "multi",
+       "commercial",
+       "institutional",
+       "industrial"
+      ],
+      "where": "drop of more than 0.60 m"
+     },
+     "except": "0.90 m inside dwellings and on stair flights"
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 0.9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "inside dwellings, outside guards serving one dwelling, and stair flights"
+     }
+    },
+    {
+     "p": "guards.opening",
+     "op": "<=",
+     "val": 0.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "44",
+   "v": "Any building whose sloped roof may drop snow or ice toward a traffic road or a private or public parking area must have snow guards solidly fixed to the wall or roof.",
+   "q": "Tout bâtiment dont le toit en pente peut causer des chutes de neige ou de glace vers une voie de circulation ou un stationnement privé ou public, doit être pourvu de garde-neige",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that may shed snow or ice toward a road or parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "45, 46",
+   "v": "Every owner of a building must install one or more check valves on the pipe receiving waste water from all fixtures in basements and cellars, floor drains, sump pits, oil separators, interceptors and tanks included. One is also required upstream of the discharge line taking surface water from the sump pit to the storm or combined network, and on the private storm sewer connection inside the building; never directly in the outlet pipe of a floor drain. A branch with a valve may not receive rain water or waste from upper storeys. The owner must keep the valve working and accessible. A French drain must be connected with a suitable fitting and approved material.",
+   "q": "Tout propriétaire d’immeuble doit y installer un ou des clapets anti-retours, sur le tuyau recevant les eaux usées de tous les appareils, notamment les renvois de plancher, les fosses",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "47",
+   "v": "Each dwelling unit with an attic must have an attic access hatch at least 0.56 by 0.71 metre, at the entrance of a sleeping room or in an easy passage leading to the sleeping rooms; a building of several dwellings needs only one, in a shared passage and in view.",
+   "q": "grenier d'une dimension minimale de 0,56 mètre par 0,71 mètre",
+   "t": [
+    {
+     "p": "attic-hatch.width",
+     "op": ">=",
+     "val": 0.56,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling units with an attic"
+     }
+    },
+    {
+     "p": "attic-hatch.length",
+     "op": ">=",
+     "val": 0.71,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling units with an attic"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "48",
+   "v": "Where connected to the water system, a residential building must have a water meter for each dwelling unit; a single-family house with an intergenerational or additional dwelling may have only one. Meters are supplied by the municipality at the citizen's cost and installed 1.5 metres above the floor, easy to reach for the yearly reading.",
+   "q": "Lorsque relié au service d’aqueduc, un bâtiment à usage résidentiel doit être pourvu d’un compteur d’eau pour chaque unité de logement.",
+   "t": [
+    {
+     "p": "water-meter",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "connected to the municipal water system"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "49, 50, 51",
+   "v": "Any door between a dwelling or part of a residential building (basement included) and an attached or built-in garage must have a self-closing device and be solid or sheet-metal clad with weatherstripping. Windows, doors and access panels may not be blocked by vehicles, plants, signs or constructions. Garbage grinders are prohibited across the territory.",
+   "q": "Tout broyeur à déchets est prohibé sur l’ensemble du territoire.",
+   "t": [
+    {
+     "p": "garage-door-to-dwelling.self-closing",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "attached or built-in garage"
+     }
+    },
+    {
+     "p": "garbage-grinder",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "52, 53, 59",
+   "v": "No insulation values are set. For buildings of the dwelling group, doors and windows must be EnergyStar certified, and any ventilation appliance installed or replaced must be certified EnergyStar or by the Home Ventilating Institute.",
+   "q": "Les portes et les fenêtres doivent être certifiées EnergyStar.",
+   "t": [
+    {
+     "p": "windows-and-doors.energystar",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "solid-fuel-main",
+   "art": "54",
+   "v": "In dwellings, heating systems using wood or another solid fuel, central or individual, may not be the main heating system; fireplaces and slow-combustion stoves may serve only as backup or for enjoyment. Buildings of more than one dwelling must be heated by a central system using a fuel other than solid fuel, or by individual electric units. An oil-fired boiler, furnace or water heater is forbidden in any new building occupied only by dwellings, of at most 600 m² of floor area and at most 3 storeys.",
+   "q": "solide comme source d'énergie ne peuvent être utilisés comme système de chauffage principal;",
+   "t": [
+    {
+     "p": "solid-fuel-main",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "oil-heating",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new buildings of dwellings only, 600 m² or less and 3 storeys or less",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "54",
+   "v": "Installing or replacing a solid-fuel appliance must be with one certified CSA B415.1-10 or EPA, with emissions of 2.5 g/h of fine particles or less, or 2.0 g/h for pellet appliances. Cooking appliances such as a barbecue, and appliances in a restaurant, are excepted.",
+   "q": "un taux d’émission égal ou inférieur à 2,5 g/h de particules fines dans l’atmosphère",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "wood-stoves.particle-emissions",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "appliances installed or replaced"
+     },
+     "except": "2.0 g/h for pellet appliances; cooking appliances excepted"
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "55, 56, 57, 58, 60",
+   "v": "For buildings connected to the municipal sanitary sewer: a toilet installed in a new building, or replaced where all the plumbing is redone, must be dual-flush with an average of 6 litres per flush or less; a toilet installed or replaced in an existing building with only part of the plumbing changed must be single-flush at 6 litres at most or dual-flush averaging 6 litres or less, except in a basement room. Kitchen and bathroom faucets in dwellings, new or replaced, must be WaterSense or limited to 5.7 litres per minute, unless they fill a bath. Shower heads, new or replaced, must be WaterSense or limited to 7.6 litres per minute. Water-cooled air conditioning or refrigeration is forbidden, as is using water-main pressure as a source of energy.",
+   "q": "permettant de limiter le débit maximal à 5,7 litres par minute, sauf si ce robinet permet le remplissage d’un bain.",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings connected to the municipal sanitary sewer: new, and replacements"
+     },
+     "except": "existing basement rooms with only part of the plumbing changed"
+    },
+    {
+     "p": "water-fixtures.toilet-dual-flush",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new buildings connected to the municipal sanitary sewer",
+      "new_only": true
+     }
+    },
+    {
+     "p": "water-fixtures.faucet-flow",
+     "op": "<=",
+     "val": 5.7,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "kitchen and bathroom faucets, new or replaced"
+     },
+     "except": "faucets that fill a bath"
+    },
+    {
+     "p": "water-fixtures.shower-flow",
+     "op": "<=",
+     "val": 7.6,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new or replaced"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "61",
+   "v": "For constructions with a sloped roof: a building on or within 3 metres of the street line must have gutters, with the downspout ending less than 0.30 metre from the ground. Roof water carried by gutters and a downspout must be discharged on the surface at least 1.5 metres from the building, inside the property and never in the street right-of-way, avoiding infiltration toward the French drain, and not onto impermeable surfaces such as asphalt, concrete or pavers. Connecting gutters to the French drain is forbidden. Flat roofs are not subject to the discharge rule but must have a flow-control device.",
+   "q": "1,5 mètre du bâtiment, dans les limites de la propriété et en aucun cas dans l’emprise de la rue, en évitant l’infiltration vers le drain français de ce bâtiment.",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.discharge-distance-from-building",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roofs"
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof, building on or within 3 m of the street line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "62",
+   "v": "Fines (table): $300 to $1,000 for a natural person and $500 to $2,000 for a legal person for a first offence; $600 to $2,000 and $1,000 to $4,000 for a repeat. Each day is a separate offence.",
+   "q": "Si une infraction dure plus d’un jour, l’infraction commise à chacune des journées constitue une infraction distincte et les pénalités édictées pour chacune des infractions peuvent être"
+  }
+ ],
+ "notes": "Read from the copy on the municipality's site. The scrape dropped many article numbers and replaced list numbers with image markers; article numbers given here were counted from the numbered articles that remain (19, 25 to 27, 30, 39, 40, 43 to 48, 50 to 54, 56, 61, 64, 65) and may be off by one in places. The adoption date is not printed. The opening sentence of the armouring article, which also carries the camera prohibition, can be read two ways and is recorded with both. The by-law has no rule of its own on sprinklers, party walls, factory-built homes, mobile home installation, exterior finish deadlines, cladding materials, retaining walls, gates or lighting."
+}

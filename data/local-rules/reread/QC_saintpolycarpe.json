@@ -1,0 +1,661 @@
+{
+ "key": "QC|saintpolycarpe",
+ "doc": "Règlement de construction numéro 211-2025 (administrative codification, no amendments listed)",
+ "adopted": "2025 (by-law 211-2025; the adoption date is not printed in this copy)",
+ "read_on": "2026-12-25",
+ "pages": 24,
+ "articles": 57,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1, 3.10",
+   "v": "No building code is adopted and no edition is named. Article 3.1 says following the by-law does not remove the duty to follow 'the most recent and up-to-date version' of any other applicable law, giving the National Building Code, the Quebec Construction Code and the Quebec Plumbing Code as examples. Single points are tied to codes: foundation materials must meet the National Building Code, site protection follows Part 8 of it, and backwater valves the National Plumbing Code.",
+   "q": "Le fait de se conformer au présent règlement ne soustrait pas de l’obligation de se conformer à",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1",
+   "v": "The by-law does not itself apply a building code to houses. It lists the National Building Code and the Quebec Construction Code as examples of other laws whose latest version the owner must follow where applicable.",
+   "q": "règlement ou obligation applicable en l’espèce, et notamment au Code municipal et à toute autre loi ou règlement régissant les matières visées par",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2, 3.3, 3.4",
+   "v": "Where the officer requires it, any material or assembly must be tested by an approved laboratory at the applicant's cost; a material that fails 'may' be forbidden. Where the officer has reason to believe part of a building is not strong enough, tests or calculations by an architect or engineer may be required at the owner's cost, and weaknesses must be corrected.",
+   "q": "Tout essai de matériau doit être fait par un laboratoire approuvé, sous surveillance du fonctionnaire désigné ou selon toute directive de celui-ci."
+  },
+  {
+   "s": "must-connect",
+   "art": "3.5",
+   "v": "A main construction other than agricultural must sit on one or more distinct lots adjacent to a public road. Inside the urban perimeter it must be connected to the services available along the public road.",
+   "q": "l’intérieur du périmètre d’urbanisation, cette construction principale doit être raccordée aux services disponibles en bordure de la voie publique.",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main constructions other than agricultural, where services are available",
+      "zone": "inside the urban perimeter"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.6",
+   "v": "Any construction that is dangerous, unfinished, burned, unused, no longer operating or left unoccupied for more than 3 consecutive months must be barricaded with painted panels, or demolished. No parking is allowed on the lot of an establishment no longer operating.",
+   "q": "n'opérant plus ou restant inoccupée plus de 3 mois consécutifs, doit être barricadée à l'aide de panneaux peints de façon à prévenir le vandalisme ou",
+   "n": 3,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unoccupied for more than 3 consecutive months"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.6, 2.6",
+   "v": "Repair or demolition work must begin within 365 days of the date the damage was caused. Where a construction endangers people or has lost half its assessed value, the Superior Court may order the work or demolition on the municipality's application, the cost being a charge on the property.",
+   "q": "Les travaux de réparation ou de démolition doivent commencer dans 365 jours de la date à laquelle les dommages ont été causés.",
+   "n": 365,
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 365,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.8",
+   "v": "The construction by-law has no flood chapter. It says the floor of a basement or cellar may in no case be lower than the high-water level.",
+   "q": "En aucun cas le niveau du plancher d'un sous-sol ou d'une cave ne peut être plus bas que le niveau des hautes eaux.",
+   "t": [
+    {
+     "p": "basement-floor.below-high-water-level",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.9, 3.10",
+   "v": "Every building or enlargement must be built on continuous foundations with a suitable footing, deep enough to protect it from frost; mobile homes, rural or farm buildings other than residences, and temporary buildings are excepted. The only materials allowed for foundations are monolithic concrete poured in place and steel. A four-season veranda or an enlargement of a main building of no more than 25 m² may sit on piles, piers or a raft with an engineer's signed report on load transfer and frost protection. Piles or piers are also allowed under cantilevered parts, mobile homes and three-season verandas; they must be of wood, concrete, stone, steel or the like. Where the soil's bearing capacity is critical the municipality may require an engineer's plan. Materials must meet the National Building Code.",
+   "q": "Les seuls matériaux autorisés pour la construction des fondations sont le béton monolithe coulé sur place et l’acier.",
+   "n": 25,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous poured concrete",
+      "continuous steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "piles, piers or raft under a four-season veranda or an enlargement of 25 m² or less, with an engineer's report; piles under cantilevers, mobile homes and three-season verandas; farm and temporary buildings"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.10",
+   "v": "Not allowed for new foundations: only poured concrete and steel are authorized. One exception: a building existing when the by-law came into force whose foundations are already concrete block may be enlarged by no more than 20 m², once only per building.",
+   "q": "vigueur du présent règlement, dont les fondations sont déjà en blocs de béton et qui fait l’objet d’un agrandissement d’au plus 20 mètres carrés.",
+   "n": 20,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one enlargement of 20 m² or less of an existing building already on block"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.9",
+   "v": "No figure. Foundations must be at a depth sufficient to protect them from frost.",
+   "q": "fondations continues avec empattement approprié à une profondeur suffisante pour le protéger de la gelée."
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.9",
+   "v": "A detached garage, a multi-purpose pavilion or a detached accessory dwelling unit must rest on a concrete slab or on a continuous foundation with suitable footings, protected from frost. For any other detached accessory or temporary building, no foundation is required.",
+   "q": "Pour tout autre bâtiment accessoire détaché ou temporaire non mentionné dans le présent article, aucune fondation n’est exigée.",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous foundation with footings"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garages, pavilions and detached accessory dwelling units"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.11, 3.12, 3.30",
+   "v": "The ground floor may be no more than 1.5 metres above the level of the centre of the street in front of the building; where the natural ground is more than 1.5 metres off street level, the 1.5 metres is taken from the average ground level. The floor of a garage and the bottom of a window or door of a main building may not be below the level of the centre of the street; for a building more than 15 metres from the right-of-way of a public street, not below the average ground level within 150 metres around it. The ground-floor and basement levels must take account of the water and sewer connections (3.7).",
+   "q": "L'élévation maximale du plancher du rez-de-chaussée ne doit pas dépasser 1,5 mètre par rapport au niveau de la rue pris en son centre, en face du",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "floor-above-street.ground-floor",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "above the centre of the street"
+     }
+    },
+    {
+     "p": "floor-above-street.garage-floor",
+     "op": ">=",
+     "val": 0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings 15 m or less from the street right-of-way: garage floor and bottom of doors and windows not below the centre of the street"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "3.13",
+   "v": "A sump pump, installed in the collection box of the French drains, is 'mandatory at all times across the whole territory'. The pump's pressurized discharge connection must be at least 300 mm above the centre of the street in front of the property.",
+   "q": "L’installation d’une pompe d’assèchement, installée dans la boîte de collecte des drains français, est obligatoire en tout temps sur tout le",
+   "n": 300,
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sump-pump.discharge-above-street-centre",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.14",
+   "v": "A backwater valve must be installed on the horizontal branches receiving waste water from all fixtures in basements and cellars, floor drains, sump pits, interceptors and tanks included; easy to reach and kept working by the owner at all times. None may be installed on a building drain. A branch with a valve may never receive rain water or waste from upper storeys, and valves are also required on branches taking rain water from outside surfaces lower than the surrounding ground, such as garage ramps, outside entrances or French drains. A threaded plug on a floor drain is permitted but does not replace the valve. Valves must meet the National Plumbing Code. On default the municipality is not liable for backup damage.",
+   "q": "Aucune soupape de retenue ne doit être installée sur un drain de bâtiment.",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches serving fixtures in basements and cellars"
+     }
+    },
+    {
+     "p": "backwater-valve.on-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.6, 3.15, 3.16, 3.33",
+   "v": "Any foundation not immediately used, of an unfinished, demolished, burned or moved construction, must be surrounded by a fence at least 1.2 metres high; the owner has at most 15 days to close off cellars, excavations and foundations. Any excavation more than 2 metres deep must be surrounded by a fence at least 1.2 metres high. Separately, article 3.33 says any open foundation under a building permit, and any excavation or pool under construction that can hold water, must be surrounded by a temporary safety fence at least 1.5 metres high. Both heights are recorded as printed.",
+   "q": "Toute fondation non immédiatement utilisée d’une construction inachevée, démolie, incendiée ou déplacée doit être entourée d’une clôture d’au moins",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations; excavations more than 2 m deep"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation under a building permit; excavation or pool under construction that can hold water"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.16, 3.33",
+   "v": "Where work is done less than 3 metres from the right-of-way of a street, or where the planning department judges it needed, the site must be closed and all measures taken to protect the public, in keeping with the Construction Code (3.16) and Part 8 of the National Building Code (3.33). Site equipment must be removed no later than 15 days after the work ends. A site must be clean at all times.",
+   "q": "Lorsque des travaux sont exécutés à moins de 3 mètres de l'emprise d'une rue, les chantiers doivent être clos et toutes les mesures doivent être prises",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from a street right-of-way"
+     }
+    },
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.17",
+   "v": "Any building or part of one whose sloped roof could send snow or ice sliding toward a street, lane or private or public parking area must have snow guards solidly fixed to the wall or roof. Any construction less than 1 metre from a property line must have gutters, which must direct the water onto its own property.",
+   "q": "Toute construction située à moins de 1 mètre de toute limite de propriété doit être dotée de gouttière.",
+   "n": 1,
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    },
+    {
+     "p": "gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction less than 1 m from a property line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.18",
+   "v": "Every owner of a new dwelling must install a smoke detector for each dwelling unit and for each storey of any new construction, approved by the Canadian Standards Association. Where several are required in a building they must be electrically linked so that all sound when one does. The article is written for new dwellings only.",
+   "q": "Tout propriétaire de nouveau logement doit installer un détecteur de fumée pour chaque unité de logement et pour chaque étage de toute nouvelle",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each dwelling unit and each storey",
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.19, 3.20",
+   "v": "The construction by-law lists no prohibited claddings. A chimney or flue projecting from an exterior wall, prefabricated flues included, must be covered with a cladding that conforms to the zoning by-law. An electrical entrance is prohibited on the front wall of a main building.",
+   "q": "L’installation de toute entrée électrique est prohibée sur le mur avant d’un bâtiment principal.",
+   "t": [
+    {
+     "p": "electrical-entrance.on-front-facade",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.21, 3.22",
+   "v": "Strictly prohibited: using, assembling or keeping constructions and materials to fortify a construction against gunfire or other projectiles, explosives, vehicle impact or other assault, except for financial institutions and public buildings. Named: metal or other grilles or bars on doors and windows, except openings of the basement, cellar 'or ground floor'; a reinforced concrete or armoured-steel observation tower; laminated or reinforced glass, armoured steel; steel shutters inside or out; armoured doors; reinforced walls. Existing non-conforming construction had to be made conforming within 6 months of the coming into force.",
+   "q": "l’utilisation d’explosifs, le choc ou la poussée de véhicules ou tout autre type d’assaut, sauf dans les cas des institutions financières et des édifices",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial institutions and public buildings"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "openings of the basement, cellar or ground floor"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.21, 3.22",
+   "v": "The by-law has no rule on cameras, vehicle gates or outdoor lighting.",
+   "q": "SECTION 3 DISPOSITIONS APPLICABLES AUX ÉLÉMENTS DE FORTIFICATION",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.23, 3.24",
+   "v": "Moving a building needs a certificate; the officer must see the state of the house and approve the move. If it travels on the municipality's streets, a deposit of $1,500 and proof of insurance are required; the deposit less the municipality's costs is returned within thirty days after the land is restored.",
+   "q": "rendre au site proposé, un dépôt de mille-cinq-cents dollars (1500 $) est exigé pour garantir les frais passibles d'être encourus par la Municipalité"
+  },
+  {
+   "s": "other",
+   "art": "3.25, 3.26",
+   "v": "A foster-type residence (family-type resource in health and social services) must meet the National Building Code and National Fire Code provisions that apply to it and extra rules: in a detached single-family house of no more than 2 storeys and at least 100 m² on the ground, run by a resident owner or tenant, for at most 9 residents. Bedrooms: not in a basement, except a half-height basement with two exits, one straight outside, and a window at least 80 cm high and 90 cm wide in each room, with no window wells; interconnected electric smoke alarms; glazing equal to 10% of the floor area; at least 11 m² for one person and 16.5 m² for two, with no dimension under 3.5 metres; soundproofed in new construction; no bars on windows. One full bathroom per 5 people, with grab bars and non-slip floor. Handrails in stairs, ramps and corridors; emergency lighting; smoke detectors in every room, interconnected; carbon monoxide detectors with fuel-burning heating and in an attached garage; a heat detector in the laundry and service rooms; an outdoor space of at least 50 m². A private residence for autonomous seniors of 10 rooms or more is subject to the public buildings safety Act.",
+   "q": "La superficie minimale prévue pour loger une personne est de 11 mètres carrés alors qu’elle est de 16,5 mètres carrés pour deux personnes.",
+   "t": [
+    {
+     "p": "foster-residence.bedroom-area",
+     "op": ">=",
+     "val": 11,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "foster-type residence of up to 9 residents in a detached house"
+     },
+     "except": "16.5 m² for two people"
+    },
+    {
+     "p": "foster-residence.storeys",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "foster-type residence of up to 9 residents in a detached house"
+     }
+    },
+    {
+     "p": "foster-residence.ground-area",
+     "op": ">=",
+     "val": 100,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "foster-type residence of up to 9 residents in a detached house"
+     }
+    },
+    {
+     "p": "foster-residence.bedroom-glazing-share",
+     "op": ">=",
+     "val": 10,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "foster-type residence of up to 9 residents in a detached house"
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "3.25 k)",
+   "v": "No rule for ordinary houses. In a foster-type residence a carbon monoxide detector is mandatory where heating burns wood, oil, gas or another fuel, and in an attached garage.",
+   "q": "Un détecteur de monoxyde de carbone est obligatoire et doit être installé, selon les spécifications du fabricant, lorsque la résidence est dotée d’appareils de chauffage utilisant le bois,",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "foster-type residence of up to 9 residents in a detached house, with fuel-burning heating or an attached garage"
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "3.27",
+   "v": "Every toilet in a new construction or an enlargement of the main building must use six litres of water or less. The same applies when toilets are replaced in an existing construction.",
+   "q": "Toute toilette d’une nouvelle construction ou d’un agrandissement du bâtiment principal doit utiliser six litres d’eau ou moins.",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction, enlargements of the main building, and replacements"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.28, 3.29, 3.30",
+   "v": "Each mobile home site needs a level platform designed to carry the home's maximum load in all seasons without settling. Hitch and running gear must be removed or hidden within 30 days of placement and the skirt closed within the same time. Every mobile home must have a skirt from the underside to the ground with a removable panel at least 1 metre wide and 0.60 metre high for access to water and sewer connections, finished with a protective coating. The ground floor may be no more than 1.5 metres above the centre of the street.",
+   "q": "panneau amovible d’au moins 1 mètre de largeur et 0,60 mètre de hauteur pour permettre d’avoir accès aux raccordements des services d’aqueduc et",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.floor-above-street-centre",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.31",
+   "v": "Every oil tank, gasoline tank 'and others' must be underground. A disused tank must be removed and the ground filled. No outdoor tank may be installed on the front of a building, except at service stations or similar businesses.",
+   "q": "Tout réservoir à l'huile, réservoir à essence et autres doit être souterrain.",
+   "t": [
+    {
+     "p": "fuel-tank.underground",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.32",
+   "v": "A groundwater well serving 20 people or fewer with a capacity under 75 m³ a day must meet the provincial water withdrawal and protection regulation.",
+   "q": "Tout projet d’ouvrages de captage des eaux souterraines desservant 20 personnes et moins et dont la capacité est inférieure à 75 m"
+  },
+  {
+   "s": "other",
+   "art": "2.7",
+   "v": "Fines for a first offence: $500 to $1,000 for a natural person and $800 to $2,000 for a legal person; for a second within 2 years, $1,000 to $2,000 and $1,500 to $4,000; after that, $1,500 to $3,000 and $3,000 to $6,000. Each day of a continuing offence is a separate offence.",
+   "q": "Quiconque commet une première infraction est passible d’une amende d’au moins 500 $ et d’au plus 1 000 $ s’il s’agit d’une personne physique, et d’au"
+  }
+ ],
+ "notes": "Read from the administrative codification on the municipality's site, which lists no amendments, warns that it has no official value, and does not print the adoption date. Two fence heights (1.2 m and 1.5 m) are given for open foundations in different articles and both are recorded. The fortification article excepts ground-floor openings from the ban on window bars, as printed. The by-law has no rule of its own on sprinklers, party walls, ceiling heights, guards, insulation, factory-built homes, exterior finish deadlines, retaining walls, cameras or gates."
+}
