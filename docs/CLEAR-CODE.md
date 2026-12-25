@@ -83,7 +83,7 @@ Each batch is checked against the official text before it is published, and ever
 
 ### Number check, December 24, 2026
 
-`tools/check_numbers.py` takes every number in the plain wording of the National Building Code rewrite (sizes, counts, temperatures, areas) and looks for it in the official Article the rule cites. Of 3,271 numbers in 1,427 rules (counted again on December 25 after the meaning check below), 3,170 are in the cited Article and 85 more are in the same Section, in a table or a neighbouring Article the rule also covers. The last 16 were read by hand: each is a unit conversion (600 mm written as 0.6 m, 1.3 kN as about 130 kg), a rounding (9.52 mm bolts written as 9.5) or an example taken from a table in another Part. No wrong number was found. The counts are in `data/code/number-check.json`.
+`tools/check_numbers.py` takes every number in the plain wording of the National Building Code rewrite (sizes, counts, temperatures, areas) and looks for it in the official Article the rule cites. Of 3,276 numbers in 1,429 rules (counted again on December 25 after the meaning check below), 3,174 are in the cited Article and 86 more are in the same Section, in a table or a neighbouring Article the rule also covers. The last 16 were read by hand: each is a unit conversion (600 mm written as 0.6 m, 1.3 kN as about 130 kg), a rounding (9.52 mm bolts written as 9.5) or an example taken from a table in another Part. No wrong number was found. The counts are in `data/code/number-check.json`.
 
 This check finds a mistyped or invented number. It does not show that a number sits beside the right condition, or that the rewrite left nothing out.
 
@@ -91,7 +91,9 @@ This check finds a mistyped or invented number. It does not show that a number s
 
 All 737 Part 9 rules were then read against the official Article they restate, Sentence by Sentence, twice, by two independent AI readers. The second reader verified every change the first proposed and went back over table values, thresholds ("more than" against "at least"), exceptions and the conditions the automatic checker runs. 155 corrections were made in 148 rules: 42 where a value or statement differed from the code, 46 where the rule covered more or fewer cases than the Article, 33 where an exception that changes the answer was missing, 5 where "must", "may", "and" or "or" was wrong, 19 in the checker's conditions, and 10 that cited the wrong Sentence. Examples: two heat recovery ventilators may never share an exhaust duct (the rule let the maker allow it); make-up air is needed for every exhaust device, not only large fans; Type S mortar was allowed indoors where the table allows only Type N; the points for heat recovery start at 60% efficiency, not 65%.
 
-Each correction, with the official lines that support it, is in `data/code/meaning-check.json`, along with the questions left open and the Sentences no rule covers yet. Parts 1 to 8 have not had this check.
+The rest of the Building Code rewrite (Divisions A and C, and Parts 1 to 8 of Division B, 2,069 rules) was then read once the same way. 72 rules were corrected, a much lower share than in Part 9: Part 3 had already been checked more closely when it was written. Examples: the distance between facing openings of two fire compartments was half what the formula in 3.2.3.14. gives for parallel walls; exit stairs in hospitals and care homes widen to 1 100 mm when they serve more than 1 storey below, not 1; three area limits for low-hazard industrial buildings were given without their 1-storey condition.
+
+Each correction, with the official lines that support it, is in `data/code/meaning-check.json`, along with the questions left open and the Sentences no rule covers yet. The Fire, Plumbing and Energy code rewrites have not had this check.
 
 Both readers are AI models. No code professional has reviewed Clear Code yet, and only such a reader can settle what the code means where its own wording is unclear.
 
