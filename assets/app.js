@@ -45,11 +45,22 @@
   const p0 = new URLSearchParams(location.search);
   for (const [k, sel] of Object.entries(FIELDS)) { const v = p0.get(k); if (v && (k === 'q' || [...$(sel).options].some(o => o.value === v))) $(sel).value = v; }
   $('#f-reset').addEventListener('click', () => { for (const sel of Object.values(FIELDS)) $(sel).value = ''; $('#f-kind').value = 'system'; limit = 10; render(); $('#f-jur').focus(); });
+  // every error in the wording was read a second time against the official text; the ones that failed are kept, with the reason
+  const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', {year: 'numeric', month: 'long', day: 'numeric'});
+  const gone = issuesDoc.withdrawn || [];
+  const goneBox = document.createElement('details'); goneBox.id = 'withdrawn'; goneBox.className = 'withdrawn'; goneBox.hidden = true;
+  goneBox.innerHTML = `<summary>${gone.length} bugs we withdrew, and why</summary>
+    <p class="muted">${esc((issuesDoc.recheck || {}).about || '')} A withdrawn bug is kept here so that anyone can check the reason and ask for it to be put back.</p>` +
+    gone.map(i => `<article class="issue gone" id="${i.id}"><div class="meta"><span>${i.id}</span><span class="pill">Withdrawn ${day(i.withdrawn.date)}</span></div>
+      <h3>${esc(i.title)}</h3><p><b>What we said:</b> ${esc(i.summary)}</p><p><b>Why it was withdrawn:</b> ${esc(i.withdrawn.reason)}</p>
+      ${(i.withdrawn.checked || []).length ? `<p class="fine">Read again: ${esc(i.withdrawn.checked.join(', '))}.</p>` : ''}</article>`).join('');
+  if (gone.length) $('#list').after(goneBox);
   let limit = 10;
   const sevRank = {high: 0, medium: 1, low: 2};
   const inKind = i => { const k = $('#f-kind').value; return k === 'all' || kindOf(i) === k; };
   // a link to one bug (bugs.html#CA-301) switches to the list that bug is in and shows enough rows to reach it
   const needed = id => {
+    if (gone.some(i => i.id === id)) { if ($('#f-kind').value === 'system') $('#f-kind').value = 'wording'; goneBox.open = true; return; }
     const bug = issues.find(i => i.id === id); if (!bug) return;
     if (!inKind(bug)) $('#f-kind').value = kindOf(bug);
     const k = issues.filter(inKind).sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || a.id.localeCompare(b.id)).findIndex(i => i.id === id);
@@ -73,8 +84,10 @@
         <p>${esc(i.summary)}</p>
         <ul>${i.evidence.map(e => `<li><a href="${esc(e.url)}" rel="noopener">${esc(e.label)}</a></li>`).join('')}</ul>
         <div class="fix"><b>Proposed fix:</b> ${esc(i.proposed_fix)}</div>
+        ${i.recheck ? `<p class="recheck"><b>Second reading, ${day(i.recheck.date)}:</b> ${esc(i.recheck.result)}. ${esc(i.recheck.note)}${i.recheck.fixed_in_2025 ? ` <b>The 2025 edition fixes this.</b> ${esc(i.recheck.fixed_in_2025)}` : ''}</p>` : ''}
         </div>
       </article>`).join('') + (total > limit ? `<p class="more-row"><span class="muted">Showing ${limit} of ${total} bugs, most severe first.</span> <button type="button" class="btn" id="more">Show 10 more</button> <button type="button" class="btn" id="all">Show all ${total}</button></p>` : '') || '<p class="muted">No bugs match these filters.</p>';
+    goneBox.hidden = kk === 'system' || !!(fj && fj !== 'CA') || !!fc || !!fs || !!fst || !!q;
     const m = $('#more'), al = $('#all');
     if (m) m.onclick = () => { limit += 10; render(); };
     if (al) al.onclick = () => { limit = 1e9; render(); };
