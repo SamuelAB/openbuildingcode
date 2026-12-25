@@ -1,0 +1,643 @@
+{
+ "key": "QC|scott",
+ "doc": "Règlement de construction no 200-2007, Municipalité de Scott (version of 8 July 2019, with by-laws 394 and 421-2019)",
+ "adopted": "Adopted 4 February 2008, in force 18 March 2008; amended by by-law 394 (1 May 2017) and by-law 421-2019 (8 July 2019)",
+ "read_on": "2026-12-25",
+ "pages": 15,
+ "articles": 33,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.6, 3.16.2, 3.18",
+   "v": "No building code is adopted. The National Building Code of Canada 1995 is named only to define 'public building'; the National Building Code and the Quebec Construction Code are named as a ground for allowing fortification where they require it; and sprinkler installations, where one is needed, must conform to the Quebec Construction Code and NFPA 14.",
+   "q": "Toute nouvelle installation ou modification apportée à une installation existante doit être conforme au Code de construction du Québec et à la norme NFPA 14",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1",
+   "v": "No. No code is adopted; anyone building, renovating, repairing or enlarging a building must respect the provisions of this by-law only.",
+   "q": "Quiconque désire procéder à l’édification, la rénovation, la réparation ou l’agrandissement d’un bâtiment doit respecter les dispositions du présent règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "1.6, 3.1",
+   "v": "Every new main building must be erected on permanent concrete foundations, except a gallery, a glassed-in room (verrière), a mobile single-family residence, and a residence in a resort (villégiature) zone. 'Foundation' is defined as masonry work, generally built of concrete, with footing, wall and floor, excluding blocks, piers, stilts, posts, beams or jacks.",
+   "q": "Tout nouveau bâtiment principal doit être érigé sur des fondations permanentes en béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "permanent concrete foundation"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings",
+      "new_only": true
+     },
+     "except": "galleries; glassed-in rooms; mobile single-family residences; residences in a resort zone"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "1.6, 3.1, 3.17",
+   "v": "The text does not say plainly. New main buildings need 'permanent concrete foundations', and the definition of foundation excludes 'blocks' alongside piers, stilts and jacks, which reads as blocks used as supports rather than a block wall. In the Chaudière river flood zone, no concrete block foundation may be reached by the 100-year flood, which implies block foundations exist or are possible. Both readings are shown; block is not prohibited by name.",
+   "q": "Aucune fondation en bloc de béton ( ou son équivalent ) ne peut être atteint par la crue à récurrence 100 ans",
+   "t": [
+    {
+     "p": "block-foundation.below-100-year-flood",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Chaudière river flood zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.2",
+   "v": "Applies to every new construction and to an existing one undergoing renovation that replaces the interior wall finish, the electrical wiring or the electrical service. At least one smoke alarm on each habitable storey, except unheated attics and crawl spaces. Alarms must be permanently wired to an electrical circuit with no disconnect between the overcurrent protection and the alarm; battery only where the building has no electricity. Several wired alarms in a dwelling or apartment building must be interconnected so all sound together. Installed on the ceiling more than 10 cm from the wall, or on a wall with the top 10 to 30 cm from the ceiling; the by-law prints a minimum distance of 450 centimetres from an air supply or exhaust duct. Between each sleeping area and the rest of the unit, or in the corridor serving sleeping areas. One more for each 130 m² or part where a storey exceeds 130 m². All public buildings must have a smoke detection or alarm system. Alarms must be CSA or ULC approved.",
+   "q": "Les avertisseurs de fumée doivent être raccordés de façon permanente à un circuit électrique",
+   "n": 130,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new construction, and renovations replacing interior wall finish, wiring or the electrical service"
+     }
+    },
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new construction and covered renovations"
+     },
+     "except": "buildings with no electricity, where battery alarms are used"
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "several wired alarms in a dwelling or apartment building"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "alarm per habitable storey",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "unheated attics and crawl spaces"
+    },
+    {
+     "p": "smoke-alarms.area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m² of storey per alarm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "3.19",
+   "v": "Every new building with a solid-fuel heating appliance, an oil furnace, a gas heating system or a combustion cooking range must have a carbon monoxide alarm powered by an electrical circuit. Every building with an attached or communicating garage must have one, also powered by an electrical circuit (not limited to new buildings). Alarms must be CSA, ULC or UL approved.",
+   "q": "Tout bâtiment dont un garage est annexé ou communicant doit être muni d’un avertisseur de monoxyde de carbone alimenté par un circuit électrique",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new buildings with solid-fuel, oil or gas heating or a combustion range"
+     }
+    },
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "any building with an attached or communicating garage"
+     }
+    },
+    {
+     "p": "co-alarms.hardwired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "3.3",
+   "v": "Installing or replacing a toilet must be done with a low-flow model using 6 litres or less of water per flush.",
+   "q": "L’installation ou le remplacement d’une toilette doit s’effectuer avec un modèle à faible débit évacuant 6 litres et moins d’eau par chasse",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L per flush",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new and replacement toilets"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.4",
+   "v": "In the serviced sector: every building must have check valves against sewage backup on all secondary branches. Only a special valve may be placed on the main pipe: one that is normally open and closes automatically when the municipal sewer backs up.",
+   "q": "Tout bâtiment doit être muni de clapets de retenue contre le refoulement des eaux usées sur tous les branchements secondaires",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sector served by the municipal water and sewer systems"
+     }
+    },
+    {
+     "p": "backwater-valve.on-main-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "serviced sector"
+     },
+     "except": "a normally open valve that closes automatically on backup"
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.5",
+   "v": "In the serviced sector: roof rainwater carried by gutters and a downspout must be discharged on the surface at least 1.5 m from the building, avoiding infiltration into the foundation drain. Rainwater must not be directed so as to be captured by the municipal sewer, sanitary or storm.",
+   "q": "doivent être déversées en surface à au moins 1,5 mètre du bâtiment, en évitant l’infiltration dans le drain de fondation",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m from the building",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "serviced sector"
+     }
+    },
+    {
+     "p": "downspouts.to-municipal-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "serviced sector"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.6, 3.7",
+   "v": "Any unfinished or unoccupied construction must be closed or barricaded by its owner to prevent accidents. Temporary buildings used for construction are not subject to the by-law and must be removed or demolished within 30 days of the end of the work or use.",
+   "q": "Toute construction inachevée ou inoccupée doit être close ou barricadée par son propriétaire afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.remove-site-buildings",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after the work ends",
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "temporary construction buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.8.1, 3.8.2",
+   "v": "All buildings that are dilapidated, burned, damaged in a disaster or have lost more than half their value must be repaired or demolished. A building burned or damaged in a disaster must be barricaded within 48 hours and stay so until renovation or demolition is complete. Rebuilding or repairing a building destroyed, dangerous or having lost at least half its value must follow the by-laws in force at that time. No deadline is set for the repair itself.",
+   "q": "doit être barricadé dans les quarante-huit (48) heures suivant le sinistre",
+   "n": 48,
+   "t": [
+    {
+     "p": "damaged-building.barricade",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.9",
+   "v": "Unused foundations of a burned, demolished or moved building that include a cellar must be surrounded by a solid board fence at least 1.2 m high. No deadline to fill them is given.",
+   "q": "devront être entourées d’une clôture de planches non ajourée d’une hauteur de 1,2 mètre minimum",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.10, 3.11",
+   "v": "Every septic installation must be built to the provincial regulation on waste water from isolated dwellings, and every well to the provincial groundwater regulation (as corrected by a 2013 notice).",
+   "q": "Toute installation septique doit être construite conformément aux dispositions du"
+  },
+  {
+   "s": "party-wall",
+   "art": "3.12",
+   "v": "Where 2 buildings or dwelling units are attached, they must be separated by a fire-stop party wall. No material, rating or height is given.",
+   "q": "ils doivent être séparés par un mur mitoyen coupe-feu",
+   "t": [
+    {
+     "p": "party-wall.firewall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "two-family",
+       "multi"
+      ],
+      "where": "attached buildings or dwelling units"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.13",
+   "v": "Each dwelling unit of a shared dwelling or of a building of more than 4 units must be reachable by a private main entrance leading either directly outside or to a common passage.",
+   "q": "doit être accessible par une entrée principale privée qui conduit soit directement vers l’extérieur, soit vers un passage commun",
+   "t": [
+    {
+     "p": "dwelling.private-entrance",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "shared dwellings and buildings of more than 4 units"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "1.6, 3.1, 3.14",
+   "v": "Any visible transport, hitch or running gear must be removed within 30 days of placing the mobile single-family residence. Mobile residences are exempt from the permanent concrete foundation rule; the definition says they may be installed on wheels, blocks, piers, stilts, posts, beams, jacks or foundations.",
+   "q": "doit être enlevé dans les 30 jours qui suivent la mise en place de la résidence unifamiliale mobile",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.remove-running-gear",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.15",
+   "v": "Prohibited as exterior wall cladding of main, secondary and annex buildings: corrugated fibreglass panels (except awnings); asphalt shingle ('brick paper'); mineralized tar paper or similar; wood-chip board panels; paper imitating stone, brick or another natural material, in packs, rolls or board; paints imitating natural materials; galvanized and aluminium sheet metal; insulation not covered with authorized materials; non-architectural concrete block. Galvanized sheet and non-architectural concrete block are allowed on farm buildings.",
+   "q": "Les matériaux suivants sont prohibés comme revêtement extérieur des murs des bâtiments principaux, secondaires et annexes",
+   "t": [
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "corrugated fibreglass panels",
+      "asphalt shingle (brick paper)",
+      "mineralized tar paper",
+      "wood-chip board",
+      "paper imitating natural materials",
+      "paint imitating natural materials",
+      "galvanized or aluminium sheet metal",
+      "exposed insulation",
+      "non-architectural concrete block"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "galvanized sheet and non-architectural block on farm buildings; fibreglass on awnings"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.16.1, 3.16.2",
+   "v": "As replaced by by-law 394 (2017). Any material or assembly to armour a building in whole or part against gunfire, armed attack, explosions, vehicle impact or other assault is prohibited across the municipality. Notably: laminated (H-6) or other bullet-resistant glass of polycarbonate, plexiglas or similar; steel protective shutters or equivalent; steel grilles or bars at the access road, doors or windows of the building (no basement exception is written); armoured or reinforced partitions and doors; walls, towers, terraces or observation platforms of reinforced concrete or armoured steel; solid fences of materials that resist gunfire or explosives. Allowed only: where the National Building Code or Quebec Construction Code requires it; where justified by the activities in the building, to protect health, life or public safety, or by the value of the heritage it houses; and for listed uses (correctional and detention centres, government and para-governmental establishments, electrical stations, computer and telecommunication installations, dangerous-materials establishments, financial institutions and exchange offices other than pawn or consignment businesses, jewellery industry). No deadline is given for existing buildings.",
+   "q": "sont prohibés sur l’ensemble du territoire de la Municipalité",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "where a code requires it; where justified by the activities in the building; listed government, utility, financial and jewellery uses"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.16.1 f)",
+   "v": "A guardhouse, gate, carriage gate or other installation to control or prevent vehicle access by the driveway to a lot with a building used wholly or partly as a dwelling is prohibited, unless the lot is larger than 10,000 m² or the building has a front setback of at least 30 m.",
+   "q": "à moins que le terrain ait une superficie de plus de 10 000 mètres carrés ou que le bâtiment respecte une marge de recul avant d’au moins 30 mètres",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway of a lot with a building used as a dwelling"
+     },
+     "except": "lots strictly over 10,000 m², or a front setback of at least 30 m"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.16.1",
+   "v": "No rule. The fortification article, rewritten in 2017, lists glass, shutters, bars, armoured doors, towers, gates and solid fences, and says nothing about cameras.",
+   "q": "L’installation de clôture non ajourée constituée de matériaux pouvant résister aux impacts découlant des projectiles d’armes à feu ou explosifs",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.17",
+   "v": "As replaced by by-law 421-2019. Permitted constructions in the Chaudière river flood zone must be flood-proofed: no opening and no ground floor reached by the 100-year flood; drains with check valves; no concrete block foundation (or equivalent) reached by the 100-year flood; for any structure below the 100-year level, an engineer or other qualified professional must approve the calculations for waterproofing, stability, reinforcement, pumping capacity and concrete strength; fill limited to immediate protection, with an average slope of not less than 33⅓% (1 vertical to 3 horizontal). Where no 100-year level is set, the highest level of the reference flood plus 30 cm is used.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de 100",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Chaudière river flood zone"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Chaudière river flood zone"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Chaudière river flood zone"
+     }
+    },
+    {
+     "p": "flood-zone.freeboard-where-no-100-year-level",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the reference flood",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Chaudière river flood zone with no established 100-year level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "3.18",
+   "v": "The by-law does not require sprinklers in houses. For any new construction or alteration that needs a sprinkler system, the installation must conform to the Quebec Construction Code and NFPA 14; fire department connections for standpipes and for sprinkler systems must be on the front or on each side of the building so that the path from each to a hydrant is at most 45 m and clear, and they must be marked with signs.",
+   "q": "de manière à ce que le parcours de chacun d’eux à une borne d’incendie soit d’au plus 45 m et dégagé",
+   "n": 45,
+   "t": [
+    {
+     "p": "sprinklers",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "sprinklers.fire-department-connection-to-hydrant",
+     "op": "<=",
+     "val": 45,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings that need a sprinkler or standpipe system"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2",
+   "v": "Fines: $500 to $1,000 for a person and $1,000 to $2,000 for a corporation; for a repeat offence $1,000 to $2,000 and $2,000 to $4,000. Each day of a continuing offence is a separate offence.",
+   "q": "Si l'infraction est continue, cette continuité constitue jour par jour une infraction séparée"
+  }
+ ],
+ "notes": "Read from the municipality's consolidated copy titled as the version of 8 July 2019 (15 pages); later amendments, if any, are not reflected. The 450 cm distance between a smoke alarm and an air duct is copied as printed. The flood rules are the town's text as printed; the province replaced its flood regime on 1 March 2026. The by-law has no rule of its own on foundation depth, sump pumps, guards, ceiling heights, wood stoves or chimneys, building shapes, factory-built homes, outdoor lighting, street numbers, a deadline to finish the exterior or minimum house size."
+}

@@ -1,0 +1,619 @@
+{
+ "key": "QC|henryville",
+ "doc": "Règlement de construction 60-2006, Municipalité d'Henryville",
+ "adopted": "By-law number 60-2006; no adoption or coming-into-force date appears on the copy read",
+ "read_on": "2026-12-25",
+ "pages": 16,
+ "articles": 29,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.2, 3.12",
+   "v": "No building code is adopted as a whole. The National Building Code is named twice without an edition: foundation materials must meet its requirements, and closed construction sites must follow its Part 8.",
+   "q": "Dans tous les cas, les matériaux doivent répondre aux exigences du Code national du bâtiment",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted as a whole; National Building Code (no edition) named for foundation materials and site safety only",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.2",
+   "v": "No, not as a whole. Only the foundation materials of any building must meet the National Building Code, and sites closed for public safety must follow its Part 8.",
+   "q": "en conformité avec la partie 8 du Code national du bâtiment",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.1",
+   "v": "A main building, or an enlargement of more than 20 m² of one, must rest on continuous foundations with suitable footings, protected from frost. An enlargement of 20 m² or less must rest on piles, stilts or a continuous foundation with footings below frost. A carport must rest on piles, stilts or a continuous foundation. Any other type of foundation may be accepted if approved by an engineer.",
+   "q": "Un bâtiment principal ou l’agrandissement de plus de 20 mètres carrés d’un bâtiment principal doit reposer sur des fondations continues avec empattements appropriés, à l’abri du gel",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation with footings below frost"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and enlargements over 20 m²"
+     },
+     "except": "any other type approved by an engineer"
+    },
+    {
+     "p": "foundation-type.piles-enlargement-area",
+     "op": "<=",
+     "val": 20,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "enlargement of a main building on piles or stilts"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.2",
+   "v": "The only materials authorized for building foundations are monolithic concrete poured in place and steel. Piles and stilts must be of wood, concrete, stone, steel or another material of the same nature. In every case the materials must meet the National Building Code.",
+   "q": "Les seuls matériaux autorisés pour la construction des fondations sont le béton monolithe coulé sur place et l’acier",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "monolithic poured-in-place concrete",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one enlargement of up to 50 m² of an existing building already on concrete block"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2",
+   "v": "Not allowed for new foundations, without being prohibited by name: poured monolithic concrete and steel are the only authorized materials. Exception: a building existing when the by-law came into force whose foundations are already concrete block may be enlarged by at most 50 m² on block, once only for each building.",
+   "q": "dont les fondations sont déjà en blocs de béton et qui fait l’objet d’un agrandissement d’au plus 50 mètres carrés",
+   "n": 50,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "not listed rather than prohibited by name; one enlargement of at most 50 m² of an existing building already on block"
+    },
+    {
+     "p": "block-foundation.enlargement-area",
+     "op": "<=",
+     "val": 50,
+     "unit": "m² (once per building)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing building already on concrete block"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.1",
+   "v": "Foundations and footings must be protected from frost. No depth in metres is given.",
+   "q": "sur une fondation continue avec empattements appropriés, à l’abri du gel",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, enlargements, detached garages on a foundation, carports"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.1",
+   "v": "A garage detached from the main building must rest on a concrete slab or on a continuous foundation with footings below frost. For any other accessory or temporary building not mentioned in the article, no foundation is required.",
+   "q": "Un garage détaché du bâtiment principal doit reposer sur une dalle de béton ou sur une fondation continue",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous foundation with footings below frost"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garages"
+     }
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "accessory or temporary buildings other than garages and carports"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.3, 3.6",
+   "v": "The top of the foundation wall may never be less than 0.30 m nor more than 1.50 m above the level of the street in front of the building, except where the lot's natural topography has a drop of at least 1.50 m. For mobile homes, the ground floor may be at most 1.50 m above the centre of the street.",
+   "q": "ne doit jamais être inférieure à 0,30 mètre, ni supérieure à 1,50 mètre par rapport au niveau de la rue en face du bâtiment",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "floor-above-street.foundation-top",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m above the street",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lots whose natural topography has a drop of at least 1.50 m"
+    },
+    {
+     "p": "floor-above-street.foundation-top",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m above the street",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lots whose natural topography has a drop of at least 1.50 m"
+    },
+    {
+     "p": "floor-above-street.ground-floor",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m above the centre of the street",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.4, 3.5, 3.7",
+   "v": "A level platform must be built on each mobile-home site, designed to carry the maximum load in every season without settling. Projections may not block required openings, inspection of equipment or service connections, or encroach on the minimum side setbacks. Hitch and visible running gear must be removed within 30 days of placing the unit, and the crawl-space skirt closed in the same time. Every mobile home must have a skirt from the underside of the unit to the ground with a removable panel at least 1.0 m wide and 0.60 m high for access to the water and sewer connections; a protective coating must be used to finish the skirt. A mobile home must be connected to the municipal water and sewer systems or, where applicable, to a drinking water source and a septic tank; connections to municipal services must be made under the municipality's supervision and protected from frost.",
+   "q": "doit être enlevé dans les trente (30) jours suivant la mise en place de l’unité sur sa plate-forme",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.remove-running-gear",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 1.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.8, 3.9, 3.12",
+   "v": "Any unoccupied, unfinished or unused construction must be properly closed or barricaded. The owner, creditor or buyer of an unfinished construction must complete the work within the times in the permits and certificates by-law. The lot of an unoccupied building may never be used for parking, and the owner must take measures to prevent it.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement fermée ou barricadée",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.10, 3.11",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished and the lot fully cleaned. An open foundation for which no building permit has been issued must be the subject of an application for a building or demolition permit within 3 months of the destruction of the building or the complete stop of work. A construction destroyed or damaged by a disaster, accidental or deliberate, may be rebuilt in conformity with the by-laws; proof of the soundness and safety of the structure must be supplied with a request to rebuild.",
+   "q": "doit faire l’objet d’une demande de permis de construction ou de démolition dans les trois (3) mois suivant la destruction du bâtiment ou l’arrêt complet des travaux",
+   "n": 3,
+   "t": [
+    {
+     "p": "damaged-building.permit-application",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation with no building permit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.12",
+   "v": "An open foundation for which a building permit has been issued must be surrounded by a temporary safety fence at least 1.50 m high. Any excavation or pool under construction that can collect water must be surrounded by a temporary safety fence at least 1.50 m high. After destruction or demolition the lot must be quickly cleared and fully cleaned.",
+   "q": "doit être entourée d’une clôture de sécurité temporaire d’une hauteur minimale de 1,50 mètre",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations with a permit; excavations or pools under construction that can collect water"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.12",
+   "v": "Every construction site must be clean and well kept at all times. Where work is done less than 3 m from the right-of-way of a traffic route, or where the designated officer judges it fitting for public safety, sites must be closed and all measures taken to protect the public, in conformity with Part 8 of the National Building Code.",
+   "q": "Lorsque les travaux sont exécutés à moins de trois (3) mètres de l’emprise d’une voie de circulation",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work strictly less than 3 m from the right-of-way of a traffic route"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.13, 3.14",
+   "v": "Assembling, keeping and using materials to fortify a place or make it impenetrable to gunfire, or indestructible by explosives, vehicle impact or other assault, is forbidden. Exempt by purpose: civil security, public defence and correctional services; banks, credit unions and other places for banking and financial operations; jewellers, goldsmiths and similar; municipal utility buildings protecting dangerous equipment and products. Specifically prohibited: protective plates inside or outside; bullet-resistant shutters or glass, or other blast- or impact-resistant work on or around openings; armoured or specially reinforced doors or windows; grilles or bars in any opening, except those of the basement or cellar; an observation tower, integrated or not; a barricade, cones, blocks or other obstacles of concrete, metal or other material. A construction with any of these features not justified by its use must be rebuilt or repaired to conform within 6 months of the offence being noted by the municipal officer. The rules apply to constructions built or altered before or after the by-law.",
+   "q": "à l’intérieur d’un délai de six (6) mois de la constatation de l’infraction par l’officier municipal responsable de l’application du présent règlement",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "features justified by the use; listed security, financial, jewellery and municipal utility buildings"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement or cellar openings"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the offence being noted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.14 g)",
+   "v": "Allowed with a limit. An image-capture device or night-vision system may be installed and used outside a building with a use other than commercial or industrial only to capture a scene at the front of the main building and on one other side of it.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre des cotés dudit bâtiment",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ],
+      "where": "outside buildings other than commercial or industrial"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.15, 3.16, 3.17",
+   "v": "Complementary health and social services resources and seniors' residences (these standards prevail over any incompatible provision): at least 7 m² of usable bedroom area per occupant, not counting closets; no bedroom dimension under 2.7 m; a window of at least 0.83 m² in each bedroom; a closet of at least 0.6 m by 1.2 m by 2 m high per occupant; for each group of 4 bedrooms a room large enough for a bathtub with shower; for each group of 2 bedrooms a room large enough for a toilet and washbasin; a common space of 2.5 m² per bedroom and never less than 12 m².",
+   "q": "La surface utile d’une chambre doit être d’au moins 7 m2  par occupant, cette dimension excluant les penderies",
+   "t": [
+    {
+     "p": "seniors-residence.bedroom-area-per-occupant",
+     "op": ">=",
+     "val": 7,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health resources and seniors' residences"
+     }
+    },
+    {
+     "p": "seniors-residence.bedroom-min-dimension",
+     "op": ">=",
+     "val": 2.7,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health resources and seniors' residences"
+     }
+    },
+    {
+     "p": "seniors-residence.bedroom-window",
+     "op": ">=",
+     "val": 0.83,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health resources and seniors' residences"
+     }
+    },
+    {
+     "p": "seniors-residence.common-space",
+     "op": ">=",
+     "val": 12,
+     "unit": "m² (and 2.5 m² per bedroom)",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health resources and seniors' residences"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.18, 3.19, 3.20",
+   "v": "In the same residences: self-contained emergency lighting at all times in exits, the main routes to exits and common corridors; a portable extinguisher of at least class 2-A, 5-B, C on each storey of a rooming house; handrails in corridors built to the standards in force.",
+   "q": "Chaque étage d’une maison de chambres doit avoir un extincteur portatif de la catégorie minimale 2-A, 5-B, C",
+   "t": [
+    {
+     "p": "seniors-residence.extinguisher-per-storey",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "rooming houses"
+     }
+    },
+    {
+     "p": "seniors-residence.corridor-handrails",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health resources and seniors' residences"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.21",
+   "v": "Permitted constructions, works and work in a flood plain must be flood-proofed: no opening (window, basement window, access door, garage) may be reached by the 100-year flood; no ground floor may be reached by it; drains must have check valves; for any structure or part below the 100-year flood level, a study by an engineer showing its capacity to resist the flood (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill limited to immediate protection around the construction, with an average slope of not less than 33⅓% (1 vertical to 3 horizontal). Where no 100-year level has been set, the highest level reached by the reference flood plus 30 cm is used.",
+   "q": "aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de 100 ans",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.freeboard-where-no-100-year-level",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the reference flood",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain with no established 100-year level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.21 3.",
+   "v": "Only in a flood plain: drains must be fitted with check valves. The by-law has no general backwater-valve rule.",
+   "q": "les drains d'évacuation sont munis de clapets de retenue",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions in a flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3",
+   "v": "Fines for each day or part of a day an offence lasts: $100 to $1,000 for a person and $200 to $2,000 for a corporation for a first offence; $200 to $2,000 and $400 to $4,000 for each repeat offence.",
+   "q": "d’une amende d’au moins 100,00 $ et d’au plus 1 000,00 $ lorsqu’il s’agit d’une personne physique"
+  }
+ ],
+ "notes": "Read from the municipality's copy (16 pages), which shows no adoption date, no amendment list and no signatures; whether later amendments exist is not shown. Article 1.2 says the by-law repeals the former 'subdivision' by-laws of the village and parish, which is copied as printed. The fortification article refers to 'articles 3 and 4', which do not match its own numbering. The flood-plain rules are the town's text as printed; the province replaced its flood regime on 1 March 2026. The by-law has no rule of its own on sump pumps, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling heights, wood stoves or chimneys, cladding, building shapes, factory-built homes, gates, outdoor lighting, street numbers, minimum house size or water fixtures."
+}
