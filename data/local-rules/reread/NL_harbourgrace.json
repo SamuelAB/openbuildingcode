@@ -1,0 +1,141 @@
+{
+ "key": "NL|harbourgrace",
+ "doc": "Town of Harbour Grace Development Regulations, 2024-2034 (December 2024); scanned copy in the provincial registry (registered 12 February 2026)",
+ "adopted": "Adopted by council 13 January 2025; approved with two amendments, signed 3 March 2025; registered by the province 12 February 2026",
+ "read_on": "2026-12-25",
+ "pages": 130,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5(1)",
+   "v": "The National Building Code of Canada, 'including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code', applies to the whole planning area. No edition is named.",
+   "q": "The National Building Code of Canada including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "5(1); 5(2)",
+   "v": "Yes. The code applies to the entire planning area and nothing excepts houses. A separate sentence requires all new buildings to meet the code's energy efficiency requirements.",
+   "q": "All new buildings shall comply with the energy efficiency requirements of the National Building Code of Canada.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "energy-efficiency.national-code",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33",
+   "v": "Accessory buildings follow the building line, side yard and rear yard standards of their zone and stay at least 3 m from the main building. None in front of the main building without council approval. Accessory buildings on two adjoining properties may be built to the boundary if of fire-resistant construction with a common firewall. More than one is allowed, within the zone's lot coverage. Not for living in. The copy read garbles subsections 6, 7 and 9; they appear to limit height to that of the main building and to require a matching style and exterior finish, and no test is set on them.",
+   "q": "shall maintain a minimum separation distance of 3 metres from the main building",
+   "t": [
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "59",
+   "v": "Development 'may only occur on suitable land'. None on land with a slope greater than 15 percent, or on unstable, poorly drained, high-water-table, wetland, eroding or flood-prone land, 'unless a study prepared by a qualified' engineer or geoscientist; both sentences stop there in the text without saying what the study must show.",
+   "q": "No development shall be permitted on land with a slope greater than 15 percent unless a study prepared by a qualified individual",
+   "t": [
+    {
+     "p": "site.slope",
+     "op": "<=",
+     "val": 15,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless a study by a licensed engineer or geoscientist; the sentence is incomplete in the text"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "Non-conforming uses, items (c) and (h)",
+   "v": "A non-conforming building may not be rebuilt or repaired for the same non-conforming use once 50% or more of its value has been destroyed, except that a building zoned and used mainly for residential purposes may be repaired or rebuilt in accordance with the plan and regulations. No deadline for repair or demolition is set.",
+   "q": "shall not be reconstructed or repaired for use in the same non-conforming manner where 50% or more of the value of that building, structure or development has been destroyed,",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "residential buildings may be rebuilt in accordance with the plan and regulations"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Conditions for Residential (RES) zone, (1) and (2)",
+   "v": "In the Residential zone all development must front on a public street, except antennas. A residential lot on its own septic tank and well needs at least 30 m of frontage and the lot area the province requires.",
+   "q": "All development shall front onto a public street with the exception of antenna.",
+   "t": [
+    {
+     "p": "lot.fronts-public-street",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "antennas"
+    }
+   ]
+  }
+ ],
+ "notes": "Partial record. The copy in the provincial registry is a scan: the use zone tables of Schedule C, which hold lot sizes, setbacks, heights and any minimum floor areas, are images and did not come through, and many lines of the conditions are broken. Recorded here is what could be read with confidence: the code section, accessory buildings, land suitability, non-conforming buildings and two Residential zone conditions. No text on mobile or mini homes, swimming pools, heat pumps or the validity period of an ordinary permit was found in the readable parts; that does not show the regulations have none."
+}
