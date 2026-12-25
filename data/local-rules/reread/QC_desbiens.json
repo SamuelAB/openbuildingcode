@@ -1,0 +1,599 @@
+{
+ "key": "QC|desbiens",
+ "doc": "Règlement de construction no 294-05, Ville de Desbiens (MRC de Lac-Saint-Jean-Est)",
+ "adopted": "Adopted 4 April 2005, published 3 September 2005. Replaces by-law 213-91",
+ "read_on": "2026-12-25",
+ "pages": 26,
+ "articles": 52,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1; 3.17",
+   "v": "Article 3.1 lists laws and codes that 'are applicable, by the authority provided within these laws, regulations and codes': the Quebec Construction Code, Chapter 1, Building, with amendments in force; the National Fire Code of Canada 1995; the national farm building code; the plumbing code in force; the electrical code in force; CSA standards; a 1980 provincial guide on wood-heating appliances; the energy conservation act; the Architects Act and Engineers Act, among others. No edition is given for the Construction Code. Article 3.17 separately makes the 1995 National Fire Code applicable to every building.",
+   "q": "le code de construction du Québec, chapitre 1, Bâtiment et les amendements en vigueur",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I, Building (amendments in force; no edition named)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1; 3.11; 3.13",
+   "v": "Two readings. Article 3.1 says the listed codes apply 'by the authority provided within' them, which can be read as only recalling provincial law (which exempts small houses). Articles 3.11 and 3.13 speak of 'the construction code applicable under this by-law', which reads as the by-law itself applying the code. The text does not settle it.",
+   "q": "sont applicables, par l'autorité prévue à l'intérieur de ces lois, règlements et codes"
+  },
+  {
+   "s": "building-shape",
+   "art": "3.2; 3.3",
+   "v": "Using buses, other disused vehicles, tramways, containers, trailers, railway cars or the like as a building or part of a building is prohibited for all purposes. Any building shaped like a person, animal, fruit or vegetable is prohibited. Any circular, semi-circular or elliptical building is prohibited except farm or institutional buildings.",
+   "q": "Tout bâtiment de forme circulaire, demi-circulaire ou elliptique est interdit sauf dans le cas des bâtiments agricoles ou institutionnels",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "person, animal, fruit or vegetable shape",
+      "circular",
+      "semi-circular",
+      "elliptical"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "circular, semi-circular or elliptical farm or institutional buildings"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.4.1; 3.5",
+   "v": "Prohibited as exterior cladding on any building: imitation paper or board (brick, stone); tar or mineralized paper, except on roofs; non-architectural sheet metal, except farm uses and accessory buildings of heavy industry; raw concrete block, untextured and unpainted; non-architectural wood panels on a main building, except for foundations (other wood panels must be painted, stained or treated); urethane foam; fibreglass panels; interior finish materials such as gypsum board; laminated glass and armoured steel for shutters, doors or walls, unless required by the building code or for banks and similar institutions. Exterior wood must be protected by paint, stain or other protection, or treated to stay natural; exterior metal must be painted or otherwise protected; both must be maintained.",
+   "q": "le bloc de béton brut, non texturé et non peint",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "textured or painted block is not caught"
+    },
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "wood treated to stay natural"
+    },
+    {
+     "p": "cladding.metal-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4.2",
+   "v": "The street façade of a public or commercial building must be at least 50% (excluding doors and windows) ceramic, anodized aluminium, granular finish (addex, dryvit type), stone, brick, architectural concrete, glass or wood fibre (Canexel type); treated or coated wood may be combined, up to 25% of the façade. The street façade of an industrial building must be at least 25% of those materials. Does not apply to houses.",
+   "q": "doit être composé d'un ou de plusieurs des matériaux suivants sur un minimum de 50% de sa surface totale, excluant les portes et fenêtres",
+   "t": [
+    {
+     "p": "cladding.prescribed-materials-share",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of the street façade",
+     "applies": {
+      "use": [
+       "commercial",
+       "institutional"
+      ]
+     }
+    },
+    {
+     "p": "cladding.prescribed-materials-share",
+     "op": ">=",
+     "val": 25,
+     "unit": "% of the street façade",
+     "applies": {
+      "use": [
+       "industrial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4.3",
+   "v": "Temporary garages and winter shelters: materials and assembly must withstand the weather; the frame may be wood or metal; coverings allowed are painted or stained wood, canvas and fibreglass, in good condition, of uniform colour and clean.",
+   "q": "La structure d'un garage temporaire ou d'un abri d'hiver peut être de bois ou de métal"
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.4.4",
+   "v": "Any retaining wall or similar work must be built of one or more of: factory-treated wood, excluding railway ties and telephone poles; poured concrete; precast concrete blocks designed for the purpose; stone or brick laid with mortar. No height or engineer rule.",
+   "q": "le bois traité à l'usine, excluant les traverses de chemin de fer et les poteaux de téléphone",
+   "t": [
+    {
+     "p": "retaining-wall.material",
+     "op": "in",
+     "val": [
+      "factory-treated wood",
+      "poured concrete",
+      "precast concrete blocks designed for retaining walls",
+      "stone or brick with mortar"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.6",
+   "v": "Allowed. Any prefabricated main building meant for housing must meet the Canadian Standards Association's standards and bear its seal of approval (CSA).",
+   "q": "Tout bâtiment principal préfabriqué et destiné à l'habitation doit satisfaire aux normes de l'association canadienne de normalisation et en porter le sceau d'approbation",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.7.1",
+   "v": "No one may connect a foundation (French) drain, a roof drain, a pool drain or other drain to a private sanitary sewer pipe that connects to the municipal sanitary network. A foundation drain may be connected to a storm or combined pipe; in all other cases nothing may be connected to the storm drain. All new buildings connected to the sewer must have separate sanitary and storm systems, each connected to the town's corresponding network where there is one.",
+   "q": "de même que tout drain de toit drain de piscine, ou autre, à un tuyau d'égout sanitaire privé (égout domestique) se raccordant au réseau sanitaire municipal",
+   "t": [
+    {
+     "p": "downspouts.connected-to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.separate-sanitary-and-storm",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.7.2",
+   "v": "Applies to every main or accessory building connected to a sanitary sewer, existing or new. The building must have, on that pipe, a safety valve meeting the Quebec Plumbing Code, against backflow from the public sewer and vermin, at the owner's or occupant's cost. It goes on the horizontal branches receiving wastewater from all fixtures, including floor drains, sumps, interceptors, tanks and other traps in basements and cellars; it must be easy to reach for maintenance and kept working. Any access pit to the valve must be concreted (3.7.2.3).",
+   "q": "doit être muni sur ladite conduite, d'une soupape de sûreté conforme aux normes prescrites par le Code de plomberie du Québec",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings connected to a sanitary sewer, existing or new"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.7.2.3",
+   "v": "Written as conditions on the town's liability for sewer backup damage, not as a direct order: the top of the basement floor of any new building to be connected must be 60 centimetres higher than the top of the main sewer pipe in the street, with a connection slope never under 2%; and the connection must be checked and accepted by a competent Public Works employee before backfilling.",
+   "q": "doit être à une hauteur de soixante centimètres (60 cm) plus élevé que le dessus de la conduite principale d'égout située dans la rue",
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm above the top of the main sewer pipe in the street",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     },
+     "except": "a condition for the town's liability, not a stand-alone requirement"
+    },
+    {
+     "p": "sewer-connection.slope",
+     "op": ">=",
+     "val": 2,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     },
+     "except": "same"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.7.2.3",
+   "v": "Also a liability condition: the ground floor of any new building must not be lower than the centre of the street in front.",
+   "q": "Le rez-de-chaussée de tout nouveau bâtiment ne doit pas être à un niveau inférieur à celui du centre de la rue située en façade",
+   "t": [
+    {
+     "p": "floor-above-street.ground-floor",
+     "op": ">=",
+     "val": 0,
+     "unit": "m above the centre of the street in front",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     },
+     "except": "a condition for the town's liability"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.8",
+   "v": "The exterior finish of any building must be completed within 12 months of the building permit being issued or within 3 months of an occupancy certificate being issued, whichever comes first.",
+   "q": "doit être complétée dans les douze (12) mois de l'émission du permis de construction ou dans les trois (3) mois de l'émission d'un certificat d'occupation, le premier échéant",
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months after the permit is issued",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "or 3 months after the occupancy certificate, whichever is first"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.9",
+   "v": "Every foundation must be built of 'perfectly impermeable' materials and according to good practice, using the materials, assembly and products needed for that. No foundation type, material or depth is prescribed; the definition of 'foundations' includes walls, footings, piers, piles and a concrete slab.",
+   "q": "Toute fondation doit être construite de matériaux parfaitement imperméables et selon les règles de l'art",
+   "t": [
+    {
+     "p": "foundation-wall.waterproof",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.9; 2.5",
+   "v": "Not addressed. No foundation material is named; the only test is that foundations be impermeable. The definition of foundations lists walls, footings, piers, piles or a slab without naming materials.",
+   "q": "Partie de la construction située sous le rez-de-chaussée et comprenant les murs, les empattements, les semelles, les piliers, les pilotis, ou une dalle de béton (radier)",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.10",
+   "v": "Where a building is destroyed or damaged by a disaster, or is found, with an expert report, to have lost 50% or more of its physical value (excluding foundations) through age or other cause, the owner must demolish it within the set times. However, for a residential use hit by a disaster, the owner at the time may renovate even a building more than 50% destroyed, if setbacks and the water supply and wastewater rules are met. Repairs must start within 90 days of the disaster or of the inspector's notice; demolition within 30 days. Meanwhile the owner must protect the building and keep the public out; a demolition site needs barricades if demolition lasts more than 24 hours. On demolition, utilities must be closed off, foundations destroyed to 50 centimetres below adjacent ground, and the basement excavation filled with earth or granular material only, the last 30 centimetres granular. The site must be cleared and levelled within 30 days of the start of demolition, debris going to an approved disposal site.",
+   "q": "les travaux afférents doivent débuter dans les quatre-vingt-dix (90) jours de la date du sinistre ayant causé les dommages",
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "repairs"
+     }
+    },
+    {
+     "p": "damaged-building.demolition-started-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after demolition starts",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.foundations-removed-below-grade",
+     "op": ">=",
+     "val": 50,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.11; 2.5",
+   "v": "A semi-detached or row residential building must be separated from the adjoining building or buildings by a firewall as defined and required in the construction code applicable under the by-law. The by-law defines a firewall as a wall of non-combustible materials dividing a building or separating two buildings. No rating in hours.",
+   "q": "un tel bâtiment doit être séparé du ou des bâtiment(s) qui lui est ou sont contigu (s) par un mur coupe-feu",
+   "t": [
+    {
+     "p": "party-wall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.non-combustible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.12; 3.13",
+   "v": "Dwellings are 'formally prohibited' in cellars or basements. (The by-law defines cellar and basement together: the part of a building under the ground floor with half or more of its height below the average adjacent ground.) Each dwelling must have the accesses required by the applicable construction code.",
+   "q": "Les logements sont formellement interdits dans les caves ou sous-sols",
+   "t": [
+    {
+     "p": "basement-dwelling",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "'cave ou sous-sol' is defined as a level with half or more of its height below ground"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.14",
+   "v": "No door or gate may, when opening, obstruct the sidewalk or public road. The town may remove any nuisance or obstruction on sidewalks, streets, lanes and public land.",
+   "q": "Aucune porte ou barrière ne devra, en s'ouvrant, obstruer d'une façon ou d'une autre le trottoir ou la voie publique"
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "3.15",
+   "v": "Every chimney and every fireplace located less than 4 metres from any building or tree must have a spark arrestor.",
+   "q": "Toute cheminée et tout foyer implanté à moins de quatre (4) mètres de tout bâtiment ou arbre doit être muni d'un pare-étincelles",
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimneys and fireplaces less than 4 m from any building or tree"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.16",
+   "v": "Where a roof (a metal roof, for example) could shed snow or ice and threaten public safety, a device must be installed to control or hold the snow and ice or to prevent access to the fall zone, and signs must warn of the danger.",
+   "q": "un dispositif doit être mis en place pour contrôler ou retenir la neige et la glace ou pour empêcher l'accès à la zone d'effondrement",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roofs that could shed snow or ice and threaten public safety"
+     },
+     "except": "blocking access to the fall zone is an accepted alternative; warning signs are required either way"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.17",
+   "v": "The National Fire Code of Canada, 1995 edition, applies to every building. The owner of a building that does not conform, or is a nuisance or risk to people in it, must correct it as soon as possible, and no later than two years from the inspector's first notice; compensating measures may be taken meanwhile. Where permanent correction would cost more than 10% of the assessed value or affect architectural heritage, the owner may propose permanent compensating measures to a committee (building inspector, technical services and planning, fire division, fire prevention officer), which recommends to council within 90 days; council decides by resolution.",
+   "q": "Un tel bâtiment ne peut demeurer en situation dérogatoire pendant une période excédant deux ans",
+   "t": [
+    {
+     "p": "fire-code.non-conformity-corrected-within",
+     "op": "<=",
+     "val": 2,
+     "unit": "years after the first notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "3.1",
+   "v": "No rule of its own. The list of applicable documents includes a provincial 'practical guide on the safe use and installation of wood-heating appliances', July 1980.",
+   "q": "le guide pratique sur l'usage et l'installation en sécurité des appareils de chauffage au bois - juillet 1980"
+  },
+  {
+   "s": "fortification",
+   "art": "3.4.1",
+   "v": "No fortification article. The only related rule is in the cladding list: laminated glass and armoured steel for shutters, doors, walls or parts of walls are prohibited as exterior cladding, unless specifically required by the building code, and except for banks, caisses populaires and similar institutions.",
+   "q": "le verre laminé et l'acier blindé pour volets, portes, murs ou parties de murs, sauf lorsque spécifiquement requis par le Code du bâtiment",
+   "t": [
+    {
+     "p": "fortification.laminated-glass-or-armoured-steel-cladding",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where the building code requires it; banks, caisses populaires and similar institutions"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.4.1",
+   "v": "No rule. Surveillance cameras are not mentioned anywhere in the by-law.",
+   "q": "sauf dans le cas des banques, caisses populaires ou autres semblables institutions",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "3.18",
+   "v": "Any groundwater catchment work serving fewer than 20 people with a capacity under 75 m³ per day must meet the provincial groundwater catchment regulation (Q-2, r. 1.3).",
+   "q": "Tout projet d'ouvrage de captage des eaux souterraines desservant moins de 20 personnes"
+  },
+  {
+   "s": "other",
+   "art": "4.2",
+   "v": "Fines: 100 $ to 1,000 $ plus costs for a first offence; 200 $ to 2,000 $ for any later offence. Each day of a continuing offence is a separate offence.",
+   "q": "d'une amende minimale de cent dollars (100$), mais n'excédant pas mille dollars (1000$) et les frais"
+  }
+ ],
+ "notes": "Read by an AI model from the full text on the town's file host (26 pages). The body of the copy still carries unfilled template blanks ('(date séance) 2001', '(CONSEILLER)') although the cover resolution gives the adoption on 4 April 2005; article 3.10.3 refers to an article 3.11.2 where 3.10.2 is meant, and two sub-articles are both numbered 3.4.2.1. No rule was found on: foundation depth or type, accessory building foundations, sump pumps, sprinklers, smoke or carbon monoxide alarms, guards, ceiling height, radon, flood zones, insulation values, mobile homes, minimum house size, driveway gates, outdoor lighting, vacant buildings, excavation or site fences, pool fences, water fixtures, street numbers."
+}
