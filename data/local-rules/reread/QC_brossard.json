@@ -1,0 +1,367 @@
+{
+ "key": "QC|brossard",
+ "doc": "Règlement de construction REG-365 (consolidated to 5 August 2025, with REG-365-01 and REG-365-02)",
+ "adopted": "6 December 2016",
+ "read_on": "2026-12-24",
+ "pages": 23,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5, annexe A",
+   "v": "Annexes the Quebec Construction Code, Chapter I (Building) with the National Building Code 2010 (amended) as Annex A. An amendment to that code made after the by-law was adopted joins it, but only takes effect on the date council sets by resolution.",
+   "q": "Le Code de construction du Québec, chapitre I — Bâtiment et code national du bâtiment — Canada 2010 (modifié) fait partie intégrante du présent règlement comme annexe A.",
+   "t": [
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2010,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Building Act"
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3, 17",
+   "v": "The by-law applies only to buildings that are exempt from Chapter I (Building) of the Quebec Building Act, which is where small houses fall. Anyone who draws plans for or carries out construction work on them must follow the Annex A code.",
+   "q": "Le présent règlement s'applique uniquement aux bâtiments qui sont exemptés de l'application du chapitre I, bâtiment, de la Loi sur le bâtiment",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Building Act"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "20",
+   "v": "Every main building, every accessory building attached to or built into it, and every accessory building with a footprint of 55 m² or more must sit on a continuous foundation of concrete cast in place. Exceptions: a roofed gallery, balcony or terrace, a canopy, porch, gazebo or carport; a veranda in a side or rear yard; a farm building; a site building; a public utility building under 55 m²; an addition to an existing main building that sits on concrete block, with an engineer's approval of the foundation plans; and an addition on concrete piles or piers to a main building of three dwellings or fewer, if it is one storey, at the rear, no more than 35% of the main building and no more than 40 m², with an engineer's approval and the space beneath closed in.",
+   "q": "doivent reposer sur une fondation continue de béton, coulé sur place, sauf dans les cas suivants",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "required",
+     "val": "poured-concrete",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, attached accessory building, and accessory building of 55 m² or more"
+     },
+     "except": "galleries, balconies, porches, carports, verandas in side or rear yards; addition to a building already on block (engineer); addition on piles of up to 35% and 40 m² to a building of 3 dwellings or fewer (engineer)"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "20 (6°)",
+   "v": "Concrete block is not allowed for a new main building, which needs cast-in-place concrete. It is allowed for an addition to an existing main building that already sits on a concrete block foundation, if an engineer who is a member of the Ordre des ingénieurs du Québec approves the foundation plans.",
+   "q": "pour l'agrandissement d'un bâtiment principal existant reposant sur une fondation en blocs de béton, pourvu qu'un ingénieur",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": "block",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main building"
+     },
+     "except": "addition to an existing main building already on block, with an engineer-approved plan"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "20",
+   "v": "A detached accessory building needs a continuous cast-in-place concrete foundation once its footprint reaches 55 m². An accessory building attached to or built into the main building needs one at any size.",
+   "q": "tout bâtiment accessoire de 55 m2 et plus de superficie d'implantation au sol",
+   "n": 55,
+   "t": [
+    {
+     "p": "accessory-foundation.threshold",
+     "op": "=",
+     "val": 55,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "detached accessory building: continuous poured concrete foundation at or above this footprint"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "28.1, 28.2",
+   "v": "Any pipe that discharges process water to a sewage works, or cooling water to a storm sewer, must have an inspection manhole at least 900 mm in diameter so the flow can be measured or sampled. These two articles concern industrial and commercial discharges, not houses.",
+   "q": "Toute conduite qui évacue une eau de procédé dans un ouvrage d'assainissement doit être pourvue d'un regard d'au moins 900 mm de diamètre"
+  },
+  {
+   "s": "flood-zone",
+   "art": "21",
+   "v": "Applies only where the zoning by-law requires a structure in the floodplain to be flood-proofed. Then: no part of any opening (window, basement window, door, garage door, vent) and no ground floor may be reached by the 100-year flood; drains must have backwater valves; for any structure below the 100-year flood level an engineer's study must show it resists the flood (waterproofing, stability, reinforcement, pumping capacity, concrete strength); and fill must be limited to the immediate protection of the structure, within a continuous slope of 33.33%.",
+   "q": "aucun plancher du rez-de-chaussée ne peut être atteint par la crue de récurrence 100 ans",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor",
+     "op": ">=",
+     "val": "100-year flood level",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain, where zoning requires flood-proofing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "21 (3°)",
+   "v": "The by-law requires backwater valves on drains only for structures that zoning requires to be flood-proofed in the floodplain. It has no general backwater valve rule; outside the floodplain the Annex A code and the provincial plumbing code govern.",
+   "q": "les drains d'évacuation doivent être munis de clapets antiretour",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain, where zoning requires flood-proofing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "23, 24, 25, 26",
+   "v": "Toilets installed after the by-law came into force may use at most 6 litres per flush. Kitchen and bathroom taps in dwellings built after that date must be WaterSense certified or limited to 5.7 litres per minute, except a tap that fills a bath. Shower heads installed after that date must be WaterSense certified or limited to 7.6 litres per minute. Urinals must be manual-flush or presence-sensing; existing ones had until 1 January 2018.",
+   "q": "au plus 6 litres d'eau soient nécessaires pour effectuer une chasse d'eau",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "toilets installed after the by-law came into force"
+     }
+    },
+    {
+     "p": "water-fixtures.tap-flow",
+     "op": "<=",
+     "val": 5.7,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "kitchen and bathroom taps in dwellings built after the by-law came into force",
+      "new_only": true
+     },
+     "except": "a tap that fills a bath; WaterSense-certified taps"
+    },
+    {
+     "p": "water-fixtures.shower-flow",
+     "op": "<=",
+     "val": 7.6,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "shower heads installed after the by-law came into force"
+     },
+     "except": "WaterSense-certified heads"
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "35.1",
+   "v": "Installing or replacing a solid-fuel appliance: it must be certified to EPA or CSA B415.1-10 and emit no more than 2.5 g/h of fine particles for a wood appliance or 2 g/h for a pellet appliance. Cooking appliances such as a home barbecue or a restaurant's wood oven are exempt. Appliances already in place are not covered. Added by REG-365-02 on 13 August 2025.",
+   "q": "2,5 grammes de particules par heure (g/h) pour les appareils au bois",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "wood-stoves.emissions",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "wood-burning appliance installed or replaced"
+     },
+     "except": "cooking appliances"
+    },
+    {
+     "p": "wood-stoves.pellet-emissions",
+     "op": "<=",
+     "val": 2,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "pellet appliance installed or replaced"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "22",
+   "v": "Materials or assemblies that armour a unit against gunfire or explosions are banned, as are protective shutters and armoured or specially reinforced doors. Bars, grilles and similar anti-burglary devices in a door or window of a dwelling are banned unless the opening is on a storey below the ground floor and serves a room other than a bedroom. The article applies to all buildings, except where the elements are not visible from outside, are fire closures required by the code, or serve a police station, a prison, a jeweller, a bank, a museum or exhibition hall, or a fireproof vault.",
+   "q": "l'installation de barreaux, grillages ou autres dispositifs similaires de protection contre l'entrée par effraction, dans une porte ou une fenêtre d'un logement",
+   "t": [
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "doors and windows of a dwelling"
+     },
+     "except": "opening below the ground floor serving a room other than a bedroom; elements not visible from outside"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "34",
+   "v": "The openings of an unused or abandoned building, or part of one, must be locked or barricaded so it cannot be entered from outside. Barricades over the openings may stay for at most 180 days after they are installed.",
+   "q": "n'est permise que pour un délai d'au plus 180 jours suivant leur installation",
+   "n": 180
+  },
+  {
+   "s": "damaged-building",
+   "art": "32, 33",
+   "v": "A damaged, dilapidated or partly destroyed structure must be repaired or demolished, and the lot fully cleaned, within 3 months of a notice from the City. A structure whose siting does not conform but is protected by acquired rights may be rebuilt after a disaster or a deliberate act if rebuilding (without the foundations or any enlargement) costs no more than 50% of its replacement value the day before the damage, without worsening the non-conformity and correcting it where feasible; above 50% it may only be rebuilt to the planning by-laws then in force. Rebuilding must be finished within 2 years from the day after the loss.",
+   "q": "doit être réparée ou démolie et le terrain entièrement nettoyé dans un délai de trois mois depuis la transmission d'un avis de la Ville",
+   "n": 90
+  },
+  {
+   "s": "excavation-fence",
+   "art": "31",
+   "v": "Where an excavation, a construction site, or a burned, unfinished, damaged or dangerous structure puts people at risk, the owner, contractor, permit applicant or site manager must secure it without delay by one or more of: a fence or barricades at least 1.2 m high placed to keep people out of the area at risk; filling the excavation to ground level; securing any part that could collapse; or, where the risk is inside a building, locking or boarding the openings (with a sign on the main door if the danger is not visible). No open excavation or unused open foundation of a burned, demolished, moved or unfinished building may remain more than six months, even fenced; it must then be demolished and the lot filled level with its neighbours and seeded or sodded.",
+   "q": "par l'installation d'une clôture ou de barricades sur le terrain, d'une hauteur minimale de 1,2 m",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation or site that puts people at risk; one of four allowed measures"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "31",
+   "v": "There is no rule that every construction site be fenced. A site that presents a risk to people's safety must be secured without delay, and a fence or barricades at least 1.2 m high is one of the allowed ways.",
+   "q": "implantée de manière à empêcher adéquatement l'accès des personnes à l'intérieur d'un périmètre qui tient compte des risques",
+   "n": 1.2
+  },
+  {
+   "s": "finish-deadline",
+   "art": "33",
+   "v": "Work that needs a permit or certificate must be finished within the validity of that permit or certificate or of its renewal. Work that needs no permit must be finished within three months of starting. The by-law sets no separate deadline for finishing the exterior. The owner, creditor or buyer of an unfinished structure must complete it within those times.",
+   "q": "Les travaux ne nécessitant aucun permis ou certificat doivent être terminés dans un délai de trois mois suivant le début des travaux.",
+   "n": 3
+  },
+  {
+   "s": "other",
+   "art": "18",
+   "v": "The designated official may require anyone using materials in work covered by the code or the by-law to have the materials or their assembly tested, or to supply a certificate of conformity, and may do the same for an existing building whose structure seems too weak. Tests must be done by a laboratory accredited by the Standards Council of Canada or by an expert in the field, at the permit applicant's cost; certificates must come from a body accredited by the Council, such as CSA, ULC, BNQ or CCMC.",
+   "q": "Un test, un essai ou une vérification doit être fait par un laboratoire qui est accrédité par le Conseil canadien des normes"
+  },
+  {
+   "s": "other",
+   "art": "19",
+   "v": "A building may be moved onto a lot in the City, from inside or outside it, only if it meets or is brought up to this by-law and the other planning by-laws; any changes must be made within the validity of the moving certificate or building permit.",
+   "q": "à moins qu'il ne soit conforme ou rendu conforme aux dispositions du présent règlement"
+  },
+  {
+   "s": "other",
+   "art": "27",
+   "v": "Every automatic car wash that uses town water must have a working system that recovers, recycles and recirculates the wash water. Existing ones had until 1 January 2018.",
+   "q": "doit être muni d'un système fonctionnel de récupération, de recyclage et de recirculation de l'eau"
+  },
+  {
+   "s": "other",
+   "art": "28",
+   "v": "Type M copper pipe and soft (annealed) copper pipe are banned for a drinking-water distribution system inside a building.",
+   "q": "L'utilisation de tuyaux en cuivre de type M et en cuivre mou (recuit) est prohibée",
+   "t": [
+    {
+     "p": "water-pipe.material",
+     "op": "not-in",
+     "val": [
+      "copper-type-M",
+      "soft-copper"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drinking-water distribution inside a building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "29, 30",
+   "v": "Dynamic compaction of soil (dropping or throwing a heavy mass with a crane or similar equipment) is banned within 300 m of a lot in residential use. On a construction site, a crusher or similar machine that breaks rock, concrete or metal is banned within 300 m of a lot in residential use.",
+   "q": "est interdite à moins de 300 m d'un terrain occupé par un usage du groupe"
+  },
+  {
+   "s": "other",
+   "art": "35",
+   "v": "Construction and demolition sites must be clean and well kept at all times: no rubbish, no building materials in disorder, no unprotected flammable substances. The owner, contractor, applicant or site manager must also keep the public space in front of the site clean, with dust suppressant and water among other means.",
+   "q": "tout chantier de construction doit, en tout temps, être propre et bien entretenu"
+  },
+  {
+   "s": "other",
+   "art": "14, 15, 16",
+   "v": "The by-law itself sets no fines. Enforcement, the official's powers, offences and penalties are all in the permits and certificates by-law.",
+   "q": "Les dispositions applicables à une contravention, une sanction, un recours ou une poursuite judiciaire à l'égard du présent règlement sont définies au règlement sur l'émission des permis et certificats"
+  }
+ ],
+ "notes": "This by-law has no rules on smoke alarms, party walls, ceiling heights, cladding, cameras, mobile homes or factory-built homes."
+}

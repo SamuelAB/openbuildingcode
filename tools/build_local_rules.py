@@ -2,6 +2,8 @@
 """Build the local-rules database: what each town's construction by-law sets, subject by subject.
 
 Input:  data/local-rules/checked.json: summaries corrected after a second reading of the by-law (applied on top)
+        data/local-rules/reread/KEY.json: a whole by-law re-read from its full text, rule by rule, with a quote (q)
+        and testable values (t) per rule. It replaces the first automatic reading of that town. See tools/check_reread.py.
         JSON Lines files written while reading the by-laws (one object per town: key, prov, town, url, read,
         pages, title, adopted, reason, rules=[{id, v, n, art}]). Default folder: /mnt/project-files/local-rules/out
         Also the full list of by-laws to read (in/*.json) so towns not read yet are listed too.
@@ -94,12 +96,38 @@ for k in sorted(set(best) | set(todo)):
     rec['other'] = other
     towns[k] = rec
 
+# a by-law re-read from its full text replaces the first reading of that town
+reread = set()
+for f in sorted(glob.glob(os.path.join(OUT, 'reread', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    k = d['key']
+    if k not in towns:
+        sys.exit(f"reread: unknown town {k}")
+    rec = towns[k]
+    rec['first'] = sum(len(v) for v in rec['rules'].values()) + len(rec['other'])  # rules the first reading had found
+    rules, other = {}, []
+    for x in d['rules']:
+        item = {'v': x['v'], 'art': x['art'], 'q': x['q']}
+        if x.get('t'):
+            item['t'] = x['t']
+        if x['s'] == 'other':
+            other.append(item)
+        else:
+            n = num(x['s'], x.get('n'))
+            if n is not None:
+                item['n'] = n
+            rules.setdefault(x['s'], []).append(item)
+    rec.update(read='full', rules=rules, other=other, title=f"{rec['town']}: {d['doc']}", adopted=d.get('adopted') or rec['adopted'],
+               reread={'on': d['read_on'], **({'notes': d['notes']} if d.get('notes') else {})})
+    rec.pop('reason', None)
+    reread.add(k)
+
 # corrections from the second reading of the by-laws (data/local-rules/checked.json): a corrected summary replaces ours
 ck_path = os.path.join(OUT, 'checked.json')
 if os.path.exists(ck_path):
     for k, c in json.load(open(ck_path, encoding='utf-8'))['towns'].items():
         for x in c['items']:
-            if not x.get('v') or k not in towns:
+            if not x.get('v') or k not in towns or k in reread:
                 continue
             pool = towns[k]['other'] if x['s'] == 'other' else towns[k]['rules'].get(x['s'], [])
             hit = [i for i in pool if not x.get('m') or re.search(x['m'], i['v'], re.I) or i['v'] == x['v']]
@@ -124,7 +152,8 @@ counts = {'towns': len(towns), 'full': sum(t['read'] == 'full' for t in towns.va
           'none': sum(t['read'] == 'none' for t in towns.values()),
           'not_yet': sum(t['read'] == 'not yet' for t in towns.values()),
           'rules': sum(len(v) for t in towns.values() for v in t['rules'].values()),
-          'other': sum(len(t['other']) for t in towns.values())}
+          'other': sum(len(t['other']) for t in towns.values()),
+          'reread': len(reread), 'reread_rules': sum(len(v) for k in reread for v in towns[k]['rules'].values()) + sum(len(towns[k]['other']) for k in reread)}
 json.dump({'as_of': subj['as_of'], 'counts': counts, 'towns': towns}, open(os.path.join(OUT, 'towns.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'as_of': subj['as_of'], 'counts': counts, 'subjects': stats}, open(os.path.join(OUT, 'stats.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 with open(os.path.join(OUT, 'matrix.csv'), 'w', newline='', encoding='utf-8') as fh:
