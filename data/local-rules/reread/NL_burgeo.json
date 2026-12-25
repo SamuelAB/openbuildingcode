@@ -1,0 +1,310 @@
+{
+ "key": "NL|burgeo",
+ "doc": "Town of Burgeo Development Regulations 1992-2002 (Land Use Zoning, Subdivision and Advertisement Regulations, October 1992); copy in the provincial registry",
+ "adopted": "Adopted by council 2 December 1992; approved by the Minister 14 January 1993. The registry page says to check its list of amendments; none are consolidated in the copy read",
+ "read_on": "2026-12-25",
+ "pages": 114,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4",
+   "v": "'The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code' and any building regulations apply to the planning area. The section does not say 'National' and names no edition.",
+   "q": "The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code and any Building Regulations",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4; 8(b)",
+   "v": "Yes. A permit is issued for development that meets the standards of the Building Code, and nothing excepts houses.",
+   "q": "the standards set out in the Building Code and/or other ancillary codes, and any Building Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, Residential Development table",
+   "v": "Residential Development zone, minimum floor area: 80 m² for a single dwelling; 80 m² per unit for a double dwelling; 65 m² per unit for a row dwelling; 40, 50, 60 and 70 m² for one- to four-bedroom apartments.",
+   "q": "| Floor area (m2) minimum | 80 | 80* | 65* | 40* | 50* | 60* | 70* |",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential Development (RD)"
+     },
+     "except": "per dwelling unit"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 65,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "row"
+      ],
+      "zone": "Residential Development (RD)"
+     },
+     "except": "per dwelling unit"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Residential Development table and condition 6",
+   "v": "Residential Development zone, single dwelling: lot at least 450 m²; frontage 15 m; building line setback 6 m; side yards 1.5 m; rear yard 14 m; lot coverage at most 33%; height at most 8 m. Development must connect to municipal water and sewer where available, and each lot must front on a publicly owned and maintained street. Not more than 50% of units in a residential zone may be apartments or row housing.",
+   "q": "Development shall be connected to municipal water and sewer services where available.",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 14,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Residential Development (RD)"
+     },
+     "except": "where municipal services are available"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33; Schedule C, Residential Development condition 5",
+   "v": "Accessory buildings may not project in front of any building line. In the Residential Development zone: lot coverage at most 7%; height at most 3 m; in the rear yard or side yard; at least 3 m from the main building and 1 m from side and rear lot lines. The last sentence prints 'The more floor area shall be 55 m²', which reads as a 55 m² maximum floor area; because of the misprint no test is set on it. Accessory buildings on two adjoining properties may be built to the boundary with a common firewall.",
+   "q": "Accessory buildings shall have a maximum lot coverage of 7% and a maximum height of 3 metres.",
+   "t": [
+    {
+     "p": "accessory.lot-coverage",
+     "op": "<=",
+     "val": 7,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Development (RD)"
+     }
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Development (RD)"
+     },
+     "except": "adjoining owners may build to the boundary with a common firewall"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "44; Schedule C, Mobile Home Subdivision zone",
+   "v": "Mobile homes are not among the uses listed for the Residential Development zone; the regulations have a separate Mobile Home Subdivision zone, whose standards are those of the provincial Mobile Home Development Regulations. Groups of more than five go only in approved mobile home parks and subdivisions, and a mobile home lot must meet Regulation 23 of the provincial regulations.",
+   "q": "Groups of more than five mobile homes shall be located only in approved mobile home parks and mobile home subdivisions"
+  },
+  {
+   "s": "damaged-building",
+   "art": "45(3)",
+   "v": "A building that does not conform to its zone and is damaged or deteriorates by more than fifty percent of its replacement value, excluding land, may be reconstructed only in conformity with the zone's regulations. But the owner may apply within one year of the damage to rebuild for the same purpose, and the Authority must then, within sixty days of a complete application, either serve a notice of expropriation or say it is willing to issue a permit.",
+   "q": "suffers damage or deterioration to an extent greater than fifty percent of its replacement value, excluding land, shall not be reconstructed except in conformity with the Regulations for the Use Zone",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly more than 50% of replacement value; applies to buildings that do not conform to their zone"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "20(4)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable once for up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "These regulations date from 1992 and were written for 1992 to 2002; the registry still lists them. Amendments made since are not in the copy read. Read here: the code and permit sections, accessory buildings (33), mobile homes (44), non-conforming uses (45), and the Residential Development and Mobile Home Subdivision zones. Not recorded: other zones, signs, parking, subdivision design. No rule on swimming pool fences, heat pumps, tiny houses, modular or mini homes was found by search. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings in the parts read."
+}
