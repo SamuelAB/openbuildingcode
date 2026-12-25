@@ -1,0 +1,432 @@
+{
+ "key": "QC|westbury",
+ "doc": "Règlement de construction no 8-2000, Municipalité de Westbury",
+ "adopted": "Adopted by council on 20 July 2000; no date of coming into force and no amendment is printed in the copy online. Repeals all earlier construction by-laws",
+ "read_on": "2026-12-25",
+ "pages": 14,
+ "articles": 36,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4.1, 4.2",
+   "v": "The National Building Code, 1995 edition, with the changes to it as of the by-law's coming into force, is an integral part of the construction by-law. Any later amendment to the Code joins the by-law only from a date set by council resolution. Where the Code and the by-law conflict, the by-law prevails; where the construction and zoning by-laws conflict, zoning prevails (article 2.5).",
+   "q": "Le Code national du bâtiment, édition 1995, de même que les modifications concernant ce Code en date de l’entrée en vigueur du présent règlement font partie intégrante du règlement de construction",
+   "n": 1995,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada 1995; later amendments only by council resolution",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 1995,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4.1",
+   "v": "Yes. The 1995 National Building Code is made part of the by-law with no building type left out, so it applies to a house as to any other building. Nothing in the by-law removes any part of the Code or says who checks conformity beyond the building inspector's general role.",
+   "q": "Tout amendement au Code fait partie intégrante du présent règlement à compter de la date déterminée par résolution du conseil municipal",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "5.1",
+   "v": "Every building built in the municipality must have its exterior completed within 12 months of the permit's issue, and the construction must be finished within 24 months of the permit's issue.",
+   "q": "doit avoir sa partie extérieure complétée dans les 12 mois de l’émission du permis",
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.2",
+   "v": "For any construction, the owner and the contractor must respect the safety code for construction sites. A building permit entitles the builders to keep on site, during the work, the machinery and temporary buildings they need; these must be removed at the end of the work, or earlier once no longer used to complete it.",
+   "q": "le propriétaire et son entrepreneur doivent respecter le code de sécurité sur les chantiers de construction"
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.3",
+   "v": "Any unfinished or unoccupied building must be suitably closed or barricaded to make the premises safe. No delay is given.",
+   "q": "Tout bâtiment inachevé ou inoccupé doit être convenablement clos ou barricadé afin de sécuriser les lieux",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.4",
+   "v": "No new construction may be erected, and no existing construction repaired or altered, with defective, old or dirty materials or with materials of lower quality than those usually used. The article has no exception for reclaimed or salvaged materials in good condition.",
+   "q": "avec des matériaux défectueux, vieux ou sales ou avec des matériaux de qualité inférieure à ceux qui sont habituellement utilisés",
+   "t": [
+    {
+     "p": "materials.old-or-used",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.5",
+   "v": "Foundations not immediately used, of a burned, demolished or moved building and including a cellar, must be surrounded by a solid (non-openwork) wooden board fence 1.2 metres high to make the premises safe. The owner must do this within 30 days of the fire, the demolition or the start of the alteration work.",
+   "q": "devront être entourées d’une clôture de planche de bois non ajourée de 1,2 mètre de hauteur afin de sécuriser les lieux",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar"
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.6",
+   "v": "Rebuilding or repairing any building that is destroyed, has become dangerous, or has lost at least half of its value on the assessment roll after a disaster must conform to the zoning and construction by-laws in force at the time of the rebuilding or repair.",
+   "q": "ayant perdu au moins la moitié de sa valeur portée au rôle d’évaluation par la suite d’un sinistre",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.7",
+   "v": "At the latest 30 days after the end of demolition work, after the date of a disaster or after a construction is moved, the land must be cleaned of all debris or materials and left clean. Excavations left open must be filled to ground level, or the land fenced so that no one can get in; filled parts must be covered with a layer of topsoil at least 0.6 metre thick. No unused excavation or foundation may stay open to the sky for more than 6 months without being demolished and filled with earth.",
+   "q": "Aucune excavation ou fondation non utilisée ne peut demeurer à ciel ouvert plus de 6 mois sans être démolie et comblée de terre",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "5.8",
+   "v": "Using materials to armour or fortify a construction or building against firearm projectiles, explosives, or impact or thrust by an assault vehicle is prohibited for all constructions and all buildings, except those intended in whole or in part for a use coming from public authority or for one of these uses: detention centres, government administrative establishments, school and health establishments, and banking establishments. The article lists no specific items such as plates, bars or glass, and gives no delay for existing buildings.",
+   "q": "sont interdits pour toutes les constructions et tous les bâtiments à l’exception de ceux destinés en tout ou en partie à un usage émanant de l’autorité publique",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public-authority uses, detention centres, government offices, schools and health establishments, banks"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "5.8",
+   "v": "No rule on surveillance cameras. The fortification article speaks only of materials used to armour or fortify.",
+   "q": "L’emploi de matériaux en vue de blinder ou de fortifier une construction ou un bâtiment contre les projectiles d’armes à feu",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "5.9",
+   "v": "A smoke alarm must be installed in every dwelling and in every room where people sleep that is not part of a dwelling. Inside a dwelling, alarms go between each sleeping area and the rest of the dwelling; where sleeping areas are served by corridors, the alarms go in the corridors. In a dwelling of more than one storey, at least one alarm on every storey, except unheated attics and crawl spaces. Where a storey is larger than 130 m², one alarm for each 130 m² or part of it. The article does not apply to farm buildings, prisons, hospitals, reception centres and care establishments where supervisors are continuously on duty on each storey where people sleep. Nothing is said about power source, interconnection or a product standard.",
+   "q": "Un avertisseur de fumée doit être installé dans chaque logement et dans chaque pièce où l’on dort ne faisant pas partie d’un logement",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "farm buildings; prisons, hospitals and care establishments with continuous supervision on each sleeping storey"
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "unheated attics and crawl spaces"
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "5.10",
+   "v": "In buildings and constructions where the heating source, or one of them, is gas (propane, natural or other), a carbon monoxide detector must be installed in every dwelling 'or on every storey of a dwelling'. Where a storey is larger than 130 m², one detector for each 130 m² or part of it. Wood, oil and attached garages are not mentioned, so the rule as written is triggered by gas heating only.",
+   "q": "un détecteur de monoxyde de carbone doit être installé dans chaque logement ou sur chaque étage d’un logement",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "building with gas heating (propane, natural or other)"
+     }
+    },
+    {
+     "p": "co-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "building with gas heating"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "5.11",
+   "v": "In all zones served by sewers, every owner must install a backwater valve and keep it in good working order; the valve must be easily accessible at all times. The municipality cannot be held liable for damage to the building or its contents from flooding caused by sewer backflow. No detail on where the valve goes.",
+   "q": "Dans toutes les zones desservies par les égouts, tout propriétaire doit installer une soupape de retenue et la maintenir en bon état de fonctionnement",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "zones served by sewers"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.1, 6.2",
+   "v": "All construction is forbidden without a building permit. During construction or renovation the permit must be posted in plain view at the site for the whole duration of the work.",
+   "q": "Toute construction est interdite sans l’obtention d’un permis de construction",
+   "t": [
+    {
+     "p": "permit-posted",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.3 to 6.7",
+   "v": "Conditions for a building permit. The opening sentence says no permit is granted unless 'one or more' of these conditions are met: the land forms one or more distinct lots on the official cadastral plans; water and sewer services are established on the street, or the by-law ordering them is in force; failing that, the drinking water and waste water projects conform to the Environment Quality Act and its regulations; the land is adjacent to a public street or a private street meeting the subdivision by-law. Exemptions: conditions 1, 2 and 4 do not apply to a construction for farm purposes on cultivated land; the distinct-lot condition does not apply to an accessory building on land that already has a main building, to a construction placed exactly where an existing one stands, or to constructions on land of 5 hectares or more in a designated agricultural zone, where it is shown the construction will not sit on land of different owners. Conditions 1 and 3 also apply to any enlargement of the main building.",
+   "q": "Le terrain sur lequel doit être érigée la construction projetée doit être adjacent à une rue publique ou à une rue privée conformément aux exigences du règlement de lotissement",
+   "t": [
+    {
+     "p": "permit.lot-on-street",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "construction for farm purposes on cultivated land"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2, 3.3",
+   "v": "The building inspector, or a special inspector named by council, may visit and examine any immovable property and the outside and inside of dwellings between 8 a.m. and 7 p.m. Where a building's state may endanger life and safety, the municipality may order the owner or keeper to do the work needed; demolition at the owner's cost follows a court order and its delays.",
+   "q": "ont le droit de visiter et d’examiner entre 8 heures et 19 heures, toute propriété immobilière ainsi que l’extérieur et l’intérieur des habitations"
+  },
+  {
+   "s": "other",
+   "art": "3.4",
+   "v": "Fines. When an offence is found the inspector must send a written notice or order; if it is not heeded within 10 days of receipt, the offender is liable to a fine of at most 1,000 dollars (natural person) or 2,000 dollars (legal person) for a first offence. For a repeat offence the fines may double, to at most 2,000 and 4,000 dollars per offence. The minimum fine is 100 dollars in all cases. A continuing offence is a separate offence each day 'if there is no good faith'.",
+   "q": "S'il n'est pas tenu compte de cet avis ou de cet ordre dans les 10 jours de sa réception"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy on the municipality's site (14 pages; chapters I to VII, 36 numbered articles). The scrape returned the text inline; it was saved by hand without the table of contents and the general interpretation articles (2.1 to 2.4). The copy shows the council's adoption on 20 July 2000 and no later amendment; whether amendments exist that are not in this file is not known from the text. The by-law does not name the regional county. No rule in this by-law on: foundations of any kind (type, depth, concrete block, piles), sump pumps, downspouts, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, insulation, cladding, building shape, mobile homes, factory-built homes, cameras, gates, outdoor lighting, flood zones, snow guards, water fixtures, retaining walls, pool fences, street numbers."
+}
