@@ -1,0 +1,258 @@
+{
+ "key": "QC|ayerscliff",
+ "doc": "Règlement 2009-06 concernant la construction, Village d'Ayer's Cliff (MRC de Memphrémagog); consolidated to update 12, February 2026",
+ "adopted": "Adopted 8 September 2009; notice of coming into force 4 November 2009 (notice of motion and draft 6 July 2009, public consultation 27 July 2009). Replaces by-law 98-010. Amended by by-laws 2010-19, 2013-05, 2018-03, 2020-02 and 2025-09",
+ "read_on": "2026-12-25",
+ "pages": 18,
+ "articles": 26,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "21",
+   "v": "The Code de construction du Québec (NBC 2015 amended for Quebec), which the article says came into application on 8 January 2022. For buildings the province regulates, it applies as provincial law, with the Régie du bâtiment as authority, and future changes apply on the date of the provincial decree. For buildings the provincial code exempts, the same code is part of the by-law, and future changes become part of it only when accepted by council resolution, from the date the resolution sets. The municipality states it cannot be held responsible for the quality of a work or its conformity to the code; that rests with the contractor or the owner.",
+   "q": "Le Code de construction du Québec (CNB 2015 modifié - Québec) s'applique avec les modifications décrites ciaprès et fait partie intégrante du présent règlement",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Code de construction du Québec (NBC 2015 amended)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2015,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "21 (2º), 9, 10",
+   "v": "Yes. The Quebec Construction Code (NBC 2015 amended) applies, 'with adaptation', to the buildings exempted from Chapter I of the provincial code, as listed in article 1.04 of that code, and is part of the by-law for them; the only change made is that the authority having jurisdiction is the Ayer's Cliff inspector. The by-law covers new buildings, enlarged or altered parts, the remaining part after a demolition, moved buildings and parts in a dangerous condition. It does not apply to accessory buildings with a ground area of 20 m² or less, forest shelters, utility works, poles and antennas, dams, or mechanical equipment not specifically mentioned.",
+   "q": "aux bâtiments qui sont exemptés de l'application du chapitre I du Code de construction, comme énuméré à l'article 1.04 de ce Code",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "buildings exempted from Chapter I of the provincial code"
+     }
+    },
+    {
+     "p": "bylaw-applies.accessory-building-area",
+     "op": ">=",
+     "val": 20,
+     "unit": "m² ground area",
+     "applies": {
+      "use": [
+       "accessory"
+      ]
+     },
+     "except": "strictly more than 20 m²; smaller ones are outside the by-law"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "11",
+   "v": "Rebuilding or repairing a building destroyed, become dangerous or having lost at least half its value by fire or another cause must follow the municipal by-laws in force at that time.",
+   "q": "ou devenu dangereux ou ayant perdu au moins la",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "22",
+   "v": "Every unoccupied or unfinished building must be suitably closed, barricaded or demolished to prevent people's free access. No deadline.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être convenablement clos, barricadé ou démoli pour empêcher l'accès libre des personnes",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "or demolished"
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "23",
+   "v": "Foundations not immediately used, of a burned, demolished or moved building, that include a cellar or basement must be surrounded by a fence at least 2 m high. No material is specified and no deadline for removing the foundations. Nothing on fencing an excavation during work.",
+   "q": "doivent être entourées d'une clôture d'au moins 2 m de hauteur",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "24 (amended by 2010-19 and 2025-09)",
+   "v": "Every main building, except a service building for public purposes, must be built on permanent foundations; no material is named. Despite that, wood foundations, concrete piles or metal piles screwed into the ground may be used as the foundation of a main building, provided the installation conforms to the applicable construction code, in particular frost resistance, and the whole is confirmed by a competent professional under the Engineers Act. Galleries, balconies, patios, porches, verandas, carports (attached or not), lean-tos and accessory buildings may also use wood foundations or concrete or metal piles, with no professional required by the article.",
+   "q": "il est permis d'utiliser des fondations en bois, des pieux en béton ou des pieux métalliques qui sont vissés dans le sol comme fondation d'un bâtiment principal",
+   "t": [
+    {
+     "p": "foundation-type.permanent",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "a service building for public purposes"
+    },
+    {
+     "p": "foundation-type.piles",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, confirmed by a professional under the Engineers Act"
+     }
+    },
+    {
+     "p": "foundation-type.piles-engineer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on wood foundations or on concrete or screwed metal piles"
+     },
+     "except": "galleries, carports, lean-tos and accessory buildings"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "24",
+   "v": "Not restricted by the by-law: the foundation article only requires 'permanent foundations' and names no material, so the code it adopts governs.",
+   "q": "à des fins publiques doit",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "25",
+   "v": "Using and assembling building materials to armour a building against firearm projectiles or explosions is prohibited for all buildings except those where such a use is required, such as financial institutions or prisons. Prohibited in particular: laminated (H-6) or other bullet-proof glass in windows and doors; steel protective shutters inside or outside; armoured or specially reinforced doors; walls ('portes de murs' in this copy) inside or outside the building, or an observation tower, in reinforced or plain concrete or specially reinforced against firearm projectiles. Any existing non-conforming building had 6 months to be redone or rebuilt. Window bars and gates are not on the list.",
+   "q": "est prohibée pour tous bâtiments à l'exception des édifices où un tel usage est requis tels que des institutions financières ou des prisons",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "buildings where it is required, such as financial institutions or prisons"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "a tower in concrete or specially reinforced"
+     },
+     "except": "same"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "25",
+   "v": "No rule on surveillance cameras, gates or outdoor lighting. The anti-armouring article lists glass, shutters, doors, walls and an observation tower.",
+   "q": "L'installation de volets",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "12 to 20",
+   "v": "Enforcement. The inspector applies the by-law and may issue statements of offence; may visit and examine any property and the inside and outside of any building between 7 a.m. and 7 p.m., take measurements, photographs and samples, order provisional evacuation of a building that could endanger life, and order repairs needed for safety. Fines: 500 $ to 1,000 $ for a person and 1,000 $ to 2,000 $ for a legal person for a first offence; 1,000 $ to 2,000 $ and 2,000 $ to 4,000 $ for a repeat within two years; applied for each day or part of a day the offence lasts.",
+   "q": "d'une amende de 500$ à 1 000$ dans le cas d'une personne physique"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the consolidated copy on the Village's site (18 pages, 26 articles). In this copy the article numbers and headings sit in a margin column, and many words came through the scrape as garbled character codes; the rules were read from context and from the clean passages, the quotes are taken only from clean passages, and rules were matched to numbers by order and by the definition that places the code at article 21. The specific standards are short: beyond the code, only unfinished buildings, unused foundations, main-building foundations and armouring. No rule in this by-law (beyond the code it adopts) on: foundation depth, floor levels, backwater valves, sump pumps, downspouts, sewer connections, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, radon, mobile homes, factory-built homes, cladding, building shape, cameras, gates, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, retaining walls, pool fences, street numbers."
+}
