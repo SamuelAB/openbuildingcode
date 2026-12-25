@@ -1,0 +1,357 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "NBC2015",
+ "level": "edition",
+ "base": "clear-code/nbc2020-part9",
+ "code": "NBC 2015",
+ "title": "National Building Code of Canada 2015",
+ "source_url": "https://nrc-publications.canada.ca/eng/view/object/?id=c8876272-9028-4358-9b42-6974ba258d99",
+ "read": "2026-12-24",
+ "method": "Each Article the house checker tests whose text differs between the 2020 and 2015 official PDFs was compared word by word, pairing renumbered Articles by title; only what changes a tested value is encoded.",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "part9-scope",
+   "why": "The 2015 code has no home-type care occupancy (Group B, Division 4), which was added to Part 9 in 2020. The limits of 3 storeys and 600 m² are the same.",
+   "set": {
+    "plain": "Part 9 covers buildings of 3 storeys or less with a footprint (building area) of 600 m² or less, used as homes and other residences (Group C), offices and personal services (Group D), shops (Group E), or medium- or low-hazard industry (Group F, Divisions 2 and 3).",
+    "when": [
+     {
+      "fact": "group",
+      "is": [
+       "C",
+       "D",
+       "E",
+       "F2",
+       "F3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "separate-residential-suites",
+   "why": "Same values. In the 2015 code this Article is numbered 9.10.9.14.",
+   "set": {
+    "source": {
+     "article": "9.10.9.14.",
+     "sentences": [
+      "(1)",
+      "(2)",
+      "(3)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "separate-residential-suites-storeys",
+   "why": "Same value (1 hour). In the 2015 code this is Sentence 9.10.9.14.(3).",
+   "set": {
+    "source": {
+     "article": "9.10.9.14.",
+     "sentences": [
+      "(3)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "separate-secondary-suite",
+   "why": "Same values. In the 2015 code this is Sentence 9.10.9.14.(4).",
+   "set": {
+    "source": {
+     "article": "9.10.9.14.",
+     "sentences": [
+      "(4)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "public-corridor-separation",
+   "why": "Same 45 minute rating. In the 2015 code this Article is numbered 9.10.9.15. and has no sentence on washrooms off a sprinklered corridor.",
+   "set": {
+    "plain": "Public corridors need 45 minute walls. Outside homes, with supervised sprinklers that call the fire department, the walls need no rating, and corridors wider than 5 m need no separation at all. In a house with a secondary suite, a smoke-tight 12.7 mm drywall barrier is enough.",
+    "source": {
+     "article": "9.10.9.15.",
+     "sentences": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "smoke-alarms-linked",
+   "why": "The 2015 code says the alarms must be wired together. Wireless interconnection in a house with a secondary suite was added in 2020. The test, that the alarms are interconnected, is the same.",
+   "set": {
+    "plain": "Where a home has more than one smoke alarm, they must be wired so that one going off sets off all of them. In a house with a secondary suite, all the alarms in both homes are wired together."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-required",
+   "why": "The 2015 code also requires a guard where the ground within 1.2 m of the edge slopes more than 1 in 2, and has no exception for the top edge of a flight. The 600 mm drop is the same.",
+   "set": {
+    "plain": "Put a guard along any open side of a walking surface (stairs, ramps, landings, porches, balconies, mezzanines, walkways) where the ground or floor beside it is more than 600 mm lower, or where the surface within 1.2 m slopes more than 1 in 2. A wall counts as protection. No guard is needed at loading docks, at service pits in repair garages, or where access is for maintenance only.",
+    "require": [
+     {
+      "fact": "has_guard",
+      "is": true
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-doors-windows",
+   "why": "The 2015 code accepts any mechanism that limits a window opening to 100 mm (where the other dimension is more than 380 mm), not only one released with tools. Its exemptions differ: windows of a home with no suite below, of a house with a secondary suite, with a sill more than 450 mm above the floor, or in a room less than 1 800 mm above the ground.",
+   "set": {
+    "plain": "In a residential building, a door with a drop of more than 600 mm on the other side needs a guard or a stop that keeps it from opening more than 100 mm. An openable window needs a guard or a stop limiting the opening to 100 mm, unless it serves a home with no suite below it or a house with a secondary suite, its only large opening is a horizontal one at the top, its sill is more than 450 mm above the floor, or the floor of the room is less than 1 800 mm above the ground outside.",
+    "require": [
+     {
+      "manual": "Guard or opening limiter on doors and on windows, with the 2015 exemptions as described."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-height",
+   "why": "The 2015 code lets guards on flights of steps, other than required exit stairs, be 900 mm high (Sentence 9.8.8.3.(4)). The 2020 code removed that allowance.",
+   "set": {
+    "plain": "A guard must be at least 1 070 mm high. On a flight of steps that is not a required exit stair, 900 mm is enough. On stairs, measure from the line touching the step nosings.",
+    "when": [
+     {
+      "fact": "has_guard",
+      "is": true
+     },
+     {
+      "any": [
+       {
+        "fact": "stair",
+        "present": false
+       },
+       {
+        "fact": "stair",
+        "is": false
+       },
+       {
+        "fact": "exit_stair",
+        "is": true
+       }
+      ]
+     }
+    ],
+    "source": {
+     "article": "9.8.8.3.",
+     "sentences": [
+      "(1)",
+      "(5)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "add",
+   "why": "Sentence 9.8.8.3.(4) of the 2015 code: guards for flights of steps, except in required exit stairs, may be 900 mm high. The 2020 code has no such sentence.",
+   "rule": {
+    "id": "nbc2015-guard-height-flights",
+    "group": "guards",
+    "title": "Guard height on flights of steps (2015)",
+    "plain": "On a flight of steps that is not a required exit stair, a guard can be 900 mm high.",
+    "when": [
+     {
+      "fact": "has_guard",
+      "is": true
+     },
+     {
+      "fact": "stair",
+      "present": true
+     },
+     {
+      "fact": "stair",
+      "is": true
+     },
+     {
+      "fact": "exit_stair",
+      "is": false
+     }
+    ],
+    "applies_to": [
+     "stair",
+     "guard"
+    ],
+    "require": [
+     {
+      "fact": "guard_height",
+      "min": 900
+     }
+    ],
+    "source": {
+     "article": "9.8.8.3.",
+     "sentences": [
+      "(4)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-openings",
+   "why": "The 2015 code has no rule for the triangle under the bottom rail of a stair guard (the 150 mm ball was added in 2020). The 100 mm limit on gaps is the same.",
+   "set": {
+    "plain": "A 100 mm ball must not pass through any gap in a required guard.",
+    "require": [
+     {
+      "fact": "guard_gap",
+      "max": 100
+     }
+    ],
+    "source": {
+     "article": "9.8.8.5.",
+     "sentences": [
+      "(1)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-openings-industrial",
+   "why": "Same 535 mm limit. In the 2015 code this is Sentence 9.8.8.5.(2).",
+   "set": {
+    "source": {
+     "article": "9.8.8.5.",
+     "sentences": [
+      "(2)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-openings-optional",
+   "why": "Same limits (under 100 mm or at least 200 mm). In the 2015 code this is Sentence 9.8.8.5.(3).",
+   "set": {
+    "source": {
+     "article": "9.8.8.5.",
+     "sentences": [
+      "(3)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "capillary-break",
+   "why": "The 2015 code asks for a drained and vented air space at least 10 mm deep behind the cladding. The 2020 code lowered this to 9.5 mm.",
+   "set": {
+    "plain": "A drained, vented air space at least 10 mm deep behind the cladding; or 10 mm of drainage mat at least 80% open; or loosely fixed siding with 10 mm of air at the bottom and 6 mm over most of each piece; or a masonry cavity wall or brick veneer. Furring may cover up to 20%.",
+    "require": [
+     {
+      "fact": "cladding_gap",
+      "min": 10
+     },
+     {
+      "site": "That the space drains and is vented is checked on site."
+     }
+    ]
+   }
+  },
+  {
+   "op": "remove",
+   "id": "stair-open-risers",
+   "why": "Part 9 of the 2015 code has no Article on open risers. The rule that stairs outside homes need closed risers (Article 9.8.4.9.) was added in 2020."
+  }
+ ],
+ "same": [
+  {
+   "article": "B:9.10.8.1.",
+   "why": "Only the title of the table differs. Floors still need the 45 minute rating."
+  },
+  {
+   "article": "B:9.10.19.1.",
+   "why": "Only the title of the smoke alarm standard differs."
+  },
+  {
+   "article": "B:9.10.19.3.",
+   "why": "Only the title of the installation standard differs. The locations are the same."
+  },
+  {
+   "article": "B:9.10.19.4.",
+   "why": "The 2015 code has no sound level range for detectors that stand in for alarms in apartments. Wiring and battery backup, which are tested, are the same."
+  },
+  {
+   "article": "B:9.8.7.1.",
+   "why": "The handrail table and sentences are the same; the 2015 table carries one extra note that points to the exceptions."
+  },
+  {
+   "article": "B:9.8.8.1.",
+   "rules": [
+    "guard-glazing"
+   ],
+   "why": "Sentences (6) to (8) on glass beside stairs are the same in 2015."
+  },
+  {
+   "article": "B:9.8.8.3.",
+   "rules": [
+    "guard-height-home",
+    "guard-height-low-deck"
+   ],
+   "why": "Sentences (2) and (3) are the same in 2015: 900 mm inside a home, and for a deck no more than 1 800 mm above the ground serving one home."
+  },
+  {
+   "article": "B:9.5.3.1.",
+   "why": "Same ceiling heights. The table text comes out in a different order in the 2015 PDF."
+  },
+  {
+   "article": "B:9.10.20.2.",
+   "why": "Reworded only: an unsprinklered basement longer or wider than 25 m needs direct access."
+  },
+  {
+   "article": "B:9.11.1.1.",
+   "why": "Same ratings in 2015 (ASTC 47 or STC 50; ASTC 40 or STC 43 with a secondary suite; STC 55 beside a shaft). Our parser had missed the 2015 Article, so it was read directly from the PDF text."
+  },
+  {
+   "article": "B:9.32.3.9.",
+   "why": "Only the name of the carbon monoxide alarm standard differs (CAN/CSA-6.19)."
+  },
+  {
+   "article": "B:9.15.3.4.",
+   "why": "The footing table is the same. The 2015 wording of the formula for long joist spans is shorter."
+  },
+  {
+   "article": "B:9.15.3.8.",
+   "why": "Footing thickness is the same: at least 100 mm and at least the projection."
+  },
+  {
+   "article": "B:9.15.4.2.",
+   "why": "The table values for solid concrete and concrete block are the same. The 2015 code treats insulating concrete forms in separate sentences (concrete at least 140 mm thick, supported top and bottom) instead of in the table; the checker does not tell such walls apart, so a 140 mm form wall may be reported short."
+  },
+  {
+   "article": "B:9.23.10.1.",
+   "why": "Same stud table."
+  },
+  {
+   "article": "B:9.23.16.1.",
+   "why": "One word differs (\"spectral response acceleration\"). Same rule."
+  },
+  {
+   "article": "B:9.26.3.1.",
+   "why": "The 2015 table has one more row, for asbestos-cement corrugated sheets (1 in 4), a roofing the checker does not test. The other slopes are the same."
+  },
+  {
+   "article": "B:9.29.5.3.",
+   "why": "Same spacings; only the way the standard number is written differs."
+  }
+ ],
+ "open": []
+}

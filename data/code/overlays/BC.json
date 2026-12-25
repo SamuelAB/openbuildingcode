@@ -1,0 +1,806 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "BC",
+ "level": "provincial",
+ "base": "clear-code/nbc2020-part9",
+ "code": "BCBC 2024",
+ "title": "British Columbia Building Code 2024 (Revision 2)",
+ "source_url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/construction-industry/building-codes-and-standards/revisions-and-mo/bcbc_2024_web_version_revision2.pdf",
+ "read": "2026-12-24",
+ "method": "Each national Article that a checker rule encodes and that British Columbia changes was read in the official British Columbia text beside the national text, sentence by sentence.",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "part9-scope",
+   "why": "British Columbia reserves Clause 1.3.3.3.(1)(a): home-type care (Group B, Division 4) is not on its list of Part 9 uses. The limits of 3 storeys and 600 m² are the same.",
+   "set": {
+    "plain": "In British Columbia, Part 9 covers buildings of 3 storeys or less with a footprint (building area) of 600 m² or less, used as homes and other residences (Group C), offices and personal services (Group D), shops (Group E), or medium- or low-hazard industry (Group F, Divisions 2 and 3). Home-type care (Group B, Division 4) is not on the list.",
+    "when": [
+     {
+      "fact": "group",
+      "is": [
+       "C",
+       "D",
+       "E",
+       "F2",
+       "F3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "door-width",
+   "why": "British Columbia asks for 850 mm where the national code asks for 800 mm (single leaf, or one active leaf of a pair) and 850 mm where it asks for 810 mm (the active leaf). The 1 210 mm for two active leaves and 610 mm per leaf are the same.",
+   "set": {
+    "plain": "In British Columbia, exit doors and doors on the way out of a suite need a clear opening of at least 850 mm. A pair of doors with both leaves active needs 1 210 mm, with no leaf under 610 mm; where only one leaf is active, that leaf must be at least 850 mm. Doors that serve one home, or a house with a secondary suite and its shared spaces, are exempt.",
+    "require": [
+     {
+      "fact": "door_width",
+      "min": 850
+     },
+     {
+      "fact": "door_clear_width",
+      "min": 850,
+      "else_site": "The clear opening of at least 850 mm is measured on site: a model gives the door leaf, and the stops and the open door take some of it."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "separate-secondary-suite",
+   "why": "The national code accepts smoke-tight 12.7 mm gypsum board between the two homes of a house with a secondary suite. British Columbia requires a fire separation instead: 45 minutes, or 30 minutes with an extra linked photoelectric smoke alarm in each home and shared space, or 15 minutes with every smoke alarm photoelectric and linked, and no rating if the building is sprinklered.",
+   "set": {
+    "plain": "In British Columbia, the walls and floors between the two homes of a house with a secondary suite, and around shared spaces, must be a fire separation. It needs a 45 minute rating; 30 minutes if an extra photoelectric smoke alarm in each home and shared space is linked to the others; 15 minutes if every smoke alarm in the house is photoelectric and linked; and no rating if the building is sprinklered.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "sprinklered",
+         "is": true
+        },
+        {
+         "fact": "fire_rating",
+         "min": 45
+        },
+        {
+         "all": [
+          {
+           "fact": "fire_rating",
+           "min": 30
+          },
+          {
+           "fact": "suite_alarm_link",
+           "is": [
+            "all",
+            "additional"
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "fact": "fire_rating",
+           "min": 15
+          },
+          {
+           "fact": "suite_alarm_link",
+           "is": "all"
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "fire_rating",
+      "say": "a 45 minute rating; or 30 minutes with an extra linked photoelectric smoke alarm in each home and shared space; or 15 minutes with every smoke alarm in the house photoelectric and linked; or a sprinklered building"
+     },
+     {
+      "site": "Where 15 or 30 minutes is allowed, British Columbia also accepts set build-ups with insulation, resilient channel and 12.7 mm gypsum board (Sentences 9.10.3.1.(2) and (3)); the build-up and the type of smoke alarm are checked on site."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "smoke-alarms-linked",
+   "why": "Inside one home the rule is the same. For a house with a secondary suite, British Columbia ties the link between the two homes to the walls and floors between them: all alarms photoelectric and linked through the house for 15 minute separations, an extra linked photoelectric alarm in each home and shared space for 30 minutes, and no link between the homes for 45 minutes or a sprinklered building. The national code simply links every alarm in both homes.",
+   "set": {
+    "plain": "Where a home has more than one smoke alarm, they must be linked so that one going off sets off all of them. In British Columbia, the link between the two homes of a house with a secondary suite depends on the separation between them: every alarm photoelectric and linked through the whole house where it is rated 15 minutes, one extra linked photoelectric alarm in each home and shared space where it is rated 30 minutes, and no link between the homes where it is rated 45 minutes or the building is sprinklered.",
+    "require": [
+     {
+      "fact": "alarms_interconnected",
+      "is": true
+     },
+     {
+      "site": "In a house with a secondary suite, the type of alarm and the link between the two homes are checked on site against the rating of the walls and floors between them.",
+      "only_if": [
+       {
+        "fact": "secondary_suite",
+        "is": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "headroom-one-home",
+   "why": "British Columbia reserves Sentence 9.8.2.2.(4): the national 1 850 mm under beams and ducts in a secondary suite is gone, so 1 950 mm applies. The 1 850 mm remains only where a suite is added to an existing building (Division A, Table 1.1.1.1.(6)).",
+   "set": {
+    "plain": "In British Columbia, a stair that serves only one home, or a house with a secondary suite, needs 1 950 mm of headroom. Only where a secondary suite is added to an existing building may it be 1 850 mm under existing beams and ducts.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "headroom",
+         "min": 1950
+        },
+        {
+         "all": [
+          {
+           "fact": "secondary_suite",
+           "is": true
+          },
+          {
+           "fact": "suite_in_existing_building",
+           "is": true
+          },
+          {
+           "fact": "headroom",
+           "min": 1850
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "headroom",
+      "say": "at least 1 950 mm, or 1 850 mm under existing beams and ducts where a secondary suite is added to an existing building"
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "stair-shapes",
+   "why": "British Columbia reserves Clauses 9.8.3.1.(2)(c) and (e) and drops spiral stairs from Sentence (1): spiral stairs, and flights that mix rectangular and tapered treads, are not on its list of allowed stairs.",
+   "set": {
+    "plain": "In British Columbia, a stair is made of straight flights or curved flights. Inside a home you may also use winders (only one set between two floors). Spiral stairs, and flights that mix rectangular and tapered treads, are not on the list. All tapered treads in a flight must turn the same way.",
+    "require": [
+     {
+      "manual": "Curved flights used as exits must also meet Sentence 3.4.6.9.(2). A flight that mixes rectangular and tapered treads (other than one set of winders) is not an allowed stair shape in British Columbia."
+     }
+    ]
+   }
+  },
+  {
+   "op": "remove",
+   "id": "stair-spiral",
+   "why": "British Columbia did not adopt the national Article on spiral stairs: its Article 9.8.4.7. is reserved, and spiral stairs are not among the stair shapes its Article 9.8.3.1. allows."
+  },
+  {
+   "op": "add",
+   "why": "British Columbia lists the stair shapes it allows (Article 9.8.3.1.) and spiral stairs are not among them. The national code allows them under its Article 9.8.4.7., which British Columbia reserved.",
+   "rule": {
+    "id": "bc-no-spiral-stairs",
+    "group": "shape",
+    "title": "Spiral stairs are not an allowed stair shape",
+    "plain": "British Columbia allows straight flights, curved flights and, inside a home, flights with winders. A spiral stair is not on the list, so it needs an accepted alternative solution.",
+    "when": [
+     {
+      "fact": "stair",
+      "is": true
+     },
+     {
+      "fact": "spiral",
+      "is": true
+     }
+    ],
+    "applies_to": [
+     "stair"
+    ],
+    "require": [
+     {
+      "test": {
+       "fact": "spiral",
+       "is": false
+      },
+      "fact": "spiral",
+      "say": "a straight flight, a curved flight or, in a home, a flight with winders (a spiral stair is not on the list)"
+     }
+    ],
+    "source": {
+     "article": "9.8.3.1.",
+     "sentences": [
+      "(1)",
+      "(2)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-glazing",
+   "why": "The heights are the same. British Columbia applies the 900 mm figure for homes also to the shared spaces of a house with a secondary suite.",
+   "set": {
+    "plain": "Glass over a stair, ramp or landing that comes lower than 1 070 mm above the walking surface (900 mm inside a home, or in a house with a secondary suite and its shared spaces) needs a guard, or must be fixed shut and strong enough to act as a balcony guard. The same applies to glass lower than 1 m in public areas above the second storey of residential buildings."
+   }
+  },
+  {
+   "op": "replace",
+   "id": "ceiling-heights-suites",
+   "why": "British Columbia reserves Sentences 9.5.3.1.(2) and (3): a new secondary suite needs the same 2.1 m as any home, not the national 1.95 m (1.85 m under beams and ducts). The lower heights remain only where a suite is added to an existing building (Division A, Table 1.1.1.1.(6)).",
+   "set": {
+    "plain": "In British Columbia, rooms in a secondary suite need the same 2.1 m ceiling as rooms in any home. Only where the suite is added to an existing building may ceilings be 1.95 m, and 1.85 m under beams and ducts.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "ceiling_height",
+         "min": 2100
+        },
+        {
+         "all": [
+          {
+           "fact": "suite_in_existing_building",
+           "is": true
+          },
+          {
+           "fact": "ceiling_height",
+           "min": 1950
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "ceiling_height",
+      "say": "at least 2 100 mm, or 1 950 mm where the suite is added to an existing building"
+     }
+    ],
+    "source": {
+     "sentences": [
+      "(1)",
+      "(4)"
+     ],
+     "table": "9.5.3.1."
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "door-sizes-homes",
+   "why": "British Columbia reserves Sentence 9.5.5.1.(2): doors inside a new secondary suite need the usual 1 980 mm, not the national 1 890 mm. The 1 890 mm remains only where a suite is added to an existing building (Division A, Table 1.1.1.1.(6)).",
+   "set": {
+    "plain": "In British Columbia, size door openings for doors at least 1 980 mm high and this wide: 810 mm for the main entrance, the entrance hall, stairs to a finished floor, one route from outside to the basement, and utility rooms; 610 mm for walk-in closets, bathrooms and rooms off a 710 mm hallway; 760 mm for every other room and balconies. Only where a secondary suite is added to an existing building may its inside doors be 1 890 mm high.",
+    "require": [
+     {
+      "fact": "door_width",
+      "min": 760
+     },
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "door_height",
+         "min": 1980
+        },
+        {
+         "all": [
+          {
+           "fact": "secondary_suite",
+           "is": true
+          },
+          {
+           "fact": "suite_in_existing_building",
+           "is": true
+          },
+          {
+           "fact": "door_height",
+           "min": 1890
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "door_height",
+      "say": "at least 1 980 mm, or 1 890 mm inside a secondary suite added to an existing building"
+     }
+    ],
+    "source": {
+     "sentences": [
+      "(1)"
+     ],
+     "table": "9.5.5.1."
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "door-sizes-homes-bathroom",
+   "why": "British Columbia reserves Sentence 9.5.5.1.(2), so a bathroom door in a new secondary suite also needs 1 980 mm. The national code allows 1 890 mm there.",
+   "set": {
+    "plain": "A door to a bathroom, toilet room or shower room may be as narrow as 610 mm, and must be at least 1 980 mm high. In British Columbia this height also applies in a secondary suite, unless the suite is added to an existing building (1 890 mm).",
+    "require": [
+     {
+      "fact": "door_width",
+      "min": 610
+     },
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "door_height",
+         "min": 1980
+        },
+        {
+         "all": [
+          {
+           "fact": "secondary_suite",
+           "is": true
+          },
+          {
+           "fact": "suite_in_existing_building",
+           "is": true
+          },
+          {
+           "fact": "door_height",
+           "min": 1890
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "door_height",
+      "say": "at least 1 980 mm, or 1 890 mm inside a secondary suite added to an existing building"
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "co-alarms",
+   "why": "British Columbia moves carbon monoxide alarms to its Article 9.32.4.2. The rules for homes are the same (in each bedroom or within 5 m of its door), except that the alarm is installed as the maker recommends instead of fixed at a set height, and the rule also applies where the appliance sits elsewhere but serves the building. British Columbia also extends alarms to small office, service and shop buildings, which this rule does not test.",
+   "set": {
+    "plain": "In British Columbia, residential buildings that contain or are served by a fuel-burning appliance, or contain a garage, need carbon monoxide (CO) alarms (CSA 6.19, built-in sounder, no switch on the circuit, installed as the maker recommends). In a home with a fuel appliance, and in every suite sharing a wall or floor with a fuel-fired service room or a garage, put one in each bedroom or within 5 m of each bedroom door. Also put one in the service room, and near the ceiling in a room with a wood stove. In a house with a secondary suite, interconnect them so all sound together. Small office, service and shop buildings with a fuel-burning appliance or a garage need them too.",
+    "require": [
+     {
+      "fact": "co_alarm_on_floor",
+      "is": true
+     },
+     {
+      "fact": "co_alarm_distance",
+      "max": 5000,
+      "only_if": [
+       {
+        "fact": "co_alarm_on_floor",
+        "present": true
+       },
+       {
+        "fact": "co_alarm_on_floor",
+        "is": true
+       }
+      ]
+     },
+     {
+      "site": "The distance along hallways and through doorways, the CSA 6.19 listing and (with a suite) the interconnection are checked on site."
+     }
+    ],
+    "source": {
+     "article": "9.32.4.2.",
+     "sentences": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "capillary-break",
+   "why": "The 9.5 mm drained and vented air space is the same. For loosely fastened cladding such as vinyl siding, British Columbia reserves the minimum depths (10 mm at the bottom, 6 mm over most of each piece): the air space behind each piece only has to run its full width. Insect screen may also interrupt the air space.",
+   "set": {
+    "plain": "In British Columbia a capillary break is: a drained, vented air space at least 9.5 mm deep behind the cladding; or 10 mm of drainage mat at least 80% open; or loosely fastened siding with a continuous air space behind each piece (no minimum depth); or a masonry cavity wall or brick veneer; or drained exterior insulation and finish systems. Furring may cover up to 20%, and insect screen that still drains and vents is allowed. The space must not connect to hidden spaces in projections above it.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "cladding_gap",
+         "min": 9.5
+        },
+        {
+         "fact": "cladding_loosely_fastened",
+         "is": true
+        }
+       ]
+      },
+      "fact": "cladding_gap",
+      "say": "an air space at least 9.5 mm deep, or loosely fastened cladding such as vinyl siding with a continuous air space behind each piece"
+     },
+     {
+      "site": "That the space drains and is vented is checked on site."
+     }
+    ]
+   }
+  },
+  {
+   "op": "remove",
+   "id": "part9-suite-size",
+   "why": "British Columbia has no floor area limit for a secondary suite: its Subsection 9.1.2. is reserved. The national limit of 80 m² and 80% of the main home does not apply."
+  },
+  {
+   "op": "add",
+   "why": "British Columbia adds Sentence 9.9.3.3.(2): a shared or exit corridor that serves only a house with a secondary suite may be 860 mm wide. The national Article has only the 1 100 mm figure.",
+   "rule": {
+    "id": "bc-suite-corridor-width",
+    "group": "exits",
+    "title": "Shared corridor in a house with a secondary suite",
+    "plain": "In British Columbia, a shared corridor or exit corridor that serves only a house with a secondary suite and its shared spaces must be at least 860 mm wide.",
+    "when": [
+     {
+      "fact": "secondary_suite",
+      "is": true
+     },
+     {
+      "fact": "public_corridor",
+      "is": true
+     }
+    ],
+    "applies_to": [
+     "hallway"
+    ],
+    "require": [
+     {
+      "fact": "hallway_width",
+      "min": 860
+     }
+    ],
+    "source": {
+     "article": "9.9.3.3.",
+     "sentences": [
+      "(2)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "add",
+   "why": "British Columbia adds Sentence 9.9.3.4.(3): shared and exit corridors that serve only a house with a secondary suite need 2 m of clear height. The national Article has no figure for these houses.",
+   "rule": {
+    "id": "bc-suite-corridor-height",
+    "group": "exits",
+    "title": "Clear height of a shared corridor in a house with a secondary suite",
+    "plain": "In British Columbia, a shared corridor or exit corridor that serves only a house with a secondary suite and its shared spaces needs a clear height of at least 2 m.",
+    "when": [
+     {
+      "fact": "secondary_suite",
+      "is": true
+     },
+     {
+      "fact": "public_corridor",
+      "is": true
+     }
+    ],
+    "applies_to": [
+     "hallway"
+    ],
+    "require": [
+     {
+      "fact": "ceiling_height",
+      "min": 2000
+     }
+    ],
+    "source": {
+     "article": "9.9.3.4.",
+     "sentences": [
+      "(3)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "add",
+   "why": "British Columbia adds Sentence 9.9.6.2.(4): doors on the way out that serve both homes of a house with a secondary suite need a clear opening 1 980 mm high. The national code exempts every door of such a house.",
+   "rule": {
+    "id": "bc-suite-exit-door-height",
+    "group": "doors",
+    "title": "Height of shared exit doors in a house with a secondary suite",
+    "plain": "In British Columbia, an exit door or a door onto a shared corridor that serves both homes of a house with a secondary suite needs a clear opening at least 1 980 mm high. A door that serves only one of the homes is exempt.",
+    "when": [
+     {
+      "fact": "secondary_suite",
+      "is": true
+     },
+     {
+      "fact": "suite_exit",
+      "is": true
+     }
+    ],
+    "applies_to": [
+     "door"
+    ],
+    "require": [
+     {
+      "fact": "door_height",
+      "min": 1980
+     }
+    ],
+    "source": {
+     "article": "9.9.6.2.",
+     "sentences": [
+      "(3)",
+      "(4)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "add",
+   "why": "British Columbia replaces Sentence 9.10.9.17.(4): a shared corridor in a house with a secondary suite needs a fire separation rated 45, 30 or 15 minutes depending on the smoke alarms, or none if sprinklered. The national code accepts smoke-tight 12.7 mm gypsum board.",
+   "rule": {
+    "id": "bc-suite-corridor-separation",
+    "group": "fire-walls",
+    "title": "Walls of a shared corridor in a house with a secondary suite",
+    "plain": "In British Columbia, a shared corridor in a house with a secondary suite must be separated from the rest of the house by a fire separation: 45 minutes; 30 minutes if an extra photoelectric smoke alarm in each home and shared space is linked to the others; 15 minutes if every smoke alarm in the house is photoelectric and linked; no rating if the building is sprinklered.",
+    "when": [
+     {
+      "fact": "secondary_suite",
+      "is": true
+     },
+     {
+      "fact": "beside_corridor",
+      "is": true
+     }
+    ],
+    "applies_to": [
+     "separation"
+    ],
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "sprinklered",
+         "is": true
+        },
+        {
+         "fact": "fire_rating",
+         "min": 45
+        },
+        {
+         "all": [
+          {
+           "fact": "fire_rating",
+           "min": 30
+          },
+          {
+           "fact": "suite_alarm_link",
+           "is": [
+            "all",
+            "additional"
+           ]
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "fact": "fire_rating",
+           "min": 15
+          },
+          {
+           "fact": "suite_alarm_link",
+           "is": "all"
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "fire_rating",
+      "say": "a 45 minute rating; or 30 minutes with an extra linked photoelectric smoke alarm in each home and shared space; or 15 minutes with every smoke alarm in the house photoelectric and linked; or a sprinklered building"
+     },
+     {
+      "site": "Where 15 or 30 minutes is allowed, British Columbia also accepts set build-ups with insulation, resilient channel and 12.7 mm gypsum board (Sentences 9.10.3.1.(2) and (3)); the build-up and the type of smoke alarm are checked on site."
+     }
+    ],
+    "source": {
+     "article": "9.10.9.17.",
+     "sentences": [
+      "(4)"
+     ]
+    }
+   }
+  }
+ ],
+ "same": [
+  {
+   "article": "B:9.9.3.3.",
+   "rules": [
+    "corridor-width"
+   ],
+   "why": "British Columbia adds a second sentence for houses with a secondary suite (tested by its own rule here). Sentence (1), 1 100 mm for every other public and exit corridor, is word for word the same."
+  },
+  {
+   "article": "B:9.9.6.2.",
+   "rules": [
+    "door-height"
+   ],
+   "why": "British Columbia adds a sentence for houses with a secondary suite (tested by its own rule here). The 2 030 mm, and 1 980 mm under a door closer, for other buildings are the same."
+  },
+  {
+   "article": "B:9.10.8.1.",
+   "why": "Our reading of the PDF, not the code, differed: the table of fire-resistance ratings for floors and roofs holds the same values in both codes."
+  },
+  {
+   "article": "B:9.10.9.16.",
+   "rules": [
+    "separate-residential-suites",
+    "separate-residential-suites-storeys"
+   ],
+   "why": "Sentences (1) and (2), 45 minutes around a residential suite and 1 hour around a home on two or more storeys, are the same. British Columbia adds to Sentence (3) that a house with a secondary suite is also separated from the rest of a larger building by 1 hour, which these rules do not test."
+  },
+  {
+   "article": "B:9.10.13.15.",
+   "why": "The Article is in the British Columbia code with the same words (tight-fitting, weather-stripped, self-closing, not into a bedroom). Our reading of the PDF had missed it."
+  },
+  {
+   "article": "B:9.8.2.1.",
+   "why": "The widths are the same (900 mm for exit and public stairs, 860 mm in or for one home). British Columbia only removed the cross-references to the spiral stair Article it did not adopt."
+  },
+  {
+   "article": "B:9.8.2.2.",
+   "rules": [
+    "headroom"
+   ],
+   "why": "Sentence (2), 2 050 mm of clear height over stairs, is the same. British Columbia only removed cross-references and the secondary suite allowance, which is tested by the one-home rule."
+  },
+  {
+   "article": "B:9.8.3.3.",
+   "why": "Our reading of the PDF, not the code, differed: the limit of 3.7 m for one flight is the same."
+  },
+  {
+   "article": "B:9.8.4.1.",
+   "why": "The Article is in the British Columbia code with the same table: 125 to 200 mm for private stairs, 125 to 180 mm for public stairs. Our reading of the PDF had missed it; British Columbia only drops the reference to spiral stairs."
+  },
+  {
+   "article": "B:9.8.4.2.",
+   "why": "Our reading of the PDF, not the code, differed: the table of runs (255 to 355 mm private, at least 280 mm public) and the 25 mm limit on tread depth over run are the same."
+  },
+  {
+   "article": "B:9.8.4.3.",
+   "why": "British Columbia only removed the cross-reference to the spiral stair Article. The 150 mm narrow end and the run measured 300 mm from the handrail are the same."
+  },
+  {
+   "article": "B:9.8.7.1.",
+   "why": "The table of handrails and the 750 mm reach are the same. British Columbia adds the words \"or a house with a secondary suite including their common spaces\" to the exemptions and to the tapered-tread sentence; the checker already treats a stair in such a house as serving one home."
+  },
+  {
+   "article": "B:9.8.8.1.",
+   "rules": [
+    "guard-required",
+    "guard-doors-windows"
+   ],
+   "why": "Sentences (1) to (5) are the same: a guard where the drop is more than 600 mm, and the same rules for doors and windows. Only the layout of the list in Sentence (2) differs in the PDF."
+  },
+  {
+   "article": "B:9.5.3.1.",
+   "rules": [
+    "ceiling-heights-homes"
+   ],
+   "why": "Sentence (1) and the table are the same: 2.1 m in the rooms of a home. British Columbia changed only the secondary suite sentences, tested by the suite rule."
+  },
+  {
+   "article": "B:9.5.5.1.",
+   "rules": [
+    "door-sizes-homes-entrance"
+   ],
+   "why": "The table of door sizes is the same: the entrance needs 810 mm."
+  },
+  {
+   "article": "B:9.9.3.4.",
+   "rules": [
+    "exit-headroom"
+   ],
+   "why": "Sentences (1) and (2), 2.1 m in exits and corridors and 2 m in storage garages, are the same. British Columbia adds a sentence for houses with a secondary suite, tested by its own rule here."
+  },
+  {
+   "article": "B:9.10.9.17.",
+   "rules": [
+    "public-corridor-separation"
+   ],
+   "why": "Sentences (1) to (3) and (5), 45 minutes for public corridors and the sprinkler exceptions outside homes, are the same. British Columbia changed only Sentence (4) for houses with a secondary suite, tested by its own rule here."
+  },
+  {
+   "article": "B:9.10.17.10.",
+   "why": "The Article is in the British Columbia code with the same words. Our reading of the PDF had missed it."
+  },
+  {
+   "article": "B:9.10.20.1.",
+   "why": "British Columbia only adds \"including their common spaces\" to the exemption for houses with a secondary suite. The window size (1 100 by 550 mm, sill at most 900 mm) is the same."
+  },
+  {
+   "article": "B:9.11.1.1.",
+   "why": "The sound ratings are the same (ASTC 47 or STC 50; ASTC 40 or STC 43 in a house with a secondary suite; STC 55 beside an elevator or chute). British Columbia only reworded the list and added a cross-reference."
+  },
+  {
+   "article": "B:9.15.3.4.",
+   "why": "Our reading of the PDF, not the code, differed: the footing size table is the same in both codes."
+  },
+  {
+   "article": "B:9.15.3.8.",
+   "why": "Our reading of the PDF, not the code, differed: footing thickness is the same: at least 100 mm, and at least the projection beyond the wall."
+  },
+  {
+   "article": "B:9.15.4.2.",
+   "why": "Our reading of the PDF, not the code, differed: the foundation wall thickness tables are the same in both codes."
+  },
+  {
+   "article": "B:9.16.2.1.",
+   "why": "British Columbia only adds a cross-reference to a note. The 100 mm of coarse granular material is the same."
+  },
+  {
+   "article": "B:9.23.10.1.",
+   "why": "Our reading of the PDF, not the code, differed: the stud size and spacing table is the same in both codes."
+  },
+  {
+   "article": "B:9.26.3.1.",
+   "why": "Our reading of the PDF, not the code, differed: the roof slope table is the same in both codes."
+  },
+  {
+   "article": "B:9.29.5.3.",
+   "why": "Our reading of the PDF, not the code, differed: the table of gypsum board thickness against support spacing is the same in both codes."
+  },
+  {
+   "article": "B:9.8.5.4.",
+   "why": "Our reading of the PDF, not the code, differed: the ramp slopes are the same: 1 in 10 outdoors and in residential buildings, 1 in 6 industrial, 1 in 8 elsewhere."
+  }
+ ],
+ "open": [],
+ "facts": {
+  "suite_alarm_link": {
+   "label": "How the smoke alarms of the two homes are linked",
+   "unit": "enum",
+   "type": "enum",
+   "values": [
+    "all",
+    "additional",
+    "none"
+   ],
+   "help": "all: every smoke alarm in the house is photoelectric and all sound together. additional: one extra photoelectric alarm in each home and shared space, linked to each other. none: no link between the two homes.",
+   "kinds": [
+    "separation"
+   ]
+  },
+  "suite_in_existing_building": {
+   "label": "The secondary suite is being added to an existing building",
+   "unit": "bool",
+   "type": "bool",
+   "kinds": [
+    "room",
+    "bedroom",
+    "hallway",
+    "door",
+    "stair"
+   ]
+  },
+  "cladding_loosely_fastened": {
+   "label": "Loosely fastened cladding, such as vinyl siding",
+   "unit": "bool",
+   "type": "bool",
+   "kinds": [
+    "wall-type"
+   ]
+  }
+ }
+}

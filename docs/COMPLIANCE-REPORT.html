@@ -129,7 +129,7 @@
 <p>The pilot rule set is the <a href="../code.html">Clear Code</a> rewrite of National Building Code 2020 Part 9 (houses and small buildings): which Part applies, occupant load, exits, corridors and doors, stairs, handrails, guards and bedroom escape windows. It has 45 rules covering 23 articles.</p>
 <ul>
 <li><strong>25 of the 45 rules have a part a computer cannot decide yet</strong>, and 21 of them can't be checked by a computer at all yet. Examples: "a handrail must be reachable for the whole length of the stair", or a minimum that "drops under beams and ducts in a secondary suite" without saying how the model should show it.</li>
-<li><strong>The same rules are only valid as written in 6 of the 13 provinces and territories.</strong> Ontario changes 14 of the 23 encoded articles, Quebec 5, Alberta 4 and Saskatchewan 1. British Columbia hasn't been compared yet. Newfoundland and Labrador builds on the 2025 edition and Nunavut on the 2015 edition. One national rule for a stair riser becomes several rules, and a checker has to know which one applies at each address.</li>
+<li><strong>One national rule becomes several rules.</strong> Of the 100 rules the house checker runs, British Columbia changes what 17 of them test, Quebec 10 and Nunavut (on the 2015 edition) 14. Ontario changes the Articles under 67 of them, and its text is only handed out by email, so we cannot read it yet. A checker has to know which version applies where; the overlays in <code>data/code/overlays/</code> hold that.</li>
 </ul>
 <h2>"What applies here"</h2>
 <p><code>https://openbuildingcode.ca/api/v1/applies/{place}.json</code></p>
@@ -137,10 +137,50 @@
 <ul>
 <li><code>ruleset_stack</code> and <code>ruleset_stack_label</code>: the code layers in order, for example <code>NBC2020+ON</code> (National Building Code 2020 as changed by Ontario) or <code>NBC2020+ON+TOR</code> (plus a Toronto standard).</li>
 <li><code>layers</code>: national, provincial or territorial, and local, with the edition in force, official links, and how many national articles the province changes.</li>
-<li><code>rulesets</code>: for each machine-readable rule set, <code>valid_here</code> is <code>yes</code>, <code>changed-here</code> (with the article numbers) or <code>unknown</code>, and <code>why</code>.</li>
+<li><code>rulesets</code>: for each machine-readable rule set, <code>valid_here</code> is <code>yes</code>, <code>changed-here</code> (with the article numbers) or <code>unknown</code>, and <code>why</code>. <code>overlays</code> and <code>checked_here</code> are described under the three layers below.</li>
 <li><code>changed_national_articles</code> (province files only): the provision numbers the province changes, written as division and number (<code>B:9.8.4.1.</code>). We publish numbers only, never code text.</li>
 </ul>
 <p>The files are static and allow requests from any website.</p>
+<h2>Three layers: national, provincial, local</h2>
+<p>A house answers to three layers of rules, and the checker tests each one at its own value.</p>
+<ol>
+<li><strong>National.</strong> The rule file (<code>data/code/nbc2020-part9.json</code>) encodes the national text.</li>
+<li><strong>Provincial or territorial.</strong> An overlay file, <code>data/code/overlays/{PLACE}.json</code>, says what one province, territory, code edition or own-code city does to those rules. <code>engine.localize(doc, overlays)</code> applies overlays in order (edition, then province or territory, then city) and returns the rules as they read at that place.</li>
+<li><strong>Local.</strong> A town's construction by-law is its own small rule file, <code>api/v1/local/{place}.json</code>, checked as a second rule set.</li>
+</ol>
+<p>Each place file under <code>api/v1/applies/</code> lists its <code>overlays</code>, a <code>local</code> entry when a by-law file exists, and <code>checked_here</code>: how many of the checker's rules use local values, were confirmed the same, are left out, or sit on a changed Article nobody has read yet. <code>api/v1/applies/layers.json</code> gives the same picture for the whole country in one small file.</p>
+<h3>Overlay file</h3>
+<pre><code class="language-json">{
+  &quot;place&quot;: &quot;BC&quot;, &quot;level&quot;: &quot;provincial&quot;, &quot;code&quot;: &quot;BCBC 2024&quot;,
+  &quot;title&quot;: &quot;British Columbia Building Code 2024&quot;, &quot;source_url&quot;: &quot;https://…&quot;, &quot;read&quot;: &quot;2026-12-24&quot;,
+  &quot;rules&quot;: [
+    { &quot;op&quot;: &quot;replace&quot;, &quot;id&quot;: &quot;ceiling-heights-suites&quot;, &quot;why&quot;: &quot;One plain sentence on what changed.&quot;,
+      &quot;set&quot;: { &quot;require&quot;: [{ &quot;fact&quot;: &quot;ceiling_height&quot;, &quot;min&quot;: 2100 }], &quot;source&quot;: { &quot;article&quot;: &quot;9.5.3.1.&quot; } } },
+    { &quot;op&quot;: &quot;add&quot;, &quot;why&quot;: &quot;…&quot;, &quot;rule&quot;: { &quot;id&quot;: &quot;bc-…&quot;, &quot;title&quot;: &quot;…&quot;, &quot;applies_to&quot;: [&quot;hallway&quot;], &quot;require&quot;: [] } },
+    { &quot;op&quot;: &quot;remove&quot;, &quot;id&quot;: &quot;stair-spiral&quot;, &quot;why&quot;: &quot;This place did not adopt the Article.&quot; }
+  ],
+  &quot;same&quot;: [{ &quot;article&quot;: &quot;B:9.8.2.1.&quot;, &quot;rules&quot;: [&quot;stair-width-in-home&quot;], &quot;why&quot;: &quot;Only cross-references changed.&quot; }],
+  &quot;open&quot;: [{ &quot;article&quot;: &quot;B:9.10.9.16.&quot;, &quot;rules&quot;: [&quot;separate-secondary-suite&quot;], &quot;why&quot;: &quot;Not read yet.&quot; }],
+  &quot;facts&quot;: {}
+}
+</code></pre>
+<ul>
+<li><code>replace</code> keeps the national rule and sets only the fields that differ. <code>add</code> is a rule only this place has. <code>remove</code> drops a national rule the place did not adopt.</li>
+<li><code>same</code> records that the place changed the Article but not what these rules test. Without <code>rules</code>, it covers every rule on the Article.</li>
+<li><code>open</code> lists what is known to differ and is not encoded yet. Those results stay tested at the national value and carry <code>source.amended_here</code>.</li>
+<li><code>facts</code> declares any fact name the overlay's rules use that the national rules do not.</li>
+</ul>
+<p>Every result from a rule an overlay touched carries <code>layer</code>: <code>{ "level": "provincial", "place": "BC", "code": "BCBC 2024", "how": "replaced" | "added" | "same", "why": "…" }</code>. A result with a layer is never marked <code>amended_here</code>.</p>
+<h3>Local rule file</h3>
+<pre><code class="language-json">{
+  &quot;api&quot;: &quot;local/1&quot;, &quot;place&quot;: { &quot;id&quot;: &quot;QC-…&quot;, &quot;name&quot;: &quot;…&quot;, &quot;province&quot;: &quot;QC&quot; },
+  &quot;bylaw&quot;: { &quot;title&quot;: &quot;…&quot;, &quot;url&quot;: &quot;https://…&quot;, &quot;read&quot;: &quot;full&quot;, &quot;adopted&quot;: &quot;2020&quot; },
+  &quot;code&quot;: { &quot;v&quot;: &quot;Which code the by-law names, in one sentence.&quot;, &quot;art&quot;: &quot;2.1&quot; },
+  &quot;ruleset&quot;: { &quot;id&quot;: &quot;local/QC-…&quot;, &quot;title&quot;: &quot;…&quot;, &quot;code&quot;: &quot;By-law 1234&quot;, &quot;rules&quot;: [] },
+  &quot;paper&quot;: [{ &quot;subject&quot;: &quot;backwater-valve&quot;, &quot;name&quot;: &quot;Backwater valve&quot;, &quot;v&quot;: &quot;…&quot;, &quot;art&quot;: &quot;3.2&quot; }]
+}
+</code></pre>
+<p><code>ruleset.rules</code> are ordinary rules with <code>layer.level</code> set to <code>local</code>. <code>paper</code> lists the by-law's other rules, about the site, the paperwork or the work, which a model cannot show. A rule taken from a summary that no person has confirmed carries <code>advisory: "unconfirmed"</code>. A design that falls short of an advisory rule is referred to a person, never rejected: when a sample of summaries was read a second time, about one in three had an error.</p>
 <h2>The report format</h2>
 <p>The JSON Schema is at <a href="../schema/compliance-report.v1.json">schema/compliance-report.v1.json</a>. A complete example, a house in Winnipeg with one failing stair riser, is at <a href="../data/examples/compliance-report-example.json">data/examples/compliance-report-example.json</a>. In short:</p>
 <pre><code class="language-json">{
@@ -165,12 +205,12 @@
 </ol>
 <p>Element ids should be the IFC GlobalId when the facts come from a building model, so a result points to the exact object in Revit or any other building-model tool.</p>
 <h2>Run it</h2>
-<p>The reference engine is <a href="../assets/engine.js?v=d9122854">assets/engine.js</a>: about 200 lines, no dependencies, and it runs in a browser or in Node. It reads rule files in the Clear Code format and writes this report.</p>
+<p>The reference engine is <a href="../assets/engine.js?v=c6a4bfb1">assets/engine.js</a>: about 200 lines, no dependencies, and it runs in a browser or in Node. It reads rule files in the Clear Code format and writes this report.</p>
 <pre><code class="language-js">const engine = require('./assets/engine.js');
 const report = await engine.check({ place, rulesets: [{ id, doc: rulesJson, valid_here }], elements });
 </code></pre>
 <p><code>tools/make_example_report.js</code> builds the example above, and <code>tools/build_applies.py</code> rebuilds the "what applies here" files from this site's data.</p>
-<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=8663ed51">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
+<p><strong>Try it on a house model:</strong> <a href="../check.html">Check a house in a second</a> reads an IFC file in the browser with <a href="../assets/ifc.js?v=acfb9552">assets/ifc.js</a>, runs this engine and shows the report, with a floor plan of every storey. Two sample models are built by <code>tools/make_sample_ifc.py</code>.</p>
 <h2>What comes next</h2>
 <ul>
 <li>Read facts straight from an IFC model export: started with stairs, guards, smoke alarms and bedroom windows (<a href="../check.html">Check a house</a>). Next: doors, exits and fire separations.</li>

@@ -43,7 +43,7 @@ Three things can stop a computer from deciding, and the report tells them apart:
 The pilot rule set is the [Clear Code](../code.html) rewrite of National Building Code 2020 Part 9 (houses and small buildings): which Part applies, occupant load, exits, corridors and doors, stairs, handrails, guards and bedroom escape windows. It has 45 rules covering 23 articles.
 
 - **25 of the 45 rules have a part a computer cannot decide yet**, and 21 of them can't be checked by a computer at all yet. Examples: "a handrail must be reachable for the whole length of the stair", or a minimum that "drops under beams and ducts in a secondary suite" without saying how the model should show it.
-- **The same rules are only valid as written in 6 of the 13 provinces and territories.** Ontario changes 14 of the 23 encoded articles, Quebec 5, Alberta 4 and Saskatchewan 1. British Columbia hasn't been compared yet. Newfoundland and Labrador builds on the 2025 edition and Nunavut on the 2015 edition. One national rule for a stair riser becomes several rules, and a checker has to know which one applies at each address.
+- **One national rule becomes several rules.** Of the 100 rules the house checker runs, British Columbia changes what 17 of them test, Quebec 10 and Nunavut (on the 2015 edition) 14. Ontario changes the Articles under 67 of them, and its text is only handed out by email, so we cannot read it yet. A checker has to know which version applies where; the overlays in `data/code/overlays/` hold that.
 
 ## "What applies here"
 
@@ -53,10 +53,59 @@ The place is a province or territory code (`ON`) or a town id from [the index](.
 
 - `ruleset_stack` and `ruleset_stack_label`: the code layers in order, for example `NBC2020+ON` (National Building Code 2020 as changed by Ontario) or `NBC2020+ON+TOR` (plus a Toronto standard).
 - `layers`: national, provincial or territorial, and local, with the edition in force, official links, and how many national articles the province changes.
-- `rulesets`: for each machine-readable rule set, `valid_here` is `yes`, `changed-here` (with the article numbers) or `unknown`, and `why`.
+- `rulesets`: for each machine-readable rule set, `valid_here` is `yes`, `changed-here` (with the article numbers) or `unknown`, and `why`. `overlays` and `checked_here` are described under the three layers below.
 - `changed_national_articles` (province files only): the provision numbers the province changes, written as division and number (`B:9.8.4.1.`). We publish numbers only, never code text.
 
 The files are static and allow requests from any website.
+
+## Three layers: national, provincial, local
+
+A house answers to three layers of rules, and the checker tests each one at its own value.
+
+1. **National.** The rule file (`data/code/nbc2020-part9.json`) encodes the national text.
+2. **Provincial or territorial.** An overlay file, `data/code/overlays/{PLACE}.json`, says what one province, territory, code edition or own-code city does to those rules. `engine.localize(doc, overlays)` applies overlays in order (edition, then province or territory, then city) and returns the rules as they read at that place.
+3. **Local.** A town's construction by-law is its own small rule file, `api/v1/local/{place}.json`, checked as a second rule set.
+
+Each place file under `api/v1/applies/` lists its `overlays`, a `local` entry when a by-law file exists, and `checked_here`: how many of the checker's rules use local values, were confirmed the same, are left out, or sit on a changed Article nobody has read yet. `api/v1/applies/layers.json` gives the same picture for the whole country in one small file.
+
+### Overlay file
+
+```json
+{
+  "place": "BC", "level": "provincial", "code": "BCBC 2024",
+  "title": "British Columbia Building Code 2024", "source_url": "https://…", "read": "2026-12-24",
+  "rules": [
+    { "op": "replace", "id": "ceiling-heights-suites", "why": "One plain sentence on what changed.",
+      "set": { "require": [{ "fact": "ceiling_height", "min": 2100 }], "source": { "article": "9.5.3.1." } } },
+    { "op": "add", "why": "…", "rule": { "id": "bc-…", "title": "…", "applies_to": ["hallway"], "require": [] } },
+    { "op": "remove", "id": "stair-spiral", "why": "This place did not adopt the Article." }
+  ],
+  "same": [{ "article": "B:9.8.2.1.", "rules": ["stair-width-in-home"], "why": "Only cross-references changed." }],
+  "open": [{ "article": "B:9.10.9.16.", "rules": ["separate-secondary-suite"], "why": "Not read yet." }],
+  "facts": {}
+}
+```
+
+- `replace` keeps the national rule and sets only the fields that differ. `add` is a rule only this place has. `remove` drops a national rule the place did not adopt.
+- `same` records that the place changed the Article but not what these rules test. Without `rules`, it covers every rule on the Article.
+- `open` lists what is known to differ and is not encoded yet. Those results stay tested at the national value and carry `source.amended_here`.
+- `facts` declares any fact name the overlay's rules use that the national rules do not.
+
+Every result from a rule an overlay touched carries `layer`: `{ "level": "provincial", "place": "BC", "code": "BCBC 2024", "how": "replaced" | "added" | "same", "why": "…" }`. A result with a layer is never marked `amended_here`.
+
+### Local rule file
+
+```json
+{
+  "api": "local/1", "place": { "id": "QC-…", "name": "…", "province": "QC" },
+  "bylaw": { "title": "…", "url": "https://…", "read": "full", "adopted": "2020" },
+  "code": { "v": "Which code the by-law names, in one sentence.", "art": "2.1" },
+  "ruleset": { "id": "local/QC-…", "title": "…", "code": "By-law 1234", "rules": [] },
+  "paper": [{ "subject": "backwater-valve", "name": "Backwater valve", "v": "…", "art": "3.2" }]
+}
+```
+
+`ruleset.rules` are ordinary rules with `layer.level` set to `local`. `paper` lists the by-law's other rules, about the site, the paperwork or the work, which a model cannot show. A rule taken from a summary that no person has confirmed carries `advisory: "unconfirmed"`. A design that falls short of an advisory rule is referred to a person, never rejected: when a sample of summaries was read a second time, about one in three had an error.
 
 ## The report format
 

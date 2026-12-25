@@ -24,7 +24,9 @@ const zoning = J('data/code/zoning.json');
 const places = {};
 for (const f of fs.readdirSync(path.join(root, 'api/v1/applies')).filter(f => /^[A-Z]{2}\.json$/.test(f))) {
   const a = J('api/v1/applies/' + f), rs = (a.rulesets || []).find(r => r.id === 'clear-code/nbc2020-part9');
-  places[a.place.id] = { id: a.place.id, name: a.place.name, ruleset_stack: a.ruleset_stack, label: a.ruleset_stack_label || a.ruleset_stack, as_of: a.as_of, valid_here: rs ? rs.valid_here : 'unknown', why: rs ? rs.why || '' : '', changed: rs ? rs.changed_articles || [] : [] };
+  places[a.place.id] = { id: a.place.id, name: a.place.name, ruleset_stack: a.ruleset_stack, label: a.ruleset_stack_label || a.ruleset_stack, as_of: a.as_of, valid_here: rs ? rs.valid_here : 'unknown', why: rs ? rs.why || '' : '', changed: rs ? rs.changed_articles || [] : [],
+    // the province's or territory's own values (data/code/overlays), applied by OBCEngine.localize as on the web checker
+    overlays: ((rs && rs.overlays) || []).map(o => fs.existsSync(path.join(root, 'data/code/overlays', o.place + '.json')) ? J('data/code/overlays/' + o.place + '.json') : null).filter(Boolean) };
 }
 const data = { subset, zoning, places, groups, categories, statuses, labels, names, openbep: reg.openbep || null, reference: ref.params, referenceVersion: ref.version };
 fs.writeFileSync(path.join(out, 'data.js'), head('data/code/nbc2020-part9.json, data/code/zoning.json, api/v1/applies/{PT}.json, data/openbep-register.json and data/openbep/reference.json') + 'window.OBC_DATA = ' + JSON.stringify(data) + ';\n');
