@@ -1,0 +1,598 @@
+{
+ "key": "QC|saintethecle",
+ "doc": "Règlement de construction numéro 335-2016, Municipalité de Sainte-Thècle (certified copy of 23 August 2016)",
+ "adopted": "Adopted 4 July 2016; in force 17 August 2016",
+ "read_on": "2026-12-25",
+ "pages": 19,
+ "articles": 47,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.10",
+   "v": "The by-law adopts no building code. It says in terms that no collection of standards forms part of it.",
+   "q": "Aucun recueil de normes ne fait partie intégrante du présent règlement",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.10, 1.11",
+   "v": "No building code is made part of the by-law for houses. The by-law's own standards on materials, strength, sanitation, safety and insulation are said to be permanent and to apply in all cases until amended.",
+   "q": "ont un caractère de permanence et doivent être respectées dans tous les cas jusqu'à ce qu'elles soient autrement amendées",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.1",
+   "v": "A permit lets its holder keep on site the machinery, equipment and materials needed for the work; they must be removed as soon as no longer needed and at the latest when the permit expires.",
+   "q": "doivent être enlevés du site dès qu'ils ne sont plus requis pour l'exécution des travaux, et au plus tard à la date d'expiration du permis ou du certificat"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.2, 5.1",
+   "v": "After a building is demolished or moved, foundations and excavations must be razed, filled and levelled to the adjacent ground within 48 hours, the lot covered with at least 10 cm of topsoil and grassed, and all refuse and materials removed within 48 hours of the end of the work. Where existing foundations are to carry a new construction, they must be surrounded by a fence at least 1.5 m high, for at most 12 months; after that the fence is removed and the foundations razed and filled. Any foundation or excavation left open must be fenced at least 1.5 m high or barricaded within 48 hours of the officer's notice. Burning demolition materials on site is forbidden, and all debris must go to an authorized disposal site, with proof of delivery on request.",
+   "q": "elles doivent être entourées d’une clôture d’une hauteur minimale de 1,5 mètre de hauteur afin d’assurer la sécurité des personnes et ce pour une durée maximale de 12 mois",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations kept for a new construction; foundations or excavations left open"
+     }
+    },
+    {
+     "p": "excavation-fence.open-max",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations kept for a new construction"
+     }
+    },
+    {
+     "p": "excavation-fence.delay",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the officer's notice"
+     }
+    },
+    {
+     "p": "demolition.fill-and-level",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after demolition or moving of the building"
+     }
+    },
+    {
+     "p": "demolition.topsoil",
+     "op": ">=",
+     "val": 10,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.4, 4.5",
+   "v": "A permit to move a building wider than 4 m, higher than 3 m or longer than 10 m requires proof of liability insurance of at least $1 million. No one may use a public street for work without the municipality's authorization: at most one third of the roadway width; the space marked by barriers by day and by approved lights at night; at least one sidewalk kept free, with a temporary cover over it where materials could fall; liability insurance of at least $1 million for the whole occupation.",
+   "q": "il est interdit d’utiliser plus du tiers de la largeur de la chaussée",
+   "t": [
+    {
+     "p": "moving-building.liability-insurance",
+     "op": ">=",
+     "val": 1000000,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings wider than 4 m, higher than 3 m or longer than 10 m"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.1, 5.2",
+   "v": "Any building destroyed in whole or in part, in poor condition or unoccupied that is a danger to persons or property must be fenced at least 1.5 m high or barricaded within 48 hours of the officer's notice. After 12 months from that notice, or if it is not followed, the building must be renovated, rebuilt or demolished in conformity with the by-law and the zoning by-law. The same duty applies to any building that has lost at least half its assessed value, foundations not counted.",
+   "q": "ainsi que tout bâtiment ayant perdu au moins la moitié de sa valeur au rôle d'évaluation sans tenir compte des fondations",
+   "t": [
+    {
+     "p": "damaged-building.secure",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the officer's notice"
+     }
+    },
+    {
+     "p": "damaged-building.renovate-or-demolish",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the officer's notice"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.1, 6.3",
+   "v": "An unoccupied building that is a danger must be fenced or barricaded within 48 hours of the officer's notice. Otherwise barricading is forbidden: unless a building is a danger to persons or property, its doors, windows and other accesses may not be barricaded, and where needed it must be repaired to make it safe.",
+   "q": "À moins de constituer un danger pour la personne ou la propriété, il est interdit de barricader les portes, les fenêtres et tous les autres accès d’un bâtiment",
+   "t": [
+    {
+     "p": "vacant-building.barricading",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "buildings that are a danger to persons or property"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "6.1, 6.2, 7.2, 7.4, 7.5",
+   "v": "Every building must be maintained and repaired so that it does not deteriorate or become a danger; it may not be dilapidated or look abandoned. Exterior surfaces must be kept in good condition and uniform in appearance, not stripped in places of their covering or weather protection, and not damaged. Exterior doors and windows must keep out water and snow and broken glass must be replaced. Balconies, galleries and exterior stairs must be kept in good condition and clear of materials. The by-law sets no list of cladding materials.",
+   "q": "Les surfaces extérieures de toute construction doivent être entretenues de telle sorte qu'elles demeurent en bon état et d'apparence uniforme"
+  },
+  {
+   "s": "snow-guards",
+   "art": "7.3",
+   "v": "The owner must make sure that no build-up of snow or ice on a roof is a danger to occupants or pedestrians. Where needed, snow guards must be installed along the edge of the roof.",
+   "q": "Au besoin, des barrières à neige doivent être installées en bordure de la toiture",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where snow or ice on the roof is a danger to occupants or pedestrians"
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "8.1",
+   "v": "It is strictly forbidden to build a building in the shape of an animal, a human being, a fruit, a vegetable or any other object of similar appearance.",
+   "q": "Il est strictement interdit de construire un bâtiment ayant la forme d'un animal, d'un être humain, d'un fruit, d'un légume",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "animal",
+      "human being",
+      "fruit",
+      "vegetable",
+      "similar object"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "8.2",
+   "v": "In all zones except Va, Va-A, Va-Af (4 ha), Vb, Vb-A, Vb-Ag (10 ha) and F, every new residence other than a mobile home and every new business must be built on foundations of concrete poured in place, concrete blocks, or a concrete slab on the ground. Foundations on concrete piers or screw piles are allowed for a part of the main building of no more than 30% of the area of the building resting on foundation walls, and to carry part or all of a main building in risk zones. Galleries, terraces, carports and other open constructions projecting outside the walls of the main building may sit on piers of concrete, steel or wood.",
+   "q": "doivent être érigés sur des fondations de béton coulé sur place, de blocs de béton ou sur une dalle de béton au sol",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "concrete poured in place",
+      "concrete blocks",
+      "concrete slab on the ground"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "new residences and new businesses, in all zones except Va, Va-A, Va-Af, Vb, Vb-A, Vb-Ag and F",
+      "new_only": true
+     },
+     "except": "mobile homes; piers or screw piles under at most 30% of the building; piers or piles in risk zones"
+    },
+    {
+     "p": "foundation-type.piers-share",
+     "op": "<=",
+     "val": 30,
+     "unit": "% of the area resting on foundation walls",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "part of a main building on concrete piers or screw piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "8.2",
+   "v": "Allowed. Concrete blocks are listed with poured concrete and slab on the ground for new residences and businesses.",
+   "q": "de blocs de béton ou sur une dalle de béton au sol",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "8.2",
+   "v": "The foundation wall must rest on a concrete footing at a depth sufficient to be protected from frost, or directly on rock. No depth in metres is given.",
+   "q": "Le mur de fondation doit reposer sur une semelle en béton à une profondeur suffisante pour être à l’abri du gel, ou directement sur le roc",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundation walls"
+     },
+     "except": "walls resting directly on rock"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9.1, 9.2, 9.3",
+   "v": "Each dwelling must have at least one separate entrance and be reachable without passing through another dwelling (not applicable to an intergenerational dwelling). A dwelling in the basement of a residential building needs at least one window in each living room (kitchen, living room, bedroom). A separate dwelling in a non-residential building, where allowed, needs an outside exit separate from the non-residential part, a floor at or above the level of the non-residential floor, and at least one window per living room.",
+   "q": "Chaque logement doit posséder au moins une entrée distincte et être accessible sans avoir à passer par un autre logement",
+   "t": [
+    {
+     "p": "dwelling.windows-per-living-room",
+     "op": ">=",
+     "val": 1,
+     "unit": "window",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "basement dwellings; dwellings in non-residential buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "9.3",
+   "v": "The only height in the by-law is for a separate dwelling in a non-residential building: at least 2.1 m between floor and ceiling. No ceiling height is set for other dwellings.",
+   "q": "la hauteur minimale entre le plancher et le plafond doit être d'un minimum de 2,1 mètres",
+   "n": 2.1,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "multi",
+       "commercial"
+      ],
+      "where": "a separate dwelling in a non-residential building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "9.4",
+   "v": "Owners must install smoke alarms in every dwelling and in every sleeping room that is not part of a dwelling: between each sleeping area and the rest of the dwelling, or in the corridor serving the sleeping areas; at least one on each storey except unheated attics and crawl spaces; one more for each additional 130 m² or part of it where a storey exceeds 130 m². Wiring and interconnection are not required. Not applicable to farm buildings, detention establishments, hospitals, local community service centres, schools and homes for the elderly with more than nine rooms.",
+   "q": "Les propriétaires ont la responsabilité d’installer des avertisseurs de fumée dans chaque logement et dans chaque pièce où l’on dort ne faisant pas partie d’un logement",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling and every sleeping room outside a dwelling"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "alarm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each storey of a dwelling"
+     },
+     "except": "unheated attics and crawl spaces"
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each storey"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "10.1, 10.2",
+   "v": "On lots served by a municipal water main, the building must be connected to that main only, with no connection to another source. Buildings served by the municipal sewer must be connected to it. Groundwater catchment works and septic installations must meet the provincial regulations; supplying a residence with surface water is allowed if the owner makes sure it meets the drinking-water quality regulation.",
+   "q": "Les bâtiments desservis par le réseau d’égout municipal devront y être raccordés",
+   "t": [
+    {
+     "p": "must-connect.sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings served by the municipal sewer"
+     }
+    },
+    {
+     "p": "must-connect.water",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lots served by a municipal water main; no other source may be connected"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "10.3",
+   "v": "For buildings connected to a municipal sewer, a safety device or check valve must be installed at the owner's cost on every horizontal branch receiving waste water from any plumbing fixture, including a floor drain, retention pit, oil separator, tank or other trap, located in a basement or cellar. It must be kept working and accessible. Buildings already standing had one year from the coming into force to comply. The municipality is not liable for backflow damage where valves are missing or not maintained.",
+   "q": "un dispositif de sûreté ou clapet de retenue doit être installé aux frais du propriétaire, sur tout embranchement horizontal qui reçoit les eaux usées",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings connected to a municipal sewer, for fixtures in a basement or cellar; existing buildings included"
+     }
+    },
+    {
+     "p": "backwater-valve.existing-buildings-deadline",
+     "op": "<=",
+     "val": 1,
+     "unit": "year",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings already standing, from the coming into force"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "10.3",
+   "v": "Not a requirement but a liability rule: the municipality cannot be held liable for sewer backflow damage in a cellar or basement if the top of its floor is not at least 0.6 m higher than the top of the inside crown of the sewer.",
+   "q": "plus haut que le haut de la couronne intérieure de l’égout",
+   "n": 0.6
+  },
+  {
+   "s": "downspouts",
+   "art": "10.4",
+   "v": "Where roof rain water could discharge onto someone else's property or onto the access to a building, it must be carried by watertight gutters and downpipes, solidly installed and kept in good condition. Discharging rain water into a municipal sewer is forbidden.",
+   "q": "Il est interdit de déverser les eaux pluviales dans un réseau d’égout municipal",
+   "t": [
+    {
+     "p": "downspouts.connected-to-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where roof water could fall on a neighbour's property or on the access to a building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "11.1",
+   "v": "Using and assembling building materials to armour a main building against gunfire or explosions is prohibited for all buildings except detention centres, government administrative establishments (municipal, provincial, federal), electrical substations, hydroelectric plants, banking establishments and industries. For other buildings, prohibited in particular: bullet-resistant glazing in windows and doors; steel protective shutters inside or outside; armoured or specially reinforced steel doors; an observation tower. Where a protective system is installed in a bedroom window, it must be movable so the window can be fully cleared for escape, and must unlock and open from the inside without a key or special knowledge. Grilles and bars are not prohibited. No delay is given for existing buildings.",
+   "q": "en vue d’assurer le blindage d’un bâtiment principal contre les projectiles d’armes à feu ou les explosions sont prohibés pour tous les bâtiments",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "fortification.bedroom-window-protection-openable",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "protective systems on bedroom windows"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "11.1",
+   "v": "The by-law has no rule on surveillance cameras. Its armouring article lists glazing, shutters, doors and an observation tower.",
+   "q": "l’installation d’une tour d’observation",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "12.1",
+   "v": "Using, converting or altering a container, railway car, bus, aircraft, boat or any other vehicle, in service or not, to serve as a building or to be integrated into a building is prohibited. A container is allowed in industrial (I) and forest (F) zones and for agricultural, forestry or mining uses, and must then meet the standards for secondary buildings.",
+   "q": "pour servir de bâtiment ou de façon à l’intégrer à un bâtiment est prohibé",
+   "t": [
+    {
+     "p": "shipping-container",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "industrial (I) and forest (F) zones; agricultural, forestry or mining uses"
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the municipality's certified copy (19 pages); it lists no amendment. Enforcement, the officer's powers and fines are in section 3 of the permits and certificates by-law, which this by-law incorporates and which was not read. 'Risk zones' in the foundation article are not defined in this by-law. The by-law has no rule of its own on exposed foundations, accessory-building foundations, sump pumps, carbon monoxide alarms, sprinklers, party walls, guards, wood stoves or chimneys, insulation, gates, outdoor lighting, minimum house size, factory-built homes, mobile-home installation, water fixtures, a deadline to finish the exterior, or street numbers."
+}
