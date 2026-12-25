@@ -1,0 +1,519 @@
+{
+ "key": "QC|carignan",
+ "doc": "Règlement de construction numéro 456-U (with amendment 456-1-U, update 2.19-04-15)",
+ "adopted": "4 June 2013; in force 16 August 2013; amended by 456-1-U, in force 18 February 2019",
+ "read_on": "2026-12-25",
+ "pages": 30,
+ "articles": 46,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "14 to 17, annexes A to C",
+   "v": "None. Chapter 2, 'Construction codes', is now empty: articles 14 to 17, which adopted the Quebec Construction Code, the National Fire Code and the farm building code, are each marked 'Abrogé' (repealed) by by-law 456-1-U, in force 18 February 2019, and annexes A, B and C, which listed the adopted parts (Construction Code with the National Building Code 2005, Fire Code 2005, farm code 1995), are repealed too. The by-law now adopts no building code.",
+   "q": "(Code de construction du Québec - Chapitre I, Bâtiment, et Code national du bâtiment - Canada 2005)",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none (adoption repealed 18 February 2019)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "14, 15",
+   "v": "No, not through this by-law. The articles that applied the Quebec Construction Code were repealed in 2019, so the by-law itself sets no code for a house; only its own rules below apply. Article 36 still asks that buildings be kept in conformity with 'the applicable codes' without naming one.",
+   "q": "**15. APPLICATION SPÉCIFIQUE DU CODE DE CONSTRUCTION DU QUÉBEC**",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "18",
+   "v": "A main building must have a continuous foundation of monolithic concrete. It may also be put on piles, on caissons, on a surface slab, or on other materials certified by an engineer who is a member of the Ordre des ingénieurs du Québec. Every foundation wall must go down to solid rock or to ground of the required resistance.",
+   "q": "Un bâtiment principal doit avoir une fondation continue de béton monolithe",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous monolithic concrete",
+      "piles",
+      "caissons",
+      "surface slab",
+      "other materials certified by an engineer"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "18",
+   "v": "Not named. A main building needs a continuous foundation of monolithic concrete, piles, caissons or a slab; any other material, which would include concrete block, is allowed only if certified by an engineer.",
+   "q": "ou sur d’autres matériaux certifiés par un ingénieur membre de l’Ordre des ingénieurs du",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "certified by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "18",
+   "v": "The bottom of any foundation wall, other than a surface slab system or a wall resting on rock, must be at least 1.45 m deep.",
+   "q": "mur de fondation reposant sur le roc ne doit pas être à une profondeur moindre que 1,45 m",
+   "n": 1.45,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.45,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "surface slab systems; walls resting on rock"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "18",
+   "v": "Every foundation wall, pile or caisson must be at least 0.205 m thick.",
+   "q": "Tout mur de fondation et tout pieu ou caisson doit avoir une épaisseur minimale de 0,205 m",
+   "n": 0.205,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 205,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "18",
+   "v": "The top of the foundation wall must never be less than 0.30 m nor more than 1.5 m above the level of the centre of the street the building faces. This does not apply where the lot's natural topography has a drop of at least 1.5 m.",
+   "q": "0,30 m, ni supérieure à 1,5 m par rapport au niveau du centre de la rue en bordure de",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "foundation.top-above-street-min",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot with a natural drop of at least 1.5 m"
+    },
+    {
+     "p": "foundation.top-above-street",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot with a natural drop of at least 1.5 m"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "19",
+   "v": "Slab-on-grade foundations are allowed for any accessory construction, such as a carport, balcony or gallery, and any accessory building, such as a detached garage or shed. Pile foundations are allowed for all accessory constructions, carports, sheds and temporary buildings.",
+   "q": "Les fondations sur dalle au sol sont autorisées pour toute construction accessoire tels un abri",
+   "t": [
+    {
+     "p": "accessory-foundation.slab",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "20, 21",
+   "v": "No roof drain and no foundation (French) drain may be connected to the sanitary sewer. Each lot must be graded so surface water goes to the public network provided for it, or, where there is none, toward the street in front where the lot allows.",
+   "q": "Aucun drain de toit, ni aucun drain français ne doivent être raccordés à l'égout sanitaire",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "21",
+   "v": "The foundation drain and the garage entrance drain must discharge into a dry well protected from frost. The dry well must be drained by a suitable lift pump, whose discharge line must empty into a surface drainage network or onto the lot in a drainage ditch. Connecting the discharge line to the sanitary network is forbidden.",
+   "q": "Le drainage de ce puits perdu doit se faire par une pompe de relèvement appropriée à cet",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building with a foundation drain"
+     }
+    },
+    {
+     "p": "sump-pump.discharge-to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "22, 23",
+   "v": "Where a building is not connected to a water main or sanitary sewer, its drinking water supply and wastewater disposal must comply with the Environment Quality Act and its regulations.",
+   "q": "Les eaux usées d’un bâtiment qui n’est pas raccordé à un réseau d’égouts sanitaires doivent"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "24",
+   "v": "A backwater valve must be installed on every horizontal branch of any fixture installed in a cellar or basement, including the floor drain, retention pit, interceptor, tank and any other trap there. It must be kept in working order and installed inside the building where it can be reached and maintained.",
+   "q": "Une soupape de retenue doit être installée sur tous les branchements horizontaux de tout",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every horizontal branch serving a fixture in a cellar or basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "25",
+   "v": "In new construction, toilet and urinal tanks must have a maximum capacity of 6 litres per flush. In an existing building, toilets and urinals that are replaced must also be 6 litres per flush at most.",
+   "q": "avoir une capacité maximale de 6 litres par chasse",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction and replaced fixtures"
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "26",
+   "v": "Not banned. Any modular building must comply with the relevant provisions of the by-law. No certification is named.",
+   "q": "Tout bâtiment modulaire doit être conforme aux dispositions pertinentes de ce règlement",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "26",
+   "v": "A mobile home and a trailer are prohibited as a prefabricated building that can be used in the construction of a main building.",
+   "q": "Une maison mobile et une roulotte sont interdites comme bâtiment préfabriqué pouvant être",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "as, or as part of, a main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "27, 28",
+   "v": "In any building it is forbidden to use materials to armour or fortify it against gunfire, explosives, vehicle impact or other assault; to install steel protection plates, bullet-resistant material or glass in windows and doors, bullet-resistant shutters, or armoured or specially reinforced doors; to install metal grilles or bars at entrances, doors or windows, except those of the basement or cellar; or to keep a watchtower or observation post not meant for the general public. Exempt: banks and other financial institutions, cash transport centres, government establishments, commercial or industrial establishments needing protection required by law, and vaults or secure rooms for data, collections or documents. Anti-burglary protection is allowed in a basement or cellar window, a door or another opening, using only steel bars of at most 0.010 m diameter or a wrought or welded iron assembly; in a bedroom window it must be movable and open from inside without special knowledge.",
+   "q": "1° Des barreaux d’acier d’un diamètre d’au plus 0,010 m;",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial institutions, cash transport, government establishments, protected commercial or industrial uses, vaults"
+    },
+    {
+     "p": "window-bars.bar-diameter",
+     "op": "<=",
+     "val": 10,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "window-bars.bedroom-openable-from-inside",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "28 (7°)",
+   "v": "A gatehouse, gate, carriage door or other installation meant to control or prevent vehicle access through the driveway entrance is forbidden, unless the lot of the main building is larger than 10,000 m² and the building is more than 30 m from the street right-of-way. Both conditions are needed here ('et').",
+   "q": "moins que le terrain sur lequel est érigé le bâtiment principal soit d’une superficie de",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot over 10,000 m² and building more than 30 m from the street right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "29",
+   "v": "Where the zoning by-law requires flood-proofing: no opening (window, basement window, door, garage) and no ground floor may be reached by the 100-year flood; drains must have check valves; any structure below the 100-year flood level needs an engineering study (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill is limited to the immediate surroundings, with an average slope of not less than 33%. Where no 100-year level has been set, the highest level of the reference flood plus 0.30 m is used.",
+   "q": "2° Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain where zoning requires flood-proofing"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain where zoning requires flood-proofing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "32 to 35",
+   "v": "Fuel distribution centres: the building must be non-combustible except for the roof; the ground floor must be of non-combustible materials and not below the surrounding ground; separate accessible public toilets for each sex are required; oil and grease recovery pits must never be connected to the sanitary or storm sewers.",
+   "q": "Le bâtiment doit être une construction incombustible à l'exception du toit"
+  },
+  {
+   "s": "other",
+   "art": "36, 37",
+   "v": "A main or accessory building must be kept in good condition and repaired as needed. No main building or dwelling may remain unsanitary: this includes vermin or rodents, rotting matter, water standing on a basement, cellar or crawl space floor, a foundation, walls or roof that are not watertight, mould, no working heating, lighting, drinking water or sanitary equipment, and serious uncleanliness.",
+   "q": "4° Dont la fondation, les murs ou le toit ne sont pas étanches à l’eau;"
+  },
+  {
+   "s": "damaged-building",
+   "art": "38",
+   "v": "A dangerous construction, in such a state that it presents a risk of collapse or a risk to people's safety, must be demolished or consolidated by the owner without delay and at the owner's cost. No number of days is given.",
+   "q": "d’effondrement ou un risque pour la sécurité des personnes doit être démolie ou consolidée"
+  },
+  {
+   "s": "vacant-building",
+   "art": "39",
+   "v": "The openings of an unoccupied, unfinished, unused or abandoned construction must be barricaded with boards or wood panels solidly fixed so as to prevent access.",
+   "q": "être barricadées à l’aide de planches ou de panneaux de bois solidement fixés de manière à",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "39, 43, 44",
+   "v": "An open excavation or foundation of an unfinished construction must, without delay, be surrounded by a solid fence at least 2 m high. No unused excavation or foundation may stay open without being demolished and filled with earth. After a demolition, excavations may stay open while a building permit for the same site is valid or applied for, if surrounded by a solid fence at least 2 m high of plywood panels or equivalent; the excavation left by demolishing a foundation must be fenced the same way, without delay, until it is filled.",
+   "q": "délai, entourée d’une clôture non ajourée d’une hauteur minimale de 2 m",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation or foundation of an unfinished or demolished construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "40, 41",
+   "v": "Site equipment may stay on the lot for the length of the work; that right ends 30 days after the work ends. For demolition, continuous barricades around the site, danger signs in plain view and warning lights at night are required.",
+   "q": "tout appareil nécessaire à l’exécution des travaux. Ce droit s’éteint 30 jours suivant la fin des",
+   "n": 30,
+   "t": [
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "41.1 to 44",
+   "v": "Construction or demolition waste must be removed to an authorized place; burying or burning it on site is forbidden. Demolition, once started, must continue without interruption. Within 30 days of the end of demolition the lot must be cleaned, every excavation filled to the surrounding ground level with rot-proof materials and covered with at least 0.150 m of topsoil finished in grass, or crushed stone for a parking lot.",
+   "q": "imputrescibles, le tout recouvert par un minimum de 0,150 m de terre arable avec finition en",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The 2019 amendment (456-1-U) removed every code adoption from this by-law along with the barrier-free design rules (articles 30 and 31). The by-law does not say what replaced them. Penalties are set in the town's permits and certificates by-law, not here. The by-law has no rule of its own on smoke alarms, sprinklers, party walls, wood stoves, snow guards, cameras or insulation."
+}

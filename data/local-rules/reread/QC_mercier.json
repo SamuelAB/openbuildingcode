@@ -1,0 +1,426 @@
+{
+ "key": "QC|mercier",
+ "doc": "Règlement de construction 2009-849 (administrative codification including amendments 2009-849-1 to 2009-849-5)",
+ "adopted": "in force 30 June 2009; last amendment 2009-849-5, in force 18 December 2023",
+ "read_on": "2026-12-25",
+ "pages": 41,
+ "articles": 52,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1 to 3.5",
+   "v": "None is adopted now. Chapter 3 is still titled 'Provisions on the National Building Code of Canada', but articles 3.1 (the code) and 3.2 (its scope) are marked repealed by by-law 2009-849-4, in force 5 February 2019, along with the fire safety articles 3.4 to 3.4.6. Traces remain: definitions refer to the National Building Code of Canada 2005, article 3.3 says the town is not liable for a third party's violation of the 2005 code, and article 3.5 says foundation materials must meet the code 'included in annex A'.",
+   "q": "subi suite à une violation qu’aurait commise un tiers au Code national du",
+   "n": 2005,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none (adoption repealed 5 February 2019; leftover references to NBC 2005)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1, 3.2",
+   "v": "No, not through this by-law. The articles adopting the national code and setting its scope were repealed in 2019, so only the by-law's own rules below apply to a house.",
+   "q": "###### 3.2 DOMAINE D’APPLICATION",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2",
+   "v": "When the municipal inspector requires it, any material or assembly must be tested by an approved laboratory, and a construction thought too weak must be checked by tests and calculations by an architect, engineer or technologist, all at the applicant's or owner's cost.",
+   "q": "Toute épreuve et tout calcul doivent être faits par un architecte, un"
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.5",
+   "v": "Every building must have continuous foundations with a suitable footing. Piles of wood, concrete, stone, steel or other are not counted as a foundation. The only acceptable foundation materials are monolithic concrete poured in place, and steel. Exempt from continuous foundations: cottages (chalets), carports, a ground-floor extension of a main building in a side or rear yard of no more than 30 m², detached accessory buildings such as garages, hangars and garden sheds, and temporary buildings. An extension of 30 m² or less on screw piles needs a bearing-capacity report signed by an engineer with the permit application.",
+   "q": "matériaux acceptables pour la construction des fondations sont le",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "cottages, carports, ground-floor extension up to 30 m² in a side or rear yard, detached accessory buildings, temporary buildings"
+    },
+    {
+     "p": "extension-on-piles.area",
+     "op": "<=",
+     "val": 30,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "ground-floor extension in a side or rear yard"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.5 b)",
+   "v": "Banned for new foundations: only monolithic poured concrete and steel are acceptable. A building that existed when the by-law came into force, with foundations already in stone or concrete block, may have one extension of at most 50 m², accepted once only per building.",
+   "q": "pierres ou en blocs de béton et qui désire une extension d'au plus",
+   "n": 50,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "block-foundation.extension-of-existing",
+     "op": "<=",
+     "val": 50,
+     "unit": "m², once",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building existing in 2009 on stone or block foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.5 a)",
+   "v": "Detached accessory buildings such as garages, hangars and garden sheds, carports and temporary buildings are exempt from the continuous foundation rule.",
+   "q": "carrés, de même que les bâtiments accessoires détachés tels que",
+   "t": [
+    {
+     "p": "accessory-foundation.continuous",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "detached"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.6, 4.4",
+   "v": "In addition to the cases in the national code, the party walls of row or semi-detached residential buildings must be built as firewalls: a fire separation of non-combustible construction with a fire-resistance rating of at least 2 hours, in masonry or concrete, continuous from the top of the foundation footing to level with the top of the roof. A horizontal exit in a party wall is forbidden.",
+   "q": "construction incombustible d'un degré de résistance au feu d'au moins",
+   "n": 2,
+   "t": [
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.material",
+     "op": "in",
+     "val": [
+      "masonry",
+      "concrete"
+     ],
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.7, 3.8, 5.3, 5.4",
+   "v": "Streets and public property may not be used for building materials or equipment unless a by-law says otherwise. Site equipment must be removed within seven days after the end of work. During construction or demolition, waste and unusable materials must be put without delay in a container on the site, and the contractor must keep the street clean at all times.",
+   "q": "ouvrages doivent être enlevés dans un délai de sept (7) jours après la fin",
+   "n": 7,
+   "t": [
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.waste-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.9",
+   "v": "A new building that is not completely finished may be occupied if, on the occupied storeys and all those below: every sprinkler system, standpipe and fire alarm (including a stand-alone smoke alarm) is installed and working; normal and emergency lighting work; every means of egress is finished, with exit lights, panic bars, stair doors with closers, handrails, guards and finished treads; and fire separations and their closures are complete.",
+   "q": "a) tout réseau d'extincteur automatique, de canalisation incendie et tout",
+   "t": [
+    {
+     "p": "occupancy-before-completion.smoke-alarms-working",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.10",
+   "v": "Any dwelling laid out on a level other than the ground floor must have at least two exits.",
+   "q": "Tout logement aménagé à un niveau autre que le rez-de-chaussée doit",
+   "t": [
+    {
+     "p": "exits.per-dwelling",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling on a level other than the ground floor"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.1",
+   "v": "Article 4.1, on backwater valves, was repealed by by-law 2009-849-5, in force 18 December 2023. The construction by-law no longer sets a backwater valve rule.",
+   "q": "###### 4.1 SOUPAPES DE RETENUE (CLAPET)"
+  },
+  {
+   "s": "downspouts",
+   "art": "4.2",
+   "v": "Every lot must be laid out so that rain and runoff water drains entirely to the public road or into the existing pipes provided for it.",
+   "q": "eaux de pluie ou de ruissellement se déverse en totalité dans la voie"
+  },
+  {
+   "s": "sump-pump",
+   "art": "4.3",
+   "v": "Every building must have a retention pit and a lift pump of sufficient capacity to protect the basement in case of heavy rain, flooding or water infiltration. Foundation drains must be connected to the retention pit. Where there is no storm sewer, groundwater and rainwater must be discharged to a ditch. As written, the rule covers every building, not only those with a basement.",
+   "q": "Tout bâtiment doit comporter une fosse de retenue et une pompe",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "4.5",
+   "v": "Any building whose sloped roof can cause an avalanche toward a street or lane must have a snow guard solidly attached to it. Buildings must be cleared of snow or ice that could endanger pedestrians, and private snow may not be dumped on a road.",
+   "q": "une rue ou une ruelle doit être pourvu d'un garde-neige solidement",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that can shed snow toward a street or lane"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6",
+   "v": "In any isolated residential construction not connected directly to the municipal sewer, the septic installation must comply with the provincial regulation on wastewater from isolated dwellings.",
+   "q": "Dans toute construction résidentielle isolée, dans les limites de la"
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.1.1",
+   "v": "Any construction that is unfinished, unoccupied, destroyed, damaged or dilapidated and presents a safety risk must, on notice from the municipal inspector, be completely surrounded by a solid fence at least 1.8 m high, of painted or stained wood boards or plywood panels, and be repaired, demolished or barricaded and the site fully cleaned.",
+   "q": "a) complètement entourée d’une clôture non ajourée d’une hauteur",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "vacant-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction presenting a safety risk, on notice"
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "5.1.2",
+   "v": "The owner, creditor or buyer of an unfinished construction must complete the work within the deadlines set in the permits and certificates by-law. No number is given here.",
+   "q": "a l’obligation de procéder au parachèvement des travaux conformément"
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.1.3, 5.1.4",
+   "v": "For a damaged, dilapidated or partly destroyed construction, a building permit for repair or reconstruction must be obtained, and work started, within 6 months of the date its state was altered; otherwise it must be demolished at the end of the 6 months. The lot must be completely cleaned within 7 days of that date. To rebuild after a disaster, proof of the soundness and safety of the structure must be given.",
+   "q": "reconstruction à l’intérieur d’un délai de 6 mois à compter de la date où",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.permit-and-start-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleaned-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.2",
+   "v": "Any excavation left open, and any unused open foundation of a burned, demolished, moved or unfinished building, must be either filled to ground level or surrounded by a solid fence at least 2 m high, of painted or stained wood boards or painted plywood panels.",
+   "q": "entourée d'une clôture non ajourée d'une hauteur minimum de deux",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "filled to ground level"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "6.1, 6.2, 6.4",
+   "v": "Using, assembling or keeping materials to armour or fortify a building against gunfire, explosions, vehicle impact or any assault is forbidden for buildings of any use, except those housing financial services (bank, credit union, broker) and those required for police service. Specifically prohibited: steel protection plates; bullet-resistant shutters; armoured or specially reinforced doors; laminated or 'bullet-proof' glass in windows and doors; reinforced concrete to strengthen walls or build an observation tower; and cement or concrete block fixed or assembled with metal rods. Read literally, the last two items name ordinary structural materials, with no stated exception for walls required by a code. Non-conforming buildings had six months from the by-law's coming into force to comply.",
+   "q": "f) bloc de ciment ou de béton fixé ou assemblé par des tiges de métal",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial services; police service"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "6.3",
+   "v": "Installing a camera is authorized; its use must respect the Civil Code (the by-law cites 'article 36.3'). The by-law sets no limit of its own on the number or placement of cameras.",
+   "q": "L’installation d’une caméra est autorisée, mais son utilisation doit",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The 2019 amendment removed the code adoption and the fire safety articles but left the chapter heading and several references to the 2005 national code and to an annex A. Fines are $100 to $1,000 for a person and $200 to $2,000 for a company on a first offence. The by-law has no rule of its own on foundation depth, smoke alarms in existing houses, sprinklers, wood stoves, insulation, mobile homes, factory-built homes or flood zones."
+}
