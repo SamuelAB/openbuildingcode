@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the local-rules database: what each town's construction by-law sets, subject by subject.
 
-Input:  JSON Lines files written while reading the by-laws (one object per town: key, prov, town, url, read,
+Input:  data/local-rules/checked.json: summaries corrected after a second reading of the by-law (applied on top)
+        JSON Lines files written while reading the by-laws (one object per town: key, prov, town, url, read,
         pages, title, adopted, reason, rules=[{id, v, n, art}]). Default folder: /mnt/project-files/local-rules/out
         Also the full list of by-laws to read (in/*.json) so towns not read yet are listed too.
 Output: data/local-rules/towns.json   one record per town, rules grouped by subject
@@ -92,6 +93,19 @@ for k in sorted(set(best) | set(todo)):
     rec['rules'] = rules
     rec['other'] = other
     towns[k] = rec
+
+# corrections from the second reading of the by-laws (data/local-rules/checked.json): a corrected summary replaces ours
+ck_path = os.path.join(OUT, 'checked.json')
+if os.path.exists(ck_path):
+    for k, c in json.load(open(ck_path, encoding='utf-8'))['towns'].items():
+        for x in c['items']:
+            if not x.get('v') or k not in towns:
+                continue
+            pool = towns[k]['other'] if x['s'] == 'other' else towns[k]['rules'].get(x['s'], [])
+            hit = [i for i in pool if not x.get('m') or re.search(x['m'], i['v'], re.I) or i['v'] == x['v']]
+            if not hit:
+                sys.exit(f"checked.json: no rule to correct for {k} {x['s']}")
+            hit[0]['v'] = x['v']
 
 stats = {}
 for sid in S:
