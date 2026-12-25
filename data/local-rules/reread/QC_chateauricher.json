@@ -1,0 +1,674 @@
+{
+ "key": "QC|chateauricher",
+ "doc": "Règlement de construction numéro 577-20, Ville de Château-Richer (with amendment 614-24)",
+ "adopted": "The cover lists a notice of motion, adoption and coming into force with the dates 3 February, 2 March and 6 March 2020, and amendment 614-24 dated 12 September 2024",
+ "read_on": "2026-12-25",
+ "pages": 16,
+ "articles": 41,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1",
+   "v": "Named but not enforced. A permit does not relieve the owner from meeting provincial laws, the Quebec Construction Code and the National Building Code, 'most recent edition (1995 or a later edition if any)', with annexes and amendments, and the minimum energy-efficiency standards, 'for which the Town gives itself neither the power nor the duty to have them applied'. Where there is an evident doubt about the structure, safety, sanitation or other elements, the inspector may require an expert report or proof of conformity; without it the permit may be refused or cancelled.",
+   "q": "pour lesquels la Ville ne se donne ni le pouvoir, ni le devoir de les faire appliquer",
+   "n": 1995,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code and National Building Code, most recent edition (1995 or later); named, not enforced by the town",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1, 2.2",
+   "v": "Named but not enforced. The owner has the whole responsibility of having the work done to the applicable laws and construction codes, of having plans signed by a professional where the law requires, and of making sure the soil can carry the building. A permit, plan approval or inspection is not a certificate of conformity. On an evident doubt about the structure, the owner must have tests and inspections done at the owner's cost and send the reports without delay.",
+   "q": "Le propriétaire a l'entière responsabilité d'exécuter ou de faire exécuter tous les travaux de construction requis selon les exigences des lois et règlements applicables à ces travaux"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.4.1",
+   "v": "Every owner must install safety valves on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, holding pits, interceptors, tanks, toilets, bathtubs, washbasins and traps, to the plumbing code. If the owner fails to install or maintain them, the municipality is not liable for damage from sewer backup.",
+   "q": "Tout propriétaire doit installer des soupapes de sûreté sur les branchements horizontaux recevant les eaux usées ou d'infiltration des appareils de plomberie",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "2.5",
+   "v": "Rainwater must be managed by a percolation well, a cistern or other methods under the zoning by-law. Discharging rainwater to a septic installation or to a storm sewer is prohibited. Creating a new connection of a foundation drain (French drain) to the storm or sanitary sewers is prohibited; a drain already connected to a municipal sewer may be renovated if fitted with a backwater valve and connected to the same branch. Directing an underground, agricultural or French drain to a street drainage ditch is prohibited.",
+   "q": "Le déversement des eaux pluviales vers une installation septique ou vers un égout pluvial est prohibé",
+   "t": [
+    {
+     "p": "downspouts.to-storm-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-septic",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.new-foundation-drain-to-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "downspouts.drain-to-street-ditch",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "2.6",
+   "v": "In new construction, toilet and urinal tanks must have a maximum capacity of 6 litres per flush. In an existing building, toilets and urinals must have a tank of at most 6 litres per flush when they are replaced.",
+   "q": "les réservoirs des cabinets d’aisance et urinoirs doivent avoir une capacité maximale de 6 litres par chasse",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L per flush",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction, and replacements in existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.8.1 to 2.8.5",
+   "v": "Smoke alarms must be installed in every dwelling unit and in every sleeping room not part of a unit, fixed to or near the ceiling per the maker's directions. In a unit they go between each sleeping area and the other rooms, or in the corridor where sleeping areas are served by corridors. In units with more than one storey, at least one more on each storey except unheated attics; where a storey exceeds 130 m², one more for each 130 m² or part. In buildings already standing when the provisions came into force, alarms had to be installed and working within 6 months. No power source is specified. The owner installs, repairs and replaces alarms, puts a new battery in each battery alarm when renting a unit occupied 6 months or more by the previous tenant, and posts the maintenance directions; a tenant of 6 months or more keeps them working and changes the battery. Not applicable to care establishments with continuous supervision on each sleeping storey.",
+   "q": "Des avertisseurs de fumée doivent être installés dans tout logement ainsi que dans toute pièce où l'on dort ne faisant pas partie d'un logement",
+   "n": 130,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling unit, existing included"
+     }
+    },
+    {
+     "p": "smoke-alarms.area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m² of storey per alarm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.existing-compliance",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the coming into force",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "2.9",
+   "v": "Where two main buildings are attached, they must be separated by a fire-stop party wall built to the specifications of the various codes (the National Building Code among others). The by-law adds no material or rating of its own.",
+   "q": "ils doivent être séparés par un mur mitoyen coupe-feu construit selon les spécifications des différents codes",
+   "t": [
+    {
+     "p": "party-wall.firewall-to-code",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ],
+      "where": "attached main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.10",
+   "v": "Allowed. Every prefabricated building (modular, sectional or factory-made), including any mobile home, must bear the CSA seal of approval.",
+   "q": "y compris toute maison mobile, doit porter le sceau d'approbation (ACNOR-CSA)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-seal",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "prefabricated buildings, including mobile homes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.11",
+   "v": "Subject to particular provisions, every main building must have a foundation of steel, masonry, poured concrete or a combination, built by good practice and to the codes. Concrete block or treated wood may be used for cottages, forest camps and complementary lodging units of a tourist or resort complex, provided they have no cellar or basement, are outside the urbanization perimeter and meet the codes.",
+   "q": "tout bâtiment principal doit être doté d'une fondation faite d'acier, de maçonnerie, de béton coulé, ou d'une combinaison de ces matériaux",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "steel",
+      "masonry",
+      "poured concrete",
+      "combination of these"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "concrete block or treated wood for cottages, forest camps and resort lodging units without a basement, outside the urbanization perimeter"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.11",
+   "v": "The text reads two ways. Masonry is a listed foundation material for every main building, which on its face includes concrete block. The next paragraph then says concrete block 'may be used' for cottages, forest camps and resort lodging units without a basement outside the urbanization perimeter, which suggests block is otherwise not meant to be used. Both readings are shown; the by-law does not prohibit block by name.",
+   "q": "L'utilisation de blocs de béton ou de bois traité peut être faite lors de l'implantation de chalets, de camps forestiers"
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.11",
+   "v": "Foundations must go to a depth sufficient to avoid damage by frost or other effects, except floating foundations and rafts. No depth in metres is given.",
+   "q": "à une profondeur suffisante pour éviter qu'elle soit endommagée par l'effet du gel ou d'autres effets, à l'exception des fondations flottantes et radiers",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "floating foundations and rafts"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "2.11",
+   "v": "The visible outside part of a poured concrete foundation must be covered with parging. The visible part of a foundation of piers, concrete block or wood, and the crawl-space skirt, must be completely closed with materials not prohibited by the planning by-laws and in harmony with the main building's cladding. No maximum exposed height is given.",
+   "q": "La partie extérieure apparente d'une fondation de béton coulé doit être recouverte de crépi",
+   "t": [
+    {
+     "p": "foundation-exposed.parging",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "visible part of a poured concrete foundation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.12, 2.15",
+   "v": "An excavation or foundation of a building under construction, demolished, deteriorated, burned or moved may not stay open more than 1 month unless work is under way. It must be surrounded by a fixed fence of solid wood boards or panels at least 1.25 m high. Failing the work, the excavation must be filled and the foundation decked or filled; a decked foundation may stay so for at most 6 more months, after which it must be demolished and filled. After a demolition, the excavation must be fenced without delay with a solid fence at least 1.2 m high until filled.",
+   "q": "d'une clôture inamovible de planches ou panneaux de bois non ajourés d'au moins un mètre vingt-cinq (1,25 m) de hauteur",
+   "n": 1.25,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavations or foundations"
+     }
+    },
+    {
+     "p": "excavation-fence.max-open",
+     "op": "<=",
+     "val": 1,
+     "unit": "month",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "work under way"
+    },
+    {
+     "p": "excavation-fence.decked-foundation",
+     "op": "<=",
+     "val": 6,
+     "unit": "additional months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation left by demolishing a foundation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.13",
+   "v": "Any unoccupied building under construction or renovation whose work has been stopped or suspended for at least 1 month must be closed or barricaded with solidly fixed wood boards or panels, to prevent access and accidents.",
+   "q": "dont les travaux de construction sont arrêtés ou suspendus depuis au moins un (1) mois, doit être clos ou barricadé",
+   "n": 1,
+   "t": [
+    {
+     "p": "vacant-building.barricade-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "month",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work stopped or suspended"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.14",
+   "v": "On receiving a notice from the designated officer, the owner of a construction burned, damaged or dilapidated to more than half its value must repair it to the by-laws. The Superior Court may, at the town's request, order the work needed for safety or, with no other remedy, demolition; in an emergency or on default the town may ask the court for authority to do the work at the owner's cost, and to have occupants evacuate. The by-law itself sets no number of days.",
+   "q": "tout propriétaire d’une construction incendiée, endommagée ou délabrée à plus de la moitié de sa valeur, doit réparer la construction",
+   "t": [
+    {
+     "p": "damaged-building.repair",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "damaged to more than half its value, on notice from the officer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.15",
+   "v": "On demolition, the foundations must be entirely demolished and removed from the ground. Within 15 days of the end of demolition or moving, the lot must be cleaned of debris, excavations filled and the ground levelled so water does not collect. Debris must be watered to limit dust and may not be dropped from a storey above the ground floor except by a closed chute, crane or cables. Excavations are filled to surrounding grade with rot-proof material and covered with at least 0.10 m of topsoil finished in grass or another permitted material; a copy of the disposal invoice must be filed with the town.",
+   "q": "Dans les 15 jours qui suivent la fin des travaux de démolition ou de déplacement, le terrain doit être nettoyé de tous les débris provenant des travaux",
+   "t": [
+    {
+     "p": "demolition.clear-site",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.remove-foundations",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.topsoil",
+     "op": ">=",
+     "val": 0.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "2.17",
+   "v": "Any building in the shape of an animal, fruit, vegetable, mushroom, character, creature or container, or tending by its shape to symbolize them, is prohibited across the town. Any building of semi-circular shape or appearance, prefabricated or not, generally with roof and side walls in one piece, is also forbidden everywhere, except for authorized agricultural or industrial uses where the building is complementary to that activity. Fabric structures for an authorized temporary use are not prevented.",
+   "q": "Tout bâtiment en forme d'animal, de fruit, de légume, de champignon, de personnage, de créature ou de contenant",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "animal",
+      "fruit",
+      "vegetable",
+      "mushroom",
+      "character",
+      "creature",
+      "container",
+      "semi-circular (arch)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "semi-circular buildings complementary to an authorized agricultural or industrial activity; fabric structures for a temporary use"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.18",
+   "v": "Railway cars, buses, aircraft, boats and similar disused vehicles may not be used for anything other than their intended purpose (storage, landscaping, fencing, housing, business, animal raising and so on); tourist-interest projects on public land are exempt. No trailer, truck box or semi-trailer may serve as a waste container, for storage or for signage. Shipping containers are allowed as a complementary construction, provided an exterior cladding is applied and subject to the site planning and architectural integration by-law.",
+   "q": "L’utilisation de conteneurs maritimes est autorisée comme construction complémentaire, sous réserve d’y apposer un revêtement extérieur",
+   "t": [
+    {
+     "p": "vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "tourist-interest projects on public land"
+    },
+    {
+     "p": "shipping-container.as-accessory",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ]
+     }
+    },
+    {
+     "p": "shipping-container.cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "shipping containers used as a complementary construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.19",
+   "v": "Using and assembling materials to armour or fortify a building or part of one against gunfire, explosives, impacts, vehicle thrust or other assault is forbidden for buildings used wholly or partly as: hotels, motels, tourist and boarding houses; restaurants, taverns, bars and nightclubs; social clubs, places of assembly, civic or fraternal associations; any residential dwelling; business offices; gyms, recreation centres, bowling and billiard halls, amusement halls; any other business or service except a financial institution; any institution except a federal military base or a provincial or federal detention centre. Prohibited for these: steel protective plates inside or outside; bullet-resistant shutters or other blast- or impact-resistant material around openings; armoured or specially reinforced doors; metal grilles (the copy prints 'bardeaux', shingles, of metal) at entrances, doors or windows, except those of the basement or cellar and except as protection against theft; observation and surveillance posts on a roof not open to the public, and watchtowers. Applies to existing and new buildings; existing ones had at most 6 months to conform, with no acquired right.",
+   "q": "Dans le cas des bâtiments déjà existants, un délai maximal de six mois est accordé pour rendre conforme en tout point le bâtiment au présent article",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "institutional"
+      ]
+     },
+     "except": "financial institutions; federal military bases; provincial or federal detention centres"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "institutional"
+      ]
+     },
+     "except": "basement or cellar openings; protection against theft"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.19",
+   "v": "No rule. The fortification article lists plates, shutters, doors, grilles and rooftop observation posts, and says nothing about cameras.",
+   "q": "Les postes d'observation et de surveillance de lieux non touristiques aménagés spécifiquement sur le toit d'un bâtiment et non accessibles au public",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.20, 2.21",
+   "v": "Every building must have an exterior cladding. Prohibited as exterior cladding of any building: paper, cardboard-board, sheet metal and coatings imitating stone, brick or other natural materials; tar or mineralized paper; used materials of different types, shapes or colours on one part of a building; deteriorated, rotten or rusted materials; concrete block that is not decorative, not architectural or not covered with a finish; screwed sheet metal not factory pre-painted, except on roofs of farm buildings, complementary buildings and buildings outside the urbanization perimeter; sheet metal not enamelled and not factory painted; wood panels such as plywood, particle board and waferboard, painted, stained or not; urethane foam or polyurethane; asphalt shingles (except roofs and mansards) and asbestos shingles; transparent polythene except for greenhouses, and canvas except for public buildings and awnings; all types of insulation and air barriers; felt or fibre board panels; fibreglass; tree bark; natural wood not treated or painted, except cedar and the structural timbers of a log building. Claddings must keep out air and water and keep a uniform appearance; rust, crumbling brick or stone, failed mortar joints, cracked stucco and peeling paint are deemed non-conforming.",
+   "q": "Tout bâtiment doit posséder un revêtement extérieur et l'emploi des matériaux ci-après énoncés est prohibé pour le revêtement extérieur de tout bâtiment",
+   "t": [
+    {
+     "p": "cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "paper, cardboard or sheet metal imitating natural materials",
+      "tar paper",
+      "bare non-architectural concrete block",
+      "sheet metal not factory painted",
+      "plywood, particle board or waferboard",
+      "urethane foam",
+      "asphalt shingles on walls",
+      "asbestos shingles",
+      "transparent polythene",
+      "exposed insulation or air barrier",
+      "fibreglass",
+      "tree bark",
+      "untreated unpainted wood other than cedar"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unpainted screwed sheet metal on roofs of farm buildings, complementary buildings and buildings outside the urbanization perimeter; polythene on greenhouses"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "2.20",
+   "v": "The exterior finish of every building must be fully completed within 18 months of the date the building permit or certificate of authorization was issued.",
+   "q": "doit être complétée totalement dans les dix-huit (18) mois de la date d'émission du permis de construction ou de certificat d'autorisation",
+   "n": 18,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 18,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.22",
+   "v": "Moving any permanent building of more than 10 m² from one lot to another: the receiving foundations must be built before the moving date; the move follows the date, time and route on the certificate; the old foundations must be levelled within 7 days and barricaded meanwhile; exterior repairs to the roof, galleries, stairs, railings and windows must be finished within 60 days.",
+   "q": "Les fondations sur lesquelles était érigé le bâtiment doivent être nivelées dans les 7 jours de la date du déplacement",
+   "t": [
+    {
+     "p": "moved-building.level-old-foundation",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "permanent buildings over 10 m² moved to another lot"
+     }
+    },
+    {
+     "p": "moved-building.exterior-repairs",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "permanent buildings over 10 m² moved to another lot"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the town's copy (16 pages). On the cover the labels and dates are printed out of line; read in order they give a notice of motion on 3 February 2020, adoption on 2 March 2020 and coming into force on 6 March 2020, with amendment 614-24 dated 12 September 2024, but the pairing of labels to dates is inferred. The copy does not mark which passages amendment 614-24 changed. Sanctions are in the by-law on managing the planning by-laws, not read. The by-law has no rule of its own on sump pumps, carbon monoxide alarms, sprinklers, guards, ceiling heights, wood stoves or chimneys, gates, outdoor lighting, street numbers, minimum house size or mobile-home installation."
+}
