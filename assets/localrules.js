@@ -22,8 +22,10 @@
   };
   const FLAG = ['bad', 'bug', 'good'];
   const item = (k, f) => (f.s === 'other' ? T[k].other : T[k].rules[f.s])[f.i];
-  const chip = (kind, txt) => `<span class="vd vd-${kind}">${esc(txt || K[kind][0])}</span>`;
-  const townLink = k => `<a href="#town=${encodeURIComponent(k)}">${esc(T[k].town)}</a>`;
+  // every verdict comes from a machine summary of the by-law; the chip says so on hover and each town name carries its by-law link
+  const AUTO = 'From an automatic summary of the by-law. Nobody has checked it against the text yet.';
+  const chip = (kind, txt) => `<span class="vd vd-${kind}" title="${AUTO}">${esc(txt || K[kind][0])}</span>`;
+  const townLink = k => `<a href="#town=${encodeURIComponent(k)}">${esc(T[k].town)}</a>${T[k].url ? ` <a class="lr-src" href="${esc(T[k].url)}" rel="noopener" title="Read the by-law of ${esc(T[k].town)}" aria-label="By-law of ${esc(T[k].town)}">by-law</a>` : ''}`;
   const clauseLink = id => CL[id] ? `<a href="template.html#${id}" title="${esc(CL[id].title)}">${id}</a>` : '';
 
   // ---------- headline numbers ----------
@@ -52,7 +54,7 @@
   const townHtml = (k, short) => {
     const t = T[k]; if (!t) return '';
     const head = `<h3>${window.BCFlag ? `<span class="flagged">${BCFlag(t.prov, 1)}<span>${esc(t.town)}</span></span>` : esc(t.town)}</h3>
-      <p class="fine">${esc(t.title)}${t.adopted ? `, ${esc(t.adopted)}` : ''}. <a href="${esc(t.url)}" rel="noopener">Read the by-law</a>.`;
+      <p class="fine">${esc(t.title)}${t.adopted ? `, ${esc(t.adopted)}` : ''}. <a href="${esc(t.url)}" rel="noopener">Read the by-law</a>. The labels below come from an automatic summary of it that nobody has checked against the text yet.`;
     if (!C[k]) return `<div class="box info">${head} ${t.read === 'none' ? 'We could not read this by-law' + (t.reason ? ': ' + esc(t.reason) : '') + '.' : 'Not read yet.'}</p></div>`;
     const o = C[k], by = kind => o.f.filter(f => f.k === kind);
     const other = t.other.map((it, i) => ({ it, i })).filter(x => !o.f.some(f => f.s === 'other' && f.i === x.i));
