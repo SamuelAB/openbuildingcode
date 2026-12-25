@@ -12,6 +12,9 @@ For each rule a town sets, say how it stands against the model:
   adds    a rule on something the model does not cover, no judgment
 
 Input:  data/local-rules/towns.json (built by build_local_rules.py), subjects.json, template.json
+        data/local-rules/checked.json  the second reading: towns whose flagged rules were re-read against the by-law text,
+        with a short quote and whether the summary was confirmed or corrected. Add a town there after re-reading it;
+        a corrected summary ("v") replaces ours in towns.json, and the verdict follows from judge() as for any rule.
 Output: data/local-rules/compare.json   per town: findings and counts; per clause: how many towns match
         data/local-rules/compare-lite.json  per town: only the tags of its good ideas, bad ideas and bugs (for the map summaries)
         data/local-rules/model-bylaw.txt  the model by-law as plain text, to copy into a draft
@@ -39,10 +42,12 @@ POUR_TAG = 'Poured concrete only: national code gap'
 def judge(sid, v, n, prov):
     """Return (kind, tag, why) for one rule. v = our summary of the rule, n = its number if any."""
     if sid == 'code-edition':
+        if has(r'none ever was', v):
+            return 'bad', 'No code for houses', 'The by-law adopts no building code. For a house the provincial code leaves out, it names no technical code.'
         if has(r'no building code (edition is )?adopted|repealed', v):
             return 'bad', 'No code for houses', 'The article that adopted a building code was repealed. For a house the provincial code leaves out, the by-law now names no technical code.'
-        if has(r'not enforce|reference only', v):
-            return 'bad', 'Code not enforced', 'The by-law names a code and then says the town does not enforce it.'
+        if has(r'not enforce|reference only', v):  # checked.json: Shannon, Saint-Augustin, Saint-Anselme
+            return 'bad', 'Code not enforced', 'The by-law names a code and says the town does not enforce it: the owner alone answers for meeting it.'
         ys = [int(y) for y in re.findall(r'\b((?:19|20)\d\d)\b', v) if int(y) in EDITIONS]
         if ys and max(ys) < 2015 and not has(r'future editions|later editions (also )?apply|most recent', v):
             return 'bug', 'Outdated edition', f'Still names the {max(ys)} edition. Quebec\'s own code has used the 2015 national edition since 2022, and the 2020 and 2025 editions exist.' + (' The by-law says later amendments apply, but a reader has to work out whether a whole new edition counts as one.' if has(r'automatic|amendments', v) else '') if prov == 'QC' else f'Still names the {max(ys)} edition; the national code has had three or more editions since.'
@@ -140,8 +145,13 @@ def judge(sid, v, n, prov):
     if sid == 'party-wall':
         if has(r'combustible construction is allowed|instead of a fire wall|demolition|1-hour (fire )?separation (is acceptable|is allowed|running)|may use a 1-hour', v):
             return 'copy', 'Repeats the code', ''
-        if (n is not None and n >= 2) or has(r'2[- ]?h(our)?\b|masonry|concrete block|non-combustible', v):
-            return 'bad', 'Stricter than the code, no reason given', 'Asks for a 2-hour or masonry wall between attached houses. The code asks for a 1-hour fire separation; the by-law gives no evidence that 1 hour fails.'
+        if has(r'follow the code', v):
+            return 'copy', 'Repeats the code', 'Sends the reader back to the code\'s own rule for walls between homes.'
+        if (n is not None and n >= 2) or has(r'2[- ]?h(our)?\b', v):
+            hrs = f'{n:g}-hour' if n is not None and n >= 2 else '2-hour'
+            return 'bad', 'Stricter than the code, no reason given', f'Asks for a {hrs} fire wall between attached houses. The code asks for a 1-hour fire separation; the by-law gives no evidence that 1 hour fails.'
+        if has(r'masonry|concrete block|non-combustible', v):
+            return 'bad', 'Stricter than the code, no reason given', 'Requires the wall between attached houses to be masonry or concrete. The code sets a fire rating (1 hour) and lets the builder choose how to reach it; the by-law gives no reason for ruling out a rated wood-frame wall.'
         if has(r'same materials|colours', v):
             return 'bug', TASTE, 'Makes both halves of a semi-detached house match or be built together. That is about appearance and belongs in zoning.'
         return 'copy', 'Repeats the code', 'Sends the reader back to the code\'s own rule for walls between homes.'
@@ -176,6 +186,8 @@ def judge(sid, v, n, prov):
     if sid == 'insulation':
         if has(r'sawdust|urea|straw', v):
             return 'bug', 'Bans insulation nobody sells', 'Bans insulating with sawdust or urea-formaldehyde foam. Canada banned that foam in 1980 and nobody sells sawdust insulation; the clause is a leftover.'
+        if has(r'recycled content', v) and has(r'^only in the zones', v):
+            return 'diff', 'Green-building rules in named zones', 'Sets material rules (recycled content in insulation, foam types) that apply only in zones the zoning by-law marks, not across the town.'
         if has(r'recycled content', v):
             return 'bad', 'Dictates products', 'Requires recycled content in insulation and allows only some foam types. That fixes product choices in a by-law instead of a performance level.'
         if has(r'R-?\d|RSI', v):
@@ -190,6 +202,11 @@ def judge(sid, v, n, prov):
     if sid == 'cameras':
         if has(r'repealed|allowed if they do not|allowed provided|must respect|allowed, but|no count limit|no set camera|no maximum number', v):
             return 'same', '', ''
+        # a rule that only keeps cameras off the neighbours is the Civil Code's privacy rule, not a ban or a cap
+        if has(r'adjacent propert', v) and has(r'(building|property) (itself )?and its (own )?lot|own lot', v) and not has(r'front|one other side|limited to|no more than|banned on', v):
+            return 'same', '', ''
+        if has(r'allowed, mounted no higher', v):
+            return 'diff', 'Camera height limit', 'Allows cameras on homes and caps only how high they are mounted.'
         return 'bad', 'Limits home security cameras', 'Bans or caps outdoor cameras on homes. Written against fortified clubhouses, the clause now catches a video doorbell; filming a neighbour is already unlawful under the Civil Code.'
     if sid == 'gates':
         if has(r'guard|gate|porte|vehicle access', v):
@@ -224,7 +241,7 @@ def judge(sid, v, n, prov):
     if sid == 'mobile-homes':
         return 'same', '', ''
     if sid == 'factory-built':
-        if has(r'(modular|prefabricated)[^.;]{0,60}(is|are) banned', v):
+        if has(r'(modular|prefabricated)[^.;]{0,90}(is|are) banned', v):
             return 'bad', 'Bans factory-built homes', 'Bans modular or prefabricated buildings. A certified factory-built home meets the same code as one built on site, and is one of the faster and cheaper ways to add housing.'
         if has(r'modular construction banned', v):
             return 'bad', 'Bans factory-built homes', 'Bans modular construction for apartment buildings of 8 homes or more. Certified modular buildings meet the same code as site-built ones.'
@@ -259,8 +276,9 @@ def judge(sid, v, n, prov):
 
 # rules outside the 53 subjects that stand out
 OTHER = [
+    (r'^only in the zones.*LEED', 'diff', 'Green-building rules in named zones', 'Asks buildings to meet the prerequisites of a LEED-type certification, only in zones the zoning by-law marks, not across the town.'),
     (r'LEED', 'bad', 'A private rating system as law', 'Makes a privately owned, fee-based rating system (LEED) a condition of building.'),
-    (r'will not hire building inspectors', 'bad', 'No inspections', 'Applies the code but states the town will not inspect: builders check themselves.'),
+    (r'will not hire building inspectors|shall not hire or appoint a building inspector', 'bad', 'No inspections', 'Applies the code but states the town will not inspect: builders answer for the code themselves and are told to hire their own inspector.'),
     (r'^radon', 'good', 'Radon protection', 'Requires a radon system where a long-term test passes Health Canada\'s guideline of 200 Bq/m³: a measured trigger, not a blanket rule. It is option M10 of the model.'),
     (r'attached garages?: fire separation of 2 hours', 'bad', 'Stricter than the code, no reason given', 'A 2-hour masonry separation around an attached garage, far above what the code asks, with no stated reason.'),
     (r'main buildings need at least two exits', 'bad', 'Stricter than the code, no reason given', 'Two exits from every main building. The code lets a house have one.'),
@@ -270,6 +288,24 @@ OTHER = [
     (r'erosion control|sediment barrier', 'good', 'Erosion control on site', 'Requires a sediment barrier during earthwork, which keeps soil out of lakes and storm sewers at low cost.'),
     (r'insulation (materials )?banned|^insulation: no sawdust', 'bug', 'Bans insulation nobody sells', 'Bans insulating with sawdust or urea-formaldehyde foam, a leftover from another era.'),
 ]
+
+# one explanation per label for the lists that group towns (a town's own finding keeps its own figures)
+ISSUE_WHY = {
+    'Minimum house size': 'Sets a minimum floor area for a house, from 70 to 110 m² in the towns flagged. The code sets no minimum; the rule rules out small, cheaper homes and has nothing to do with safety. In Newfoundland and Labrador it sits in the zoning tables of the Development Regulations.',
+    'Stricter than the code, no reason given': 'Asks for more than the code with no stated reason: a 2-hour or 4-hour wall, or a masonry-only wall, between attached houses where the code asks for a 1-hour fire separation; ceilings higher than the code\'s 2.1 m; or two exits from every house.',
+    'No code for houses': 'The by-law names no building code: the article that adopted one was repealed, or none was ever adopted. For a house the provincial code leaves out, no technical code applies through the by-law.',
+}
+# second reading of the by-laws: which findings were re-read against the text, and what came of it
+try:
+    CHECKED = load('checked.json')
+except FileNotFoundError:
+    CHECKED = {'towns': {}}
+
+def check_of(k, sid, v):
+    for x in CHECKED['towns'].get(k, {}).get('items', []):
+        if x['s'] == sid and (sid != 'other' or x.get('v') == v or (x.get('m') and re.search(x['m'], v, re.I))):
+            return {kk: x[kk] for kk in ('r', 'art', 'q', 'note') if x.get(kk)}
+    return None
 
 KINDS = ['good', 'bad', 'bug', 'option', 'same', 'copy', 'diff', 'adds']
 out, clause_stats = {}, {}
@@ -286,6 +322,8 @@ for k, t in T.items():
             if why: f['why'] = why
             if best is None or KINDS.index(kind) < KINDS.index(best['k']):
                 best = f
+        ck = check_of(k, sid, items[best['i']]['v'])
+        if ck: best['ck'] = ck
         fs.append(best)
     # one finding, not two, when a town both asks for poured concrete and bans block
     if any(f['s'] == 'foundation-type' and f.get('tag') in (POUR_TAG, 'Bans foundations the code allows') for f in fs):
@@ -295,11 +333,17 @@ for k, t in T.items():
     for i, it in enumerate(t['other']):
         for pat, kind, tag, why in OTHER:
             if re.search(pat, it['v'], re.I):
-                fs.append({'s': 'other', 'i': i, 'k': kind, 'tag': tag, 'why': why, 'c': ''}); break
+                f = {'s': 'other', 'i': i, 'k': kind, 'tag': tag, 'why': why, 'c': ''}
+                ck = check_of(k, 'other', it['v'])
+                if ck: f['ck'] = ck
+                fs.append(f); break
     n = {kk: sum(f['k'] == kk for f in fs) for kk in KINDS}
     n['adds'] += len(t['other']) - sum(f['s'] == 'other' for f in fs)
     fs.sort(key=lambda f: KINDS.index(f['k']))
     out[k] = {'f': fs, 'n': n}
+    c = CHECKED['towns'].get(k)
+    if c:
+        out[k]['ck'] = {'doc': c['doc'], **({'unread': c['unread']} if c.get('unread') else {})}
     for f in fs:
         if f['c']:
             st = clause_stats.setdefault(f['c'], {kk: 0 for kk in KINDS})
@@ -312,12 +356,17 @@ tags = {}
 for k, o in out.items():
     for f in o['f']:
         if f['k'] in ('good', 'bad', 'bug'):
-            e = tags.setdefault((f['k'], f['tag']), {'k': f['k'], 'tag': f['tag'], 'why': f.get('why', ''), 'towns': []})
+            e = tags.setdefault((f['k'], f['tag']), {'k': f['k'], 'tag': f['tag'], 'why': ISSUE_WHY.get(f['tag'], f.get('why', '')), 'towns': [], 'checked': []})
             if k not in e['towns']: e['towns'].append(k)
+            if f.get('ck') and k not in e['checked']: e['checked'].append(k)
 # towns whose block or poured-only rule traces back to the national code gap (bug CA-037)
 block_gap = sorted(k for k, o in out.items() if any(f.get('tag') in (BLOCK_TAG, POUR_TAG) or (f['s'] == 'foundation-type' and f.get('tag') == 'Bans foundations the code allows') for f in o['f']))
 issues = sorted(tags.values(), key=lambda e: (KINDS.index(e['k']), -len(e['towns'])))
-json.dump({'as_of': towns_doc['as_of'], 'read': read, 'totals': totals, 'towns_with': flag, 'issues': issues, 'block_gap': block_gap, 'clauses': clause_stats, 'towns': out},
+ck_towns = sorted(k for k in out if k in CHECKED['towns'])
+checked = {'as_of': CHECKED.get('as_of', ''), 'how': CHECKED.get('how', ''), 'towns': ck_towns,
+           'confirmed': sum(x['r'] == 'confirmed' for k in ck_towns for x in CHECKED['towns'][k]['items']),
+           'corrected': sum(x['r'] == 'corrected' for k in ck_towns for x in CHECKED['towns'][k]['items'])}
+json.dump({'as_of': towns_doc['as_of'], 'read': read, 'checked': checked, 'totals': totals, 'towns_with': flag, 'issues': issues, 'block_gap': block_gap, 'clauses': clause_stats, 'towns': out},
           open(os.path.join(D, 'compare.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # a small file for the town summaries on the maps: only the flagged tags per town
@@ -335,4 +384,4 @@ for p in tpl['parts']:
         if c.get('when'): L.append(f"For: {c['when']}")
         L.append('')
 open(os.path.join(D, 'model-bylaw.txt'), 'w', encoding='utf-8').write('\n'.join(L))
-print(json.dumps({'towns_compared': read, **totals, 'towns_with': flag}))
+print(json.dumps({'towns_compared': read, **totals, 'towns_with': flag, 'reread': len(ck_towns)}))

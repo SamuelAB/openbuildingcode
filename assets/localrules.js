@@ -39,15 +39,18 @@
   const nClauses = Object.keys(CL).length, nMenu = tpl.parts.find(p => p.id === 'M').clauses.length;
   $('#lr-model').innerHTML = `The by-laws repeat the same chapters with different numbers. We wrote the text they could share: <b>${nClauses - nMenu} clauses</b> in plain words, each with its reason and one value, plus a menu of <b>${nMenu} local options</b>. Everything below measures each town against it.`;
 
+  if ($('#lr-ckn') && cmp.checked) $('#lr-ckn').textContent = cmp.checked.towns.length;
   // ---------- one town ----------
   const pick = $('#lr-town');
   pick.innerHTML = '<option value="">Pick a town</option>' + keys.slice().sort((a, b) => T[a].town.localeCompare(T[b].town, 'fr')).map(k => `<option value="${esc(k)}">${esc(T[k].town)} (${esc(PROV[T[k].prov] || T[k].prov)})${C[k] ? '' : ': not read yet'}</option>`).join('');
   const counts = k => FLAG.filter(x => C[k].n[x]).map(x => chip(x, `${C[k].n[x]} ${K[x][C[k].n[x] > 1 ? 1 : 0].toLowerCase()}`)).join(' ');
+  // the second reading: a flagged rule re-read against the by-law text, with a short quote from it
+  const reread = ck => !ck ? '' : `<p class="lr-fw lr-ck"><b>${ck.r === 'corrected' ? 'Corrected' : 'Confirmed'} on a second reading</b>${ck.art ? ` of art. ${esc(ck.art)}` : ''}${ck.q ? `: <q lang="${/[éèàçù]|\bLes?\b|\bTout\b/.test(ck.q) ? 'fr' : 'en'}">${esc(ck.q)}${/[.!?]$/.test(ck.q) ? '' : '…'}</q>.` : '.'}${ck.note ? ` ${esc(ck.note)}` : ''}</p>`;
   const finding = (k, f, withSubject = true) => {
     const it = item(k, f), s = SUBJ[f.s];
     return `<li class="lr-f vd-${f.k}"><div class="lr-fh">${withSubject ? `<b>${esc(s ? s.name : 'Other rule')}</b> ` : ''}${f.tag ? chip(f.k, f.tag) : ''}</div>
       <p class="lr-fv">${esc(it.v)}${it.art ? ` <span class="muted">(art. ${esc(it.art)})</span>` : ''}</p>
-      ${f.why ? `<p class="lr-fw">${esc(f.why)}${f.c ? ` Model clause ${clauseLink(f.c)}.` : ''}</p>` : f.c && f.k !== 'same' ? `<p class="lr-fw">Model clause ${clauseLink(f.c)}: ${esc(CL[f.c].title)}.</p>` : ''}</li>`;
+      ${f.why ? `<p class="lr-fw">${esc(f.why)}${f.c ? ` Model clause ${clauseLink(f.c)}.` : ''}</p>` : f.c && f.k !== 'same' ? `<p class="lr-fw">Model clause ${clauseLink(f.c)}: ${esc(CL[f.c].title)}.</p>` : ''}${reread(f.ck)}</li>`;
   };
   const townHtml = (k, short) => {
     const t = T[k]; if (!t) return '';
@@ -60,7 +63,8 @@
     if (short) return `${head}</p><p>${counts(k) || 'Nothing flagged.'} <span class="muted">${o.n.same + o.n.option} rules in line with the model.</span></p>${flagged || ''}<p class="more"><a href="#town=${encodeURIComponent(k)}">All ${o.f.length + other.length} rules of ${esc(t.town)}</a></p>`;
     const quiet = ['option', 'diff', 'copy', 'same'].map(kind => by(kind).length ? `<details class="lr-more"${kind === 'option' || kind === 'diff' ? ' open' : ''}><summary>${K[kind][1]} (${by(kind).length})</summary><ul class="lr-fl">${by(kind).map(f => finding(k, f)).join('')}</ul></details>` : '').join('');
     const adds = by('adds').length + other.length ? `<details class="lr-more"><summary>${K.adds[1]} (${by('adds').length + other.length})</summary><ul class="lr-fl">${by('adds').map(f => finding(k, f)).join('')}${other.map(x => `<li class="lr-f vd-adds"><p class="lr-fv">${esc(x.it.v)}${x.it.art ? ` <span class="muted">(art. ${esc(x.it.art)})</span>` : ''}</p></li>`).join('')}</ul></details>` : '';
-    return `<div class="box info lr-town">${head} ${t.read === 'part' ? 'Read in part' + (t.reason ? ': ' + esc(t.reason) : '') + '.' : 'Read in full.'}</p>
+    const again = o.ck ? `<p class="fine">${o.ck.unread ? esc(o.ck.unread) : `Some of this town's rules were read a second time against the by-law text on ${esc(cmp.checked.as_of)} (${esc(o.ck.doc)}). Those rules say so below, with whether the text confirmed our summary or made us correct it. The others have had one machine reading only.`}</p>` : (o.n.bad || o.n.bug ? '<p class="fine">These labels come from one machine reading of the by-law and have not had a second reading yet.</p>' : '');
+    return `<div class="box info lr-town">${head} ${t.read === 'part' ? 'Read in part' + (t.reason ? ': ' + esc(t.reason) : '') + '.' : 'Read in full.'}</p>${again}
       <p>${counts(k) || 'Nothing flagged.'}</p>${flagged || '<p>No rule of this by-law stands out against the model.</p>'}${quiet}${adds}</div>`;
   };
   const showTown = (k, scroll) => { pick.value = T[k] ? k : ''; $('#lr-one').innerHTML = townHtml(k); if (scroll && T[k]) $('#one').scrollIntoView(); };
@@ -68,8 +72,8 @@
   // ---------- what stands out ----------
   $('#lr-issues').innerHTML = FLAG.map(kind => {
     const list = cmp.issues.filter(e => e.k === kind);
-    return `<div class="lr-col vd-${kind}"><h3>${K[kind][1]}</h3>${list.map((e, i) => `<details class="lr-issue"><summary><b>${esc(e.tag)}</b><span class="lr-n">${e.towns.length} ${e.towns.length > 1 ? 'towns' : 'town'}</span></summary>
-      <p>${esc(e.why)}</p><p class="lr-tl">${e.towns.slice().sort((a, b) => T[a].town.localeCompare(T[b].town, 'fr')).map(townLink).join(', ')}</p></details>`).join('')}</div>`;
+    return `<div class="lr-col vd-${kind}"><h3>${K[kind][1]}</h3>${list.map((e, i) => `<details class="lr-issue"><summary><b>${esc(e.tag)}</b><span class="lr-n">${e.towns.length} ${e.towns.length > 1 ? 'towns' : 'town'}${(e.checked || []).length ? `, ${e.checked.length === e.towns.length ? 'all' : e.checked.length} re-read` : ''}</span></summary>
+      <p>${esc(e.why)}</p><p class="lr-tl">${e.towns.slice().sort((a, b) => T[a].town.localeCompare(T[b].town, 'fr')).map(k => townLink(k) + ((e.checked || []).includes(k) ? '<span class="muted" title="Re-read against the by-law text"> ✓</span>' : '')).join(', ')}</p></details>`).join('')}</div>`;
   }).join('');
 
   // ---------- every town, one row each ----------
