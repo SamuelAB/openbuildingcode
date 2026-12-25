@@ -1,0 +1,673 @@
+{
+ "key": "QC|chertsey",
+ "doc": "Règlement de construction numéro 621-2021 (administrative codification, with by-law 720-2024)",
+ "adopted": "Adopted 20 September 2021; in force 7 July 2022; amended by 720-2024, in force 27 November 2024",
+ "read_on": "2026-12-25",
+ "pages": 12,
+ "articles": 44,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2, 1.7",
+   "v": "No building code is adopted. The by-law says its object is to specify the materials to use in construction and how to assemble them, and it sets its own short list of rules.",
+   "q": "objet de préciser les matériaux à employer dans la construction et la façon de les assembler. Il",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.7, 4.1",
+   "v": "No code is applied to houses by this by-law. Only mobile home foundations are tied to 'the laws, regulations, standards and codes in force in Quebec'.",
+   "q": "Les fondations d’une maison mobile doivent respecter les critères en matière de Loi, Règlement,",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.2, 3.3",
+   "v": "Semi-detached or grouped buildings must be separated by a party fire wall with a fire-resistance rating of two hours, and their parts must be built at the same time. The rule is written for all semi-detached or grouped buildings, without exception.",
+   "q": "pare-feu ayant un degré de résistance au feu de deux (2) heures.",
+   "n": 2,
+   "t": [
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "attached-units.built-simultaneously",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.5",
+   "v": "Every new main building or lodging pavilion must have one or more smoke detectors, one per storey. The article is written for new buildings; it says nothing on existing ones, power source or interconnection.",
+   "q": "détecteurs de fumée. Un détecteur de fumée par étage devra être installé.",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main buildings and lodging pavilions, one per storey",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "3.6",
+   "v": "At least one carbon monoxide detector in every new dwelling that has access to a garage, or a heating system, fireplace or other fuel-burning equipment (not a clothes dryer). The owner must install it and replace it if it fails or has been installed for 10 years or more; in a rented dwelling the tenant checks it and replaces batteries.",
+   "q": "a) Au moins un détecteur de monoxyde de carbone doit être installé dans tout nouveau",
+   "n": 10,
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new dwellings with access to a garage or with fuel-burning equipment",
+      "new_only": true
+     },
+     "except": "a clothes dryer does not count as fuel-burning equipment"
+    },
+    {
+     "p": "co-alarms.replaced-after",
+     "op": "<=",
+     "val": 10,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4, 3.7, 3.8",
+   "v": "Every cellar must be ventilated by vents or similar devices. Every main building must have at least two exits; an opening leading to a fire escape may count as one. Each dwelling in a multiple dwelling must be reachable without passing through another dwelling.",
+   "q": "Tout bâtiment principal doit être pourvu d’au moins deux (2) issues. Une ouverture menant à un",
+   "t": [
+    {
+     "p": "exits.count",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.9",
+   "v": "Using, assembling or keeping materials to armour or fortify a building against gunfire, explosives or vehicle impact is forbidden for: hotels, motels and boarding houses; restaurants; taverns, bars, night clubs; places of assembly; gyms, recreation centres, bowling and billiard halls, social clubs; fraternal, civic or social associations; business offices that receive no clients on site; and buildings for residential or cottage use. Prohibited items include steel protection plates; laminated or bullet-proof glass in windows and doors; bullet-proof shutters; armoured or specially reinforced doors; metal mesh or bars on doors or windows, except those of the basement or cellar; and reinforced concrete or armoured steel walls or an observation tower. No deadline for existing buildings is stated.",
+   "q": "a) L’utilisation, l’assemblage et le maintien de matériaux en vue de blinder ou de fortifier un",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential and cottage buildings and the listed commercial and assembly uses"
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement and cellar doors and windows"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.9 b) 6",
+   "v": "For the buildings covered by the fortification article, a guardhouse or other installation meant to block vehicles or pedestrians totally from the whole lot is prohibited. An ordinary driveway gate is not named.",
+   "q": "6. l’installation et le maintien de guérite ou autre installation visant à empêcher",
+   "t": [
+    {
+     "p": "gates.guardhouse",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "gates.blocking-all-access-to-lot",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.9 b) 7",
+   "v": "Cameras are allowed with a limit on what they view. For the buildings covered by the fortification article, any image capture device or night vision system outside the building is prohibited 'except to capture a scene on the front of the main building and on one other of its sides'. The restriction does not apply to buildings for commercial, industrial or agricultural use. No number of cameras is set.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre des",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "the front and one other side of the main building"
+     },
+     "except": "commercial, industrial and agricultural buildings"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.10, 3.11",
+   "v": "For every use, an electric garage door must have a device that reverses its travel when the door meets an object or resistance before closing fully. A door between a building and an attached private garage must have a gasket forming a barrier to fuel vapours and exhaust gases, and an automatic closer.",
+   "q": "Pour tout usage, toute porte de garage électrique doit être munie d’un dispositif d’inversion de",
+   "t": [
+    {
+     "p": "garage-door.auto-reverse",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "electric garage doors"
+     }
+    },
+    {
+     "p": "garage-house-door.self-closing-and-sealed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "door to an attached private garage"
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "3.12",
+   "v": "Any surface used for purposes other than maintenance (exterior landings, balconies, galleries, mezzanines, exterior stairs) must have a guard on each side not protected by a wall where the drop is more than 0.6 metre. Openings must not let a sphere of more than 0.1 metre pass. Above a 0.6 metre drop the guard must be at least 0.9 metre high; above 1.8 metres, at least 1.07 metres; above 4.2 metres from the adjacent level it must have no elements that make climbing easy. Amended by by-law 720-2024.",
+   "q": "c) À plus d’un virgule huit (1,8) mètres de dénivellation, le garde-corps doit avoir une hauteur",
+   "n": 0.9,
+   "t": [
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 0.9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drop of more than 0.6 m and up to 1.8 m"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 1.07,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drop of more than 1.8 m"
+     }
+    },
+    {
+     "p": "guards.opening",
+     "op": "<=",
+     "val": 0.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "guards.required-above",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drop at which a guard is required"
+     },
+     "except": "strictly more than 0.6 m"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.13, 3.14",
+   "v": "Laying a new roof covering over an existing roof covering is prohibited. Installing an air-conditioning or refrigeration system that uses drinking water from the municipal system is forbidden; open-loop water systems are prohibited.",
+   "q": "La pose d’un revêtement de toit au-dessus d’un revêtement de toit existant est prohibée.",
+   "t": [
+    {
+     "p": "roofing.over-existing-covering",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cooling.municipal-water-open-loop",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "3.15, 3.16",
+   "v": "No connection rule. The provincial regulation on wastewater from isolated dwellings applies to any septic installation for a residential use of six bedrooms or fewer, and the provincial water withdrawal regulation to any residential well.",
+   "q": "Le règlement sur l’évacuation et le traitement des eaux usées des résidences isolées s’applique"
+  },
+  {
+   "s": "other",
+   "art": "3.1",
+   "v": "Every owner must keep the lot clean, free of flammable, foul or harmful matter. If the owner does not act within 7 days of the inspector's notice, the inspector may have the work done at the owner's cost.",
+   "q": "Tout propriétaire doit maintenir son terrain en bon état de propreté, c’est-à-dire libre de toute"
+  },
+  {
+   "s": "mobile-homes",
+   "art": "4.1",
+   "v": "Mobile home foundations must meet the laws, regulations, standards and codes in force in Quebec. The foundation walls of a mobile home may not rise more than 1 metre above the ground. Amended by by-law 720-2024. A non-conforming mobile home that is removed or destroyed must be replaced by a use the zoning grid allows.",
+   "q": "Nonobstant ce qui précède, les murs de fondation de la maison mobile ne doivent pas s’élever",
+   "n": 1,
+   "t": [
+    {
+     "p": "mobile-homes.foundation-wall-height-above-ground",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.1, 5.1",
+   "v": "Chapter 4 'Foundation' has a single article, on mobile homes. The by-law sets no foundation type, depth or material for other buildings outside flood zones.",
+   "q": "## CHAPITRE 4 | FONDATION"
+  },
+  {
+   "s": "block-foundation",
+   "art": "5.1 e)",
+   "v": "Concrete block foundations (or the equivalent) are prohibited for a building built in the flood zone. Outside the flood zone the by-law says nothing on block.",
+   "q": "vingt mille (20 000) kPa; les fondations en bloc de béton (ou l’équivalent) sont prohibées;",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings in the flood zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "5.1",
+   "v": "A building in the flood zone: no opening below the 100-year flood level; without a concrete cellar, no ground floor below that level; foundation walls below that level and the base slab covered with a rubberized asphalt waterproofing membrane at least 1.6 mm thick; foundation concrete of 20,000 kPa compressive strength, reinforced against the hydrostatic pressure of a 100-year flood; structure heavy enough to resist uplift; structures below the level approved by a Quebec engineer, with a study covering waterproofing, stability, reinforcement, pumping and concrete strength; fill limited to the immediate protection of the building, with an average slope the text says 'should not be less than 33%' (1 vertical to 3 horizontal).",
+   "q": "a) aucune ouverture (fenêtre, soupirail, porte d’accès, garage, etc.) n’est permise sous la cote",
+   "n": 20000,
+   "t": [
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone"
+     }
+    },
+    {
+     "p": "flood-zone.concrete-strength",
+     "op": ">=",
+     "val": 20000,
+     "unit": "kPa",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone"
+     }
+    },
+    {
+     "p": "flood-zone.membrane-thickness",
+     "op": ">=",
+     "val": 1.6,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone, foundation below the 100-year level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "5.1 h)",
+   "v": "The by-law requires a backflow valve on the main drain only for buildings in the flood zone. There is no town-wide rule.",
+   "q": "h) le drain principal d’évacuation doit être muni d’un clapet anti-retour;",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "5.1 i)",
+   "v": "Only in the flood zone: each construction must have a pump able to discharge at least 150 litres per minute (the text gives this for a residence of about 8 m by 13 m).",
+   "q": "de cent cinquante (150) litres/min (pour une résidence d’environ 8 m x 13 m);",
+   "n": 150,
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone"
+     }
+    },
+    {
+     "p": "sump-pump.capacity",
+     "op": ">=",
+     "val": 150,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "6.1, 6.2, 7.1",
+   "v": "Demolition or repair must begin within 30 days of the damage, extendable where legal considerations or winter conditions prevent it. If demolished, the lot must be cleared and levelled within 30 days of the start of demolition. A damaged, dilapidated or partly destroyed building must be closed and barricaded and the site cleaned within 5 days of the damage being found. A dangerous construction must be shored or made inaccessible at once and restored, repaired or demolished within 90 days of the finding. A rebuilt building may keep its original siting only where minimum siting standards cannot be met; that privilege ends one year after the destruction.",
+   "q": "Les travaux de démolition ou de réparation doivent commencer dans les trente (30) jours de la",
+   "n": 30,
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "extendable for legal considerations or winter conditions"
+    },
+    {
+     "p": "damaged-building.barricaded-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.dangerous-fixed-or-demolished-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "6.3, 6.4",
+   "v": "Within 5 days of finding that a destroyed or broken building may be a public danger, the owner must fence the dangerous element with a fence at least 1.20 m high made of solid wood boards or plywood panels. The owner has at most 5 days to isolate cellars, basements, excavations or the foundations of a building that burned, was demolished or whose construction stopped: covered entirely with solid materials where possible, otherwise fenced. Covered foundations may not remain more than one year.",
+   "q": "Cette clôture doit avoir une hauteur minimale d’un mètre vingt (1,20 m) et être faite de planches",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "8.2, 8.3",
+   "v": "Fines: 500 to 1,000 dollars for an individual and 800 to 2,000 dollars for a corporation; for a repeat offence 1,000 to 2,000 and 1,600 to 4,000 dollars. Each day an offence continues is a separate offence.",
+   "q": "contrevenant est une personne physique ou huit cents dollars (800 $) s’il est une personne",
+   "t": [
+    {
+     "p": "fine.individual.min",
+     "op": "=",
+     "val": 500,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fine.individual.max",
+     "op": "=",
+     "val": 1000,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the administrative codification on the municipality's site, which says it has no official value. It folds in omnibus by-law 720-2024 (27 November 2024), which amended the guard, mobile home foundation and reconstruction articles. The by-law has no rule of its own on sprinklers, ceiling height, bedroom windows, downspouts, cladding, finish deadlines, factory-built homes, radon, wood stoves, street numbers or house size, and no foundation rule outside mobile homes and the flood zone."
+}
