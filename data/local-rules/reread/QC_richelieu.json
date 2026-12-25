@@ -1,0 +1,642 @@
+{
+ "key": "QC|richelieu",
+ "doc": "Règlement d'urbanisme de la ville de Richelieu, numéro 14-R-186 (complete version from the city's website): Section IV 'Construction' (chapter 27), with the building-related articles of chapters 6, 17, 20 and 21. The text names the MRC de Rouville",
+ "adopted": "By-law 14-R-186 replaced by-laws 06-R-106, 06-R-107 and 06-R-108; its adoption date is not in the parts read. Amendments are marked in the text up to 24-R-186-19, in force 26 September 2024",
+ "read_on": "2026-12-25",
+ "pages": 315,
+ "articles": 11,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2; 27",
+   "v": "The by-law adopts no building code. Its construction section is eleven articles long, and the only mention of the National Building Code in the whole by-law is for anchoring farm dome buildings.",
+   "q": "le règlement contrôle le zonage, le lotissement et la construction sur le territoire",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "27",
+   "v": "No. Nothing in the by-law requires a house to meet a building code. Several articles refer to 'the standards in force' for a given installation (backwater valves, alarms, emergency lighting, handrails) without naming them.",
+   "q": "Ces équipements doivent être installés conformément aux normes en vigueur et être",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "27.1",
+   "v": "Every main building, and every enlargement of a main building of 26 m² or more, must be built on a foundation of concrete poured in place. Concrete piers do not count as a conforming foundation.",
+   "q": "doit être construit sur une fondation en béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, and enlargements of 26 m² or more"
+     }
+    },
+    {
+     "p": "foundation-type.piers",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, and enlargements of 26 m² or more"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "27.1; 20.1.2; 20.1.3",
+   "v": "Not allowed for a main building or an enlargement of 26 m² or more: the foundation must be concrete poured in place. Block is not prohibited by name. In a flood plain, no concrete block foundation (or its equivalent) may be reached by the 100-year flood.",
+   "q": "aucune fondation en bloc de béton (ou son équivalent) ne peut être atteinte par la",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, and enlargements of 26 m² or more"
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "27.2",
+   "v": "Every connection to the municipality's drainage systems must have a backwater valve installed 'in accordance with the standards in force for this type of installation'.",
+   "q": "Tout raccordement aux réseaux d’évacuation de la municipalité doit être muni d’un",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "connection to the municipal drainage systems"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "27.3",
+   "v": "Every dwelling in the municipality must have one or more smoke alarms, installed to the standards in force and kept in working order at all times. No number, location or power source is given.",
+   "q": "Tout logement situé sur le territoire municipal doit être muni d’avertisseur (s) de",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "27.3",
+   "v": "Every new dwelling building must have a carbon monoxide detector, installed to the standards in force and kept in working order. The rule does not depend on there being a fuel-burning appliance or a garage.",
+   "q": "Toute nouvelle habitation doit être munie d’un détecteur de monoxyde de carbone",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "27.4; 27.7",
+   "v": "Any excavation more than 1.5 m deep must be surrounded by a fence at least 1.2 m high. After a demolition, excavations left open must be filled to ground level or fenced at least 1.2 m high.",
+   "q": "Toute excavation de plus de 1,5 mètre de profondeur doit être entourée d’une clôture",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation more than 1.5 m deep"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "27.5",
+   "v": "Any unoccupied, unfinished or unused structure must be properly closed or barricaded to prevent accidents.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement close",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "27.6",
+   "v": "A structure damaged by fire must be demolished, its foundations demolished and the lot fully cleared within six months of the fire, unless restoration or rebuilding has started. Until work starts it must be properly closed or barricaded or, where needed, fenced as for excavations.",
+   "q": "entièrement déblayé dans les six mois suivant l’incendie, à moins que les travaux de",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire"
+     }
+    },
+    {
+     "p": "damaged-building.demolished-and-cleared-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire"
+     },
+     "except": "unless restoration or rebuilding has started"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "27.7",
+   "v": "Demolition: all measures needed to protect the public and workers must be taken; debris must be treated to keep dust down; burning debris on site is prohibited. The lot must be cleaned no later than 15 days after demolition ends, and demolition and clean-up must be finished no later than 60 days after the authorisation certificate is issued.",
+   "q": "Au plus tard quinze jours après la fin des travaux de démolition, le terrain doit être",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.completed-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "counted from the authorisation certificate"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "27.8",
+   "v": "Complementary health and social-service resources and seniors' residences: a bedroom needs at least 7 m² of usable area per occupant, not counting closets, and a closet of at least 0.6 m by 1.2 m by 2 m high per occupant; one room with a bath and shower for each group of 4 bedrooms; one room with a toilet and sink for each group of two bedrooms; self-contained emergency lighting at all times in exits, the main routes to them and shared corridors; a portable extinguisher of at least class 2-A, 5-B, C on each storey of a rooming house; handrails in corridors.",
+   "q": "la surface utile d’une chambre doit être d’au moins 7 m",
+   "t": [
+    {
+     "p": "seniors-residence.bedroom-area-per-occupant",
+     "op": ">=",
+     "val": 7,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary resources and seniors' residences"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "27.9.1",
+   "v": "Across the territory, using and assembling materials to armour a building against gunfire or explosions is prohibited for any main or accessory building, except a financial institution, an art gallery or a jewellery store. Named: bullet-resistant glass in doors and windows; steel protection plates inside or outside; bullet-resistant shutters or any other material resisting explosives or impact around openings; armoured or specially reinforced doors; an observation tower. Window bars are not named, and no deadline is given for existing buildings.",
+   "q": "explosions est prohibé pour tout bâtiment principal ou accessoire, sauf s'il s'agit d'une",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a financial institution, an art gallery or a jewellery store"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a financial institution, an art gallery or a jewellery store"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "27.9.2",
+   "v": "On a residential property, any outdoor lighting system that can be aimed by any mechanism is limited to two beams of no more than 300 watts each.",
+   "q": "par un mécanisme quelconque est limité à deux faisceaux lumineux d’une capacité",
+   "t": [
+    {
+     "p": "outdoor-lighting.aimable-beams",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential property"
+     }
+    },
+    {
+     "p": "outdoor-lighting.watts-per-beam",
+     "op": "<=",
+     "val": 300,
+     "unit": "W",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential property, aimable lighting"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "27.9",
+   "v": "No rule. The article on fortified buildings covers armouring materials and aimable outdoor lighting and does not mention cameras; the word does not appear in the by-law.",
+   "q": "l'installation d'une tour d'observation",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "27.10",
+   "v": "A dwelling and a business in the same main building must be separated by insulated partitions, with only one access between them, opening in the dwelling onto a corridor or a room that is not a bedroom or bathroom, and each must have its own entrance on the street or the side of the building.",
+   "q": "le logement et le commerce doivent être séparés par des cloisons isolées"
+  },
+  {
+   "s": "other",
+   "art": "27.11",
+   "v": "In a noise-constraint zone identified by the by-law: partitions of any new main building must be designed for an airborne sound rating (FSTC) of 60 and an impact rating (FIIC) of 65, and the floors of any new main building must be covered with a concrete topping at least 38 mm thick.",
+   "q": "chape de béton d’une épaisseur minimale de 38 millimètres",
+   "t": [
+    {
+     "p": "floor.concrete-topping-thickness",
+     "op": ">=",
+     "val": 38,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "noise-constraint zone",
+      "new_only": true
+     }
+    },
+    {
+     "p": "partitions.fstc",
+     "op": ">=",
+     "val": 60,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "noise-constraint zone",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "17.2.1; 17.2.2",
+   "v": "No building may be built or altered in the shape of a human being, an animal, fruit, vegetables or similar objects. Buildings with a rounded roof are allowed only for farming, on the land of a farm. Railway cars, buses and similar vehicles may not be used as a main or accessory building, and truck boxes, trailers, freight containers and similar objects may not be used for anything other than their intended purpose, in particular as a main or accessory structure.",
+   "q": "Aucun bâtiment ne peut être construit ou modifié ayant la forme d’être humain,",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "shapes of a human being, animal, fruit, vegetable or similar object; rounded roofs outside farms"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "17.2.3",
+   "v": "Prohibited claddings in all zones (as amended by 23-R-186-18, in force 29 April 2024): tar or mineralised paper and fibreboard; paint, mortar or stucco coatings imitating stone, brick or other materials; particle or chip panels without an exterior finish; sheet metal not painted in the factory, except on farm buildings (where it must still be galvanised); insulation such as sprayed urethane; wood not painted or treated against darkening, except cedar shingles and treated wood; plastic sheeting, except greenhouses, temporary winter shelters and farm dome buildings under conditions; plain concrete block; asphalt shingles, except on the roof. A building may not have more than three different cladding materials on its walls. Outside wood surfaces must be protected by paint, varnish, stain or another recognised protection, except cedar and factory pressure-treated wood.",
+   "q": "En aucun cas, un bâtiment ne pourra être recouvert de plus de trois matériaux de",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.materials-on-walls",
+     "op": "<=",
+     "val": 3,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "cedar and factory pressure-treated wood"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "17.2.4",
+   "v": "The exterior finish of any building must be completed within 12 months of the date the building permit was issued.",
+   "q": "La finition extérieure de tout bâtiment doit être terminée dans un délai maximum de",
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "17.2.5",
+   "v": "Any wall or part of a wall facing a road must have at least 15% of windows (added by 21-R-186-10, in force 20 September 2021).",
+   "q": "Tout mur ou portion de mur faisant face à une voie de circulation doit comporter une",
+   "t": [
+    {
+     "p": "street-facing-wall.window-share",
+     "op": ">=",
+     "val": 15,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "20.1.2; 20.1.3",
+   "v": "Works allowed in a flood plain must follow these protection rules: no opening (window, basement window, access door, garage) may be reached by the 100-year flood; no ground floor (high-current zone) and no floor at all (low-current zone) may be reached by it; no concrete block foundation or its equivalent may be reached by it; drains must have check valves; for any structure below the 100-year level a member of the Ordre des ingénieurs du Québec must approve the calculations for waterproofing, stability, reinforcement, pumping capacity and concrete strength; fill is limited to immediate protection around the structure with an average slope of at least 33 1/3%. In the high-current zone, accessory buildings (30 m² in total at most) must simply sit on the ground with no foundation or anchoring.",
+   "q": "aucun plancher ne peut être atteint par la crue de récurrence de 100 ans",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "structure below the 100-year flood level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "21.4",
+   "v": "Every mobile home must be at least 3.5 m wide and 12 m long, and mobile homes are allowed only in a mobile home park. In a park: at least 6 m from any property line and 2 m from the edge of the private road. One enlargement is allowed, no more than 4.88 m long or wide and 18 m², not past the home's front line, floor and height no higher than the home's, with matching cladding and roofing. A balcony, patio or porch may be up to 3.7 m long and 2.5 m deep. One accessory building of up to 9.25 m² and 3.65 m high. The by-law has no rule on anchoring, skirts or platforms for mobile homes.",
+   "q": "Toute maison mobile doit avoir une largeur minimale de 3,5 mètres et une longueur",
+   "t": [
+    {
+     "p": "mobile-homes.width",
+     "op": ">=",
+     "val": 3.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.length",
+     "op": ">=",
+     "val": 12,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.outside-a-park",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.enlargement-area",
+     "op": "<=",
+     "val": 18,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.6",
+   "v": "For a new main building, a location plan by a land surveyor is required when the foundations are raised if they sit 30 cm or less from the setbacks the by-law sets; it must be handed to the inspector within seven days of the end of the foundation work.",
+   "q": "Ce plan doit être remis à l’inspecteur dans un délai maximum de sept",
+   "t": [
+    {
+     "p": "foundation.surveyor-plan-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main building whose foundations are 30 cm or less from the setbacks"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the complete version of the planning by-law on the city's website (315 pages, about 264 numbered pages of text). Chapter 27 (construction), chapter 17 (architecture) and chapter 6 (building permits) were read in full; chapters 20 (flood plain) and 21 (mobile homes) were read for their building rules; the zoning, subdivision, sign, parking and tree chapters were not read line by line and were searched by keyword only. The link first on file was chapter 6 alone. The by-law has no rule on: foundation depth, sump pumps, downspouts, sprinklers, party walls, home security cameras, gates, factory-built homes, minimum house size in the construction section, street numbers, snow guards, wood stoves, radon, or guards."
+}
