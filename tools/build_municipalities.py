@@ -71,6 +71,7 @@ MOVE = {
     ('Saint-Henri', 'QC'): (46.7, -71.0667),       # the municipality in Bellechasse, not the Montréal neighbourhood
     ('Saint-Boniface', 'QC'): (46.5, -72.8167),    # the municipality in Maskinongé (Mauricie)
     ('Lac-Simon', 'QC'): (45.88, -75.0917),        # the municipality in Papineau
+    ('Ange-Gardien', 'QC'): (45.6475, -75.3847),   # L'Ange-Gardien in Les Collines-de-l'Outaouais (its by-law covers Lac Donaldson), not Montérégie
 }
 for k, (lat, lon) in MOVE.items():
     if k in places: places[k].update(lat=lat, lon=lon)
