@@ -1,0 +1,675 @@
+{
+ "key": "QC|lacsimon",
+ "doc": "Règlement de construction numéro U-24, Municipalité de Lac-Simon",
+ "adopted": "Adopted 4 June 2021 (resolution 180-06-2021); the coming-into-force date is left blank on the copy read",
+ "read_on": "2026-12-25",
+ "pages": 24,
+ "articles": 37,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.1.4, 2.1.1",
+   "v": "Every owner and contractor must respect the National Building Code of Canada 'and the most recent amendments in force in Quebec'. Every planned building must conform to the most recent edition of that code and the most recent Quebec amendments; an existing building whose use is changed must be brought up to the most recent edition in force. No edition year is named. Planned buildings must also meet the Quebec plumbing and electrical codes in force. The stated purpose of the by-law is to govern buildings or elements not covered by the Quebec Construction Code.",
+   "q": "Tout bâtiment projeté doit être conforme aux dispositions de la plus récente édition du Code National du bâtiment du Canada et des plus récents amendements en vigueur au Québec",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, most recent edition with the most recent amendments in force in Quebec (no year named)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1",
+   "v": "Yes. The code applies to every planned building, with no exemption for houses, and to an existing building whose use changes.",
+   "q": "Un bâtiment existant dont on change l'usage doit être rendu conforme aux dispositions de la plus récente édition en vigueur de ce Code",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.2",
+   "v": "Where a person retains an engineer, an architect or a professional technologist for a building subject to the planning by-laws, those professionals must prepare the plans and documents in conformity with the by-laws and the applicable laws.",
+   "q": "ces professionnels doivent préparer les plans et documents conformément aux dispositions de ces règlements"
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1.3",
+   "v": "Allowed. The building elements of any prefabricated building (modular, sectional, factory-built and transported in sections) must be certified by the Canadian Standards Association (CSA). The certification is not required for a prefabricated building for recreational use on a resort-estate lot, which must still be built to the National Building Code and the Quebec amendments.",
+   "q": "doivent être certifiés par l'Association canadienne de normalisation (CSA)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "prefabricated buildings"
+     },
+     "except": "prefabricated buildings for recreational use on a resort-estate lot, which must meet the National Building Code"
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2.1.4, 2.1.5",
+   "v": "Every main building, whether occupied permanently or seasonally, including any mobile home, must be connected to a septic installation conforming to the Environment Quality Act and, where applicable, to the regulation on waste water from isolated dwellings. Any groundwater-withdrawal work must conform to the water withdrawal and protection regulation.",
+   "q": "y compris toute maison mobile, doit être raccordé à une installation septique",
+   "t": [
+    {
+     "p": "must-connect.septic",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every main building, permanent or seasonal, including mobile homes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.1",
+   "v": "Using a container, railway car, bus or similar vehicle as a building or part of a building is prohibited, except in the cases specifically provided in the zoning by-law.",
+   "q": "L’emploi de conteneur, de wagon, d’autobus ou d’autres véhicules similaires comme bâtiment ou partie d’un bâtiment est prohibé",
+   "t": [
+    {
+     "p": "vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "cases provided in the zoning by-law"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.2.2",
+   "v": "Every new main building and every new part of one must have continuous foundations with a concrete footing set at a depth protected from frost. Exceptions: a mobile home; a building on a raft set on bedrock; an enlargement of an existing main building, or an accessory building attached to it, which must have a foundation equivalent to the existing part so that no differential movement occurs. The only material allowed for a foundation is monolithic concrete poured in place. The whole article does not apply to a building whose plans, including the planned foundations, are signed and sealed by an engineer specialized in foundations, an architect, or an architectural technician who is a member of the professional technologists' order.",
+   "q": "Le seul matériau autorisé pour la construction d’une fondation est le béton monolithe coulé en place",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous monolithic poured concrete on a concrete footing"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings",
+      "new_only": true
+     },
+     "except": "mobile homes; a raft on bedrock; enlargements, which match the existing foundation; any building with plans signed and sealed by a foundations engineer, an architect or a member architectural technologist"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2.2",
+   "v": "Not allowed for a new main building, without being prohibited by name: monolithic poured-in-place concrete is 'the only material authorized' for a foundation. Block could be used under an enlargement of a building already on block (equivalent foundation), or where a professional signs and seals the plans.",
+   "q": "Le seul matériau autorisé pour la construction d’une fondation est le béton monolithe coulé en place",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings",
+      "new_only": true
+     },
+     "except": "not listed rather than prohibited by name; enlargements match the existing foundation; plans signed and sealed by a professional"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.2.2, 2.2.4",
+   "v": "Footings must sit at a depth protected from frost; no figure is given for footings. Piles must go at least 1.22 m into the ground and, for screw piles, have a polyethylene sleeve or equivalent unless an engineer signs otherwise; where bedrock prevents enough depth, special measures must ensure stability.",
+   "q": "Les pieux doivent être à au moins 1,22 mètre de profondeur dans le sol",
+   "n": 1.22,
+   "t": [
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.22,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "piles"
+     },
+     "except": "where bedrock prevents it, special stability measures"
+    },
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "footings of new main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "2.2.3, 2.2.4",
+   "v": "An accessory building to a dwelling of 24 m² or more must sit on a footing or foundations of monolithic concrete, or on a watertight surface slab strong enough to carry it. On piers or posts of concrete, steel or wood made for the purpose, or on piles, are allowed: accessory buildings under 24 m²; temporary buildings; balconies, galleries, verandas, solariums and other attached constructions that are not living space; carports; agricultural buildings; accessory buildings to forestry or recreation uses; hunting and fishing camps. The pile technology must conform to the National Building Code or be accredited by the Bureau de normalisation du Québec or the Standards Council of Canada. A construction on piles or piers may not be raised more than 1.5 m above the average adjacent ground, and the void beneath must be completely hidden by cladding or lattice all around.",
+   "q": "Tout bâtiment accessoire à l’habitation d’une superficie de 24 mètres carrés ou plus doit être assis sur une semelle ou des fondations de béton monolithe ou sur une dalle de surface",
+   "n": 24,
+   "t": [
+    {
+     "p": "accessory-foundation.concrete-from-area",
+     "op": ">=",
+     "val": 24,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory buildings to a dwelling"
+     }
+    },
+    {
+     "p": "accessory-foundation.piles-height",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m above average adjacent ground",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions on piles or piers"
+     }
+    },
+    {
+     "p": "accessory-foundation.void-screened",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions on piles or piers"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.3.1, 2.3.2, 2.3.3",
+   "v": "Hitch and running gear must be removed within 30 days of placing the unit on its platform, and the crawl-space skirt fully closed within 30 days with authorized materials that harmonize with the cladding; the skirt must have a movable panel at least 1 m wide by 0.6 m high giving access to the water and sewer connections. Unless on a conforming foundation, the home must sit on a level platform at least as large as the home, supported on piers, screw piles, posts or concrete blocks; the platform must be covered with asphalt or mechanically compacted gravel, graded to drain away, with a low wall where the platform is below ground level. Unless on a main-building foundation, the underside of the chassis may be no more than 1 m above natural ground. A mobile home may not have more than one storey above ground.",
+   "q": "Tout dispositif d'accrochage et autre équipement de roulement doit être enlevé dans les 30 jours suivant la mise en place de l'unité sur sa plate-forme",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.remove-running-gear",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.chassis-height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m above natural ground",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "homes on a main-building foundation"
+    },
+    {
+     "p": "mobile-homes.storeys",
+     "op": "<=",
+     "val": 1,
+     "unit": "storey",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "2.4.1",
+   "v": "Connecting drains and gutters to a septic installation or toward a watercourse, a lake or a wetland is prohibited. Rainwater must be managed with rain gardens, cisterns, dry wells or other methods under the zoning by-law.",
+   "q": "Le raccordement des drains et des gouttières vers une installation septique ou vers un cours d’eau, un lac ou un milieu humide est prohibé",
+   "t": [
+    {
+     "p": "downspouts.to-septic",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-watercourse-lake-wetland",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.5.1",
+   "v": "Except for buildings used as police stations and banking or financial institutions, these are prohibited on all existing or planned buildings: laminated (H-6) or other bullet-resistant glass; steel protective plates, perforated or solid, inside or outside; protective shutters or other blast- or impact-resistant material around openings; mirror or reflective glass on any exterior wall or opening; steel shutters; doors armoured or reinforced against gunfire; metal grilles or bars at entrances, doors or windows, except basement windows of a room other than a bedroom, or of a bedroom that has a second emergency exit; walls or observation towers of concrete, reinforced or not, or specially reinforced against gunfire; electrified fences; and any other fortification material not justified by the building's authorized uses. No deadline is given for existing buildings to conform.",
+   "q": "les matériaux et les éléments de fortification et de protection suivants sont prohibés sur tous les bâtiments existants ou projetés",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "police stations and banking or financial institutions"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement windows of a room other than a bedroom, or of a bedroom with a second emergency exit"
+    },
+    {
+     "p": "fortification.mirror-glass",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "police stations and banking or financial institutions"
+    },
+    {
+     "p": "fortification.electric-fence",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "police stations and banking or financial institutions"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.5.1 10)",
+   "v": "Allowed with a limit. An image-capture device or night-vision system may be installed and used outside a building only to capture scenes of the main building and its lot. Capturing scenes from an adjacent property is prohibited. The item sits in the fortification list, which exempts police stations and financial institutions.",
+   "q": "Tout captage de scènes provenant d’une propriété adjacente est prohibé",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.view-of-adjacent-property",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "police stations and banking or financial institutions"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.1.1, 3.1.2, 3.1.4, 3.1.5, 3.1.6",
+   "v": "Any unfinished, unoccupied, burned, destroyed or dangerous construction must be reported to the municipality within 48 hours of being noticed, and the site closed. Where a building is damaged, dilapidated or dangerous after a fire or other cause, the owner must obtain the permit and begin repairs or demolition within 90 days of the damage. Repairs must be finished within 12 months of the event; until then the owner must, within 48 hours, barricade the openings or surround the site with a rigid solid fence at least 1.2 m high. If demolishing, the work must be done and the lot cleaned and levelled within 6 months. A building destroyed, dangerous or having lost 50% of its assessed value must be rebuilt to the by-laws then in force; a dwelling non-conforming by type or number of units may be rebuilt to the same type and number if the permit is obtained within 12 months, without enlarging its footprint. For dangerous constructions the municipality may ask the court to order the work to the Quebec Construction Code or, with no other remedy, demolition; it may do the work at the owner's cost, a prior claim on the property.",
+   "q": "commencer les réparations à ce bâtiment ou sa démolition dans les 90 jours de la date à laquelle les dommages ont été causés",
+   "n": 90,
+   "t": [
+    {
+     "p": "damaged-building.report",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.start",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.repair-complete",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.barricade",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.demolition-complete",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuild-permit-same-type",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwellings non-conforming by type or number of units"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.1.2, 3.1.3",
+   "v": "On the site of an unfinished, unoccupied, burned, destroyed or dangerous construction, any open excavation must be surrounded by a fence at least 1.83 m high, with no openings other than gated accesses kept closed and locked when the site is unattended; the lot must be cleared and cleaned within 10 days after destruction or demolition. Separately, except for a building under construction, any open excavation, foundation or cellar must be surrounded by a solid board fence at least 1.2 m high. Even for a building under construction, no excavation or foundation may stay open more than 6 months; after that the foundations must be demolished and the excavation filled with earth.",
+   "q": "Toute excavation à ciel ouvert doit être ceinturée par une clôture d’une hauteur minimale de 1,83 mètre",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation on the site of an unfinished, unoccupied, burned, destroyed or dangerous construction"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "other open excavations, foundations or cellars"
+     },
+     "except": "a building under construction"
+    },
+    {
+     "p": "excavation-fence.max-open",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.2.1.1",
+   "v": "Any demolition site or open excavation presenting a risk must be surrounded by an opaque wood fence, or a metal fence covered with a tarp, at least 1.83 m high, with no openings other than gated accesses kept closed and locked when the site is unattended and kept until the work ends. The work must not send dust or deposits onto neighbouring lots. The lot must be cleared and fully cleaned within 10 days after the demolition.",
+   "q": "une clôture de bois opaque ou d’une clôture en métal recouvert d’une toile d’une hauteur minimale de 1,83 mètre",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "demolition sites presenting a risk"
+     }
+    },
+    {
+     "p": "site-fence.cleanup",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after demolition"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.1.2, 3.2.1.3, 3.2.1.4",
+   "v": "Once begun, demolition must continue without interruption to completion. Debris and materials that give off dust must be watered continuously during handling and covered with a weighted tarp for the whole of the work; debris may not be dropped from one storey to another but lowered by crane or cable or slid down closed chutes. Burning or burying unused demolition materials on site is forbidden; they must be stored in suitable containers or taken to a materials recycling site within 31 days of the demolition.",
+   "q": "Il est interdit de brûler ou d’enfouir sur les lieux les matériaux non utilisés provenant de la démolition en cours",
+   "t": [
+    {
+     "p": "demolition.burn-or-bury-on-site",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.remove-materials",
+     "op": "<=",
+     "val": 31,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.2",
+   "v": "Moving any permanent building of more than 10 m² from one lot to another: the receiving foundations must be built before the moving date; the move must follow the date, time and route on the certificate; the old foundations must be levelled within 7 days, and barricaded meanwhile; exterior repairs to the roof, galleries, stairs, railings and windows must be finished within 60 days of the move.",
+   "q": "Les fondations devant recevoir le bâtiment doivent être érigées avant la date prévue du déplacement",
+   "t": [
+    {
+     "p": "moved-building.level-old-foundation",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "permanent buildings over 10 m² moved to another lot"
+     }
+    },
+    {
+     "p": "moved-building.exterior-repairs",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "permanent buildings over 10 m² moved to another lot"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the municipality's copy (24 pages), last updated 4 June 2021; its amendment table is empty and the coming-into-force date is blank, so later amendments, if any, are not reflected. Fines and the officer's powers are in the permits and certificates by-law, not read. The by-law has no rule of its own on backwater valves, sump pumps, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling heights, wood stoves or chimneys, cladding, building shapes, gates, outdoor lighting, street numbers, a deadline to finish the exterior, minimum house size or water fixtures."
+}
