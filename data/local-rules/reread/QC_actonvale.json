@@ -1,0 +1,464 @@
+{
+ "key": "QC|actonvale",
+ "doc": "Ville d'Acton Vale, construction provisions: chapter 5 (articles 5.1 to 5.12) of Title III 'Dispositions générales' of the town's planning by-law, as published in the file 'chapitre-5C'",
+ "adopted": "The chapter prints neither the by-law number nor its adoption date. Article 5.2 is marked as amended by by-law 297-2016",
+ "read_on": "2026-12-25",
+ "pages": 8,
+ "articles": 12,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5.1",
+   "v": "The 'Quebec Construction Code - Chapter 1, Building, and National Building Code of Canada 1995 (modified)' is attached to the by-law and forms part of it. Amendments made to the code after the by-law came into force are part of it without a new by-law, but each takes effect only on the date council sets by resolution. Article 5.10 also refers to the 'National Building Code (1995)'.",
+   "q": "Le «Code de construction du Québec – Chapitre 1, Bâtiment et Code national du bâtiment – Canada 1995 (modifié)»",
+   "n": 1995,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter 1 - Building (National Building Code of Canada 1995, modified); later amendments on the date council sets by resolution",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "5.1",
+   "v": "Yes. Every building exempted under the provincial regulation on exemption from the Building Act, the category houses fall into, is also made subject to the Construction Code.",
+   "q": "tout bâtiment exempté en vertu du règlement provincial modifiant le Règlement sur l’exemption de l’application de la Loi sur le bâtiment est également assujetti au Code de construction",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "5.2",
+   "v": "Every main building and every enlargement of a main building must have a concrete foundation. Failing that, screwed steel piles are authorized as the foundation of a main building if a document signed by a competent professional confirms the foundation is designed with enough bearing capacity for the compression loads of the planned building. Amended by by-law 297-2016.",
+   "q": "Tout bâtiment principal et tout agrandissement à un bâtiment principal doit avoir une fondation en béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "concrete foundation",
+      "screwed steel piles with a professional's signed document"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their enlargements"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "5.2",
+   "v": "The foundation of a main building or its enlargement must be of concrete; the text does not say 'poured' and gives no thickness or depth.",
+   "q": "les pieux d’acier vrillés sont autorisés comme fondation à un bâtiment principal à la condition qu’un document, signé par un professionnel compétent",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their enlargements"
+     },
+     "except": "screwed steel piles with a professional's signed document"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "5.2",
+   "v": "Not addressed by name. The article requires 'a concrete foundation' for a main building; whether that admits concrete block reads two ways (concrete as poured concrete only, or concrete including concrete masonry), so no test is recorded. Concrete blocks are expressly allowed to enclose the crawl space under a mobile home (5.12).",
+   "q": "le bois traité sous pression, la tôle prépeinte à l’usine ou les blocs de béton"
+  },
+  {
+   "s": "guards",
+   "art": "5.3",
+   "v": "No dwelling may be occupied before the guards are installed in conformity with the Construction Code. The by-law gives no heights of its own.",
+   "q": "Aucune habitation ne peut être occupée avant que les garde-corps et les avertisseurs de fumée ne soient installés",
+   "t": [
+    {
+     "p": "guards.installed-before-occupancy",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "5.3, 5.10.6",
+   "v": "No dwelling may be occupied before smoke alarms are installed in conformity with the Construction Code. In complementary health and social service residences, each bedroom must have a smoke alarm.",
+   "q": "Chaque chambre doit être munie d’un avertisseur de fumée",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.installed-before-occupancy",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.per-bedroom",
+     "op": ">=",
+     "val": 1,
+     "unit": "per bedroom",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health and social service residences"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "5.4",
+   "v": "Every connection to the municipality's sewer system must have a backflow valve installed to the standards in force for that type of installation.",
+   "q": "Tout raccordement au système d’égout de la municipalité doit être muni d’un clapet anti refoulement",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every connection to the municipal sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.5",
+   "v": "The installations of any establishment likely to produce grease must have a grease recovery system to keep it out of the municipal sewer.",
+   "q": "doivent être munies d’un système de récupération des graisses afin d’éviter leur rejet dans le réseau d’égout",
+   "t": [
+    {
+     "p": "grease-trap",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "establishments likely to produce grease"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.6, 5.9",
+   "v": "Every excavation more than 1.5 m deep must be surrounded by a fence at least 1.2 m high so the public is safe at all times. Excavations left open after a demolition must be filled to ground level or surrounded by a fence at least 1.2 m high.",
+   "q": "Toute excavation de plus de 1,5 mètre de profondeur doit être entourée d’une clôture d’au moins 1,2 mètre de hauteur",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation strictly more than 1.5 m deep; excavations left open after demolition"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.7",
+   "v": "Every unoccupied, unfinished or unused construction must be properly closed or barricaded to prevent accidents. No delay is given.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement close ou barricadée afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.8, 5.9",
+   "v": "A construction burned or damaged to the point that it has lost more than 50% of its assessed value must be demolished, foundations included, and the lot fully cleared within six months of the fire, unless restoration or reconstruction work has started. In the meantime it must be closed or barricaded, or fenced under article 5.6. Demolition: debris kept in containers and treated against dust; burning debris on site forbidden; the lot cleaned at most fifteen days after the work ends; demolition and cleaning completed at most 60 days after the authorization is issued.",
+   "q": "doit être démolie, les fondations démolies et le terrain entièrement déblayé dans les six mois suivant l'incendie",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.demolish",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the fire",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction that lost strictly more than 50% of its assessed value"
+     },
+     "except": "restoration or reconstruction work started"
+    },
+    {
+     "p": "demolition.site-cleaned",
+     "op": "<=",
+     "val": 15,
+     "unit": "days after demolition work ends",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.completed",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the authorization",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.burning-debris",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.10",
+   "v": "Complementary health and social service residences, in addition to the National Building Code (1995): at least 7 m² of usable bedroom area per occupant, closets excluded; a closet of at least 0.6 m by 1.2 m by 2 m high per occupant; a room with a bath fitted with a shower for each group of 4 bedrooms; a room with a toilet and washbasin for each group of two bedrooms; emergency lighting at all times in exits, the main routes to them and common corridors, self-contained and to CSA C22.2 No. 141-M; a portable extinguisher rated at least 2-A, 5-B, C on each storey of a rooming house, to NFPA 10; handrails in corridors.",
+   "q": "La surface utile d'une chambre doit être d'au moins 7 m2 par occupant, cette dimension excluant les penderies",
+   "t": [
+    {
+     "p": "care-residence.bedroom-area-per-occupant",
+     "op": ">=",
+     "val": 7,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "complementary health and social service residences"
+     }
+    },
+    {
+     "p": "care-residence.extinguisher-per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "extinguisher (2-A, 5-B, C)",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "rooming houses"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "5.11.1",
+   "v": "Across the municipality, using and assembling materials to armour a building against gunfire or explosions is prohibited for any main or accessory building, except a financial institution, an art gallery or a jewellery store. In particular: bullet-resistant glass in doors and windows; steel protection plates inside or outside; bullet-resistant shutters or blast-resistant material around openings; armoured or specially reinforced doors; an observation tower. The list does not mention window bars, and no delay is given for existing buildings.",
+   "q": "est prohibé pour tout bâtiment principal ou accessoire, sauf s'il s'agit d'une institution financière, d’une galerie d’arts ou d’une bijouterie",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a financial institution, an art gallery or a jewellery store"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "5.11.2",
+   "v": "An image-capture device or night-vision system may not be installed and used outside a building whose use is other than commercial or industrial, except to capture a scene on the front of the main building and on one other side of it.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre des côtés dudit bâtiment",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other side)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ]
+     },
+     "except": "buildings in commercial or industrial use"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "5.11.3",
+   "v": "On a property in residential use, any outdoor lighting system that can be aimed by any mechanism is limited to two beams of at most 300 watts each.",
+   "q": "est limité à deux faisceaux lumineux d’une capacité maximale de 300 watts chacun",
+   "n": 300,
+   "t": [
+    {
+     "p": "outdoor-lighting.adjustable-beams",
+     "op": "<=",
+     "val": 2,
+     "unit": "beams",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "property in residential use"
+     }
+    },
+    {
+     "p": "outdoor-lighting.adjustable-beam-power",
+     "op": "<=",
+     "val": 300,
+     "unit": "W each",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "property in residential use"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "5.12",
+   "v": "Every mobile home must sit on a platform made for the purpose or on a permanent foundation. The crawl space under it must be enclosed with pressure-treated wood, factory-prepainted sheet metal or concrete blocks.",
+   "q": "Toute maison mobile doit être située sur une plate-forme destinée spécialement à cette fin ou sur une fondation permanente",
+   "t": [
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-material",
+     "op": "in",
+     "val": [
+      "pressure-treated wood",
+      "factory-prepainted sheet metal",
+      "concrete blocks"
+     ],
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the 8-page file the town publishes for chapter 5, headed 'Titre III : Dispositions générales'. The file is one chapter of a larger by-law: it prints neither the by-law's number nor its adoption date, and the administrative chapters, definitions and penalties are in other files that were not read. The reader returned the text directly and it was saved by hand without the table of contents. The table of contents lists 5.10.1 to 5.10.5 while the text also has 5.10.6. The chapter has no rule of its own on foundation depth, exposed foundations, accessory building foundations, sump pumps, downspouts, carbon monoxide alarms, sprinklers, party walls, bedroom windows, ceiling heights, wood stoves or chimneys, cladding, insulation, building shapes, factory-built homes, gates, flood zones, snow guards, water-saving fixtures, street numbers, a deadline to finish the exterior or minimum house size; some of these may be in the by-law's other chapters."
+}
