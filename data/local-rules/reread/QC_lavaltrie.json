@@ -1,0 +1,353 @@
+{
+ "key": "QC|lavaltrie",
+ "doc": "Règlement de construction numéro RRU4-2012 (administrative version updated 31 January 2024, with amendments RRU4-1-2017 and 334-2023)",
+ "adopted": "3 December 2012; in force 8 February 2013; last amendment 334-2023, 31 January 2024",
+ "read_on": "2026-12-25",
+ "pages": 23,
+ "articles": 26,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.2, 3.3",
+   "v": "No building code is adopted as a whole. The owner is made fully responsible for carrying out work to the laws, regulations and 'the various codes relating to construction' that apply. The only edition named is the National Building Code of Canada 2005, as modified by the Quebec Construction Code, and only for when guards and handrails are required on balconies, patios, galleries and stairs and what standards they must meet.",
+   "q": "garde-corps et de rampes lorsqu’exigés par le Code national du bâtiment – Canada",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted as a whole; NBC 2005 (Quebec-modified) cited for guards and handrails only",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.2",
+   "v": "No code is applied to houses by the by-law itself. The by-law states that the issue of a permit, the approval of plans and inspections by the designated officer must not be read as attesting that they conform to the laws and regulations applicable to the work. The owner must make sure the soil's bearing capacity is enough and, when required, pay for tests and inspections proving the building is not a danger.",
+   "q": "faites par le fonctionnaire désigné ne doivent pas être interprétées comme",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.3",
+   "v": "Every prefabricated (modular) building, including every mobile home, must bear the CSA (ACNOR) seal of approval. Not banned.",
+   "q": "Tout bâtiment préfabriqué (modulaire), y compris toute maison mobile, doit porter le",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-seal",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "where": "prefabricated or modular building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2.4",
+   "v": "Drinking water supply and wastewater disposal and treatment must comply with the Environment Quality Act and its regulations. The by-law sets no connection rule of its own.",
+   "q": "amendements), relatives à l'alimentation en eau potable, à l'évacuation et au traitement"
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.5",
+   "v": "Subject to particular provisions, every main building must have a foundation of poured, uniform concrete, raft foundations included. An extension of a main building may be on piers, stilts or piles, provided the extension's footprint is smaller than the main building's. The article was replaced in 2017 (RRU4-1-2017).",
+   "q": "Sous réserve de dispositions particulières, tout bâtiment principal doit être doté d’une",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "raft foundation"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "extension smaller in footprint than the main building may be on piers, stilts or piles; mobile homes may use concrete blocks"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.5",
+   "v": "Except for a raft foundation, a foundation must sit at a depth protected from frost; no depth in metres is given. A raft foundation must be designed to resist frost or be unaffected by it.",
+   "q": "une fondation radier, une fondation doit être assise à une profondeur à l’abri du gel",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "raft foundation designed for frost"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.5",
+   "v": "Concrete blocks are authorized only for setting up mobile homes. So a block foundation is not allowed for any other main building.",
+   "q": "L’utilisation de blocs de béton n’est autorisée que pour l’implantation de maisons",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "2.5",
+   "v": "The above-ground part of a main building's foundation must be at least 0.15 m (6 inches) and no more than 1.5 m, and must be covered with parging.",
+   "q": "La portion hors sol des fondations d’un bâtiment principal doit être d’au moins 0,15",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": ">=",
+     "val": 0.15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "foundation-exposed.covered",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.6, 2.7",
+   "v": "An excavation or foundation left by a demolished, deteriorated, burned or moved structure may not stay open: it must be closed or filled within thirty days unless a permit needing it is in force. A protective fence at least 1.2 m and at most 2.5 m high (counting the above-ground part of the foundation) must be put up within 24 hours and stay until the work is done. For an unfinished structure, outside periods of work, the excavation or foundation must be surrounded by an opaque fence of the same heights, and backfilled if work stops for more than thirty days without a valid permit.",
+   "q": "fondation, doit être posée autour de la cavité ou du trou dans un délai maximal de",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation.filled-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a construction permit or certificate requiring the excavation is in force"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.7",
+   "v": "The openings of an unfinished structure whose construction has been interrupted for more than thirty days, and of an abandoned structure, must be barricaded with boards or wood panels painted in a colour matching the cladding. If construction is interrupted for more than thirty days, the structure must be demolished unless a construction permit or certificate is still in force.",
+   "q": "de trente jours ainsi que les ouvertures d’un ouvrage abandonné doivent être",
+   "n": 30,
+   "t": [
+    {
+     "p": "vacant-building.barricaded-after",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.8",
+   "v": "A structure destroyed, become dangerous, or having lost at least half its value through fire or another cause must be demolished, unless it can be repaired and a complete permit application for that has been filed. A structure with one component that is a risk must have corrective work. Rebuilding or repair follows the planning by-laws in force at that time. No deadline in days is given.",
+   "q": "valeur par suite d’un incendie ou de quelque autre cause, doit être démoli à moins qu’il"
+  },
+  {
+   "s": "fortification",
+   "art": "2.9",
+   "v": "Using, assembling, installing or keeping materials or components to armour or fortify a building against gunfire, explosives, vehicle impact or other assault is prohibited across the town. The listed items include laminated (H-6) or specially reinforced glass, polycarbonate or plexiglas, steel protective shutters, armoured or specially reinforced steel doors, steel protective plates, walls of armoured steel or reinforced concrete specially reinforced against such impacts, observation posts on a roof and watchtowers, and ballistic materials. They are allowed where the Construction Code calls for them as a safety measure, notably for fire, and for financial institutions and exchange offices (not pawnshops), cash transport firms, police stations and detention facilities, shelters for victims of violence, jewellers, dangerous goods uses, public services, and vaults inside a business, bank machines and shooting ranges. Authorized elements must be completely dismantled within six months after the use ends.",
+   "q": "de composantes en vue d’assurer le blindage ou la fortification, en tout ou en partie,",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where the Construction Code requires the element for safety; financial institutions, cash transport, police and detention, shelters, jewellers, dangerous goods, public services, vaults, bank machines, shooting ranges"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.9",
+   "v": "Not mentioned. The fortification article lists observation and surveillance posts built on a roof and watchtowers, but says nothing about cameras.",
+   "q": "Postes d’observation et de surveillance de lieux non touristiques aménagés",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.1",
+   "v": "Exterior cladding of walls, soffits and fascias must be built and kept so as to stop any air or water infiltration and so each type of cladding of a given colour keeps a uniform look. Rust on metal, crumbling or spalling brick and stone, degraded mortar joints, cracked stucco, peeling paint and buckling cladding are deemed not to comply. Metal cladding must be protected by paint or a coating and fixed solidly; cedar may stay natural. This is an upkeep rule; it does not list permitted or banned materials.",
+   "q": "Les revêtements extérieurs des murs, des soffites et facias doivent être construits et"
+  },
+  {
+   "s": "balcony",
+   "art": "3.2, 3.3",
+   "v": "All parts of roofs, including metal work, gutters and rain leaders, must be kept in good condition and repaired or replaced as needed. Balconies, patios, galleries, outside or inside stairs and any projecting construction must be kept in good condition, repaired or replaced as needed, and maintained to keep a clean look.",
+   "q": "Les balcons, patios, galeries, escaliers extérieurs ou intérieurs et, en général, toute"
+  },
+  {
+   "s": "guards",
+   "art": "3.3",
+   "v": "Balconies, patios, galleries and outside or inside stairs must have guards and handrails when the National Building Code of Canada 2005 requires them, and these must then meet that code's standards as modified by the Quebec Construction Code. The by-law gives no heights of its own.",
+   "q": "modifiées par la section III du chapitre I du Code de construction (R.R.Q., c. B-1.1, r.2)",
+   "t": [
+    {
+     "p": "guards.per-code",
+     "op": "=",
+     "val": "NBC 2005 as modified by Quebec",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1, 4.1",
+   "v": "Anyone who must supply plans and specifications must respect the Architects Act and the Engineers Act; the owner is fully responsible for having plans prepared and signed accordingly. Offences are subject to the penalties of the by-law on the management of planning by-laws, RRU5-2012 (article replaced in 2024).",
+   "q": "une infraction et est alors assujetti aux dispositions et pénalités du Règlement relatif à"
+  }
+ ],
+ "notes": "The copy read is an administrative version that says it has no official value. It is a short by-law of 26 articles. It has no rule of its own on backwater valves, sump pumps, smoke alarms, sprinklers, party walls, wood stoves, insulation, mobile home sizes or work deadlines. Penalties are in by-law RRU5-2012."
+}

@@ -1,0 +1,691 @@
+{
+ "key": "QC|contrecoeur",
+ "doc": "Règlement U-400 relatif à la construction, replacing by-law 860-1-2009 (the copy online is the draft: its file title reads 'Projet de règlement' and its adoption dates are blank)",
+ "adopted": "not shown: the copy ends 'Ville de Contrecœur, le XX 2025' with the lines for adoption and coming into force left blank",
+ "read_on": "2026-12-25",
+ "pages": 28,
+ "articles": 49,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3, 44 to 46",
+   "v": "The Quebec Construction Code, Chapter I, Building, with the National Building Code of Canada 2010 (modified), and all its annexes and amendments at the date the by-law comes into force, is made part of the by-law, with the town's adaptations in section 10. A later amendment to the Code takes effect only when the council adopts an amending by-law. Where the Code and the by-law conflict, the by-law applies. The National Farm Building Code 1995 is also made part of it. The fire code reference in the Code is replaced by the town's own fire prevention by-law 1029-2015.",
+   "q": "Canada 2010 (modifié).",
+   "n": 2010,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I (NBC 2010 modified)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4, 44",
+   "v": "Yes. Anyone who prepares plans or carries out construction work must comply with the codes. The by-law rewrites the Code's scope so that it applies to all construction work on a building, including buildings and equipment the Building Act exempts, anywhere in the town, unless the planning by-laws say otherwise.",
+   "q": "construction d’un bâtiment et de tout équipement exempté par",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "17, 18",
+   "v": "A main building, or an extension of more than 20 m², must rest on continuous foundations with suitable footings, protected from frost. An extension of 20 m² or less may rest on piles, stilts or a continuous foundation. Any other type of foundation may be accepted if approved by an engineer. The only materials authorized for foundations are monolithic concrete poured in place and steel; piles and stilts must be wood, concrete, stone, steel or similar.",
+   "q": "Un bâtiment principal ou l’agrandissement de plus de 20 mètres",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building or extension over 20 m2"
+     },
+     "except": "another type approved by an engineer; existing block foundation extended once by at most 50 m2"
+    },
+    {
+     "p": "foundation.continuous-below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building or extension over 20 m2"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "17, 46(17°)",
+   "v": "Foundations must be protected from frost; no depth in metres is given. The by-law rewrites Code sentence 9.12.2.2 7) so the foundation depth rules do not apply to decks and other accessible exterior platforms of at most 1 storey and 55 m², no more than 2 m from finished ground to the top of the joists, carrying no roof and not attached to another structure (unless differential movement is shown not to matter).",
+   "q": "des *fondations* ne s’appliquent pas aux terrasses ou à",
+   "n": 55,
+   "t": [
+    {
+     "p": "deck.exempt-from-foundation-depth.area",
+     "op": "<=",
+     "val": 55,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "deck of one storey, at most 2 m high, with no roof, not attached to another structure"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "18",
+   "v": "Not allowed for new foundations: only monolithic poured concrete and steel are authorized. Exception: a building that exists when the by-law comes into force and already has concrete block foundations may be extended by at most 50 m², once only.",
+   "q": "déjà en blocs de béton et qui fait l’objet d’un agrandissement d’au",
+   "n": 50,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one extension of at most 50 m2 to a building that already had block foundations"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "17",
+   "v": "A garage detached from the main building must rest on a concrete slab or on a continuous foundation with footings protected from frost. A carport must rest on piles, stilts or a continuous foundation. For any other accessory or temporary building, no foundation is required.",
+   "q": "Pour tout autre bâtiment accessoire ou temporaire non mentionné",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous foundation below frost"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garage"
+     }
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "accessory buildings other than a detached garage or carport"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "18",
+   "v": "Any drainage system around a residential or commercial building must have at least two vertical access and cleaning stacks joined to the drain by a Y, at opposite front and rear corners, in non-perforated 100 mm PVC to BNQ 3624-130 or CSA B182.1, with screw caps. The drain must be rigid perforated 100 mm PVC, smooth inside and out, with seven perforations spaced at 300 mm, and must not be wrapped in a geotextile filter. Corners use 45° elbows. The drain must lie under at least 300 mm of clean stone, sloped away from the foundation, wrapped in an impermeable separation membrane.",
+   "q": "deux cheminées d’accès et de nettoyage verticales raccordées",
+   "t": [
+    {
+     "p": "foundation-drain.cleanouts",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain.diameter",
+     "op": "=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain.stone-cover",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain.geotextile-sock",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "20, 21",
+   "v": "No owner or occupant of a building less than 75 m from the street line may fit the main building with a septic installation along streets where public sewer pipes have been installed. Owners along streets with public sewers must connect within 90 days after construction or after a notice of non-conformity from the town. Non-conforming existing septic installations must be removed or emptied and filled with inert material at the owner's cost.",
+   "q": "raccorder sa propriété, dans un délai de quatre-vingt-dix (90) jours",
+   "n": 90,
+   "t": [
+    {
+     "p": "must-connect.sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building within 75 m of a street with a public sewer"
+     }
+    },
+    {
+     "p": "must-connect.within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "22, 23",
+   "v": "Where a sanitary sewer exists, every owner must install one or more check valves on a secondary pipe receiving wastewater from all fixtures in basements and cellars, including floor drains, retention pits, interceptors and tanks. The valve must never be installed directly in a floor drain's outlet pipe, and none may be installed on a building drain. A branch fitted with a valve must not receive rainwater or wastewater from upper floors. The valve must be kept working and accessible. If the owner did not install valves within 12 months from 1 September 2015 and keep them working, the town is not liable for sewer backup damage.",
+   "q": "d’immeuble doit y installer une ou des soupapes de retenue sur une",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where a sanitary sewer exists; branches serving basement and cellar fixtures"
+     }
+    },
+    {
+     "p": "backwater-valve.on-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "24",
+   "v": "A toilet in a new building, or one replaced during alteration or renovation work, must use at most 6 litres per flush.",
+   "q": "fournir un débit d’eau d’au plus 6 litres par chasse d’eau",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new buildings and replaced toilets"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "25",
+   "v": "Any building whose sloped roof could send snow or ice sliding toward a street, a lane or a private or public parking area must have snow guards solidly attached to the wall or roof.",
+   "q": "pourvu de garde neige solidement attaché au mur ou à la toiture, de",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed onto a street, lane or parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "26",
+   "v": "Any building on or less than 3 m from the street line must have gutters to collect roof water, and the downspout must end less than 0.30 m from the ground.",
+   "q": "Tout immeuble érigé sur ou à moins de trois (3) mètres de la ligne",
+   "n": 3,
+   "t": [
+    {
+     "p": "gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building on or within 3 m of the street line"
+     }
+    },
+    {
+     "p": "downspouts.end-above-ground",
+     "op": "<=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building on or within 3 m of the street line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "27",
+   "v": "Using, assembling and keeping materials to armour and fortify a construction against gunfire, explosives, vehicle impact or other assault is prohibited, except for government detention centres, government administrative and specialized service establishments, energy and communication transformer and transmission stations, and banks. Notably prohibited: laminated (H-6) or other bullet-proof glazing in windows and doors; bullet-proof plates or shutters around openings; walls of steel, armoured or not, specially reinforced against gunfire; armoured or specially reinforced doors; a watchtower or observation post on the lot; and metal grilles or bars at the access, doors or windows, except those of the basement or cellar. Non-conforming constructions must be rebuilt or repaired within six months of the by-law coming into force.",
+   "q": "construction en vue d'assurer le blindage et la fortification d'une",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "government detention centres, government establishments, energy and communication stations, banks"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "openings other than basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "27",
+   "v": "Not mentioned. The fortification article prohibits a watchtower or observation post but says nothing about cameras.",
+   "q": "6° l'installation ou le maintien sur l'emplacement d'une tour de",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "28 to 31",
+   "v": "Each mobile home site must have a level platform designed to carry the home in every season without settling. Hitch and transport gear must be removed, and the skirt closed, within thirty days of placing the unit. Every mobile home must have a skirt from the underside of the unit to the ground with a removable panel at least 1.0 m wide and 0.60 m high, finished with a protective coating. The ground floor may be at most 1.50 m above the centre of the street. It must be connected to municipal water and sewer or, where applicable, to a drinking water source and a septic tank, under the town's supervision and protected from frost. No minimum size is set.",
+   "q": "et ayant un panneau amovible d’au moins 1,0 mètre de largeur et",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "mobile-homes.skirting-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 1.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.floor-above-street-centre",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "32, 38",
+   "v": "Any unoccupied, unfinished or unused construction must be properly closed or barricaded. The owner of a vacant building must close it so no one can get in through doors, windows, roof access, hatches or chimneys; otherwise the town may close it itself. The grounds of an unoccupied building may never be used for parking.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "34 to 37",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished and the lot fully cleaned. An open foundation with no building permit must be the subject of a building or demolition permit application within three months after the building's destruction or the complete stop of work. A construction destroyed or damaged in a disaster may be rebuilt to the by-laws, with proof of the soundness and safety of the structure. The town may order a non-conforming building made conforming or demolished within a time it sets, of at most 90 days, and may itself remove a dangerous condition if the owner does not.",
+   "q": "permis de construction ou de démolition dans les trois (3) mois",
+   "n": 3,
+   "t": [
+    {
+     "p": "damaged-building.permit-application-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation after destruction or stopped work"
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "33",
+   "v": "No deadline in this by-law. The owner, creditor or buyer of an unfinished construction must complete the work within the times set by the permits and certificates by-law.",
+   "q": "inachevée a l’obligation de procéder au parachèvement des travaux"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "42",
+   "v": "Any open foundation for which a building permit has been issued must be surrounded by a temporary safety fence at least 1.50 m high, as must any excavation or pool under construction that can hold water. After a destruction or demolition the lot must be cleared and fully cleaned within thirty days after the work ends.",
+   "q": "construction a été émis, doit être entourée d’une clôture de sécurité",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "42",
+   "v": "Every construction site must be clean and well kept at all times. Where work is done less than three metres from the right-of-way of a road, or when the town's technical services judge it fitting for public safety, the site must be closed off and every measure taken to protect the public.",
+   "q": "Lorsque les travaux sont exécutés à moins de trois (3) mètres de",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 3 m of a road right-of-way"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "43",
+   "v": "Permitted works in a floodplain must follow flood-proofing rules: no opening (window, basement window, access door, garage) and no ground floor may be reached by the 100-year flood; drains must have check valves; a study must show any structure below the 100-year flood level can resist it (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill must be limited to immediate protection, with an average slope not below 33⅓% (1 vertical to 3 horizontal). Where no 100-year level was established, the highest level reached by the reference flood plus 30 centimetres is used.",
+   "q": "2° Aucun plancher de rez-de-chaussée ne peut être atteint par la",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain"
+     }
+    },
+    {
+     "p": "flood-zone.freeboard-where-no-100-year-level",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain mapped without a 100-year level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "46(9°, 10°, 18°, 19°)",
+   "v": "The by-law adds to the Code's carbon monoxide alarm rules: an alarm installed outside the bedrooms must be less than 5 m from each bedroom door, measured along corridors and doorways, and there must be one on the storey of the fuel-burning appliance. Where several alarms are required in a dwelling, they must be wired together so all sound when one does.",
+   "q": "« b)  s’il est installé à l’extérieur, à moins de 5 mètres de",
+   "n": 5,
+   "t": [
+    {
+     "p": "co-alarms.distance-to-bedroom-door",
+     "op": "<=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "co-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling needing more than one alarm"
+     }
+    },
+    {
+     "p": "co-alarms.on-appliance-storey",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fire-access",
+   "art": "46(4° to 7°, 14°, 16°)",
+   "v": "Added to the Code: a priority access route around the whole perimeter is required for a new building of more than 2,000 m² (and existing ones on alteration), reducible to 75% of the perimeter in listed cases; the route must be at most 10 m from the façade and a street counts if at most 15 m away. Every building in an integrated project needs an access route to its main entrance. Under Part 9, an exterior passage at least 1 m wide, usable in all weather and linking all exits to an access route or public road, is required for any building of more than 2 storeys or more than 300 m² in building area. Fire department connections must be near the street entrance, 450 to 1,200 mm above ground, with a 100 mm Storz coupling on risers over 64 mm.",
+   "q": "bâtiment de plus de 2 étages ou d’une aire de bâtiment",
+   "n": 300,
+   "t": [
+    {
+     "p": "fire-access.exterior-passage-width",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "Part 9 building of more than 2 storeys or more than 300 m2 in building area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "46(8°, 13°)",
+   "v": "The Code's window protection rule (9.8.8.1 6)) is rewritten: protection is not needed where the only opening part larger than 100 by 380 mm is more than 450 mm above the finished floor, or where the window sill is more than 450 mm above the finished floor on one side. Handrails must end so as not to obstruct pedestrians and return to the wall, floor or a post; a handrail is required on the wall of a stair or ramp when one side is protected by a guard.",
+   "q": "si l’appui de la fenêtre est situé à plus de 450 mm",
+   "n": 450
+  },
+  {
+   "s": "other",
+   "art": "46(1° to 3°, 11°, 12°, 15°)",
+   "v": "Other changes to the Code: a fire alarm system is required for a bar or restaurant holding more than 100 people, a building with an ambulatory clinic, a care establishment other than a single-family seniors' residence, and sleeping accommodation other than dwellings, care occupancies and family-type resources housing at most 9 people; flow detectors on a standpipe system must be tied to the fire alarm. The barrier-free path at an entrance is not required where the entrance floor is more than 600 mm above or below each dwelling's floor or the adjacent ground. The door resistance-to-forced-entry rules apply to swinging entrance doors of dwellings and of a garage attached to a dwelling.",
+   "q": "« g) un débit de boissons ou un restaurant dont le nombre de"
+  },
+  {
+   "s": "other",
+   "art": "47",
+   "v": "Work must comply with the codes and the by-law or with an authorized alternative solution. A request for an alternative solution for a building exempt under the Building Act must be authorized by the town, after review by a four-person technical committee including the heads of planning and fire prevention; the owner supplies the evidence and, at the end, a professional's report that the work matches the approved solution.",
+   "q": "Le projet est soumis à un comité technique formé de quatre"
+  },
+  {
+   "s": "other",
+   "art": "16",
+   "v": "Fines run per day: $100 to $1,000 for a person and $200 to $2,000 for a company on a first offence; $200 to $2,000 and $400 to $4,000 on each repeat.",
+   "q": "100,00 $ et d’au plus 1 000,00 $ lorsqu’il s’agit d’une personne"
+  }
+ ],
+ "notes": "Important: the only copy online is a draft. The file is titled 'Projet de règlement U-400', it ends 'Ville de Contrecœur, le XX 2025', and the dates of adoption and coming into force are blank, so this text may not be in force or may differ from what was adopted. It would replace by-law 860-1-2009. Articles 19, 21 and 45 lost their numbers in the copy and were placed by order. Article 40 refers to articles 43, 44 and 45 for work done by the town, which does not match the numbering in this copy. The by-law has no rule of its own on sump pumps, sprinklers for houses, party walls, wood stoves, insulation, factory-built homes or cladding."
+}
