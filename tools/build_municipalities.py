@@ -61,6 +61,19 @@ for prov, rows in EXTRA.items():
     for name, lat, lon in rows:
         if not any(k[1] == prov and slug(k[0]) == slug(name) for k in places):
             places[(name, prov)] = {'name': name, 'prov': prov, 'lat': lat, 'lon': lon, 'pop': None, 'approx': True}
+# A place whose by-law on record belongs to a namesake elsewhere in the province: the point moves to the town that wrote it
+# (the regional county named in the by-law text, or the town's own website, says which one). Points from the Commission de
+# toponymie du Québec. After a move the outline in data/boundaries.json must be rebuilt; until then the place shows as a dot.
+MOVE = {
+    ('Saint-Elzéar', 'QC'): (48.15, -65.4),        # MRC de Bonaventure, not La Nouvelle-Beauce
+    ('Sainte-Monique', 'QC'): (46.1589, -72.5369), # MRC de Nicolet-Yamaska, not Lac-Saint-Jean-Est
+    ('Saint-Prosper', 'QC'): (46.6167, -72.2833),  # Saint-Prosper-de-Champlain (Les Chenaux), not Les Etchemins
+    ('Saint-Henri', 'QC'): (46.7, -71.0667),       # the municipality in Bellechasse, not the Montréal neighbourhood
+    ('Saint-Boniface', 'QC'): (46.5, -72.8167),    # the municipality in Maskinongé (Mauricie)
+    ('Lac-Simon', 'QC'): (45.88, -75.0917),        # the municipality in Papineau
+}
+for k, (lat, lon) in MOVE.items():
+    if k in places: places[k].update(lat=lat, lon=lon)
 out = []
 for (name, prov), p in places.items():
     d = DIR.get((name, prov))
