@@ -2127,7 +2127,7 @@
    "id": "p3-nc-combustible-cladding",
    "group": "p3-noncombustible-envelope",
    "title": "Combustible cladding on noncombustible buildings",
-   "plain": "Combustible exterior cladding is allowed if the building is 3 storeys or less or sprinklered throughout, and the wall assembly tested to CAN/ULC-S134 keeps flaming within 5 m above the opening and heat flux at 35 kW/m² or less measured 3.5 m above it.",
+   "plain": "Combustible exterior cladding is allowed if the building is 3 storeys or less or sprinklered throughout, and the wall assembly tested to CAN/ULC-S134 keeps flaming within 5 m above the opening and heat flux at 35 kW/m² or less measured 3.5 m above it. A wall assembly built to Section D-6 of Appendix D counts as meeting the test limits without testing.",
    "when": [
     {
      "fact": "construction",
@@ -2136,7 +2136,7 @@
    ],
    "require": [
     {
-     "manual": "3 storeys or less, or sprinklered throughout; CAN/ULC-S134 results within limits."
+     "manual": "3 storeys or less, or sprinklered throughout; CAN/ULC-S134 results within limits, or assembly built to Section D-6 of Appendix D."
     }
    ],
    "overridden_by": [
@@ -2145,7 +2145,8 @@
    "source": {
     "article": "3.1.5.5.",
     "sentences": [
-     "(1)"
+     "(1)",
+     "(4)"
     ]
    }
   },
@@ -2199,7 +2200,7 @@
    "id": "p3-nc-combustible-wall-components",
    "group": "p3-noncombustible-envelope",
    "title": "Other combustible parts in exterior walls",
-   "plain": "Other combustible parts may be used in an exterior wall if the building is 3 storeys or less or sprinklered throughout, and the wall assembly either meets the CAN/ULC-S134 limits of Clause 3.1.5.5.(1)(b) or is faced with masonry or concrete at least 25 mm thick.",
+   "plain": "Other combustible parts may be used in an exterior wall if the building is 3 storeys or less or sprinklered throughout, and the wall assembly either meets the CAN/ULC-S134 limits of Clause 3.1.5.5.(1)(b), is built to Section D-6 of Appendix D, or is faced with masonry or concrete at least 25 mm thick.",
    "when": [
     {
      "fact": "construction",
@@ -2208,13 +2209,14 @@
    ],
    "require": [
     {
-     "manual": "3 storeys or less, or sprinklered throughout; tested assembly or 25 mm masonry or concrete facing."
+     "manual": "3 storeys or less, or sprinklered throughout; tested assembly, assembly built to Section D-6 of Appendix D, or 25 mm masonry or concrete facing."
     }
    ],
    "source": {
     "article": "3.1.5.6.",
     "sentences": [
-     "(1)"
+     "(1)",
+     "(2)"
     ]
    }
   },
@@ -5697,11 +5699,11 @@
    "id": "p3-closure-wired-glass-untested",
    "group": "p3-closures",
    "title": "Appendix D wired glass needs no test",
-   "plain": "Wired glass assemblies described in Appendix D may be used as closures in vertical fire separations without a closure fire test.",
+   "plain": "Wired glass assemblies described in Appendix D may be used as closures in vertical fire separations rated 1 h or less without a closure fire test, where fixed wired glass is allowed by Sentence 3.1.8.16.(1).",
    "when": [],
    "require": [
     {
-     "manual": "Check the assembly matches Appendix D."
+     "manual": "Check the assembly matches Appendix D and the fire separation is rated 1 h or less."
     }
    ],
    "source": {
@@ -5882,7 +5884,7 @@
    "id": "p3-fire-damper-waived-branch",
    "group": "p3-dampers",
    "title": "Branch ducts that need no fire damper",
-   "plain": "No fire damper is needed for noncombustible branch ducts (melting point above 760°C) that are at most 0.013 m² and serve only air-conditioning or heating units discharging at most 1.2 m above the floor, or extend at least 500 mm into upward negative-pressure exhaust risers (Article 3.6.3.4.), or each exhaust straight outdoors from the top of a vertical service space they are separated from.",
+   "plain": "No fire damper is needed for a noncombustible branch duct (melting point above 760°C) that: is at most 0.013 m² in cross-section and serves only air-conditioning units, or combined air-conditioning and heating units, discharging air at most 1.2 m above the floor; or extends at least 500 mm into an exhaust riser under negative pressure with upward airflow (Article 3.6.3.4.); or passes through the separation around a vertical service space and exhausts on its own straight outdoors at the top of that space.",
    "when": [],
    "require": [
     {
@@ -7094,13 +7096,8 @@
    "id": "p3-fireblock-floor-roof-unsprinklered",
    "group": "p3-fire-blocks",
    "title": "Unsprinklered combustible floor and roof spaces",
-   "plain": "Horizontal concealed spaces in combustible floor or roof assemblies without sprinklers must be divided into compartments of at most 600 m² and 60 m in any dimension if exposed materials have a flame-spread rating of 25 or less, or at most 300 m² and 20 m otherwise. Crawl spaces follow Article 3.1.11.6.",
-   "when": [
-    {
-     "fact": "sprinklered",
-     "is": false
-    }
-   ],
+   "plain": "Horizontal concealed spaces in combustible floor or roof assemblies that have no sprinklers inside the space must be divided into compartments of at most 600 m² and 60 m in any dimension if exposed materials have a flame-spread rating of 25 or less, or at most 300 m² and 20 m otherwise. This applies even in a sprinklered building if the space itself is not sprinklered. Crawl spaces follow Article 3.1.11.6.",
+   "when": [],
    "require": [
     {
      "manual": "Compartment area and dimension limits by flame-spread rating."
@@ -9345,7 +9342,7 @@
    "id": "p3-size-a1-1storey-limited-sprinklered-ratings",
    "group": "p3-size-assembly",
    "title": "Group A, Division 1: fire ratings under the one storey, limited area, sprinklered option",
-   "plain": "Under this option: floors must be fire separations rated 45 min or heavy timber; loadbearing walls, columns and arches rated as what they support or heavy timber.",
+   "plain": "Under this option: floors must be fire separations that are rated at least 45 min or are heavy timber. Loadbearing walls, columns and arches must be rated at least as high as what they support, or be heavy timber.",
    "when": [
     {
      "fact": "group",
@@ -9397,9 +9394,7 @@
      "unit": "storeys"
     },
     {
-     "fact": "occupant_load",
-     "max": 300,
-     "unit": "persons"
+     "manual": "Occupant load of the auditorium floor at most 300."
     },
     {
      "manual": "No part of the auditorium floor more than 5 m above or below grade."
@@ -10983,7 +10978,7 @@
    "id": "p3-size-a3-2storey-sprinklered-ratings",
    "group": "p3-size-assembly",
    "title": "Group A, Division 3: fire ratings under the up to 2 storeys, sprinklered option",
-   "plain": "Under this option: floors must be fire separations rated at least 1 h, mezzanines at least 1 h; arches may be heavy timber.",
+   "plain": "Under this option: floors must be fire separations rated at least 1 h, and mezzanines at least 1 h. Loadbearing walls, columns and arches must be rated at least as high as what they support, but arches may be heavy timber.",
    "when": [
     {
      "fact": "group",
@@ -11627,7 +11622,7 @@
    "id": "p3-size-b1-sprinklered-any",
    "group": "p3-size-care",
    "title": "Group B, Division 1: any height and area, sprinklered",
-   "plain": "A Group B, Division 1 (detention, such as jails) building of any height and area must be noncombustible and sprinklered throughout.",
+   "plain": "A Group B, Division 1 (detention, such as jails) building must be noncombustible and sprinklered throughout, whatever its height and area, unless it fits the smaller-building option in Article 3.2.2.37.",
    "when": [
     {
      "fact": "group",
@@ -11834,7 +11829,7 @@
    "id": "p3-size-b2-sprinklered-any",
    "group": "p3-size-care",
    "title": "Group B, Division 2: any height and area, sprinklered",
-   "plain": "A Group B, Division 2 (treatment, such as hospitals) building of any height and area must be noncombustible and sprinklered throughout.",
+   "plain": "A Group B, Division 2 (treatment, such as hospitals) building must be noncombustible and sprinklered throughout, whatever its height and area, unless it fits one of the smaller-building options in Articles 3.2.2.39. to 3.2.2.41.",
    "when": [
     {
      "fact": "group",
@@ -12221,7 +12216,7 @@
    "id": "p3-size-b3-sprinklered-any",
    "group": "p3-size-care",
    "title": "Group B, Division 3: any height and area, sprinklered",
-   "plain": "A Group B, Division 3 (care, such as care homes) building of any height and area must be noncombustible and sprinklered throughout.",
+   "plain": "A Group B, Division 3 (care, such as care homes) building must be noncombustible and sprinklered throughout, whatever its height and area, unless it fits one of the smaller-building options in Articles 3.2.2.43. to 3.2.2.46.",
    "when": [
     {
      "fact": "group",
@@ -12784,7 +12779,7 @@
    "id": "p3-size-c-sprinklered-any",
    "group": "p3-size-residential",
    "title": "Group C: any height and area, sprinklered",
-   "plain": "A Group C (residential) building of any height and area must be noncombustible and sprinklered throughout.",
+   "plain": "A Group C (residential) building must be noncombustible and sprinklered throughout, whatever its height and area, unless it fits one of the smaller-building options in Articles 3.2.2.48. to 3.2.2.55.",
    "when": [
     {
      "fact": "group",
@@ -12805,7 +12800,9 @@
    "overridden_by": [
     "p3-size-c-multilevel-units",
     "p3-size-c-12storey-sprinklered",
-    "p3-size-c-6storey-noncombustible-sprinklered"
+    "p3-size-c-6storey-noncombustible-sprinklered",
+    "p3-size-c-noncombustible-3-storeys",
+    "p3-size-c-sprinklered-6-storeys"
    ],
    "source": {
     "article": "3.2.2.47.",
@@ -15525,7 +15522,7 @@
    "id": "p3-size-d-any-size",
    "group": "p3-size-business",
    "title": "Group D, any height and area",
-   "plain": "A Group D (business and personal services) building that does not use one of the smaller-building options (Articles 3.2.2.57. to 3.2.2.65.) may be of any height and area, but must be sprinklered throughout and of noncombustible construction (Article 3.2.2.16. allows a heavy timber roof).",
+   "plain": "A Group D (business and personal services) building that does not use one of the smaller-building options (Articles 3.2.2.57. to 3.2.2.65.) may be of any height and area, but must be sprinklered throughout (Articles 3.2.2.7. and 3.2.2.18. adjust this where occupancies are stacked) and of noncombustible construction (Article 3.2.2.16. allows a heavy timber roof).",
    "when": [
     {
      "fact": "group",
@@ -20343,7 +20340,7 @@
    "source": {
     "article": "3.2.2.75.",
     "sentences": [
-     "(2)"
+     "(1)"
     ]
    }
   },
@@ -20664,6 +20661,7 @@
    "source": {
     "article": "3.2.2.77.",
     "sentences": [
+     "(1)",
      "(2)"
     ]
    },
@@ -20974,7 +20972,7 @@
      "manual": "Mezzanines, if combustible: rated at least 45 min"
     },
     {
-     "manual": "Roof assembly, if combustible: rated at least 45 min"
+     "manual": "Roof assembly, if combustible: rated at least 45 min; no rating needed on a 1-storey building with a fire-retardant-treated wood roof system (Article 3.1.14.1.)"
     },
     {
      "manual": "Loadbearing walls, columns and arches supporting a rated assembly: at least 45 min, or noncombustible"
@@ -21197,6 +21195,7 @@
    "source": {
     "article": "3.2.2.79.",
     "sentences": [
+     "(1)",
      "(2)"
     ]
    },
@@ -21696,6 +21695,7 @@
    "source": {
     "article": "3.2.2.81.",
     "sentences": [
+     "(1)",
      "(2)"
     ]
    },
@@ -22920,6 +22920,7 @@
    "source": {
     "article": "3.2.2.84.",
     "sentences": [
+     "(1)",
      "(2)"
     ]
    },
@@ -24345,12 +24346,18 @@
    "id": "p3-size-f3-1-storey-area-1-street",
    "group": "p3-size-industrial",
    "title": "Area limit facing 1 street",
-   "plain": "Under Article 3.2.2.89., a Group F, Division 3 (low-hazard industrial) building facing 1 street must have a building area of 5 600 m² or less.",
+   "plain": "Under Article 3.2.2.89., a 1-storey Group F, Division 3 (low-hazard industrial) building of heavy timber or noncombustible construction facing 1 street must have a building area of 5 600 m² or less.",
    "when": [
     {
      "fact": "group",
      "is": [
       "F3"
+     ]
+    },
+    {
+     "fact": "storeys",
+     "is": [
+      1
      ]
     },
     {
@@ -24378,12 +24385,18 @@
    "id": "p3-size-f3-1-storey-area-2-streets",
    "group": "p3-size-industrial",
    "title": "Area limit facing 2 streets",
-   "plain": "Under Article 3.2.2.89., a Group F, Division 3 (low-hazard industrial) building facing 2 streets must have a building area of 7 000 m² or less.",
+   "plain": "Under Article 3.2.2.89., a 1-storey Group F, Division 3 (low-hazard industrial) building of heavy timber or noncombustible construction facing 2 streets must have a building area of 7 000 m² or less.",
    "when": [
     {
      "fact": "group",
      "is": [
       "F3"
+     ]
+    },
+    {
+     "fact": "storeys",
+     "is": [
+      1
      ]
     },
     {
@@ -24411,12 +24424,18 @@
    "id": "p3-size-f3-1-storey-area-3-streets",
    "group": "p3-size-industrial",
    "title": "Area limit facing 3 streets",
-   "plain": "Under Article 3.2.2.89., a Group F, Division 3 (low-hazard industrial) building facing 3 streets must have a building area of 8 400 m² or less.",
+   "plain": "Under Article 3.2.2.89., a 1-storey Group F, Division 3 (low-hazard industrial) building of heavy timber or noncombustible construction facing 3 streets must have a building area of 8 400 m² or less.",
    "when": [
     {
      "fact": "group",
      "is": [
       "F3"
+     ]
+    },
+    {
+     "fact": "storeys",
+     "is": [
+      1
      ]
     },
     {
@@ -25634,7 +25653,7 @@
    "id": "p3-exterior-exit-door-other-compartment",
    "group": "p3-exposure-within-building",
    "title": "Openings near an exterior exit door of another fire compartment",
-   "plain": "If an opening in one fire compartment is less than 3 m, measured horizontally, from an exterior exit door of a different fire compartment, and their exterior walls meet at an outside angle under 135°, protect that opening as the next rule describes (glass block, wired glass or a rated closure). Sentence 3.4.4.3.(1) may permit otherwise.",
+   "plain": "If an opening in one fire compartment is within 3 m, measured horizontally, of an exterior exit door of a different fire compartment, and their exterior walls meet at an outside angle under 135°, protect that opening with glass block, wired glass or a rated closure (see the protection types rule). Sentence 3.4.4.3.(1) may permit otherwise.",
    "when": [],
    "require": [
     {
@@ -25681,11 +25700,11 @@
    "id": "p3-facing-openings-between-compartments",
    "group": "p3-exposure-within-building",
    "title": "Openings in walls of two fire compartments facing each other",
-   "plain": "Where exterior walls of two fire compartments are parallel or meet at under 135° (measured outside), facing unprotected openings must be at least Do apart. Do, from the formula in Sentence 3.2.3.14.(1), equals the larger required limiting distance when the walls face squarely, shrinks as the angle widens, and is never under 1 m.",
+   "plain": "Where exterior walls of two fire compartments are parallel or meet at under 135° (measured outside), facing unprotected openings must be at least Do apart. Do = 2D − (angle ÷ 90 × D), where D is the larger required limiting distance of the two faces. So Do is twice D for parallel walls facing each other (angle 0°), equals D at a 90° corner, and is never under 1 m.",
    "when": [],
    "require": [
     {
-     "manual": "Compute Do from the larger required limiting distance and the angle between the faces; minimum 1 m."
+     "manual": "Compute Do = 2D − (angle/90 × D) from the larger required limiting distance D and the angle between the faces (0° for parallel facing walls); minimum 1 m."
     }
    ],
    "source": {
@@ -26055,7 +26074,7 @@
    "id": "p3-walkway-heavy-timber",
    "group": "p3-links-between-buildings",
    "title": "Heavy timber walkways at ground level",
-   "plain": "Such a walkway may instead be of heavy timber construction if it is at ground level and at least 50% of the area of any enclosing perimeter walls is open to the outdoors.",
+   "plain": "A walkway connected to a building that must be noncombustible, or to a building or part allowed to be of encapsulated mass timber construction, may instead be of heavy timber construction if it is at ground level and at least 50% of the area of any enclosing perimeter walls is open to the outdoors.",
    "when": [],
    "require": [
     {
@@ -27202,7 +27221,7 @@
    "id": "p3-alarm-call-fd-notice",
    "group": "p3-alarm-system-type",
    "title": "Call-the-fire-department notice at manual stations",
-   "plain": "Where a single-stage system in a building not sprinklered throughout does not have to notify the fire department, a durable notice next to each manual station must tell people to call the fire department and give the emergency number.",
+   "plain": "Where a single-stage system is in a building not sprinklered throughout, and the building is not an assembly building with an occupant load over 300 (which must notify the fire department automatically under 3.2.4.7.(1)), a durable, legible notice on the wall near each manual station must tell people to call the fire department and give the emergency number.",
    "when": [
     {
      "fact": "alarm_stages",
@@ -29216,7 +29235,7 @@
    "id": "p3-standpipe-low-pressure",
    "group": "p3-firefighting-water",
    "title": "Lower pressure at the top hose connection",
-   "plain": "The residual pressure at design flow at the top hose connection may be under 690 kPa if the building is sprinklered throughout, the supply at the sprinkler riser base meets sprinkler and hose demand without a fire pump, and fire department equipment can deliver full demand at 690 kPa there through the fire department connection.",
+   "plain": "The residual pressure at design flow at the top hose connection may be under 690 kPa if the building is sprinklered throughout, the supply at the sprinkler riser base meets sprinkler and hose demand without a fire pump, and fire department equipment can deliver full demand at 690 kPa at the top hose connection through the fire department connection.",
    "when": [
     {
      "fact": "sprinklered",
@@ -29843,7 +29862,7 @@
    "id": "p3-extinguishers-b1-secure",
    "group": "p3-firefighting-water",
    "title": "Locked extinguishers in detention buildings",
-   "plain": "In Group B, Division 1 (detention, where people are locked in), extinguishers may be in secure areas or locked cabinets if every supervisory or security station has identical keys, or the cabinets have electric remote releases on emergency power.",
+   "plain": "In Group B, Division 1 (detention, where people are locked in), extinguishers may be kept in secure areas. They may also be kept in locked cabinets if every supervisory or security station has identical keys for all the cabinets, or the cabinets have electric remote releases on emergency power.",
    "when": [
     {
      "fact": "group",
@@ -29854,7 +29873,7 @@
    ],
    "require": [
     {
-     "manual": "Provide keys at all security stations or remote releases on emergency power."
+     "manual": "For locked cabinets, provide identical keys at all supervisory or security stations, or remote releases on emergency power."
     }
    ],
    "source": {
@@ -30901,7 +30920,7 @@
    "id": "p3-conductor-protection-scope",
    "group": "p3-lighting-emergency-power",
    "title": "Which wiring must be fire protected",
-   "plain": "Fire protection applies to wiring from the emergency power source to the equipment (or to its distribution equipment in the same room) for: fire alarms, emergency lighting and Articles 3.2.6.2. to 3.2.6.8. emergency equipment in high buildings; fire pump emergency feeders; and mechanical systems serving areas of refuge or contained use areas (Article 3.3.3.6. and 3.3.3.7.).",
+   "plain": "Fire protection applies to wiring from the emergency power source to the equipment (or to its distribution equipment in the same room) for: in high buildings (Article 3.2.6.1.) only, fire alarms, emergency lighting and Articles 3.2.6.2. to 3.2.6.8. emergency equipment; in any building, fire pump emergency feeders, and mechanical systems serving areas of refuge or contained use areas (Articles 3.3.3.6. and 3.3.3.7.). Sentences (7) and (9) exempt some branch circuits.",
    "when": [],
    "require": [
     {
@@ -31015,7 +31034,7 @@
    "id": "p3-floor-opening-separation",
    "group": "p3-floor-openings",
    "title": "Edges of mezzanines and floor openings",
-   "plain": "Any edge of a floor area or mezzanine that does not end at an exterior wall, firewall or shaft must end at a vertical fire separation rated like the floor and running up to the floor or roof above, or meet Articles 3.2.8.3. to 3.2.8.8. (interconnected floor space rules).",
+   "plain": "Any edge of a floor area or mezzanine that does not end at an exterior wall, firewall or shaft must end at a vertical fire separation rated like the floor and running up to the floor or roof above, or meet Articles 3.2.8.3. to 3.2.8.8. (interconnected floor space rules). Article 3.2.8.2. and Sentence 3.3.4.2.(3) (floors within a dwelling unit) allow exceptions.",
    "when": [],
    "require": [
     {
@@ -31761,7 +31780,7 @@
    "id": "p3-barrier-free-zones-option",
    "group": "p3-floor-area-egress",
    "title": "Two-zone option",
-   "plain": "The zone option divides the floor area into at least 2 zones by fire separations rated at least 1 h (also meeting Sentence 3.1.8.5.(6)). Each zone must hold people with physical disabilities, and every point of a zone must be within the Sentence 3.4.2.5.(1) travel distance of a door into another zone.",
+   "plain": "The zone option divides the floor area into at least 2 zones by fire separations rated at least 1 h (also meeting Sentence 3.1.8.5.(6)). Each zone must be able to accommodate people with physical disabilities, and every point of a zone must be within the Sentence 3.4.2.5.(1) travel distance for that zone's occupancy of a door into another zone.",
    "when": [],
    "require": [
     {
@@ -31959,11 +31978,11 @@
    "id": "p3-door-swing-vertical-axis",
    "group": "p3-egress-doors",
    "title": "Doors onto exit routes swing on hinges",
-   "plain": "A door from a suite, or from a room not inside a suite, that opens into a corridor or other access to exit must swing on a vertical axis.",
+   "plain": "A door from a suite, or from a room not inside a suite, that opens into a corridor or other access to exit must swing on a vertical axis. This does not apply to doors of storage suites of 28 m² or less in warehousing buildings, or to sliding doors allowed by Article 3.3.1.12.",
    "when": [],
    "require": [
     {
-     "manual": "Side-hinged or pivoted door."
+     "manual": "Side-hinged or pivoted door, unless a small storage suite door or a sliding door under Article 3.3.1.12."
     }
    ],
    "overridden_by": [
@@ -31974,7 +31993,8 @@
    "source": {
     "article": "3.3.1.11.",
     "sentences": [
-     "(1)"
+     "(1)",
+     "(5)"
     ]
    }
   },
@@ -32464,7 +32484,7 @@
    "id": "p3-guard-required",
    "group": "p3-floor-area-stairs-guards",
    "title": "Where guards are required",
-   "plain": "A guard at least 1 070 mm high is required around roofs people use other than for maintenance; at smoke shaft openings (Subsection 3.2.6.) less than 1 070 mm above the floor; and at raised floors, mezzanines, balconies, galleries, vehicle ramps and anywhere the drop is over 600 mm or the ground within 1.2 m slopes steeper than 1 in 2.",
+   "plain": "A guard at least 1 070 mm high is required around roofs people use other than for maintenance; at smoke shaft openings (Subsection 3.2.6.) less than 1 070 mm above the floor; and at raised floors, mezzanines, balconies, galleries, vehicle ramps and anywhere the drop is over 600 mm or the ground within 1.2 m slopes steeper than 1 in 2. Article 3.3.2.9. sets different guard heights in assembly seating areas.",
    "when": [],
    "require": [
     {
@@ -35649,11 +35669,11 @@
    "id": "p3-garage-edge-protection",
    "group": "p3-garages",
    "title": "Edges of raised garage floors",
-   "plain": "Where a garage floor or ramp is 600 mm or more above the next ground or floor, every floor opening and the edges of floors and ramps must have either a curb at least 140 mm high, a guard at least 1 070 mm high and a vehicle guardrail at least 500 mm high, or a full-height wall.",
+   "plain": "Where a garage floor or ramp is 600 mm or more above the next ground or floor, every floor opening and the edges of floors and ramps must have one of two things. Either all three of a continuous curb at least 140 mm high, a guard at least 1 070 mm high and a vehicle guardrail at least 500 mm high. Or a full-height wall.",
    "when": [],
    "require": [
     {
-     "manual": "Curb 140 mm + guard 1 070 mm + vehicle rail 500 mm, or full-height wall."
+     "manual": "Continuous curb 140 mm + guard 1 070 mm + vehicle rail 500 mm (all three), or full-height wall."
     }
    ],
    "source": {
@@ -36520,7 +36540,7 @@
    "id": "p3-horizontal-exits-half",
    "group": "p3-exits-general",
    "title": "Limit on horizontal exits",
-   "plain": "Horizontal exits (exits into another building through a doorway, vestibule, walkway, bridge or balcony) may make up no more than half of the required exits from a floor area.",
+   "plain": "Horizontal exits (exits into another building through a doorway, vestibule, walkway, bridge or balcony) may make up no more than half of the required exits from a floor area. Hospitals and nursing homes with treatment get a higher limit for patients' sleeping rooms (Sentence (2)).",
    "when": [],
    "require": [
     {
@@ -36638,13 +36658,16 @@
    "id": "p3-two-exits",
    "group": "p3-exit-number-location",
    "title": "At least 2 exits",
-   "plain": "Every floor area meant to be occupied must have at least 2 exits.",
+   "plain": "Every floor area meant to be occupied must have at least 2 exits, unless the single-exit option or the dwelling-unit waiver applies (Sentences 3.4.2.1.(2) to (4)).",
    "when": [],
    "require": [
     {
      "fact": "exits_from_floor",
      "min": 2,
      "unit": "exits"
+    },
+    {
+     "manual": "Not where the single-exit option or dwelling-unit waiver of Sentences 3.4.2.1.(2) to (4) applies."
     }
    ],
    "source": {
@@ -37383,7 +37406,7 @@
    "id": "p3-exit-width-per-person",
    "group": "p3-exit-width",
    "title": "Exit width per person",
-   "plain": "Multiply the occupant load served by: 6.1 mm per person for doorways, corridors, passageways and ramps of 1 in 8 or flatter; 8 mm per person for stairs with rise 180 mm or less and run 280 mm or more; 9.2 mm per person for steeper ramps and all other stairs. This applies to assembly, residential, business, mercantile and industrial floor areas.",
+   "plain": "Multiply the occupant load served by: 6.1 mm per person for doorways, corridors, passageways and ramps of 1 in 8 or flatter; 8 mm per person for stairs with rise 180 mm or less and run 280 mm or more; 9.2 mm per person for steeper ramps and all other stairs. This applies to assembly, residential, business, mercantile and industrial floor areas. Group A, Division 4 may use the factors in Sentence (3) instead.",
    "when": [
     {
      "fact": "group",
@@ -37391,7 +37414,6 @@
       "A1",
       "A2",
       "A3",
-      "A4",
       "C",
       "D",
       "E",
@@ -37686,7 +37708,7 @@
    "id": "p3-exit-min-widths-b2",
    "group": "p3-exit-width",
    "title": "Minimum exit widths: Group B, Division 2",
-   "plain": "In Group B, Division 2 (treatment and care where people cannot leave without help), exit corridors and passageways must be at least 1 100 mm wide. Where they serve patients' or residents' sleeping rooms, ramps and stairs must be at least 1 650 mm and doorways 1 050 mm; elsewhere ramps 1 100 mm, doorways 850 mm, and stairs 900 mm (1 100 mm if serving more than 2 storeys above or 1 storey below the lowest exit level).",
+   "plain": "In Group B, Division 2 (treatment and care where people cannot leave without help), exit corridors and passageways must be at least 1 100 mm wide. Where they serve patients' or residents' sleeping rooms, ramps and stairs must be at least 1 650 mm and doorways 1 050 mm; elsewhere ramps 1 100 mm, doorways 850 mm, and stairs 900 mm (1 100 mm if serving more than 2 storeys above or more than 1 storey below the lowest exit level).",
    "when": [
     {
      "fact": "group",
@@ -37712,7 +37734,7 @@
    "id": "p3-exit-min-widths-b3",
    "group": "p3-exit-width",
    "title": "Minimum exit widths: Group B, Division 3",
-   "plain": "In Group B, Division 3 (care homes), exit corridors, passageways and ramps must be at least 1 100 mm wide and doorways 850 mm. Stairs must be 900 mm (1 100 mm if serving more than 2 storeys above or 1 storey below the lowest exit level). With more than 10 residents, stairs serving sleeping rooms must be 1 100 mm, or 1 650 mm in that taller case.",
+   "plain": "In Group B, Division 3 (care homes), exit corridors, passageways and ramps must be at least 1 100 mm wide and doorways 850 mm. Stairs must be 900 mm (1 100 mm if serving more than 2 storeys above or more than 1 storey below the lowest exit level). With more than 10 residents, stairs serving sleeping rooms must be 1 100 mm, or 1 650 mm in that taller case.",
    "when": [
     {
      "fact": "group",
@@ -37863,11 +37885,11 @@
    "id": "p3-exit-fire-separation",
    "group": "p3-exit-protection",
    "title": "Fire rating of exit enclosures",
-   "plain": "Every exit must be separated from the rest of the building by a fire separation rated at least as high as the floor assembly above the storey (or below, if there is none above) under Subsection 3.2.2., and never less than 45 min.",
+   "plain": "Every exit must be separated from the rest of the building by a fire separation rated at least as high as the floor assembly above the storey (or below, if there is none above) under Subsection 3.2.2., and never less than 45 min. Exceptions: the 2 h cap, Sentence 3.3.5.4.(3), a lobby under Sentence 3.4.4.2.(2), and open exterior passageways under Sentence 3.4.4.3.(1).",
    "when": [],
    "require": [
     {
-     "manual": "Exit separation rating ≥ floor assembly rating and ≥ 45 min. Sentence 3.3.5.4.(3) gives another exception."
+     "manual": "Exit separation rating ≥ floor assembly rating and ≥ 45 min. Sentences 3.3.5.4.(3), 3.4.4.2.(2) and 3.4.4.3.(1) give exceptions."
     }
    ],
    "source": {
@@ -37922,11 +37944,11 @@
    "id": "p3-exit-not-through-lobby",
    "group": "p3-exit-protection",
    "title": "Exits do not pass through lobbies",
-   "plain": "An exit from a floor area above or below the first storey must not lead through a lobby.",
+   "plain": "An exit from a floor area above or below the first storey must not lead through a lobby, except for the one exit that Sentence 3.4.4.2.(2) allows.",
    "when": [],
    "require": [
     {
-     "manual": "No exit through a lobby."
+     "manual": "No exit through a lobby, other than one exit meeting Sentence 3.4.4.2.(2)."
     }
    ],
    "source": {
@@ -37943,7 +37965,7 @@
    "id": "p3-exit-through-lobby",
    "group": "p3-exit-protection",
    "title": "One exit may pass through a lobby",
-   "plain": "One exit from a floor area may lead through a lobby if: the lobby floor is no more than 4.5 m above grade; the path through it to outdoors is no more than 15 m; no room opening onto it holds care, residential or industrial use; it is not inside an interconnected floor space (except as Sentence 3.2.8.2.(6) allows); and the exit is kept separated from the lobby by a fire separation meeting Sentence 3.4.4.1.(1).",
+   "plain": "One exit from a floor area may lead through a lobby if: the lobby floor is no more than 4.5 m above grade; the path through it to outdoors is no more than 15 m; no room opening onto it holds care, residential or industrial use; it is not inside an interconnected floor space (except as Sentence 3.2.8.2.(6) allows); the lobby itself meets the requirements for exits, with the relaxations in Clause (2)(e); and the exit is kept separated from the lobby by a fire separation meeting Sentence 3.4.4.1.(1).",
    "when": [],
    "require": [
     {
@@ -37957,6 +37979,7 @@
      "(2)(b)",
      "(2)(c)",
      "(2)(d)",
+     "(2)(e)",
      "(2)(f)"
     ]
    }
@@ -38417,7 +38440,7 @@
   {
    "id": "p3-flight-max-rise-b2",
    "group": "p3-stairs-ramps",
-   "title": "Shorter flights in care occupancies",
+   "title": "Shorter exit flights in treatment occupancies",
    "plain": "An exit stair flight in Group B, Division 2 (treatment occupancies) must rise no more than 2.4 m between floors or landings.",
    "when": [
     {
@@ -39301,7 +39324,7 @@
    "id": "p3-exit-guard-openings",
    "group": "p3-exit-guards",
    "title": "Openings in exit guards",
-   "plain": "No opening in a guard in an exit may be big enough for a 100 mm ball to pass through. Exceptions: Article 3.3.4.7. (dwelling units), Article 3.3.5.10. (industrial guards) and Sentence 3.3.1.18.(3).",
+   "plain": "No opening in a guard in an exit may let a ball bigger than 100 mm across pass through. Exceptions: Article 3.3.4.7. (dwelling units), Article 3.3.5.10. (industrial guards) and Sentence 3.3.1.18.(3).",
    "when": [
     {
      "fact": "has_guard",
@@ -39825,11 +39848,11 @@
    "id": "p3-maglock-signs-delay",
    "group": "p3-exit-doors",
    "title": "Electromagnetic locks: signs, delay and testing",
-   "plain": "Electromagnetic-locked doors must have visual and tactile signs (Subsection 3.8.3.) saying the lock releases within 15 s of pushing; total delay on any egress path must be 15 s or less; a test bypass switch must signal at the fire alarm annunciator and the monitoring station; and emergency lighting must meet Sentence 3.2.7.3.(1).",
+   "plain": "Electromagnetic-locked doors must have visual and tactile signs (Subsection 3.8.3.) saying the lock releases within 15 s of pushing; total delay on any egress path must be 15 s or less; if a fire alarm test bypass switch is fitted, it may block the alarm release during the test and must signal at the fire alarm annunciator and the monitoring station; and emergency lighting must meet Sentence 3.2.7.3.(1).",
    "when": [],
    "require": [
     {
-     "manual": "Signs, 15 s total delay, bypass signalling, emergency lighting."
+     "manual": "Signs, 15 s total delay, bypass signalling where a bypass switch is fitted, emergency lighting."
     }
    ],
    "source": {
@@ -39900,7 +39923,7 @@
    "id": "p3-maglock-care-signs",
    "group": "p3-exit-doors",
    "title": "Care electromagnetic locks: signs and testing",
-   "plain": "Such doors need visual and tactile signs reading \"Emergency exit unlocked by fire alarm\"; a test bypass switch must signal at the annunciator and the monitoring station (Sentence 3.2.4.7.(4)); and emergency lighting must meet Sentence 3.2.7.3.(1).",
+   "plain": "Such doors need visual and tactile signs reading \"Emergency exit unlocked by fire alarm\"; if a fire alarm test bypass switch is fitted, using it must signal at the annunciator and the monitoring station (Sentence 3.2.4.7.(4)); and emergency lighting must meet Sentence 3.2.7.3.(1).",
    "when": [
     {
      "fact": "group",
@@ -39912,7 +39935,7 @@
    ],
    "require": [
     {
-     "manual": "Signs, bypass signalling, emergency lighting."
+     "manual": "Signs, bypass signalling where a bypass switch is fitted, emergency lighting."
     }
    ],
    "source": {
@@ -39929,7 +39952,7 @@
    "id": "p3-door-hardware-height-c11",
    "group": "p3-exit-doors",
    "title": "Door hardware height",
-   "plain": "Door release hardware on the doors covered by Section 3.4 must be 900 mm to 1 100 mm above the finished floor.",
+   "plain": "Door release hardware on the doors covered by Section 3.4 must be 900 mm to 1 100 mm above the finished floor. The keyed or special locks allowed on bank and shop doors by Sentence 3.4.6.17.(9) are exempt.",
    "when": [],
    "require": [
     {
@@ -42944,7 +42967,7 @@
    "id": "p3-access-path-exempt-small-upper",
    "group": "p3-access-where",
    "title": "Upper or lower level of small buildings",
-   "plain": "In a building of 2 storeys or less, or in a 2-storey suite, the floor level above or below the entrance level needs no wheelchair path unless that level: is served by a passenger elevator, platform lift, escalator or inclined moving walk; has 600 m² or more of floor area; holds facilities not on the entrance level that are integral to its main function; or holds an assembly occupancy over 100 m².",
+   "plain": "In a building of 2 storeys or less, or in a 2-storey suite, the floor level above or below the entrance level needs no wheelchair path unless that level: is served by a passenger elevator, platform lift, escalator or inclined moving walk; has 600 m² or more of floor area; holds facilities that the entrance level lacks but that are integral to the main function of the entrance level; or holds an assembly occupancy over 100 m².",
    "when": [],
    "require": [
     {
@@ -44148,12 +44171,7 @@
    "when": [],
    "require": [
     {
-     "fact": "door_opening_force",
-     "max": 38,
-     "unit": "N"
-    },
-    {
-     "manual": "22 N for interior swinging and sliding doors."
+     "manual": "Opening force no more than 38 N for an exterior swinging door, and 22 N for an interior swinging door or a sliding door."
     }
    ],
    "overridden_by": [
