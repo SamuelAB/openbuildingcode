@@ -1,0 +1,547 @@
+{
+ "key": "QC|cookshireeaton",
+ "doc": "Règlement de construction numéro 284-2021, Ville de Cookshire-Eaton (MRC du Haut-Saint-François)",
+ "adopted": "Adopted 2 August 2021, in force 2 October 2021; replaces by-law 124-2009. The amendment grid in the copy is empty",
+ "read_on": "2026-12-25",
+ "pages": 19,
+ "articles": 47,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5.1, 5.2",
+   "v": "The 'Code de Construction du Québec – chapitre 1, Bâtiment et Code national du bâtiment 1995', with its amendments as of the by-law's entry into force (2 October 2021), is made part of the by-law. Later amendments to the Code become part of the by-law only from a date set by council resolution. Where the code and the by-law conflict, the by-law prevails.",
+   "q": "Le Code de Construction du Québec – chapitre 1, Bâtiment et Code national du bâtiment 1995, de même que les modifications concernant ce Code en date de l’entrée en vigueur du présent règlement font partie intégrante du présent règlement",
+   "n": 1995,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I, Building, and National Building Code 1995, with amendments to 2 October 2021",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.8, 5.1",
+   "v": "Yes. The code is made part of the by-law with no exemption for houses or small buildings, and every building put up after the by-law took effect (except bridges, viaducts and tunnels) must comply with the by-law; so must a building whose use changes.",
+   "q": "Tous les bâtiments ou parties de bâtiments et toutes les constructions érigés après l'entrée en vigueur du présent règlement, sauf les ponts, les viaducs et les tunnels",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.1",
+   "v": "Every unoccupied or unfinished building must be properly closed or barricaded to prevent accidents.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être convenablement clos ou barricadé afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unoccupied or unfinished buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.2",
+   "v": "Foundations not immediately used, of a burned, demolished or moved building, that include a cellar must be surrounded by a solid (non-openwork) wooden board fence 1.2 m high. If the owner does not comply within 10 days of the inspector's notice, the inspector has the work done at the owner's cost.",
+   "q": "comprenant une cave devront être entourées d'un clôture de planche de bois non ajourée de 1,2 m de hauteur",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar"
+     }
+    },
+    {
+     "p": "excavation-fence.solid-wood-boards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.3, 4.4, 4.6",
+   "v": "A building destroyed, made dangerous or having lost at least half of its assessed value by fire or another cause must be rebuilt or repaired in conformity with the planning by-laws in force at that time. Repair or demolition work must start within 9 months of the date of the damage, and the owner must protect access to the building. A person demolishing a building must clear the lot of debris and level it within 30 days of the start of the demolition. Where a building endangers life and safety, the inspector may order the work needed.",
+   "q": "Les travaux de réparation ou de démolition doivent commencer dans les 9 mois de la date à laquelle les dommages ont été causés",
+   "n": 9,
+   "t": [
+    {
+     "p": "damaged-building.start-repair-or-demolition",
+     "op": "<=",
+     "val": 9,
+     "unit": "months from the damage",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleared",
+     "op": "<=",
+     "val": 30,
+     "unit": "days from the start of demolition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "4.5",
+   "v": "The exterior finish of every building must be completed within 12 months of the permit being issued, 18 months for public buildings; construction must be completed within 24 months of the building permit.",
+   "q": "La finition extérieure de tout bâtiment doit être terminée dans les 12 mois à partir de la date de délivrance du permis, sauf dans le cas d'édifices publics pour lesquels le délai est de 18 mois",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public buildings: 18 months"
+    },
+    {
+     "p": "finish-deadline.construction",
+     "op": "<=",
+     "val": 24,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.7",
+   "v": "A certificate of authorization is needed to install or repair a culvert in the ditch of a public street to give access to a lot. The public works department checks the culvert's quality and diameter; the owner maintains it.",
+   "q": "doit obtenir de la Ville un certificat d'autorisation à cet effet"
+  },
+  {
+   "s": "site-fence",
+   "art": "4.8",
+   "v": "No fence rule. On every construction site the owner and contractor must respect the construction site safety code. A building permit entitles the builder to keep machinery and temporary buildings on site during the work; they must be removed at the end of the work, or earlier once unused.",
+   "q": "le propriétaire et son entrepreneur doivent respecter le code de sécurité sur les chantiers de construction"
+  },
+  {
+   "s": "retaining-wall",
+   "art": "5.3",
+   "v": "Walls built to hold back earth or rock must be strong and stable enough to carry a hydrostatic pressure equal to their height, or a live load. Masonry retaining walls must be adequately protected by a coping. Metal cribs are allowed. No height limit or engineer requirement is given.",
+   "q": "Les murs de soutènement en maçonnerie doivent être suffisamment protégés par un chaperon",
+   "t": [
+    {
+     "p": "retaining-wall.masonry-coping",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "5.4, 5.8",
+   "v": "Wherever construction concrete blocks are used as exterior facing, they must be split-face, or covered with stucco or rolled cement. No new construction may be built, and no existing one repaired or altered, with materials that are defective, old or dirty or of a quality below what is ordinarily used.",
+   "q": "Dans tous les cas où des blocs de béton de construction sont employés comme parement extérieur, ceux-ci doivent être à surface éclatée, recouverts de stuc ou de ciment roulé",
+   "t": [
+    {
+     "p": "cladding.bare-plain-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "materials.defective-old-or-dirty",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.5",
+   "v": "Signs allowed by the zoning by-law must be solidly built; where the inspector finds it justified, an engineer's certificate may be required on whether the wall or frame can carry the sign.",
+   "q": "l'inspecteur en bâtiments peut exiger un certificat d'ingénieur"
+  },
+  {
+   "s": "other",
+   "art": "5.6",
+   "v": "All galleries, interior or exterior railings, balconies and stairs must be kept in good condition. Where the inspector finds one defective and a danger to the public, the owner is ordered to repair it within the following 5 days.",
+   "q": "il ordonnera au propriétaire de réparer cette ou ces défectuosités dans les 5 jours qui suivent",
+   "t": [
+    {
+     "p": "gallery-repair.delay",
+     "op": "<=",
+     "val": 5,
+     "unit": "days from the inspector's order",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "5.7 (2)",
+   "v": "Written as a condition of the town's liability, not as a direct obligation: the town cannot be held responsible for sewer backup damage in a cellar or basement unless two things were done. One is that safety devices or check valves be installed on the horizontal branches that receive waste water from all plumbing fixtures, including floor drains, sumps, oil separators and tanks in basements and cellars, accessible at all times and kept in working order.",
+   "q": "Des dispositifs de sûreté ou clapets de retenue devront être installés sur les embranchements horizontaux qui reçoivent les eaux usées de tous les appareils de plomberie",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building with plumbing fixtures in a basement or cellar"
+     },
+     "except": "stated as a condition for holding the town liable for sewer backup"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "5.7 (1)",
+   "v": "The other condition of the town's liability for sewer backup: the top of the cellar or basement floor must be at least 60 cm higher than the top of the inside crown of the sewer.",
+   "q": "Le dessus du plancher de la cave ou du sous-sol devra être au moins 60 cm plus haut que le haut de la couronne intérieure de l'égout",
+   "n": 60,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm above the inside crown of the sewer",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement floor"
+     },
+     "except": "stated as a condition for holding the town liable for sewer backup"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "5.9",
+   "v": "Every main building must be built on permanent foundations. 'Posts and concrete blocks are prohibited as foundations.' Piles (the copy prints 'pieux visés', apparently screw piles) may be authorized for galleries, verandas, glass rooms and summer kitchens. No material, depth or thickness is given; those come from the code adopted in article 5.1.",
+   "q": "Tout bâtiment principal doit être construit sur des fondations permanentes. Les poteaux et blocs de béton sont prohibés comme fondations",
+   "t": [
+    {
+     "p": "foundation-type.permanent",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "foundation-type",
+     "op": "not-in",
+     "val": [
+      "posts"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "piles may be authorized for galleries, verandas, glass rooms and summer kitchens"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "5.9",
+   "v": "Reads two ways. The sentence 'Les poteaux et blocs de béton sont prohibés comme fondations' may prohibit only a building set on posts and loose concrete blocks in place of a continuous foundation, or it may prohibit concrete block masonry as a foundation material altogether. The by-law does not say which, so no test is recorded.",
+   "q": "Les poteaux et blocs de béton sont prohibés comme fondations"
+  },
+  {
+   "s": "other",
+   "art": "5.10",
+   "v": "Exterior landscaping works may not be made with scrap or with materials used for purposes other than those they are meant for.",
+   "q": "Il est interdit de faire un ou des aménagements extérieurs au moyen de rebuts ou de matériaux utilisés à d'autres fins que celles dont ils sont destinés"
+  },
+  {
+   "s": "other",
+   "art": "5.11 to 5.13",
+   "v": "A developer wanting to open a new road or street or install infrastructure must apply to council and sign an agreement setting the requirements; ceding an existing street to the town follows the same process. Any new public or private street must meet the town engineer's requirements.",
+   "q": "la construction de toute nouvelle rue publique ou privée devra respecter les exigences de l’ingénieur de la ville"
+  },
+  {
+   "s": "flood-zone",
+   "art": "5.14",
+   "v": "Works allowed in a flood plain under the zoning by-law (Chapter 13) must be flood-proofed: no opening (window, basement window, access door, garage) may be reached by the 100-year flood; no ground-floor floor may be reached by it; drains must have check valves; for any structure below the 100-year flood level, a study must show its capacity to resist that flood (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill must be limited to the immediate protection of the structure, with an average slope from the top of the fill to its foot of not less than 33 1/3% (1 vertical to 3 horizontal). Where the 100-year level has not been established, the highest level reached by the reference flood plus 30 centimetres is used.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.freeboard-where-no-100-year-level",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the reference flood",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain where the 100-year level is not established"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "5.15",
+   "v": "Using, assembling or keeping materials to armour or fortify a building against firearm projectiles, explosives, the impact or push of vehicles or another type of assault is authorized only for detention centres, government administrative establishments, schools and health establishments. Authorized only for those: steel protection plates inside or outside; bulletproof shutters or any material resistant to explosives or impact around openings; armoured or specially reinforced doors; metal grilles or bars at the entrance, doors or windows, except those of the basement or cellar. No delay to bring existing buildings into line is given.",
+   "q": "n’est autorisé que pour les centres de détention, les établissements administratifs gouvernementaux, les établissements scolaires et de santé",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention centres, government administrative establishments, schools and health establishments"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar windows; the establishments listed"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "5.15",
+   "v": "No rule. The fortification article lists plates, shutters, armoured doors and bars; it does not mention cameras.",
+   "q": "L'installation et le maintien de grillage ou de barreaux de métal, que ce soit à l'entrée d'accès, aux portes ou aux fenêtres, à l'exception de celles du sous-sol ou de la cave",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "5.16",
+   "v": "A smoke alarm must be installed in every dwelling and on each storey or different floor level; between each sleeping area and the rest of the dwelling, and in the corridors where sleeping areas are served by corridors; at least one per storey in dwellings of more than one storey, except unheated attics and crawl spaces; and one for every 130 m² of the same floor. The article does not say whether the alarm must be wired or may run on a battery. It does not apply to farm buildings, prisons, hospitals, reception centres and care establishments with continuous supervision on each floor where people sleep.",
+   "q": "Un avertisseur de fumée doit être installé dans chaque logement et sur chacun des étages ou niveau de plancher différent",
+   "n": 130,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "per storey",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "unheated attics and crawl spaces"
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m² of one floor",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "5.17",
+   "v": "In buildings where one of the heating sources is gas (propane, natural or other), a carbon monoxide detector must be installed in each dwelling or on each storey of a dwelling. Wood or oil heating and attached garages are not mentioned.",
+   "q": "un détecteur de monoxyde de carbone doit être installé dans chaque logement ou sur chaque étage d’un logement",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "building with a gas heating source (propane, natural or other)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.18",
+   "v": "Along Route 108 where the speed limit is 50 km/h or less, new schools, hospitals, daycares, retirement homes and other community or institutional projects sensitive to noise must have noise mitigation (interior insulation and soundproofing, sound barriers or another means judged necessary by a professional) to reach 45 dBA or less over 24 hours inside the buildings. Houses are not on the list.",
+   "q": "pour atteindre des niveaux sonores de 45 dBA et moins sur une période de 24 heures à l'intérieur des bâtiments",
+   "t": [
+    {
+     "p": "indoor-noise",
+     "op": "<=",
+     "val": 45,
+     "unit": "dBA over 24 hours",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "new schools, hospitals, daycares, retirement homes and similar projects along Route 108 where the limit is 50 km/h or less",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.5",
+   "v": "Fines: after a written notice not followed within 10 days, up to $1,000 for an individual and $2,000 for a legal person for a first offence; on a repeat offence up to $2,000 and $4,000. The minimum fine is $500 in every case. Each day of a continuing offence is a separate offence 'if there is no good faith'.",
+   "q": "Dans tous les cas, l’amende minimale exigée est de"
+  }
+ ],
+ "notes": "Read from the copy the town publishes (19 pages). The amendment grid at the front is empty. The procedural dates at the end came out of the conversion out of order; the cover gives entry into force on 2021-10-02 and the text gives adoption on 2 August 2021. Article 1.5 has a heading and no text of its own in the copy (the text printed under 1.6 covers both). Definitions are those of zoning by-law 286-2021 and the inspector's duties those of permits by-law 282-2021. The by-law has no rule of its own on foundation depth or wall thickness, exposed foundations, accessory building foundations, sump pumps, downspouts, sprinklers, party walls, bedroom windows, ceiling heights, guards, wood stoves or chimneys, snow guards, mobile homes, factory-built homes, building shapes, gates, outdoor lighting, water-saving fixtures, street numbers or minimum house size; for most of these the code named in article 5.1 applies."
+}

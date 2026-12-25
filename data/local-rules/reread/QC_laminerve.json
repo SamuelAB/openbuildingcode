@@ -1,0 +1,648 @@
+{
+ "key": "QC|laminerve",
+ "doc": "Règlement de construction no 2024-734, Municipalité de La Minerve",
+ "adopted": "Notice of motion and draft 2 April 2024; adopted 3 June 2024; in force 7 August 2024. Replaces by-law 2013-105",
+ "read_on": "2026-12-25",
+ "pages": 12,
+ "articles": 34,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "11",
+   "v": "No code is adopted by the by-law. It is the permit applicant's responsibility to prepare and submit plans that conform to the Quebec Construction Code, the Quebec Safety Code and the other codes in force under the Building Act. No edition is named.",
+   "q": "Il est de la responsabilité du requérant d’une demande de permis ou de certificat de préparer et de",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted; the applicant must submit plans conforming to the Quebec Construction Code and other codes in force under the Building Act",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "11",
+   "v": "The municipality does not check plans against a code. Where the author of the plans is not a technologist, architect or engineer, the applicant or the author must attach a signed letter attesting that the plans conform to the codes in force.",
+   "q": "l’auteur des plans doit joindre une lettre signée attestant que les plans soumis sont conformes aux",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "plans.signed-conformity-letter",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "plans not prepared by a technologist, architect or engineer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "12",
+   "v": "A main building must be built on a continuous foundation of concrete or cement blocks, with footings at a frost-safe depth and strong enough to carry it. It may also be built on a concrete slab on grade, poured in place and well drained. Except in Urban (U) zones, a main building may be built or enlarged on screw piles or on concrete stilts. The enlargement of an existing main building, up to 100 m², may be on screw piles or concrete stilts in any zone. Conditions for piles or stilts: a plan of their capacity signed by an engineer with the permit application; depth enough against frost; screwed metal piles treated against corrosion and approved by the Canadian Construction Materials Centre; the space underneath hidden behind an opaque screen of authorized cladding; screw piles installed by a professional or certified person.",
+   "q": "Le bâtiment principal doit être construit sur une fondation continue de béton ou de blocs de",
+   "n": 100,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation of concrete or cement block",
+      "concrete slab on grade",
+      "screw piles or concrete stilts with an engineer's plan"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings outside Urban (U) zones"
+     }
+    },
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation of concrete or cement block",
+      "concrete slab on grade"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings",
+      "zone": "Urban (U) zones"
+     },
+     "except": "an enlargement of at most 100 m² may be on screw piles or concrete stilts"
+    },
+    {
+     "p": "foundation-type.enlargement-on-piles-area",
+     "op": "<=",
+     "val": 100,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "enlargement of an existing main building on screw piles or concrete stilts",
+      "zone": "Urban (U) zones"
+     }
+    },
+    {
+     "p": "foundation-type.piles-engineer-plan",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction on screw piles or concrete stilts"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "12",
+   "v": "Continuous foundation of concrete or cement blocks. No thickness is given.",
+   "q": "ciment et des assises à une profondeur à l'abri du gel dont la solidité est suffisante pour supporter",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "concrete",
+      "cement block"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "12",
+   "v": "Allowed. Cement blocks are one of the two named materials for the continuous foundation of a main building.",
+   "q": "une fondation continue de béton ou de blocs de\nciment",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "12",
+   "v": "Footings must be at a frost-safe depth; piles must go deep enough to counter frost. No depth in metres is given. Piers of balconies, galleries or porches more than 600 mm above ground, or with more than 3 risers, must be founded on rock, on well-drained granular material or below the frost penetration level.",
+   "q": "Les piliers des balcons, galeries ou perrons situés à plus de 600 mm au-dessus du niveau du sol ou",
+   "n": 600,
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "footings of main buildings"
+     }
+    },
+    {
+     "p": "balcony.piers-below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "balcony, gallery or porch strictly more than 600 mm above ground or with strictly more than 3 risers"
+     },
+     "except": "piers on rock or on well-drained granular material"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "12",
+   "v": "An accessory building may be built on a concrete slab, on screw piles or on concrete stilts. The pile and stilt conditions (engineer's plan, frost depth, approved piles, opaque screen, certified installer) apply to an accessory building of 50 m² or more. If a dwelling is fitted out in an accessory building, the main building foundation rules apply.",
+   "q": "Un bâtiment accessoire peut être construit sur une dalle de béton, sur des pieux visés ou sur pilotis",
+   "n": 50,
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "screw piles",
+      "concrete stilts"
+     ],
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "an accessory building containing a dwelling follows the main building rules"
+    },
+    {
+     "p": "accessory-foundation.piles-engineer-plan",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory building of 50 m² or more on screw piles or concrete stilts"
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "12",
+   "v": "Piers of balconies, galleries or porches that are more than 600 mm above ground level, or that have more than 3 risers, must be founded on rock, on well-drained granular material or below the frost penetration level.",
+   "q": "qui comportent plus de 3 contremarches doivent être fondés sur le roc, un matériau granulaire bien",
+   "t": [
+    {
+     "p": "balcony.piers-frost-protected-above",
+     "op": ">=",
+     "val": 600,
+     "unit": "mm above ground (strictly more than 600 mm)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "13",
+   "v": "A mobile home may be installed on a foundation conforming to the by-law or anchored to the ground. It must be anchored so as to resist wind, with an anchoring mechanism recommended by a professional at the permit stage. Wheels, hitch and all other running gear must be removed within at most 30 days of placing the home on the lot. No skirt rule is given.",
+   "q": "Une maison mobile doit être ancrée de manière à être capable de résister au vent",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.transport-gear-removed",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after placing the home",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "14",
+   "v": "Fortifying a building or using a fortification element is prohibited except: an element required by the Quebec Construction Code, another code under the Building Act or a provincial or federal safety law; buildings whose use needs fortification by the nature of the activity, other than a use of the Dwelling group (examples given: financial institution and its teller machines, research laboratory, pharmacy, jewellery store, police station, shelter for victims of violence, municipal and government services, cannabis growing and processing establishments). When such a use ends, the elements must be dismantled when a new use that does not need them occupies the building; a vault inside a building may stay. Fortification elements are: all materials used to armour a building against gunfire, explosives, vehicle impact or other assault, in particular protection plates of metal or other material, laminated or bullet-resistant glass in or near windows and doors, bullet- or blast-resistant shutters and curtains, armoured or specially reinforced doors; and an observation tower. The definition does not mention window bars, and no delay is given for existing buildings.",
+   "q": "La fortification d’un bâtiment ou l’utilisation d’élément de fortification est prohibée sauf dans les cas",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "an element required by the Quebec Construction Code, another code under the Building Act or a provincial or federal safety law; buildings whose use needs fortification by the nature of the activity, other than a use of the Dwelling group (examples given: financial institution and its teller machines, research laboratory, pharmacy, jewellery store, police station, shelter for victims of violence, municipal and government services, cannabis growing and processing establishments)"
+    },
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "uses of the Dwelling group, with no exemption by nature of activity"
+     },
+     "except": "an element required by a code or a safety law"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "14",
+   "v": "No rule. The list of fortification elements covers plates, glass, shutters and curtains, doors and an observation tower, and does not mention cameras.",
+   "q": "Les portes blindées ou spécialement renforcées",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "15, 16",
+   "v": "Before any work on a lot the owner must take the measures needed to protect sensitive environments. During construction, grading or other ground work likely to cause erosion, erosion control measures must stop soil particles being carried off by runoff. Where work is at the edge of a shoreline strip, a sediment barrier or similar temporary measure must be installed there and kept in good condition for the length of the work or until vegetation returns. At all times runoff must stay on the lot where the work is.",
+   "q": "Lorsque des travaux se situent aux limites de la rive, une barrière de sédimentation ou toute mesure",
+   "t": [
+    {
+     "p": "erosion-control",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction, grading or ground work likely to cause erosion"
+     }
+    },
+    {
+     "p": "sediment-barrier",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work at the limits of a shoreline strip"
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "17",
+   "v": "All types of insulation are authorized for the roof and walls of main buildings, except sawdust and straw that is not in bales, provided they are covered by a cladding the zoning by-law authorizes. The materials must be recognized by a professional in the field.",
+   "q": "Tous types de matériaux d’isolation sont autorisés, à l’exception du bran de scie et de la paille qui",
+   "t": [
+    {
+     "p": "insulation",
+     "op": "not-in",
+     "val": [
+      "sawdust",
+      "loose straw (not in bales)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof and walls of main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "roof-colour",
+   "art": "18",
+   "v": "No colour or reflectance rule. Green roofs are authorized, subject to a professional's demonstration of the roof's bearing capacity for the type planned (extensive or intensive).",
+   "q": "Les toits verts ou végétalisés sont autorisés sous réserve d’une démonstration par un professionnel",
+   "t": [
+    {
+     "p": "green-roof.professional-capacity-check",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "green roofs"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "19",
+   "v": "Solar panels are authorized: on the roof of a main or accessory building, where they may serve as the roof covering; on a wall of a main building other than a facade, and on a separate structure; and at least 5 m from a lot line when installed on the ground.",
+   "q": "Tout panneau solaire doit être situé à une distance minimale de 5 m d’une ligne de terrain",
+   "t": [
+    {
+     "p": "solar-panel.ground-mounted-distance-from-lot-line",
+     "op": ">=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "solar-panel.on-facade-wall",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "20",
+   "v": "Toilets must have a water flow of less than 6 litres per flush. This applies to a new installation and to the replacement of an existing one.",
+   "q": "Les toilettes doivent avoir un débit d’eau inférieur à 6 litres par chasse",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L per flush",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new installations and replacements"
+     },
+     "except": "printed as strictly less than 6 litres"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "21, 22",
+   "v": "Upkeep rule; the list of allowed cladding is in the zoning by-law. Buildings must be maintained, clean and in good condition. Exterior cladding must be recognized as rot-proof or protected from the weather by paint, stain, varnish or oil, or covered with generally recognized finish materials (cedar excluded). Metal cladding must be painted, enamelled or equivalently treated.",
+   "q": "Les matériaux de revêtement extérieur de métal doivent être peints, émaillés ou traités de façon",
+   "t": [
+    {
+     "p": "cladding.protected-from-weather",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "rot-proof materials; cedar"
+    },
+    {
+     "p": "cladding.metal-finished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "23",
+   "v": "The owner of a building must take adequate measures to keep water from ending up on public property or on a neighbouring lot, whether or not it forms ice, for example by installing gutters. No discharge distance is given.",
+   "q": "Le propriétaire d’un bâtiment doit prendre les mesures adéquates pour éviter que l’eau se retrouve",
+   "t": [
+    {
+     "p": "downspouts.water-kept-off-neighbour-and-public-land",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "24, 25, 26",
+   "v": "A groundwater or surface water withdrawal installation and a geothermal system must conform to the provincial water withdrawal regulation (Q-2, r. 35.2). A septic installation must conform to the provincial regulation for isolated dwellings (Q-2, r. 22) and to the municipality's by-law 652 on replacing cesspools.",
+   "q": "Une installation septique doit être conforme au *Règlement sur l’évacuation et le traitement des eaux"
+  },
+  {
+   "s": "damaged-building",
+   "art": "27, 29, 31, 32",
+   "v": "Any construction burned, destroyed or dangerous, in whole or in part, must be fully closed or barricaded without delay, and the site surrounded by a safety fence at least 1.80 m high. Within 60 days of the event the foundations, structures and materials must be removed from the lot, unless the owner has applied within those 60 days for a permit to rebuild or renovate; anything that can leak (oil and the like) must be removed immediately. When a construction is demolished, foundations, structures and materials must be removed within 60 days, the debris taken to a recognized site and not burned; within 60 days of the end of demolition the lot must be filled or levelled as the zoning by-law requires. Acquired rights for buildings that lost more than half their value are in the zoning by-law.",
+   "q": "Dans les 60 jours suivant le sinistre, les fondations, structures et matériaux doivent être retirés du",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.site-fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "burned, destroyed or dangerous construction"
+     }
+    },
+    {
+     "p": "damaged-building.site-cleared",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the event",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a permit application to rebuild or renovate filed within the 60 days"
+    },
+    {
+     "p": "demolition.site-cleared",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the demolition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.burning-debris",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "28",
+   "v": "A construction unfinished or abandoned for more than 60 days after its permit or certificate expires must be fully closed and barricaded without delay, and the site surrounded by a safety fence at least 1.80 m high. Within a further 60 days the foundations, structures and materials must be removed from the lot, unless the owner has applied within that time for a permit to complete the work.",
+   "q": "Une construction inachevée ou abandonnée depuis plus de 60 jours suivant la fin de la durée de",
+   "n": 60,
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unfinished or abandoned strictly more than 60 days after the permit expires"
+     }
+    },
+    {
+     "p": "vacant-building.site-fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unfinished or abandoned construction"
+     }
+    },
+    {
+     "p": "vacant-building.removed-after-barricading",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a permit application to complete the work filed within that time"
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "30",
+   "v": "Every excavation and every foundation of an unfinished, burned, destroyed or moved construction must be surrounded without delay by a safety fence of opaque materials at least 1.80 m high. An excavation must be backfilled within at most 60 days and a foundation removed in the same time, unless the applicant has applied within that time for a permit to complete the construction.",
+   "q": "doivent être ceinturées sans délai par une clôture de sécurité composée de matériaux opaques d’une",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m (opaque materials)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.backfilled-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a permit application to complete the construction filed within that time"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33",
+   "v": "Fines: $700 to $1,000 for an individual and $1,200 to $2,000 for a legal person; on a repeat offence $1,400 to $2,000 and $2,400 to $4,000. Each day of a continuing offence is a separate offence, and costs are added.",
+   "q": "d’une amende d’un montant minimal de 700 $ et d’au plus de 1 000 $ pour une personne physique"
+  }
+ ],
+ "notes": "Read from the copy the municipality publishes (12 pages). The text does not name its regional county. 'Pieux visés' is printed throughout for screw piles. Article 12's third item allows piles for a main building 'sauf dans les zones Urbaines (U)', and its fourth item allows an enlargement of up to 100 m² on piles without naming zones; the record reads the fourth item as applying in every zone, Urban zones included. The by-law has no rule of its own on exposed foundations, backwater valves, sump pumps, sewer connections, smoke or carbon monoxide alarms, sprinklers, party walls, bedroom windows, guards, ceiling heights, wood stoves or chimneys, building shapes, factory-built homes, gates, outdoor lighting, flood zones, snow guards, street numbers, a deadline to finish the exterior or minimum house size."
+}
