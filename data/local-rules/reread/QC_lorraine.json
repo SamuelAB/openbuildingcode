@@ -1,0 +1,839 @@
+{
+ "key": "QC|lorraine",
+ "doc": "Règlement de construction URB-05 (administrative codification including amendments URB-05-01 to URB-05-08)",
+ "adopted": "13 July 2010; in force 21 October 2010; last amendment URB-05-08, in force 28 August 2024",
+ "read_on": "2026-12-25",
+ "pages": 13,
+ "articles": 52,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "None. The by-law does not adopt the Quebec Construction Code, the National Building Code or any other building code; the word 'code' does not appear in a building-code sense anywhere in it. It sets its own rules on site safety, foundations, sewer connections, backwater valves, pumps, fortification, smoke alarms, chimneys and wood heating, and takes its definitions and penalties from the town's permits and certificates by-law (URB-02).",
+   "q": "Les dispositions du présent règlement s’appliquent aux bâtiments",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted in this by-law",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.2",
+   "v": "No building code is applied to houses by this by-law. Its own rules apply to existing and planned buildings in every zone, except temporary buildings used on construction sites.",
+   "q": "actuels et projetés dans toute zone du territoire de la Ville de Lorraine,",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1.1",
+   "v": "Not banned. The construction elements of any prefabricated building must be certified by the Canadian Standards Association (CSA, 'ACNOR' in the text).",
+   "q": "certifiés par l’Association canadienne de normalisation (ACNOR)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.certification",
+     "op": "=",
+     "val": "CSA",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "prefabricated building elements"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.1.2",
+   "v": "Any open excavation, foundation or cellar must be surrounded by a temporary fence at least 1.2 m high; after a fire or a building move the fence must be up within 24 hours. For a building under construction, no excavation or foundation may stay open more than 2 months, after which the foundations must be demolished and the excavation filled with earth. The 2 months may be extended after a disaster for the insurer's process or a police investigation.",
+   "q": "d'une clôture temporaire d'au moins 1,2 mètre de hauteur. Dans le cas",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation.may-stay-open",
+     "op": "<=",
+     "val": 2,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building under construction"
+     },
+     "except": "rebuilding after a disaster, for insurance or police delays"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.1.3",
+   "v": "Any building under construction for more than 2 months that can easily be entered from outside must have doors and windows, or be barricaded with painted panels, so no one can get in. Site equipment must be removed within 7 days after the end of the work.",
+   "q": "Tout bâtiment en construction depuis plus de 2 mois, auquel on peut",
+   "n": 2,
+   "t": [
+    {
+     "p": "vacant-building.closed-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "months under construction",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.1.4, 4.1.2",
+   "v": "When a building is damaged or dilapidated and has become dangerous, the owner must, within 24 hours of the officer's finding, barricade its openings or surround the site with a temporary fence at least 1.2 m high; obtain the permit and start repairs or demolition within 30 days of the disaster or finding; and, if repairing, finish within 12 months. A non-conforming building that is destroyed or has lost more than 50% of its assessed value must be rebuilt to this by-law, except that a building with non-conforming foundations may be rebuilt on the same or similar foundations if the work is finished within 9 months of the disaster.",
+   "q": "commencer les réparations à ce bâtiment, ou sa démolition, dans les 30",
+   "n": 30,
+   "t": [
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.start-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.repairs-finished-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "2.1.5",
+   "v": "When two buildings are attached, they must be separated by a party firewall rising 30 cm above the roof covering of the building. No material, thickness or fire rating is given.",
+   "q": "mur mitoyen coupe-feu dépassant de 30 cm le revêtement de la toiture",
+   "n": 30,
+   "t": [
+    {
+     "p": "party-wall.height-above-roof-min",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall",
+     "op": "=",
+     "val": "firewall",
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.6",
+   "v": "Moving any permanent building of more than 7 m² from one lot to another: the move must follow the approved date, time and route; the old foundations must be levelled within 7 days and barricaded in the meantime; and exterior repairs to the roof, galleries, stairs, railings and windows must be finished within 60 days of the move.",
+   "q": "Le déplacement de tout bâtiment permanent de plus de 7 mètres carrés,",
+   "t": [
+    {
+     "p": "moved-building.exterior-repairs-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.2",
+   "v": "Every main building must have continuous foundations of monolithic concrete poured in place, with a concrete footing. Exceptions: a recreational or community building in a park or public space, the extension of a building already on piles, or where the soil imposes particular constraints confirmed by a report sealed by an engineer. Screw piles and concrete or steel piles may be used for a balcony or gallery without walls, a carport, and a roof or pergola attached to the building; a three-season solarium, a greenhouse and a veranda may be on piles but must be separated from the main building by an insulated wall or door. The space under such a floor must be closed in with panels matching the building's cladding.",
+   "q": "Tout bâtiment principal doit avoir des fondations continues en béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "continuous monolithic poured concrete",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "park or community building; extension of a building already on piles; soil constraints confirmed by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.2",
+   "v": "The concrete footing must sit at a frost-free depth, never less than one and a half metres (1.5 m). When a main building is extended, the new foundation may match the depth of the existing one.",
+   "q": "à l’abri du gel, jamais inférieure à un mètre et demi (1,5 m), sauf dans",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "extension matching the existing foundation depth"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2",
+   "v": "Not named, but excluded in effect: every main building must have continuous foundations of monolithic concrete poured in place. A destroyed building with non-conforming foundations may be rebuilt on the same or similar foundations under article 4.1.2.",
+   "q": "monolithe coulé en place, avec semelle de béton assise à une profondeur",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "2.3",
+   "v": "In flood zones: no opening (window, basement window, door, garage) and no ground floor may be reached by the 100-year flood; drains have check valves; structures below the 100-year flood level need a study (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill is limited to the immediate surroundings with an average slope of not less than 33 1/3%. Where no 100-year level is set, the highest level of the reference flood plus 30 cm is used.",
+   "q": "2) Aucun plancher de rez-de-chaussée ne peut être atteint par la",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zone"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "3.1.1",
+   "v": "Every main building must be connected separately and independently to the sanitary sewer and the municipal water main, unless the lot is not served by these networks and the town does not plan to serve it.",
+   "q": "Tout bâtiment principal doit obligatoirement être raccordé séparément",
+   "t": [
+    {
+     "p": "must-connect.sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on a served lot"
+     }
+    },
+    {
+     "p": "must-connect.water",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on a served lot"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.1.2",
+   "v": "It is prohibited to connect any foundation drain, roof drainage system or pool drainage to the sanitary sewer. Rainwater from the roof must be discharged at least 1.5 m from the building and run on the surface to the front line of the lot to reach the storm ditches; underground pipes are allowed only where the topography makes surface flow impossible. Water from gutters, drains and chlorine or iodine pools may soak into permeable soil if directed 1.5 m from the building and from the neighbouring lot. Discharging any of these waters toward ravines, slopes, streams, rivers or public spaces is strictly prohibited.",
+   "q": "Les eaux pluviales en provenance du toit doivent être déversées à au",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.discharge-distance-from-building",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "3.1.3 to 3.1.9",
+   "v": "A sewer connection must use new pipe compatible with the town's part, with no elbow of more than 30 degrees, each pipe marked with maker, material, diameter, class, lot number and the Quebec standards bureau certificate. It must lie on at least 150 mm of 0-20 mm crushed stone or gravel, compacted at least twice, and be covered by at least 150 mm of the same; it may not be backfilled before the building inspector has checked it. A cleanout manhole at least 750 mm in diameter is required at the property line for a connection 30 m or longer or 250 mm or more in diameter. The connection needs a minimum cover of 2.15 m at the street right-of-way.",
+   "q": "un lit d'au moins 150 millimètres d'épaisseur de pierre concassée ou de",
+   "n": 150,
+   "t": [
+    {
+     "p": "sewer-connection.bedding-thickness",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.elbow-angle",
+     "op": "<=",
+     "val": 30,
+     "unit": "degrees",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.inspection-before-backfill",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.1.5",
+   "v": "A sewer connection may drain by gravity only if the building's lowest floor is at least 60 centimetres above the crown of the municipal sewer pipe and the connection slopes at least 1 in 50. Otherwise the water must go to a pumping pit, with separate pits for domestic water and for storm and ground water (one pit if the municipal sewer is combined).",
+   "q": "60 centimètres au-dessus de la couronne de la canalisation",
+   "n": 60,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 600,
+     "unit": "mm above the crown of the municipal sewer",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lowest floor, for a gravity connection"
+     },
+     "except": "pumping pit"
+    },
+    {
+     "p": "sewer-connection.slope",
+     "op": ">=",
+     "val": 2,
+     "unit": "% (1 in 50)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "gravity connection"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.2",
+   "v": "Every owner must install backwater valves on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, retention pits, interceptors, tanks, toilets, baths, sinks and traps. A branch with a valve may not receive rainwater or waste from upper floors, but branches taking rainwater from surfaces below the surrounding ground, such as a garage ramp, outside entrance or foundation drain, must be protected by a valve. The article applies to every building, including those already built, which had a maximum of one year to comply.",
+   "q": "soupapes de sûreté sur les branchements horizontaux recevant les eaux",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal branches serving plumbing fixtures; new and existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "3.3",
+   "v": "Every main building must have a lift pump installed in a sump. The article applies to every building, including those already built, which had a maximum of one year to comply.",
+   "q": "Tout bâtiment principal doit être muni d’une pompe élévatoire installée",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building; new and existing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.4",
+   "v": "The level of a garage entrance sill must be at least fifteen (15) centimetres higher than the level of the centre of the existing or planned street, so that it does not catch street rainwater.",
+   "q": "minimum de quinze (15) centimètres plus haut que le niveau du centre",
+   "n": 15,
+   "t": [
+    {
+     "p": "garage-sill.height-above-street-centre",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.5",
+   "v": "Fences must be solidly anchored to resist repeated freezing and thawing and be made of a uniform set of materials. Any retaining wall must be built to resist the lateral push of the soil and repeated freezing and thawing. No height or engineer threshold is given.",
+   "q": "Tout mur de soutènement doit être érigé de façon à résister à une"
+  },
+  {
+   "s": "fortification",
+   "art": "3.6, 4.1",
+   "v": "Except for buildings used as police stations or banking and financial institutions, these materials and elements are prohibited on all existing or planned buildings: laminated (H-6) or other bullet-resistant glass; mirror or reflective glass on any exterior wall or opening; steel protective shutters and plates; armoured or reinforced shutters and doors; metal grilles or bars at entrances, doors or windows, except those of the basement or cellar; an observation tower; and any other fortification element not justified by the building's authorized use. These elements have no acquired rights and had to be removed within 6 months of the by-law coming into force.",
+   "q": "des matériaux et les éléments de fortification et de protection suivants",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "police stations; banking and financial institutions"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "entrances, doors and windows other than those of the basement or cellar"
+     }
+    },
+    {
+     "p": "reflective-glass",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "exterior walls and their openings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "3.6 (7)",
+   "v": "Listed among the prohibited fortification elements: a lamp post more than 2.5 m high on the roof of a residential building. Outdoor lighting by an aimable fixture projecting a beam of more than 150 watts is limited to 2 fixtures, installed on a facade or on the entrance side of the residential building.",
+   "q": "faisceau lumineux d'une capacité de plus de 150 watts est limité",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.aimable-fixtures-over-150-W",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.6 (8)",
+   "v": "Prohibited, with no exception for large lots: a gatehouse, gate, carriage door or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a residential site.",
+   "q": "visant à contrôler ou empêcher l’accès des véhicules automobiles",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.6 (9)",
+   "v": "Prohibited on all buildings other than police stations and financial institutions: 'any outdoor video capture device intended for the surveillance of a residential building'. Read literally, this bans outdoor security cameras on houses, with no exception for cameras aimed at one's own property. Like the other listed elements, it has no acquired rights under article 4.1.",
+   "q": "9. Tout appareil extérieur de captage vidéo destiné à la surveillance",
+   "t": [
+    {
+     "p": "cameras.outdoor",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.7.1 to 3.7.6",
+   "v": "A smoke alarm must be installed in every dwelling and in every room that is not part of a dwelling: between each bedroom and the other rooms, or in the corridor serving the bedrooms; at least one more on each storey of a multi-storey dwelling, except unheated attics; and one more for each 130 m² or part of it where a storey exceeds 130 m². They must be fixed on or near the ceiling. In buildings erected after these provisions, and in those renovated at an estimated cost over 10% of the building's assessed value, they must be permanently wired, and where several are wired in a dwelling they must be interconnected. Existing buildings had 6 months to install alarms, which may run on a battery. The owner must put in a new battery at each new rental and repair a defective alarm within 72 hours of the tenant's notice; a dwelling housing a person with a visual or hearing disability needs an alarm with a suitable sensory device.",
+   "q": "Un avertisseur de fumée doit être installé dans tout logement ainsi que",
+   "n": 130,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling, each storey; new and existing"
+     }
+    },
+    {
+     "p": "smoke-alarms.hard-wired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new buildings and renovations over 10% of assessed value"
+     }
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "where several wired alarms are required in a dwelling"
+     }
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "co-alarms",
+   "art": "3.7.7",
+   "v": "Every owner of a dwelling attached to a garage or having combustion heating (wood, oil, pellets, ethanol and/or gas) must install a carbon monoxide detector in the dwelling. The article is not limited to new buildings.",
+   "q": "installer ou faire installer dans le logement, un détecteur de monoxyde",
+   "t": [
+    {
+     "p": "co-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling attached to a garage or with combustion heating; new and existing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.7.8",
+   "v": "Any single-family or multi-family building with a solid-fuel heating system must have a portable extinguisher, inspected, tested and maintained to NFPA 10.",
+   "q": "chauffage à combustible solide doit être muni d’un extincteur portatif",
+   "t": [
+    {
+     "p": "extinguisher",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "building with solid-fuel heating"
+     }
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "3.8",
+   "v": "Any chimney built less than 3.5 m from any other building must have a spark-arresting device. A chimney must be swept every year by a professional holding a Régie du bâtiment licence; sweeping is authorized between 1 September and 1 May.",
+   "q": "Toute cheminée construite à moins de 3,5 mètres de tout autre bâtiment",
+   "n": 3.5,
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney within 3.5 m of another building"
+     }
+    },
+    {
+     "p": "chimney.swept-yearly-by-licensed-professional",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "3.9",
+   "v": "Any wood heating appliance must carry a certification mark showing it meets the Canadian CSA standard or the American EPA standard, attesting that its fine particle emission rate does not exceed 2.5 g/hour. This applies to any new installation and to the replacement of an existing appliance.",
+   "q": "particules fines dans l’atmosphère n’excède pas 2,5 g/heure",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "wood-stoves.particle-emissions",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new and replacement wood heating appliances"
+     }
+    },
+    {
+     "p": "wood-stoves.certification",
+     "op": "in",
+     "val": [
+      "CSA",
+      "EPA"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new and replacement wood heating appliances"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.10",
+   "v": "Installing a garbage grinder connected to the municipal water or sewer networks is forbidden in any new building.",
+   "q": "Il est interdit d’installer dans tout nouveau bâtiment un broyeur à",
+   "t": [
+    {
+     "p": "garbage-grinder",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "This is an unofficial codification that states it has no official value. It adopts no building code. Penalties are in the permits and certificates by-law URB-02. The by-law has no rule of its own on sprinklers, insulation, snow guards or mobile homes."
+}

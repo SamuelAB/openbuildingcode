@@ -1,0 +1,366 @@
+{
+ "key": "QC|amos",
+ "doc": "Règlement de construction numéro VA-966 (Ville d’Amos)",
+ "adopted": "21 August 2017; in force 11 October 2017; the copy read shows no amendments",
+ "read_on": "2026-12-25",
+ "pages": 23,
+ "articles": 24,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.1.4",
+   "v": "Integral parts of the by-law: volumes 1 and 2 of the Quebec Construction Code, Chapter I, Building, with the National Building Code, Canada 2010 (modified); the plumbing chapter with the National Plumbing Code 2010 (modified); and the Quebec Safety Code, Chapter VIII, Building, with the National Fire Code 2010. Any change to these documents may be brought into the by-law by a simple council resolution.",
+   "q": "Bâtiment, et Code national du bâtiment, Canada 2010",
+   "n": 2010,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I, Building (NBC 2010 modified)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.1.4, 1.1.6",
+   "v": "Yes. The code is made part of the by-law with no exemption for houses. The only stated exemption is for a rough shelter or other forest shelter (abri sommaire), to which the code article and seven other articles do not apply.",
+   "q": "ne s'appliquent pas à un abri sommaire ou autre abri forestier",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "rough shelter or forest shelter"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.1.1",
+   "v": "Every property owner must install a safety valve, check valve or backwater valve on the horizontal branches that carry wastewater, in accordance with the Quebec Construction Code and/or the plumbing code in force, and keep it in working order at all times. The article is framed as a condition of the town's liability: the town is not responsible for sewer backup damage in a cellar or basement where this was not done.",
+   "q": "tout propriétaire d’immeuble doit y installer une soupape",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal wastewater branches; new and existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.1.2 to 3.1.5",
+   "v": "Site equipment must be removed within 30 days after the end of work. When work is done less than 2 m from the street line, or when the officer judges it necessary, the site must be closed on the street side. A waste container on site is mandatory when building a new main building. A street may be used for materials in front of the site if no more than one third of its width is used, materials are no higher than 1.80 m, lights are kept on them from sunset to sunrise, and all waste is removed within 3 days after the work. Where a building is put up less than 2.50 m from the street right-of-way, the officer may require a watertight roof over the sidewalk at least 2.50 m above it for the time of the work.",
+   "q": "et ouvrages doivent être enlevés dans les 30 jours qui suivent",
+   "n": 30,
+   "t": [
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 2 m of the street line"
+     }
+    },
+    {
+     "p": "site.waste-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main building",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.1.2, 3.2.2, 3.3.4",
+   "v": "Any excavation more than 2 m deep whose sides slope at 1:1 or steeper must be surrounded by a fence at least 2 m high. The unused foundations of an unfinished, burned, demolished or moved building that include a cellar or basement must be surrounded, within a maximum of 30 days, by a fence of wood boards or other solid material at least 2 m high. Foundations left unused for more than 12 consecutive months must be filled in, inside and around, to ground level; for work under a permit still in force, the time runs from the permit's expiry. After demolition, steep-sided excavations left open must be filled or the lot fenced.",
+   "q": "d'au moins 2 m de hauteur",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation over 2 m deep with sides at 1:1 or steeper; unused foundations with a cellar or basement"
+     }
+    },
+    {
+     "p": "excavation-fence.within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations"
+     }
+    },
+    {
+     "p": "unused-foundation.may-remain",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.2.1",
+   "v": "Any unoccupied or unfinished building must be properly closed or barricaded.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être convenablement",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.2.3",
+   "v": "Wherever unfinished concrete construction blocks are used as exterior facing, they must be covered with stucco or poured cement.",
+   "q": "doivent être recouverts de stuc ou de ciment coulé",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.2.4",
+   "v": "Anyone planning to build must first obtain from the town the minimum floor elevation relative to the street and the municipal services. The ground floor must be at least 0.30 m above the final level (existing or planned) of the street in front.",
+   "q": "0,30 m supérieur à celui du niveau final (existant ou projeté) de",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "floor-above-street",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "ground floor"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.2.4",
+   "v": "The level of any basement, cellar or crawl space floor must be at least 0.60 m above the invert of the municipal sewer at the point of connection.",
+   "q": "doit être d’au moins 0,60 m supérieur au niveau du radier du",
+   "n": 0.6,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 600,
+     "unit": "mm above the sewer invert at the connection",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement, cellar or crawl space floor"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.2.5",
+   "v": "Using, assembling or keeping materials to armour or fortify a building against gunfire, explosives, vehicle impact or any other assault is forbidden for buildings used in whole or in part as: hotel, motel, tourist home, boarding house, restaurant, tavern, bar or night club, social clubs, places of assembly, cabaret, civic and fraternal associations, dwelling, business office not receiving clients, gymnasium, recreation centre, places of amusement, and any mixed-use building. Banks, detention facilities and businesses handling goods that need a high level of security are not subject to it. Prohibited for the listed buildings: protection plates of steel or other material; laminated or bullet-resistant glass in windows or doors; bullet-resistant shutters; armoured doors; and metal grilles or bars at entrances, doors or windows, except those of the basement or cellar.",
+   "q": "bâtiments dont l'usage est le suivant, en tout ou en partie :",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "listed uses, including every dwelling and any mixed-use building"
+     },
+     "except": "banks, detention facilities, high-security businesses; uses not on the list"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "entrances, doors and windows other than those of the basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.2.6",
+   "v": "Single-module homes (maisons unimodulaires): each must be installed on foundations, or, where it is installed on piers, these must be laid out under the bearing points specifically designated by the manufacturer and removed when the home leaves. The space between the ground and the underside of the home must be closed in.",
+   "q": "1. Toute maison unimodulaire doit être installée sur des",
+   "t": [
+    {
+     "p": "mobile-homes.skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.piers-at-manufacturer-bearing-points",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "when installed on piers"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.3.1, 3.3.2",
+   "v": "When a fire or other disaster has destroyed or damaged a building, the lot must be cleared of all debris within 60 days of the disaster, and any unoccupied construction left must be closed or barricaded without delay. A non-conforming building protected by acquired rights that was destroyed must be rebuilt to the by-laws in force at the time; a building whose siting was non-conforming may be rebuilt on its footprint if the use was legal, a land surveyor's plan of the old foundation is supplied, the right is used within 24 months of the disaster, and the non-conformity does not increase.",
+   "q": "60 jours suivant le sinistre et, s'il subsiste une construction",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.debris-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuild-on-footprint-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building with a non-conforming siting"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.3, 3.3.4",
+   "v": "Demolition needs a certificate of authorization. Debris must be put in a waste container, watered to keep dust down, never burned on site, and taken to a proper treatment site. At most 15 days after the end of demolition work the lot must be cleaned of all debris.",
+   "q": "Au plus tard 15 jours après la fin des travaux de démolition, le",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "A short by-law: beyond adopting the 2010-based codes it sets only site, elevation, fortification and demolition rules. Fines are $100 to $1,000 on a first offence. It has no rule of its own on foundation type or depth, block foundations, sump pumps, smoke alarms, sprinklers, party walls, wood stoves, snow guards, cameras or flood zones; where it is silent, the adopted code applies."
+}
