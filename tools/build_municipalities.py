@@ -14,7 +14,7 @@ EXTRA = {  # communities GeoNames cities1000 lacks; approximate centre points
  'YT': [('Carmacks',62.09,-136.29),('Faro',62.23,-133.35),('Haines Junction',60.75,-137.51),('Mayo',63.59,-135.90),('Teslin',60.17,-132.72),('Old Crow',67.57,-139.83),('Carcross',60.17,-134.71),('Ross River',61.98,-132.45),('Beaver Creek',62.38,-140.88),('Pelly Crossing',62.82,-136.58),('Burwash Landing',61.35,-139.00),('Destruction Bay',61.25,-138.80)],
  'AB': [('Chestermere',51.05,-113.82)],
  # Quebec towns whose by-law was first filed under a namesake (points: Commission de toponymie du Québec)
- 'QC': [("L'Ascension",46.5522,-74.83),('Saint-Augustin-de-Woburn',45.3847,-70.8636),('Saint-Damien-de-Buckland',46.6261,-70.6572)],
+ 'QC': [("L'Ascension",46.5522,-74.83),('Saint-Augustin-de-Woburn',45.3847,-70.8636),('Saint-Damien-de-Buckland',46.6261,-70.6572),('Saint-Narcisse-de-Rimouski',48.286,-68.4386)],
  'NT': [('Aklavik',68.22,-135.01),('Tuktoyaktuk',69.45,-133.03),('Fort McPherson',67.44,-134.88),('Tsiigehtchic',67.44,-133.75),('Fort Good Hope',66.26,-128.63),('Colville Lake',67.04,-126.09),('Délı̨nę',65.19,-123.42),('Tulita',64.90,-125.58),('Ulukhaktok',70.74,-117.77),('Paulatuk',69.35,-124.07),('Sachs Harbour',71.99,-125.25),('Fort Providence',61.35,-117.66),('Fort Resolution',61.17,-113.67),('Fort Liard',60.24,-123.47),('Whatì',63.14,-117.27),('Wekweètì',64.19,-114.18),("Łutselk'e",62.40,-110.74),('Enterprise',60.60,-116.14),('Kakisa',60.94,-117.41),('Dettah',62.42,-114.31)],
 }
 DIR = {('Vancouver','BC'):'VAN',('Toronto','ON'):'TOR',('Montréal','QC'):'MTL',('Whitehorse','YT'):'WHI',("St. John's",'NL'):'STJ'}
