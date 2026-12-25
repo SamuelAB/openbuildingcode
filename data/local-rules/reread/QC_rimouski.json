@@ -1,0 +1,716 @@
+{
+ "key": "QC|rimouski",
+ "doc": "Règlement de construction 780-2013 (administrative codification, last updated 22 August 2024, with amendments 1027-2017, 1092-2018, 1126-2019, 1219-2021, 23-030 and 24-015)",
+ "adopted": "17 June 2013; last amendment in the copy read in force 19 June 2024",
+ "read_on": "2026-12-25",
+ "pages": 96,
+ "articles": 130,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "7",
+   "v": "Buildings listed in article 8 must meet three codes: the Quebec Construction Code, Chapter I (Building) with the National Building Code of Canada 2015 (amended); Chapter III (Plumbing) with the National Plumbing Code 2015 (amended); and the National Farm Building Code 1995. Amendments to these codes join the by-law under the third paragraph of section 118 of the planning act, which means by council resolution. The copy read still points to tables 7.A to 7.C, which a 2023 amendment says it deleted.",
+   "q": "Québec, Chapitre I - Bâtiment et Code national du bâtiment - Canada 2015 (modifié)",
+   "n": 2015,
+   "t": [
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2015,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "accessory",
+       "garage",
+       "commercial",
+       "industrial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "5, 8",
+   "v": "The codes apply to every secondary building and to main buildings with a single main use from a list, which is in substance the small buildings the province does not itself regulate: housing of at most 2 storeys and at most 8 dwellings, rooming houses of up to 9 rooms, small care homes and daycares (up to 9 people), business buildings of up to 2 storeys, shops of up to 300 m², farm, forestry and industrial buildings. Houses are covered.",
+   "q": "il comporte au plus 8 logements",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "housing of at most 2 storeys and 8 dwellings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "8.3, 8.4, 8.5",
+   "v": "A main residential building (other than a mobile home) must stand on one of two foundations: a monolithic poured-concrete foundation with continuous walls, protected from frost (insulated concrete forms count), or a monolithic concrete slab on grade, frost-protected and designed by an engineer. Screw piles or monolithic concrete piers are allowed in three cases: for up to 25% of the main building's footprint (attached garage, solarium or veranda included); to rebuild a part already on piles or piers; and to rebuild or extend a foundation already on piles over more than 50% of the footprint.",
+   "q": "fondation monolithique en béton coulé, protégée contre les effets du gel et constituée de murs continus",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete with continuous walls",
+      "insulated concrete forms",
+      "engineer-designed monolithic slab on grade"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main building"
+     },
+     "except": "screw piles or concrete piers for up to 25% of the footprint"
+    },
+    {
+     "p": "foundation-type.piles-share-of-footprint",
+     "op": "<=",
+     "val": 25,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "8.4",
+   "v": "Concrete block is not named, but it is not one of the two foundations allowed for a main building (monolithic poured concrete with continuous walls, or an engineered monolithic slab). The by-law gives no reason. The rule does not reach a house's secondary buildings or mobile homes, which are exempt from this article.",
+   "q": "incluant les fondations formées de coffrage isolant",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes; secondary buildings of a dwelling"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "8.3 (table 8.3.A)",
+   "v": "For housing, a secondary building (shed, detached garage) is subject to neither the code's foundation rules nor the city's, whatever its size. For other uses, a secondary building of 20 m² or less is exempt, one of 20 to 120 m² follows the code only, and one over 120 m² follows both. A deck, porch, pergola or pool platform follows the code's foundation rules only if it supports a structure that is part of the main building, such as a roof or canopy.",
+   "q": "Habitation (incluant maison mobile) Bâtiment secondaire Non Non",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "secondary building of a dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "8.3 (table 8.3.A)",
+   "v": "A mobile home used as a main building must meet the code's foundation rules but is exempt from the city's poured-concrete rule (articles 8.4 and 8.5). Its secondary buildings are exempt from both.",
+   "q": "Maison mobile Bâtiment principal Oui Non",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "8.2",
+   "v": "The code's bedroom escape-window article (9.9.10.1) does not apply to windows installed before 1 July 2019. From that date, any existing non-conforming window that has to be replaced must conform.",
+   "q": "toutes les fenêtres dérogatoires existantes devant être remplacées devront être conformes",
+   "t": [
+    {
+     "p": "bedroom-window",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "windows installed before 1 July 2019, until replaced"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "8.6, 8.7",
+   "v": "The city switches off parts of the code's rules on fire spread between buildings. The code's subsection on exposing building faces of houses (9.10.15) does not apply to a single-family house or to a dwelling's secondary building. The code articles that tighten limiting distance where the fire department is slow to arrive (9.10.14.3, 9.10.15.3 and 3.2.3.1(8)) do not apply to any building.",
+   "q": "La sous-section 9.10.15 du Code de construction ne s’applique pas",
+   "t": [
+    {
+     "p": "spatial-separation-9.10.15",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "accessory",
+       "garage"
+      ],
+      "where": "single-family house and a dwelling's secondary building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "8.8, 8.9",
+   "v": "Two code rules are switched off for homes: the handrail extension rule (9.8.7.3(2)) does not apply to housing, and the code articles on openings in guards and on guards that can be climbed (9.8.8.5 and 9.8.8.6) do not apply to a guard inside a dwelling. So a guard inside a home may have openings wider than the code's 100 mm and horizontal rails.",
+   "q": "s’appliquent pas à un garde-corps situé à l’intérieur d’un",
+   "t": [
+    {
+     "p": "guards.opening-limit",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "guard inside a dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fire-access",
+   "art": "9.1 to 9.22",
+   "v": "Before building, extending, converting or rebuilding a main building (or its foundation, attached garage, veranda and the like), the building must be within 90 m, by the shortest clear path, of a fire-truck operating area on a public street or on a conforming private road; a building that predates the rule and sits on a lot beside a public street is exempt, as is rebuilding after a fire without enlargement. Operating area: at least 6 m wide by 15 m long, slope at most 5%, clear to 5 m high with 1 m clear around. Private road: 6 m wide for 5 or more dwellings (may narrow to 4.5 m for up to 180 m), 4.5 m for 4 or fewer (6 m where sight distance is under 90 m) or one-way; slope at most 15%; curve radius at least 12 m; built to carry fire trucks in all weather, with an engineer's attestation (model section: 450 mm of MG-112 gravel under 300 mm of MG-20). A dead end longer than 90 m needs a turnaround (circle of radius 13.5 m or more, branch or T), slope at most 5%.",
+   "q": "est situé à 90 mètres et moins d’une aire de",
+   "n": 90,
+   "t": [
+    {
+     "p": "fire-access.distance-to-operating-area",
+     "op": "<=",
+     "val": 90,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building being built, extended, converted or rebuilt"
+     },
+     "except": "existing building on a lot beside a public street; rebuilding after fire without enlargement; approved alternative"
+    },
+    {
+     "p": "fire-access.operating-area-width",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fire-access.private-road-width",
+     "op": ">=",
+     "val": 4.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "private road serving 4 dwellings or fewer"
+     }
+    },
+    {
+     "p": "fire-access.private-road-slope",
+     "op": "<=",
+     "val": 15,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9.23 to 9.26",
+   "v": "Where the fire-access rules cannot be met because of another regulation, a natural obstacle or a man-made one, an alternative giving equal safety may be approved by the city's technical review committee. The request must cover all the buildings affected by the same constraint.",
+   "q": "Une demande de solutions de rechange peut être soumise lorsqu’il s’avère impossible de se conformer"
+  },
+  {
+   "s": "sewer-connection",
+   "art": "10 to 31",
+   "v": "Each building connects separately: sanitary water to the sanitary or combined sewer, storm water to the storm or combined sewer (two attached buildings may share one storm connection; storm water may go to a ditch or stream if the lowest floor is at least 0.6 m above its highest water level). Pipe: PVC SDR 28 under 200 mm, or reinforced concrete from 200 mm. Minimum diameters 125 mm sanitary and 150 mm storm. No fitting of more than 22.5 degrees. Slope at least 1%. Bed and cover of 150 mm of 0-20 mm crushed stone. The crown must be at least 2.3 m deep against frost, or as shallow as 1.2 m with approved insulation. A sewer may not be laid above or beside the water line: in a shared trench it sits below and 300 mm to the side. Manholes of 900 mm are required on connections over 200 mm and at bends over 22.5 degrees. An unused connection must be cut off at the main.",
+   "q": "Il est interdit d'employer des raccords à angle de plus de 22,5 degrés",
+   "t": [
+    {
+     "p": "sewer-connection.sanitary-diameter",
+     "op": ">=",
+     "val": 125,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.storm-diameter",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.slope",
+     "op": ">=",
+     "val": 1,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.fitting-angle",
+     "op": "<=",
+     "val": 22.5,
+     "unit": "degrees",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "service-pipe.depth",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m to the crown",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "1.2 m with approved insulation"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "32 to 39",
+   "v": "Whatever the year the building was built, its owner must install as many backwater valves as needed to keep water out if the public sewer fails. Valves must meet the plumbing code, stay accessible and be kept working. They go on horizontal branches tied directly to the main drain, serving fixtures such as floor drains, pits, interceptors and traps in a basement below street level, and on branches taking storm water from sunken outside surfaces beside the building (garage ramps, outside stairwells). A branch with a valve may never take roof water or waste from upper storeys. A plug, float device or compression insert in a floor drain does not count as a valve, except in a building that existed when the by-law was adopted. An owner who does not comply cannot hold the city liable for flood damage.",
+   "q": "propriétaire doit installer le nombre de clapets antiretour requis",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing and new buildings; branches serving basement fixtures below street level"
+     }
+    },
+    {
+     "p": "backwater-valve.floor-drain-insert-counts",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "44 to 48",
+   "v": "A foundation drain must be at least 100 mm in diameter. Where its water can flow by gravity to the storm connection, it is connected as the plumbing code provides. Where it cannot, a retention pit inside the building and an automatic sump pump are required. The pump discharges onto the lot, a ditch or a stream where no storm or combined sewer runs by the lot; where one does, it discharges through a pipe that rises to the basement ceiling and then falls by gravity, with a check valve on its horizontal part (and a trap if the sewer is combined). Sanitary sewers may not take storm or ground water.",
+   "q": "doivent être évacuées au moyen d'une pompe d'assèchement automatique",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundation drain cannot flow by gravity to the storm connection"
+     }
+    },
+    {
+     "p": "foundation-drain.diameter",
+     "op": ">=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "49, 50, 51",
+   "v": "Downspouts may not be connected directly to the foundation drain. Roof water must be discharged on the surface of the lot or into a dry well at least 2 m from the building, within the lot, and not onto a driveway entrance. It may be collected in a tank, above or below ground, for watering. A flat roof's drain may not be connected directly to the building's main waste drain or foundation drain; its water goes to a permeable surface on the lot away from the foundation drain, or to an infiltration well at least 4 m from the foundation wall and 2 m from any lot line.",
+   "q": "percolant à une distance d’au moins 2 mètres du bâtiment",
+   "n": 2,
+   "t": [
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 2,
+     "unit": "m from the building",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "infiltration-well.distance-from-foundation",
+     "op": ">=",
+     "val": 4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flat roof drain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "53",
+   "v": "When a building is built on a lot beside a street with a storm or combined sewer, the 6 m strip of the lot next to the street must be graded to form a barrier at least 300 mm high, measured from the asphalt beside the curb, against rain water flowing from the street toward the building.",
+   "q": "d’une hauteur d’au moins 300 millimètres mesurée à partir du niveau de l’asphalte",
+   "t": [
+    {
+     "p": "lot-grading.barrier-height",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm above the asphalt at the curb",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot beside a street with a storm or combined sewer",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "52, 54 to 61",
+   "v": "Stormwater retention is required when a new building has a waterproof flat roof over 300 m² (or flat roof plus parking over 300 m²), and for any new impervious surface over 300 m², counting several smaller surfaces on one lot together. Release may not exceed 30 litres per second per hectare (60 in two named drainage sectors) for a 100-year rain. Allowed works: sunken parking area (water at most 250 mm deep), dry grassed basin (water at most 1 m deep, 0.5 m freeboard), oversized pipe, underground trench, roof basin, underground tank. A flow regulator is required. An ordinary house with a pitched roof and a small driveway is below these thresholds.",
+   "q": "excéder 30 litres par seconde à l’hectare"
+  },
+  {
+   "s": "must-connect",
+   "art": "11, 63, 64, 78, 87",
+   "v": "Every building must be connected, separately and independently, to the public water main and to the public sewers. Buildings the networks do not serve are exempt and must treat their waste water under the provincial regulation for isolated dwellings. A building served by both the public water system and a private well must keep two separate plumbing systems that are never interconnected. Service pipe: type K copper up to 50 mm, at least 19 mm in diameter, with an outside shut-off valve near the street line.",
+   "q": "ces deux systèmes ne peuvent, en aucun cas, être interconnectés",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "buildings not served by the public networks"
+    },
+    {
+     "p": "water-service.diameter",
+     "op": ">=",
+     "val": 19,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "83, 84, 84.1, 84.2",
+   "v": "Instead of a flood map, the by-law sets a floor elevation: the lowest floor of a building (a cellar counts) may not be below geodetic level 3.3 m. A storey below that level is allowed only if foundation drain water is pumped to a ditch or onto the lot and any plumbing there is pumped up to the ceiling before draining by gravity, with a check valve. Nine named sectors have their own higher minimum levels (from 19.8 m to 164.4 m). Since June 2024 an underground parking garage or mechanical room may go below these levels with a 300 mm sill against street water, protection from groundwater and an automatic pump that works in a power failure; dwellings may never be placed below them.",
+   "q": "être inférieur au niveau géodésique 3,3 mètres",
+   "n": 3.3,
+   "t": [
+    {
+     "p": "lowest-floor.geodetic-level",
+     "op": ">=",
+     "val": 3.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "pumped storey under article 84; underground parking or mechanical room under article 84.2; higher levels in nine named sectors"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "85, 86",
+   "v": "Armouring a building against gunfire or explosions is banned for all buildings except detention centres, government offices, electrical substations, hydroelectric plants and banks. Banned in particular: bulletproof glazing, steel protective shutters inside or outside, armoured or specially reinforced doors, observation towers, and metal grilles or bars at the driveway, doors or windows, except basement and cellar windows. So window bars on a ground floor are not allowed on a house. Nothing is said about cameras.",
+   "q": "l'installation de grillage ou de barreaux de métal que ce",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "detention centres, government offices, substations, power plants, banks"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement and cellar windows"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "88",
+   "v": "A building whose construction is interrupted for more than 48 hours in a row must be properly barricaded against accident and fire, unless access to it is watched continuously. This is about unfinished buildings; the by-law has no rule for finished buildings left vacant.",
+   "q": "période continue de plus de 48 heures, doit être adéquatement barricadé",
+   "n": 48,
+   "t": [
+    {
+     "p": "unfinished-building.barricade-after",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours of interruption",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "continuous surveillance"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "88",
+   "v": "A building whose construction has been interrupted for more than 12 months in a row must be demolished. A foundation left without a building for more than 24 months in a row must be demolished.",
+   "q": "période continue de plus de 12 mois doit être démoli",
+   "n": 12,
+   "t": [
+    {
+     "p": "unfinished-building.demolish-after",
+     "op": "<=",
+     "val": 12,
+     "unit": "months of interruption",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "bare-foundation.demolish-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "88",
+   "v": "When a building or foundation is in such a state that it endangers people or property, work must be done as soon as possible to make it safe or, if nothing else will do, it must be demolished. No number of days is set, and there is no separate rule on rebuilding after a fire.",
+   "q": "s'il n'existe pas d'autres moyens utiles, le bâtiment ou la fondation doit être démoli"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "89",
+   "v": "An excavation more than 1.2 m deep dug for a building must be surrounded by a chain-link, farm or construction fence at least 1.2 m high if it is not backfilled within seven days of the start of work. An excavation must be backfilled if construction has not begun within 60 days of the end of digging.",
+   "q": "Toute excavation d'une profondeur de plus de 1,2 mètre",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation over 1.2 m deep left open more than 7 days"
+     }
+    },
+    {
+     "p": "excavation.backfill-if-not-built-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "90, 91, 92",
+   "v": "A fence at least 1.2 m high is required along a road when building or demolition work is done within 3 m of the road's right-of-way, for as long as the work lasts. Occupying a public road for construction needs the officer's written authorization. Water that gathers in a service trench must be pumped to the nearest street catch basin.",
+   "q": "exécutés à moins de 3 mètres de l'emprise",
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 3 m of a road right-of-way"
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "93",
+   "v": "Every toilet installed in a building must use at most 6 litres per flush. Fixtures that flush automatically at intervals are forbidden.",
+   "q": "un débit maximum de 6 litres par chasse d’eau",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "litres",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "79 to 82",
+   "v": "Sector exceptions to the one-building-one-connection rule: shared water and sewer connections are allowed on named lots in the Rocher-Blanc sector and for buildings existing on 1 March 2004 in central Pointe-au-Père (shared water line of at least 100 m), and a private water line may serve buildings existing on 1 January 2013 in the Rivière-Hâtée sector, in each case under a written agreement among the owners. Buildings south of route 132 in eastern Pointe-au-Père may be treated as unserviced.",
+   "q": "plusieurs bâtiments existants au"
+  }
+ ],
+ "notes": "Read from the city's administrative codification last updated 22 August 2024, which the city says has no legal force; a later amendment may exist. The scrape lost the layout of margin headings, so article numbers were matched to text by hand. Fines and permits are in a separate by-law that was not read. This by-law has no rule of its own on party walls, smoke or carbon monoxide alarms, sprinklers, wood stoves, cladding, cameras, factory-built homes, minimum house size or foundation depth for buildings (the 2.3 m depth is for service pipes). Annexes (sector maps, insulation and trench standards) were not read in detail."
+}

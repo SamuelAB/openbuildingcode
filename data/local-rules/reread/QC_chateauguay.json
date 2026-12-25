@@ -1,0 +1,663 @@
+{
+ "key": "QC|chateauguay",
+ "doc": "Règlement de construction Z-3300 (6 July 2004; consolidated to 5 July 2022, with Z-3301, Z-3303, Z-3300-1-17, Z-3300-3-19, Z-3300-4-22 and Z-3300-5-22)",
+ "adopted": "6 July 2004; last amendment in the copy read 5 July 2022",
+ "read_on": "2026-12-25",
+ "pages": 26,
+ "articles": 60,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2.6",
+   "v": "The by-law makes these part of itself in whatever edition is in force at the Régie du bâtiment du Québec: the Quebec Construction Code except Part 10, the farm building code, the National Fire Code and the energy-saving regulation. It names no year, so the edition moves with the province. It also makes the provincial rules on septic systems and wells part of the by-law.",
+   "q": "le Code de construction du Québec, à l’exception de la partie 10, édition en",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "edition in force at the Régie du bâtiment du Québec",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.1.4, 1.1.5, 4.1",
+   "v": "Every building and structure, houses included, must be built to this by-law, and so must repairs to a building damaged by fire, earthquake or other cause. The city's own construction rules (chapter 4) prevail over anything in the Quebec Construction Code and the National Fire Code. A temporary building on a construction site is exempt if it is safe and nobody lives in it.",
+   "q": "Les dispositions de ce chapitre prévalent sur toute prescription du Code de",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.7.1, 4.7.2",
+   "v": "A main building, or an addition to one of more than 25 m², must rest on continuous foundations with proper footings, protected from frost. The only foundation materials allowed are monolithic concrete poured on site and steel. An addition of 25 m² or less may instead rest on piles or piers, with an engineer's sealed report on bearing capacity; piles and piers may be of wood, concrete, stone, steel or similar.",
+   "q": "Les seuls matériaux autorisés pour la construction des fondations sont le béton",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "in",
+     "val": [
+      "monolithic concrete poured on site",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, or addition over 25 m²"
+     },
+     "except": "addition of 25 m² or less may sit on piles or piers with an engineer report; existing block-foundation building may be extended once by up to 50 m²"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "4.7.1",
+   "v": "No depth is given in metres. Foundations must be protected from frost ('à l'abri du gel').",
+   "q": "reposer sur des fondations continues avec empattements appropriés, à l’abri du"
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.7.2",
+   "v": "Concrete block is not an allowed foundation material for new work: only monolithic poured concrete and steel are. One exception: a building that already stood on concrete block when the by-law took effect may be extended by at most 50 m², once only per building. No reason is given.",
+   "q": "dont les fondations sont déjà en blocs de béton et qui fait",
+   "n": 50,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     },
+     "except": "one addition of at most 50 m² to a building already on block foundations"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "4.7.1",
+   "v": "A detached garage must sit on a concrete slab or on a continuous frost-protected foundation. A carport must sit on piles, piers or a continuous frost-protected foundation. Any other accessory or temporary building needs no foundation at all.",
+   "q": "Un garage détaché du bâtiment principal doit reposer sur une dalle de béton ou",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous frost-protected foundation"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garage"
+     }
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "sheds and other accessory buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.3, 4.3.1",
+   "v": "A backwater valve is required on the horizontal branches that take waste water from every fixture in a basement or cellar: floor drains, retention pits, interceptors, tanks and all other traps. Valves must be reachable at all times and kept working. No valve may be put on the building drain itself. The city is not liable for sewer backup damage if a valve is missing or not working.",
+   "q": "Aucune soupape de retenue ne doit être installée sur un drain de bâtiment",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches serving basement and cellar fixtures"
+     }
+    },
+    {
+     "p": "backwater-valve.on-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "4.2",
+   "v": "Where there is a municipal network, joining a storm sewer line to a sanitary sewer line is strictly forbidden, unless the municipal sewer is a combined one.",
+   "q": "une jonction entre un réseau d'égout pluvial et un réseau d'égout sanitaire",
+   "t": [
+    {
+     "p": "storm-to-sanitary-connection",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "combined municipal sewer"
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "4.4 f)",
+   "v": "No general sump pump rule. Where a driveway slopes down from the street toward the building, a catch basin is required at the foot of the driveway, joined to the building's storm drain.",
+   "q": "est obligatoire d'installer un puisard au bout de cette entrée",
+   "t": [
+    {
+     "p": "driveway-catch-basin",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "driveway sloping down from the street to the building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "4.4 c)",
+   "v": "Basement garages, except in single-family houses: the garage floor must be more than 30 cm above the city's storm sewer pipe, or, where there is no storm sewer, at least 0.3 m above the crown of the street. Single-family houses are exempt from this paragraph.",
+   "q": "plancher du garage doit être à plus de 30 centimètres au-dessus de la",
+   "n": 30,
+   "t": [
+    {
+     "p": "basement-garage-floor.above-storm-sewer",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "basement garage of a main building"
+     },
+     "except": "single-family houses"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "4.8",
+   "v": "New construction only (not additions): the lowest part of any floor, window or door, other than those in a basement or cellar, must be at least 30 cm above the finished centre of the street in front. Industrial zones are exempt if the lot drains away from the building to the storm sewer or a ditch, but the first storey must still be above the sewer crown.",
+   "q": "une cave, devra être à au moins 30 centimètres plus haut que l’élévation finale du",
+   "n": 30,
+   "t": [
+    {
+     "p": "floor-above-street",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m above the centre of the street",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "floors, windows and doors other than in a basement or cellar",
+      "new_only": true
+     },
+     "except": "industrial zones with site drainage"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.4 a)",
+   "v": "The only flood rule in this by-law: the floor of a basement garage in a main building may never be lower than the average high-water level or the flood elevation.",
+   "q": "niveau moyen des hautes eaux et que la cote d'inondation"
+  },
+  {
+   "s": "other",
+   "art": "4.4 b), d), e)",
+   "v": "Basement garages of main buildings: in single-family houses (other than integrated projects) the garage floor must drain toward the street from the sill at a slope of at least 1%; a watertight curb at least 10 cm high must run around the garage floor except at the door; and the driveway must have a hump at least as high as the top of the curb or sidewalk (or the crown of the pavement) so street runoff cannot flow in.",
+   "q": "vers la rue avec une pente minimale de 1 %",
+   "t": [
+    {
+     "p": "basement-garage.floor-slope",
+     "op": ">=",
+     "val": 1,
+     "unit": "% toward the street",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "basement garage; not integrated projects"
+     }
+    },
+    {
+     "p": "basement-garage.curb-height",
+     "op": ">=",
+     "val": 10,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "around a basement garage floor, except at the door"
+     }
+    }
+   ]
+  },
+  {
+   "s": "lot-line-wall",
+   "art": "4.6.2",
+   "v": "Two parts of buildings standing on two different lots must be at least 1.2 m apart, unless a conforming firewall separates them.",
+   "q": "de 1,2 mètre l'une de l'autre, sauf si un mur coupe-feu conforme les sépare",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "distance-between-buildings-on-two-lots",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a conforming firewall between them"
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "4.6.3",
+   "v": "For every semi-detached or row house, and every dwelling sold as a condominium, the party wall must be 20 cm concrete block (or equivalent masonry) with a fire rating of at least 2 hours, from the footing to 150 mm above the roof. No structural member may be embedded in a party wall. The firewall must also meet the Quebec Construction Code in force. The national code asks for 1 hour between houses, and allows wood-frame walls.",
+   "q": "2 heures, depuis la semelle jusqu'à une distance de 150 millimètres au-delà",
+   "n": 2,
+   "t": [
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "semi-detached, row and condominium dwellings"
+     }
+    },
+    {
+     "p": "party-wall.material",
+     "op": "in",
+     "val": [
+      "20 cm concrete block",
+      "equivalent masonry"
+     ],
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.above-roof",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6.1",
+   "v": "Every basement must be divided into fire-resistant compartments of at most 600 m², unless it is fully sprinklered. A house basement is far smaller, so this bites only on large buildings.",
+   "q": "600 mètres carrés sauf s’il est entièrement protégé par gicleurs"
+  },
+  {
+   "s": "other",
+   "art": "4.6.4",
+   "v": "In a dwelling with only one exit, the exit door must open outward, and there must be an inside landing if the door is at the top of a stair. Every exit door other than the main entrance of a room or building must have a sign above or beside it.",
+   "q": "doit s'ouvrir vers l'extérieur et un palier intérieur doit être prévu si cette porte est",
+   "t": [
+    {
+     "p": "single-exit-door.swing",
+     "op": "=",
+     "val": "outward",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling with only one exit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6.5",
+   "v": "Every rental unit of the same use, except commercial uses, must have a fire separation of at least 45 minutes.",
+   "q": "d'usages «Commerce», doit avoir un degré minimal de résistance au feu de",
+   "t": [
+    {
+     "p": "rental-unit.fire-separation",
+     "op": ">=",
+     "val": 45,
+     "unit": "minutes",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi",
+       "industrial",
+       "institutional"
+      ]
+     },
+     "except": "commercial uses"
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.6.6",
+   "v": "Every dwelling needs a smoke alarm on each storey and in the basement, photoelectric or ionization, recognized by ULC, FM or CSA, fixed on or near the ceiling (100 to 300 mm from the wall-ceiling corner) and within 5 m of the bedrooms. Battery or wired power is allowed, but any building built or renovated since 1 January 2005 must have wired, interconnected alarms. Any building where people may sleep needs alarms. The owner supplies and installs; the occupant maintains.",
+   "q": "doivent être alimentés électriquement et doivent être interreliés",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each storey and the basement of every dwelling"
+     }
+    },
+    {
+     "p": "smoke-alarms.distance-to-bedrooms",
+     "op": "<=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.wired-interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "built or renovated since 1 January 2005"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6.7, 4.6.8",
+   "v": "Where the provincial code requires a fire alarm system in a residential building, heat detectors tied to it are required in every dwelling and suite. Any hall holding more than 60 people must have its capacity calculated and approved by the fire department (the stricter of the 2005 code's occupant table and exit capacity), with the certificate posted.",
+   "q": "installés dans chaque logement et chaque suite, et être reliés au système d’alarme"
+  },
+  {
+   "s": "other",
+   "art": "4.9",
+   "v": "Every roof must slope at least 2%. A dead-flat roof is not allowed.",
+   "q": "Tout toit doit avoir une pente minimale de 2 %",
+   "t": [
+    {
+     "p": "roof.slope",
+     "op": ">=",
+     "val": 2,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.12",
+   "v": "Every two-family, three-family or multi-family building must provide storage space of at least 5 m³ per dwelling, inside or outside the building. Single-family houses are not covered.",
+   "q": "rangement d'un volume minimal de 5 mètres cubes par logement doit être prévu",
+   "t": [
+    {
+     "p": "storage-per-dwelling",
+     "op": ">=",
+     "val": 5,
+     "unit": "m³",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.5, 4.10, 4.11, 4.14",
+   "v": "Waste incinerators are banned in all buildings. Combustible waste may not be piled outside where its amount or place creates an abnormal fire risk. A mechanical car wash must recycle all its water. A waste container is required for interior renovations costing more than 5,000 $ in a building other than a residential one.",
+   "q": "Un incinérateur à déchets est prohibé dans tous les bâtiments"
+  },
+  {
+   "s": "fortification",
+   "art": "4.13",
+   "v": "Armouring a building against gunfire or explosives is banned for housing (shelters for victims of violence excepted), restaurants, bars, hotels and motels, other lodging and food retail, and associations. Banned in particular: laminated (H-6) or other bulletproof glass in windows and doors, steel shutters other than required fire shutters, armoured or reinforced doors, and observation towers.",
+   "q": "l'installation d'une tour d'observation",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "housing, restaurants, bars, hotels, associations"
+     },
+     "except": "shelters for victims of violence"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "4.13.1",
+   "v": "On residential property, surveillance cameras are allowed provided they are mounted no more than 10 feet (about 3 m) above the ground. The by-law sets no limit on their number and says nothing on where they point. The article was added in July 2022 (amendment Z-3300-5-22).",
+   "q": "lesdites caméras ne sont pas installées à plus de 10 pieds du sol",
+   "n": 10,
+   "t": [
+    {
+     "p": "cameras.height",
+     "op": "<=",
+     "val": 10,
+     "unit": "feet above the ground",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential uses"
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "4.15.1",
+   "v": "When a solid-fuel stove or fireplace is added or replaced, the new one must emit no more than 2.5 g/h of fine particles and be recognized by the US EPA or certified to CSA B415.1-10. Existing appliances are not touched until replaced.",
+   "q": "obligatoirement émettre un taux d’émission égal ou inférieur à 2,5 g/h de particules",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "wood-stoves.emissions",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "stove or fireplace added or replaced"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.1.1",
+   "v": "Any unoccupied, unfinished or burned construction must be closed or barricaded to prevent accidents. No number of days is given.",
+   "q": "Toute construction inoccupée, inachevée ou incendiée doit être close ou"
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.1.2, 5.1.4, 5.1.7",
+   "v": "A construction wholly or partly destroyed by a disaster must be the subject of a permit application within 30 days, except parts an engineer or architect certifies still meet the by-law. A damaged, run-down or partly destroyed building must be repaired, demolished or closed and barricaded, and the site cleaned; if the owner does not act within 48 hours of the officer's notice, the city may have the work done at the owner's cost. For a building that has lost at least half its assessed value, or that endangers people, the city may ask the Superior Court to order repair or demolition.",
+   "q": "d'une demande de permis ou de certificat dans les 30 jours du sinistre",
+   "n": 30,
+   "t": [
+    {
+     "p": "damaged-building.permit-application-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days from the disaster",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.act-on-notice-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.1.3, 5.1.6",
+   "v": "An unused open foundation of a burned, demolished, moved or unfinished building must be filled to ground level or surrounded by a solid (no gaps) fence of painted or stained wood boards at least 1.80 m high. A fence at least 1.80 m high is also required around any excavation that is dangerous or more than 1 m deep, or the excavation must be filled.",
+   "q": "Une clôture d'au moins 1,80 mètre de hauteur doit être érigée autour de toute",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation dangerous or deeper than 1 m; unused open foundation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.1.5",
+   "v": "Demolition: before the certificate is issued the applicant must prove the utilities were told. Once the sewer is disconnected, the pipe must be capped and the lot cleared of debris. Burning debris on the site is forbidden.",
+   "q": "Dès le débranchement de l'égout, un bouchon de salubrité doit être installé sur la"
+  },
+  {
+   "s": "other",
+   "art": "6.1.2 to 6.1.5.2",
+   "v": "Existing buildings that do not conform (chapter replaced in January 2020): ordinary repair and upkeep are allowed. Acquired rights end if the building is demolished or loses at least half its assessed value from any cause, except for semi-detached and row buildings, which keep them. A non-conforming building may be extended; the existing part may keep its materials, but the addition must conform.",
+   "q": "Pour les constructions jumelées et les constructions contiguës dérogatoires, il n’y a"
+  },
+  {
+   "s": "other",
+   "art": "2.1.2, 2.1.3.2, 3.1",
+   "v": "The officer may inspect between 8 a.m. and 9 p.m. and may require tests of materials or structure by an approved laboratory, architect, engineer or technologist at the owner's cost. Fines: 200 $ to 1,000 $ for a person's first offence (400 $ to 2,000 $ for a repeat); 400 $ to 2,000 $ for a company (800 $ to 4,000 $ for a repeat). Each day is a separate offence.",
+   "q": "infraction, d’une amende minimale de 200 $ et d’une amende maximale de"
+  }
+ ],
+ "notes": "Read from the city's consolidation dated 5 July 2022; a later amendment may exist that this copy does not show. The by-law has no rule of its own on downspouts, sprinklers in houses, carbon monoxide alarms, cladding, mobile homes, factory-built homes or minimum house size. Paragraph e) of article 4.13 is marked repealed in this copy, without saying what it held."
+}
