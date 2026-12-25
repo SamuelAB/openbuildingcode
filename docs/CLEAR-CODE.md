@@ -74,7 +74,7 @@ Facts (`data/code/facts.json`) are the shared vocabulary: what a person enters, 
 ## 6. Order of work
 
 1. **Part 9, in story order.** Done: rooms and spaces (9.5), glass (9.6), windows and doors (9.7), stairs and guards (9.8), exits (9.9) and fire protection (9.10). Next: sound (9.11), plumbing, ventilation, heating and electrical (9.31 to 9.35), energy efficiency (9.36), then the construction Sections (foundations, framing, roofing, cladding, finishes). The [coverage map](../code.html#coverage) shows progress live.
-2. **Part 3, large buildings:** done Dec 15, 2026. All 542 Articles of Sections 3.1 to 3.9 are rewritten as 1,742 rules in `data/code/nbc2020-part3.json`, read in the [book](../book.html?part=3). 43 bugs found in the original are logged as CA-301 onward. Still to do: make more Part 3 rules checkable on 3D models, and let the engine treat the building size Articles as alternatives (a building meets one option, not all).
+2. **Part 3, large buildings:** done Dec 15, 2026. All 542 Articles of Sections 3.1 to 3.9 are rewritten as 1,742 rules in `data/code/nbc2020-part3.json`, read in the [book](../book.html?part=3). The errors found in the wording of the original are logged as bugs CA-301 onward (see section 7 for the second reading they were given). Still to do: make more Part 3 rules checkable on 3D models, and let the engine treat the building size Articles as alternatives (a building meets one option, not all).
 3. **The other national codes:** done Dec 15, 2026. The whole National Fire Code (777 Articles, 1,091 rules), National Plumbing Code (287 Articles, 461 rules) and National Energy Code for Buildings (271 Articles, 504 rules) are rewritten in `data/code/nfc2020.json`, `npc2020.json` and `necb2020.json`, read in the [book](../book.html?part=nfc) and coloured on the [code map](../codemap.html?code=NFC). 144 bugs found in the originals are logged as CA-501 onward (Plumbing), CA-601 onward (Energy) and CA-701 onward (Fire). Built by `tools/build_code_volume.py` from writer batches, each checked against the official text.
 4. **Provincial versions:** the same rule `id` with a province override, fed by the [code diffs](../diff.html).
 5. **The 2025 national code,** once provinces adopt it.
@@ -96,3 +96,22 @@ The rest of the Building Code rewrite (Divisions A and C, and Parts 1 to 8 of Di
 Each correction, with the official lines that support it, is in `data/code/meaning-check.json`, along with the questions left open and the Sentences no rule covers yet. The Fire, Plumbing and Energy code rewrites have not had this check.
 
 Both readers are AI models. No code professional has reviewed Clear Code yet, and only such a reader can settle what the code means where its own wording is unclear.
+
+## 7. The second reading of the bugs
+
+While rewriting the four national codes we logged 198 errors in their wording. Those were our own readings, so on December 24, 2026 every one was read again against the official text by a reader whose only job was to prove it wrong. That reader had to open the Article itself, its explanatory Note, the definitions, the general rules of Division A and the Preface, look at the printed page where a table or an equation was involved, and then give one of four answers.
+
+| Answer | Entries | What happened |
+|---|---|---|
+| Held up | 30 | The entry is right as written. |
+| Sharpened | 44 | The finding is real. The entry now names the exact Sentence or makes the stronger point. |
+| Corrected | 74 | Part of the entry was wrong or overstated. That part was removed, and many were lowered to low severity. |
+| Withdrawn | 50 | The finding failed: the code does say it, the reference is right, or no careful reader could get a different answer. |
+
+The most common reasons an entry failed or shrank: an explanatory Note already answered the question, the Preface rule on "or" between Clauses settled it, a defined term was used, or the entry called a deliberate choice a slip. Entries that criticize a deliberate choice now say so.
+
+Then a second reader argued the other side. It defended each of the withdrawn entries and attacked each of the entries that had held up. It agreed with 48 of the 49 withdrawals and brought one back in a corrected form (CA-313). Of the 36 that had held up, it corrected four and withdrew two (CA-609 and CA-613): the first reader had looked at a low-resolution image of the page and taken "≥" and "≤" for ">" and "<". Any finding that turns on a printed sign is now checked on an enlarged image or in the text layer of the file. The table above shows the final counts.
+
+Each remaining entry shows the result of its second reading on the [bugs page](../bugs.html?kind=wording). Withdrawn entries are not deleted. They sit at the bottom of that page with what we said and why it failed, and in `data/issues.json` under `withdrawn`. `python3 tools/withdraw_bug.py --restore CA-306` puts one back, with the links from the rules that pointed to it.
+
+Limits: the second reader is the same kind of software as the first, not a code official. It could not read standards that are sold separately, or the 1995 guide the Fire Code relies on for high building tests. A second reading lowers the error rate. It does not replace review by a person who enforces the code.
