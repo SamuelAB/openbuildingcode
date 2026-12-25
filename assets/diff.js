@@ -58,13 +58,13 @@
 
   function renderDiff(d) {
     const ed = (ov.editions || []).some(e => e.code === d.code); // a newer national edition against 2020, not a province
-    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.totals.explained ? ` We read the ${d.totals.explained} largest house-rule changes side by side and explained them in plain words; ${d.totals.reading_errors} of them turned out to be errors in our reading of the PDF, not real changes.` : ''}${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
+    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.totals.explained ? ` We read ${d.totals.explained} of the changes side by side with the national text, ${ed ? 'the largest ones first' : 'starting with every large change in the house rules (Part 9)'}, and explained each in plain words: ${d.totals.real} are real differences in the rule and ${d.totals.reading_errors} turned out to be errors in our reading of the PDF, not real changes.` : ''}${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
     const t = d.totals;
     $('#stats').innerHTML = stat([
       ['articles word for word the same', t.identical, 'An article is one numbered rule of the code.'],
       ['articles with different wording', t.changed, `Of these, ${t.substantive} differ by more than 15 words, which usually means the rule itself changed.${t.unpaired ? ` ${t.unpaired} more share less than a fifth of their words with the Article of the same number in the ${esc(d.base)}: they may be a different rule under that number, and nobody has read them side by side yet.` : ''}${t.tables ? ` ${t.tables} are attribution tables, not rules.` : ''}${t.unreadable ? ` ${t.unreadable} could not be read reliably from the PDF and are set aside.` : ''}${t.renumbered ? ` ${t.renumbered} moved to another number and are compared with the text at their new number.` : ''} The rest are small edits to wording or numbering.`],
       ['articles added', t.added, ed ? 'Rules the newer edition has that 2020 did not.' : `Rules ${d.name} has that the national code does not.`],
-      ['articles removed', t.removed, `${ed ? 'Rules of 2020 that the newer edition dropped.' : `National rules ${d.name} left out.`}${t.reused ? ` For ${t.reused} of them the number now holds a different rule.` : ''}`]].concat(t.explained ? [['largest changes explained in plain words', t.explained, 'Read side by side with the national text. Open the list below.']] : []));
+      ['articles removed', t.removed, `${ed ? 'Rules of 2020 that the newer edition dropped.' : `National rules ${d.name} left out.`}${t.reused ? ` For ${t.reused} of them the number now holds a different rule.` : ''}`]].concat(t.explained ? [['changes explained in plain words', t.explained, `Read side by side with the national text. ${t.real} are real differences; the rest are our reading errors or wording only. Open the list below.`]] : []));
     const maxp = Math.max(...Object.values(d.parts).map(v => v.changed + v.added + v.removed));
     $('#detail').innerHTML = `
       <h3>By Part</h3>
@@ -82,7 +82,7 @@
       <div id="list"></div>`;
     let kind = d.totals.explained ? 'explained' : 'substantive';
     const CLASS = {'reading-error': 'not a real change', unreadable: 'could not be read reliably from the PDF', unpaired: 'little shared text, not checked yet', table: 'attribution table, not a rule'};
-    const NOTE = {rule: 'Real difference', renumbered: 'Different rule, same number', 'reading-error': 'Our reading error'};
+    const NOTE = {rule: 'Real difference', renumbered: 'Different rule, same number', 'reading-error': 'Our reading error', wording: 'Wording only, same rule'};
     const list = () => {
       const part = $('#p').value, q = $('#q').value.toLowerCase();
       const inPart = a => !part || `${a.div}-${a.art.split('.')[0]}` === part;
