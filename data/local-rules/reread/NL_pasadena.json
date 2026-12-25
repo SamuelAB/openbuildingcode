@@ -1,0 +1,438 @@
+{
+ "key": "NL|pasadena",
+ "doc": "Town of Pasadena Development Regulations, 2019-2029; copy in the provincial registry (registered 1 June 2021)",
+ "adopted": "Adopted by council 20 July 2020; signed and sealed 13 November 2020; registered by the province 1 June 2021",
+ "read_on": "2026-12-25",
+ "pages": 192,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.9",
+   "v": "The National Building Code and 'associated codes, such as the Plumbing Code, the Fire Code, the Electrical Code, the Life Safety Code' apply to the whole planning area. No edition is named.",
+   "q": "The National Building Code, and associated codes, such as the Plumbing Code, the Fire Code, the Electrical Code, the Life Safety Code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.9; 2.3.3",
+   "v": "Yes. The code applies to the entire planning area and nothing excepts houses.",
+   "q": "Standards set out in the National Building Code and ancillary codes (plumbing, electrical, etc.);",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "3.1.1 and 3.1.2, site development standards",
+   "v": "Minimum floor area, given as building footprint in the low density table: 110 m² on a large lot and 80 m² on a small lot in the Residential Low Density zone; 80 m² for a detached dwelling and 80 m² per unit for a semi-detached dwelling in the Residential Medium Density zone. No minimum for infill detached dwellings or townhomes.",
+   "q": "| Floor area (building footprint) (m2) | 110 | 80 | n/a |",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 110,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD), large lot"
+     },
+     "except": "building footprint; no minimum for infill lots"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD), small lot"
+     },
+     "except": "building footprint; no minimum for infill lots"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "semi"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "per unit for semi-detached; no minimum for infill lots or townhomes"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1.1, site development standards",
+   "v": "Residential Low Density zone, detached dwelling: lot at least 670 m² (large), 465 m² (small) or 375 m² (infill); frontage 23, 15 or 15.3 m; building line setback 7 m (5 to 7 m for infill); side yards 3 m (1.5 and 3 m for infill); rear yard 9 m (6 m for infill); lot coverage at most 40%; height at most 10 m. All development in the zone must have municipal water and sewer.",
+   "q": "All development in the RLD zone must have municipal water and sewer servicing.",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 465,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     },
+     "except": "670 m² on a large lot; 375 m² for infill"
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 7,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     },
+     "except": "5 to 7 m for infill"
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     },
+     "except": "6 m for infill"
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 40,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 10,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     }
+    },
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.1.1; 3.1.2; 4.7.1; 4.7.4",
+   "v": "Mobile homes and mini-homes are listed as prohibited uses in the Residential Low Density and Residential Medium Density zones. A mobile home must be in a mobile home subdivision; a mini-home may also go in one. The text is not consistent on mini-homes: the definition of detached dwelling says it 'does include mini-homes', while the two zone tables prohibit them, so no test is set for mini-homes. A mini-home is defined as a sectional prefabricated dwelling without axles or chassis on a concrete foundation, full basement or crawlspace. A mini or mobile home park or subdivision needs at least 2 hectares.",
+   "q": "A mobile home must be located within a mobile home subdivision;",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "zone": "Residential Low Density (RLD) and Residential Medium Density (RMD)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.2.1; 5.2.2",
+   "v": "Residential accessory buildings: at most 7% of the lot or 75 m², whichever is less (the text prints '7% of the lot size of 75 m², whichever is less'); larger ones may be allowed in the Residential Rural zone. At least 1.2 m from any property boundary and 2.4 m from any building; not in an easement; not in front of the building line, except on a corner lot's flanking yard at 7 m back, or at council's discretion at 15 m back. Not for living in. Accessory buildings on two adjoining properties may be built to the boundary if of fire-resistant construction with a common firewall.",
+   "q": "within 1.2 m from any property boundary and 2.4 m from any building;",
+   "t": [
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 75,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "and at most 7% of the lot; larger at council discretion in the Residential Rural zone"
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "two adjoining owners may build to the boundary with a common firewall"
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "5.2.1(4); 5.2.2(5)",
+   "v": "No truck, bus, semi-trailer, freight container or other vehicle body may be used as an accessory building. Quonset-style or steel accessory buildings are allowed only in the Resource zone.",
+   "q": "No truck, bus, semi-trailer, freight container, or other vehicle body shall be used as an accessory building;",
+   "t": [
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "5.2.2(9)",
+   "v": "Except for greenhouses, the cladding of an accessory building must match or coordinate with the siding of the main dwelling and be residential in character.",
+   "q": "the exterior cladding of the accessory building shall match or coordinate with the exterior siding of the main dwelling on the lot",
+   "t": [
+    {
+     "p": "cladding.accessory-matches-house",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "greenhouses"
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "5.2.2, residential swimming pool",
+   "v": "A residential swimming pool must be in the rear yard, off any easement, not under an overhead power line and at least 2 m from any property boundary. The area around the pool and pool deck must be fully fenced. No fence height is given.",
+   "q": "have a minimum setback of two metres (2 m) from any property boundary; and",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool.setback",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.1.3",
+   "v": "A heat pump, air conditioner or external fan 'should be' in the flanking side yard or rear yard, at least 2.4 m from a side lot line and 3 m from a door or window of a dwelling on an adjoining lot. A heat pump sits on a concrete base on or in the ground, or equivalent. A mini-split may be in any yard, securely attached to the building or a concrete base, and may not make more than 55 dBA at the property boundary.",
+   "q": "not generate noise exceeding 55 dBA at the property boundary.",
+   "t": [
+    {
+     "p": "heat-pump.noise-at-boundary",
+     "op": "<=",
+     "val": 55,
+     "unit": "dBA",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "stated for mini-split heat pumps"
+    },
+    {
+     "p": "heat-pump.setback-side",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "worded 'should be'; not stated for mini-splits"
+    },
+    {
+     "p": "heat-pump.distance-from-neighbour-opening",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "worded 'should be'; not stated for mini-splits"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.2(2); 2.5.6(3)",
+   "v": "After the foundation or footings are poured, the developer must give the town a site survey or location certificate showing the building is correctly placed against the property lines and setbacks.",
+   "q": "following the pouring of foundation or building footings, a developer is required to provide the Town with a site survey and/or location certificate",
+   "t": [
+    {
+     "p": "inspection.location-certificate-after-footings",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.5.6(4)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable once for up to one year if work has not started"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.4.3",
+   "v": "A non-conforming building may not be rebuilt or repaired for the same non-conforming use once 50% or more of its value has been destroyed, except that a building zoned and used mainly for residential purposes may be repaired or rebuilt in accordance with the plan and regulations. No deadline for repair or demolition is set.",
+   "q": "Shall not be reconstructed or repaired for use in the same non-conforming manner where 50% or more of the value of that building, structure or development has been destroyed",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "residential buildings may be rebuilt in accordance with the plan and regulations"
+    }
+   ]
+  },
+  {
+   "s": "ev-outlet",
+   "art": "5.1.5",
+   "v": "For new medium and higher density residential developments and new commercial, industrial, institutional and other buildings, council 'shall require the installation of electric car recharging outlets' in a proportion of the parking. No number is given, and detached houses are not named.",
+   "q": "Council shall require the installation of electric car recharging outlets",
+   "t": [
+    {
+     "p": "ev-outlet",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "new_only": true
+     },
+     "except": "number not stated"
+    }
+   ]
+  }
+ ],
+ "notes": "This is a 192-page zoning-type regulation. Read here: the national codes section (2.9), applications and permits (2.2, 2.5.6), the Residential Low Density and Medium Density zone tables, residential use definitions and conditions (4.7.1 to 4.7.6), accessory buildings and swimming pools (5.2), and heat pumps (6.1.3). Not recorded: other zones (rural residential, cluster, commercial, industrial, resource), design guidelines for multi-unit and commercial buildings (which are worded as encouragements), signs, parking and subdivision design. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings in the parts read."
+}
