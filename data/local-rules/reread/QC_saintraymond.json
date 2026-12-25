@@ -1,0 +1,592 @@
+{
+ "key": "QC|saintraymond",
+ "doc": "Règlement de construction numéro 585-15 (updated 7 April 2025, with by-law 874-24)",
+ "adopted": "11 April 2016; amended by by-law 874-24, in force 25 January 2025",
+ "read_on": "2026-12-25",
+ "pages": 30,
+ "articles": 55,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2, 3.1",
+   "v": "No building code is adopted and no edition is named. The by-law says it sets 'certain basic rules' for construction, and makes the permit holder wholly responsible for carrying out the work in line with the federal, provincial and municipal laws and regulations that apply.",
+   "q": "d’exécuter ou de faire exécuter les travaux autorisés dans le respect des diverses dispositions"
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1, 4.1",
+   "v": "No code is adopted for houses. The by-law's own safety chapter covers only rooming houses, boarding houses and care homes of at most 9 rooms or persons that fall outside Chapter I of the Quebec Construction Code; ordinary houses get only the foundation, drainage, upkeep and fortification rules.",
+   "q": "Le présent chapitre s’applique aux maisons de chambres, maisons de pension et"
+  },
+  {
+   "s": "other",
+   "art": "3.2",
+   "v": "Where architectural plans are filed with a permit application, the owner is responsible for having them prepared as the Architects Act requires, and the officer may refuse the permit if plans that the Act requires to be signed and sealed are not. Every application to build, extend or renovate a public building must come with plans signed and sealed by an architect.",
+   "q": "Malgré ce qui précède, toute demande de permis de construction relativement à la"
+  },
+  {
+   "s": "factory-built",
+   "art": "3.3",
+   "v": "Not banned. The building elements of a prefabricated building (modular, sectional or factory-built), including any mobile home, must be certified by the Canadian Standards Association, and the applicant must supply proof of that certification.",
+   "q": "Les éléments de construction d’un bâtiment préfabriqué (modulaire, sectionnel ou",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "3.4",
+   "v": "Every main use or building, other than forest shelters, must carry a street number assigned by the officer as soon as it is occupied. It must be visible from the street at all times, from both directions, on a contrasting background: on the front wall where that wall is less than 30 metres from the street line, otherwise on a mailbox or built structure, never on a tree or rock.",
+   "q": "Le numéro civique doit être visible de la rue en tout temps et être apposé sur un fond",
+   "n": 30,
+   "t": [
+    {
+     "p": "street-number",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "forest shelters"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.5",
+   "v": "Every dwelling must rest on continuous poured-concrete foundations with a suitable footing, or on piles screwed into the ground. Foundations of piers or stilts are allowed for mobile or single-module homes, cottages on public land, verandas and glazed sunrooms, tourist rentals and any dwelling in a recreational zone (REC) or a campground, and any dwelling on an island (added 2025). No depth or thickness is set.",
+   "q": "Toute habitation doit reposer sur des fondations continues de béton coulé avec semelle",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous poured concrete with footing",
+      "screw piles"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "piers or stilts for mobile or single-module homes, cottages on public land, verandas, tourist rentals, dwellings in a recreational zone or campground, dwellings on an island; concrete block outside the urban perimeter with a professional’s soil opinion"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.5",
+   "v": "Allowed only outside the urban perimeter, and only if the block foundation rests on a suitable footing and a member of a competent professional order shows that the soil can take it. Inside the urban perimeter a dwelling needs poured concrete or screw piles.",
+   "q": "Les fondations constituées de blocs de béton peuvent être utilisées à l’extérieur du",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "zone": "inside the urban perimeter"
+     }
+    },
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "zone": "outside the urban perimeter"
+     },
+     "except": "needs a suitable footing and a professional’s opinion on the soil"
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "3.6.1, 3.7",
+   "v": "A building served, or to be served, by separate sewers must have two distinct service entrances, one sanitary and one storm, with the storm entrance to the left of the sanitary one when looking toward the street from the site. Water connections in the Colline sector and industrial park no. 1 must have a pressure reducer.",
+   "q": "séparés, doit être pourvu de deux entrées de services distinctes, soit une pour l'égout",
+   "n": 2,
+   "t": [
+    {
+     "p": "sewer-connection.separate-sanitary-and-storm",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "street with separate sewers"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.6.2",
+   "v": "Every owner must install safety valves on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, retention pits, tanks, toilets, baths, sinks and traps; they must be easy to reach and kept working. Any rainwater drainage system must be designed to prevent backup into a building. The rule applies to buildings already standing, whose owners had 18 months from the by-law's coming into force to comply.",
+   "q": "Tout propriétaire doit installer des soupapes de sûreté sur les branchements",
+   "n": 18,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "property served by a sewer, existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.8",
+   "v": "Rainwater from a sloped or flat roof that is carried by a downspout must be discharged at least 1.5 metre from the building, inside the property limits and never in the street right-of-way, away from the zone drained by the foundation drain. A downspout may never be connected to a building's foundation drain.",
+   "q": "moyen d’une descente pluviale (gouttière), doit être déversée à une distance d’au moins",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.9",
+   "v": "The by-law has no general flood rule; it sets conditions for one named project, phase 2 of the Résidence l'Estacade in zone HC-1: no dwelling or habitable room on the ground floor, the ground floor left open to flood flow, a watertight elevator and no piping or wiring below elevation 138.70 metres, a pumping station for waste water, a generator above or protected to that level, garage doors with a 14.6 metre clear opening front and back, an emergency elevator for 4 wheelchairs, and rainwater retention.",
+   "q": "Le rez-de-chaussée de l'immeuble, phases 1 et 2, ne devra jamais contenir de"
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.3",
+   "v": "The by-law's smoke alarm rule covers only rooming houses, boarding houses and care homes outside the Quebec code: an optical smoke alarm wired to the electrical system is required in every room, corridor and stairwell, approved by the Canadian Standards Association. Those establishments also need handrails in stairs and corridors, emergency lighting, at least one portable extinguisher per storey, a posted evacuation plan, and two exits per floor area (windows not counted). For other buildings the by-law points to the town's fire prevention by-law 513-12.",
+   "q": "Un avertisseur de fumée de type optique relié au réseau électrique doit être",
+   "t": [
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rooming houses, boarding houses and care homes of at most 9 rooms or persons"
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "4.3.6",
+   "v": "Stated only for rooming houses, boarding houses and care homes: each room must be at least 2.3 metres high from finished floor to finished ceiling, with a usable area of at least 12 square metres if the wardrobe is a piece of furniture in the room, or 11 square metres otherwise. Nothing is set for ordinary dwellings.",
+   "q": "La hauteur de chaque chambre doit être d’au minimum 2,3 mètres mesurée du",
+   "n": 2.3,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rooms in rooming houses, boarding houses and care homes"
+     }
+    },
+    {
+     "p": "room.area",
+     "op": ">=",
+     "val": 11,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rooms in rooming houses, boarding houses and care homes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "4.3.7, 4.3.8, 4.3.9",
+   "v": "Stated only for rooming houses, boarding houses and care homes: glazing must equal 10% of the room's area, with the sill at most 600 millimetres above the finished floor. Rooms below the ground floor are allowed only if they meet the area and window rules, the sill is no more than 600 millimetres from the floor, and humidity is controlled year-round. A toilet and sink are required per 2 rooms and a full bathroom per 4 rooms, with mechanical ventilation.",
+   "q": "La fenestration doit correspondre à 10 % de la superficie de la chambre. L’allège",
+   "n": 10,
+   "t": [
+    {
+     "p": "window.glazed-area-share",
+     "op": ">=",
+     "val": 10,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rooms in rooming houses, boarding houses and care homes"
+     }
+    },
+    {
+     "p": "window.sill-height",
+     "op": "<=",
+     "val": 600,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rooms in rooming houses, boarding houses and care homes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.1",
+   "v": "No building or construction may stay unfinished. Any unfinished or unoccupied building, under construction or renovation, whose work has been stopped or suspended for at least one month must be closed or barricaded so no one can get in.",
+   "q": "suspendus depuis au moins un mois doit être clos ou barricadé afin qu’aucune personne ne",
+   "n": 1,
+   "t": [
+    {
+     "p": "vacant-building.barricaded-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.2, 5.4, 5.6",
+   "v": "Any construction that may be a safety risk or is unmaintained, dangerous, damaged, dilapidated, destroyed or burned must be repaired; the officer may require the work within a time he sets. If it endangers public safety it must be surrounded by a protective fence at least 1.2 metre high until the site is safe. After a fire or other disaster, demolition, rebuilding or repair must begin within 6 months of the damage (an extension is possible for insurance reasons), with the lot fenced meanwhile. After a demolition or a move, the lot must be cleared and levelled within 60 days of its start.",
+   "q": "Suite à un incendie ou autre sinistre, les travaux de démolition, de reconstruction ou de",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.work-begun-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "extension for insurance purposes with supporting documents"
+    },
+    {
+     "p": "dangerous-building.fence-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.3",
+   "v": "An excavation or foundation of a building under construction, demolished, deteriorated, burned or moved may not stay open; it must be closed or filled within the time set in the permit. A fall-protection fence at least 1.2 metre high must be put up around the hole within 24 hours of a notice to that effect. No unused excavation or foundation may stay open more than six months; after that it must be demolished or filled with earth.",
+   "q": "protection contre les chutes d’une hauteur minimale de 1,2 mètre doit être installée autour de",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a notice"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "5.5",
+   "v": "No site fence is prescribed. Materials on a lot may serve only the permitted work. During the work, leaving construction debris or waste on the lot is forbidden: it must go into a container or to an authorized site, and any part of the street right-of-way used for the work must be cleaned at the end of each day.",
+   "q": "Pendant la durée des travaux, il est interdit de laisser sur un terrain des débris de"
+  },
+  {
+   "s": "snow-guards",
+   "art": "5.7",
+   "v": "No snow guard is required. The by-law only forbids any owner, tenant or person in charge of a building to let snow or ice build up on it where it may become a source of danger.",
+   "q": "charge d’un édifice, de laisser accumuler de la neige ou de la glace sur cet édifice lorsque cette"
+  },
+  {
+   "s": "cladding",
+   "art": "6.1, 6.2",
+   "v": "Every owner must keep constructions in good repair and clean, including buildings that predate the by-law. An existing building with no exterior cladding must be covered with a permitted material within 60 days of a notice. Exterior surfaces must stay uniform in appearance, undamaged and firmly fixed; wood other than cedar and pressure-treated wood must be painted, stained or varnished; non-corrosion-resistant metal must be painted; brick, stone, stucco, roofs and projecting parts must be kept in good condition.",
+   "q": "ce règlement ou par le règlement de zonage, dans un délai de 60 jours suivant la réception d’un",
+   "n": 60,
+   "t": [
+    {
+     "p": "cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.3",
+   "v": "Pressure-treated wood is forbidden for a dock built on the bed of a lake or watercourse, and creosote, primer, paint, stain or other toxic chemicals are prohibited as wood preservative for a dock or boat shelter. Cedar or synthetic materials are recommended.",
+   "q": "L’utilisation de bois traité sous pression est interdite pour la construction d’un quai"
+  },
+  {
+   "s": "fortification",
+   "art": "7.1, 7.2, 7.3, 7.4",
+   "v": "Applies to any building used as a dwelling (including one used for the activities of a group, association or social club) and to lodging establishments, bars, discotheques and indoor recreation. For those buildings, armouring or fortifying against gunfire, explosives, vehicle impact or other assault is prohibited, including: armoured or bulletproof glass in windows and doors, except those of the basement or cellar; steel shutters or protective plates; armoured or specially reinforced doors; reinforced concrete or armoured steel walls on the storeys; metal grilles or bars on doors and windows, except those of the basement or cellar; and watchtowers or loopholes. A non-conforming building must be made to comply within six months of a notice.",
+   "q": "un bâtiment visé à la section 7.1 contre les projectiles d’armes à feu, l’utilisation d’explosifs, le",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement or cellar openings"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "7.3",
+   "v": "On a lot with a building used as a dwelling, setting up a guardhouse is prohibited. Gates as such are not mentioned.",
+   "q": "1<sup>o</sup> L’aménagement d’une guérite est prohibée;",
+   "t": [
+    {
+     "p": "gates.guardhouse",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "7.3",
+   "v": "Limited to four. On a lot with a building used as a dwelling, outdoor surveillance cameras and any image-capture device or night-vision system are limited to four (4) devices. Nothing is said about where they point.",
+   "q": "captage d’images ou système de vision nocturne est limité à quatre (4)",
+   "n": 4,
+   "t": [
+    {
+     "p": "cameras.count",
+     "op": "<=",
+     "val": 4,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "outdoors, per lot with a dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "7.3",
+   "v": "On a lot with a building used as a dwelling, outdoor lighting using an aimable fixture that throws the equivalent of an incandescent beam of more than 150 watts is limited to two fixtures, which must be aimed so as not to bother the neighbourhood.",
+   "q": "plus de 150 watts est limité à l’utilisation de deux appareils. De plus, ces",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.aimable-over-150w.count",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.5, 3.5",
+   "v": "By definition, a mobile home or single-module home must be at least 12 metres long and 3.5 metres wide; anything smaller counts as a trailer. A single-module home must rest on poured-concrete foundations with a suitable footing or on screw piles, piers or stilts. Its building elements must be CSA certified.",
+   "q": "mobile doit avoir une longueur minimale de 12 mètres et une largeur minimale de 3,5 mètres.",
+   "n": 12,
+   "t": [
+    {
+     "p": "mobile-homes.length",
+     "op": ">=",
+     "val": 12,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.width",
+     "op": ">=",
+     "val": 3.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The copy read was updated on 7 April 2025 and carries explanatory notes in boxes, which the by-law says are for reference only; they are not recorded as rules. Its dates of coming into force are blank on the title page. Penalties are in the by-law on administering the planning by-laws. The by-law adopts no building code and has no rule of its own on foundation depth, party walls, sprinklers, guards, insulation or deadlines to finish the exterior."
+}
