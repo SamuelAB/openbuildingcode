@@ -1,0 +1,551 @@
+{
+ "key": "QC|lebelsurquevillon",
+ "doc": "Règlement de construction numéro 283, Ville de Lebel-sur-Quévillon (consolidated with by-law 312, in force 20 January 2021)",
+ "adopted": "Adopted 5 September 2017, in force 5 December 2017 (notice of motion 22 August 2017). Replaces construction by-law 200, except its amendments 200-5 and 200-6. Amended by by-law 312 (20 January 2021)",
+ "read_on": "2026-12-25",
+ "pages": 18,
+ "articles": 40,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law; 20",
+   "v": "No building code is adopted: neither the National Building Code nor Quebec's Construction Code is named. The upkeep article says buildings must be kept sound and safe 'in conformity with the applicable codes' without naming any.",
+   "q": "de manière à garantir une apparence de propreté, son intégrité ou sa sécurité en conformité des codes applicables",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "33, whole by-law",
+   "v": "Nothing in this by-law makes a house subject to a building code. The general safety article only says every owner must make sure a building to be built is built so as not to compromise public safety.",
+   "q": "Tout propriétaire doit s’assurer que tout bâtiment devant être construit le soit de manière à ne pas compromettre la sécurité publique",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "16",
+   "v": "A main building must have a continuous foundation of monolithic cast-in-place concrete, or one designed on piles ('pilotis') of concrete, steel or wood, or on screw or driven piles ('pieux'). The article puts 'continuous' in front of both options. Every building permit application must come with plans and specifications signed by an engineer (Ordre des ingénieurs du Québec) or an architect (Ordre des architectes du Québec) describing the foundation's materials and construction method in relation to the soil's bearing capacity; the article makes no exception for houses. Nothing on depth or frost.",
+   "q": "Un bâtiment principal doit avoir une fondation continue et conçue en béton monolithe coulé en place ou conçue en pilotis de béton, d’acier ou de bois ou de pieux",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete piles",
+      "steel piles",
+      "wood piles",
+      "piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "foundation-type.piles",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "foundation.plans-by-engineer-or-architect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, with the building permit application"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "16",
+   "v": "Not allowed for a main building: the foundation must be monolithic cast-in-place concrete or piles. Block is not prohibited by name.",
+   "q": "conçue en béton monolithe coulé en place",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "17",
+   "v": "Every mobile home must have anchors that prevent any movement on its foundations: it must be fixed to the ground from each corner, at chassis level, either by piles screwed into the ground or by being fixed to a foundation. Any type of foundation under a mobile home may be no more than 1 m high above the average level of the adjoining ground. The skirt between the ground and the underside must surround and fully close the underside, must not be openwork, and must be installed and painted within 60 days of the home's installation.",
+   "q": "Tout type de fondation sur lequel repose une maison mobile ne doit pas avoir plus de 1 m de hauteur",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored-at-corners",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.foundation-height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m above the average adjoining ground",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "17 (last paragraph), 4",
+   "v": "Allowed. Every modular, multi-module or factory-built residential building must hold a certificate issued by the Canadian Standards Association (the text uses its former French name, ACNOR). The scope article lists the installation of mobile, modular and prefabricated homes among the work the by-law governs.",
+   "q": "Tout bâtiment résidentiel modulaire, multimodulaire ou usiné doit être détenteur d’un certificat émis par",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "modular, multi-module or factory-built residential buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "18 (as replaced by by-law 312)",
+   "v": "Prohibited everywhere: any building shaped like an animal, fruit, vegetable or object, or tending by its shape to symbolize one; and the use on a lot of railway cars, trams, buses, truck boxes and any other vehicle or vehicle part such as trailers or containers. Containers may be authorized for storage in an industrial zone, agroforestry zone 45-Af, airport zone 3-Aé and commercial zone 23-C if all of these hold: regulatory provisions avoid conflicts of use; the project meets the rest of the planning by-laws; the containers are in the rear or side yards and never visible from the street; they are of uniform colour and free of rust; they are level and well aligned. In the same zones, building with containers (an assembly of containers) may be authorized on those conditions plus the filing of plans and specifications. Steel buildings with a curved roof are prohibited except in the industrial park and in an agroforestry zone.",
+   "q": "Les bâtiments d’acier à toiture courbe sont interdits sauf dans le parc industriel ainsi qu’en zone",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "containers for storage or as building modules in industrial zones and zones 45-Af, 3-Aé and 23-C, on the listed conditions"
+    },
+    {
+     "p": "building-shape.curved-roof-steel-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "industrial park and agroforestry zones"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "19",
+   "v": "In every building, already built, under construction or to be built, every toilet, sink, bathtub, shower or opening in the drain joining the sewer must have, separately or as a group, one or more automatic safety valves or check valves preventing any backup of the municipal sewer into cellars or basements. Owners of existing buildings are put on notice by the by-law to comply; if they do not, the town is not liable for damage from a sewer backup. The valve must be easy to reach for maintenance and cleaning, made of non-corroding materials, and tight under pressure while letting waste flow freely.",
+   "q": "Dans le cas des constructions existantes, leurs propriétaires sont, par le présent règlement, mis en",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every building, existing ones included"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "21, 20",
+   "v": "Every retaining wall must be built to resist the lateral thrust of the soil and the repeated action of freezing and thawing; no heights or engineer thresholds. Fences must be solidly anchored to resist freeze and thaw, be plumb, and be a solid assembly of uniform materials. A main or accessory building must be kept in good condition and repaired as needed for a clean appearance, integrity and safety.",
+   "q": "Tout mur de soutènement doit être érigé de façon à résister à une poussée latérale du sol ou à l'action"
+  },
+  {
+   "s": "must-connect",
+   "art": "22, 23",
+   "v": "Nothing requires connection to the town's networks. Where a building is not connected to a sewer, its waste water must go to an installation conforming to the Environment Quality Act and its regulations, in particular the regulation on waste water from isolated dwellings (Q-2, r. 22); where it is not connected to a water main, its drinking water installation must conform to that Act and the water withdrawal and protection regulation (Q-2, r. 35.2).",
+   "q": "Les eaux usées d’un bâtiment qui n’est pas raccordé à un réseau d’égout doivent être évacuées dans"
+  },
+  {
+   "s": "fortification",
+   "art": "24, 35",
+   "v": "Armouring and fortifying a construction or building, in whole or in part, is authorized only for: a construction of a public authority; a detention centre; a municipal, provincial or federal administrative establishment; a jewellery store; a museum; a banking or financial establishment; a transfer or storage centre of a cash-transport business. So it is prohibited for every other use, houses included. The by-law does not list which materials count as fortification. Fortification or protection materials and elements have no acquired rights and had to be removed within 6 months of the by-law's coming into force.",
+   "q": "Le blindage et la fortification d’une construction ou d’un bâtiment, en tout ou en partie, sont autorisés",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public authority constructions, detention centres, government administrative establishments, jewellery stores, museums, banks and financial establishments, cash-transport centres"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "25",
+   "v": "A guardhouse, gate ('portail'), carriage gate or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a residential property is prohibited. Exception: a gate controlling vehicle access to a residential property in an agroforestry zone is authorized. Non-residential properties are not covered.",
+   "q": "l’accès des véhicules automobiles par l’entrée charretière d’une propriété résidentielle est prohibée",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway entrance of a residential property"
+     },
+     "except": "a gate on a residential property in an agroforestry zone"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "26",
+   "v": "Allowed on a building or construction. An image-capture system or a night-vision system is limited to scenes taking place inside the property's limits (storage areas, parking, openings, vehicle access points, side or rear setbacks) and to scenes at the front of the building and on the street. No limit on the number of cameras, and no list of uses allowed to have them.",
+   "q": "mais il est limité aux scènes qui se",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.field-of-view",
+     "op": "=",
+     "val": "inside the property, the building front and the street",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "27, 30, 39",
+   "v": "The designated officer may ask that a dangerous construction be secured (the example given: surrounded by a painted, solid wood fence at least 1.25 m and at most 2 m high) and suitably barricaded; if the owner does not comply within 10 days of being served the notice, the protective work is done at the owner's cost. After a fire, the land must be cleaned of all debris and materials no later than 90 days after the insurer's notice of settlement or, where the owner has no insurance, by the end of the fire cause investigation. Acquired rights (article 39): a protected non-conforming construction can be altered, enlarged, moved or rebuilt only in conformity with the planning by-laws; the second paragraph says one that has 'lost up to 100%' of its assessed value can only be rebuilt in conformity, which can be read as any loss or as total loss; a main building non-conforming only in its siting that is destroyed, dangerous or has lost less than 50% of its value from a cause outside the owner's control may be rebuilt on conditions (reduce the non-conformity as much as possible; other rules met; all work finished within 12 months of the destruction). Accessory buildings may stay on a lot without a main building for at most 12 months after it is destroyed by fire or another disaster.",
+   "q": "Si le propriétaire ne se conforme pas à l'avis donné à cet effet par le fonctionnaire désigné dans les",
+   "t": [
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days from the officer's notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where the officer asks for a fence; given as an example"
+     },
+     "except": "at most 2 m"
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days from the insurer's notice of settlement",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "without insurance: by the end of the fire cause investigation"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "28",
+   "v": "Every unoccupied, unfinished, unused or abandoned construction must be closed and barricaded so as to prevent access and accidents, within 24 hours of the designated officer noting the offence. The barricade must be of materials compatible and in harmony with the building's existing cladding and colours.",
+   "q": "dans un délai de 24 heures débutant au",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricaded-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours from the officer noting it",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "28, 29, 32",
+   "v": "An open excavation or foundation of an unfinished construction must be surrounded by a solid (non-openwork) fence at least 1.25 m and at most 2 m high. An open foundation may not stay in place more than 12 months; after that it must be demolished and the excavation filled with earth to the average level of the adjoining ground. An excavation left by demolishing a foundation must be fenced at once with a solid fence at least 1.25 m high, kept until it is filled. When a permanent building over 10 m² is moved to another lot, the new foundations must be built before the moving date and the old ones levelled within 7 days of the move and barricaded meanwhile.",
+   "q": "Une excavation ou une fondation à ciel ouvert d’une construction inachevée doit être entourée d’une",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation or foundation of an unfinished construction, or left by a demolition"
+     },
+     "except": "at most 2 m for an unfinished construction"
+    },
+    {
+     "p": "excavation-fence.solid",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "moved-building.old-foundations-levelled-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "moving a permanent building over 10 m² to another lot"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "29, 31",
+   "v": "Demolition and work sites. During demolition, debris must be watered to limit dust; debris or materials may not be dropped outside from any storey other than the ground floor except by a closed chute, a crane or cables; burning the debris of a demolished construction is prohibited, natural materials excepted. Within 12 months of the end of demolition, the land must be cleaned of all rubble and waste and the excavations filled to the surrounding ground level with rot-proof materials, covered with at least 0.10 m of topsoil finished in grass or another material allowed for the site. Building or repairing a building must not be a nuisance to the occupants of adjoining properties or a danger to public or private safety.",
+   "q": "Dans les 12 mois qui suivent la fin des travaux de démolition, le terrain doit être nettoyé de tous les",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.burning-debris-on-site",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "natural materials"
+    },
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 0.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "35 to 38",
+   "v": "Acquired rights under this by-law. A construction that does not conform is protected if it existed before the rule that made it non-conforming, had a lawfully issued permit or certificate, and was never altered to conform. A protected non-conforming building or construction may not be enlarged or altered (article 36). One whose siting is non-conforming may be moved on the same lot if the move reduces the existing non-conformity and creates no new one. On registered lots that do not meet the subdivision by-law's area and dimensions, a main building and its outbuildings may be built if the siting standards are met.",
+   "q": "Il n’est pas permis d’agrandir un bâtiment ou une construction dérogatoire protégée par droits acquis et"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the consolidated copy on the Town's site (18 pages, 40 articles). The text names no regional county. Powers, penalties and remedies are in the by-law on permits and certificates, not read here. No rule in this by-law on: foundation depth, floor levels, sump pumps, downspouts, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, radon, cladding, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, pool fences, street numbers."
+}
