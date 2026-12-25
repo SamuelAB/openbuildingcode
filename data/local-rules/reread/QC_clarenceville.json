@@ -1,0 +1,634 @@
+{
+ "key": "QC|clarenceville",
+ "doc": "Règlement de construction no. 430, Municipalité de Saint-Georges-de-Clarenceville",
+ "adopted": "In force 25 May 2008, replacing by-law 310. No adoption date is given; every article carries the note '430 (25-05-08)' and no later amendment is shown",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 39,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "20, 33",
+   "v": "No building code is adopted. The article says the construction standards in force are those set out in the by-law's own chapter. For 'construction techniques' it names only the Quebec electrical code, the Quebec Plumbing Code, and the provincial regulations on septic systems, wells and waterworks.",
+   "q": "Les normes de construction en vigueur sur le territoire de la Municipalité sont établies au présent chapitre",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted; Quebec electrical and plumbing codes named for those installations",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "15, 20",
+   "v": "No. The by-law names no building code; buildings must conform only to its own chapter of standards.",
+   "q": "Tout bâtiment, partie de bâtiment et toute construction ne peut être édifié, construit, réparé ou modifié qu'en conformité aux dispositions de ce règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "21",
+   "v": "Using a railway car, a bus or other vehicles, or a container, is prohibited for any purpose whatever. The by-law has no rule on the shape of buildings otherwise.",
+   "q": "L'emploi de wagon de chemin de fer, d'autobus ou d'autres véhicules ou de contenant est prohibé à toute fin que ce soit",
+   "t": [
+    {
+     "p": "building-shape.vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.container",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "22",
+   "v": "Only these exterior cladding materials are authorized: wood that is painted, stained, varnished or otherwise treated, except plywood and particle board; enamelled or painted sheet metal; vinyl siding; prepainted pressed-fibre siding; brick, stone, stucco, parging and architectural (non-structural) concrete blocks; natural or treated cedar shingles. The zoning by-law may restrict the types by zone.",
+   "q": "Les matériaux de parement extérieur autorisés sont les suivants",
+   "t": [
+    {
+     "p": "cladding.material",
+     "op": "in",
+     "val": [
+      "painted, stained or treated wood (not plywood or particle board)",
+      "enamelled or painted sheet metal",
+      "vinyl siding",
+      "prepainted pressed-fibre siding",
+      "brick",
+      "stone",
+      "stucco",
+      "parging",
+      "architectural concrete block",
+      "cedar shingles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "22",
+   "v": "The exterior cladding must be installed on all faces of the building within twelve (12) months of the permit being issued.",
+   "q": "Le revêtement extérieur doit être installé sur toutes les faces du bâtiment dans les douze (12) mois suivant l'émission du permis",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "23",
+   "v": "All main buildings, and accessory buildings meant for residence, commerce, industry or public services, must have a continuous foundation with a suitable footing over at least 75% of their area. No permanent foundation is required for a construction of less than 20 m². Whatever the construction, even where no continuous foundation is required, all the space below ground-floor level must be closed and ventilated, except under a cantilever.",
+   "q": "doivent être pourvus de fondation continue avec empattement approprié sur au moins **75%** de leur superficie",
+   "n": 75,
+   "t": [
+    {
+     "p": "foundation-type.continuous-share",
+     "op": ">=",
+     "val": 75,
+     "unit": "% of the building area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, and accessory buildings for residence, commerce, industry or public services"
+     },
+     "except": "constructions strictly under 20 m²"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "23",
+   "v": "Authorized foundation materials: monolithic concrete poured in place; welded or bolted steel; concrete block laid with mortar; stone masonry more than 45 cm wide. Foundation walls must be at least 20 cm thick. The footing must be at least 25 cm thick and at least 60 cm wide.",
+   "q": "L'épaisseur des murs de fondation ne doit pas être inférieure à 20 centimètres",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "monolithic poured-in-place concrete",
+      "welded or bolted steel",
+      "concrete block with mortar",
+      "stone masonry over 45 cm wide"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 20,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-wall.footing-thickness",
+     "op": ">=",
+     "val": 25,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-wall.footing-width",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "23, 34",
+   "v": "Allowed. Concrete block laid with mortar is one of the four authorized foundation materials. In a flood-risk zone, no concrete block foundation (or its equivalent) may be reached by the 100-year flood.",
+   "q": "le bloc de béton joint avec du mortier",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "block-foundation.below-100-year-flood",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "23",
+   "v": "Accessory buildings meant for residence, commerce, industry or public services need a continuous foundation over at least 75% of their area, like main buildings. No permanent foundation is required for a construction of less than 20 m².",
+   "q": "Aucune fondation permanente n'est cependant exigée dans le cas de construction d'une superficie inférieure à 20 mètres carrés",
+   "n": 20,
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "constructions strictly under 20 m²"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "23",
+   "v": "All the space below ground-floor level must be closed and fitted with ventilation, even where a continuous foundation is not required; the space under a cantilever is excepted.",
+   "q": "doit être fermé et doté de dispositifs de ventilation",
+   "t": [
+    {
+     "p": "foundation-exposed.void-closed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "space under a cantilever"
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "24",
+   "v": "Every party fire wall must rise at least 30 cm above every part of the roof of the contiguous buildings, and that projection must be covered with noncombustible materials. A fire wall may not be pierced for any reason; where it carries beams it must have projecting supports of stone, brick or metal. No fire rating in hours is given.",
+   "q": "Tout mur mitoyen pare-feu doit excéder d'au moins 30 centimètres toute partie du toit des bâtiments contigus",
+   "n": 30,
+   "t": [
+    {
+     "p": "party-wall.above-roof",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "party fire walls"
+     }
+    },
+    {
+     "p": "party-wall.openings",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "fire walls"
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "27",
+   "v": "Minimum floor-to-ceiling height, for all construction or alteration work: 2.40 m in main and secondary rooms; 2.10 m in a toilet room, basement and cellar; 3.00 m in assembly halls. In attics the height is required over only half the floor area. Where beams project, height is measured to the underside of the beams.",
+   "q": "pièces principales et secondaires : | Deux mètres quarante (2,40m)",
+   "n": 2.4,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main and secondary rooms; over half the floor area in attics"
+     }
+    },
+    {
+     "p": "ceiling-height.basement",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "toilet rooms, basements and cellars"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "26, 28, 29, 30, 31",
+   "v": "Each dwelling must be reachable without passing through another dwelling. The floor of a toilet room may not be less than ninety centimetres wide (printed '0.90 cm') nor less than 1.10 m². Every habitable room must have one or more windows with a glazed area of at least one tenth of the floor area; a windowless room counts with an adjoining one only if the partition between them is 80% open. A skylight shaft up to six feet deep may count as a window in a dwelling of two or more main rooms. Toilet rooms and bathrooms in dwellings must have mechanical ventilation.",
+   "q": "Toute pièce habitable doit être pourvue d'une ou de plusieurs fenêtres dont le jour n'est pas moindre qu'un dixième (1/10) de la surface du plancher",
+   "t": [
+    {
+     "p": "habitable-room.window-area",
+     "op": ">=",
+     "val": 10,
+     "unit": "% of the floor area",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "bathroom.mechanical-ventilation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "toilet-room.floor-area",
+     "op": ">=",
+     "val": 1.1,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "dwelling.own-access",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "32",
+   "v": "Dwellings must be built on a basement or a cellar and have drains for rainwater. The basement or cellar floor and the foundation walls of a main building must be waterproof: built of waterproof materials, or covered with waterproof coatings laid under the floor, passing through the foundation walls and rising on their outside to 60 cm above ground level.",
+   "q": "Les habitations doivent être édifiées sur un sous-sol ou une cave et être munies de drains pour les eaux pluviales",
+   "t": [
+    {
+     "p": "dwelling.basement-or-cellar",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "foundation-wall.waterproof",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33",
+   "v": "Construction techniques in force are those of: the Quebec electrical installations code, for electrical work; the Quebec Plumbing Code, for plumbing; the provincial regulation on waste water from isolated dwellings, for septic systems; the groundwater catchment regulation, for wells; and the regulation on waterworks and sewer undertakings.",
+   "q": "pour les installations de plomberie, le Code de plomberie du Québec et ses amendements"
+  },
+  {
+   "s": "flood-zone",
+   "art": "34, 35, 36",
+   "v": "In a flood-risk zone: no opening and no ground floor below the 100-year flood level; no concrete block foundation reached by that flood; drains with check valves; structures below that level must meet calculations for waterproofing, stability, concrete strength, reinforcement and pumping capacity; fill limited to immediate protection with a slope not less than 33 1/3%; flood-proofed works approved by an engineer. Crawl spaces (not habitable) up to 1.2 m high, measured from the 100-year level, are allowed below it. Every foundation must rise more than 30 cm above the 100-year level, and at most 90 cm above it if the foundation has openings.",
+   "q": "Toute fondation doit s'élever à plus de 30 centimètres au-dessus de la cote d'inondation à récurrence 1:100 ans",
+   "n": 30,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     }
+    },
+    {
+     "p": "flood-zone.foundation-above-100-year-level",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     },
+     "except": "strictly more than 30 cm"
+    },
+    {
+     "p": "flood-zone.foundation-with-openings-above-100-year-level",
+     "op": "<=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone, foundations with openings"
+     }
+    },
+    {
+     "p": "flood-zone.crawl-space-height",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m from the 100-year level",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "34",
+   "v": "Required only in a flood-risk zone: drains must have a check valve. The by-law has no backwater valve rule elsewhere.",
+   "q": "Les drains d'évacuation doivent être munis de clapet de retenue",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood-risk zone"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "37, 38, 39",
+   "v": "Assembling, keeping and using materials to fortify a place or make it impenetrable to gunfire or indestructible by explosives, vehicle thrust or any other assault is forbidden, except for police, civil security, public defence and correctional services, courts, banks and other financial places, and jewellers and similar shops. Specifically prohibited: protective plates inside or outside; bullet-resistant shutters, bullet-resistant glass or other blast- or impact-resistant work on or around openings; armoured or specially reinforced doors or windows; grilles or bars in any opening, except those of the basement or cellar. A construction with these features not justified by its use must be rebuilt or repaired to conform within six (6) months.",
+   "q": "L’assemblage, le maintien et l’utilisation de matériaux en vue de fortifier ou rendre, en tout ou en partie, un lieu impénétrable par les projectiles d’armes à feux",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "police, civil security, public defence and correctional services, courts, banks and other financial places, jewellers and similar shops"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings; police, civil security, public defence and correctional services, courts, banks and other financial places, jewellers and similar shops"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "38",
+   "v": "No rule. The fortification articles do not mention cameras.",
+   "q": "sont spécifiquement prohibés les ouvrages et travaux suivants",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "14",
+   "v": "A building is considered destroyed when it has become dangerous or has lost at least half its value through fire or any other cause, even accidental. Its rebuilding or repair is governed by article 26 of the zoning by-law. The construction by-law sets no deadline.",
+   "q": "Est considérée détruit, un bâtiment devenu dangereux ou ayant perdu au moins la moitié de sa valeur par suite d'un incendie ou de quelque autre cause, même fortuite",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the municipality's copy (17 pages), every article marked '430 (25-05-08)'. The reader returned several article numbers out of place beside their headings; numbers here follow the table of contents. Article 28 prints the minimum width as 'quatre-vingt-dix centimètres (0.90 cm)'; the words are taken as the rule. Fines are in the separate permits by-law. The flood rules are the town's text as printed; the province replaced its flood regime on 1 March 2026. The by-law has no rule of its own on foundation depth, sump pumps, downspouts, sewer connections, smoke or carbon monoxide alarms, sprinklers, guards, wood stoves or chimneys, insulation, mobile or factory-built homes, gates, outdoor lighting, vacant buildings, excavation or site fences, street numbers, minimum house size or water fixtures."
+}
