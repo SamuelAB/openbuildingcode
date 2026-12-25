@@ -1,0 +1,425 @@
+{
+ "key": "QC|orford",
+ "doc": "Règlement numéro 952 de construction, Municipalité du Canton d'Orford (MRC de Memphrémagog); file dated 23 October 2023",
+ "adopted": "Adopted 20 November 2020; in force 22 March 2021 on the MRC de Memphrémagog's certificate of conformity (notice of motion and draft 15 June 2020, public consultation 8 July 2020). Replaces construction by-law 789. The copy shows no amendments",
+ "read_on": "2026-12-25",
+ "pages": 11,
+ "articles": 24,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1, 3.2, 1.7",
+   "v": "The Code de construction du Québec, Chapter I, Building, and National Building Code of Canada 2010 (amended), with the amendments already made when the by-law came into force, is part of the by-law. So is the Code de sécurité du Québec, Chapter VIII, Building, and National Fire Code of Canada 2010 (amended). Later amendments to the codes become part of the by-law only when adopted by council resolution, from the date in the resolution. Where the National Building Code and this by-law conflict, the by-law prevails; where this by-law and the zoning and subdivision by-law 951 conflict, by-law 951 prevails.",
+   "q": "Code national du bâtiment - Canada 2010 (modifié), y compris les amendements déjà effectués à l'entrée en vigueur du présent règlement, font partie intégrante du présent règlement",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Code de construction du Québec, Chapter I (NBC 2010 amended)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2010,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.3",
+   "v": "Yes. Anyone who designs plans or carries out the following work on a main building must follow the Quebec Construction Code, Chapter I (NBC 2010 amended) and the Quebec Safety Code, Chapter VIII (NFC 2010 amended): any new building on a lot; any enlarged or altered part of an existing building; the remaining part after a partial demolition, or a part that has become dangerous; a building moved on its own lot, only as to limiting distances; a building or part changing use or being transformed. The article is written for main buildings and makes no exception for houses.",
+   "q": "Quiconque conçoit des plans et devis ou exécute des travaux ou ouvrages ci-après relatifs à un bâtiment principal est tenue de respecter les dispositions du Code de construction du Québec",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "main buildings: new, enlarged or altered parts, changes of use"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.6",
+   "v": "Every main building must have a permanent, continuous foundation wall around its whole perimeter, built of cast-in-place concrete from the footing to finished grade, at a depth safe from frost. Despite that, a main building may rest on (a) a cast-in-place concrete raft, or (b) piles or piers screwed into the ground for at most 50% of the main building's ground area, installed by a licensed contractor (RBQ), set at least 1.83 metres deep and resistant to freeze-thaw; where rock is less than 1.83 metres down, they may still be used with special measures against freeze-thaw. Attached constructions with no habitable part above or below them (gallery, balcony, patio, porch, veranda, carport) are outside the article, as are mobile homes.",
+   "q": "Des pieux ou pilotis qui sont vissés dans le sol, pour au plus 50 % de la superficie au sol du bâtiment principal",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete raft"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "screw piles for up to 50% of the ground area; attached non-habitable constructions; mobile homes"
+    },
+    {
+     "p": "foundation-type.continuous",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "raft; screw piles for up to 50% of the ground area; mobile homes"
+    },
+    {
+     "p": "foundation-type.piles-area-share",
+     "op": "<=",
+     "val": 50,
+     "unit": "% of the main building ground area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on screw piles"
+     }
+    },
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "screw piles under a main building"
+     },
+     "except": "rock at less than 1.83 m, with measures against freeze-thaw"
+    },
+    {
+     "p": "foundation-type.piles-licensed-contractor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "screw piles under a main building"
+     }
+    },
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building foundation wall"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.6",
+   "v": "Prohibited by name for a main building's foundation wall: 'the use of concrete blocks is prohibited'. No exception for existing block foundations. Attached non-habitable constructions and mobile homes are outside the article.",
+   "q": "L’utilisation de blocs de béton est prohibée",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "attached non-habitable constructions and mobile homes are outside the article"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.6",
+   "v": "Mobile homes are exempt from the foundation article but must be anchored to the ground. No detail on anchors, skirts or platforms.",
+   "q": "de même que les maisons mobiles qui ont cependant l’obligation d’être ancrées au sol",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.4, 3.5",
+   "v": "No dangerous, unfinished or deteriorated construction may be kept in a state that endangers people's safety. A building that is a danger to people must be unoccupied and suitably closed or barricaded. Owners must keep buildings and constructions in good repair and clean, so they keep their integrity and do not look dilapidated.",
+   "q": "Tout bâtiment constituant un danger pour la sécurité des personnes doit être inoccupé et convenablement clos ou barricadé afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings that are a danger to people"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.7, 3.10",
+   "v": "The unused foundations of an unfinished, burned, demolished or moved building that include a cellar or basement must be surrounded by a fence at least 1.2 metres and at most 2 metres high, with no opening letting a sphere of 10 centimetres or more pass, and no fastener, projection or openwork part that would allow climbing. Foundations of a burned or demolished building unused for more than 24 consecutive months must be demolished and removed; so must foundations of an unbuilt or unfinished building that carry no wall and where work has stopped for more than 24 consecutive months. After a demolition, excavations left open must be filled to ground level or the land fenced so no one can get in. Nothing on fencing an excavation during work.",
+   "q": "Les fondations d’un bâtiment incendié ou démoli qui demeurent inutilisées pendant plus de 24 mois consécutifs doivent être démolies et retirées du terrain",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     },
+     "except": "at most 2 m"
+    },
+    {
+     "p": "excavation-fence.opening",
+     "op": "<=",
+     "val": 10,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     },
+     "except": "strictly less: a 10 cm sphere must not pass"
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.8",
+   "v": "When a fire or other disaster has destroyed or damaged a building, another improvement or the vegetation, the land must be cleared of all debris within 60 days of the disaster, and any unoccupied or uninhabitable construction left standing must be suitably closed or barricaded without delay. No rebuilding deadline or value-lost threshold in this by-law.",
+   "q": "le terrain doit être libéré de tous les débris dans les 60 jours suivant le sinistre",
+   "t": [
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the disaster",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.9, 3.10",
+   "v": "Demolition. The person responsible must make sure all measures to protect the public and workers are taken; debris and demolition materials must go in a waste container provided for that purpose and be watered to keep dust down; burning debris or rubble on the demolition site is prohibited. No later than 30 days after the end of demolition, the land must be cleaned of all debris and materials and left clean.",
+   "q": "Il est interdit de brûler sur les lieux de démolition les débris ou décombres",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.burning-debris-on-site",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "demolition"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.11",
+   "v": "Using, assembling and keeping materials to armour or fortify a building against firearm projectiles, explosives, vehicle impact or thrust or any other assault is prohibited for buildings whose use is other than public. Prohibited for those buildings: steel protection plates inside or outside; bullet-proof shutters or any material resisting explosives or impact around openings; armoured or specially reinforced doors; metal grilles or bars at the access entrance, doors or windows, except those of the basement or cellar. No deadline for existing buildings; glass and towers are not on the list.",
+   "q": "sont interdits pour les bâtiments dont l'usage est autre que public",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "buildings in public use"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar; buildings in public use"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.11",
+   "v": "No rule on surveillance cameras or outdoor lighting. The anti-armouring article lists plates, shutters, doors and bars.",
+   "q": "L'installation et le maintien de porte blindée ou spécialement renforcée",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.11 (d)",
+   "v": "No rule on gates as such. Metal grilles or bars 'at the access entrance' of a non-public building are on the list of prohibited armouring elements.",
+   "q": "que ce soit à l'entrée d'accès, aux portes ou aux fenêtres"
+  },
+  {
+   "s": "guards",
+   "art": "3.12",
+   "v": "Every accessible surface of a construction used for purposes other than maintenance (galleries, balconies, patios, porches, stairs) must have a guard on each side that is not a wall if the drop exceeds 600 millimetres. On a building or a construction attached to one, a guard made of posts or bars set horizontally or at an angle is prohibited, apart from the top handrail and the bottom rail: the space between them must be vertical posts and bars, fine mesh with openings of at most 2.5 centimetres (1 inch), high-strength glass, panelling or another approved method, so that it cannot be climbed. No guard height is given in the by-law itself.",
+   "q": "il est interdit de construire un garde-corps composé de poteaux ou barreaux posés dans le sens horizontal ou oblique",
+   "t": [
+    {
+     "p": "guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "accessible surfaces with a drop over 600 mm"
+     }
+    },
+    {
+     "p": "guards.horizontal-or-oblique-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings and constructions attached to a building"
+     },
+     "except": "the top handrail and the bottom rail"
+    },
+    {
+     "p": "guards.mesh-opening",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "guards filled with mesh"
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.13",
+   "v": "A retaining wall must be built with enough strength and stability to carry a hydrostatic pressure equal to its height, or an equivalent live load. No height limit or engineer threshold.",
+   "q": "Un mur de soutènement doit être construit avec une résistance et une stabilité suffisante pour pouvoir supporter une pression hydrostatique égale à leur hauteur",
+   "t": [
+    {
+     "p": "retaining-wall.resists-hydrostatic-pressure",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1, 2.2",
+   "v": "Enforcement. The authority may visit and examine any property and the inside or outside of any building between 7 a.m. and 7 p.m.; owners, tenants and occupants must let it in, answer questions and hand over documents. Fines: 500 $ to 1,000 $ for a person and 750 $ to 1,500 $ for a legal person, doubled for a repeat offence; each day of a continuing offence is a separate one. The municipality may order work covered by an offence stopped until corrected.",
+   "q": "pour une personne physique : min. 500 $ max. 1 000 $"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the file on the municipality's site (11 pages; articles numbered 1.1 to 3.13). The text ends at article 3.13 with no closing article, and the table of contents lists chapters and sections only, so it could not be confirmed from the file that nothing follows. No rule in this by-law (beyond the codes it adopts) on: floor levels, backwater valves, sump pumps, downspouts, sewer connections, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, ceiling height, bedroom windows, radon, factory-built homes, cladding, building shape, cameras, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, pool fences, street numbers."
+}

@@ -1,0 +1,228 @@
+{
+ "key": "QC|saintmicheldessaints",
+ "doc": "Règlement de construction no 322-1992, Municipalité de Saint-Michel-des-Saints, chapter 12 (construction standards) of the consolidated planning by-laws",
+ "adopted": "Adopted 13 January 1992. The copy includes later additions (fortification rules added by by-law 450-2003, and rules on 'Méga-Dôme' buildings), with no table of amendments",
+ "read_on": "2026-12-25",
+ "pages": 14,
+ "articles": 17,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "12.2.1",
+   "v": "All provisions of the National Building Code of Canada 'and its amendments in force' are part of the by-law; no edition or year is named. Amendments made to the code after the by-law came into force are also part of it and take effect on the date council sets by resolution.",
+   "q": "Toutes les dispositions du Code National du bâtiment du Canada et ses amendements en vigueur font partie intégrante du présent règlement",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, edition not named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "12.2.1",
+   "v": "Yes. Any construction, alteration, enlargement or addition to buildings of group C, housing (including residences of fewer than eight dwellings), and of group E, commercial establishments, must meet Part 9 of the National Building Code, provided the building has three storeys or fewer and a floor area of 279 m² (3,002 sq ft) or less.",
+   "q": "doit respecter les normes de la partie IX du Code National du bâtiment",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "housing of 3 storeys or fewer and 279 m² or less of floor area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "12.3.1, 12.3.2",
+   "v": "Inside the urbanization perimeter only: every main building except mobile homes must have continuous foundations of stone, concrete, brick or cement block, watertight, set at a depth safe from frost and strong enough to carry the building. The next article says the only materials accepted for foundations inside the urbanization perimeter are concrete block, monolithic cast-in-place concrete and steel; the two lists do not match (stone and brick are in the first, steel only in the second). Existing stone foundations may be enlarged in the same material. Outside the urbanization perimeter the by-law sets no foundation rule of its own.",
+   "q": "tout bâtiment principal à l'exception des maisons mobiles, doit avoir des fondations continues de pierres, de béton, de briques ou de blocs de ciment",
+   "t": [
+    {
+     "p": "foundation-type.continuous",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building inside the urbanization perimeter"
+     },
+     "except": "mobile homes"
+    },
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building inside the urbanization perimeter"
+     },
+     "except": "mobile homes"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "12.3.1, 12.3.2",
+   "v": "Allowed. Concrete block is on both lists of accepted foundation materials inside the urbanization perimeter; outside it the by-law has no rule on foundation materials.",
+   "q": "les seuls matériaux acceptés pour les fondations à l'intérieur du périmètre d'urbanisation sont",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "12.3.1",
+   "v": "The only rule in this chapter: mobile homes are exempt from the continuous-foundation requirement inside the urbanization perimeter. Nothing on anchoring, skirts or platforms here.",
+   "q": "À l'intérieur du périmètre d'urbanisation exclusivement"
+  },
+  {
+   "s": "damaged-building",
+   "art": "12.4",
+   "v": "Rebuilding or repairing a building destroyed, become dangerous or having lost at least half of its assessed value by fire or another cause must follow the by-laws in force at that time. Despite that, a building destroyed, damaged or made dangerous by fire, explosion or otherwise to more than 50% of its assessed value may be rebuilt or repaired within two years of the event: on the same foundations or parts of them; keeping the same width, depth and height, without reducing the front, rear and side setbacks it had; any enlargement meeting the standards of its zone; all other rules applying.",
+   "q": "peut être reconstruit ou réparé dans les deux (2) ans suivants le sinistre",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "may be rebuilt as it was within 2 years on the listed conditions"
+    },
+    {
+     "p": "damaged-building.rebuilt-on-same-foundations-within",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "12.5.1 to 12.5.3",
+   "v": "Using, assembling and keeping materials or elements meant to armour or fortify a construction against firearm projectiles, explosives, vehicle impact or thrust or any other assault is prohibited for all constructions except: a financial institution; a detention establishment; a security service; and any other commercial, business, industrial or institutional establishment whose purpose requires such elements. Prohibited in particular: protection plates of metal or any other material inside or outside; laminated glass or any other bullet-proof glass or material, or one hard to break in a fire, in windows or doors; bullet-proof or blast- and impact-resistant shutters around or in any opening; armoured or specially reinforced doors; grilles and bars of metal or other material on doors, windows or other openings, except at basement or cellar level; an observation tower, part of a building or not; a barricade, cones, blocks or other obstacles of concrete, metal or other material. The rule cannot be set against provisions requiring an unoccupied, dangerous building to be barricaded. Non-conforming constructions had to be redone by the 190th day after by-law 450-2003 came into force.",
+   "q": "Une barricade, des cônes, blocs ou autres obstacles fait de béton, de métal ou de tout autre matériau",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial institutions, detention establishments, security services, and commercial, business, industrial or institutional establishments whose purpose requires it"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar level; the exempt uses"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the exempt uses"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 190,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "12.5.2",
+   "v": "No rule on surveillance cameras, gates or outdoor lighting in this chapter. The anti-fortification article lists plates, glass, shutters, doors, bars, a tower and obstacles.",
+   "q": "Une tour d’observation, intégrée ou non à un bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "12.6.1 to 12.6.6",
+   "v": "A 'Méga-Dôme' (the by-law does not define it in this chapter) needs council approval: the project is filed with the building inspector, sent with an evaluation report to the planning advisory committee, and approved or refused by council resolution, which may require the applicant to pay for certain elements or finish within a set time; a change to an approved project goes through the same steps. A Méga-Dôme may not be visible from Route 131, rue des Aulnaies, chemin du Lac-Taureau or chemin Cyprès. The article does not apply to buildings for a 'large-scale community' use. Nothing on other building shapes.",
+   "q": "Un Méga-Dôme ne peut être visible à partir de la route 131",
+   "t": [
+    {
+     "p": "building-shape.mega-dome-council-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "buildings for a large-scale community use"
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the file on the municipality's site (14 pages), which holds chapter 12 (construction standards) only. The title page lists a chapter 13, 'standards relating to certain risks', which is not in this file and was not read, so nothing from it is recorded. The heading of article 12.6 did not come through. Administration and penalties are in by-law 319-1992. The text names no regional county. No rule in this chapter on: floor levels, backwater valves, sump pumps, downspouts, sewer connections, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, radon, factory-built homes, cladding, cameras, gates, outdoor lighting, snow guards, water fixtures, vacant buildings, excavation or site fences, finish deadlines, retaining walls, pool fences, street numbers."
+}

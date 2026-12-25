@@ -1,0 +1,401 @@
+{
+ "key": "QC|amherst",
+ "doc": "Règlement de construction numéro 354-02, Municipalité d'Amherst (file named 'revised 2017')",
+ "adopted": "2002: the closing line leaves the day and month blank ('ce ___ 2002') and the copy is unsigned, though it is not marked as a draft. Replaces construction by-law 303-97. The file name says 'révisé 2017' but the text carries no table of amendments",
+ "read_on": "2026-12-25",
+ "pages": 7,
+ "articles": 20,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted: neither the National Building Code nor Quebec's Construction Code is named anywhere in the by-law.",
+   "q": "## <u>CHAPITRE II: NORMES DE SÉCURITÉ</u>",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.2, whole by-law",
+   "v": "Nothing in this by-law makes a house subject to a building code. Building or repairing a building must not be a nuisance to the occupants of adjoining properties or a danger to public or private safety, and the designated officer may require all plans and specifications confirming that 'the applicable standards and by-laws' are met, with the size and location of every structural element given precisely enough to check the calculations.",
+   "q": "Le fonctionnaire désigné peut exiger tous les plans et devis confirmant le respect des normes et règlements applicables",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.2",
+   "v": "The by-law applies to existing and planned buildings in every zone, except temporary buildings used for construction or for forestry operations.",
+   "q": "à l'exception des bâtiments temporaires servant à des fins de construction ou d'exploitation forestière"
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1",
+   "v": "Allowed. The building elements of any prefabricated building (any modular, sectional or factory-built building transportable in sections and assembled on site) must be CSA certified.",
+   "q": "doivent être certifiés CSA",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "prefabricated buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "2.2",
+   "v": "No rule on fencing a work site. A building permit entitles the builder to set up and keep on site, during the work, cranes, hoists, offices, sheds, workshops and other equipment needed; these must be removed within 7 days after the end of the work. The owner is responsible for any accident or damage to persons or to public or private property resulting from the work.",
+   "q": "Ces appareils et ouvrages doivent être enlevés dans un délai de 7 jours après la fin des travaux",
+   "t": [
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days after the end of the work",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.3, 3.1.1",
+   "v": "When a building is damaged, dilapidated or dangerous after a fire or another cause, the owner must get the permit or certificate and start repairs or demolition. Repairs must be finished within 24 months of the event. Until then the owner must, within 48 hours of the event, barricade the building's openings against unauthorized entry or, where needed, surround the site with a rigid, solid (non-openwork) fence at least 2 metres high. If the owner demolishes instead, demolition must be finished within 6 months of the event and the land cleaned of all debris and levelled in the same time; the building stays on the assessment roll until the land is fully cleaned and levelled. A protected non-conforming construction that is destroyed, dangerous or has lost more than 50% of its assessed value must be rebuilt in conformity; but a building non-conforming as to its foundations may be rebuilt on the same or similar foundations if all of these hold: the foundations' perimeter and height above ground are not increased; everything else conforms and no new non-conformity is created; zoning and water and waste water rules are met; the work is finished within 12 months of the event, unless the delay comes from the insurer's settlement.",
+   "q": "ces réparations doivent être terminées dans les 24 mois suivant la date de ce sinistre",
+   "t": [
+    {
+     "p": "damaged-building.barricaded-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours from the event",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where the site is fenced instead of the openings being barricaded"
+     }
+    },
+    {
+     "p": "damaged-building.repairs-finished-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "months from the event",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.demolition-finished-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the event",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "protected non-conforming constructions"
+     },
+     "except": "strictly more than 50%; a building non-conforming only as to foundations may be rebuilt on them within 12 months"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.4",
+   "v": "One sentence: no building other than a secondary residence may sit on piers of stone, brick or wood, except where good practice ('les règles de l'art') requires it. The by-law names no required foundation material, says nothing on depth or frost, and does not mention concrete piers or screw piles.",
+   "q": "Aucun bâtiment autre qu'une résidence secondaire ne doit être assis sur des piliers de pierre, de brique ou de bois, sauf lorsque l'exigent les règles de l'art",
+   "t": [
+    {
+     "p": "foundation-type.piers",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "piers of stone, brick or wood"
+     },
+     "except": "secondary residences; where good practice requires it"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.4",
+   "v": "Not restricted: the foundation article only restricts piers of stone, brick or wood and says nothing on block.",
+   "q": "## 2.4 FONDATIONS D'UN BÂTIMENT PRINCIPAL",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.5, 2.7",
+   "v": "Any hitch and other running gear must be removed within 30 days of the unit being placed on its platform. The skirt around the crawl space must be closed within 30 days of placement, with a removable panel 0.6 metre high by 1 metre wide giving access to the water pipes. A mobile home, like every main building, must be connected to a conforming septic installation. Nothing on anchoring.",
+   "q": "Un panneau amovible de 0,6 mètre de hauteur par 1 mètre de largeur doit être installé dans ladite ceinture afin de permettre l'accès aux conduites d'eau",
+   "t": [
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": "=",
+     "val": 100,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": "=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.6",
+   "v": "Moving a building. Moving any permanent building of more than 10 square metres from one lot to another: the receiving foundations must be built before the planned moving date; the move follows the date, time and route on the certificate; the old foundations must be levelled within 7 days of the move and barricaded meanwhile; exterior repairs to the roof, galleries, stairs, railings, windows and the like must be completed within 60 days of the move.",
+   "q": "les fondations sur lesquelles était érigé le bâtiment doivent être nivelées dans les 7 jours de la date du déplacement",
+   "t": [
+    {
+     "p": "moved-building.old-foundations-levelled-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "moving a permanent building over 10 m² to another lot"
+     }
+    },
+    {
+     "p": "moved-building.exterior-repairs-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2.7",
+   "v": "Every main building, whether occupied permanently or seasonally, including any mobile home, must be connected to a septic installation conforming to the Environment Quality Act and its regulations, in particular the regulation on waste water from isolated dwellings. Every drinking-water well and every septic installation must be separated by the minimum distance that regulation prescribes. The article does not mention a municipal sewer or water main.",
+   "q": "doit être raccordé à une installation septique conforme à la Loi sur la qualité de l'environnement",
+   "t": [
+    {
+     "p": "septic-installation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every main building, permanent or seasonal, mobile homes included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "2.8",
+   "v": "Every retaining wall must be built to resist the lateral thrust of the soil and the repeated action of freezing and thawing; no heights or engineer thresholds. Fences must be solidly anchored to resist freeze and thaw, be plumb, and be a solid assembly of uniform materials.",
+   "q": "Tout mur de soutènement doit être érigé de façon à résister à une poussée latérale du sol ou à l'action répétée du gel et du dégel"
+  },
+  {
+   "s": "fortification",
+   "art": "2.9, 3.1",
+   "v": "Except on buildings used as police stations, banking or financial institutions or caisses populaires, installing and keeping the following fortification and protection materials and elements is prohibited on all existing or planned buildings: laminated (H-6) glass or any other bullet-proof glass; steel protective shutters and steel protection plates, inside or outside; shutters and doors armoured or reinforced to resist firearm projectiles or explosives; metal grilles or bars at the access entrance, doors or windows, except those of the basement or cellar; an observation tower or mirador. These have no acquired rights and had to be removed within 6 months of the by-law's coming into force.",
+   "q": "les grillages ou les barreaux de métal à l'entrée d'accès, aux portes ou aux fenêtres, à l'exception de celles du sous-sol ou de la cave",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "police stations, banking and financial institutions, caisses populaires"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar; the exempt uses"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the exempt uses"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.9",
+   "v": "No rule on surveillance cameras, gates or outdoor lighting. The list of prohibited fortification elements covers glass, shutters, plates, doors, bars and a tower.",
+   "q": "une tour d'observation ou un mirador",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the file on the municipality's site (7 pages; articles numbered 1.1 to 4.3). The adoption date is blank apart from the year 2002 and the copy is unsigned; it is recorded because nothing marks it as a draft. Article 3.2 cites the permits by-law as number 350-02 where the other articles say 351-02; article 2.3 opens 'subject to article 4.1', which is the severability clause. Permits, the officer's powers and penalties are in the permits and certificates by-law, not read here. The text names no regional county. No rule in this by-law on: foundation material or depth, floor levels, backwater valves, sump pumps, downspouts, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, radon, cladding, building shape, cameras, gates, outdoor lighting, snow guards, water fixtures, vacant buildings, excavation fences, finish deadlines, pool fences, street numbers."
+}
