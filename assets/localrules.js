@@ -43,6 +43,7 @@
   $('#lr-model').innerHTML = `The by-laws repeat the same chapters with different numbers. We wrote the text they could share: <b>${nClauses - nMenu} clauses</b> in plain words, each with its reason and one value, plus a menu of <b>${nMenu} local options</b>. Everything below measures each town against it.`;
 
   if ($('#lr-ckn') && cmp.checked) $('#lr-ckn').textContent = cmp.checked.towns.length;
+  if ($('#lr-ckx') && cmp.checked) { $('#lr-ckx').textContent = cmp.checked.corrected; $('#lr-ckt').textContent = cmp.checked.corrected + cmp.checked.confirmed; }
   // ---------- one town ----------
   const pick = $('#lr-town');
   pick.innerHTML = '<option value="">Pick a town</option>' + keys.slice().sort((a, b) => T[a].town.localeCompare(T[b].town, 'fr')).map(k => `<option value="${esc(k)}">${esc(T[k].town)} (${esc(PROV[T[k].prov] || T[k].prov)})${C[k] ? '' : ': not read yet'}</option>`).join('');
