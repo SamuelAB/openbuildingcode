@@ -24,7 +24,9 @@
   // which rules were read a second time against the by-law text: key "subject|index" per town
   const CK = {}; readK.forEach(k => { CK[k] = {}; C[k].f.forEach(f => { if (f.ck) CK[k][f.s + '|' + f.i] = f.ck; }); });
   const nRules = k => Object.values(T[k].rules).reduce((n, a) => n + a.length, 0) + T[k].other.length;
-  const nCk = k => Object.keys(CK[k] || {}).length;
+  const RR = k => T[k] && T[k].reread;   // the whole by-law was re-read from its full text
+  const nCk = k => RR(k) ? nRules(k) : Object.keys(CK[k] || {}).length;
+  const ckOf = (k, sid, i, it) => RR(k) ? { r: 'full', q: it.q } : CK[k][sid + '|' + i];
   const art = it => it.art ? ` <span class="muted">(${/^\d/.test(it.art) ? 'art. ' : ''}${esc(it.art)})</span>` : '';
 
   // ---------- headline numbers ----------
@@ -32,11 +34,12 @@
   $('#lr-sum').innerHTML = [
     [cmp.read, 'town by-laws read', `${c.full} read in full and ${c.part} in part, out of ${nf(c.towns)} towns that write their own. ${nf(c.none)} could not be read: the text is a scan, the site blocks reading, the link we found is the wrong by-law, or the town publishes none online.`],
     [c.rules + c.other, 'rules recorded', `Each with the article it comes from, filed under ${S.length} subjects. ${nf(c.other)} more fit no subject and are listed under each town.`],
-    [ck.confirmed + ck.corrected, 'rules re-read against the text', `In ${ck.towns.length} towns so far. The second reading confirmed ${nf(ck.confirmed)} summaries and corrected ${nf(ck.corrected)}. Every other rule comes from one automatic reading.`]]
+    [ck.confirmed + ck.corrected + (c.reread_rules || 0), 'rules re-read against the text', `${c.reread || 0} ${c.reread === 1 ? 'by-law' : 'by-laws'} re-read whole, every rule with a quote (${nf(c.reread_rules || 0)} rules). In ${ck.towns.length} more towns single rules were re-read: ${nf(ck.confirmed)} confirmed, ${nf(ck.corrected)} corrected. Every other rule comes from one automatic reading.`]]
     .map(([v, l, t]) => `<div class="stat"><b>${nf(v)}</b><span>${l}</span><small>${t}</small></div>`).join('');
   const nClauses = Object.keys(CL).length, nMenu = tpl.parts.find(p => p.id === 'M').clauses.length;
   $('#lr-model').innerHTML = `The by-laws repeat the same chapters with different numbers. We wrote the text they could share: <b>${nClauses - nMenu} clauses</b> in plain words, each with its reason and one value, plus a menu of <b>${nMenu} local options</b>. Beside each town rule below you can see what the model says on the same subject.`;
   if ($('#lr-ckn')) $('#lr-ckn').textContent = ck.towns.length;
+  if ($('#lr-rrn')) { $('#lr-rrn').textContent = c.reread || 0; $('#lr-rrr').textContent = nf(c.reread_rules || 0); }
   if ($('#lr-ckx')) { $('#lr-ckx').textContent = ck.corrected; $('#lr-ckt').textContent = ck.corrected + ck.confirmed; }
 
   // ---------- one town ----------
@@ -44,19 +47,19 @@
   pick.innerHTML = '<option value="">Pick a town</option>' + keys.slice().sort((a, b) => T[a].town.localeCompare(T[b].town, 'fr')).map(k => `<option value="${esc(k)}">${esc(T[k].town)} (${esc(PROV[T[k].prov] || T[k].prov)})${C[k] ? '' : ': not read yet'}</option>`).join('');
   // the second reading: a rule re-read against the by-law text, with a short quote from it. Sentences about labels are left out.
   const plain = note => String(note || '').split(/(?<=\.)\s+/).filter(x => !/\blabel/i.test(x)).join(' ');
-  const reread = k2 => !k2 ? '' : `<p class="lr-fw lr-ck"><b>${k2.r === 'corrected' ? 'Corrected' : 'Confirmed'} on a second reading of the by-law</b>${k2.q ? `: <q lang="${/[éèàçù]|\bLes?\b|\bTout\b/.test(k2.q) ? 'fr' : 'en'}">${esc(k2.q)}${/[.!?]$/.test(k2.q) ? '' : '…'}</q>.` : '.'}${plain(k2.note) ? ` ${esc(plain(k2.note))}` : ''}</p>`;
+  const reread = k2 => !k2 ? '' : `<p class="lr-fw lr-ck"><b>${k2.r === 'full' ? 'The by-law says' : (k2.r === 'corrected' ? 'Corrected' : 'Confirmed') + ' on a second reading of the by-law'}</b>${k2.q ? `: <q lang="${/[éèàçù]|\bLes?\b|\bTout\b/.test(k2.q) ? 'fr' : 'en'}">${esc(k2.q)}${/[.!?]$/.test(k2.q) ? '' : '…'}</q>.` : '.'}${plain(k2.note) ? ` ${esc(plain(k2.note))}` : ''}</p>`;
   const model = sid => { const cl = CL[clauseOf[sid]]; return cl ? `<p class="lr-fw">Model by-law, clause ${clauseLink(cl.id)}: ${esc(cl.default)}</p>` : ''; };
-  const rule = (k, sid, it, i, withModel) => `<li class="lr-f ${CK[k][sid + '|' + i] ? 'vd-same' : 'vd-adds'}"><div class="lr-fh"><b>${esc(SUBJ[sid] ? SUBJ[sid].name : 'Other rule')}</b></div>
-      <p class="lr-fv">${esc(it.v)}${art(it)}</p>${reread(CK[k][sid + '|' + i])}${withModel && i === 0 ? model(sid) : ''}</li>`;
+  const rule = (k, sid, it, i, withModel) => `<li class="lr-f ${ckOf(k, sid, i, it) ? 'vd-same' : 'vd-adds'}"><div class="lr-fh"><b>${esc(SUBJ[sid] ? SUBJ[sid].name : 'Other rule')}</b></div>
+      <p class="lr-fv">${esc(it.v)}${art(it)}</p>${reread(ckOf(k, sid, i, it))}${withModel && i === 0 ? model(sid) : ''}</li>`;
   const townHtml = (k, short) => {
     const t = T[k]; if (!t) return '';
     const head = `<h3>${window.BCFlag ? `<span class="flagged">${BCFlag(t.prov, 1)}<span>${esc(t.town)}</span></span>` : esc(t.town)}</h3>
       <p class="fine">${esc(t.title)}${t.adopted ? `, ${esc(t.adopted)}` : ''}. <a href="${esc(t.url)}" rel="noopener">Read the by-law</a>.`;
     if (!C[k]) return `<div class="box info">${head} ${t.read === 'none' ? 'We could not read this by-law' + (t.reason ? ': ' + esc(t.reason) : '') + '.' : 'Not read yet.'}</p></div>`;
     const o = C[k], n = nRules(k), nc = nCk(k);
-    const how = o.ck && o.ck.unread ? esc(o.ck.unread) : nc ? `${nc} of its ${n} rules ${nc > 1 ? 'were' : 'was'} read a second time against the by-law text on ${esc(ck.as_of)}${o.ck ? ` (${esc(o.ck.doc)})` : ''}; ${nc > 1 ? 'they carry' : 'it carries'} a quote. The rest come from one automatic reading that nobody has checked yet.` : 'These summaries come from one automatic reading of the by-law that nobody has checked against the text yet.';
+    const how = RR(k) ? `All ${n} rules below were read from the full text of the by-law on ${esc(t.reread.on)}, article by article, and each carries a quote from it${t.first ? ` (the first automatic reading had recorded ${t.first})` : ''}. The reading was done by an AI model, not a person.${t.reread.notes ? ' ' + esc(t.reread.notes) : ''}` : o.ck && o.ck.unread ? esc(o.ck.unread) : nc ? `${nc} of its ${n} rules ${nc > 1 ? 'were' : 'was'} read a second time against the by-law text on ${esc(ck.as_of)}${o.ck ? ` (${esc(o.ck.doc)})` : ''}; ${nc > 1 ? 'they carry' : 'it carries'} a quote. The rest come from one automatic reading that nobody has checked yet.` : 'These summaries come from one automatic reading of the by-law that nobody has checked against the text yet.';
     const groups = Object.entries(G).map(([g, name]) => { const ss = S.filter(x => x.group === g && t.rules[x.id]); return ss.length ? `<h4 class="lr-kh vd-same">${esc(name)}</h4><ul class="lr-fl">${ss.map(x => t.rules[x.id].map((it, i) => rule(k, x.id, it, i, !short)).join('')).join('')}</ul>` : ''; }).join('');
-    const other = t.other.length ? `<details class="lr-more"${short ? '' : ' open'}><summary>Other rules (${t.other.length})</summary><ul class="lr-fl">${t.other.map((it, i) => `<li class="lr-f ${CK[k]['other|' + i] ? 'vd-same' : 'vd-adds'}"><p class="lr-fv">${esc(it.v)}${art(it)}</p>${reread(CK[k]['other|' + i])}</li>`).join('')}</ul></details>` : '';
+    const other = t.other.length ? `<details class="lr-more"${short ? '' : ' open'}><summary>Other rules (${t.other.length})</summary><ul class="lr-fl">${t.other.map((it, i) => `<li class="lr-f ${ckOf(k, 'other', i, it) ? 'vd-same' : 'vd-adds'}"><p class="lr-fv">${esc(it.v)}${art(it)}</p>${reread(ckOf(k, 'other', i, it))}</li>`).join('')}</ul></details>` : '';
     if (short) return `${head}</p><p><b>${n}</b> rules recorded${nc ? `, <b>${nc}</b> re-read against the text` : ''}.</p>${groups}<p class="more"><a href="#town=${encodeURIComponent(k)}">${esc(t.town)} in full, with the model by-law beside each rule</a></p>`;
     return `<div class="box info lr-town">${head} ${t.read === 'part' ? 'Read in part' + (t.reason ? ': ' + esc(t.reason) : '') + '.' : 'Read in full.'}</p><p class="fine lr-auto">${how}</p>
       ${groups || '<p>We recorded no rule on our subjects in this by-law.</p>'}${other}</div>`;
@@ -70,7 +73,7 @@
   const groupsOf = k => Object.entries(G).map(([g, name]) => [name, S.filter(x => x.group === g && T[k].rules[x.id]).length]).filter(x => x[1]);
   const drawTowns = () => {
     const rows = readK.slice().sort((a, b) => sort === 'name' ? 0 : sort === 'rules' ? nRules(b) - nRules(a) : nCk(b) - nCk(a) || nRules(b) - nRules(a));
-    $('#lr-towns').innerHTML = `<div class="table-wrap"><table class="lr-tt"><thead><tr><th>Town</th><th>By-law</th><th>Rules recorded</th><th>What they cover</th><th>Re-read against the text</th></tr></thead><tbody>${rows.map(k => `<tr><td>${townLink(k)}${T[k].read === 'part' ? ' <small class="muted">(read in part)</small>' : ''}</td><td><small>${esc(T[k].title)}${T[k].adopted ? `, ${esc(T[k].adopted)}` : ''}</small></td><td><b>${nRules(k)}</b></td><td><small>${groupsOf(k).map(([g, n]) => `${esc(g)} (${n})`).join(', ')}</small></td><td>${nCk(k) ? `<b>${nCk(k)}</b> <small class="muted">${nCk(k) > 1 ? 'rules' : 'rule'}</small>` : '<span class="muted">not yet</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#lr-towns').innerHTML = `<div class="table-wrap"><table class="lr-tt"><thead><tr><th>Town</th><th>By-law</th><th>Rules recorded</th><th>What they cover</th><th>Re-read against the text</th></tr></thead><tbody>${rows.map(k => `<tr><td>${townLink(k)}${T[k].read === 'part' ? ' <small class="muted">(read in part)</small>' : ''}</td><td><small>${esc(T[k].title)}${T[k].adopted ? `, ${esc(T[k].adopted)}` : ''}</small></td><td><b>${nRules(k)}</b></td><td><small>${groupsOf(k).map(([g, n]) => `${esc(g)} (${n})`).join(', ')}</small></td><td>${RR(k) ? '<b>whole by-law</b>' : nCk(k) ? `<b>${nCk(k)}</b> <small class="muted">${nCk(k) > 1 ? 'rules' : 'rule'}</small>` : '<span class="muted">not yet</span>'}</td></tr>`).join('')}</tbody></table></div>`;
   };
   $('#lr-sort').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sort = b.dataset.v; $('#lr-sort').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawTowns(); });
   drawTowns();
@@ -100,7 +103,7 @@
   const townList = x => {
     const rows = x.has.slice().sort((a, b) => (x.num(a) ?? Infinity) - (x.num(b) ?? Infinity) || T[a].town.localeCompare(T[b].town, 'fr'));
     return `<p class="fine">What the national code does: ${esc(x.s.national)}.${x.silent.length ? ` Silent in ${x.silent.length}: ${x.silent.map(k => esc(T[k].town)).join(', ')}.` : ''}</p>
-      <ul class="lr-vals">${rows.map(k => `<li class="${CK[k][x.s.id + '|0'] ? 'vd-same' : 'vd-adds'}">${townLink(k)}${CK[k][x.s.id + '|0'] ? ' <span class="muted" title="Re-read against the by-law text">✓ re-read</span>' : ''}<br>${T[k].rules[x.s.id].map(i => `${esc(i.v)}${art(i)}`).join(' ')}</li>`).join('')}</ul>`;
+      <ul class="lr-vals">${rows.map(k => `<li class="${(RR(k) || CK[k][x.s.id + '|0']) ? 'vd-same' : 'vd-adds'}">${townLink(k)}${(RR(k) || CK[k][x.s.id + '|0']) ? ' <span class="muted" title="Re-read against the by-law text">✓ re-read</span>' : ''}<br>${T[k].rules[x.s.id].map(i => `${esc(i.v)}${art(i)}`).join(' ')}</li>`).join('')}</ul>`;
   };
   const openSubject = id => { const b = document.querySelector(`.lr-open[data-s="${id}"]`), row = $('#lr-d-' + id); if (!b || !row) return; if (!row.dataset.done) { row.firstElementChild.innerHTML = townList(stat.find(x => x.s.id === id)); row.dataset.done = 1; } row.hidden = false; b.setAttribute('aria-expanded', 'true'); };
   $('#lr-subjects').addEventListener('click', e => {

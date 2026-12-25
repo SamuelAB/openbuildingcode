@@ -304,6 +304,8 @@ except FileNotFoundError:
     CHECKED = {'towns': {}}
 
 def check_of(k, sid, v):
+    if T[k].get('reread'):  # the whole by-law was re-read from its full text: every rule carries its own quote
+        return None
     for x in CHECKED['towns'].get(k, {}).get('items', []):
         if x['s'] == sid and (sid != 'other' or x.get('v') == v or (x.get('m') and re.search(x['m'], v, re.I))):
             return {kk: x[kk] for kk in ('r', 'art', 'q', 'note') if x.get(kk)}
@@ -343,7 +345,7 @@ for k, t in T.items():
     n['adds'] += len(t['other']) - sum(f['s'] == 'other' for f in fs)
     fs.sort(key=lambda f: KINDS.index(f['k']))
     out[k] = {'f': fs, 'n': n}
-    c = CHECKED['towns'].get(k)
+    c = None if t.get('reread') else CHECKED['towns'].get(k)
     if c:
         out[k]['ck'] = {'doc': c['doc'], **({'unread': c['unread']} if c.get('unread') else {})}
     for f in fs:
@@ -364,7 +366,7 @@ for k, o in out.items():
 # towns whose block or poured-only rule traces back to the national code gap (bug CA-037)
 block_gap = sorted(k for k, o in out.items() if any(f.get('tag') in (BLOCK_TAG, POUR_TAG) or (f['s'] == 'foundation-type' and f.get('tag') == 'Bans foundations the code allows') for f in o['f']))
 issues = sorted(tags.values(), key=lambda e: (KINDS.index(e['k']), -len(e['towns'])))
-ck_towns = sorted(k for k in out if k in CHECKED['towns'])
+ck_towns = sorted(k for k in out if k in CHECKED['towns'] and not T[k].get('reread'))
 checked = {'as_of': CHECKED.get('as_of', ''), 'how': CHECKED.get('how', ''), 'towns': ck_towns,
            'confirmed': sum(x['r'] == 'confirmed' for k in ck_towns for x in CHECKED['towns'][k]['items']),
            'corrected': sum(x['r'] == 'corrected' for k in ck_towns for x in CHECKED['towns'][k]['items'])}
