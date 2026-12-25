@@ -144,6 +144,36 @@ def facts_in(x, out):
     return out
 
 
+def reread_agrees(t, subj, m):
+    """True when the town's by-law was re-read in full (a 'reread' record) and one of its testable values ('t') says the same
+    as the hand-written test in check-map.json. Then the rule counts as confirmed by a second reading."""
+    if not t.get('reread'):
+        return False
+    tests = [x for items in t['rules'].values() for it in items for x in it.get('t', []) if not (x.get('applies') or {}).get('zone')]
+    vals = lambda x: x['val'] if isinstance(x.get('val'), list) else [x.get('val')]
+    def mm(x):
+        u = (x.get('unit') or '').lower()
+        return isinstance(x.get('val'), (int, float)) and round(x['val'] * (1000 if u.startswith('m') and not u.startswith('mm') else 1))
+    def minutes(x):
+        return isinstance(x.get('val'), (int, float)) and round(x['val'] * (60 if (x.get('unit') or '').lower().startswith('h') else 1))
+    of = lambda prefix: [x for x in tests if x['p'] == prefix or x['p'].startswith(prefix + '.')]
+    if subj == 'block-foundation':
+        return any(x['op'] == 'banned' and 'block' in vals(x) for x in of('block-foundation') + of('foundation-type'))
+    if subj == 'foundation-type':
+        return any(x['op'] == 'required' and 'poured-concrete' in vals(x) for x in of('foundation-type'))
+    if subj == 'foundation-wall':
+        return any(x['op'] == '>=' and mm(x) == m.get('min') for x in of('foundation-wall'))
+    if subj == 'ceiling-height':
+        return any(x['op'] == '>=' and mm(x) == m.get('min') for x in of('ceiling-height'))
+    if subj == 'foundation-exposed':
+        return any(x['op'] == '<=' and mm(x) == m.get('max') for x in of('foundation-exposed'))
+    if subj == 'party-wall':
+        return any(x['op'] == '>=' and minutes(x) == m.get('min') for x in of('party-wall'))
+    if subj == 'sprinklers':
+        return any(x['op'] == 'required' and x.get('val') is True for x in of('sprinklers'))
+    return False
+
+
 def main():
     towns = load('data/local-rules/towns.json')
     subjects = {s['id']: s for s in load('data/local-rules/subjects.json')['subjects']}
@@ -194,6 +224,8 @@ def main():
             made = [(sj, r) for sj, r in made if r['id'] != 'local-foundation-concrete']
         for subj, rule in made:
             marks = {i['r'] for i in second.get(subj, [])}
+            if reread_agrees(t, subj, (cmap.get(subj) or {}).get(key) or {}):
+                marks.add('confirmed')
             if 'corrected' in marks:  # the test was written from the old summary: leave it on paper until someone reviews check-map.json
                 set_aside.append(f'{key} {subj}')
                 continue
