@@ -1,10 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code diff pipeline | Open Building Code</title><meta name="description" content="Code diff pipeline. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Open Building Code"><meta property="og:title" content="Code diff pipeline"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://openbuildingcode.ca/tools/README">
-<meta property="og:url" content="https://openbuildingcode.ca/tools/README">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=34466126"></head>
+<title>Code diff pipeline | Open Building Code</title><meta name="description" content="Code diff pipeline. Part of an open audit of Canada's building codes."><meta property="og:type" content="website"><meta property="og:site_name" content="Open Building Code"><meta property="og:title" content="Code diff pipeline"><meta property="og:image" content="https://openbuildingcode.ca/assets/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=5ed3c0ea"></head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Open Building Code</a>
@@ -56,7 +53,7 @@
     </nav>
   </div>
 </header>
-<main class="wrap doc" id="main"><h1>Code diff pipeline</h1>
+<main class="wrap doc"><h1>Code diff pipeline</h1>
 <div data-art="tools"></div>
 <p>Compares a provincial or territorial building code to the national model code, article by article.</p>
 <pre><code># 1. download the PDFs listed in sources.json (NRC Publications Archive serves them free)
@@ -80,8 +77,7 @@ python3 tools/publish_diff.py qc_raw.json data/diffs/QC.json QC Quebec &quot;NBC
 <p><code>openbep_sync.py</code> keeps this site on OpenBEP's names without copying them by hand. OpenBEP publishes every parameter (English and French names, GUIDs), every retired name with what replaces it, and the names this site asked for, in one file: <a href="https://openbep.com/names/openbep-parameters.json">openbep.com/names/openbep-parameters.json</a>. <code>python3 tools/openbep_sync.py --check</code> fails when a file here uses a name OpenBEP retired (and says the new one) or a name OpenBEP doesn't have. The automatic tests run it on every change and every morning; when the morning run fails, it opens an issue labelled <code>openbep-sync</code>. To follow a rename: <code>--update</code> downloads OpenBEP's lists into <code>data/openbep/</code> and renames names and GUIDs (one-to-one renames; it lists the rest), then run <code>openbep_rename.py</code>, <code>build_openbep_register.py</code> and <code>build_vimflex.js</code>. Names that are allowed on purpose (the test buildings' seeded mistakes, old names kept as history, names asked of OpenBEP in an open issue) are listed with the files they may appear in and why in <code>data/openbep/sync-allow.csv</code>. To ask OpenBEP for a new parameter, open a <a href="https://github.com/SamuelAB/openbep/issues/new?template=parameter-request.yml">parameter request</a> there.</p>
 <h2>Clear Code for the Fire, Plumbing and Energy codes</h2>
 <p><code>build_code_volume.py CODE batch*.json</code> (CODE = NFC, NPC or NECB) merges writer batches into <code>data/code/&lt;code&gt;2020.json</code>, logs their bugs in <code>data/issues.json</code> (CA-5xx Plumbing, CA-6xx Energy, CA-7xx Fire; a rerun replaces that range) and writes the rewrite status into <code>data/code/codemap-&lt;CODE&gt;.json</code>. It reads the Article list from that code map file, so it needs no PDF. <code>build_codemap_codes.py</code> keeps that status when it rebuilds the code map files. Every new bug needs a drawing in <code>assets/art.js</code>.</p></main>
-<footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p>
-  <nav class="foot-links" aria-label="About this site"><a href="../search.html">Search</a><a href="../report.html">Report a bug</a><a href="../docs/AUDIT-FRAMEWORK.html">Method</a><a href="../about.html">About</a><a href="https://github.com/SamuelAB/openbuildingcode">Source and data on GitHub</a></nav></footer>
+<footer class="wrap"><p>Not legal advice. Always confirm the code in force with your permit office. <a href="../about.html">About this site</a>.</p></footer>
 <script src="../assets/art.js?v=67f06c1c"></script>
 <script src="../assets/menu.js?v=e1798ca7"></script>
 <script src="../assets/search.js?v=01025ec9"></script>
