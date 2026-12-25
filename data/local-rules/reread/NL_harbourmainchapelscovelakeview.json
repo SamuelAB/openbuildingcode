@@ -1,0 +1,307 @@
+{
+ "key": "NL|harbourmainchapelscovelakeview",
+ "doc": "Town of Harbour Main-Chapel's Cove-Lakeview Development Regulations 2016, with amendments printed at the front of the registry copy",
+ "adopted": "Adopted by council 26 October 2016; signed and sealed 15 August 2017",
+ "read_on": "2026-12-25",
+ "pages": 69,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.4",
+   "v": "The National Building Code of Canada, the Fire Code of Canada and any other ancillary code apply to the whole planning area. No edition is named.",
+   "q": "The National Building Code of Canada, Fire Code of Canada and any other ancillary code and any Building Regulations, Waste Disposal Regulation",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.4; 3.4(c)",
+   "v": "Yes. A permit is issued for development that meets the standards of the Building Code, and nothing excepts houses.",
+   "q": "The standards set out in the Building Code and/or other ancillary codes, and any Building Regulations, Waste Disposal Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "9.5.3",
+   "v": "None. The Residential zone's lot requirements set lot area, frontage, yards, coverage and height, and have no minimum floor area.",
+   "q": "| Maximum lot coverage | 33% |"
+  },
+  {
+   "s": "other",
+   "art": "9.5.3",
+   "v": "Residential zone: lot at least 700 m² with piped water and sewer; frontage 21 m serviced or 30 m with a well or septic system; front yard 8 m on local streets, or 18 m from the centreline of Conception Bay Highway; side yards 2 m; rear yard 9 m; lot coverage at most 33%; height at most 15 m.",
+   "q": "| Minimum lot area | 700 m2 (lots with piped water and sewer service) |",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 700,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "lots with piped water and sewer; larger for on-site servicing"
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 21,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "30 m for lots with an on-site well or septic system"
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "18 m from the centreline of Conception Bay Highway"
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2",
+   "v": "Accessory buildings: on the same lot as the main building, or an adjoining lot in the same ownership; not closer to the front lot line than the main building; 2 m from side and rear lot lines; 'a lot coverage of 7 percent or a maximum floor area of 80 m², whichever is greater'; at most 6 m high.",
+   "q": "Accessory buildings shall not be closer to the front lot line than the main building, 2m to the side lot line and 2m to the rear lot line.",
+   "t": [
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.in-front-of-building-line",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.total-floor-area",
+     "op": "<=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "or 7% of the lot, whichever is greater"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "4.2(3)",
+   "v": "Accessory buildings must be 'complementary with the main building in terms of exterior finish, roofline and pitch'. No material is named.",
+   "q": "Accessory buildings shall be complementary with the main building in terms of exterior finish, roofline and pitch.",
+   "t": [
+    {
+     "p": "cladding.accessory-matches-house",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.21",
+   "v": "Development is generally not permitted within 15 m of the high water mark of any body of water or wetland; council may require a larger buffer where flood plains, steep slopes or unstable soils are identified. Filling or altering a wetland needs a provincial permit.",
+   "q": "Development shall generally not be permitted within 15 metres of the high water mark any body of water or wetland.",
+   "t": [
+    {
+     "p": "setback.watercourse",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "\"generally\"; council may require more"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.14",
+   "v": "The regulations set no rule of their own for a damaged building: 4.14 sends non-conforming uses to section 108 of the Urban and Rural Planning Act and to sections 3.32 to 3.34. It adds that if a non-conforming use stops for more than 24 months, new uses must conform to the zone.",
+   "q": "If a non-conforming uses ceases to exist for a period of more than 24 months, new uses for the property and any buildings must conform to the requirements of the land use zone in which it is located.",
+   "t": [
+    {
+     "p": "non-conforming-use.lapses-after",
+     "op": ">=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly more than 24 months"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.12(4)",
+   "v": "A permit is valid for two years. If work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for two years.",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one renewal of up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "This is a 69-page zoning-type regulation. The registry copy prints amendments at the front; the Residential zone conditions they revise (9.5.5 and 9.5.7, on subdivisions and public rights of way) are not recorded. Read: the code and permit sections, accessory buildings (4.2), non-conforming uses (4.14), watercourse protection (4.21) and the Residential (RES) lot requirements. Not recorded: other zones, signs, parking, home-based businesses, subdivision design. No rule on swimming pool fences, mobile or mini homes as such, or heat pumps was found by search. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers or party walls in the parts read."
+}
