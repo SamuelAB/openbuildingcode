@@ -1,0 +1,775 @@
+{
+ "key": "QC|saintlambertdelauzon",
+ "doc": "Règlement de construction numéro 861-23 (with the 2024 amendment)",
+ "adopted": "Adopted 27 February 2023 (resolution 55-23); in force 15 April 2023; one amendment in force 21 May 2024",
+ "read_on": "2026-12-25",
+ "pages": 25,
+ "articles": 58,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.12",
+   "v": "No building code is adopted. The permit holder has entire responsibility for doing the work in keeping with federal, provincial and municipal law. The codes are named only as a ground on which armouring may be allowed, and for a moved building, whose conformity 'to the code' an expert must certify.",
+   "q": "de transformation d’un bâtiment ou de toute autre construction a l’entière responsabilité",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.12",
+   "v": "No code is applied to houses by this by-law, which sets its own short list of standards (foundations, ceiling heights, exits).",
+   "q": "d’exécuter ou de faire exécuter les travaux autorisés dans le respect des diverses dispositions",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1",
+   "v": "Every main building must be built on poured concrete foundations, on concrete slabs, or on steel or concrete piles.",
+   "q": "Tout bâtiment principal doit être érigé sur des fondations de béton coulé, sur dalles de béton ou",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete slab",
+      "steel piles",
+      "concrete piles"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1",
+   "v": "Concrete block is not named. Only poured concrete, concrete slabs and steel or concrete piles are listed for a main building, which leaves block out.",
+   "q": "sur pieux d'acier ou de béton.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "main buildings"
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.1",
+   "v": "The foundations of a main building built in clay soil, other than on a concrete slab, must be at least 1.2 m below the adjacent finished ground level. No figure is given for other soils.",
+   "q": "érigé en sol argileux doit être de 1,2 m au-dessous du niveau du sol fini adjacent.",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "main buildings in clay soil"
+     },
+     "except": "slab foundations"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "2.1.1",
+   "v": "Basements and cellars are allowed in every zone. Where the building is served by sewers connected by gravity, the floor level must be at least 300 mm above the crown of the sewer pipes in the street (sanitary and storm). Otherwise a pumping system may be authorized.",
+   "q": "par un réseau d’égouts, le niveau du plancher doit excéder d'au moins 300 mm la couronne des",
+   "n": 300,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement or cellar floor above the sewer crown, gravity connections"
+     },
+     "except": "a pumping system may be authorized otherwise"
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "2.1.2, 2.2",
+   "v": "New construction: living, dining and kitchen areas at least 2.1 m high over at least 75% of the usable area; bedrooms 2.1 m over at least 50%; bathrooms and laundry areas above ground 2.1 m wherever a person stands; corridors, vestibules, entrances and other finished rooms 2.1 m. A basement in a new construction must be at least 2.3 m high between the concrete slab and the ceiling joists. Converting, renovating or finishing a basement that does not meet these heights is allowed, except for a kitchen, kitchenette or rental dwelling.",
+   "q": "minimale de 2,3 m mesurée entre la dalle de béton et les solives du plafond.",
+   "n": 2.1,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "rooms in dwellings, new construction",
+      "new_only": true
+     },
+     "except": "over 75% of living areas and 50% of bedrooms; finishing an existing basement, other than a kitchen or rental dwelling"
+    },
+    {
+     "p": "ceiling-height.basement",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "basement of a new construction, slab to joists",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3",
+   "v": "Every dwelling must have two doors to the outside, or one door onto a common corridor or exterior walkway from which two separate outside doors in opposite directions can be reached, unless the dwelling has a second independent means of escape such as a balcony or gallery. Not applicable to a basement dwelling in a single-family house.",
+   "q": "Tout logement doit posséder deux portes donnant à l'extérieur ou une porte donnant sur un",
+   "t": [
+    {
+     "p": "exits.count",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each dwelling"
+     },
+     "except": "a basement dwelling in a single-family house; a second independent means of escape such as a balcony"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.4, 2.7",
+   "v": "No list of prohibited wall claddings in this by-law. Exterior wood, except cedar and pressure-treated wood, must be protected by paint, stain, varnish or another coating; metal not made to resist corrosion must be coated; brick, stone, stucco, roofs and projecting parts kept in good repair. Roof coverings allowed on a main building: asphalt shingles; wood shingles; green roofs; elastomeric membrane; copper, steel, zinc or aluminium sheet made for roofing, in Canadian-style, standing-seam, batten or non-corrugated profiled form. A green roof needs a slope under 4:12, a roof access (an outdoor access in the rear or side yard) and an engineer's calculation of bearing capacity.",
+   "q": "d. Une tôle profilée qui n’est pas ondulée.",
+   "t": [
+    {
+     "p": "cladding.roof-material",
+     "op": "in",
+     "val": [
+      "asphalt shingles",
+      "wood shingles",
+      "green roof",
+      "elastomeric membrane",
+      "standing-seam or profiled metal that is not corrugated"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "roofs of main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.5",
+   "v": "A lamp post more than 2.5 metres high is prohibited on a residential property. Outdoor lighting by an adjustable fixture of more than 150 watts is limited to two such fixtures, on the front or the entrance side of the residential building, and their beam may not exceed 500 watts.",
+   "q": "Un lampadaire d’une hauteur de plus de 2.5 mètres est prohibé sur une propriété à usage",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.fixtures-over-150w",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "adjustable fixtures of more than 150 W, residential"
+     }
+    },
+    {
+     "p": "outdoor-lighting.wattage",
+     "op": "<=",
+     "val": 500,
+     "unit": "W",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each adjustable fixture, residential"
+     }
+    },
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential properties"
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.6, 3.1",
+   "v": "A guardhouse, gate, carriage gate or any other installation meant to control or prevent vehicle access by the driveway of a residential lot is prohibited. No lot-size or setback exception is given.",
+   "q": "l’accès des véhicules automobiles par l’entrée charretière d’un emplacement résidentiel sont",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential lots"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.1, 3.2",
+   "v": "Materials or assemblies meant to armour all or part of a building against gunfire, armed attack, explosions or vehicle impact are prohibited, including: laminated (H-6) or other bullet-proof glass; steel or similar protective shutters; steel mesh or bars at the access road or on the building's doors or windows; armoured partitions or doors; reinforced walls, towers or observation platforms; a solid fence of bullet- or blast-resistant materials. Armouring is allowed only where the National Building Code or the Quebec Construction Code requires it, or for: public correctional and detention centres; government, para-government and public body establishments; electrical substations; computer and telecommunications installations; makers, stores or sellers of dangerous, explosive or radioactive materials; financial institutions and exchange offices (not pawnbrokers); the jewellery and goldsmith industry. Non-conforming construction must be rebuilt or altered within 12 months of a notice. The ban on bars has no basement exception.",
+   "q": "explosions et les impacts de véhicules ou d’un autre type d’assaut sont prohibés.",
+   "n": 12,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where a code requires it; detention centres, government and public bodies, substations, computer and telecom installations, dangerous-materials establishments, financial institutions, jewellers"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a notice of non-conformity"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.1",
+   "v": "The by-law has no rule on surveillance cameras. Its fortification list ends with solid blast-resistant fences.",
+   "q": "7° L’installation de clôture non ajourée constituée de matériaux pouvant résister aux impacts",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.1",
+   "v": "No building may be left unfinished. An unfinished or unoccupied building whose work has been stopped or suspended for at least one month must be closed or barricaded.",
+   "q": "inoccupé, en construction ou en rénovation dont les travaux sont arrêtés ou suspendus depuis au",
+   "n": 1,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work stopped or suspended for at least one month"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.2, 4.4, 4.5, 7.1",
+   "v": "After a fire or other loss, demolition, reconstruction or repair must begin within 6 months of the damage, with a possible extension for insurance purposes; meanwhile the lot must be fenced. A dangerous or unmaintained construction must be repaired or demolished within the time the officer sets; if an owner does not comply within forty-eight hours of a notice, the municipality may do the protective work at the owner's cost. A building destroyed, dangerous or having lost more than half its assessed value must be rebuilt in keeping with the by-laws in force; if that is impossible it may be rebuilt on the same foundations if the work is done within 12 months.",
+   "q": "réparation devront être entamés dans les 6 mois de la date à laquelle les dommages ont été",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "extension for insurance purposes"
+    },
+    {
+     "p": "damaged-building.rebuild-on-same-foundations-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.3",
+   "v": "No excavation or foundation of a building under construction, demolished, deteriorated, burned or moved may stay open; it must be closed or filled within the time set in the permit. A fall-protection fence at least 1.2 metres high must be put around it within 24 hours.",
+   "q": "hauteur minimale de 1,2 mètre doit être installée autour de la cavité ou du trou dans un délai",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6 to 4.8",
+   "v": "Materials on a lot may serve only work under a permit; debris must go in a container or to an authorized site. Where work bares the soil or stockpiles loose material, sediment barriers must be in place before work starts and piles covered with a tarp. After a demolition or move, the lot must be cleared and levelled within thirty days of the start.",
+   "q": "tout débris et nivelé dans les trente (30) jours du début de la démolition ou du déplacement. Après",
+   "t": [
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "erosion-control.sediment-barriers",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work that bares the soil or stockpiles loose material"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.9",
+   "v": "The by-law no longer sets its own flood-proofing rules. Since the 2024 amendment, the rules in flood zones are those of provincial law, in particular the transitional flood regulation (Order 1596-2021) and the regulations on activities in wetlands and water bodies and on environmental impact.",
+   "q": "Les règles applicables dans les zones inondables sont celles prévues en vertu d’une loi ou d’un"
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.10",
+   "v": "Smoke alarms and carbon monoxide alarms must be installed in keeping with the fire prevention by-law in force in Saint-Lambert-de-Lauzon. The construction by-law gives no number or location.",
+   "q": "Les avertisseurs de fumée et les avertisseurs de monoxyde de carbone doivent être installés",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "5.1",
+   "v": "Every connection to the water, sanitary and storm systems must be made by the municipality under by-law 423-00. Each building or part of a building on a distinct lot must be connected individually. All new buildings connected to the sewer must have separate sanitary and storm systems. Industrial, commercial and institutional buildings must have a water meter.",
+   "q": "Chaque bâtiment ou partie de bâtiment dont le terrain constitue un lot distinct doit être raccordé",
+   "t": [
+    {
+     "p": "must-connect.individual-connection",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "each building on a distinct lot"
+     }
+    },
+    {
+     "p": "water-meter",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "5.2, 5.3",
+   "v": "For a residential building of 2 dwellings or fewer: water pipe at least 19 mm in diameter rated for at least 1,104 kPa (160 psi); sewer connections in PVC of type SDR 28 or SDR 35, at least 125 mm for the sanitary sewer and 150 mm for the storm sewer. A building on separated sewers needs two distinct service entries. A sewer connection 30 m or longer, or 250 mm or more in diameter, needs a manhole at least 750 mm in diameter at the property line, another every additional 100 m, and one at every change of direction of 30 degrees or more.",
+   "q": "être en PVC de type « SDR 28 » ou « SDR 35 » et posséder un diamètre minimal de 125 mm pour",
+   "n": 125,
+   "t": [
+    {
+     "p": "sewer-connection.sanitary-diameter",
+     "op": ">=",
+     "val": 125,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "where": "residential buildings of 2 dwellings or fewer"
+     }
+    },
+    {
+     "p": "sewer-connection.storm-diameter",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "where": "residential buildings of 2 dwellings or fewer"
+     }
+    },
+    {
+     "p": "water-service.diameter",
+     "op": ">=",
+     "val": 19,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "where": "residential buildings of 2 dwellings or fewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.4 to 5.6",
+   "v": "A building not on the water system must have a supply conforming to the provincial water withdrawal regulation. No groundwater or surface water intake may be built within 30 metres of any drinking water intake, public or private, serving more than 20 people. Where there is a municipal water system, every connected building must have a pressure-reducing valve right at the entry, failing which the municipality is not liable for damage.",
+   "q": "une valve de réduction de pression, et ce, immédiatement à l'entrée du bâtiment et avant la",
+   "t": [
+    {
+     "p": "water-service.pressure-reducing-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings connected to the municipal water system"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "5.7",
+   "v": "A check valve must be installed on the horizontal branches receiving waste water from all fixtures in basements and cellars (floor drains, sumps, interceptors, tanks, other traps), easy to reach, conforming to the Quebec Plumbing Code and by-law 423-00, of stainless materials, and kept in working order. Owners of buildings already built or under construction had 12 months from the by-law's coming into force to comply. Failing this, the municipality is not liable for sewer backflow damage.",
+   "q": "Tout propriétaire d’un bâtiment déjà construit, ou en construction, dispose d’un délai de 12 mois,",
+   "n": 12,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches serving fixtures in basements and cellars"
+     }
+    },
+    {
+     "p": "backwater-valve.existing-comply-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings already built"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "5.8",
+   "v": "Roof water carried by a gutter or roof drain must be discharged on the ground surface at least 150 cm from the building, or into a retention pit designed so the water soaks into the lot. No one may send runoff, surface water or groundwater into a sanitary sewer connection; no foundation drain may be connected to the sanitary sewer; drains of a residence's accessory buildings may not go to the public sanitary sewer. With a special authorization, water may be sent to municipal ditches where there is a technical constraint.",
+   "q": "doivent être déversées en surface au sol, à au moins 150 cm du bâtiment ou dans une fosse de",
+   "n": 150,
+   "t": [
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 150,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "or into a retention pit that lets water soak into the lot"
+    },
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "6.1",
+   "v": "A public street may be used for work only after a declaration undertaking to: use no more than one third of the roadway width; mark the space by day with trestles, barriers or a fence; keep at least one sidewalk free, with a temporary cover over it if materials may fall; clean and repair the street; and hold liability insurance for the whole occupation.",
+   "q": "1° Il est interdit d’utiliser plus du tiers de la largeur de la chaussée;"
+  },
+  {
+   "s": "other",
+   "art": "6.2",
+   "v": "Trees that the planning by-laws require to be kept must be protected for the whole of the work. Where there is excavation, a grade rise of 15 cm or more, vehicle traffic or storage under the crown of a public tree of 4 cm trunk diameter or more, or a private tree of 10 cm or more: a rigid protection fence at least 1.2 metres high at the limit of the work; no machinery, storage or waste beyond it; where encroaching is unavoidable, a permeable geotextile under 40 cm of wood chips (work of 15 days or less) or clean stone (longer), and trunks wrapped in boards at least 15 mm thick over rubber strips.",
+   "q": "contreplaqué) d’au moins 1,2 mètre (4 pieds) de hauteur doit être installée à la limite des",
+   "t": [
+    {
+     "p": "tree-protection.fence-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work under the crown of a protected tree"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.3",
+   "v": "No building may be moved onto a lot in the municipality unless it conforms to this and the other by-laws; its conformity 'to the code' must be certified in writing by a qualified expert. A non-conforming building may still be moved if the expert lists what does not conform and the corrective measures, and a permit for that work is issued with the moving certificate.",
+   "q": "code doit être attestée par écrit par un expert de la discipline appropriée, habilité à le faire en vertu"
+  },
+  {
+   "s": "other",
+   "art": "7.2",
+   "v": "Fines: 500 to 1,000 dollars for an individual and 1,000 to 2,000 dollars for a corporation; for a repeat offence 1,000 to 2,000 and 2,000 to 4,000 dollars. Each day a continuing offence lasts is a separate offence.",
+   "q": "passible, en outre des frais, d'une amende minimum de 500 $ pour une personne physique et 1",
+   "t": [
+    {
+     "p": "fine.individual.min",
+     "op": "=",
+     "val": 500,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fine.individual.max",
+     "op": "=",
+     "val": 1000,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the copy on the municipality's site, which carries the adoption resolution. Recorded as printed: the amendment table names by-law 894-24 (in force 21 May 2024), while the flood article says it was replaced by '892-24'. Smoke and carbon monoxide alarm details are in a separate fire prevention by-law that this reading does not cover. The article on moving a building says 'the code' without naming one. The by-law has no rule of its own on sprinklers, guards, bedroom windows, party walls, sump pumps, factory-built homes, finish deadlines, radon, wood stoves, street numbers, toilets or house size."
+}
