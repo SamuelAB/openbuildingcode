@@ -1,0 +1,439 @@
+{
+ "key": "QC|saintbrunodeguigues",
+ "doc": "Règlement de construction n° 341-95, Municipalité de Saint-Bruno-de-Guigues (revised 25 July 2011)",
+ "adopted": "Adopted and signed 6 March 1995 (notice of motion and draft 6 February 1995); the cover says revised 25 July 2011. No coming-into-force date is given",
+ "read_on": "2026-12-25",
+ "pages": 11,
+ "articles": 37,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4.1 to 4.16",
+   "v": "No building code is adopted or named. The by-law's own standards are sixteen short articles.",
+   "q": "Tout bâtiment devra être construit de manière à ne pas compromettre la sécurité publique",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4.1",
+   "v": "No. The by-law names no code. Its own standards apply to houses and buildings of at most 600 m² (6,459 sq. ft.) of floor area per storey and at most 3 storeys, for all uses except public assembly buildings, hospital or care establishments, high-hazard industrial establishments and farm buildings.",
+   "q": "à la construction de maisons et de bâtiments mesurant au plus 600 mètres carrés (6 459 pieds carrés) de superficie de plancher par étage et d'une hauteur maximale de 3 étages",
+   "n": 600,
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2, 4.3",
+   "v": "Every building must be built so as not to compromise public safety. Every owner must keep a building in good repair and clean, as to appearance, safety and hygiene; failing that the council may take any measure provided by the by-law or the law.",
+   "q": "Tout propriétaire d'un bâtiment devra le maintenir en bon état de conservation et de propreté au point de vue esthétique, sécurité et hygiène"
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.4, 4.5",
+   "v": "A building destroyed, dangerous or having lost at least 75% of its assessed value must be rebuilt to the by-laws in force at the time. Where a building is destroyed in whole or in part by fire or otherwise, the owner must demolish or repair it; the work must begin within 120 days of the damage, extended by 90 days if the disaster happens between 1 November and 1 April. If the owner demolishes, the lot must be cleared of debris and levelled within 60 days of the start of demolition. During these delays the building must be protected by barricades that keep the public out.",
+   "q": "Les travaux de réparation ou de démolition devront commencer dans les 120 jours de la date à laquelle les dommages ont été causés",
+   "n": 120,
+   "t": [
+    {
+     "p": "damaged-building.start-work",
+     "op": "<=",
+     "val": 120,
+     "unit": "days from the damage",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "210 days if the disaster happens between 1 November and 1 April"
+    },
+    {
+     "p": "damaged-building.lot-cleared",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the start of demolition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 75,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.6",
+   "v": "Any unoccupied or unfinished construction must be properly closed or barricaded so as to bar access and prevent accidents.",
+   "q": "Toute construction inoccupée ou inachevée doit être convenablement close ou barricadée de manière à en interdire l'accès afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.7",
+   "v": "Every main building must have continuous foundations of stone, concrete or cement blocks or other approved materials. No main construction may sit on piers of stone, concrete, brick or wood, except mobile homes. Seasonal residences, cottages and hunting or fishing camps, meant to be lived in for a short period, may be built on piers of concrete, brick or wood.",
+   "q": "Aucune construction principale ne doit être assise sur des piliers de pierre, de béton, de brique ou de bois, à l'exception des maisons mobiles",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation of stone, concrete, cement block or approved material"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "mobile homes; seasonal residences, cottages and hunting or fishing camps"
+    },
+    {
+     "p": "foundation-type.piers",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "mobile homes; seasonal residences, cottages and hunting or fishing camps"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "4.7",
+   "v": "Every foundation must be waterproof. Foundation walls must be at least as thick as the walls they support. No thickness in millimetres is given.",
+   "q": "L'épaisseur des murs de fondation doit être au moins égale à l'épaisseur des murs qu'ils supportent",
+   "t": [
+    {
+     "p": "foundation-wall.at-least-as-thick-as-wall-above",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-wall.waterproof",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.7",
+   "v": "Allowed. Cement blocks are named among the materials for the continuous foundations of a main building.",
+   "q": "Tout bâtiment principal doit avoir des fondations continues de pierre, de béton ou de blocs de ciment ou autres matériaux approuvés",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "4.7",
+   "v": "Every foundation must be set at a depth protected from frost. No depth in metres is given.",
+   "q": "Toute fondation doit être à l'épreuve de l'eau et assise à une profondeur à l'abri du gel",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "4.7",
+   "v": "Mobile homes are the one kind of main construction that may sit on piers of stone, concrete, brick or wood. The by-law has no other rule on them.",
+   "q": "à l'exception des maisons mobiles",
+   "t": [
+    {
+     "p": "mobile-homes.piers",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.8",
+   "v": "Unused foundations of a burned, destroyed, moved or demolished building must be surrounded by a solid wood plank fence at least 1.5 m (5 ft) high; the owner has 10 days. Within 2 months the lot must be cleaned of debris and open excavations filled to ground level. Wells, in use or not, must have a cover or other safety device.",
+   "q": "doivent être entourées d'une clôture de planches de bois non ajourées d'au moins 1,5 mètres (5 pieds) de hauteur",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m (solid wood planks)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations of a burned, destroyed, moved or demolished building"
+     }
+    },
+    {
+     "p": "excavation-fence.erected-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.filled-within",
+     "op": "<=",
+     "val": 2,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.9",
+   "v": "Every septic installation must meet the provincial regulation on waste water from isolated dwellings. A lot not served by a sewer may be occupied, temporarily or permanently, only if it has a conforming septic installation approved by the building inspector.",
+   "q": "n'est permise que si celui-ci est doté d'une installation septique conforme au présent règlement et approuvé par l'inspecteur des bâtiments"
+  },
+  {
+   "s": "sewer-connection",
+   "art": "4.10",
+   "v": "It is strictly forbidden to connect any farm drain (French drain) around a building's foundations or elsewhere, any roof drain or other drain, to a private sanitary sewer pipe that joins the municipal sanitary system. Connecting street catch basins or ditches carrying run-off or drainage water to the sanitary sewer is also forbidden.",
+   "q": "Il est strictement interdit à toute personne de raccorder tout drain agricole (drain français), installé au pourtour des fondations d'un bâtiment ou ailleurs, tout drain de toit ou autre, à un tuyau d'égout sanitaire privé",
+   "t": [
+    {
+     "p": "sewer-connection.foundation-drain-to-sanitary",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "4.10",
+   "v": "A roof drain may not be connected to the sanitary sewer. Buildings existing before the by-law whose roof drain was connected to the municipal sanitary system had 12 months from its coming into force to conform.",
+   "q": "dont le drain de toit est raccordé au réseau sanitaire municipal devront se conformer à cet article dans un délai de 12 mois",
+   "n": 12,
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "4.11",
+   "v": "Where two buildings are contiguous, they must be separated by a party fire wall built of stone, concrete, cement blocks or solid brick. No fire rating in hours is given.",
+   "q": "ils doivent être séparés par un mur mitoyen coupe-feu construit en pierre, béton, en blocs de ciment ou en brique solide",
+   "t": [
+    {
+     "p": "party-wall.material",
+     "op": "in",
+     "val": [
+      "stone",
+      "concrete",
+      "cement block",
+      "solid brick"
+     ],
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "two contiguous buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.12, 4.13",
+   "v": "Each dwelling of a multi-unit residence must be reachable without passing through another dwelling. Exterior stairs leading to a level higher than the ground floor are prohibited in the front setback; they are allowed in side and rear setbacks, and metal fire escapes are allowed on the sides and rear.",
+   "q": "sont prohibés dans la marge de recul avant",
+   "t": [
+    {
+     "p": "exterior-stairs.above-ground-floor-in-front-setback",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "dwelling.own-access",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi",
+       "two-family"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.14",
+   "v": "Every owner of a new dwelling, and every owner who alters, converts or enlarges a dwelling, must equip it with a smoke detector that meets the standards of the Canadian Standards Association. Dwellings existing before the by-law have had to have one since 3 June 1986. Number, location and power supply are not specified.",
+   "q": "doit équiper ce logement d'un détecteur de fumée conforme aux normes de l'ACNOR",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.15",
+   "v": "No tenant, owner or person in charge of a building may let snow or ice build up on it where that snow or ice can become a public danger.",
+   "q": "de laisser accumuler de la neige ou de la glace sur un édifice lorsque cette neige ou glace peut devenir une source de danger public"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.16",
+   "v": "Every owner of a building served or to be served by a municipal sewer must install a safety valve (check valve) for each dwelling to prevent sewer backup. Existing dwellings had 12 months from the by-law's coming into force. For new constructions a check valve must also be installed on the farm (French) drain. Failing this the municipality is not liable for backup damage.",
+   "q": "doit y installer une soupape de sûreté (clapet) pour chaque logement, afin d'empêcher tout refoulement des eaux d'égout",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building served or to be served by a municipal sewer"
+     }
+    },
+    {
+     "p": "backwater-valve.on-foundation-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2",
+   "v": "Fines of $100 to $1,000 for each day an offence continues; failing payment within 15 days of the judgment, imprisonment of up to one month, ending once the fine is paid.",
+   "q": "est passible d'une amende d'au moins 100 $ avec ou sans frais et d'au plus de 1 000 $ avec ou sans frais"
+  }
+ ],
+ "notes": "Read from the copy posted by the regional county (11 pages), dated 6 March 1995 and marked revised 25 July 2011; the copy does not show which articles the revision changed. The by-law has no rule of its own on accessory building foundations, exposed foundations, sump pumps, carbon monoxide alarms, sprinklers, guards, ceiling heights, bedroom windows, wood stoves or chimneys, cladding materials, insulation, building shapes, fortification, cameras, gates, outdoor lighting, factory-built homes, flood zones, site fences, street numbers, a deadline to finish the exterior, minimum house size or water fixtures."
+}
