@@ -1,0 +1,606 @@
+{
+ "key": "QC|saintcyrilledewendover",
+ "doc": "Règlement de construction numéro 435, Municipalité de Saint-Cyrille-de-Wendover (November 2019, with amendment 435-1 noted)",
+ "adopted": "Adopted 4 November 2019 (resolution 4769.11.19), replacing by-law 232; notice of adoption 21 November 2019. The copy leaves the day of the regional county's approval and of coming into force blank ('2019'), and lists amendment 435-1 with blank dates",
+ "read_on": "2026-12-25",
+ "pages": 20,
+ "articles": 30,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "22",
+   "v": "The Quebec Construction Code is named 'for information only': it applies, by provincial decree, to the buildings the Building Act covers, and the article says it does not apply to residential buildings of 8 dwellings or fewer, small commercial and industrial establishments (under 300 m²) and farm buildings. Buildings outside the Code get the by-law's own short list of standards instead. The National Fire Code is also listed, with no edition. Future changes to the Construction Code apply on the date of the decree; future changes to the fire code apply only when the council accepts them by resolution.",
+   "q": "À titre d’information seulement et comme indiqué par le décret gouvernemental applicable, le Code de construction s’applique à tous les travaux de construction d’un bâtiment auxquels la Loi sur le bâtiment s’applique",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted by the town for houses; Quebec Construction Code named for information only; National Fire Code named with no edition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "22, 14",
+   "v": "No. The article says the Construction Code does not apply to residential buildings of 8 dwellings or fewer; those buildings must meet the by-law's own standards (room sizes, ceiling height, windows, guards, what a dwelling must contain). The part on the Construction Code is applied by the Régie du bâtiment, and the fire code by the fire service director, not by the building inspector.",
+   "q": "Le code ne s’applique pas pour les bâtiments résidentiels de 8 logements et moins",
+   "n": 8,
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "10, 11, 12",
+   "v": "The by-law applies to new buildings, enlarged or altered parts, the remaining part after a partial demolition, buildings moved to another lot, parts in a dangerous condition and changes of use. It does not apply to accessory buildings with a ground area of 18 m² or less, farm buildings, utility works, poles and antennas, or dams. A building destroyed, made dangerous or having lost at least 60% of its value (roll value times the roll factor) by fire or another cause must be rebuilt to the by-laws in force at the time.",
+   "q": "ayant perdu au moins soixante pourcent (60%) de sa valeur",
+   "t": [
+    {
+     "p": "by-law-applies.accessory-area",
+     "op": ">=",
+     "val": 18,
+     "unit": "m² ground area",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "strictly more than 18 m²; accessory buildings of 18 m² or less are outside the by-law"
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 60,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "22 2° a)",
+   "v": "For buildings outside the Construction Code: bedrooms of dwellings must have a usable area of at least 7 m² and no dimension under 2 m. A dwelling must have an enclosed space large enough for a bathtub, a toilet and a washbasin.",
+   "q": "ne doivent avoir aucune dimension inférieure à 2 m",
+   "t": [
+    {
+     "p": "bedroom.area",
+     "op": ">=",
+     "val": 7,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "buildings not subject to the Quebec Construction Code"
+     }
+    },
+    {
+     "p": "bedroom.least-dimension",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "buildings not subject to the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "22 2° b)",
+   "v": "For buildings outside the Construction Code: the minimum ceiling height of habitable rooms or spaces is 2.1 m at every point of the used area over at least 50% of that area. A space with a ceiling under 1.4 m does not count toward the required usable area. For an unfinished basement, including a laundry corner, the minimum is 1.95 m under the beams.",
+   "q": "La hauteur minimale sous plafond des pièces ou des espaces habitables est de 2,1 m en tout point de la surface utilisée sur au moins 50% de cette surface",
+   "n": 2.1,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "habitable rooms, over at least 50% of the used area; buildings not subject to the Quebec Construction Code"
+     }
+    },
+    {
+     "p": "ceiling-height.unfinished-basement",
+     "op": ">=",
+     "val": 1.95,
+     "unit": "m under beams",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "unfinished basement; buildings not subject to the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "22 2° c)",
+   "v": "For buildings outside the Construction Code: every bedroom, living room or dining room must have an exterior window that opens from the inside without tools or special knowledge, unless a door gives directly outside. No opening size is given.",
+   "q": "doit être pourvue d’une fenêtre extérieure ouvrable de l’intérieur sans outils ni connaissances spéciales sauf s’il y a présence d’une porte qui donne directement sur l’extérieur",
+   "t": [
+    {
+     "p": "bedroom-window",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "bedrooms, living rooms and dining rooms; buildings not subject to the Quebec Construction Code"
+     },
+     "except": "a room with a door directly to the outside"
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "22 2° d)",
+   "v": "Walls built to hold back earth or adjacent rock must be strong and stable enough to bear a hydrostatic pressure equal to their height or a live load. Masonry retaining walls must be protected by a coping. Metal cribs are allowed in the municipality. No height limit is given.",
+   "q": "Les murs de soutènement en maçonnerie doivent être suffisamment protégés par un chaperon",
+   "t": [
+    {
+     "p": "retaining-wall.masonry-coping",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "22 2° e)",
+   "v": "For buildings outside the Construction Code: balconies, galleries and exterior or interior stairs more than 30 cm above the surrounding ground must have a guard and a handrail. The dimensions that follow are 'suggested, for guidance only': guards at least 1 m high (0.80 m if more than 50 cm thick); gaps between bars of 10 cm at most; ornamental guards not letting a 25 x 11 x 11 cm block pass; handrails between 865 mm and 965 mm high, with round sections of 30 to 50 mm. The printed line on vertical gaps gives 10 cm and 18 cm for the same zone ('above 0.45 m' twice), so it cannot be read with certainty.",
+   "q": "d’une hauteur supérieure à 30 cm du niveau du sol environnant doivent être munis de garde-corps et main courante",
+   "n": 30,
+   "t": [
+    {
+     "p": "guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "balconies, galleries and stairs strictly more than 30 cm above the ground; buildings not subject to the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "22 2° e)",
+   "v": "A balcony or gallery more than 30 cm above the surrounding ground must have a guard and a handrail. A guard height of at least 1 m is suggested only.",
+   "q": "À titre indicatif seulement, les normes ci-après sont suggérées"
+  },
+  {
+   "s": "other",
+   "art": "22 2° f)",
+   "v": "Every dwelling outside the Construction Code must include at least a kitchen or kitchenette with an added space for eating, a bedroom, a living room, and a bathroom with toilet; a living room may serve as the bedroom if lit and aired as required. Every dwelling must have drinking water, plumbing, heating and lighting, and a kitchen sink with hot and cold water connected to the plumbing where meals are prepared.",
+   "q": "Tout logement ou habitation doit être alimenté en eau potable, pourvu d'un système de plomberie et muni de moyen de chauffage et d'éclairage",
+   "t": [
+    {
+     "p": "dwelling.kitchen-sink-hot-and-cold",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "buildings not subject to the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "23",
+   "v": "Applies to every building, new or existing. Using, assembling and keeping materials to fortify or protect a building against gunfire, explosions, vehicle impact or other assault is prohibited for all buildings except commercial buildings such as banks and caisses populaires. Prohibited in particular: laminated (H-6) or other bullet-resistant glass in windows and doors; bullet-resistant shutters or blast- or impact-resistant material inside or outside; armoured or specially reinforced doors, except one giving directly onto a vault or safe; an observation tower or walls of concrete, reinforced or not, or armoured steel; metal grilles or bars at the driveway, doors or windows, except those of the basement or cellar. Existing non-conforming buildings must be repaired or rebuilt to conform within 6 months.",
+   "q": "sont prohibés pour tous les bâtiments sauf les bâtiments commerciaux telles les banques et les Caisses populaires",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "commercial buildings such as banks and caisses populaires"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar windows"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing non-conforming buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "23",
+   "v": "No rule. The fortification article does not mention cameras or other image-capture devices.",
+   "q": "Sans restreindre la généralité de ce qui précède, sont notamment prohibés pour tout bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "23",
+   "v": "A gatehouse, gate, carriage door or any other installation meant to control or prevent vehicle access to a lot is prohibited when it is part of a set of elements meant to fortify a building and a lot. A gate that is not part of such a set is not covered.",
+   "q": "est prohibé lorsque lesdites constructions font partie d’un ensemble d’éléments visant la fortification d’un bâtiment et d’un terrain"
+  },
+  {
+   "s": "vacant-building",
+   "art": "24",
+   "v": "Any unoccupied, abandoned, unfinished or burned building must be properly closed or barricaded to prevent access.",
+   "q": "Tout bâtiment inoccupé, abandonné, inachevé ou incendié doit être convenablement clos ou barricadé pour empêcher l’accès",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "24",
+   "v": "A burned building must be demolished or renovated within 60 days of the insurance company's verdict, where there is one, or within 6 months of the fire.",
+   "q": "celui-ci doit être démoli ou rénové dans les 60 jours suivant le verdict de la compagnie d’assurance, le cas échéant, ou dans les 6 mois suivants l’incendie",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.demolish-or-renovate",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the insurer's verdict",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "burned building, where there is an insurer's verdict"
+     }
+    },
+    {
+     "p": "damaged-building.demolish-or-renovate",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the fire",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "burned building, otherwise"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "25",
+   "v": "Every building must be built on permanent continuous foundations of poured concrete, treated wood, masonry, concrete block or a combination, except farm buildings on cultivated land (residences are not excepted). For an enlargement of an existing main building only, concrete piles or screwed metal piles may carry at most 50% of the main building's area before the enlargement; the piles must go deep enough against frost, and for a main building this must be validated by an engineer. Galleries, carports and lean-tos may also use concrete or metal piles and are not counted in the 50%.",
+   "q": "Tout bâtiment doit être construit sur des fondations permanentes continues de béton coulé, de bois traité, de maçonnerie, de bloc de béton ou d’une combinaison de ces matériaux",
+   "n": 50,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "permanent continuous foundation of poured concrete, treated wood, masonry or concrete block"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm buildings on cultivated land other than residences; piles for enlargements, galleries, carports and lean-tos"
+    },
+    {
+     "p": "foundation-type.piles-enlargement-share",
+     "op": "<=",
+     "val": 50,
+     "unit": "% of the main building area before the enlargement",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "enlargement of an existing main building on concrete or screwed metal piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "25",
+   "v": "Allowed. Concrete block is one of the listed materials for permanent continuous foundations.",
+   "q": "de maçonnerie, de bloc de béton ou d’une combinaison de ces matériaux",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "25",
+   "v": "No depth in metres is given. Piles must be set in the ground to a minimum depth sufficient to counter frost.",
+   "q": "doivent être plantés dans le sol à une profondeur minimale suffisante pour contrer l’effet du gel",
+   "t": [
+    {
+     "p": "foundation-depth.piles-below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "concrete or metal piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "25, 11",
+   "v": "Galleries, carports and lean-tos may rest on concrete or metal piles. Accessory buildings of 18 m² ground area or less are outside the by-law altogether; larger ones fall under the general rule of permanent continuous foundations.",
+   "q": "Les galeries, abris d’auto ou appentis peuvent également utiliser des pieux en béton ou métalliques"
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "26",
+   "v": "A lamp post more than 2.5 m high is prohibited on a property with a residential use, except in an agricultural zone. A lamp post or lighting system mounted on a building may be at most 6 m above the ground. Outdoor systems casting a beam of more than 150 watts are limited to two and must have a hood that directs the beams onto the lot only.",
+   "q": "Tout système extérieur projetant un faisceau lumineux de plus de 150 watts est limité à deux",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential properties"
+     },
+     "except": "agricultural zone"
+    },
+    {
+     "p": "outdoor-lighting.height-on-building",
+     "op": "<=",
+     "val": 6,
+     "unit": "m above ground",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "outdoor-lighting.lights-over-150-watts",
+     "op": "<=",
+     "val": 2,
+     "unit": "lights",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "27",
+   "v": "Three insulating materials are prohibited: urea formaldehyde foam, sawdust and wood shavings.",
+   "q": "Les matériaux isolants suivants sont prohibés",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "28",
+   "v": "Every electrical service entrance must be installed on the rear or side wall of the building.",
+   "q": "L’installation de toute entrée électrique doit se faire sur le mur arrière ou latéral du bâtiment",
+   "t": [
+    {
+     "p": "electrical-entrance.wall",
+     "op": "in",
+     "val": [
+      "rear",
+      "side"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "29",
+   "v": "Every private sanitary sewer connection joined to a sanitary sewer system must have an adequate check valve to prevent waste water backing up into buildings. New constructions must also respect the municipal by-laws in force on backup.",
+   "q": "Tout branchement d’égout sanitaire privé raccordé à un réseau d’égout sanitaire doit être muni d’un clapet de retenue adéquat",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "private sanitary connection joined to a sanitary sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "29",
+   "v": "No roof drain, French or farm drain, or pool drain may be connected to a sanitary sewer. They may be connected to the municipal storm sewer; where there is none, the water must be discharged on the lot, in the street ditch or in a line ditch.",
+   "q": "Aucun drain de toit, français ou agricole, et de piscine ne doit être raccordé à un égout sanitaire",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "29",
+   "v": "Roof, foundation (French), farm and pool drains must stay out of the sanitary sewer and may go to the storm sewer.",
+   "q": "Les conduites peuvent être raccordées au réseau pluvial de la municipalité",
+   "t": [
+    {
+     "p": "sewer-connection.foundation-drain-to-sanitary",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "17, 18, 19, 15",
+   "v": "Fines are fixed amounts: $1,000 for a person and $2,000 for a corporation for a first offence; $2,000 and $4,000 for a repeat offence within two years, for each day or part of a day. The inspector may visit any property, inside and out, between 7 a.m. and 7 p.m. or at any other reasonable hour, and may order a building that could endanger life to be evacuated for a time.",
+   "q": "Pour une première infraction, d’une amende de 1 000"
+  }
+ ],
+ "notes": "Read from the municipality's copy (20 pages): the adopting resolution followed by the by-law as Annex I. The copy prints article numbers and headings in a margin column that the reader returned out of line with the text; article numbers here were matched by subject and order (22 standards, 23 fortification, 24 unfinished or burned buildings, 25 foundations, 26 lighting, 27 insulation, 28 electrical entrance, 29 sewer), which agrees with article 14's own references to article 22. Amendment 435-1 is noted beside article 13.1 and at the end with blank dates. The guard dimensions are expressly suggestions, and one printed line on vertical gaps repeats 'above 0.45 m' for two different values. The by-law has no rule of its own on sump pumps, smoke or carbon monoxide alarms, sprinklers, party walls, wood stoves or chimneys, cladding materials, building shapes, factory-built or mobile homes, flood zones, excavation or site fences, street numbers, a deadline to finish the exterior, minimum house size or water fixtures."
+}
