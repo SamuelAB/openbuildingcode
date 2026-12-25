@@ -34,7 +34,7 @@ MENU = [
     ]),
     ('Local rules', 'i-g-local', [
         ('bylaws.html', 'i-bylaw', 'Local by-laws', 'Every town by-law we checked, with the code edition it names.'),
-        ('local-rules.html', 'i-grid', 'Local rules database', 'Every town by-law against the model: good ideas, bad ideas and bugs, town by town.'),
+        ('local-rules.html', 'i-grid', 'Local rules database', 'What every town by-law requires, rule by rule, with the article and the numbers.'),
         ('template.html', 'i-model', 'Model by-law', 'One short by-law every town could adopt, with the reason beside each rule.'),
         ('docs/ZONING.html', 'i-zone', 'Zoning at an address', 'Type an address on Find your code: the zone, height limit and setbacks there, with the source of each.'),
         ('stories.html', 'i-story', 'Stories', 'Why neighbouring towns have different rules, in six documented cases.'),
