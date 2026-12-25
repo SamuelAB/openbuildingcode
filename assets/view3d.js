@@ -1,5 +1,6 @@
 /* 3D view of a checked model, coloured by result.
-   OBC3D.show(host, { kind: 'ifc'|'vim', data, parts, results, base }) -> Promise<{ filter(mode), counts, dispose() }>
+   OBC3D.show(host, { kind: 'ifc'|'vim', data, parts, results, base, onPick }) -> Promise<{ filter(mode), counts, dispose() }>
+   onPick(element ids): called when someone clicks or taps the model, with the checked parts it belongs to (none: an empty list).
    parts: { elementId: [object ids] } from ifc.js (IFC entity numbers) or vim.js (VIM element indices).
    results: report.results. Each object takes the worst status of the checks on the parts it belongs to:
    fail, else unclear (a fact missing from the model, or nothing a computer can check), else pass.
@@ -26,14 +27,30 @@
       const b = x.fail ? 'fail' : x['missing-info'] ? 'unclear' : x.pass ? 'pass' : x['not-automated'] ? 'unclear' : null;
       if (b) byEl[el] = b;
     }
-    const byObj = new Map(), label = new Map();
+    const byObj = new Map();
     for (const [el, ids] of Object.entries(parts || {})) {
       const b = byEl[el]; if (!b) continue;
       for (const id of ids) if (!byObj.has(id) || RANK[b] > RANK[byObj.get(id)]) byObj.set(id, b);
     }
     const counts = { fail: 0, unclear: 0, pass: 0 };
     for (const [el, b] of Object.entries(byEl)) if ((parts || {})[el] && parts[el].length) counts[b]++;
-    return { byObj, byEl, counts };
+    // the checked parts one object belongs to, the worst result first
+    const elsOf = id => Object.keys(byEl).filter(el => ((parts || {})[el] || []).includes(id)).sort((a, b) => RANK[byEl[b]] - RANK[byEl[a]]);
+    return { byObj, byEl, counts, elsOf };
+  }
+
+  // a click or a tap, not the end of a drag or a pinch: calls back with the place in the view, 0 to 1 from the top left
+  function onTap(host, cb) {
+    let at = null, fingers = 0;
+    const down = e => { fingers++; at = fingers === 1 ? [e.clientX, e.clientY, Date.now()] : null; };
+    const up = e => {
+      fingers = Math.max(0, fingers - 1);
+      if (e.type === 'pointerup' && e.button === 0 && at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) < 8 && Date.now() - at[2] < 600) { const r = host.getBoundingClientRect(); cb((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }
+      at = null;
+    };
+    host.addEventListener('pointerdown', down, true);
+    for (const t of ['pointerup', 'pointercancel']) root.addEventListener(t, up, true);
+    return () => { host.removeEventListener('pointerdown', down, true); for (const t of ['pointerup', 'pointercancel']) root.removeEventListener(t, up, true); };
   }
 
   async function showIfc(host, opts, st) {
@@ -54,6 +71,7 @@
       mats[k] = new THREE.MeshLambertMaterial({ color: COLORS[k], side: THREE.DoubleSide });
       mats[k + 'Room'] = new THREE.MeshLambertMaterial({ color: COLORS[k], transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
     }
+    mats.picked = new THREE.MeshLambertMaterial({ color: 0x1f5fd6, side: THREE.DoubleSide });
     const meshes = [];
     const addMesh = (fm, isRoom) => {
       const b = st.byObj.get(fm.expressID) || null;
@@ -72,7 +90,7 @@
         geo.setIndex(new THREE.BufferAttribute(ix, 1));
         const m = new THREE.Mesh(geo, mats.base);
         m.matrixAutoUpdate = false; m.matrix.fromArray(pg.flatTransformation);
-        m.userData = { b, room: isRoom };
+        m.userData = { b, room: isRoom, id: fm.expressID };
         group.add(m); meshes.push(m);
         g.delete();
       }
@@ -100,15 +118,26 @@
     const ro = root.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host); size();
     const loop = () => { if (!alive) return; controls.update(); renderer.render(scene, cam); raf = requestAnimationFrame(loop); };
     loop();
-    const filter = mode => {
+    let mode = 'all', picked = null;
+    const isOn = m => m.userData.b && (mode === 'all' || mode === m.userData.b);
+    const paint = () => {
       for (const m of meshes) {
-        const on = m.userData.b && (mode === 'all' || mode === m.userData.b);
-        m.material = on ? mats[m.userData.b + (m.userData.room ? 'Room' : '')] : (m.userData.room ? mats.room : mats.base);
+        const on = isOn(m);
+        m.material = on && m.userData.id === picked ? mats.picked : on ? mats[m.userData.b + (m.userData.room ? 'Room' : '')] : (m.userData.room ? mats.room : mats.base);
         m.renderOrder = on ? 1 : 0;
       }
     };
+    const filter = k => { mode = k; picked = null; paint(); };
     filter('all');
-    return { filter, objects: meshes.length, dispose() { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); } };
+    // the nearest coloured part under the finger; a room only when nothing solid is there
+    const ray = new THREE.Raycaster();
+    const untap = onTap(renderer.domElement, (x, y) => {
+      ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), cam);
+      const hits = ray.intersectObjects(meshes.filter(isOn), false), hit = hits.find(h => !h.object.userData.room) || hits[0];
+      picked = hit ? hit.object.userData.id : null; paint();
+      if (opts.onPick) opts.onPick(hit ? st.elsOf(picked) : []);
+    });
+    return { filter, objects: meshes.length, dispose() { alive = false; untap(); cancelAnimationFrame(raf); if (ro) ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); } };
   }
 
   async function showVim(host, opts, st) {
@@ -140,7 +169,16 @@
     filter('all');
     await viewer.camera.snap().frame('all');
     fit();
-    return { filter, objects: all.length, dispose() { if (ro) ro.disconnect(); viewer.dispose(); wrap.remove(); } };
+    let picked = null;
+    const untap = onTap(wrap, async (x, y) => {
+      const hit = await viewer.raycaster.raycastFromScreen(new THREE.Vector2(x, y)), o = hit && hit.object;
+      const ids = o && o.element !== undefined ? st.elsOf(o.element) : [];
+      if (picked) picked.outline = false;
+      picked = ids.length ? o : null; if (picked) picked.outline = true;
+      viewer.renderer.requestRender();
+      if (opts.onPick) opts.onPick(ids);
+    });
+    return { filter, objects: all.length, dispose() { untap(); if (ro) ro.disconnect(); viewer.dispose(); wrap.remove(); } };
   }
 
   async function show(host, opts) {
