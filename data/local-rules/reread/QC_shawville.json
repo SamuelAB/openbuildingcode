@@ -1,0 +1,777 @@
+{
+ "key": "QC|shawville",
+ "doc": "Construction By-law, By-law number 419, Municipality of Shawville (English text, certified true copy)",
+ "adopted": "No adoption date appears in this copy. It amends and replaces by-law 351",
+ "read_on": "2026-12-25",
+ "pages": 20,
+ "articles": 62,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1 to 3.4",
+   "v": "The National Building Code of Canada 1995 (NRCC no. 38726) forms an integral part of the by-law, 'with all amendments'. The National Farm Building Code 1995 applies to farm structures, except dwelling units on a farm and farm buildings that are not of low human occupancy. The National Fire Code 1995 governs flammable liquid installations and petroleum distribution centres. The National Plumbing Code 1995 is named for check valves (3.5).",
+   "q": "The National Building Code of Canada 1995 (NBC), NRCC no. 38726, form an integral part of this By-law as if it is quoted to the full extent, with all amendments",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada 1995",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 1995,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1",
+   "v": "Yes. The 1995 National Building Code is made part of the by-law with no exemption for houses.",
+   "q": "form an integral part of this By-law as if it is quoted to the full extent",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.5; 6.10.2.3",
+   "v": "The drainage system of all structures must have check valves ('feed-check valves') meeting the National Plumbing Code 1995, installed so they can be reached later. Article 6.10.2.3 repeats it for all new construction throughout the municipality: easy access at any time, no other kind of check valve allowed on a building's drain pipe, and made to prevent surface water backing up into the building. Under 6.10.2.2 the municipality is not responsible for surface water backing up on properties or into dwellings.",
+   "q": "The drainage system of all structures shall be equipped with feed-check valves in compliance with the specifications of the National Plumbing Code of Canada 1995",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.5; 6.10.2.2",
+   "v": "Roof drains must not be connected to the drainage system. Each lot must be developed so rainwater or runoff drains to the public sewers or ditches provided for it.",
+   "q": "Roof drains shall not be connected to the drainage system",
+   "t": [
+    {
+     "p": "downspouts.connected-to-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.1; 7.3.1; 7.3.6",
+   "v": "Where a construction is destroyed in whole or by more than 50% of its value, by fire or otherwise, and is a hazard to public safety, the owner must repair or demolish it; the work must start within 90 days of the date the Building Inspector notices the damage. A dangerous structure must be strengthened or made inaccessible immediately (barricades, flashing lights, braces, supports, guard railings, at the owner's expense) and restored, repaired or demolished no later than 90 days after the dangerous condition is noted. A building partly or wholly destroyed by fire or other disaster may be rebuilt on the same lot, on the same foundations and for the same use if reconstruction is completed within 24 months.",
+   "q": "The repair or demolition work must start within ninety (90) days from the date when the damage is noticed by the Building Inspector",
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "destroyed in whole or by more than 50% of value and hazardous"
+     }
+    },
+    {
+     "p": "damaged-building.repaired-or-demolished",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dangerous or derelict structures"
+     }
+    },
+    {
+     "p": "damaged-building.rebuilt-on-same-foundations-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.3; 7.3.5",
+   "v": "Two articles give two heights. Under 4.3, the foundation of a burned, demolished or moved structure that is not used immediately and includes a basement must be surrounded by a continuous fence at least 120 centimetres high; if the owner does not act on the inspector's notice, the work is done under the inspector's supervision and charged to the owner. Under 7.3.5, unused foundations of a burned or relocated building must be levelled within two months and the basement filled or, if usable, capped; unused foundations, including basements, must be surrounded by a fence or butted wood boards 1.5 metres high. Under 2.2 the most restrictive provision applies where two conflict.",
+   "q": "must be surrounded by a continuous fence having a minimum height of one hundred twenty (120) centimetres to prevent all public hazards",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundation with a basement (article 4.3)"
+     },
+     "except": "article 7.3.5 says 1.5 m; the by-law says the most restrictive provision applies"
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "burned or relocated building"
+     },
+     "except": "or capped if usable"
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "5.1; 5.2",
+   "v": "No building may be built in any zone unless its size, shape, materials, colour and location harmonise 'insofar as possible' with surrounding structures. No road vehicle, including buses, may be converted into a building. Buildings in the general form of a horizontal semi-cylinder, whose walls and roof form one element with a fairly circular or elliptical cross-section, are prohibited in the entire municipality.",
+   "q": "all buildings in the general form of a horizontal semi-cylinder, whose walls and roof form a single element and whose cross-section is a continuous, fairly circular or elliptical line, are prohibited",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "semi-cylinder (arch) building"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the text names road vehicles, including buses; containers are not named"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "5.3; 7.1.3",
+   "v": "Prohibited as exterior siding: felt paper or similar paper; asphalt shingles as a wall covering; paper imitating stone, brick or other natural materials; non-architectural aluminium siding; unfinished covering ('ten test, etc.'); non-architectural concrete blocks; insulation pads, plastic foam or others. Exterior wood surfaces of all buildings must be protected with paint, varnish or oil, or covered with another recognized finish.",
+   "q": "asphalt shingles as a wall covering",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "'non architectural' concrete blocks"
+    },
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.2",
+   "v": "Owners or tenants must remove snow and ice from the roofs of houses or other buildings bordering a public thoroughfare if it poses a danger to the public; otherwise the municipality may have it done at their expense. No snow guards are required.",
+   "q": "All property owners or tenants are required to remove snow and ice from roofs of houses or other buildings bordering a public thoroughfare if this poses a danger to the public"
+  },
+  {
+   "s": "other",
+   "art": "6.3",
+   "v": "Outdoor stairways are prohibited on the front and side walls of a building for every storey except the ground floor. Metal emergency exit stairways are permitted on the sides of public buildings where they existed before the by-law. On structures existing before the by-law, stairways to the upper storey may be installed on the front and side walls if completely enclosed, part of the main building and within setbacks.",
+   "q": "Outdoor stairways are prohibited on the front and side walls of a building for all storey, except the ground floor",
+   "t": [
+    {
+     "p": "exterior-stairs.above-ground-floor-front-or-side",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "existing metal emergency stairs on the sides of public buildings; enclosed stairs on structures existing before the by-law"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.4 to 6.7",
+   "v": "Before building along a public thoroughfare or relocating a structure, the owner must obtain the street grade, sewer levels and street alignment and keep the stakes in place until work is done. Moving a building over municipal streets needs a permit of authorization and an inspection of the building. A building permit is needed for a driveway or culvert on any municipal street (highways 148 and 303 are under the Québec Ministry of Transport). Private driveways must be at least 6 metres wide; the vehicle surface on an industrial site at least 8 metres. Culverts under driveways must be at least 300 millimetres in diameter. Driveways must not slope more than 50% over 5 metres from the roadway (6.10.2.1).",
+   "q": "The diameter of culverts passing under driveways for all lots on streets of the Municipality must not be less than three hundred (300) millimetres",
+   "t": [
+    {
+     "p": "driveway.width",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "private driveways"
+     }
+    },
+    {
+     "p": "driveway.culvert-diameter",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "6.8; 7.4.1.10",
+   "v": "All septic facilities must comply with the provincial regulation on wastewater disposal for isolated dwellings (Q-2, r.8). Mobile homes must be connected to the municipal water and sewer systems or to a water supply and a septic facility meeting that regulation.",
+   "q": "All septic facilities must comply with the requirements of the Regulation on the disposal and treatment of wastewaters from isolated dwellings"
+  },
+  {
+   "s": "party-wall",
+   "art": "6.9",
+   "v": "When two buildings abut, they must be separated by a firebreak wall of stone, concrete, concrete block or solid brick. No fire rating in hours and no height above the roof are given.",
+   "q": "When two buildings abut, they must be separated by an intervening firebreak wall of stone, concrete, concrete block or solid brick",
+   "t": [
+    {
+     "p": "party-wall.material",
+     "op": "in",
+     "val": [
+      "stone",
+      "concrete",
+      "concrete block",
+      "solid brick"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "two abutting buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.1.1",
+   "v": "Any dwelling must have at least 2 exits for emergencies, counting the main entrance.",
+   "q": "Any dwelling must have at least (2) exits in the event of emergency",
+   "t": [
+    {
+     "p": "exits.per-dwelling",
+     "op": ">=",
+     "val": 2,
+     "unit": "exits",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "7.1.2",
+   "v": "Foundations for any building, adjacent building or wing must be of poured concrete, concrete blocks or wood treated for the purpose, and continuous. Excepted: accessory buildings such as garages, carports, hangars, sheds and garden sheds, and temporary and seasonal dwellings. All other foundation types must be approved by an engineer who is a member of the Québec Order of Engineers.",
+   "q": "Foundations for any building, adjacent building or wing must be made of poured concrete, concrete blocks or wood treated for this purpose",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete block",
+      "treated wood"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "accessory buildings; temporary and seasonal dwellings; other types with an engineer's approval"
+    },
+    {
+     "p": "foundation-type.continuous",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "same"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "7.1.2",
+   "v": "Foundations must rest on solid rock, be banked, or be set into the earth to a minimum depth of 1.4 metres.",
+   "q": "rest on solid rock, be banked, or recessed into the earth to a minimum depth of one decimal four (1.4) metres",
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "on solid rock, or banked; accessory buildings and temporary or seasonal dwellings"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "7.1.2",
+   "v": "Allowed. Concrete blocks at least 20 centimetres thick may be used, with rough-cast on the outside face of the wall, resting on an adequate poured-concrete footing or any other technique or material approved by the National Building Code.",
+   "q": "Concrete blocks with a minimum thickness of twenty (20) centimetres may be used with rough-cast on the outside face of the wall",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "block-foundation.thickness",
+     "op": ">=",
+     "val": 20,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "7.1.2",
+   "v": "Accessory buildings such as garages, carports, hangars, sheds and garden sheds, and temporary and seasonal dwellings, are excepted from the foundation rule.",
+   "q": "An exception to this rule is made for accessory buildings such as garages, carports, hangars, sheds, garden sheds, as well as temporary and seasonal dwellings",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "7.1.3",
+   "v": "The exterior cladding shown on the approved plan must be installed within 12 months after the building permit is issued.",
+   "q": "must be installed within a maximum period of twelve (12) months after the building permit is issued",
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months after the permit is issued",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "7.1.4",
+   "v": "Smoke detectors are mandatory for each dwelling unit and every storey in all structures. They must be approved to ULC, UL or FM standards and installed so they serve all sleeping rooms on all living floors: in vestibules, hallways or rooms giving access to bedrooms (centre of the ceiling or where the manufacturer recommends). They may be wired to the electrical supply or battery-operated.",
+   "q": "Smoke detectors may be connected to the electrical service supply or may operate on batteries",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "each dwelling unit and every storey"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "per storey",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "7.1.5",
+   "v": "The provisions of Division 1 of Chapter 3 of the provincial regulation on energy conservation in new buildings (cited as E-1.1, r.1) apply to all new single-family homes and form part of the by-law. The section applies to all new dwellings, and to enlargements and renovations that open the exterior envelope. The vapour barrier must be against the interior face of the insulation. Lightweight plastic insulation on a masonry or concrete wall needs a continuous vapour barrier at all joints and the perimeter, covered immediately with gypsum drywall. No insulation values are written in the by-law.",
+   "q": "The vapour barrier must be placed against the interior face of the insulation",
+   "t": [
+    {
+     "p": "insulation.vapour-barrier-on-interior-face",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new dwellings, and enlargements or renovations opening the exterior envelope"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.1.6",
+   "v": "No door or gate, when open, may obstruct a sidewalk or public thoroughfare. The municipality may have steps, stairs, porches, verandas or other structures that encroach on the street allowance removed at the owner's or tenant's expense.",
+   "q": "No door or gate, when open, may in any way obstruct a sidewalk or public thoroughfare"
+  },
+  {
+   "s": "other",
+   "art": "7.2.1 to 7.2.4",
+   "v": "A separate dwelling in the basement of a residential building must have at least half of the basement clearance height required by the National Building Code above the average adjacent grade. No dwelling unit may be developed in a cellar, and no retail business in a basement or cellar of a residence except authorized domestic uses. Cellars, bedrooms or dwellings under a garage are prohibited. In a building combining a residence with a business or service use, each must have its own entrance (domestic uses may share).",
+   "q": "Construction of cellars, bedrooms or dwellings under a garage is prohibited",
+   "t": [
+    {
+     "p": "basement-dwelling.height-above-grade-share",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of the required clearance height",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "independent dwelling in a basement"
+     }
+    },
+    {
+     "p": "room-under-garage",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.2.5",
+   "v": "A garage or carport for one automobile must have a usable width of at least 2.75 metres, 3 metres when a door is in the garage's side wall, plus 2.5 metres for each additional automobile. Carports must have a usable depth of at least 5 metres.",
+   "q": "Garages or carports designed for a single automobile must have a usable width of at least two decimal seventy-five (2.75) metres",
+   "t": [
+    {
+     "p": "garage.usable-width",
+     "op": ">=",
+     "val": 2.75,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "single automobile"
+     },
+     "except": "3 m with a door in the side wall; plus 2.5 m per additional automobile"
+    },
+    {
+     "p": "carport.usable-depth",
+     "op": ">=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "7.3.2; 7.3.4",
+   "v": "Any unoccupied, incomplete or abandoned structure must be suitably closed or barricaded. Construction not completed must be barricaded within 30 days 'of the work completion' (as worded). Owners must keep land and buildings maintained and clean; after a first notice, the officer may, with a court order, have them cleaned at the owner's expense.",
+   "q": "Any unoccupied, incomplete or abandoned structure must be suitably closed or barricaded",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricaded-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction not completed"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.3.3",
+   "v": "A building or part used or planned for storing hazardous materials (dynamite, naphtha, oil, etc.) must have sprinklers or other suitable fire-extinguishing equipment and special protection. Hazardous substances must be in a fireproof compartment of no more than 300 square metres. No public building may be used for a hazardous purpose.",
+   "q": "must be equipped with sprinklers or any other suitable fire extinction equipment"
+  },
+  {
+   "s": "other",
+   "art": "7.3.7",
+   "v": "Demolition. The applicant must show that the electricity, telephone, cable and other service companies were notified. No more than 30 days after demolition is complete, the lot must be cleaned of all debris and materials and open excavations backfilled to grade. Where foundation debris is used as backfill, it must be covered with 250 millimetres of earth up to the grade of adjacent lots.",
+   "q": "No more than (30) thirty days after completion of demolition work, the lot must be cleaned of all debris or materials",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "7.4",
+   "v": "Applies to mobile homes in the zones the zoning by-law designates for them. A level platform must carry the home's maximum design load in all seasons without settling. The home must be permanently attached to a concrete slab or permanent foundation, to prevent frost movement. Metal eyelet anchors, toggle bolts or anchor bolts set in site-cast concrete at all corners of the platform and where needed, attached by a cable or other approved device. The foundation must not be more than 1 metre high. The area under the home must be asphalt or well-tamped gravel and the lot graded to drain away. Projections and accessory buildings must be prefabricated, of equal quality, pre-painted or pre-finished. Transport equipment must be removed, and the service space enclosed, within 30 days of placing the unit; the enclosure needs a removable panel at least 1 metre wide and 60 centimetres high. Stairs, landings and railings to all entrances under Section 9.8 of the National Building Code, stairs at least 1 metre wide. No more than one oil tank, placed underground or, failing that, in the rear yard and screened.",
+   "q": "The foundation on which a mobile home is placed must not exceed one (1) metre in height",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored-at-corners",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.platform",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.foundation-height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.stair-width",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full English text on the municipality's site (20 pages). The copy carries no adoption date and names no regional county. Two articles give different fence heights around unused foundations (120 cm in 4.3, 1.5 m in 7.3.5); both are recorded. Penalties are in a separate by-law (416) and are not in this text. No rule was found on: fortification, surveillance cameras, gates, floor levels above the sewer or street, sump pumps, sprinklers in houses, carbon monoxide alarms, wood stoves, guards, ceiling height, radon, flood zones, factory-built homes, minimum house size, outdoor lighting, site fences, retaining walls, pool fences, water fixtures, street numbers."
+}
