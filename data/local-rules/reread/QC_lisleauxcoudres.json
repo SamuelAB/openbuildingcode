@@ -1,0 +1,512 @@
+{
+ "key": "QC|lisleauxcoudres",
+ "doc": "Règlement de construction no 2022-18, Municipalité de L'Isle-aux-Coudres (administrative codification)",
+ "adopted": "Notice of motion and first draft 14 November 2022; adopted 15 January 2024; in force 20 February 2024 with the regional county's certificate of conformity. Replaces construction by-law 2009-11. The table of amendments is empty",
+ "read_on": "2026-12-25",
+ "pages": 22,
+ "articles": 40,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "13",
+   "v": "No building code is adopted. The by-law says a building permit or certificate is not an attestation that the project conforms to 'the various national codes' and other applicable regulations, and that the applicant is responsible for respecting them. No code is named and no edition given.",
+   "q": "ne constitue pas une attestation que le projet de construction soumis est entièrement conforme aux différents codes nationaux et autres règlements applicables; le demandeur a la responsabilité de respecter ceux-ci",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "13, 14",
+   "v": "The municipality does not check a house against a building code: the authority 'has no obligation to verify plans for conformity or to inspect for conformity'. The permit, the approval of plans and any inspections do not relieve the applicant or owner of the responsibility to build in conformity with the by-law and any other applicable regulation or law.",
+   "q": "L’autorité compétente n’a pas l’obligation d’effectuer la vérification pour la conformité des plans ni d’inspecter pour la conformité",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "16",
+   "v": "A main building must rest on piles ('pieux'), on stilts ('pilotis'), or on a continuous concrete foundation with appropriate footings, protected from frost. An enlargement of a main building of 20 m² or more must rest on the same. In all cases the foundation must be built so as to be safe from movement caused by seasonal freeze and thaw. Piles are allowed for a whole house with no percentage limit and no professional's report.",
+   "q": "Un bâtiment principal doit reposer sur des pieux, des pilotis, ou sur une fondation de béton continue avec empattements appropriés, à l’abri du gel",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "piles",
+      "stilts",
+      "continuous concrete foundation with footings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, and enlargements of 20 m² or more"
+     }
+    },
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "16",
+   "v": "Reads two ways. The by-law requires a 'continuous concrete foundation' without saying poured concrete, so a concrete block foundation is neither named as allowed nor prohibited. No test is recorded.",
+   "q": "Dans tous les cas, la fondation doit être construite de manière à être à l’abri de l’effet de mouvement causé par le gel et dégel saisonnier"
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "17",
+   "v": "The space under a construction or part of one on stilts, facing the front yard, the secondary front yard or the side yard, must be closed in so it cannot be seen from the road, with a material authorized by the zoning by-law.",
+   "q": "doit être fermé afin d’être non visible à partir de la voie de circulation",
+   "t": [
+    {
+     "p": "foundation-type.pile-skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction on stilts facing a front or side yard"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "18, 22",
+   "v": "Only one connection to the sanitary and storm sewers is allowed per lot, made to the pipes buried under the street bordering the lot. The private sanitary sewer connection must be at least 125 mm in diameter.",
+   "q": "Le diamètre minimal du branchement d'égout sanitaire privé doit être de 125 mm",
+   "t": [
+    {
+     "p": "sewer-connection.diameter",
+     "op": ">=",
+     "val": 125,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.per-lot",
+     "op": "<=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "18",
+   "v": "It is strictly prohibited to connect any French drain or any roof drainage system to the sanitary sewer.",
+   "q": "Il est strictement prohibé de raccorder au réseau d’égout sanitaire, tout drain agricole, ou tout système d’égouttement des toits de bâtiments",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.foundation-drain-to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "19",
+   "v": "Every owner must install the number of check valves needed to avoid any water damage. They must protect all sewer branches connected directly to the public sewer, notably those of all sanitary fixtures such as floor drains, sumps, interceptors, tanks and traps located below the level of the street in front of the building; one or more valves must also protect any foundation drain. A device inserted at the floor drain outlet (threaded plug, rubber float device or compression fitting) does not count as a check valve. A valve on a pipe tied to a roof vent must not be of the normally-closed type. The valves must be easy to reach at all times and kept working; installation, upkeep and repair are done by and at the cost of the owner, by a competent person. If the owner fails, the Municipality is not liable for damage to the building or its contents.",
+   "q": "Tout propriétaire doit installer le nombre de clapets antiretour requis, de façon à éviter tout dégât d’eau",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches connected to the public sewer serving fixtures below street level, and foundation drains; existing buildings included"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "20",
+   "v": "Every owner, tenant or occupant of a building served by the municipal water system must install at their own cost, and keep working, a pressure-reducing valve on each water entrance. The article adds that failing to do so is not an offence, but the Municipality is then not liable for damage from flooding or another accident due to excess pressure inside the building.",
+   "q": "Le défaut d'installer ledit détendeur, ou de le maintenir en bon état de fonctionnement, ne constitue pas une infraction au présent règlement",
+   "t": [
+    {
+     "p": "pressure-reducing-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building served by the municipal water system"
+     },
+     "except": "the by-law says failure is not an offence, only a loss of recourse against the Municipality"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21, 23",
+   "v": "The owner installs, maintains, repairs and unblocks the private sewer and water connections at the owner's cost, must not swap the sanitary and storm connections (the sanitary one is 'usually on the right' of the storm one looking toward the street), and must keep the water shut-off valve box clear, accessible and operable. A grease separator is required where fixtures carrying fats, oils or greases are in a commercial-type kitchen, a restaurant, or a care or detention establishment.",
+   "q": "Le propriétaire doit s'assurer de ne pas intervertir les branchements privés sanitaire et pluvial"
+  },
+  {
+   "s": "other",
+   "art": "24",
+   "v": "Laying a new roof covering over an existing one is forbidden.",
+   "q": "La superposition d’une nouvelle toiture à une toiture existante est interdite",
+   "t": [
+    {
+     "p": "roofing.over-existing-roof",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "25",
+   "v": "Only a 'certified' insulation material may be used. The article does not say certified by whom or to which standard, and names no prohibited material.",
+   "q": "Seul un matériel d’isolation certifié peut être utilisé",
+   "t": [
+    {
+     "p": "insulation.certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "26",
+   "v": "Any building whose sloped roof could send avalanches of snow or ice toward a street, a lane or a private or public parking area must have a snow guard solidly attached to the wall or the roof.",
+   "q": "doit être pourvu d’un garde-neige solidement attaché au mur, ou à la toiture",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "27, 28",
+   "v": "Using, assembling or keeping materials to armour or fortify any building against firearm projectiles, explosives, vehicle impact or thrust or another assault is forbidden across the whole territory, for main and accessory buildings, with no use exempted. Also forbidden: steel protection plates, perforated or solid, inside or outside; bullet-proof shutters or any material resisting explosives or impact around openings; armoured or specially reinforced doors; metal grilles or bars at the access entrance, doors or windows, except those of the basement or cellar; laminated (H-6) or other bullet-proof glass; a wall or part of a wall, inside or outside, or an observation tower, in reinforced or unreinforced concrete or specially reinforced; and electrifying a fence. Any non-conforming construction must be rebuilt or redone within 6 months of the by-law's coming into force.",
+   "q": "l’électrification d’une clôture",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar doors and windows"
+    },
+    {
+     "p": "fortification.electrified-fence",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "27",
+   "v": "No rule on surveillance cameras. The anti-fortification article lists plates, shutters, doors, bars, glass, reinforced walls, observation towers and electrified fences.",
+   "q": "l’installation et le maintien de volets de protection pare-balles, ou tout autre matériau offrant une résistance aux explosifs, ou aux chocs, autour des ouvertures du bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "29, 30, 31",
+   "v": "A level platform must be built on each mobile home site, designed to carry the maximum expected load in every season without settling or other movement. Projections must not block the openings needed for light and ventilation or the inspection of equipment and service connections, or encroach on the minimum side setbacks. Every hitching device and visible running or transport gear must be removed within 30 days of the unit being set on its platform, and the skirt closed within the same delay. Every mobile home must have a skirt from the underside of the unit to the ground, with a removable panel at least 1 metre wide and 0.6 metre high for access to the water and sewer connections, finished with a protective coating. A mobile home must be connected to the municipal water and sewer systems or, where applicable, to a drinking water source and a septic system meeting the Environment Quality Act; connections are made under the Municipality's supervision, protected from frost, and located as the CSA code for mobile home parks indicates. No anchoring rule is given.",
+   "q": "ayant un panneau amovible d’au moins 1 mètre de largeur et de 0,6 mètre de hauteur",
+   "t": [
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 100,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "32",
+   "v": "Any unoccupied, unfinished or unused construction must be suitably closed or barricaded. No delay is given.",
+   "q": "Toute construction inoccupée, inachevée, ou inutilisée doit être convenablement fermée ou barricadée",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "33",
+   "v": "No number of months in this by-law. The owner, creditor or buyer of an unfinished construction must complete the work within the delays and requirements of the permits and certificates by-law.",
+   "q": "a l’obligation de procéder au parachèvement des travaux, conformément aux délais et prescriptions prévus à cet effet au règlement sur les permis et certificats en vigueur"
+  },
+  {
+   "s": "damaged-building",
+   "art": "34, 35",
+   "v": "Any damaged, dilapidated or partly destroyed construction that may endanger persons, or that has lost half of its value on the assessment roll, must be repaired or demolished and the land completely cleaned; no delay is given. For any open foundation with no building permit, an application for a building or demolition permit must be made within 3 months of the building's destruction or the complete stop of the work. A construction destroyed or damaged by a disaster, accidental or deliberate, that has lost half (50%) of its assessed value may be rebuilt or repaired in conformity with the by-laws in force at the time, subject to the zoning by-law's acquired-rights provisions; proof of the solidity and safety of the structure must be given to the authority if rebuilding is requested.",
+   "q": "dans les 3 mois suivant la destruction du bâtiment, ou l’arrêt complet des travaux",
+   "t": [
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation with no building permit"
+     }
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "36, 37",
+   "v": "During construction it is forbidden to leave on a lot rubbish of any kind, disorderly building materials or substances likely to spread fire to adjacent properties; materials that could be carried by the wind must be removed. The owner must keep the lot, building and accessory constructions clean and in good repair, failing which council may have the lot or building cleaned at the owner's cost. A main or accessory building must be kept in good condition and repaired as needed so that it stays healthy to occupy, clean in appearance, sound and safe, 'in conformity with this by-law and the applicable codes'.",
+   "q": "Les matériaux qui pourraient être aéroportés doivent également être retirés"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "38",
+   "v": "Any open excavation 1.5 metres deep or more must be surrounded by a temporary safety fence at least 1.5 metres high. After a construction is destroyed or demolished, the land must be cleared, completely cleaned and levelled within 48 hours. Every construction site must be clean and well kept at all times.",
+   "q": "doit être entourée d’une clôture de sécurité temporaire d’une hauteur minimale de 1,5 mètre",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation 1.5 m deep or more"
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "11, 12",
+   "v": "The authority may visit and inspect any property and the inside and outside of any house or building between 7 a.m. and 7 p.m., film, photograph, sample and measure; refuse a permit on incomplete or inaccurate information (an application still incomplete after 6 months is void); require at the owner's cost any further information, plan, professional attestation or report; order work covered without inspection to be uncovered at the owner's cost; and stop non-conforming work. It may ask for tests on materials, devices, service connections, construction methods, structural elements or the condition of foundations.",
+   "q": "une demande qui demeure incomplète après 6 mois suivant sa réception est considérée comme nulle"
+  },
+  {
+   "s": "other",
+   "art": "39",
+   "v": "A person who contravenes the by-law commits an offence and is liable to a fine; each day of a continuing offence is separate. The amounts and procedures are those of the permits and certificates by-law, not printed here.",
+   "q": "Les dispositions relatives à une contravention, une sanction, un recours ou une poursuite judiciaire à l’égard du règlement sont celles prévues au Règlement sur les permis et des certificats en vigueur"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the administrative codification on the Municipality's site (22 pages, 40 articles in ten chapters). In the conversion about half of the article headings lost their number, replaced by image marks; the numbers given here were set by order between the numbered articles (for example foundations 16, stilts 17, sewer connections 18, check valves 19 as printed). The text mentions the regional county's certificate of conformity without naming the county. The table of amendments is empty. No rule in this by-law on: foundation depth in metres, floor levels above the sewer, sump pumps, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, cladding, building shape, factory-built homes, cameras, gates, outdoor lighting, water fixtures, site fences, retaining walls, pool fences, street numbers."
+}

@@ -1,0 +1,499 @@
+{
+ "key": "QC|saintcyprien",
+ "doc": "Règlement de construction no 294-91, Municipalité de Saint-Cyprien (office version marked 'Version 07-2014', with amendments by by-law 390-98)",
+ "adopted": "No adoption date is printed in this copy (the closing line 'Fait et passé à la Municipalité de Saint-Cyprien, ce' is left blank). The number 294-91 and the zoning by-law it cites, 291-91, suggest 1991; by-law 390-98 amended the foundation and anti-fortification articles. Replaces the construction provisions of by-law 170",
+ "read_on": "2026-12-25",
+ "pages": 14,
+ "articles": 30,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted. The National Building Code of Canada is named once, without an edition, only for the installation of a fire detection and alarm network that an owner may use in place of smoke alarms (3.4.4); the 'Code de plomberie' is named once for check valves (3.5).",
+   "q": "toute l'installation est faite suivant les recommandations des manufacturiers et les exigences du Code national du bâtiment du Canada",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "whole by-law",
+   "v": "Nothing in this by-law makes a house subject to a building code. Its own construction rules are the ones below: foundations, exterior surfaces, fortification, unfinished and damaged buildings, excavations, smoke alarms, check valves and pools.",
+   "q": "Les dispositions du présent règlement s'appliquent à l'ensemble du territoire sous juridiction de la municipalité de Saint-Cyprien",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1",
+   "v": "Concrete blocks are prohibited for the foundations of any main building. This is the whole foundation article: nothing on poured concrete, piles, piers, depth or frost. No exception is given for existing block foundations or for accessory buildings (which the ban does not cover).",
+   "q": "L'emploi de blocs de béton est prohibé pour les fondations de tout bâtiment principal",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.2",
+   "v": "No list of permitted or prohibited cladding in this by-law. Exterior wood surfaces of any construction must be protected by paint, stain, varnish or another coating not prohibited by this by-law or the zoning by-law; exterior metal surfaces by paint or another such coating. Exterior surfaces must be kept uniform in appearance, not stripped in places of their covering or weather protection, and undamaged.",
+   "q": "Les surfaces extérieures en bois de toute construction doivent être protégées par de la peinture, de la teinture, du vernis ou par tout autre enduit",
+   "t": [
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.metal-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.3, 2.3.4",
+   "v": "Using, assembling or keeping materials to armour or fortify a building against firearm projectiles, explosives, vehicle impact or thrust or other assaults is forbidden for buildings used wholly or partly as one of 15 listed uses, which include residential dwellings ('habitation résidentielle au sens du groupe habitation'), hotels, motels, tourist homes, boarding houses, restaurants, taverns, bars, night clubs, social clubs, places of assembly, cabarets, civic and fraternal associations, business offices not receiving clients, gyms, recreation centres and places of amusement. Public and institutional buildings are excluded. Prohibited in particular: steel protection plates inside or outside; bullet-proof shutters or any material resisting explosives or impact around openings; armoured doors or doors specially reinforced against firearm projectiles; metal grilles or bars at the access entrance, doors or windows, except those of the basement or cellar. A construction not conforming to articles 2.3 to 2.3.3 must be rebuilt or redone within six months of the coming into force.",
+   "q": "l'installation et le maintien de grillage ou de barreaux de métal, que ce soit à l'entrée d'accès, aux portes ou aux fenêtres, à l'exception de celles du sous-sol ou de la cave",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     },
+     "except": "public and institutional buildings; uses not on the list of 15"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     },
+     "except": "basement or cellar doors and windows"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.3 (last paragraph), 2.3.1",
+   "v": "Outdoor lighting by an adjustable fixture throwing a beam of more than 150 watts is limited to two such fixtures, installed on the front or on the entrance side of the residential building. In this copy the paragraph is printed at the end of article 2.3, just above the heading 2.3.1 'Système d'éclairage prohibé', which has no text of its own.",
+   "q": "est limité à l'utilisation de deux tels appareils, installés soit sur la façade ou sur le côté d'entrée au bâtiment résidentiel",
+   "t": [
+    {
+     "p": "outdoor-lighting.floodlights-over-150w",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "counts only adjustable fixtures with a beam over 150 W; they must be on the front or the entrance side"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.3.2",
+   "v": "A guardhouse, gate ('portail'), carriage gate or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a residential site is prohibited. No exception for large lots or deep setbacks.",
+   "q": "Une guérite, portail, porte-cochère ou tout autre installation visant à contrôler ou empêcher l'accès des véhicules automobiles par l'entrée charretière d'un emplacement résidentiel sont prohibés",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway entrance of a residential site"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.3.3",
+   "v": "Cameras are allowed but limited. An image-capture device, or a system described as night vision, may be installed outside a building whose use is other than commercial or industrial only to capture a scene at the front of the main building and on one other side of it. So a house may film its front and one other side; the other two sides may not be covered. Commercial and industrial buildings are not limited.",
+   "q": "ne peut être installé à l'extérieur d'un bâtiment à usage autre que commercial ou industriel sauf pour capter une scène en façade du bâtiment principal et sur un autre des côtés dudit bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ]
+     },
+     "except": "commercial and industrial buildings"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.1",
+   "v": "Any unfinished building must be the subject of appropriate measures so that no one can get in. Nothing on vacant finished buildings.",
+   "q": "Tout bâtiment inachevé doit faire l'objet de mesures appropriées afin qu'aucune personne ne puisse y avoir accès",
+   "t": [
+    {
+     "p": "vacant-building.unfinished-secured",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.2, 4.1",
+   "v": "Any damaged, partly destroyed, dilapidated or dangerous building must be repaired or demolished and secured so that no one can get in; no delay is given. Where a building is to be demolished, the land must be completely cleaned. A building destroyed, become dangerous or having lost more than half of its value on the assessment roll through fire or another cause may be rebuilt or redone on the same footing, the same site and for the same use if the rebuilding work starts within 12 months of the destruction and the other by-laws in force are respected.",
+   "q": "si les travaux de reconstruction débutent à l'intérieur d'une période de 12 mois à compter de la date de destruction",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuild-started-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the destruction",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rebuilding on the same footing, site and use"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.3",
+   "v": "Any open excavation or foundation must be surrounded by a fence of solid (non-openwork) boards 1.25 metre high. This does not apply to the excavations or foundations of a building under construction. No excavation or foundation may stay open more than 6 months; after that it must be filled with earth.",
+   "q": "doit être entourée d'une clôture de planches non-ajourées de 1,25 mètre de hauteur",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "excavations or foundations of a building under construction"
+    },
+    {
+     "p": "excavation-fence.solid-wood-boards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.open-no-longer-than",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.4.1 to 3.4.6.3",
+   "v": "Smoke alarms are required in every dwelling and in every room where people sleep that is not part of a dwelling. Inside a dwelling the copy reads 'between each sleeping area and in the other rooms'; where sleeping areas are served by corridors the alarms go in the corridors. A dwelling of more than one storey needs at least one more alarm on each storey, unheated attics excepted, and where a storey is over 130 m², one more alarm for each 130 m² or part. Alarms are fixed to or near the ceiling per the manufacturer. Power, in buildings erected after the coming into force and in those renovated at an estimated cost over 10% of the building's assessment: the sentence reads 'connected permanently, powered by battery or to an electrical circuit', which can be read as requiring a wired circuit or as allowing a battery, so no test is recorded on wiring; there must be no disconnect between the overcurrent device and the alarm, and a building with no electricity may use batteries. Several alarms wired to a circuit in one dwelling must be interconnected so all sound together; they must not be connected to a fire detection and alarm network installed under other provincial or municipal rules. Existing buildings had 6 months from the coming into force. The owner installs, repairs and replaces alarms, puts in a new battery when renting a dwelling or room that the previous tenant occupied for 6 months or more, and posts the maintenance directions; a tenant of 6 months or more keeps them working, changes the battery and reports a defect. Prisons, hospitals, reception centres and other care establishments with continuous supervision on every sleeping floor are exempt.",
+   "q": "Lorsque l'aire d'un étage excède 130 mètres carrés, 1 avertisseur de fumée additionnel doit être installé pour chaque unité de 130 mètres carrés ou partie d'unité",
+   "n": "The heading for the power article (3.4.2) is printed only as 'ALIMENTATION' in this copy.",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling and every sleeping room outside a dwelling; existing buildings included"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "unheated attics"
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "where several circuit-wired alarms are required in one dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.5",
+   "v": "Every owner must install check valves ('soupapes de sûreté') on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, sumps, interceptors, tanks, toilets, bathtubs, sinks and traps, in conformity with the Plumbing Code. Not limited to fixtures below street level or to new buildings. If the owner fails to install or maintain them, the municipal corporation is not liable for damage to the building or its contents from flooding caused by sewer backup.",
+   "q": "Tout propriétaire doit installer des soupapes de sûreté sur les branchements horizontaux recevant les eaux usées ou d'infiltration des appareils de plomberie",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal branches receiving waste or seepage water from plumbing fixtures; existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "3.6.1, 3.6.2",
+   "v": "For a residential pool, besides the zoning by-law (article 7.2.3): the filter of an above-ground pool must not create a means of climbing; no pool under an electric line or wire; a walkway beside a pool must be non-slip; no slide or diving board on an above-ground pool; an in-ground pool may have a diving board in the deep end only if the board is at most 1 metre above the water and the pool reaches 3 metres deep, and it must have a floating rope between the deep and shallow parts. Where the walls of an above-ground pool serve as the required fence or wall and the pool has an adjoining walkway, the walkway must be surrounded by a guard at least 1.5 metres high with a locking door; access to a raised walkway must be prevented when the pool is not supervised. Any fence or wall around a pool must have a locking mechanism, be impossible to climb, have no opening that lets a sphere of 5 centimetres or more through, and leave less than 5 centimetres between the ground and the fence. A bank, a hedge or a row of trees is not a fence or wall. The fence height itself is not given in this by-law.",
+   "q": "ne comporter aucune ouverture pouvant laisser passer un objet sphérique dont le diamètre est de 5 centimètres ou plus",
+   "t": [
+    {
+     "p": "pool-fence.opening",
+     "op": "<=",
+     "val": 5,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fence or wall around a residential pool"
+     },
+     "except": "strictly less than 5 cm"
+    },
+    {
+     "p": "pool-fence.ground-gap",
+     "op": "<=",
+     "val": 5,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fence or wall around a residential pool"
+     },
+     "except": "strictly less than 5 cm"
+    },
+    {
+     "p": "pool-fence.lock",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "residential pool"
+     }
+    },
+    {
+     "p": "pool-fence.walkway-guard-height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "walkway beside an above-ground pool whose walls serve as the fence"
+     }
+    },
+    {
+     "p": "pool.diving-board-height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m above the water",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "in-ground residential pool"
+     }
+    },
+    {
+     "p": "pool.depth-with-diving-board",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "in-ground residential pool"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.1",
+   "v": "Anyone who finds archaeological remains during excavation or construction work must immediately tell the building inspector, who must immediately tell the ministère des Affaires culturelles.",
+   "q": "quiconque fait la découverte de vestiges archéologiques doit immédiatement en aviser l'inspecteur en bâtiment"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the office version on the Municipality's site (14 pages). The copy names no regional county, so the text alone does not say which of Quebec's municipalities named Saint-Cyprien this is; it was found on saintcyprien.ca. No adoption date, no penalty article and no inspection powers are printed in this by-law. In the conversion the heading 2.3.1 sits after its paragraph and 3.4.2 is printed as 'ALIMENTATION'. The table at article 1.4 (numbering) is not reproduced. No rule in this by-law on: foundation type other than the block ban, foundation depth, floor levels, sump pumps, downspouts, sewer connections, flood zones, carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, building shape, mobile homes, factory-built homes, snow guards, water fixtures, site fences, finish deadlines, retaining walls, street numbers."
+}
