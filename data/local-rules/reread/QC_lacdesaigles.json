@@ -1,0 +1,598 @@
+{
+ "key": "QC|lacdesaigles",
+ "doc": "Règlement de construction numéro 125-14 de la municipalité de Lac-des-Aigles",
+ "adopted": "Adopted 8 April 2015, in force 1 May 2015. Replaces by-law 05-90. The amendment table in this copy is empty",
+ "read_on": "2026-12-25",
+ "pages": 13,
+ "articles": 33,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.4; 2.1; 2.2",
+   "v": "Only buildings exempt from Chapter I of the Quebec Construction Code under the regulation applying the Building Act are subject to this by-law; temporary buildings are excluded. Article 2.2 then says every building must conform to the Quebec Construction Code and to that regulation and its amendments. References are open: they follow later amendments (1.9). No edition is named.",
+   "q": "Tout bâtiment doit être conforme aux dispositions du Code de construction du Québec",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code (no edition named; follows amendments)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.4; 2.2",
+   "v": "Yes, as written: the by-law covers only the buildings the province exempts from Chapter I of its Construction Code (which include small houses), and requires every such building to conform to that code.",
+   "q": "Seuls les bâtiments exemptés de l’application du chapitre I du Code de construction du Québec",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "2.3",
+   "v": "Prohibited: any building in the general form of a half-cylinder lying down (walls and roof in one piece, cross-section more or less circular or elliptical). Buildings shaped like a cylinder or sphere are allowed only for industrial or farm uses. Any building imitating a fruit, vegetable, animal, container or garment is prohibited. A truck trailer, truck box, railway car, bus, boat or similar vehicle may not be used as a main or accessory building.",
+   "q": "L’utilisation d’une remorque de camion, d’une boîte de camion, d’une voiture ferroviaire, d’un autobus, d’un bateau ou de tout autre véhicule de même nature est interdite comme bâtiment principal ou accessoire",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "semi-cylinder (arch) building",
+      "fruit, vegetable, animal, container or garment shape",
+      "cylinder or sphere"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     },
+     "except": "cylinder or sphere shapes allowed for industrial or farm uses"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     },
+     "except": "shipping containers are not named; truck trailers and truck boxes are"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.4",
+   "v": "For any building served by a municipal sewer, a backwater valve must be installed on the main horizontal branch between the last fixture served and the sewer connection, or on every horizontal branch receiving a fixture's wastewater. It must be kept working and be inside the building, placed for easy access and maintenance. Existing buildings had 12 months from the by-law's coming into force to comply.",
+   "q": "une soupape de retenue doit être installée sur le branchement horizontal principal entre le dernier appareil desservi et la connexion",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings served by a municipal sewer, existing ones included"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "backwater-valve.existing-conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.5",
+   "v": "Every basement, cellar or slab must have a drain that is not connected to a septic installation. No backwater valve may be installed on a building drain.",
+   "q": "Tous les sous-sols, caves ou dalles doivent avoir un drain non rattaché à une installation septique",
+   "t": [
+    {
+     "p": "foundation-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     }
+    },
+    {
+     "p": "foundation-drain.connected-to-septic",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.6",
+   "v": "Every cellar or crawl space must have natural ventilation openings of at least 0.1 square metre for each 50 square metres of cellar or crawl space area.",
+   "q": "des orifices de ventilation naturelle mesurant au moins 0.1 mètre carré pour chaque tranche de 50 mètres carrés",
+   "t": [
+    {
+     "p": "crawl-space.vent-area-per-50-m2",
+     "op": ">=",
+     "val": 0.1,
+     "unit": "m² per 50 m² of floor area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.7; 2.8",
+   "v": "Prohibited on exterior walls: tar paper and similar; polythene (except a greenhouse); paper or board imitating stone, brick or natural materials; cardboard; corrugated plastic; paint imitating a natural material; air-barrier membrane; plastic film; tarred canvas; cotton, plastic or vinyl canvas (except buildings in the rear yard); bark; insulation products; sheet metal, except pre-painted copper or aluminium, galvanized steel, stainless steel, pre-painted enamelled steel and sheet made for exterior walls and factory-treated; untreated, unpainted plywood; unpainted wood chip panels; straw and earth; asphalt or asbestos shingle and asbestos siding; patched or mismatched materials; anything not sold as exterior cladding. Any sheet metal is allowed on farm, industrial or forestry buildings. Plywood and wood chip panels, painted or not, are prohibited on main buildings other than farm, industrial or forestry ones. Roofs: the first twelve items, sheet metal with the same exceptions, plywood, wood chip panels, straw and earth (except green roofs), patched materials and anything not sold as roofing are prohibited.",
+   "q": "Les panneaux de contre-plaqués et les panneaux de copeaux de bois aggloméré, peints ou non, sont interdits comme matériaux de revêtement extérieur pour les bâtiments principaux",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.galvanized-sheet-metal",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.asphalt-shingle-on-walls",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "2.9",
+   "v": "Prohibited as building insulation: urea-formaldehyde foam; sawdust; wood shavings; newspaper and other paper, except paper-fibre or cellulose products certified as thermal insulation; polystyrene granules. No insulation values.",
+   "q": "Papier journal et autres types de papier, à l'exception des matériaux à base de fibres de papier ou de cellulose certifiés pour l'utilisation comme isolant thermique",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood shavings",
+      "uncertified paper",
+      "polystyrene granules"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from Chapter I of the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "2.10",
+   "v": "Every main building must show the civic number assigned by the designated officer on a façade facing a public street, clearly visible from it. Where the lot adjoins only a private street, the number must be posted at the junction of the private and public streets, without blocking visibility, and also on the façade facing the private street.",
+   "q": "Tous les bâtiments principaux doivent être identifiés avec un numéro civique qui leur est attribué par le fonctionnaire désigné",
+   "t": [
+    {
+     "p": "street-number",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.11",
+   "v": "At least one smoke detector in every dwelling; where a dwelling has more than one storey or has a basement or cellar, at least one per storey, basement and cellar. Each must meet CAN/ULC-S531-02, work, and have a battery supply that keeps it working in a power failure. Hard-wiring is not required.",
+   "q": "Tout détecteur de fumée doit être conforme à la norme CAN/ULC-S531-02, être en état de fonctionnement et être pourvu d'une alimentation à pile",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "per storey, basement and cellar",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.battery-backup",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "2.12",
+   "v": "Where an anti-burglary system is installed in a bedroom window, it must be movable so the window can be fully cleared for escape, and it must be possible to unlock and open it from inside without a key or special knowledge.",
+   "q": "il doit être mobile de manière à ce qu'il soit possible de dégager complètement la fenêtre pour permettre l'évacuation des occupants",
+   "t": [
+    {
+     "p": "bedroom-window.bars-openable-from-inside",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.12; 2.13",
+   "v": "It is prohibited to use, in a building or construction, materials or an assembly that make a wall, floor, partition or roof resistant to firearm projectiles, explosions or motor vehicle impacts. Prohibited for any construction: bullet-proof glass in doors and windows; steel protection plates inside or outside; bullet-proof shutters or other material resisting explosives or impact around openings; armoured or specially reinforced doors; walls or parts of walls designed to resist projectiles, explosives or impact; an observation tower (mirador); steel bars in an opening of an exterior wall, subject to article 2.12. Article 2.12 allows, in windows and other openings of a basement or cellar, only steel bars of at most 10 millimetres diameter or a wrought or welded iron assembly on a frame fixed to the opening. Exempt uses: detention centre; financial institution; museum; jewellery store; shelter for victims of violence; uses requiring lawful storage of substances needing special custody; any other use of a public authority; archery and firearm shooting centre. Existing buildings had 12 months to conform.",
+   "q": "Des barreaux d'acier d'un diamètre d'au plus 10 millimètres",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention centre, financial institution, museum, jewellery store, shelter for victims of violence, lawful storage of controlled substances, public authority uses, shooting centres"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings, with bars of at most 10 mm diameter or a wrought-iron assembly"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.13",
+   "v": "No rule. The fortification article does not mention surveillance cameras.",
+   "q": "L’installation et le maintien d'une tour d’observation (mirador)",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.14 to 2.16",
+   "v": "Mobile homes installed permanently may sit on a gravel or asphalt platform that carries the home's maximum load in all seasons without settling or movement. On a platform, the home must be anchored to the ground by blocks, piers, piles, jacks or other anchoring devices at all its corners. The hitch and transport equipment must be removed within 30 days of installation. A crawl space under the home, if there is one, must be closed within 30 days by a removable panel, which may be openwork, of the same or similar materials as the home's cladding or of painted plywood.",
+   "q": "la maison mobile doit être ancrée au sol par des blocs, piliers, pilotis, vérins ou autres dispositifs d'ancrage disposés à tous les angles de la maison mobile",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "on a platform"
+     }
+    },
+    {
+     "p": "mobile-homes.anchored-at-corners",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "on a platform"
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "where there is a crawl space"
+     }
+    },
+    {
+     "p": "mobile-homes.permanent-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.17",
+   "v": "A semi-detached or row building may not be built without building the whole group of adjoining buildings.",
+   "q": "Il n'est pas permis de construire un bâtiment jumelé ou en rangée sans construire l'ensemble des bâtiments contigus",
+   "t": [
+    {
+     "p": "attached-houses.built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.18",
+   "v": "An open foundation, other than that of a building under construction, must be surrounded by a fence at least 1.2 metres high. If no building is put up on it within 24 months of its construction, the foundation must be destroyed and the land returned to its natural state. If the owner does not comply within 10 days of a notice of offence, the municipality may do protective work at the owner's expense.",
+   "q": "doit être entourée d'une clôture d'une hauteur minimale de 1,2 mètres",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations not under construction"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months after its construction",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.19",
+   "v": "The openings of an unoccupied, unfinished, unused or abandoned building must be barricaded with boards or wood panels solidly fixed, to bar access and prevent accidents. No deadline.",
+   "q": "doivent être barricadées à l'aide de planches ou de panneaux de bois solidement fixés",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.20; 2.21",
+   "v": "A construction partly destroyed and made dangerous by its dilapidation must be repaired: the owner must apply for a building permit within 10 days of the designated officer's order and start the work within 30 days of the permit being issued. Any building that is dilapidated, damaged or has lost half its value must be repaired or demolished. A dispute over the building's value goes to an arbitration committee of two chartered appraisers (one named by each side) and a third person they choose; its decision is final and the costs are shared equally.",
+   "q": "Ces travaux doivent être entrepris dans les 30 jours qui suivent l'émission du permis de construction",
+   "t": [
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days after the officer's order",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after the permit is issued",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1",
+   "v": "Every dead-end street must end in a turnaround or turning circle at least 30 metres in diameter.",
+   "q": "dont le diamètre ne peut être inférieur à 30 mètres",
+   "t": [
+    {
+     "p": "street.turning-circle-diameter",
+     "op": ">=",
+     "val": 30,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dead-end streets"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full text on the municipality's site (13 pages). The text names no regional county. Penalties are in the permits and certificates by-law 126-14 and are not in this text. The by-law has no article on foundations for ordinary buildings. No rule was found on: foundation type or depth, concrete block foundations, floor levels, sump pumps, downspouts, sprinklers, carbon monoxide alarms, party walls, wood stoves, guards, ceiling height, radon, flood zones, factory-built homes, minimum house size, driveway gates, outdoor lighting, site fences, finish deadlines, retaining walls, pool fences, water fixtures, snow guards."
+}
