@@ -1,0 +1,97 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "BC",
+ "level": "provincial",
+ "code": "TEST 2024",
+ "title": "Fixture overlay, not real data",
+ "source_url": "https://example.org/",
+ "read": "2026-12-24",
+ "method": "fixture",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "ceiling-heights-suites",
+   "why": "Fixture: a secondary suite needs the same 2.1 m as any home.",
+   "set": {
+    "plain": "Fixture text.",
+    "require": [
+     {
+      "fact": "ceiling_height",
+      "min": 2100
+     }
+    ],
+    "source": {
+     "article": "9.5.3.1.",
+     "sentences": [
+      "(1)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "hallway-width",
+   "why": "Fixture: hallways must be 1 000 mm wide.",
+   "set": {
+    "require": [
+     {
+      "fact": "hallway_width",
+      "min": 1000
+     }
+    ]
+   }
+  },
+  {
+   "op": "remove",
+   "id": "stair-spiral",
+   "why": "Fixture: the spiral stair Article was not adopted."
+  },
+  {
+   "op": "add",
+   "why": "Fixture: a rule only this place has.",
+   "rule": {
+    "id": "fx-door-leaf",
+    "title": "Fixture door rule",
+    "plain": "Every door is at least 700 mm wide.",
+    "applies_to": [
+     "door"
+    ],
+    "require": [
+     {
+      "fact": "door_width",
+      "min": 700
+     }
+    ],
+    "source": {
+     "article": "9.99.1.1.",
+     "sentences": [
+      "(1)"
+     ]
+    }
+   }
+  }
+ ],
+ "same": [
+  {
+   "article": "B:9.8.2.1.",
+   "why": "Fixture: only cross-references changed."
+  },
+  {
+   "article": "B:9.8.7.1.",
+   "rules": [
+    "handrail-sides"
+   ],
+   "why": "Fixture: one rule of the Article confirmed."
+  }
+ ],
+ "open": [
+  {
+   "article": "B:9.10.9.16.",
+   "rules": [
+    "separate-secondary-suite"
+   ],
+   "why": "Fixture: not read yet."
+  }
+ ],
+ "facts": {}
+}

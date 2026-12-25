@@ -11,7 +11,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCIfc = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '2.3.0';
+  const VERSION = '2.3.1';
 
   // ---------- 1. STEP file: index every entity, parse attributes on demand ----------
   function index(text) {
@@ -939,6 +939,10 @@
           if (w.well !== undefined) { f.window_well_clearance = w.well; note(id, 'window_well_clearance', 'obc', 'OpenBuildingCode.window_well_clearance'); }
         }
         parts = [b.id, ...ws.map(w => w.id), ...al.map(a => a.id)];
+      }
+      { // which floor the room is on (0 = below the first storey), for rules that set a height per floor
+        const sx = above.findIndex(x => x.id === b.storey), sb = storeys.find(x => x.id === b.storey), lowS = !!(sb && firstStorey) && sb.elev < firstStorey.elev;
+        if (sx >= 0 || lowS) { f.storey_number = lowS ? 0 : sx + 1; note(id, 'storey_number', 'derived', lowS ? 'Below the first storey' : `Storey ${sx + 1}, counted from the ${firstStorey.name}`); }
       }
       add(kind, b.e, b.label + (b.unit ? `, ${b.unit}` : '') + (kind !== 'bedroom' && stName ? ` (${stName.toLowerCase()})` : ''), f, { _space: b.id, _storey: b.storey, _parts: parts });
     }

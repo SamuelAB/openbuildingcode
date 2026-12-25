@@ -112,7 +112,7 @@
               "changed-here",
               "unknown"
             ],
-            "description": "yes: the place applies these articles unchanged. changed-here: the place amends one or more encoded articles, so results for those articles are not reliable. unknown: no comparison exists yet for this place."
+            "description": "yes: the place applies these articles unchanged. changed-here: the place amends one or more encoded articles. A result on such an article carries either a layer (it was tested at the local value, or confirmed the same) or source.amended_here (the local text has not been read, so the result is not reliable). unknown: no comparison exists yet for this place."
           },
           "version": {
             "type": "string"
@@ -124,6 +124,44 @@
           "url": {
             "type": "string",
             "format": "uri"
+          },
+          "level": {
+            "enum": [
+              "national",
+              "provincial",
+              "territorial",
+              "city",
+              "local",
+              "zoning"
+            ],
+            "description": "Which layer of law this rule set is. Omitted for the national rule set."
+          },
+          "overlays": {
+            "type": "array",
+            "description": "The place files applied to this rule set, in order, before checking: an edition, a province or territory, a city with its own code. See data/code/overlays/.",
+            "items": {
+              "type": "object",
+              "required": [
+                "place"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "place": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Short name of the code in force, for example BCBC 2024."
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
           }
         }
       }
@@ -252,7 +290,7 @@
               },
               "amended_here": {
                 "type": "boolean",
-                "description": "True when the place changes this provision."
+                "description": "True when the place changes this provision and the result was still tested at the national value, because the local text has not been read."
               }
             }
           },
@@ -327,6 +365,43 @@
               "type": "string"
             },
             "description": "What is confirmed when the building is inspected, not when the design is reviewed (workmanship, tolerances, products). These do not hold up the design decision."
+          },
+          "layer": {
+            "type": "object",
+            "description": "Present when the rule was not taken as written from the national text. how: replaced (tested at this place's own value), added (a rule only this place has), same (the place changed the Article but not what this rule tests).",
+            "required": [
+              "level",
+              "place",
+              "how"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "level": {
+                "type": "string",
+                "description": "edition, provincial, territorial, city or local."
+              },
+              "place": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "how": {
+                "enum": [
+                  "replaced",
+                  "added",
+                  "same"
+                ]
+              },
+              "why": {
+                "type": "string",
+                "description": "One plain sentence on what the place changed."
+              }
+            }
+          },
+          "advisory": {
+            "type": "string",
+            "description": "Set on results of a rule that is not confirmed law, for example 'unconfirmed' for a local by-law known only from a summary no person has checked. A failed advisory result leads to refer, never to reject."
           }
         }
       }

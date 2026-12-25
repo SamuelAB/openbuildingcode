@@ -285,6 +285,12 @@ def main():
     for k, (t, label, *values) in FACTS.items():
         f['facts'].setdefault(k, {}).update({'type': t, 'label': label, **({'values': values[0]} if values else {})})
     f['facts']['occupant_load']['label'] = 'Occupant load'
+    # facts that only a province's, territory's or city's rules use (data/code/overlays/*.json, key 'facts')
+    ov_dir = os.path.join(ROOT, 'data/code/overlays')
+    for name in sorted(os.listdir(ov_dir)) if os.path.isdir(ov_dir) else []:
+        if name.endswith('.json'):
+            for k, v in (json.load(open(os.path.join(ov_dir, name), encoding='utf8')).get('facts') or {}).items():
+                f['facts'].setdefault(k, {}).update(v if isinstance(v, dict) else {'type': v[0], 'label': v[1], **({'values': v[2]} if len(v) > 2 else {})})
     f['element_kinds']['kinds'].update(KINDS)
     f['element_kinds']['kinds']['home'] = 'One home, or the whole building where it holds several'
     open(FP, 'w', encoding='utf8').write(json.dumps(f, indent=1, ensure_ascii=False))

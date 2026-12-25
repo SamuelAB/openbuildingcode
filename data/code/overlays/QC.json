@@ -1,0 +1,447 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "QC",
+ "level": "provincial",
+ "base": "clear-code/nbc2020-part9",
+ "code": "Quebec Construction Code (NBC 2020 amended)",
+ "title": "Quebec Construction Code, Chapter I, Building, and National Building Code of Canada 2020 (incorporating Quebec amendments)",
+ "source_url": "https://nrc-publications.canada.ca/eng/view/ft/?id=fbb47c66-fcda-4d5b-a045-882dfa80ab0e&dsl=en",
+ "read": "2026-12-24",
+ "method": "Each national Article that a checker rule encodes and that Quebec changes was read in the official text with Quebec amendments beside the national text, sentence by sentence.",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "separate-secondary-suite",
+   "why": "Quebec limits the gypsum board option: smoke-tight 12.7 mm gypsum board may replace the rated fire separation only in a building of no more than 3 homes and no more than 2 storeys. The national code sets no such limit.",
+   "set": {
+    "plain": "In Quebec, in a house with a secondary suite, the walls and floors between the homes and around shared spaces can use continuous, smoke-tight 12.7 mm gypsum board on both sides of walls and under the floor framing instead of a rated fire separation, but only in a building of no more than 3 homes and no more than 2 storeys.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "fire_rating",
+         "min": 45
+        },
+        {
+         "all": [
+          {
+           "fact": "gypsum_each_side",
+           "min": 12.7
+          },
+          {
+           "fact": "dwelling_units",
+           "max": 3
+          },
+          {
+           "fact": "storeys",
+           "max": 2
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "gypsum_each_side",
+      "say": "a 45 minute rating, or 12.7 mm gypsum board on both sides of the wall or under the floor in a building of at most 3 homes and 2 storeys"
+     },
+     {
+      "site": "That the board is continuous and smoke-tight is checked on site."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "min-risers",
+   "why": "Quebec adds Sentence 9.8.3.2.(2): an indoor stair outside a home may have 1 or 2 risers if it is at least 900 mm wide, has a handrail on each side, and its covering contrasts with the landing or it is lit whenever people are present. The national code requires at least 3 risers.",
+   "set": {
+    "plain": "In Quebec, an indoor flight outside a home needs at least 3 risers, unless the stair is at least 900 mm wide, has a handrail on each side, and has a covering that contrasts with the landing or is lit whenever people are present.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "risers",
+         "min": 3
+        },
+        {
+         "all": [
+          {
+           "fact": "stair_width",
+           "min": 900
+          },
+          {
+           "fact": "handrail_count",
+           "min": 2
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "risers",
+      "say": "at least 3 risers, or a stair at least 900 mm wide with a handrail on each side"
+     },
+     {
+      "site": "On a flight of 1 or 2 risers, the contrasting covering or the lighting is checked on site.",
+      "only_if": [
+       {
+        "fact": "risers",
+        "lt": 3
+       }
+      ]
+     }
+    ],
+    "source": {
+     "sentences": [
+      "(1)",
+      "(2)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-required",
+   "why": "Quebec adds an exception in Sentence 9.8.8.1.(2): no guard is needed on the indoor stair of a home that leads to a basement used only for the mechanical or maintenance equipment of the building, if a handrail is installed on each open side.",
+   "set": {
+    "plain": "Put a guard along any open side of a walking surface (stairs, ramps, landings, porches, balconies, mezzanines, walkways) where the ground or floor within 1.2 m of the edge is more than 600 mm lower. A wall counts as protection. No guard is needed at the top edge of a flight, at loading docks, at service pits in repair garages, or where access is for maintenance only. In Quebec, no guard is needed either on a stair inside a home that leads to a basement used only for mechanical or maintenance equipment, if each open side has a handrail.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "has_guard",
+         "is": true
+        },
+        {
+         "all": [
+          {
+           "fact": "stair",
+           "is": true
+          },
+          {
+           "fact": "within_home",
+           "is": true
+          },
+          {
+           "fact": "service_only",
+           "is": true
+          },
+          {
+           "fact": "handrail_count",
+           "min": 1
+          }
+         ]
+        }
+       ]
+      },
+      "fact": "has_guard",
+      "say": "a guard, or (Quebec) a handrail on each open side of a stair inside a home that leads to a basement used only for mechanical or maintenance equipment"
+     },
+     {
+      "site": "That every open side of such a basement stair has a handrail is checked on site.",
+      "only_if": [
+       {
+        "fact": "has_guard",
+        "is": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "guard-doors-windows",
+   "why": "Quebec rewrites Sentence 9.8.8.1.(4) for windows. The stop limits the opening to 100 mm only where the other dimension is more than 380 mm, and need not be a tool-release type. A window that is the bedroom way out must use a fall prevention device that opens from inside without keys or tools and meets ASTM F2090; a guard is not an option there.",
+   "set": {
+    "plain": "In a residential building in Quebec, a door with a drop of more than 600 mm on the other side needs a guard or a stop that keeps it from opening more than 100 mm. An openable window needs a guard or a stop limiting the opening to 100 mm (where the other dimension of the opening is more than 380 mm), unless its sill is more than 900 mm above the floor or less than 1 800 mm above the ground outside. Where the window is the required way out of a bedroom, it must have a stop that releases from inside without keys, tools or special knowledge and meets ASTM F2090.",
+    "require": [
+     {
+      "manual": "Guard or opening limiter on doors and low windows as described; on a bedroom escape window, a fall prevention device to ASTM F2090 that releases from inside."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "bedroom-escape",
+   "why": "Quebec widens the exception in Sentence 9.9.10.1.(1): a bedroom needs no escape window or door where the suite is sprinklered, or where the floor is served by an exit or a way out that leads directly outside. The national code has only the sprinkler exception.",
+   "set": {
+    "plain": "In Quebec, every bedroom needs at least one outside window or door that opens from the inside without keys, tools or know-how, unless the suite is sprinklered or the floor is served by an exit or a way out that leads directly outside.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "has_escape_opening",
+         "is": true
+        },
+        {
+         "fact": "floor_has_direct_exit",
+         "is": true
+        }
+       ]
+      },
+      "fact": "has_escape_opening",
+      "say": "an outside window or door that opens, or a floor served by an exit or a way out that leads directly outside"
+     },
+     {
+      "site": "That it opens from the inside without keys, tools or special knowledge is checked on site."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "bedroom-escape-size",
+   "why": "The size is the same (0.35 m², no side under 380 mm). Quebec does not require the window at all where the floor is served by an exit or a way out that leads directly outside, so the size then does not apply.",
+   "set": {
+    "plain": "The escape window must open to at least 0.35 m², with no side under 380 mm, and stay open by itself. In Quebec this applies only where the bedroom needs an escape window: not where the suite is sprinklered or the floor has an exit or a way out that leads directly outside.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "all": [
+          {
+           "fact": "window_opening_area",
+           "min": 0.35
+          },
+          {
+           "fact": "window_opening_min_side",
+           "min": 380
+          }
+         ]
+        },
+        {
+         "fact": "floor_has_direct_exit",
+         "is": true
+        }
+       ]
+      },
+      "fact": "window_opening_area",
+      "say": "an opening of at least 0.35 m² with no side under 380 mm, or a floor served by an exit or a way out that leads directly outside"
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "bedroom-escape-well",
+   "why": "The 760 mm clearance is the same. Quebec does not require the window at all where the floor is served by an exit or a way out that leads directly outside, so the clearance then does not apply.",
+   "set": {
+    "plain": "If the escape window opens into a window well, leave at least 760 mm clear in front of it. A sash swinging into the well must not block the way out, and any cover over the well must open from inside without keys or tools. In Quebec this applies only where the bedroom needs an escape window.",
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "window_well_clearance",
+         "min": 760
+        },
+        {
+         "fact": "floor_has_direct_exit",
+         "is": true
+        }
+       ]
+      },
+      "fact": "window_well_clearance",
+      "say": "at least 760 mm clear in front of the window, or a floor served by an exit or a way out that leads directly outside"
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "co-alarms",
+   "why": "Quebec adds Clause 9.32.3.9.(2)(e): a carbon monoxide alarm must have a battery as a backup in case its regular power is interrupted. The rest of the Article is the same.",
+   "set": {
+    "plain": "Residential buildings with a fuel-burning appliance or an attached garage need carbon monoxide (CO) alarms (CSA 6.19, built-in sounder, no switch on the circuit, fixed at the maker's height, and in Quebec with a backup battery). In a home with a fuel appliance, and in every suite sharing a wall or floor with a fuel-fired service room or a garage, put one in each bedroom or within 5 m of each bedroom door. Also put one in the service room, and near the ceiling in a room with a wood stove. In a house with a secondary suite, interconnect them so all sound together.",
+    "require": [
+     {
+      "fact": "co_alarm_on_floor",
+      "is": true
+     },
+     {
+      "fact": "co_alarm_distance",
+      "max": 5000,
+      "only_if": [
+       {
+        "fact": "co_alarm_on_floor",
+        "present": true
+       },
+       {
+        "fact": "co_alarm_on_floor",
+        "is": true
+       }
+      ]
+     },
+     {
+      "site": "The distance along hallways and through doorways, the CSA 6.19 listing, the backup battery and (with a suite) the interconnection are checked on site."
+     }
+    ]
+   }
+  },
+  {
+   "op": "replace",
+   "id": "garage-floor",
+   "why": "Quebec replaces Sentence 9.35.2.2.(1): the floor of an attached or built-in garage must meet its Article 3.7.2.6., which requires a paved garage attached or adjacent to a building to have a sump or retention pit used as a floor drain. The national slope to the outdoors or 50 mm curb is not in the Quebec text.",
+   "set": {
+    "title": "Garage floor drain",
+    "plain": "In Quebec, a paved garage attached to or built into the building needs a sump or retention pit that serves as a floor drain.",
+    "require": [
+     {
+      "fact": "garage_floor_drain",
+      "is": true,
+      "else_site": "The sump or retention pit that serves as the garage floor drain is checked on the plumbing drawings and on site."
+     }
+    ],
+    "source": {
+     "article": "9.35.2.2.",
+     "sentences": [
+      "(1)"
+     ],
+     "also": [
+      "3.7.2.6."
+     ]
+    }
+   }
+  },
+  {
+   "op": "add",
+   "why": "Quebec adds Sentence 9.10.8.1.(2): where a light-frame floor needs no fire-resistance rating, its structure must still be covered with gypsum board at least 12.7 mm thick or a finish giving at least 20 minutes of fire resistance. Floors over crawl spaces are exempt. The national code has no such rule.",
+   "rule": {
+    "id": "qc-floor-underside-cover",
+    "group": "fire",
+    "title": "Cover the underside of light-frame floors",
+    "plain": "In Quebec, the framing of a light-frame floor that needs no fire-resistance rating, such as the floor over a basement in a house, must be covered underneath with gypsum board at least 12.7 mm thick or a finish that gives at least 20 minutes of fire resistance. A floor over a crawl space is exempt.",
+    "when": [
+     {
+      "fact": "floor_type",
+      "is": true
+     }
+    ],
+    "applies_to": [
+     "floor-type"
+    ],
+    "require": [
+     {
+      "test": {
+       "any": [
+        {
+         "fact": "gypsum_thickness",
+         "min": 12.7
+        },
+        {
+         "fact": "fire_rating",
+         "min": 20
+        },
+        {
+         "fact": "over_crawl_space",
+         "is": true
+        }
+       ]
+      },
+      "fact": "gypsum_thickness",
+      "say": "gypsum board at least 12.7 mm thick under the floor framing, or a finish rated 20 minutes, unless the floor is over a crawl space",
+      "else_site": "That the underside of the floor framing is covered with 12.7 mm gypsum board or a 20 minute finish is checked on site."
+     }
+    ],
+    "source": {
+     "article": "9.10.8.1.",
+     "sentences": [
+      "(2)"
+     ]
+    }
+   }
+  }
+ ],
+ "same": [
+  {
+   "article": "B:9.10.8.1.",
+   "rules": [
+    "floor-fire-rating"
+   ],
+   "why": "Sentence (1) and the table, 45 minutes for floors, are the same. Quebec adds a second sentence on covering unrated light-frame floors, tested by its own rule here."
+  },
+  {
+   "article": "B:9.10.9.16.",
+   "rules": [
+    "separate-residential-suites",
+    "separate-residential-suites-storeys"
+   ],
+   "why": "Sentences (1) to (3), 45 minutes around a residential suite and 1 hour around a home on two or more storeys, are the same. Quebec only drops the reference to construction camps and changes Sentence (4), tested by the secondary suite rule."
+  },
+  {
+   "article": "B:9.10.19.4.",
+   "why": "Quebec only removed a cross-reference to a note. Permanent wiring, no switch, the 7 day battery and the battery-only allowance without electricity are the same."
+  },
+  {
+   "article": "B:9.8.4.1.",
+   "why": "Our reading of the PDF, not the code, differed: the rise table is the same: 125 to 200 mm for private stairs, 125 to 180 mm for public stairs."
+  },
+  {
+   "article": "B:9.8.4.2.",
+   "why": "The run table (255 to 355 mm private, at least 280 mm public) and the 25 mm limit on tread depth over run are word for word the same in the Quebec text. Our reading of the PDF ran this Article into the one before it and took the subsection heading for a new Article."
+  },
+  {
+   "article": "B:9.8.8.1.",
+   "rules": [
+    "guard-glazing"
+   ],
+   "why": "Sentences (6) to (8) on glass beside stairs and landings are the same (1 070 mm, 900 mm in a home, 1 m in public areas)."
+  },
+  {
+   "article": "B:9.31.4.1.",
+   "why": "Sentence (1) is the same: a kitchen sink, washbasin, tub or shower and toilet in every home with piped water. Quebec adds an allowance for a waterless compost toilet in an existing isolated home, which does not concern a new design."
+  },
+  {
+   "article": "B:9.15.3.4.",
+   "why": "Our reading of the PDF, not the code, differed: the footing size table is the same in both codes."
+  },
+  {
+   "article": "B:9.15.3.8.",
+   "why": "Our reading of the PDF, not the code, differed: footing thickness is the same: at least 100 mm, and at least the projection beyond the wall."
+  },
+  {
+   "article": "B:9.15.4.2.",
+   "why": "Our reading of the PDF, not the code, differed: the foundation wall thickness tables are the same in both codes."
+  },
+  {
+   "article": "B:9.23.10.1.",
+   "why": "Our reading of the PDF, not the code, differed: the stud size and spacing table is the same in both codes."
+  },
+  {
+   "article": "B:9.8.5.4.",
+   "why": "Our reading of the PDF, not the code, differed: the ramp slopes are the same: 1 in 10 outdoors and in residential buildings, 1 in 6 industrial, 1 in 8 elsewhere."
+  }
+ ],
+ "open": [],
+ "facts": {
+  "floor_has_direct_exit": {
+   "label": "The floor has an exit or a way out that leads directly outside",
+   "unit": "bool",
+   "type": "bool",
+   "kinds": [
+    "bedroom"
+   ]
+  },
+  "garage_floor_drain": {
+   "label": "The garage has a sump or retention pit that serves as a floor drain",
+   "unit": "bool",
+   "type": "bool",
+   "kinds": [
+    "garage"
+   ]
+  },
+  "over_crawl_space": {
+   "label": "The floor is over a crawl space",
+   "unit": "bool",
+   "type": "bool",
+   "kinds": [
+    "floor-type"
+   ]
+  }
+ }
+}

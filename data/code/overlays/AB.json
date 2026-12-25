@@ -1,0 +1,85 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "AB",
+ "level": "provincial",
+ "base": "clear-code/nbc2020-part9",
+ "code": "NBC 2023 Alberta Edition",
+ "title": "National Building Code 2023 Alberta Edition",
+ "source_url": "https://nrc-publications.canada.ca/eng/view/ft/?id=0316d953-0d55-4311-af69-cad55efec499&dsl=en",
+ "read": "2026-12-24",
+ "method": "Each national Article that a checker rule encodes and that Alberta changes was read in the official Alberta Edition beside the national text, sentence by sentence.",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "bedroom-escape",
+   "why": "Alberta adds Sentence 9.9.10.1.(6): if the bedroom escape window has security bars, they must open from the inside without keys, tools or special knowledge. The rest of the Article is the same.",
+   "set": {
+    "plain": "If the suite has no sprinklers, every bedroom needs at least one outside window or door that opens from the inside without keys, tools or know-how. In Alberta, security bars on that window must open the same way.",
+    "require": [
+     {
+      "fact": "has_escape_opening",
+      "is": true
+     },
+     {
+      "site": "That the window or door, and any security bars on it, open from the inside without keys, tools or special knowledge is checked on site."
+     }
+    ],
+    "source": {
+     "sentences": [
+      "(1)",
+      "(6)"
+     ]
+    }
+   }
+  },
+  {
+   "op": "remove",
+   "id": "part9-suite-size",
+   "why": "The Alberta Edition has no Subsection 9.1.2.: it sets no floor area limit for a secondary suite. The national limit of 80 m² and 80% of the main home does not apply."
+  }
+ ],
+ "same": [
+  {
+   "article": "A:1.3.3.3.",
+   "why": "Sentence (1) is the same: 3 storeys, 600 m² and the same list of uses. Alberta adds sentences that send work camps to its Part 10 and buildings near airports to its Part 11."
+  },
+  {
+   "article": "A:1.3.3.2.",
+   "why": "The Article is word for word the same in the Alberta Edition. Our reading of the PDF split it across a page break and filed it as new."
+  },
+  {
+   "article": "B:9.8.7.1.",
+   "why": "The table of handrails and the 750 mm reach are the same. Alberta adds \"or a house with a secondary suite\" to the exemption for short stairs; the checker already treats a stair in such a house as serving one home."
+  },
+  {
+   "article": "B:9.9.10.1.",
+   "rules": [
+    "bedroom-escape-size",
+    "bedroom-escape-well"
+   ],
+   "why": "Sentences (2) to (5), the 0.35 m² opening, 380 mm side and 760 mm window well clearance, are the same. Alberta only adds a sentence on security bars."
+  },
+  {
+   "article": "B:9.5.3.1.",
+   "why": "The sentences and the table are the same: 2.1 m in homes, 1.95 m in a secondary suite and 1.85 m under its beams and ducts. Only the layout of the table differs in the PDF."
+  },
+  {
+   "article": "B:9.15.3.4.",
+   "why": "Our reading of the PDF, not the code, differed: the footing size table is the same in both codes."
+  },
+  {
+   "article": "B:9.15.3.8.",
+   "why": "Our reading of the PDF, not the code, differed: footing thickness is the same: at least 100 mm, and at least the projection beyond the wall."
+  },
+  {
+   "article": "B:9.15.4.2.",
+   "why": "Our reading of the PDF, not the code, differed: the foundation wall thickness tables are the same in both codes."
+  },
+  {
+   "article": "B:9.15.4.6.",
+   "why": "Our reading of the PDF, not the code, differed: the sentence is the same: outside foundation walls rise at least 150 mm above finished ground."
+  }
+ ],
+ "open": [],
+ "facts": {}
+}

@@ -52,8 +52,10 @@
     return { cols, sql };
   }
 
-  function rulesetFor(data, place) {
-    return { id: 'clear-code/nbc2020-part9', title: 'Clear Code: Part 9 houses and small buildings (pilot), rules with a named part of the design', code: 'NBC 2020', based_on: 'National Building Code of Canada 2020, Part 9 (pilot)', url: 'https://openbuildingcode.ca/data/code/nbc2020-part9.json', valid_here: place && place.valid_here || 'unknown', amended_articles: place ? place.changed : [], doc: data.subset };
+  function rulesetFor(data, place, engine) {
+    // the national rules as they read in the model's province or territory, where its own values have been read (place.overlays)
+    const doc = engine && engine.localize && place && (place.overlays || []).length ? engine.localize(data.subset, place.overlays).doc : data.subset;
+    return { id: 'clear-code/nbc2020-part9', title: 'Clear Code: Part 9 houses and small buildings (pilot), rules with a named part of the design', code: 'NBC 2020', based_on: 'National Building Code of Canada 2020, Part 9 (pilot)', url: 'https://openbuildingcode.ca/data/code/nbc2020-part9.json', valid_here: place && place.valid_here || 'unknown', amended_articles: place ? place.changed : [], doc };
   }
   function zoningRuleset(data) {
     return data.zoning && { id: 'clear-code/zoning', title: 'Clear Code: zoning limits read from the model', code: 'Zoning', based_on: "The zone's by-law, as carried by the model's OpenBEP parameters", url: 'https://openbuildingcode.ca/data/code/zoning.json', valid_here: 'yes', doc: data.zoning };
@@ -80,7 +82,7 @@
     const notes = [];
     if (pl && pl.valid_here !== 'yes') notes.push(`No ${pl.name} ruleset is encoded yet: the checker runs the national Part 9 rules. ${pl.why} Results that rest on those articles are marked "changed here" and the decision is "refer" until a person checks them against the ${pl.name} code.`);
     else if (!pl) notes.push('The model does not name its province or territory (OB_Site_Region), so it was checked against the national code with no local changes.');
-    const rulesets = [rulesetFor(data, pl)];
+    const rulesets = [rulesetFor(data, pl, OBCEngine)];
     const z = zoningRuleset(data);
     if (z) rulesets.push(z);
     if (z && !parsed.elements.some(e => e.kind === 'home' && e.facts.zone_code !== undefined)) notes.push('The model does not name its zone (OB_Zoning_Zone), so the zoning rules were not checked. Start a project (openbuildingcode.ca/project.html) fills the zone and its limits.');
