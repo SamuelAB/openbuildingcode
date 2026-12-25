@@ -93,12 +93,14 @@ While rewriting the four national codes we logged 198 errors in their wording. T
 
 | Answer | Entries | What happened |
 |---|---|---|
-| Held up | 36 | The entry is right as written. |
+| Held up | 30 | The entry is right as written. |
 | Sharpened | 44 | The finding is real. The entry now names the exact Sentence or makes the stronger point. |
-| Corrected | 69 | Part of the entry was wrong or overstated. That part was removed, and many were lowered to low severity. |
-| Withdrawn | 49 | The finding failed: the code does say it, the reference is right, or no careful reader could get a different answer. |
+| Corrected | 74 | Part of the entry was wrong or overstated. That part was removed, and many were lowered to low severity. |
+| Withdrawn | 50 | The finding failed: the code does say it, the reference is right, or no careful reader could get a different answer. |
 
 The most common reasons an entry failed or shrank: an explanatory Note already answered the question, the Preface rule on "or" between Clauses settled it, a defined term was used, or the entry called a deliberate choice a slip. Entries that criticize a deliberate choice now say so.
+
+Then a second reader argued the other side. It defended each of the withdrawn entries and attacked each of the entries that had held up. It agreed with 48 of the 49 withdrawals and brought one back in a corrected form (CA-313). Of the 36 that had held up, it corrected four and withdrew two (CA-609 and CA-613): the first reader had looked at a low-resolution image of the page and taken "≥" and "≤" for ">" and "<". Any finding that turns on a printed sign is now checked on an enlarged image or in the text layer of the file. The table above shows the final counts.
 
 Each remaining entry shows the result of its second reading on the [bugs page](../bugs.html?kind=wording). Withdrawn entries are not deleted. They sit at the bottom of that page with what we said and why it failed, and in `data/issues.json` under `withdrawn`. `python3 tools/withdraw_bug.py --restore CA-306` puts one back, with the links from the rules that pointed to it.
 
