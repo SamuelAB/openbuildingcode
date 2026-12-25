@@ -1,0 +1,506 @@
+{
+ "key": "NL|paradise",
+ "doc": "Town of Paradise Development Regulations, 2016 (under the Urban and Rural Planning Act, 2000), copy in the provincial registry",
+ "adopted": "Adopted by council 11 July 2017 and approved with changes after a public hearing; signed and sealed 16 February 2018; in effect on publication of the notice of registration in the provincial Gazette",
+ "read_on": "2026-12-25",
+ "pages": 122,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.4; 3.4(c)",
+   "v": "The town's Building Regulations and Fire Regulations apply to the planning area, and 'the National Building Code of Canada, Fire Code of Canada, and all ancillary codes and regulations, shall also apply to the entire Planning Area'. No edition is named.",
+   "q": "The National Building Code of Canada, Fire Code of Canada, and all ancillary codes and regulations, shall also apply to the entire Planning Area",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.4; 3.4",
+   "v": "Yes. The code applies to the entire planning area, and an approval or permit is issued only for development that conforms to the Building Code standards. Nothing excepts houses.",
+   "q": "the standards set out in the Building Code and/or other ancillary codes, and any Building Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.17; 3.18; 3.20",
+   "v": "A development approval or building permit is valid for one year; once work has started it must be renewed every year until the development is complete. Plans may not be changed without council's approval, and the permit and plans stay on site. A permit for a temporary structure, such as a construction trailer, may run two years. Council may revoke a permit for non-compliance or error.",
+   "q": "A Development Approval and/or Building Permit is valid for one (1) year",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "year",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewed annually once work has started"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "4.2(2)(e); 4.2(2)(f)",
+   "v": "The regulations set no cladding rule for houses. For residential accessory buildings, other than greenhouses, the exterior cladding 'shall match or coordinate with the exterior siding of the main dwelling' and be residential in character. Quonset-style or steel accessory buildings may be permitted only in the Rural Residential zone, on lots over 3,600 m², at council's discretion.",
+   "q": "the exterior cladding of the Accessory Building shall match or coordinate with the exterior siding of the main dwelling on the Lot and shall be residential in character",
+   "t": [
+    {
+     "p": "cladding.accessory-matches-house",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "greenhouses"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2(1); 4.2(2)",
+   "v": "Residential accessory buildings: up to 5.2 m² combined footprint needs no approval; larger ones need council's approval, at least 1.2 m from any property boundary and 2.0 m from the main building, outside any easement, and not in front of the building line (6 m back from a flanking street on a corner lot; council may allow one under 90 m² in front, 15 m back and screened, after public notice). Footprint of all accessory buildings and height, by lot size: under 1,860 m², 7% of the lot or 70 m² if less, 4.0 m high; 1,860 to under 3,600 m², 70 m², 4.5 m; 3,600 m² and over, 90 m² (more after public notice and council review), 4.5 m. No human habitation, no vehicle repairs beyond minor maintenance, and no water or sewer service to an accessory building except for livestock.",
+   "q": "They shall not be located within 1.2 m from any property boundary and 2.0 m from the Main Building",
+   "t": [
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "buildings over 5.2 m²"
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 2.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.total-floor-area",
+     "op": "<=",
+     "val": 70,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "lots under 3,600 m²"
+     },
+     "except": "and at most 7% of the lot on lots under 1,860 m²"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 4.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "lots under 1,860 m²"
+     },
+     "except": "4.5 m on larger lots"
+    },
+    {
+     "p": "accessory.water-or-sewer-service",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "accessory buildings for livestock"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2(3)",
+   "v": "In the Residential Watershed zone an accessory building is limited to 45 m² or 7% of the lot, whichever is less, 4 m high, in the rear yard, 3 m from any building and 1.5 m from any boundary.",
+   "q": "The maximum floor area shall be 45 m 2 or 7% of the Lot Area whichever is lesser",
+   "t": [
+    {
+     "p": "accessory.total-floor-area",
+     "op": "<=",
+     "val": 45,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential Watershed (RWS)"
+     },
+     "except": "and at most 7% of the lot"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.11(3)",
+   "v": "The only rule is for non-conforming buildings: one may not be rebuilt or repaired for the same non-conforming use where 50% or more of its value has been destroyed, but a building zoned and used mainly as a residence may be repaired or rebuilt. An extension of up to 50% may be approved. The regulations set no deadline for repairing or demolishing a damaged building.",
+   "q": "shall not be reconstructed or repaired for Use in the same non-conforming manner where 50% or more of the value of that Building, structure or Development has been destroyed",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ]
+     },
+     "except": "residential buildings may be rebuilt"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.12 to 4.14",
+   "v": "A side yard kept clear of obstruction must be provided on the exposed sides of every building for maintenance; on residential lots at least 1.2 m stays unobstructed. No permanent building over any known easement. Chimney breasts, eaves, sills and cornices may project up to 1 m into the front yard; steps, porches, decks and verandas up to 2 m into the building line setback, with their steps up to 2 m more.",
+   "q": "No permanent Building shall be constructed over any known easement",
+   "t": [
+    {
+     "p": "setback.side-unobstructed",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "4.17",
+   "v": "The regulations do not require connection to town water or sewer. Where a private septic system is permitted, the provincial agency's approval is needed before the town issues a building permit. Where development relies on a well, a groundwater assessment may be required, and council must refuse the development if the yield is insufficient.",
+   "q": "Approval for on-site septic systems is required from the applicable provincial agency prior to the issuance of a Building Permit from the Town"
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.20; 4.28",
+   "v": "Except for public works and passive recreation such as trails, no development is 'generally' permitted within 15 m of the 1:100 flood plain of rivers or streams, within 30 m of the shoreline of lakes and ponds, or within 30 m of Octagon Pond. Council may require a floodplain analysis where no mapping exists. Residential lots near Topsail Bluff must be set back at least 30 m from the top of the bluff, more if a stability study shows a hazard. The regulations set no construction rule for buildings in a flood zone.",
+   "q": "no Development shall generally be permitted within 15 m of the 1:100 flood plain of rivers or streams, within 30 m of the shoreline of lakes and ponds",
+   "t": [
+    {
+     "p": "setback.flood-plain-1-in-100",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "'generally'; public works and passive recreation excepted"
+    },
+    {
+     "p": "setback.lake-or-pond-shoreline",
+     "op": ">=",
+     "val": 30,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "'generally'; public works and passive recreation excepted"
+    },
+    {
+     "p": "setback.top-of-bluff",
+     "op": ">=",
+     "val": 30,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "near Topsail Bluff"
+     }
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "4.23; 2 (definitions)",
+   "v": "A residential swimming pool (any structure able to hold water at least 91 cm deep, hot tubs excluded) must be in the rear yard, off easements, not under overhead power lines, at least 2.0 m from any property boundary, and the pool and deck area must be fully enclosed by a fence under the Town of Paradise Fence Regulations. The fence height is in those regulations, not here.",
+   "q": "The area surrounding the Swimming Pool and pool deck shall be fully enclosed by a fence",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "residential pools able to hold water 91 cm deep or more"
+     }
+    },
+    {
+     "p": "pool.setback",
+     "op": ">=",
+     "val": 2.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.24",
+   "v": "A heat pump, air conditioner, external fan or mini-split may not make more than 55 dBA at the property boundary. A heat pump, air conditioner or fan must be in the rear yard or the flanking-street side yard, at least 2.4 m from a side lot line and 3 m from a door or window of a dwelling next door, and a heat pump must sit on a concrete base. A mini-split may be in any yard, fixed to the main building or to a concrete base. After a noise complaint the unit must be inspected and certified by a qualified service company.",
+   "q": "shall not generate noise exceeding 55 dBA at the property boundary",
+   "t": [
+    {
+     "p": "heat-pump.noise-at-boundary",
+     "op": "<=",
+     "val": 55,
+     "unit": "dBA",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "heat-pump.setback-side",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "mini-splits may be in any yard"
+    },
+    {
+     "p": "heat-pump.distance-from-neighbour-opening",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "mini-splits"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2 (definitions); 9.19",
+   "v": "A modular or mini home is a transportable factory-built single detached dwelling that meets space standards substantially equal to the current National Building Code and the construction standards of the Canadian Standards Association, is 'supported on its own foundation', and is connected to piped water, sewer and utilities. The Residential Mini Home zone covers the existing mobile home parks: lot 336 m², frontage 12 m, building line 3.65 to 15 m, side yards 1.2 and 3.65 m, rear yard 3.65 m, coverage 33%, height 8 m. Subsidiary apartments are prohibited there, and not more than 10% of the units in the Elizabeth Park subdivision may be two-unit mobile homes. The regulations set no skirting or anchoring rule.",
+   "q": "which is designed to be transported to a modular home Lot, and subsequently supported on its own foundation",
+   "t": [
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "the definition requires CSA construction standards; no certificate is named"
+    },
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 336,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "mobile",
+       "house"
+      ],
+      "zone": "Residential Mini Home (RMH)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile",
+       "house"
+      ],
+      "zone": "Residential Mini Home (RMH)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9.10; 9.11; 9.12 (zone standards)",
+   "v": "Standards for a single dwelling. Residential Low Density: lot 580 m² (1,860 m² unserviced infill), frontage 18 m, building line 7.6 to 15 m, side yards 1.2 and 2.4 m, rear yard 9 m, coverage 45%, height 8 m. Residential Medium Density: lot 450 m², frontage 15.25 m, building line 7.6 to 15 m, side yards 1.2 and 2.4 m, rear yard 8 m, coverage 45%, height 8 m; semi-detached 270 m² and 9 m frontage per unit; row 180 m² and 6 m per unit. Residential High Density: lot 300 m², frontage 10 m, building line 6 to 15 m, side yards 1.2 m, rear yard 8 m, coverage 50%. The tables read give no minimum floor area for a dwelling.",
+   "q": "Minimum Lot Area m2 | 450 | 270 per d u | 180 per d u",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 580,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     },
+     "except": "1,860 m² for unserviced infill"
+    },
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 300,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential High Density (RHD)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 7.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "RLD and RMD"
+     },
+     "except": "and not more than 15 m"
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Low Density (RLD)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 45,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "RLD and RMD"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "RLD and RMD"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.15",
+   "v": "In new subdivisions, each lot must have a usable rear yard of at least 6 m; retaining walls are to be avoided where possible; drainage must not flood adjoining or downstream lots; the town may require a drainage easement at least 6 m wide outside the required yards.",
+   "q": "Each Lot shall have a useable Rear Yard of not less than 6 m"
+  }
+ ],
+ "notes": "This is a 122-page zoning-type regulation. Read here: sections 1, 3 and 4 for anything about how a building is built or placed, the definitions of modular/mini home and swimming pool, subdivision lot grading (6.15), and the zone standards of the Low, Medium and High Density and Mini Home residential zones. Not recorded: use lists, the other residential and commercial zones, signs, parking, livestock, home businesses and subdivision street design. The copy read has a few garbled lines in section 4.2(2)(i) and (j), which are not quoted. The town's Building Regulations and Fence Regulations are separate documents and were not read. The regulations have no rule on foundations, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings, and no minimum house size in the tables read."
+}

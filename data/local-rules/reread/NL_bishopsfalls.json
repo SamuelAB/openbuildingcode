@@ -1,0 +1,228 @@
+{
+ "key": "NL|bishopsfalls",
+ "doc": "Town of Bishop's Falls Regulations Manual: Building Construction Regulations 2014, Permits and Licences Processing Regulations (2009), Fence Regulations (2009, amended December 2016), Water and Sewer Service Connection Regulations (2010, amended May 2014)",
+ "adopted": "Building Construction Regulations adopted 16 September 2014 (public meeting 1351), in effect on adoption. Permits and Licences Processing Regulations and Fence Regulations enacted 2 July 2009. Water and Sewer Service Connection Regulations in force 15 June 2010",
+ "read_on": "2026-12-25",
+ "pages": 70,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "Building Construction Regulations 3(a); 4",
+   "v": "All buildings must be built in accordance with the National Building Code, defined as the National Building Code of Canada 'as published by the National Research Council of Canada and amended from time to time'. No edition is named. The clerk must keep the code available for the public to inspect during town hall hours.",
+   "q": "means the National Building Code of Canada as published by",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, as amended from time to time (no edition named)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "Building Construction Regulations 3(c); 4",
+   "v": "Yes. 'All buildings shall be constructed in accordance with the National Building Code', and a building is 'a structure built for residential or commercial purposes'.",
+   "q": "All buildings shall be constructed in accordance with the National Building Code",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Building Construction Regulations 6 to 8",
+   "v": "The town does not inspect. It 'shall not hire, engage, or appoint an Inspector' to check buildings against the by-law and the code, and no employee is empowered to inspect or approve buildings. Persons constructing buildings 'are solely responsible' for compliance. The clerk must advise every applicant to retain their own inspector.",
+   "q": "No employee shall be empowered, as part of his/her employment, to inspect or approve",
+   "t": [
+    {
+     "p": "municipal-inspection",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "Permits and Licences Processing Regulations 5(b)",
+   "v": "'At a minimum, foundations must be slab-on-grade or frost wall.' The text gives no material, depth or exception, and does not say whether it covers accessory buildings.",
+   "q": "At a minimum, foundations must be slab-on-grade or frost wall",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "slab-on-grade",
+      "frost wall"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "'at a minimum'; piers and posts are not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "Permits and Licences Processing Regulations 5(g)",
+   "v": "Backwater valves must be installed on sanitary sewer lines 'in accordance with the Canadian Plumbing Code and related revisions'.",
+   "q": "Backwater valves must be installed on sanitary sewer lines in accordance with the",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "Permits and Licences Processing Regulations 5(f), 5(h), 5(i); Water and Sewer Service Connection Regulations 4 to 13",
+   "v": "Weeping tile must not be connected to the sanitary sewer. The permit holder installs the water and sewer laterals, under the town's supervision and inspected by the public works department, to the provincial Municipal Water, Sewer and Roads Specifications Book. One water lateral and one sewer lateral per property unless the town approves otherwise. Shutoff valves must be accessible at all times. The owner maintains the part of the lateral on their property; the town never repairs freeze-ups.",
+   "q": "If applicable, Weeping Tile must not be connected to sanitary sewer",
+   "t": [
+    {
+     "p": "sewer-connection.weeping-tile-to-sanitary",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.inspected-before-backfill",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the text says laterals are inspected by the department; it does not name the backfill stage"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Permits and Licences Processing Regulations 4; 5(c) to 5(e)",
+   "v": "A development permit application must prove ownership and include design plans and specifications of the building, a sketch of its location relative to adjoining properties and power lines, and a water drainage plan. Distances (the text calls them easements): accessory buildings 5 feet from the property boundary and 10 feet from any existing building; new dwellings 10 feet from all property boundaries; extensions of existing dwellings 5 feet from all boundaries. Newfoundland Power must confirm the plans do not encroach on power line easements before the clerk issues the permit.",
+   "q": "For new dwellings, an easement of ten (10) feet from all property boundaries must be",
+   "t": [
+    {
+     "p": "setback.all-boundaries",
+     "op": ">=",
+     "val": 10,
+     "unit": "ft",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "new_only": true
+     },
+     "except": "5 feet for an extension of an existing dwelling, or for a new dwelling in an area developed on that basis"
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 5,
+     "unit": "ft",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 10,
+     "unit": "ft",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Fence Regulations 21 to 27",
+   "v": "A fence construction permit is required before erecting a fence (hedges, shrubs and the part of a retaining wall above ground count as fences). Maximum height 1.22 m from the street line to the building line and 2.5 m from the building line to the rear property line; council may allow more. No fence may obstruct the view of traffic. Electric and barbed wire fences need council's approval by permit. The owner must keep the fence structurally sound and looking as the permit stipulates.",
+   "q": "The maximum height of a fence from the building line to the rear property line shall not exceed",
+   "t": [
+    {
+     "p": "fence.height-front",
+     "op": "<=",
+     "val": 1.22,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "council may allow more"
+    },
+    {
+     "p": "fence.height-rear",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "council may allow more"
+    },
+    {
+     "p": "fence.electric-or-barbed-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless council approves by permit"
+    }
+   ]
+  }
+ ],
+ "notes": "The town publishes one 70-page manual holding all its regulations. Read here: the Building Construction Regulations 2014, the Permits and Licences Processing Regulations, the Fence Regulations and the Water and Sewer Service Connection Regulations, each in full. Section numbers restart in each regulation, so each rule names its regulation. The manual also holds the Municipal Development Standards Regulations 2011 (roads and services in subdivisions) and a copy of the provincial Occupancy and Maintenance Regulations (CNLR 1021/96), which are not town building rules for a new house and are not recorded; the remaining regulations (animals, litter, snow, taxis, noise, waste, business) do not concern buildings. The town's Land Use Zoning, Subdivision and Advertisement Regulations are a separate document and were not read. Nothing read has a rule on concrete block, alarms, sprinklers, party walls, cladding, excavation fences, damaged or vacant buildings, or mobile homes."
+}
