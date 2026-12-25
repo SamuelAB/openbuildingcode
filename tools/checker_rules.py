@@ -111,8 +111,8 @@ SET = {
  'foundation-wall-thickness': {'applies_to': ['foundation-wall'], 'when': [{'fact': 'wall_height', 'max': 3000}], 'require': [
    {'fact': 'wall_thickness', 'min': 150, 'only_if': [{'fact': 'foundation_material', 'is': 'concrete'}]},
    {'fact': 'wall_thickness', 'min': 140, 'only_if': [{'fact': 'foundation_material', 'is': 'block'}]},
-   {'test': {'any': SOIL_CONCRETE}, 'only_if': [{'fact': 'foundation_material', 'is': 'concrete'}, {'fact': 'wall_thickness', 'min': 150}], 'fact': 'soil_height', 'say': 'no more soil against the wall than the table allows for its thickness'},
-   {'test': {'any': SOIL_BLOCK}, 'only_if': [{'fact': 'foundation_material', 'is': 'block'}, {'fact': 'wall_thickness', 'min': 140}], 'fact': 'soil_height', 'say': 'no more soil against the wall than the table allows for plain block, or reinforced block'}]},
+   {'test': {'any': SOIL_CONCRETE}, 'only_if': [{'fact': 'foundation_material', 'is': 'concrete'}, {'fact': 'wall_thickness', 'min': 150}], 'fact': 'soil_height', 'say': 'at most 1 400 mm of soil against a 150 mm wall, 2 100 mm against 200 mm and 2 300 mm against 250 mm where the floor above holds the top of the wall, or 800, 1 200 and 1 400 mm where it does not. Some wall heights and stronger concrete allow more'},
+   {'test': {'any': SOIL_BLOCK}, 'only_if': [{'fact': 'foundation_material', 'is': 'block'}, {'fact': 'wall_thickness', 'min': 140}], 'fact': 'soil_height', 'say': 'reinforced block, or at most 800 mm of soil against 140 mm block, 1 200 mm against 190 mm, 1 800 mm against 240 mm and 2 200 mm against 290 mm where the floor above holds the top of a wall up to 2 500 mm high, or 600, 900, 1 200 and 1 400 mm where it does not'}]},
  'wood-columns': {'applies_to': ['column'], 'when': [{'fact': 'column_material', 'is': 'wood'}], 'overridden_by': ['garage-columns'], 'require': [
    {'test': {'any': [{'all': [{'fact': 'column_round', 'is': False}, {'fact': 'column_width', 'min': 140}]}, {'fact': 'column_width', 'min': 184}, {'fact': 'column_calculated', 'is': True}]}, 'fact': 'column_width',
     'say': 'at least 140 × 140 mm, or 184 mm round, unless calculated'},
@@ -143,7 +143,7 @@ SET = {
     'fact': 'subfloor_thickness', 'say': 'plywood of 18.5 mm on joists up to 600 mm apart, 15.5 mm up to 500 mm, 12.5 mm under an underlay or topping up to 400 mm or under 19 mm wood strip flooring, or a panel stamped for the spacing'},
    WIDEST, {'site': 'The panel stamp, tongue-and-groove edges and nailing are checked on site. OSB of the weaker grade is slightly thicker. Where the model gives no spacing, supports are taken to be no more than 600 mm apart, the widest the table covers.'}]},
  'studs': {'applies_to': ['wall-type'], 'when': [{'fact': 'exterior', 'is': True}, {'fact': 'framing', 'present': True}, {'fact': 'framing', 'is': 'wood'}, {'fact': 'floors_supported', 'present': True}, {'fact': 'floors_supported', 'max': 3}], 'require': [
-   {'test': {'any': STUDS}, 'fact': 'framing_depth', 'say': 'the stud size and spacing the table asks for under this many floors'},
+   {'test': {'any': STUDS}, 'fact': 'framing_depth', 'say': '89 mm studs at most 600 mm apart under a roof alone, 400 mm under 1 floor and 300 mm under 2 floors, or 140 mm studs at most 600 mm apart under 1 floor, 400 mm under 2 and 300 mm under 3'},
    {'site': 'Inside loadbearing walls, double studs at openings and corner studs are checked on the framing plan and on site.'}]},
  'wall-sheathing': {'applies_to': ['wall-type'], 'when': [{'fact': 'exterior', 'is': True}, {'fact': 'framing', 'present': True}, {'fact': 'framing', 'is': 'wood'}, {'fact': 'sheathing_thickness', 'present': True}], 'require': [
    {'test': {'any': [{'fact': 'sheathing_thickness', 'min': 7.5}, {'all': [{'fact': 'sheathing_thickness', 'min': 6}, {'fact': 'support_spacing', 'max': 400}]}, RATED]}, 'fact': 'sheathing_thickness',
