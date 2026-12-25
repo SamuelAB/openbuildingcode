@@ -1,0 +1,450 @@
+{
+ "key": "QC|villemarie",
+ "doc": "Règlement de construction no 351 (12 April 1994), copy updated to 28 April 2023, published by the regional county municipality of Témiscamingue",
+ "adopted": "Signed 12 April 1994; updated to 28 April 2023 (article 4.18 affected by by-law 595)",
+ "read_on": "2026-12-25",
+ "pages": 11,
+ "articles": 40,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4.1",
+   "v": "The National Building Code is an integral part of the by-law. No edition or year is named. Additions, modifications and amendments affecting the code after the by-law's coming into force 'will apply' in Ville-Marie; the article does not say a council resolution is needed.",
+   "q": "Le Code national du bâtiment (CNB) fait partie intégrante du présent règlement. Les",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code, no edition named; later changes apply",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4.1",
+   "v": "The National Building Code is part of the by-law with no exemption for houses or small buildings.",
+   "q": "d'affecter celui-ci, après l'entrée en vigueur du présent règlement, s'appliqueront sur",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2, 4.3",
+   "v": "Every building must be built so as not to compromise public safety. Every owner must keep a building in good repair and clean, as to appearance, safety and hygiene; failing that, the council may take the measures provided by the by-law or the law.",
+   "q": "Tout propriétaire d'un bâtiment devra le maintenir en bon état de conservation et de"
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.4, 4.5",
+   "v": "Rebuilding or repairing a building destroyed, dangerous or having lost at least 75% of its assessed value must conform to the by-laws in force at that time. Where a building is destroyed in whole or part, the owner must demolish or repair it; the work must begin within 120 days of the damage, extended by 90 days if the loss occurs between 1 November and 1 April, and needs a permit. If the owner demolishes, the lot must be cleared of debris and levelled within 15 days of the start of the demolition. Meanwhile the building must be protected by barricades that keep the public out.",
+   "q": "démolition devront commencer dans les 120 jours de la date à laquelle les",
+   "n": 120,
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 120,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "plus 90 days if the loss occurs between 1 November and 1 April"
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the start of the demolition"
+     }
+    },
+    {
+     "p": "damaged-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.6",
+   "v": "Any unoccupied or unfinished construction must be properly closed or barricaded so as to bar access and prevent accidents.",
+   "q": "Toute construction inoccupée ou inachevée doit être convenablement close ou",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.7",
+   "v": "Every main residence must have continuous foundations of stone, concrete or cement blocks, or other approved materials. No main construction may sit on piers of stone, concrete, brick or wood, except mobile homes. Seasonal residences and cottages meant to be lived in for a short period may be built on piers of concrete, brick or wood, provided the gaps between the piers are closed with lattice or another material approved by the building inspector.",
+   "q": "Toute résidence principale doit avoir des fondations continues de pierre, de béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "stone",
+      "concrete",
+      "concrete block",
+      "other approved materials"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main residences"
+     },
+     "except": "mobile homes; seasonal residences and cottages may sit on piers of concrete, brick or wood with the gaps closed"
+    },
+    {
+     "p": "foundation-type.piers",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main constructions"
+     },
+     "except": "mobile homes; seasonal residences and cottages"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.7",
+   "v": "Cement (concrete) block is expressly allowed for the continuous foundations of a main residence, with stone and concrete.",
+   "q": "ou de blocs de ciment ou autres matériaux approuvés. Aucune construction",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "4.7",
+   "v": "Every foundation of a residence must be waterproof and sit at a depth protected from frost. No depth in metres is given.",
+   "q": "Toute fondation d'une résidence doit être à l'épreuve de l'eau et assise à une"
+  },
+  {
+   "s": "foundation-wall",
+   "art": "4.7",
+   "v": "The thickness of the foundation walls must be at least equal to the thickness of the walls they support. No minimum in millimetres is given.",
+   "q": "profondeur à l'abri du gel. L'épaisseur des murs de fondation doit être au moins"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.8",
+   "v": "The unused foundations of a building burned or otherwise destroyed, moved or demolished must be surrounded by a solid (not openwork) fence at least 1.5 m (5 feet) high; the owner has 2 days to do so. Within 2 months, the lot must be cleaned of all debris and the open excavations filled to ground level. Wells, in use or not, must have a cover or other safety device.",
+   "q": "ou démoli, doivent être entourées d'une clôture non ajourées d'au moins 1,5 mètre",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations of a destroyed, moved or demolished building"
+     }
+    },
+    {
+     "p": "excavation-fence.within",
+     "op": "<=",
+     "val": 2,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation.filled-within",
+     "op": "<=",
+     "val": 2,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.9",
+   "v": "Every septic installation must conform to the Ministry of the Environment's requirements and the provincial regulation on isolated dwellings. Occupying a lot not served by a sewer, temporarily or permanently, is allowed only if it has a conforming septic installation approved by the building inspector.",
+   "q": "L'occupation temporaire ou permanente d'un terrain, non desservi par un service"
+  },
+  {
+   "s": "sewer-connection",
+   "art": "4.10",
+   "v": "It is strictly forbidden to connect any foundation drain (French drain), installed around a building's foundations or elsewhere, any roof drain or other drain, to a private sanitary sewer pipe that connects to the municipal sanitary system. Connecting street catch basins or ditches receiving runoff to the sanitary sewer is also forbidden.",
+   "q": "Il est strictement interdit à toute personne de raccorder tout drain agricole (drain",
+   "t": [
+    {
+     "p": "sewer-connection.foundation-drain-to-sanitary",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.roof-drain-to-sanitary",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "4.10",
+   "v": "A roof drain may not be connected to a private sanitary sewer pipe that joins the municipal sanitary system. Nothing is said about where roof water must go.",
+   "q": "français), installé au pourtour des fondations d'un bâtiment ou ailleurs, tout drain de",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "4.10",
+   "v": "The French drain of every new residence must be connected to a pump or a sump, or be able to drain into a ditch.",
+   "q": "Le drain français de toute nouvelle résidence devra être relié à une pompe, à un",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new residences",
+      "new_only": true
+     },
+     "except": "or a sump, or drainage to a ditch"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.11",
+   "v": "The architecture of any building built, rebuilt or modified must be 'of a style appropriate to the zone' where it stands. No criteria are given.",
+   "q": "L'architecture de tout bâtiment construit, reconstruit ou modifié devra être d'un style"
+  },
+  {
+   "s": "party-wall",
+   "art": "4.12",
+   "v": "Where 2 buildings are contiguous, they must be separated by a party fire wall built of stone, concrete, cement blocks or solid brick. No fire-resistance rating is given; the materials are fixed.",
+   "q": "coupe-feu construit en pierre, béton, en blocs de ciment ou en brique solide.",
+   "t": [
+    {
+     "p": "party-wall.firewall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "between 2 contiguous buildings"
+     }
+    },
+    {
+     "p": "party-wall.material",
+     "op": "in",
+     "val": [
+      "stone",
+      "concrete",
+      "concrete block",
+      "solid brick"
+     ],
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "between 2 contiguous buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.13, 4.14",
+   "v": "Each dwelling of a multi-unit residence must be accessible without passing through another dwelling. Exterior stairs leading to a level higher than the ground floor are prohibited on the facade and on the sides of a building; metal fire escapes are allowed on the sides and rear.",
+   "q": "Les escaliers extérieurs conduisant à un niveau plus élevé que le rez-de-chaussée,",
+   "t": [
+    {
+     "p": "exterior-stairs-to-upper-storeys.front-or-side",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "metal fire escapes on the sides and rear"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.15",
+   "v": "Cellars must be ventilated by vents or other devices approved by the building inspector. The lower level of cellar or basement windows must be above the finished level of the centre of the street, or placed so as to avoid any water infiltration.",
+   "q": "Les caves doivent être ventilées par des soupiraux ou autres dispositifs approuvés"
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.16",
+   "v": "Every owner of a new dwelling, or who alters, converts or enlarges a dwelling, must equip it with a smoke detector conforming to CSA standards. Dwellings existing before the by-law came into force also had to have one within 12 months. Inspection is the fire department's responsibility. Number, location and power source are not specified.",
+   "q": "un logement doit équiper ce logement d'un détecteur de fumée conforme aux",
+   "n": 12,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.existing-conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "existing dwellings, from the coming into force"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "4.17",
+   "v": "Nobody in charge of a building may let snow or ice build up on it where it can become a public danger. No snow guard is required.",
+   "q": "charge d'un édifice, de laisser accumuler de la neige ou de la glace sur un édifice"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.18",
+   "v": "Every owner of a property served or to be served by a municipal sewer must install a safety valve (backwater valve) for each dwelling. Dwellings existing before the by-law also had to have one within 12 months. Failing that, the town is not liable for damage from sewer backup. A note says by-law 595 changed this: for a building already standing on 19 April 2023, article 4.18 keeps applying until the work to meet by-law 595 is done or until the end of the one-year delay in article 10 of by-law 595. By-law 595 itself is not in the copy read.",
+   "q": "d'égout municipal doit y installer une soupape de sûreté (clapet) pour chaque",
+   "n": 12,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "properties served or to be served by a municipal sewer; one per dwelling"
+     },
+     "except": "now governed by separate by-law 595 (not read)"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2",
+   "v": "Fines: at least $100 and at most $1,000, with imprisonment of at most one month for failure to pay within 15 days. Each day of a continuing offence is a separate offence.",
+   "q": "commet une infraction et est passible d'une amende d'au moins 100 $ avec ou sans"
+  }
+ ],
+ "notes": "Read in full from the copy published by the regional county municipality (11 pages), updated to 28 April 2023. The by-law dates from 1994 and has no articles on fortification, cameras, gates or lighting. Backwater valves are now also governed by by-law 595, which is separate and was not read. The by-law has no rule on carbon monoxide alarms, sprinklers, wood stoves, guards, ceiling height, bedroom windows, insulation, radon, factory-built homes, mobile home installation, cladding, building shape, finishing deadlines, pool fences, water fixtures, exposed foundations, street numbers or house size."
+}
