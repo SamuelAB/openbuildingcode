@@ -1,0 +1,1113 @@
+{
+ "key": "QC|farnham",
+ "doc": "Règlement 718 de construction (administrative consolidation, last updated 19 May 2026, with amendment 718-1), replacing by-law 457",
+ "adopted": "2 September 2025; in force 21 October 2025; amended by 718-1, in force 19 May 2026",
+ "read_on": "2026-12-25",
+ "pages": 28,
+ "articles": 120,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.1.3, 2.2.1.1",
+   "v": "None is adopted. The by-law, rewritten in 2025, does not make the Quebec Construction Code or the National Building Code part of it. The Quebec Construction Code is named once, as the standard an engineer-approved alternative foundation must follow. In place of a code the by-law writes out its own rules for dwellings: room heights, door sizes, glazing, bedroom windows, stairs, ramps, handrails and guards.",
+   "q": "*Code de construction du Québec.*",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted; the by-law sets its own dwelling rules",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.3.4",
+   "v": "No building code is applied to houses by this by-law. Every owner, occupant or person doing work must carry out all work in conformity with the by-law, whether or not a permit is required.",
+   "q": "a) Réaliser tous travaux, occupations ou interventions en conformité avec le présent règlement et toute",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2.1.1.1, 2.1.2.1, 2.1.4.1",
+   "v": "Every main building inside the urban perimeter and served by the municipal network must be connected to the water main, with a shut-off valve just inside the building (and one per suite in buildings of two or more dwellings), and to the sewer. Where sanitary and storm sewers are separate, the connections must be separate and no rainwater may go to the sanitary sewer. Private sewer pipes must slope at least 1 cm per metre with sealed joints. Lots not served must use installations that comply with the Environment Quality Act.",
+   "q": "a) Tout bâtiment principal situé dans le périmètre urbain et desservi par le réseau municipal doit être",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building in the urban perimeter served by the municipal network"
+     }
+    },
+    {
+     "p": "sewer-pipe.slope",
+     "op": ">=",
+     "val": 1,
+     "unit": "cm/m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.1.2, 2.1.2.2 to 2.1.2.4",
+   "v": "New residential construction must provide the place and piping for a water meter at the owner's cost. Gas stations and repair garages need a CSA-approved grease separator on the lot before connecting to the sewer, and restaurants one inside the building. Since May 2026, a new or enlarged main building for six or more dwellings or for commercial, industrial or institutional use must limit runoff released to the municipal sewer to 10 L/s per hectare for a ten-year rain and 30 L/s per hectare for a hundred-year rain, with a flow regulator at the connection and an engineer's report.",
+   "q": "du site, doit être d’un maximum de 10 litres/seconde/hectare pour une pluie de dix ans et de",
+   "t": [
+    {
+     "p": "stormwater.release-rate-10-year",
+     "op": "<=",
+     "val": 10,
+     "unit": "L/s/ha",
+     "applies": {
+      "use": [
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "six dwellings or more; new building or extension"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.1.3.1 to 2.1.3.4",
+   "v": "In every new main building the number of check valves required to avoid any water damage must be installed. A valve must close automatically and tightly, be smooth inside, stay accessible and in working order, and be made of non-corroding metal or PVC. The article is written for new buildings only.",
+   "q": "Dans tout nouveau bâtiment principal doit être installé le nombre de clapets antiretours requis, de façon à",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.2.1.1, 2.2.1.2",
+   "v": "A main building, or an extension of more than 20 m², must rest on continuous foundations with suitable footings, protected from frost. An extension of 20 m² or less may be on piles, stilts or a continuous foundation. Any other accessory construction attached to the main building of more than 20 m², other than a veranda, needs continuous foundations; a veranda or attached accessory construction of 20 m² or less may be on piles or stilts. Any other type of foundation may be accepted if approved by an engineer and in accordance with the Quebec Construction Code. Monolithic concrete must be used for concrete slabs and continuous foundations with footings; piles and stilts must be wood, concrete, stone, steel or similar.",
+   "q": "Le béton monolithe doit être utilisé pour les dalles de béton ou les fondations continues avec empattement.",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "continuous monolithic concrete with footings",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building or extension over 20 m2"
+     },
+     "except": "another type approved by an engineer"
+    },
+    {
+     "p": "foundation.continuous-below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building or extension over 20 m2"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2.1.2, 4.1.1.1",
+   "v": "Not named for ordinary lots, but excluded in effect: continuous foundations must be monolithic concrete unless an engineer approves another type. In the floodplain, concrete block foundations are expressly prohibited.",
+   "q": "d) Les fondations en blocs de béton sont prohibées;",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain"
+     }
+    },
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building or extension over 20 m2"
+     },
+     "except": "another type approved by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.2.1.1",
+   "v": "Foundations must be protected from frost. No depth in metres is given.",
+   "q": "des fondations continues avec empattements appropriés, à l’abri du gel;"
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "2.2.1.1",
+   "v": "A garage detached from the main building must rest on a concrete slab or a continuous foundation with footings protected from frost. A carport must rest on piles, stilts or a continuous foundation.",
+   "q": "c) Un garage détaché du bâtiment principal doit reposer sur une dalle de béton ou sur une fondation",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous foundation below frost"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garage"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "2.2.1.3",
+   "v": "The visible part of the foundations must be covered with parging.",
+   "q": "La partie visible des fondations doit être recouverte de crépi.",
+   "t": [
+    {
+     "p": "foundation-exposed.covered",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "2.2.1.4, 2.2.1.5",
+   "v": "Measured from the centre of any public road next to the lot: openings (doors, windows) must be at least 380 mm above it; a garage door sill not at basement level at least 300 mm above it; the top of the foundation wall at least 300 mm and at most 2,000 mm above it. An opening may be lower if it has a window well.",
+   "q": "Hauteur minimale de 300 mm et maximale de 2 000 mm au-dessus du centre de la voie publique",
+   "n": 300,
+   "t": [
+    {
+     "p": "foundation-top-above-street",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "foundation-top-above-street",
+     "op": "<=",
+     "val": 2000,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "openings-above-street",
+     "op": ">=",
+     "val": 380,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "opening with a window well"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "2.2.1.4",
+   "v": "The basement slab of a main building must be at least 600 mm above the highest sewer pipe.",
+   "q": "Hauteur minimale de 600 mm au-dessus de la conduite d'égout la plus élevée",
+   "n": 600,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 600,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement slab of a main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "2.2.1.6, 2.2.2.1 to 2.2.2.5",
+   "v": "Every main building with a basement or crawl space below the level of any surrounding ground must have a foundation (French) drain. A sump is not required in every case: the rules apply 'when the foundation drain is connected to a retention pit with a sump pump'. Then the pit must be inside the building at the lowest floor, one-piece PVC-DWV or fibreglass and watertight; the pump submersible, at least 1/3 HP; the discharge pipe ABS-DWV, at least 38 mm; the water may never be discharged onto a driveway, a parking space or directly to the public road, and must be spread on the ground toward the road or into an underground catch basin on the property. The pit needs a cover of 6 mm steel, cast iron or reinforced fibreglass, or 13 mm plywood.",
+   "q": "La pompe d'assèchement doit être de type submersible, doit avoir une puissance d'au moins 1/3 HP et doit",
+   "n": 0.33,
+   "t": [
+    {
+     "p": "foundation-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building with a basement or crawl space below surrounding ground"
+     }
+    },
+    {
+     "p": "sump-pump.power",
+     "op": ">=",
+     "val": 0.33,
+     "unit": "HP",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where the foundation drain goes to a sump"
+     }
+    },
+    {
+     "p": "sump-pump.discharge-pipe",
+     "op": ">=",
+     "val": 38,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where the foundation drain goes to a sump"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3.1.1 to 2.3.1.4",
+   "v": "For a new main building or after a roof renovation: an access hatch is required to every attic or roof space of at least 3 m² and 1 m wide, measuring at least 550 by 900 mm, or 500 by 700 mm if it serves a single dwelling. Solar collectors may be installed on a main building's roof, parallel to the roof and projecting at most 0.3 m.",
+   "q": "La trappe exigée à l’article 2.3.1.2 doit mesurer au moins 550 x 900 mm; toutefois, ces dimensions peuvent",
+   "t": [
+    {
+     "p": "attic-hatch.size",
+     "op": ">=",
+     "val": "500 x 700",
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "attic of at least 3 m2 serving one dwelling",
+      "new_only": true
+     }
+    },
+    {
+     "p": "solar-collectors.projection",
+     "op": "<=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "2.3.2.1 to 2.3.2.3",
+   "v": "Every main building must have a gutter. Inside the urban perimeter it is forbidden to send gutter and downspout water directly to the sanitary sewer, the storm sewer, a ditch, the road or a watercourse. Gutter and downspout water must be discharged on the surface at least 1.5 m from the main building, avoiding seepage toward the French drain. A sloped roof over basement window wells must have a gutter that keeps it from dripping into them. Flat roofs drain by roof drains to the storm sewer or to retention devices.",
+   "q": "Les eaux des gouttières et des descentes de toit doivent être déversées en surface et à au moins 1,5 m du",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-storm-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "urban perimeter"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.3.2.4",
+   "v": "Any building with a sloped roof that could shed snow and ice toward the public road or a public parking area must have snow guards attached to the wall or roof.",
+   "q": "un stationnement public, dois être pourvu de garde-neige attaché au mur ou à la toiture de manière à",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed onto a public road or public parking"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.4.1.1 to 2.4.3.2",
+   "v": "Every dwelling must have running water, at least a sink or basin, a bath or shower and a toilet; a laundry or a space for one (shared laundries are allowed); hot water from a central or individual water heater; and permanent heating in every habitable room. A floor drain is required in the basement of a dwelling unless gravity drainage is impossible. Every bathroom, washroom and kitchen needs an exhaust fan; a window never counts as one.",
+   "q": "Chaque logement doit être muni d’un ventilateur extracteur d’odeurs pour chaque salle d’eau et chaque salle",
+   "t": [
+    {
+     "p": "bathroom.exhaust-fan",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "kitchen.exhaust-fan",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "basement.floor-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "where gravity drainage is impossible"
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "2.5.1.2, 2.5.1.3",
+   "v": "For residential main buildings the minimum ceiling height is 2.1 m in living rooms, dining rooms, kitchens, bedrooms, bathrooms above grade, corridors and entrances, over the area of the room or a set minimum area (10 m² living room, 5.2 m² dining, 3.2 m² kitchen, 4.9 m² main bedroom, 3.5 m² other bedrooms, 2.2 m² bathroom), whichever is less. Other finished rooms and spaces need 2.3 m. An unfinished basement needs 2.0 m of clear passage under beams and in circulation areas. The height above and below a mezzanine must be at least 2.1 m.",
+   "q": "| Salle de séjour | 2,1 |",
+   "n": 2.1,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "living room, dining room, kitchen, bedrooms, bathrooms, corridors"
+     }
+    },
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "other finished rooms and spaces"
+     }
+    },
+    {
+     "p": "ceiling-height.unfinished-basement-passage",
+     "op": ">=",
+     "val": 2.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.6.1.1 to 2.6.1.4, 2.6.2.1, 2.6.2.3",
+   "v": "Door openings in a dwelling must take doors at least 810 mm wide by 1,980 mm high at the entrance, at stairs to a finished level, at one outside access to the basement and at a utility room; 610 mm for walk-in closets, bathrooms and rooms off a 710 mm corridor; 760 mm for other rooms and outside balconies. Minimum glazing: 10% of the floor area served for living and dining rooms, 5% for bedrooms and other finished rooms; no window is required in a kitchen, laundry or toilet room with electric lighting. Windows between heated and unheated space or the outside must have a storm window or double glazing.",
+   "q": "| · Logement ou habitation comportant un logement additionnel (entrée exigée) | 810 | 1 980 |",
+   "t": [
+    {
+     "p": "entrance-door.width",
+     "op": ">=",
+     "val": 810,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "door.height",
+     "op": ">=",
+     "val": 1980,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "glazing.living-rooms",
+     "op": ">=",
+     "val": 10,
+     "unit": "% of floor area",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "glazing.bedrooms",
+     "op": ">=",
+     "val": 5,
+     "unit": "% of floor area",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "windows.double-glazed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "between heated space and unheated space or outside"
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "2.6.2.2",
+   "v": "Unless a bedroom door opens directly outside or the suite is sprinklered, every bedroom must have at least one outside window that opens from inside without removing a sash or using hardware, with a clear opening of at least 0.35 m² and no dimension under 380 mm.",
+   "q": "0,35 m<sup>2</sup>, sans qu’aucune dimension ne soit inférieure à 380 mm.",
+   "n": 0.35,
+   "t": [
+    {
+     "p": "bedroom-window.clear-opening",
+     "op": ">=",
+     "val": 0.35,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "bedroom door opening directly outside, or sprinklered suite"
+    },
+    {
+     "p": "bedroom-window.min-dimension",
+     "op": ">=",
+     "val": 380,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "bedroom door opening directly outside, or sprinklered suite"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.7.1.1 to 2.7.2.2",
+   "v": "Tread depth and riser height must be constant within a flight. An exit stair or a stair used by the public must be at least 900 mm wide; an exit stair serving one dwelling, and at least one stair between two levels of a dwelling, at least 860 mm. Winders in a dwelling must each turn 30° or 45°, turn no more than 90° in all, with one set per storey. Landings are required at the top and bottom of each interior flight and wherever a door opens onto a stair, with listed exceptions. Maximum ramp slope is 1 in 10 for dwellings and for any exterior pedestrian ramp.",
+   "q": "c) Entre deux niveaux successifs d’un logement, il doit y avoir au moins un escalier d’une largeur",
+   "t": [
+    {
+     "p": "stairs.width",
+     "op": ">=",
+     "val": 860,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "stair between two levels of a dwelling"
+     }
+    },
+    {
+     "p": "ramp.slope",
+     "op": "<=",
+     "val": 0.1,
+     "unit": "ratio",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "2.6.1.4, 2.7.3.1 to 2.7.4.4",
+   "v": "Any surface accessible for other than maintenance (outside landings, porches, balconies, mezzanines, galleries, raised walkways) must have a guard on each side not protected by a wall where the drop exceeds 600 mm; outside stairs of more than six risers and ramps need guards on open sides where the drop exceeds 600 mm. Guards must be 1,070 mm high, except at least 900 mm for a porch, terrace, landing or balcony no more than 1,800 mm above finished ground serving a single dwelling, and at least 900 mm inside a dwelling. Openings must not pass a 100 mm sphere (200 mm in industrial buildings). A guard protecting a level more than 4.2 m above the adjacent level must have nothing climbable between 140 mm and 900 mm. Handrails are required on at least one side of a stair under 1,100 mm wide and both sides if wider, at a height of 865 to 1,070 mm, with 50 mm clear of the wall; none is required for a dwelling stair of up to two risers or an outside stair of up to three risers serving one dwelling.",
+   "q": "a) Sous réserve des paragraphes b) à d), tous les garde-corps, y compris ceux des balcons, doivent avoir",
+   "n": 1070,
+   "t": [
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 1070,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "drop over 600 mm"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 900,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "porch, landing or balcony at most 1,800 mm above ground serving one dwelling; inside a dwelling"
+     }
+    },
+    {
+     "p": "guards.opening",
+     "op": "<=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "handrail.height",
+     "op": ">=",
+     "val": 865,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "handrail.height-max",
+     "op": "<=",
+     "val": 1070,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.8.1.1 to 2.8.2.2",
+   "v": "The floor of a garage inside or attached to a dwelling must drain to a sump or retention pit. The shared wall of a garage attached to a residence must have a vapour barrier that stops gases entering the residence, and a service door in it must be self-closing, gas-tight and without any opening. A chimney or flue projecting from an exterior wall must be covered in stone, brick, stucco, wood or aluminium siding or an equivalent. Concrete block chimneys are prohibited in the town.",
+   "q": "Les cheminées en bloc de béton sont prohibées sur le territoire de la Ville.",
+   "t": [
+    {
+     "p": "chimney.concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "garage-door-to-dwelling.self-closing",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "attached garage"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fire-access",
+   "art": "2.9.1.1, 2.9.1.2",
+   "v": "A fire access route to a street, private road or yard is required: at least 6 m wide, with a turning radius of at least 12 m and a clear height of at least 5 m, paved and built to carry fire trucks, with a turning circle for any dead end longer than 90 m, and reaching the fire department connections. (The sentence opens 'Tout doit avoir un accès', with the subject missing in the copy.) Basements not sprinklered with a dimension over 25 m, other than those serving a single dwelling, need direct access to the outside on at least one street.",
+   "q": "a) Une largeur minimale de 6 m;",
+   "n": 6
+  },
+  {
+   "s": "other",
+   "art": "3.1.1.1 to 3.1.1.4",
+   "v": "New or altered private seniors' residences: electric smoke alarms in corridors near bedrooms, on every storey and in every bedroom; gas detectors where gas is used; exit routes lit day and night; handrails on both sides of corridors at 800 to 965 mm; lever handles; grab bars at toilets, baths and showers; a call system in bathrooms; emergency lighting; a dining room for at least 60% of residents; common space of 2 m² per resident (16 m² minimum). Bedrooms must be at least 8 m² for one occupant and 13 m² for two, with an opening window of 10% of the floor area, a closet and a basin; carpet is forbidden.",
+   "q": "a) La superficie minimale d’une chambre doit être d’au moins 8 m<sup>2</sup> pour un occupant et de 13 m<sup>2</sup> pour",
+   "t": [
+    {
+     "p": "seniors-residence.bedroom-area",
+     "op": ">=",
+     "val": 8,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private seniors' residence, one occupant"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.2.1.1 to 3.2.1.3",
+   "v": "Wheels, hitch and other running gear must be removed within thirty days of placing the mobile home. A mobile home not resting on a concrete foundation must have a closed crawl space from its underside to the ground, in the same material as its cladding, completed within sixty days of installation. Every mobile home must sit on a foundation made of a concrete slab or piers, and none may be installed permanently on a foundation; piers must be placed under the manufacturer's support points and removed when the building leaves. No minimum size is set.",
+   "q": "a) Toute maison mobile doit être installée sur une fondation constituée d’une dalle de béton ou des piliers.",
+   "n": 60,
+   "t": [
+    {
+     "p": "mobile-homes.foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "piers"
+     ],
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirting-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.transport-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.1.1.1",
+   "v": "Where work is authorized in the floodplain shown on the zoning plan: the bottom of every opening and the ground floor of a main building must be above the 100-year flood level; an engineer's study is required for anything below that level; concrete block foundations are prohibited; the main drain must have a check valve heavy enough to resist uplift; the construction must have a pump able to remove at least 150 litres per minute (for a house of about 8 m by 13 m); habitable rooms must be elsewhere than the basement; major mechanical components may not be in a basement unless they must be; basement finishes must be water-resistant. Protecting a main building by fill is forbidden unless a professional says the other measures cannot be met, and then fill is limited to 7 m from each side of the foundation, with a slope not below 33.3%. Where no 100-year level exists, the reference flood's highest level plus 30 cm is used.",
+   "q": "f) La construction doit être équipée d'une pompe d'évacuation des eaux d'une capacité minimale",
+   "n": 150,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain"
+     }
+    },
+    {
+     "p": "flood-zone.pump-capacity",
+     "op": ">=",
+     "val": 150,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain"
+     }
+    },
+    {
+     "p": "flood-zone.habitable-room-in-basement",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "4.2.1.1, 4.2.1.2",
+   "v": "It is forbidden to use, in a main building or accessory construction, a material or assembly that makes a wall, floor, partition or roof resistant to gunfire, explosions or vehicle impact; concrete used to the applicable standards is not prohibited. Listed fortification elements include laminated (H-6) or specially reinforced glass, polycarbonate or plexiglas; steel shutters; armoured or specially reinforced doors; steel protective plates; anti-burglary grilles or metal bars at the access road, doors or openings, except those protecting basement or cellar openings and those inside ground-floor openings of a building used commercially; walls of armoured steel or reinforced concrete specially reinforced against gunfire; roof observation posts and watchtowers; and ballistic materials. All are allowed where a law or regulation requires them. Existing non-conforming buildings had ninety days to comply (the article refers to article 4.1.1.1, which is the flood article).",
+   "q": "mode d’assemblage de matériaux qui a pour effet de rendre un mur, un plancher, une cloison ou un toit",
+   "n": 90,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "elements required by a law or regulation"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "openings other than basement or cellar"
+     },
+     "except": "inside ground-floor openings of a building used commercially"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "4.2.1.1(g)",
+   "v": "The by-law lists 'surveillance cameras and/or night-vision systems for the protection of a main building used for residential purposes' among the elements of fortification and protection covered by its fortification article. Read literally, that places security cameras on houses among the prohibited fortification elements, with no exception for number or placement; the opening paragraph, though, is worded as a ban on materials that make walls, floors and roofs resistant to gunfire, so the item can also be read as only an illustration. The record gives both readings and sets no test.",
+   "q": "g) Caméras de surveillance et/ou systèmes de vision nocturne pour la protection d’un bâtiment principal"
+  },
+  {
+   "s": "site-fence",
+   "art": "5.1.1.1 to 5.1.1.3",
+   "v": "Site equipment must be removed no later than seven days after the work ends. Where work is done less than 3 m from the limit of a public road, the site must be surrounded by a fence at least 1.8 m high. Using part of the public road needs written authorization and is limited to a third of the roadway's width. Any excavation on public property 0.6 m deep or more must be fenced at least 1.8 m high.",
+   "q": "entourés d’une clôture d’au moins 1,8 m de hauteur et toutes les mesures doivent être prises pour assurer",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 3 m of a public road"
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.2.1.1",
+   "v": "Within sixty days of the situation being found, any construction that is unoccupied, dangerous, unfinished, unused or has lost 50% or more of its assessed value must be demolished, unless a valid building permit covers it. Even with a permit, and until it is demolished, it must be closed and barricaded.",
+   "q": "Dans un délai de soixante jours à partir de la constatation de la situation, toute construction inoccupée,",
+   "n": 60,
+   "t": [
+    {
+     "p": "vacant-building.demolished-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a valid building permit covers the construction"
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.2.1.2, 5.2.3.1, 5.2.3.2",
+   "v": "Any excavation and any unused foundation of an unfinished, demolished or moved construction must be surrounded by a fence 1.2 m high. Within sixty days the owner must state their intentions in writing and either have resumed work or have demolished the foundations and backfilled. Before a demolition the site must be fenced at least 1.2 m high and utilities disconnected. Within forty-eight hours after a demolition ends the lot must be cleaned, levelled and replanted, and excavations backfilled.",
+   "q": "entourée d'une clôture de 1,2 m de hauteur de façon à assurer la sécurité des lieux.",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.resolved-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.2.2.1",
+   "v": "Within five days of a fire, any burned main building or accessory construction must be completely closed and barricaded. One that lost 50% or more of its assessed value must be demolished, foundations included, and the lot fully cleaned within sixty days of the fire, unless the owner states in writing an intention to restore it; then it must be closed and barricaded and the rebuilding completed within six months of the fire.",
+   "q": "au rôle doit être démolie, y compris les fondations et le terrain entièrement nettoyé dans les soixante jours",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.barricaded-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire"
+     }
+    },
+    {
+     "p": "damaged-building.demolished-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lost 50% or more of assessed value in a fire"
+     },
+     "except": "owner declares in writing an intention to restore; rebuilding then within 6 months"
+    },
+    {
+     "p": "damaged-building.rebuilt-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.1.1",
+   "v": "Fines are fixed amounts: $500 for a person and $1,000 for a company on a first offence, $1,000 and $2,000 on a repeat, plus costs. Each day or part of a day is a separate offence.",
+   "q": "| Première infraction | 500 $ | 1 000 $ |"
+  }
+ ],
+ "notes": "The copy read is an administrative consolidation last updated 19 May 2026. The by-law took effect on the date zoning by-law 715 came into force. It adopts no building code and instead writes out dwelling rules of its own. The article numbers 2.6.1.1 and 6.1.2 do not appear in the copy. Article 4.2.1.2 gives ninety days to dismantle fortification but points to article 4.1.1.1, the flood article. The camera item is worded as a list entry, not a direct prohibition; both readings are given. The by-law has no rule of its own on smoke alarms in ordinary dwellings, sprinklers, party walls, wood stoves, insulation values or factory-built homes."
+}
