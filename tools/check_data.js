@@ -39,6 +39,14 @@ for (const r of part9) for (const id of r.overridden_by || []) if (!seen.has(id)
 
 // 4. bugs and fixes: unique ids, known categories, at least one source with a link, fixes close bugs that exist
 const I = read('data/issues.json'), ids = new Set();
+// withdrawn bugs are kept with their reason, never share an id with a live bug, and no rule still points to one
+for (const w of I.withdrawn || []) {
+  if (!w.withdrawn || !String(w.withdrawn.reason || '').trim() || !w.withdrawn.date) bad.push(`issues.json: withdrawn bug ${w.id} has no reason or no date`);
+  if (I.issues.some(i => i.id === w.id)) bad.push(`issues.json: ${w.id} is both in the list and withdrawn`);
+}
+{ const live = new Set(I.issues.map(i => i.id));
+  for (const f of fs.readdirSync(path.join(ROOT, 'data/code')).filter(f => /^(nbc2020-.*|nfc2020|npc2020|necb2020)\.json$/.test(f)))
+    for (const r of read('data/code/' + f).rules || []) for (const id of r.issues || []) if (!live.has(id)) bad.push(`data/code/${f}: rule ${r.id} points to bug ${id}, which is not in the list`); }
 for (const i of I.issues) {
   if (ids.has(i.id)) bad.push(`issues.json: bug id ${i.id} is used twice`);
   ids.add(i.id);

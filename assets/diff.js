@@ -58,7 +58,7 @@
 
   function renderDiff(d) {
     const ed = (ov.editions || []).some(e => e.code === d.code); // a newer national edition against 2020, not a province
-    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.totals.explained ? ` We read ${d.totals.explained} of the changes side by side with the national text, ${ed ? 'the largest ones first' : 'starting with every large change in the house rules (Part 9)'}, and explained each in plain words: ${d.totals.real} are real differences in the rule and ${d.totals.reading_errors} turned out to be errors in our reading of the PDF, not real changes.` : ''}${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
+    $('#src').innerHTML = `Comparing <a href="${esc(d.other_url)}">${esc(d.other)}</a> against <a href="${esc(d.base_url)}">${esc(d.base)}</a>. Automated comparison of the official PDFs; verify before citing.${d.totals.explained ? ` We read ${d.totals.explained} of the changes side by side with the national text, ${ed ? 'the largest ones first' : 'every Article of the rules (Division B) that differs by more than 15 words'}, and explained each in plain words: ${d.totals.real} are real differences in the rule and ${d.totals.reading_errors} turned out to be errors in our reading of the PDF, not real changes.` : ''}${d.scope ? ' <b>Scope:</b> ' + esc(d.scope) : ''}`;
     const t = d.totals;
     $('#stats').innerHTML = stat([
       ['articles word for word the same', t.identical, 'An article is one numbered rule of the code.'],

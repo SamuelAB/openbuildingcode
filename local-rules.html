@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Local rules database: every town building by-law against one model | Open Building Code</title>
-<meta name="description" content="Every rule in the Quebec and Newfoundland and Labrador town construction by-laws we read, set against one model by-law: what each town does the same, what it adds, and its good ideas, bad ideas and bugs.">
+<meta name="description" content="Every rule in the Quebec and Newfoundland and Labrador town construction by-laws we read, rule by rule: what each town requires, the numbers, the exceptions and the article, beside one model by-law.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Building Code">
 <meta property="og:title" content="Local rules database">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://openbuildingcode.ca/local-rules">
 <meta property="og:url" content="https://openbuildingcode.ca/local-rules">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=1258171c">
+<link rel="stylesheet" href="assets/style.css?v=5ed3c0ea">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -70,7 +70,7 @@
 </header>
 <main class="wrap" id="main">
   <h1>Local rules database</h1>
-  <p class="lede">Quebec and Newfoundland and Labrador leave houses out of the provincial building code, so each town writes its own construction by-law. The by-laws were read by machine, rule by rule (a person has not yet checked every summary), and each one is set against a single <a href="template.html">model by-law</a>: what a town does the same, what it adds, and which of its rules are good ideas, bad ideas or bugs.</p>
+  <p class="lede">Quebec and Newfoundland and Labrador leave houses out of the provincial building code, so each town writes its own construction by-law. This page records what each by-law says, rule by rule: what it requires, the numbers, where it applies and the article it comes from. The by-laws were first read automatically; we are now reading them a second time against the text, town by town, and each rule says which it has had.</p>
   <div data-art="localRules"></div>
   <div id="lr-sum" class="stats" aria-live="polite"></div>
   <section id="model" class="box fix">
@@ -80,18 +80,11 @@
   </section>
   <section id="map">
     <h2>Town by town</h2>
-    <p class="fine lr-auto">Each label comes from an automatic summary of the town's by-law that nobody has checked against the text yet. The link after a town's name opens its by-law.</p>
+    <p class="fine lr-auto">Each rule is our summary of the town's by-law. Most come from one automatic reading that nobody has checked yet; rules re-read against the text carry a quote from it. The link after a town's name opens its by-law, which is the law.</p>
     <div id="lr-map"></div>
-  </section>
-  <section id="standouts">
-    <h2>What stands out</h2>
-    <p class="fine lr-auto">Each label comes from an automatic summary of the town's by-law that nobody has checked against the text yet. The link after a town's name opens its by-law.</p>
-    <p class="fine">A <b>good idea</b> answers a real local risk at low cost and is worth copying. A <b>bad idea</b> bans something the building code allows, or is stricter than the code with no stated reason. A <b>bug</b> is a defect in the text: an old edition, a copy of a rule that has since changed, a measure that no longer works, or a rule about looks placed among construction rules.</p>
-    <div id="lr-issues"></div>
   </section>
   <section id="towns">
     <h2>Every town we read</h2>
-    <p class="fine lr-auto">Each label comes from an automatic summary of the town's by-law that nobody has checked against the text yet. The link after a town's name opens its by-law.</p>
     <div class="filters"><div class="seg-btns" id="lr-sort" role="group" aria-label="Sort the towns"></div></div>
     <div id="lr-towns"></div>
   </section>
@@ -102,7 +95,6 @@
   </section>
   <section id="subjects">
     <h2>Every subject</h2>
-    <p class="fine lr-auto">Each label comes from an automatic summary of the town's by-law that nobody has checked against the text yet. The link after a town's name opens its by-law.</p>
     <div class="filters"><div class="seg-btns" id="lr-groups" role="group" aria-label="Group of subjects"></div></div>
     <div id="lr-subjects"></div>
     <p class="fine">Open a subject to see every town's rule and article. "Silent" counts only by-laws we read in full.</p>
@@ -113,8 +105,9 @@
   </section>
   <section id="method">
     <h2>Method and downloads</h2>
-    <p>Each by-law was read by machine from the town's own published text, and each rule was filed under one of the subjects in <a href="data/local-rules/subjects.json">subjects.json</a>. The verdicts come from fixed tests written in <a href="https://github.com/SamuelAB/openbuildingcode/blob/main/tools/build_template_compare.py" rel="noopener">one script</a>: for example, a by-law that names a code edition older than 2015 gets "outdated edition". A person has not yet checked each summary against the by-law, so a verdict can be wrong where our summary is wrong. A by-law marked "read in part" was too long or partly unreadable; a missing subject there means unknown, not silent.</p>
-    <p>Download: <a href="data/local-rules/matrix.csv">matrix.csv</a> (one row per town, one column per subject), <a href="data/local-rules/towns.json">towns.json</a> (every rule with its article), <a href="data/local-rules/compare.json">compare.json</a> (every verdict), <a href="data/local-rules/stats.json">stats.json</a>.</p>
+    <p>Each by-law was first read automatically from the town's own published text, and each rule was filed under one of the subjects in <a href="data/local-rules/subjects.json">subjects.json</a>. An automatic summary can be wrong: it can miss an exception, or file a rule for one kind of building under another. On December 24, 2026 we began a second reading, going back to the by-law text article by article: <span id="lr-ckn">123</span> towns so far, where <span id="lr-ckx">31</span> of the <span id="lr-ckt">150</span> rules re-read needed a correction. Each re-read rule shows a short quote from the by-law. The second reading is also done by an AI model, not a person; the list is in <a href="data/local-rules/checked.json">checked.json</a>. A by-law marked "read in part" was too long or partly unreadable; a missing subject there means unknown, not silent.</p>
+    <p>We used to label rules as good ideas, bad ideas or bugs. The page no longer shows those labels: a one-word verdict hides what the rule actually says, and many rested on summaries that turned out to be wrong.</p>
+    <p>Download: <a href="data/local-rules/matrix.csv">matrix.csv</a> (one row per town, one column per subject), <a href="data/local-rules/towns.json">towns.json</a> (every rule with its article), <a href="data/local-rules/compare.json">compare.json</a> (which rules were re-read, and the model clause for each), <a href="data/local-rules/stats.json">stats.json</a>.</p>
   </section>
 </main>
 <footer class="wrap">
@@ -122,8 +115,8 @@
   <nav class="foot-links" aria-label="About this site"><a href="search.html">Search</a><a href="report.html">Report a bug</a><a href="docs/AUDIT-FRAMEWORK.html">Method</a><a href="about.html">About</a><a href="https://github.com/SamuelAB/openbuildingcode">Source and data on GitHub</a></nav>
 </footer>
 <script src="assets/art.js?v=67f06c1c"></script>
-<script src="assets/localrules.js?v=e9991990"></script>
-<script src="assets/menu.js?v=1845f8b4"></script>
+<script src="assets/localrules.js?v=0245e459"></script>
+<script src="assets/menu.js?v=e1798ca7"></script>
 <script src="assets/search.js?v=01025ec9"></script>
 </body>
 </html>
