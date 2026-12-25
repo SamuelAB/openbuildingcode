@@ -1,0 +1,563 @@
+{
+ "key": "QC|sutton",
+ "doc": "Règlement de construction numéro 360",
+ "adopted": "16 July 2026, in force 25 August 2026",
+ "read_on": "2026-12-25",
+ "pages": 30,
+ "articles": 58,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "37, 20",
+   "v": "No code is adopted as an attachment in the text read, and no edition is named. Instead, plans must come with a written attestation from their designer that they conform to the Quebec Construction Code 'in force at the time of the application'. The by-law states that conformity to the code is not checked by the town's officer when the permit is studied, and that the town does not undertake to supervise building sites to attest conformity.",
+   "q": "dispositions du *Code de construction du Québec* en vigueur au moment de la demande. La"
+  },
+  {
+   "s": "code-houses",
+   "art": "37, 24",
+   "v": "Yes, by attestation. Where the work is the construction, extension or structural alteration of a main building, or adding a dwelling (an accessory dwelling included), plans must be filed with the designer's written attestation that they meet the Quebec Construction Code in force. At the end of the work the owner, occupant or builder must give the town an attestation that the design, safety, construction process and work followed the applicable construction standards and the permit. The town's officer does not validate conformity to the code.",
+   "q": "bâtiment principal ou l’ajout d’un logement, incluant un logement accessoire, des plans doivent être",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "construction, extension or structural alteration of a main building, or adding a dwelling; shown by the designer’s written attestation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "26, 27",
+   "v": "The by-law applies to new buildings, extended or altered parts, moved buildings, parts that have become dangerous, changes of use and buildings holding an accessory dwelling unit. It does not apply to detached accessory buildings serving a residential use (other than one holding an accessory dwelling unit) or to farm buildings other than commercial ones.",
+   "q": "5° Aux bâtiments accessoires isolés et subordonnés à un usage résidentiel autre qu’un",
+   "t": [
+    {
+     "p": "by-law-applies",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "detached accessory building serving a residential use, with no accessory dwelling unit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "38",
+   "v": "Every main building, every accessory building holding a dwelling unit and every detached garage must have a permanent, continuous foundation wall around its whole perimeter, of concrete poured in place from the footing to finished grade. They may instead rest on a raft or slab of reinforced concrete poured in place, or on screw piles: on land sloping less than 20% the piles may carry at most 30% of the building's ground area; on land sloping 20% or more they may carry the whole building. Piles must be installed by a licensed contractor, stand no more than 3 metres above ground and be hidden by an architectural treatment. Attached porches, balconies, patios, verandas and carports with nothing habitable above or below are excluded, as are single-module homes, which must be anchored to the ground.",
+   "q": "détaché doit comporter un mur de fondation permanent et continu sur tout son périmètre. Depuis",
+   "n": 30,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous poured concrete wall",
+      "reinforced concrete raft or slab poured in place",
+      "screw piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, accessory building with a dwelling unit, detached garage"
+     },
+     "except": "screw piles limited to 30% of the ground area where the land slopes less than 20%; single-module homes"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "38",
+   "v": "Prohibited in so many words: 'the use of concrete blocks is prohibited', in the article on the foundation walls of main buildings, accessory buildings holding a dwelling unit and detached garages. A non-conforming construction destroyed other than deliberately or through lack of upkeep may be rebuilt on the same foundations (article 34).",
+   "q": "à une profondeur à l’abri du gel. L’utilisation de blocs de béton est prohibée.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, accessory building with a dwelling unit, detached garage"
+     },
+     "except": "rebuilding on existing foundations after an involuntary loss (article 34)"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "38",
+   "v": "Foundation walls must go to 'a depth protected from frost'; no figure is given. Screw piles must go at least 1.83 metres into the ground and resist freeze-thaw; where rock is closer than 1.83 metres they may be used with special freeze-thaw measures.",
+   "q": "plantés dans le sol à une profondeur minimale de 1,83 mètre et doivent avoir",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "screw piles"
+     },
+     "except": "rock at less than 1.83 m, with freeze-thaw measures"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "40",
+   "v": "The visible part of a foundation wall above the average adjacent ground level may not exceed 0.3 metre on the main façade and 1.5 metres on the other façades. Any visible part must have an architectural finish compatible with the main building.",
+   "q": "1° 0,3 mètre sur la façade principale ;",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main façade"
+     }
+    },
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "other façades"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "39, 55",
+   "v": "Unused foundations of an unfinished, burned, demolished or moved building that include a cellar or basement must be surrounded by a fence at least 1.2 metres and at most 2 metres high, with no opening that lets a 10-centimetre sphere through and nothing that makes it climbable. After a demolition, open excavations must be filled to ground level or the land fenced the same way.",
+   "q": "1° Une hauteur minimale de 1,2 mètre;",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "unused-foundation.fence-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    },
+    {
+     "p": "unused-foundation.fence-height",
+     "op": "<=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "39, 54",
+   "v": "Any construction that is unoccupied, dangerous, unfinished or unused must be properly closed or barricaded without delay once the officer notes the situation. The foundations of a burned or demolished building left unused for more than 24 consecutive months must be demolished and removed from the land; where they were built under a permit still in force, the time runs from the permit's expiry.",
+   "q": "Les fondations d’un bâtiment incendié ou démoli qui demeurent inutilisées pendant plus de 24 mois",
+   "n": 24,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "burned or demolished building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "41",
+   "v": "Every connection to a town sanitary, storm or combined sewer must have a backwater valve, installed as the Quebec Plumbing Code provides and approved beforehand by the public works service. It goes on the main horizontal branch between the last fixture and the sewer connection; otherwise on every horizontal branch receiving waste water from fixtures lower than the street; for a storm sewer, between the retention pit and the sewer connection. No backwater valve of any type may be installed on a building drain. A threaded plug in a floor drain does not replace the valve. The town cannot in any case be held liable for backup damage.",
+   "q": "Tout raccordement à un système municipal d’égout sanitaire, pluvial ou combiné doit être équipé",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every connection to a town sewer"
+     }
+    },
+    {
+     "p": "backwater-valve.on-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "42, 43",
+   "v": "Where a building stands on a serviced or partly serviced lot, its water connection must be made to the town water system and its sanitary and storm connections to the town sewers, with prior approval of the public works service. Where there is no system, the well and the individual or shared treatment system must meet provincial regulations.",
+   "q": "d’égouts sanitaire et pluvial doivent être raccordés aux réseaux de la Ville et se faire conformément",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "serviced or partly serviced lot"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "43",
+   "v": "Where the lot is served by a storm sewer, the French drain must discharge into that storm sewer. Where there is none, the French drain must discharge on the lot into a feature designed for it, on a plan prepared by an engineer.",
+   "q": "drain français doit se faire dans cet égout pluvial. En l’absence d’un égout pluvial, le drain français",
+   "t": [
+    {
+     "p": "foundation-drain.to-storm-sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot served by a storm sewer"
+     }
+    },
+    {
+     "p": "foundation-drain.engineer-plan",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot with no storm sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "44",
+   "v": "Inside the urban perimeter, a new residential construction may not send water from gutters and downpipes directly to the sanitary sewer, the storm sewer, a ditch, the road or the watercourse system. Nothing is said for existing buildings or outside the perimeter.",
+   "q": "résidentielle d’évacuer l’eau des gouttières et des descentes pluviales directement à l’égout",
+   "t": [
+    {
+     "p": "downspouts.to-sewer-ditch-or-road",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "inside the urban perimeter",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "45",
+   "v": "Materials meant to armour or fortify a building against gunfire, explosives, vehicle impact or other assault are forbidden for all buildings, new or existing, used as: tourist homes, inns, tourist cottages, hotels, motels, boarding houses, restaurants, bars, breweries, social clubs, and residential uses. Prohibited in particular: steel protection plates; bulletproof shutters; armoured doors; grilles or metal bars at the entrance, doors or windows, except those of the basement, cellar or crawl space (which must be movable and open from inside without a key); laminated (H-6) or other bulletproof glass; and reinforced walls or an observation tower. Cameras, gates and lighting are not mentioned.",
+   "q": "5° L’installation de verre de type laminé (H-6) ou de tout autre verre « anti-balles » dans",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential uses, lodging, restaurants, bars and social clubs"
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "doors and windows above the basement, cellar or crawl space"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "45",
+   "v": "The by-law has no rule on cameras. Its fortification article covers plates, shutters, doors, bars, glass, walls and observation towers only.",
+   "q": "#### Article 45 — Fortification d’une construction",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "46",
+   "v": "For all buildings and constructions, existing or new: toilets may use at most 4.8 L per flush, except toilets for commercial use, which may use 6 L; taps and shower heads at most 9.5 L per minute. Dual-flush toilets are allowed for residential use if the full flush does not exceed 4.8 L. The article is worded to cover existing buildings and gives no transition period.",
+   "q": "1° Les toilettes doivent avoir un débit d’eau maximal de 4,8 L par chasse (L/ch), à",
+   "n": 4.8,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 4.8,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "commercial"
+      ]
+     }
+    },
+    {
+     "p": "water-fixtures.tap-and-shower-flow",
+     "op": "<=",
+     "val": 9.5,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "47, 48",
+   "v": "Green roofs are allowed if designed by an architect or structural engineer, on a roof sloping less than 35%, over a watertight membrane, with roof access (outside access in the rear yard) and a maintenance programme. A building or demolition permit obliges the holder to keep temporary protection in place for trees, watercourses and public infrastructure during the work (protective cages or fences, geotextile barriers, straw bales) and to remove it within 20 days after the work stops or ends.",
+   "q": "Les mesures de mitigation ou de protection doivent être retirées des lieux au plus tard 20 jours",
+   "t": [
+    {
+     "p": "site.tree-and-watercourse-protection",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "49, 50",
+   "v": "The owner of any building, existing or under construction, must keep access open at all times for emergency vehicles and firefighting. A working portable fire extinguisher of class 2A10BC (printed '2AIOBC'), of at least 5 pounds, must be placed and reachable at all times in every dwelling and every suite.",
+   "q": "Un extincteur portatif fonctionnel de classe 2AIOBC, ayant une capacité minimale de 5 livres,",
+   "t": [
+    {
+     "p": "fire-extinguisher",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling and suite"
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "51",
+   "v": "Every main building, and every accessory dwelling unit outside the permanent agricultural zone, must show the civic number the officer assigns: clearly visible day and night from the street and from both driving directions, on the main façade, in figures at least 7.5 centimetres high on a contrasting background, never on a tree. A building more than 30 metres from the street must show it both on the building and on a support beside the street; a shared driveway needs a panel grouping the numbers. A temporary number must be shown during construction.",
+   "q": "8° Les chiffres doivent avoir une hauteur minimale de 7,5 centimètres et être apposés sur",
+   "n": 7.5,
+   "t": [
+    {
+     "p": "street-number.figure-height",
+     "op": ">=",
+     "val": 7.5,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "street-number.at-street",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building more than 30 m from the street"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "57, 56, 34",
+   "v": "After a fire or other disaster the land must be made safe within 24 hours, and any unoccupied or uninhabitable construction closed, barricaded or fenced without delay. The damaged building must be demolished, its foundation demolished or filled, and the land cleared within 2 months, subject to the time needed for a demolition authorization; the 2 months may be extended where a police or other investigation is open. If the owner chooses to restore, the work must have begun within 6 months of the disaster. A building destroyed, dangerous or having lost more than 50% of its value must be rebuilt under the planning by-laws in force, except that a non-conforming construction may be rebuilt on the same foundations where its destruction was not deliberate and not from lack of upkeep.",
+   "q": "déblayé dans les 2 mois suivant le sinistre, sous réserve du délai requis pour l'obtention de",
+   "n": 2,
+   "t": [
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.demolished-within",
+     "op": "<=",
+     "val": 2,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "owner restores, with work begun within 6 months; open investigation; time to obtain a demolition authorization"
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "53, 55",
+   "v": "No general site fence is required. For a demolition, all measures needed to protect the public and workers must be taken; debris goes in a waste container, must be watered against dust and may not be burned on site. Within 30 days after a demolition the land must be cleaned and left tidy.",
+   "q": "Au plus tard 30 jours après la fin des travaux de démolition d’une construction, le terrain doit être",
+   "n": 30,
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "52",
+   "v": "Streets: building or altering a public or private street follows the municipal works agreements by-law and needs prior approval. Where no engineer's plans are required, ditches must have side slopes gentler than 2 horizontal to 1 vertical (except in rock) and be stabilized at once; ditches may not be dug or maintained within 20 metres of a lake, watercourse or wetland where the natural slope allows; a local street's ditches must be at least 0.30 metre deep and wide, an arterial's 0.60 metre.",
+   "q": "1° Les fossés ouverts sont construits avec des pentes de talus plus douces que 2H:1V, sauf"
+  },
+  {
+   "s": "other",
+   "art": "28",
+   "v": "Fines: 200 $ to 1,000 $ for a person and 400 $ to 2,000 $ for a company on a first offence; 400 $ to 2,000 $ and 800 $ to 4,000 $ for a repeat offence. If an owner does not comply within 48 hours with a notice about unused foundations, unsafe or vacant constructions, post-demolition cleanup or post-disaster measures, the town may do the protective work at the owner's cost.",
+   "q": "1° Pour une première infraction, d’une amende de 200 $ à 1 000 $ plus les frais dans le"
+  }
+ ],
+ "notes": "Read from the copy on the town's site, which opens with a draft cover page ('Projet', blank dates) followed by a title page with the dates of adoption (16 July 2026) and coming into force (25 August 2026). It replaces by-law 117. Article 20 speaks of 'the codes annexed' to the by-law, but the copy read carries no annex and article 37 works by attestation instead. The by-law has no rule of its own on smoke alarms, sprinklers, party walls, guards, ceiling heights, insulation, cladding, exterior finish deadlines, cameras, gates, lighting or mobile homes."
+}
