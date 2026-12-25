@@ -51,6 +51,25 @@
       while (used[name]) name = base + ' (' + (++k) + ')';
       used[name] = 1; w.setAttribute('aria-label', name);
     });
+    // on a narrow screen a column of sentences gets crushed to a word per line; give such a column room and let the frame scroll
+    [].forEach.call(document.querySelectorAll('.table-wrap table:not([data-fit])'), function (t) {
+      if (!t.rows.length) return;
+      t.setAttribute('data-fit', '');
+      var len = [], n = Math.min(t.rows.length, 40);
+      for (var r = 0; r < n; r++) {
+        var cs = t.rows[r].cells, col = 0;
+        for (var c = 0; c < cs.length; c++) {
+          var sp = cs[c].colSpan || 1;
+          if (sp === 1 && cs[c].tagName === 'TD') len[col] = Math.max(len[col] || 0, cs[c].textContent.trim().length);
+          col += sp;
+        }
+      }
+      var head = t.rows[0].cells, k = 0;
+      for (var i = 0; i < head.length; i++) {
+        if ((head[i].colSpan || 1) === 1 && len[k] > 28) head[i].classList.add(len[k] > 90 ? 'col-long' : 'col-mid');
+        k += head[i].colSpan || 1;
+      }
+    });
     // a block of code wider than the page scrolls sideways, so it takes focus too
     [].forEach.call(document.querySelectorAll('.doc pre:not([tabindex])'), function (p) { if (p.scrollWidth > p.clientWidth) { p.tabIndex = 0; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Code example ' + (++pres)); } });
   }

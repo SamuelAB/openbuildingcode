@@ -1049,3 +1049,38 @@ main summary{min-height:28px}
 /* local rules: the by-law link after a town's name, and the note that labels are machine summaries */
 .lr-src{font-size:.78em;color:var(--muted);white-space:nowrap}
 .lr-auto{border-left:3px solid var(--warn);padding-left:10px}
+
+/* Polish pass 2 (phones) */
+/* headings break into even lines, and paragraphs avoid a last line of one word */
+h1,h2,h3,.lede{text-wrap:balance}
+main p,main li{text-wrap:pretty}
+@media (max-width:700px){
+  /* a column of sentences keeps a readable width; the frame scrolls sideways instead (assets/menu.js marks the columns) */
+  .table-wrap .col-mid{min-width:9.5rem}
+  .table-wrap .col-long{min-width:14rem}
+}
+@media (max-width:560px){
+  /* an odd last tile fills its row instead of leaving a hole */
+  .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+  .stats>.stat:last-child:nth-child(odd)>small{max-width:none}
+  /* filters: two tidy columns, each label above its box */
+  .filters{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px}
+  .filters>label{display:grid;gap:3px;min-width:0;font-size:.82rem;color:var(--muted)}
+  .filters>label>select,.filters>label>input,.filters>input,.filters>select{width:100%;min-width:0}
+  .filters>input,.filters>button,.filters>div,.filters>.wide{grid-column:1/-1;min-width:0}
+  /* home: the main button on its own row, the rest two by two */
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero .actions>.btn{justify-content:center;text-align:center;padding-left:10px;padding-right:10px}
+  .hero .actions>.btn.primary{grid-column:1/-1}
+}
+@media (max-width:700px){
+  /* a bar of choices wider than the screen was cut off with no way to reach the rest: it becomes rows of chips */
+  .seg-btns{display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible;max-width:100%}
+  .seg-btns button{border:1.5px solid var(--accent);border-radius:999px;padding:6px 12px}
+}
+/* the same on any screen once a bar holds 8 or more choices: on a desktop the by-law page showed 7 of 14 provinces */
+.seg-btns:has(>button:nth-child(8)){display:flex;flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible;max-width:100%}
+.seg-btns:has(>button:nth-child(8)) button{border:1.5px solid var(--accent);border-radius:999px;padding:6px 12px}
+/* goal squares: the smallest ones cut a long word ("Excavatio"); they keep room for one, and a longer word hyphenates */
+.gm-tile{min-width:5.7rem}
+.gm-tile span{hyphens:auto;overflow-wrap:anywhere}
