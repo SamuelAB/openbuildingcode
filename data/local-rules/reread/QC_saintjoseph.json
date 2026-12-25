@@ -1,0 +1,506 @@
+{
+ "key": "QC|saintjoseph",
+ "doc": "Règlement de construction no 193, consolidated version (193-1 to 193-7) at 30 November 2016",
+ "adopted": "Adopted 17 September 1990, in force 1 November 1990; last amendment in the consolidation 17 May 2007",
+ "read_on": "2026-12-25",
+ "pages": 33,
+ "articles": 62,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1.1, 2.1.2",
+   "v": "Except where particular laws govern, the construction standards for buildings erected or altered are those of Part 9 of the National Building Code, 1985 edition (NRC no. 23174F), and of the 1985 Supplement, with their amendments adopted at the date the by-law came into force. Later amendments to the 1985 code can apply after council adopts them by resolution and a public notice sets the date. The edition named is still 1985 in the consolidation of 30 November 2016.",
+   "q": "Code National du bâtiment, édition 1985 (CNRC no. 23174F) et du Supplément du Code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "NBC 1985, Part 9",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where particular laws govern construction standards"
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1",
+   "v": "Yes: Part 9 of the 1985 National Building Code applies to buildings erected or altered in the town, houses included, whether built on site or prefabricated.",
+   "q": "ériger ou modifier sur le territoire de la municipalité sont celles contenues à la partie 9 du",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1.1",
+   "v": "Allowed. The code standards apply to prefabricated buildings as to site-built ones, and every prefabricated main building meant for housing must meet the standards of the Canadian Standards Association and bear its seal of approval (ACNOR-CSA).",
+   "q": "préfabriqués. De plus, tout bâtiment principal préfabriqué, destiné à l’habitation, doit",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-seal",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "prefabricated main buildings for housing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "2.1.3.1, 2.1.3.2",
+   "v": "For main constructions sited less than 12 m from the street right-of-way, the ground floor may be at most 1.5 m above the level of the street, measured at its centre in front of the building (the text reads 'un mètre (1 m) et cinq dixièmes (1,5 m)'). Exception: buildings connected to a wastewater treatment and disposal system whose rules are set by the Quebec government, where the ground floor may be at most 2.50 m above the street. No restriction for main constructions sited more than 12 m from the street. This is a ceiling on height, not a minimum.",
+   "q": "dixièmes (1,5 m) par rapport au niveau de la rue mesuré au centre, en face du bâtiment.",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "floor-above-street.max",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main constructions less than 12 m from the street right-of-way"
+     },
+     "except": "2.50 m for buildings on an individual wastewater system"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "2.1.4, 2.1.5",
+   "v": "Repealed. The floodplain standards (article 2.1.4, repealed by by-law 193-6 on 22 January 2007) and the floodproofing measures for zones IC and CR (article 2.1.5, marked repealed) appear struck through in the consolidation. The construction by-law now has no flood rule of its own.",
+   "q": "aucune ouverture (fenêtre, soupirail, porte d’accès, garage, etc.) n’est permis sous les"
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.1.6",
+   "v": "Every building with a sloped roof located less than 2 m from a public sidewalk or roadway must have a snow guard solidly fixed to the building so that snow cannot fall.",
+   "q": "Tout bâtiment possédant un toit en pente et localisé à moins de deux mètres (2 m) d’un",
+   "n": 2,
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped-roof buildings less than 2 m from a public sidewalk or roadway"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1.7",
+   "v": "Every building must have continuous foundations with proper footings; piles or stilts of wood, concrete, stone, steel or other are not counted as a foundation. Exceptions: cottages, carports, detached accessory buildings such as garages, sheds and garden sheds, and temporary buildings. The only acceptable foundation materials are monolithic concrete poured in place and steel. Piles or stilts of monolithic poured concrete or of steel are allowed for at most 20% of the main building's footprint. No engineer's plans are asked for.",
+   "q": "construction des fondations sont le béton monolithe coulé en place et l’acier. Toutefois, dans",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous poured concrete",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "cottages, carports, detached accessory buildings and temporary buildings; piles for up to 20% of the footprint"
+    },
+    {
+     "p": "foundation-type.pile-share",
+     "op": "<=",
+     "val": 20,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "share of the main building's footprint"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1.7",
+   "v": "Not named as prohibited, but excluded: the only acceptable foundation materials are poured monolithic concrete and steel. A building that existed when the by-law came into force and already stands on stone or concrete block foundations may be extended on such foundations by at most 50 m², once only per building.",
+   "q": "règlement, dont les fondations sont déjà en pierres ou en blocs de béton et qui désire une",
+   "n": 50,
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "not listed rather than prohibited by name; one extension of at most 50 m² for an existing building already on stone or block"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "2.1.7",
+   "v": "Carports and detached accessory buildings such as garages, sheds and garden sheds, as well as cottages and temporary buildings, are exempt from the continuous foundation rule. No size limit is attached to the exemption.",
+   "q": "Font exception à cette règle, les chalets, abris d’auto, de même que les bâtiments,",
+   "t": [
+    {
+     "p": "accessory-foundation.continuous-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "detached accessory buildings, carports, cottages, temporary buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "2.1.8",
+   "v": "Where work is carried out less than 3 m from the right-of-way of a road, or where the designated official judges it proper for public safety, the site must be enclosed and every measure taken to protect the public, in conformity with Part 8 of the National Building Code. No fence height is given. Site installations must be removed after the work ends.",
+   "q": "Lorsque les travaux sont exécutés à moins de trois mètres (3 m) de l’emprise d’une voie de",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from a road right-of-way, or where the official requires it"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "1.4.9",
+   "v": "Any excavation or foundation not immediately used, of a building under construction or one demolished, deteriorated, burned or moved, and having a cellar, must be surrounded by a solid board fence at least 1.25 m high. Any construction whose work is stopped or suspended must be closed or barricaded. No time limit is given.",
+   "q": "entourée d’une clôture de planche non ajourée d’un minimum d’un mètre et vingt-cinq",
+   "n": 1.25,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused excavations or foundations with a cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "1.4.9",
+   "v": "Any construction whose work is stopped or suspended must be closed or barricaded so as to prevent any accident. Nothing more is said about vacant buildings.",
+   "q": "Toute construction, dont les travaux sont arrêtés, suspendus, doit être close ou barricadée de",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions whose work is stopped or suspended"
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "1.4.5.1",
+   "v": "A building permit lapses if construction has not begun within 6 months of its issue, if work is interrupted for a continuous 6 months, or if the building is not completely finished according to the approved plans within 12 months of issue. It may be renewed, for no more than six months.",
+   "q": "conformément aux plans approuvés dans un délai de douze (12) mois de l’émission du",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the permit date"
+     },
+     "except": "one renewal of up to 6 months"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.2.1.1, 2.2.1.2, 2.2.2.1 to 2.2.2.4",
+   "v": "Prohibited on the exterior walls of any construction: paper, board, sheet metal and coatings imitating stone, brick or other natural materials; tar paper (asphalt shingles) or mineralized (asbestos) paper and similar; used materials of different types, shapes or colours on one part of a construction; deteriorated, rotten or rusted materials; concrete block that is not decorative or not covered with a finish; steel or aluminium sheet that is not prefinished; polyethylene and similar; canvas, except on a building accessory to an industrial use. Prohibited on roofs: steel or aluminium sheet that is not prefinished, and asbestos. A new main building may have at most three different authorized cladding materials. On an existing building, work on the cladding of a wall that has a non-conforming material means redoing the whole cladding of that wall, and of all such walls if two or more are touched. Closing an existing opening must use an authorized material in harmony of colour and texture. A chimney on the front of a building must be clad in an authorized material. Accessory buildings must be clad in authorized materials akin to those of the main building. Private greenhouses: glass, rigid plastic or fibreglass. Temporary garages and winter shelters: wood or metal frame covered in painted or stained wood, canvas or fibreglass; tarpaulins, polyethylene, cardboard and torn canvas prohibited.",
+   "q": "Le revêtement extérieur de tout nouveau bâtiment principal doit être composé d’au plus trois",
+   "n": 3,
+   "t": [
+    {
+     "p": "cladding.banned",
+     "op": "in",
+     "val": [
+      "imitation paper, board or sheet metal",
+      "tar paper and asphalt shingles on walls",
+      "mismatched used materials",
+      "deteriorated materials",
+      "unfinished concrete block",
+      "unfinished metal sheet",
+      "polyethylene",
+      "canvas"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "exterior walls"
+     },
+     "except": "canvas on a building accessory to an industrial use"
+    },
+    {
+     "p": "cladding.materials-count",
+     "op": "<=",
+     "val": 3,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main buildings",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "2.2.3, 2.2.4",
+   "v": "Any building in the shape of an animal or a fruit, or tending by its shape to symbolize one, is forbidden. Any construction of spherical, cylindrical, semi-cylindrical or conical shape is also forbidden, except constructions accessory to an industrial use. Using, in whole or part, railway cars, trams, buses, aircraft, boats or other disused vehicles of the same kind is prohibited for all purposes.",
+   "q": "Tout bâtiment en forme d’animal, de fruit, ou tendant par sa forme à les symboliser est",
+   "t": [
+    {
+     "p": "building-shape.banned",
+     "op": "in",
+     "val": [
+      "animal",
+      "fruit",
+      "sphere",
+      "cylinder",
+      "half-cylinder",
+      "cone"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "rounded shapes for constructions accessory to an industrial use"
+    },
+    {
+     "p": "building-shape.vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.5",
+   "v": "Owners, tenants and occupants must keep their land and buildings maintained and clean. On all lots, over a depth of at least 40 m along any street, grass and wild growth must be cut at least three times a year: once between 15 May and 15 June, once between 15 July and 15 August, and once between 1 September and 1 October; beyond that strip, unwooded land must be mown or ploughed at least once a year. No motor vehicle more than seven years old, unregistered for the current year and not in running order may be left or stored on a lot.",
+   "q": "l’herbe ou autres plantations sauvages au moins trois (3) fois l’an, dont une (1) fois entre le"
+  },
+  {
+   "s": "fortification",
+   "art": "2.2.6",
+   "v": "Using and assembling materials to armour a building against firearm projectiles or explosions is prohibited for any main or accessory building in: any housing use (classes H-1 to H-8); commerce and service classes C-1, C-3, C-4 and C-5; class C-2 except banks and similar institutions; and any industrial use (classes I-1 to I-3); and for any mixed building with one of these uses. In particular: bullet-proof glass in doors and windows; steel protection shutters inside or outside; armoured doors or doors specially reinforced against firearm projectiles; an observation tower. Window bars are not mentioned. No deadline for existing buildings is stated.",
+   "q": "assurer le blindage d’un bâtiment contre les projectiles d’armes à feu ou les explosions est",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "banks and similar institutions in class C-2"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.2.6",
+   "v": "The by-law has no rule on surveillance cameras. Its fortification article lists bullet-proof glass, steel shutters, armoured doors and observation towers only.",
+   "q": "-l’installation de volets de protection en acier à l’intérieur ou à l’extérieur du bâtiment;",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.3",
+   "v": "A non-conforming construction protected by an acquired right that is destroyed, becomes dangerous or loses at least half its value on the municipal assessment roll of the day before the damage may be rebuilt or restored only in conformity with the by-laws in force at that time. However, a non-conforming main building destroyed by fire, in whole or part, may be rebuilt or repaired with identical or smaller dimensions on the same site, or on any site that improves the situation without adding to the non-conformity. No deadline is given.",
+   "q": "devenue dangereuse ou ayant perdu au moins la moitié de sa valeur selon le rôle",
+   "t": [
+    {
+     "p": "damaged-building.rebuild-to-current-rules",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "non-conforming constructions that lost at least half their value"
+     },
+     "except": "a main building destroyed by fire may be rebuilt at the same or smaller size on the same site"
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "1.4.10",
+   "v": "The owner or occupant must see that the civic number set by the Town is affixed to the main facade of the building; each digit or letter must be at least 5 cm high.",
+   "q": "bâtiment; chaque chiffre ou lettre doit avoir un minimum de cinq centimètres (5 cm) de",
+   "n": 5,
+   "t": [
+    {
+     "p": "street-number",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "street-number.height",
+     "op": ">=",
+     "val": 5,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.4.1 to 1.4.7",
+   "v": "Permits: a building permit is needed to erect, enlarge, alter or repair a construction, to install a mobile home or a septic installation, and to install a pool, in-ground or above-ground. No permit is needed for minor repairs of normal upkeep with the same dimensions or materials, nor for winter shelters, fireplaces or barbecues, wind turbines, domestic fuel tanks, play equipment, site trailers, heat pumps, kennels, domestic antennas, fences, hedges and low walls, or retaining walls. No authorization certificate is needed to move caravans, kiosks, prefabricated houses or constructions less than 4.5 m wide, or to demolish an accessory building under 25 m². The official answers a complete application within two months. Within five days of the end of foundation work, the owner or builder must provide a land surveyor's certificate of location of the main building's foundations. A certificate of occupancy is needed before occupying a newly erected or altered building or one whose use has changed. A dimension of an existing construction that differs by 5% or less from a prescribed one is deemed to conform.",
+   "q": "Dans les cinq (5) jours de la fin des travaux de fondation, le propriétaire ou le constructeur",
+   "t": [
+    {
+     "p": "permit.foundation-location-certificate-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, after foundation work ends"
+     }
+    },
+    {
+     "p": "permit.occupancy-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1.3.1, 3.1.3.6",
+   "v": "During construction of a building the official inspects the service connection pipes and makes a final inspection before issuing the certificate of occupancy. The official may run or order tests and samples of materials, at the owner's cost, to check their solidity, strength and conformity.",
+   "q": "-l’inspection finale de la construction, préalable à l’émission du certificat d’occupation."
+  }
+ ],
+ "notes": "This is Saint-Joseph-de-Sorel. Read from the consolidated version on the Town's site, which says it has no legal value for interpretation and that the original by-law and amendments must be consulted. Fines and permit fees are in a separate by-law on permit tariffs, recourses and sanctions. Zoning definitions and use classes (H-1 to H-8, C-1 to C-5, I-1 to I-3) are in the zoning by-law, not read here. The by-law has no rule of its own on smoke or carbon monoxide alarms, sprinklers, backwater valves, sump pumps, downspouts, party walls, guards, ceiling height, bedroom windows, wood stoves, mobile home anchoring, pool fences, cameras, outdoor lighting, radon or house size; for most of these it relies on Part 9 of the 1985 code."
+}
