@@ -145,6 +145,8 @@ def judge(sid, v, n, prov):
     if sid == 'party-wall':
         if has(r'combustible construction is allowed|instead of a fire wall|demolition|1-hour (fire )?separation (is acceptable|is allowed|running)|may use a 1-hour', v):
             return 'copy', 'Repeats the code', ''
+        if has(r'does not apply to single-family houses', v):
+            return 'diff', 'Block wall, but not between single-family houses', 'Names the material of the wall between attached buildings and leaves single-family houses out of the rule.'
         if has(r'follow the code', v):
             return 'copy', 'Repeats the code', 'Sends the reader back to the code\'s own rule for walls between homes.'
         if (n is not None and n >= 2) or has(r'2[- ]?h(our)?\b', v):
