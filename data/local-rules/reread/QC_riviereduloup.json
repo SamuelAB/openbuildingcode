@@ -1,0 +1,467 @@
+{
+ "key": "QC|riviereduloup",
+ "doc": "Règlement 2164 relatif à la construction (administrative version including RU2182 and RU2193)",
+ "adopted": "21 May 2024; amended by RU2182 (in force 5 December 2024) and RU2193 (in force 23 April 2025)",
+ "read_on": "2026-12-25",
+ "pages": 22,
+ "articles": 45,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.1.4",
+   "v": "Buildings and constructions must conform to the Quebec Construction Code (RLRQ, c. B-1.1, r.2), and amendments to it form part of the by-law. No edition year is named. Any change in a building's occupancy must be brought into line with the Code.",
+   "q": "Les bâtiments et constructions doivent être conformes aux exigences du Code de construction du",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, with its amendments (no year named)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.1.4",
+   "v": "Yes, and only to them. The by-law says these construction standards apply solely to buildings, other than a private seniors' residence, that house only one of the listed uses: among them a building used for housing with at most 2 storeys or at most 8 dwellings, rooming houses of at most 9 rooms, business buildings of at most 2 storeys, shops of at most 300 m², and farm and industrial buildings. That is the list of small buildings the province leaves outside its own code, so the town applies the code to houses.",
+   "q": "Les normes de construction décrites au premier alinéa s'appliquent uniquement aux bâtiments",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "3.1",
+   "v": "A lot to be built on that is fully served or potentially served by the municipal water and sewer networks must be served by them. All private installations (well or septic installation) are prohibited for new constructions, except a well used only to water vegetation. Amended 2024.",
+   "q": "Toutes les installations privées (ouvrage de captage des eaux souterraines ou installation",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot served or potentially served by municipal water and sewer"
+     }
+    },
+    {
+     "p": "private-well-or-septic",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot served or potentially served",
+      "new_only": true
+     },
+     "except": "well used only for watering vegetation"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.1",
+   "v": "Before excavating and building the foundations of a new building or an extension, the permit applicant must make sure markers set by a land surveyor define the lot limits, and give the town a site plan.",
+   "q": "installés par un arpenteur-géomètre soient en place pour définir les limites du terrain et doit"
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.2.2",
+   "v": "The underside of the cellar or basement floor must be at least 60 cm higher than the top of the sewer's inside crown. The rule is written as a condition: the town cannot be held liable for sewer backup damage if this and the check valve were not provided.",
+   "q": "a) Le dessous du plancher de la cave ou du sous-sol doit être au moins 60 cm plus haut que",
+   "n": 60,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement floor above the top of the sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.2.2, 3.2.3",
+   "v": "Every building owner must install a safety device or check valve to prevent sewer backup. One must be installed on every horizontal branch receiving waste water from any plumbing fixture, including a floor drain, retention pit, oil separator, tank or other trap located in a basement or cellar, and be accessible at all times.",
+   "q": "Un dispositif de sûreté ou clapet de retenue doit être installé sur tout embranchement horizontal",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches serving fixtures in a basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.2.4",
+   "v": "Site equipment and structures must be removed within 30 days after the work ends. Where work is done less than 2 m from the street line, or where the officer judges it necessary, the site must be closed off on the street side. No fence height is given for that case.",
+   "q": "Lorsque des travaux sont exécutés à moins de 2 m de la ligne de rue, ou lorsque le fonctionnaire",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 2 m from the street line"
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.2.4, 3.3.2, 3.4.5",
+   "v": "Any excavation more than 3 m deep must be surrounded by a fence at least 2 m high. Unused foundations of an unfinished, burned, demolished or moved building that include a cellar or basement must be fenced at least 1.2 m high within 48 hours, and filled in if they stay unused more than 6 consecutive months (counted from the permit's expiry where a permit is still valid). After a demolition, open foundations must be filled and levelled unless reused within 6 months, in which case they need a 1.2 m safety fence.",
+   "q": "Toute excavation de plus de 3 m de profondeur doit être entourée d’une clôture d’au moins 2 m",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation more than 3 m deep"
+     }
+    },
+    {
+     "p": "unused-foundation.fence-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.filled-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.2.8",
+   "v": "Retaining walls must be strong and stable enough to carry a hydrostatic pressure equal to their height or a live load. A plan approved by an engineer is required where a retaining wall is more than 1.50 m high, or where successive walls separated by terraces total more than 1.50 m. The officer may require an expert report on an existing wall that looks unstable.",
+   "q": "Un plan approuvé par un ingénieur doit être soumis quand les murs de soutènement ont une",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "retaining-wall.engineer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "retaining wall, or stepped walls together, more than 1.5 m high"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.3.1",
+   "v": "Every unoccupied or unfinished building must be properly closed or barricaded. No number of days is given.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être convenablement clos ou barricadé.",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.3.3",
+   "v": "A main building must have a foundation that conforms to the Quebec Construction Code in force. The by-law adds no list of materials beyond ruling out concrete block. Amended 2024.",
+   "q": "Un bâtiment principal doit comporter une fondation conforme au Code de construction du",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "as the Quebec Construction Code allows, other than concrete block",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.3.3",
+   "v": "A foundation wall may not be made of concrete blocks. The sentence sits in the article on main-building foundations and states no exception for existing foundations.",
+   "q": "Québec en vigueur. Un mur de fondation ne peut être constitué de blocs de béton. En façade",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.3.3",
+   "v": "On the front façade, the visible part of the foundation wall may be at most 1 m above finished ground, except for flood-proofing works in a floodplain.",
+   "q": "avant du bâtiment, la partie apparente du mur de fondation autorisée est d’un maximum de 1 m",
+   "n": 1,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "front façade of a main building"
+     },
+     "except": "flood-proofing works in a floodplain"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.3.4",
+   "v": "Wherever unfinished concrete building blocks are used as exterior facing, they must be covered with stucco or poured cement. This by-law has no other cladding rule.",
+   "q": "Dans tous les cas où des blocs de béton non finis de construction sont employés comme parement",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.3.5",
+   "v": "The exterior finish (cladding materials) of a main or accessory building must be completed within the validity period of the permit that authorized it, as set in By-law 2165 on permits and certificates. The number of months is in that other by-law. Amended 2025.",
+   "q": "bâtiment accessoire doit être complétée à l’intérieur de la période de validité du permis"
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.3.6",
+   "v": "Permitted works in a floodplain must follow flood-proofing rules: no opening and no ground floor may be reached by the 100-year flood; no concrete block foundation (or equivalent) may be reached by it; drains must have check valves; an engineer's study must show any structure below that level can resist the flood; fill is limited to immediate protection around the construction. Where no 100-year level was set, the reference flood's highest level plus 30 cm is used.",
+   "q": "c) Aucune fondation en bloc de béton (ou son équivalent) ne peut être atteinte par la crue à",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "floodplain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.3.7",
+   "v": "Narrower than most towns' rule. Any material or assembly meant to armour all or part of a residential building, or the part of a commercial building where alcoholic drinks are served, against gunfire or explosives is prohibited. In those buildings this includes laminated (H-6) or other bulletproof glass in windows and doors; steel protective shutters inside or outside; armoured or specially reinforced doors; and walls or an observation tower of concrete, reinforced or not, or armoured steel. Other buildings are not covered, and no list of exempt uses is given.",
+   "q": "ou d’une partie de bâtiment résidentiel, ou d’une partie de bâtiment commercial où l’on sert des",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential buildings, and commercial premises serving alcohol"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.3.8",
+   "v": "No rule. The article on installing cameras (3.3.8) was repealed by by-law RU2182 of 25 November 2024; only its heading and the word 'Abrogé' remain.",
+   "q": "#### 3.3.8 INSTALLATION DE CAMÉRA"
+  },
+  {
+   "s": "sump-pump",
+   "art": "3.3.9",
+   "v": "Where a vehicle driveway slopes down from the street toward a private garage or another part of a building, a catch basin is mandatory at the end of the driveway, subject to approval by the town's technical service. It must be connected to the storm sewer through a retention pit; where there is no storm sewer it must drain to a retention pit with a watertight cover holding an automatic lift pump of sufficient capacity, discharging outside onto a paved surface draining to the street.",
+   "q": "il est obligatoire d’installer un puisard au",
+   "t": [
+    {
+     "p": "driveway-catch-basin",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "driveway sloping down from the street toward a garage or building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.4.1, 3.4.2, 3.4.3",
+   "v": "Any damaged, burned or partly destroyed construction, or one that is a danger to public safety, must be surrounded by a 1.2 m safety fence within 48 hours of the event. The lot must be cleared of all debris within 60 days after a fire or other disaster, and any remaining unoccupied construction closed or barricaded. A building destroyed, become dangerous or having lost at least 50% of its assessed value may be rebuilt within 12 months of the destruction, in conformity with the by-laws then in force. If it lost less than 50%, it may be rebuilt on its original foundations where an engineer attests to their integrity.",
+   "q": "danger pour la sécurité publique doit être entourée d’une clôture de sécurité de 1,2 m de hauteur,",
+   "n": 48,
+   "t": [
+    {
+     "p": "damaged-building.fenced-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.debris-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuilt-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building that lost at least 50% of its value"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4.4, 3.4.5, 3.4.6",
+   "v": "Demolishing a building needs a certificate. Barricades around the site may be required by the officer; debris must go into a waste container and be watered against dust; burning debris on site is forbidden. The lot must be cleaned no later than 2 days after demolition ends. Moving a building needs a certificate and, if it uses town streets, a deposit that is returned, less the town's costs, within 30 days after the lot is restored.",
+   "q": "Au plus tard 2 jours après la fin des travaux de démolition, le terrain doit être nettoyé de tout",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 2,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.5.1, 3.5.2",
+   "v": "Every owner must keep buildings in good repair and clean, so that they do not look dilapidated or continuously abandoned. Where a building may endanger life and safety, the town may order the work required, and may demolish at the owner's cost if a court-ordered deadline passes.",
+   "q": "Tout propriétaire doit maintenir ses bâtiments en bon état de conservation et de propreté."
+  },
+  {
+   "s": "other",
+   "art": "2.2",
+   "v": "Fines per offence: 400 $ to 1,000 $ for a person and 600 $ to 2,000 $ for a company on a first offence; 800 $ to 2,000 $ and 1,000 $ to 4,000 $ for a repeat offence, plus costs, each day counting separately.",
+   "q": "min. 400 $/max. 1 000 $;"
+  }
+ ],
+ "notes": "The copy read is an administrative version that says it has no legal value. Six articles are marked repealed in 2024 and 2025: street use, containers, erosion control measures (four headings) and camera installation. The by-law is short and leans on the Quebec Construction Code; it has no rule of its own on smoke alarms, sprinklers, party walls, ceiling heights, insulation, mobile homes or factory-built homes."
+}
