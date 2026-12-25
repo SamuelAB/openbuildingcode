@@ -1,0 +1,651 @@
+{
+ "key": "QC|saintambroisedekildare",
+ "doc": "Règlement de construction numéro 843-2023 (with amendments 847-2024 and 850-2024)",
+ "adopted": "15 January 2024; amended to 28 January 2025",
+ "read_on": "2026-12-25",
+ "pages": 23,
+ "articles": 51,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.1.4, 2.2.6, 3.1.1",
+   "v": "No building code is adopted. Article 1.1.4 says the by-law governs the construction of buildings or elements not covered by the Quebec Construction Code. The National Building Code is named only in passing: pile technology must conform to it or be accredited by the Bureau de normalisation du Québec or the Standards Council of Canada, green roofs must meet it, and a court may be asked to order safety work on a dangerous construction 'in conformity with the National Building Code of Canada in force'.",
+   "q": "Le présent règlement vise à régir la construction des bâtiments ou des éléments non visés par le Code de construction du Québec, afin de contrôler la qualité, la durabilité et le caractère sécuritaire de la structure d’un bâtiment en régissant la nature",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.1.4, 2.1.1",
+   "v": "No code is made to apply to houses by this by-law. Plans must be signed and sealed by an engineer, an architect or another professional where the Engineers Act, the Architects Act or the Professional Code requires it. Plans of any building on a site with no sewer must carry the approval of the environment ministry or other body with jurisdiction.",
+   "q": "Lorsqu’applicables en vertu de la Loi sur les ingénieurs (c. I-9), les plans, devis, rapports, calculs, études, dessins, manuels",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.1",
+   "v": "Every residential dwelling must have at least a kitchen or kitchenette with an added space for eating, a bedroom, a living room, and a toilet and bath room. A living room may double as the bedroom if it can be closed off from the other rooms, except in studios.",
+   "q": "Une cuisine ou une cuisinette et un espace additionnel destiné à la consommation des repas;"
+  },
+  {
+   "s": "other",
+   "art": "2.2.2",
+   "v": "Using a container, railway car, bus or other similar vehicle is prohibited. The article states no exception.",
+   "q": "L’emploi de conteneur, de wagon, d’autobus ou d’autres véhicules similaires est prohibé.",
+   "t": [
+    {
+     "p": "building.container-or-vehicle",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "2.2.3",
+   "v": "No fire rating is set. All semi-detached or row buildings must be built at the same time with cladding on all sides; half of one may not be built unless it leans on a party wall already built.",
+   "q": "Tous les bâtiments jumelés ou en rangée doivent être construits simultanément et le revêtement extérieur doit être installé sur",
+   "t": [
+    {
+     "p": "party-wall.units-built-simultaneously",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     },
+     "except": "where it leans on a party wall already built"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.2.4, 2.2.6",
+   "v": "Every main building must be built on permanent continuous foundations of poured concrete, except floating foundations and rafts. On piles or piers of concrete, steel or wood: one enlargement of an existing main building, not over 50% of its original area nor 20 m², with engineer-signed plans; accessory constructions under 40 m²; temporary buildings; balconies, galleries, verandas and sunrooms up to 20 m²; carports; farm buildings. A construction on piles may not stand more than 1.5 metres above the ground, and the space under it must be fully hidden by cladding or lattice.",
+   "q": "Tout bâtiment principal doit être construit sur des fondations permanentes continues en béton (béton coulé) et enfoncées dans",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous poured concrete",
+      "floating slab",
+      "raft"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ]
+     },
+     "except": "one enlargement on piles of at most 20 m² and 50% of the original area; farm buildings"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2.4",
+   "v": "Not named. Main buildings must be on continuous poured concrete (or a floating foundation or raft), which leaves no place for a block foundation under a main building.",
+   "q": "Les murs des fondations devront avoir une épaisseur minimum de 205 millimètres.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.2.4, 2.2.6",
+   "v": "At least 1.45 metres into the ground, except floating foundations and rafts. Piles at least 1.22 metres deep, and screw piles fitted with a polyethylene sleeve unless an engineer signs otherwise.",
+   "q": "la terre à une profondeur minimum de 1,45 mètre, à l’exception des fondations flottantes et radiers.",
+   "n": 1.45,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.45,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "floating foundations and rafts"
+    },
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.22,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "2.2.4",
+   "v": "Foundation walls must be at least 205 mm thick.",
+   "q": "Les murs des fondations devront avoir une épaisseur minimum de 205 millimètres.",
+   "n": 205,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 205,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "2.2.5",
+   "v": "Accessory constructions may be built on piers of concrete, brick, stone or wood, with the space underneath fully hidden by cladding or lattice, or on floating slabs. Any other type may be accepted for accessory constructions only with plans signed and sealed by an engineer. (The requirement of sealed plans for a floating slab was removed by by-law 847-2024.)",
+   "q": "de bois. Le vide sous la construction accessoire doit être complètement camouflé par un revêtement extérieur ou treillis, et ce,"
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "2.2.6",
+   "v": "The above-ground part of a main building's foundations on piles or piers must be at least 0.20 metre and not more than 1.5 metres high. No limit is set for ordinary foundation walls.",
+   "q": "Dans tous les cas, la portion hors sol des fondations d’un bâtiment principal en pieux, pilotis ou piliers doit être d’une hauteur",
+   "t": [
+    {
+     "p": "foundation-exposed",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations on piles or piers"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "2.2.7",
+   "v": "No figure. Any basement or cellar floor with a direct connection to the public sewer through a floor drain must be high enough above the invert of the public sewer (storm or combined) to avoid any backup.",
+   "q": "doit être d’une hauteur suffisante au-dessus du niveau du radier de l’égout public (pluvial ou combiné) pour éviter tout"
+  },
+  {
+   "s": "insulation",
+   "art": "2.2.8",
+   "v": "Sawdust and straw are prohibited as insulation for any construction. No insulation values are set.",
+   "q": "L’utilisation de bran de scie et de paille est prohibée comme matériaux d’isolation pour tout type de construction.",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "sawdust",
+      "straw"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.2.9",
+   "v": "Only these wall claddings are authorized: painted, stained or treated wood (not plywood or particle board); enamelled or painted sheet metal (not galvanized); vinyl siding, except on multi-family buildings of 4 dwellings or more where it is prohibited; prepainted pressed-fibre siding; brick, stone, stucco, parging, non-reflective glass, aggregate and architectural concrete block; cedar shingles; masonry with logs. No main building may have more than 3 types of cladding, and each must have at least 30% of the facade in brick or stone.",
+   "q": "Aucun bâtiment principal ne doit compter plus de 3 types de parements différents et avoir un minimum de 30 % de la superficie",
+   "n": 30,
+   "t": [
+    {
+     "p": "cladding.facade-brick-or-stone-share",
+     "op": ">=",
+     "val": 30,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "cladding.number-of-types",
+     "op": "<=",
+     "val": 3,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "plywood",
+      "particle board",
+      "galvanized sheet metal"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.vinyl",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "4 dwellings or more"
+     }
+    }
+   ]
+  },
+  {
+   "s": "roof-colour",
+   "art": "2.2.10, 2.2.11",
+   "v": "Flat roofs may be covered only with an elastomeric or multi-layer membrane, and every flat roof of a main building, other than planted sections, mechanical equipment areas and terraces, must have a solar reflectance index of at least 78. This applies to a new roof, a re-roofing and the added part of an enlargement; a roof may be repaired keeping its existing material. Sloped roofs: a list of authorized materials (architectural metal, asphalt, cedar or wood shingles, slate, steel or concrete tile, membranes, copper; galvanized metal for farm buildings; equivalents). Glass is allowed for up to 20% of a main building's roof.",
+   "q": "mécanique ou une terrasse, doit être recouvert d’un matériau ayant un indice de réflectance solaire (IRS) d’au moins 78. Cette",
+   "n": 78,
+   "t": [
+    {
+     "p": "roof-colour.solar-reflectance-index",
+     "op": ">=",
+     "val": 78,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flat roofs of main buildings: new roof, re-roofing, enlargement"
+     },
+     "except": "planted sections, mechanical equipment areas, terraces; repairs keeping the existing material"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.12",
+   "v": "Green roofs are authorized on flat roofs if designed by an architect or structural engineer, on a waterproof membrane (not asphalt and gravel), with roof access (outside access in the rear yard) and drainage under the growing medium.",
+   "q": "Être conçus par un architecte ou un ingénieur en structure;"
+  },
+  {
+   "s": "ceiling-height",
+   "art": "2.2.13",
+   "v": "Minimum floor-to-ceiling height of 2.3 metres for every room: bedroom, kitchen, living and dining rooms, bathroom, toilet, laundry, basement and cellar, and rooms not listed; 3 metres for assembly and community rooms. Measured to the underside of projecting beams. In attics the height is required over only half the floor area. Buildings that served as housing or were built before 4 July 1977 are excepted.",
+   "q": "La hauteur des pièces habitables, mesurée depuis le plancher fini jusqu’au plafond fini, ne peut être inférieure à 2,3 mètres.",
+   "n": 2.3,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every room, basement and cellar included"
+     },
+     "except": "half the floor area in attics; buildings used as housing or built before 4 July 1977"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.14",
+   "v": "Where zoning requires soundproofing in a road-noise zone: the main building set at an angle to the road; bedrooms, living and dining rooms in the quieter parts; on the facade facing the road, openings no larger than the minimum of the Construction Code, no balconies and no outside ventilation outlets. Windows and doors with a sound transmission rating of at least 45, and exterior walls with masonry cladding, resilient channels or double framing, double gypsum board, acoustic insulation and caulking. The text introduces these last items with 'except on walls facing a road in a noise zone', as printed.",
+   "q": "Les fenêtres doivent avoir un indice de transmission sonore (ITS) d'au moins 45;"
+  },
+  {
+   "s": "other",
+   "art": "2.3.1, 2.3.2",
+   "v": "Every part of a building must be kept in good repair and the envelope watertight. Where a balcony, porch, gallery or outside stair of a building with dwellings is a danger, the repair work must be done within 7 days of a notice, and access blocked until it is safe.",
+   "q": "les travaux nécessaires pour les remettre en état doivent être exécutés dans un délai maximum de 7 jours suivant la signification"
+  },
+  {
+   "s": "sewer-connection",
+   "art": "2.3.3",
+   "v": "Only one sewer connection per lot is authorized, except for integrated projects.",
+   "q": "Un seul raccordement à l’égout par terrain est autorisé à l’exception des projets intégrés.",
+   "t": [
+    {
+     "p": "sewer-connection.per-lot",
+     "op": "<=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "integrated projects"
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "2.3.4",
+   "v": "Connecting any drain or roof drainage system of a building, or of a parking area, to any sewer, storm or combined, is strictly prohibited. No discharge distances are set.",
+   "q": "Il est strictement prohibé de raccorder tout drain ou tout système d’égouttement des toits de bâtiments ou d’un stationnement à",
+   "t": [
+    {
+     "p": "downspouts.to-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.4.1",
+   "v": "No building may be built or altered to fortify it against gunfire, explosives or other assault, except constructions housing municipal, government or para-government establishments or any other establishment meant to receive the public. Also forbidden: laminated (H-6) or bullet-proof glass; steel protection plates; protective shutters; armoured doors; metal grilles or bars at the entrance, doors or windows, except basement windows of a room other than a bedroom, or of a bedroom with a second emergency exit; reinforced walls or observation towers; electrified fences, except for farm use. No deadline for existing buildings is stated.",
+   "q": "Aucun bâtiment ne peut être construit ou modifié en vue d’assurer la fortification d’un ou d’une partie du bâtiment contre les",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "municipal, government and para-government establishments; establishments receiving the public"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement windows of a room other than a bedroom, or of a bedroom with a second emergency exit"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.4.1",
+   "v": "Listed among fortification elements: an image-capture device or night-vision system may be installed and used outside a building only to capture scenes of the main building and the lot. Capturing scenes from an adjacent property is prohibited. No limit on the number of cameras.",
+   "q": "installé et utilisé à l’extérieur d’un bâtiment sauf pour capter des scènes du bâtiment principal et du terrain. Tout",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "may not capture scenes of an adjacent property"
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.4.3",
+   "v": "The owner of a building whose sloped roof can shed snow or ice into the street right-of-way must post a warning sign visible from the street or sidewalk, and must install a snow guard solidly fixed to the building as soon as the roof is renovated or repaired. Buildings with asphalt shingle roofs are exempt from the snow guard. Letting snow or ice build up on a building where it can become a danger is forbidden.",
+   "q": "Le propriétaire d’un tel bâtiment est chargé d’installer un garde-neige solidement attaché au bâtiment, dès que la toiture subit",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that can shed into the street right-of-way, when the roof is renovated or repaired"
+     },
+     "except": "asphalt shingle roofs"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.1.1, 3.1.2, 3.1.5",
+   "v": "Any unfinished, unoccupied, burned, destroyed or dangerous construction must be reported to the municipality within 48 hours and the site closed. The owner of a destroyed or damaged building must apply for a repair permit within 10 days, start work within 30 days of the permit, and finish the exterior within 12 months of the permit. Within 15 days, cellars, excavations and foundations must be enclosed by a solid fence at least 1.83 metres high. If the owner demolishes, the lot must be cleared and graded within 60 days of the start of demolition.",
+   "q": "un permis afin de procéder à des travaux de réparation. Ces travaux doivent être entrepris dans les trente 30 jours qui suivent",
+   "n": 30,
+   "t": [
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "counted from the permit"
+    },
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.1.3",
+   "v": "Any construction unoccupied or unfinished for more than 30 days in a row must be properly closed or barricaded.",
+   "q": "Toute construction inoccupée ou inachevée depuis plus de 30 jours continus doit être convenablement fermée ou barricadée.",
+   "n": 30,
+   "t": [
+    {
+     "p": "vacant-building.barricaded-after",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.1.2, 3.1.4",
+   "v": "Any open excavation on a closed site must be ringed by a metal fence at least 1.83 metres high with a locked gate. Any open excavation or foundation other than one of a building under construction must be surrounded by a solid fence at least 1.83 metres high of plywood panels or equivalent. If no building is put up on an open foundation within 12 months of its construction, it must be destroyed and the lot returned to its natural state.",
+   "q": "clôture de la hauteur minimale de 1,83 mètre, composée de panneaux de contreplaqué ou de matériaux équivalant non ajourés",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.2.1 to 3.2.5",
+   "v": "Demolition sites that present a risk, and open excavations, must be ringed by a wood fence or a cloth-covered metal fence at least 1.83 metres high. After demolition the lot and the street must be cleared within 5 days (article 3.1.2 gives 10 days for a lot after a destruction or demolition). Demolition must proceed without interruption, floor by floor from the top; glass removed first; debris watered, covered with a weighted tarp and lowered by crane or closed chute. Burning or burying demolition materials on site is forbidden; they must be in containers or taken to a recycling site within 31 days.",
+   "q": "Tout chantier de démolition ou toute excavation à ciel ouvert doit être ceinturé par une clôture de bois ou d’une clôture",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "demolition sites presenting a risk"
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.1.5",
+   "v": "The only deadline in this by-law is for a rebuilt or repaired building after a fire or other destruction: its exterior finish must be completed within 12 months of the permit.",
+   "q": "Dans le cas de la reconstruction ou de la réparation du bâtiment, la finition extérieure de tout bâtiment doit être terminée dans",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "reconstruction or repair of a destroyed or damaged building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.3.3",
+   "v": "Fines are those of the permits and certificates by-law; none are printed here.",
+   "q": "amende avec ou sans frais, le tout tel que prescrit au règlement en vigueur concernant les contraventions, sanctions, procédures"
+  }
+ ],
+ "notes": "Read from the municipality's consolidated copy. The cover says the last update was 1 November 2023 while the amendment table runs to January 2025; both as printed. The table of contents lists articles only to 2.2.11 though the text runs to 3.2.5. The by-law has no rule on smoke or carbon monoxide alarms, sprinklers, backwater valves, sump pumps, mobile homes, factory-built homes, toilets, guards, bedroom windows or flood zones."
+}
