@@ -1,0 +1,712 @@
+{
+ "key": "QC|laprairie",
+ "doc": "Règlement 1248, Règlement de construction de la Ville de La Prairie (administrative codification updated to by-law 1248-11)",
+ "adopted": "adopted 12 May 2009, in force 10 July 2009; last amendment 1248-11 in force 30 October 2025",
+ "read_on": "2026-12-25",
+ "pages": 31,
+ "articles": 66,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "21, 22, Annex A",
+   "v": "The Quebec Construction Code and its supplements are part of the by-law; Annex A names Chapter I, Building, and the National Building Code of Canada 2010 (amended). Later changes to the code also become part of the by-law without a new by-law, each taking effect on the date council sets by resolution. Article 22 lists other laws and codes that apply 'where relevant', among them the 1998 National Housing Code and Illustrated Guide and the 1995 farm building code.",
+   "q": "CODE NATIONAL DU BÂTIMENT – CANADA 2010 (MODIFIÉ)",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code Chapter I (NBC 2010 amended)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "6, 21",
+   "v": "Yes. Any work on a construction must follow the by-law 'including the provisions of any code annexed to it', with no exemption for houses.",
+   "q": "construction doit se faire conformément aux dispositions du règlement, y compris les",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "22.1",
+   "v": "A main or accessory building must be kept in good condition and repaired as needed so that it can always be occupied as intended and stays clean, sound and safe.",
+   "q": "Un bâtiment principal ou accessoire doit être maintenu en bon état et être réparé au"
+  },
+  {
+   "s": "foundation-type",
+   "art": "23, 24",
+   "v": "A main building must rest on continuous foundations of monolithic concrete poured in place, with footings protected from frost, or on any other type of foundation shown on plans prepared by an engineer. The only materials allowed for foundations are monolithic poured concrete and steel. A one-storey ground-floor addition may rest on piles or stilts (concrete, steel or similar), hidden by an approved material and never visible from the street: up to 35% of the main building's footprint inside the urban perimeter (side and rear yards), 45% outside it, and more with an engineer's or architect's attestation. No other support may carry a habitable room. Every type of foundation must be attested by a member of a competent professional order as meeting the Quebec Construction Code.",
+   "q": "Les seuls matériaux autorisés pour la construction des",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete",
+      "other type on an engineer’s plans"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "main buildings"
+     },
+     "except": "one-storey additions on piles within the area limits"
+    },
+    {
+     "p": "foundation.material",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "addition-on-piles.share-of-footprint",
+     "op": "<=",
+     "val": 35,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "inside the urban perimeter"
+     }
+    },
+    {
+     "p": "addition-on-piles.share-of-footprint-rural",
+     "op": "<=",
+     "val": 45,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "outside the urban perimeter"
+     },
+     "except": "more with an engineer’s or architect’s attestation"
+    },
+    {
+     "p": "foundation.professional-attestation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "24",
+   "v": "Not named, but excluded: the only materials allowed for foundations are monolithic concrete poured in place and steel. No exception is given for existing block foundations.",
+   "q": "fondations sont le béton monolithe coulé sur place et l’acier",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "23 (4)",
+   "v": "Every foundation wall must be at least 203 mm thick and go down to solid rock or to ground of the required strength.",
+   "q": "deux cent trois millimètres (203 mm) et doit être descendu",
+   "n": 203,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 203,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "23 (5)",
+   "v": "The bottom of any foundation wall, other than a slab-on-grade system or a wall resting on rock, must be at least 1.50 m deep.",
+   "q": "que un mètre cinquante (1,50 m)",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "slab on grade; walls on rock"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "23 (6) to (8)",
+   "v": "A detached garage must rest on a concrete slab or on continuous poured concrete foundations. A carport must rest on piles, stilts or continuous poured concrete foundations. For any other accessory or temporary building, no foundation is required.",
+   "q": "dans le présent article, aucune fondation n’est exigée",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garage"
+     }
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "other accessory or temporary buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23.1",
+   "v": "In 21 named zones (P-109-1 to C-109-21), a main building and an in-ground or semi-in-ground pool must rest on piles. This can be waived if the applicant asks the city for a geotechnical study, done by the city at the applicant's cost, and its conclusions allow other solutions; the foundations must then follow the report. Added by by-law 1248-11 (30 October 2025).",
+   "q": "bâtiment principal ou une piscine creusée ou semi-creusée doivent",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "P-109-1, C-109-2, P-109-3, H-109-4, P-109-5, H-109-6, H-109-7, H-109-7-1, P-109-8, H-109-9 to H-109-11, P-109-12, H-109-13 to H-109-16, P-109-17, H-109-18, C-109-20, C-109-21"
+     },
+     "except": "a city geotechnical study that allows another solution"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "24 (6), 25",
+   "v": "The visible part of poured concrete foundations must be covered with parging. The top of the foundation wall must be between 0.30 m and 1.50 m above the level of the street in front of the building, except where the lot naturally drops by at least 1.50 m.",
+   "q": "place doit être recouverte de crépi",
+   "t": [
+    {
+     "p": "foundation-exposed.parging",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "25, 35",
+   "v": "The top of the foundation wall must be no less than 0.30 m and no more than 1.50 m above the level of the street in front of the building, except on a lot with a natural drop of at least 1.50 m. For a mobile home, the ground floor may be at most 1.50 m above the centre of the street.",
+   "q": "à 0,30 mètre, ni supérieure à 1,50 mètre par rapport au niveau de la rue en face du",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "foundation-top.above-street-min",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot with a natural drop of at least 1.5 m"
+    },
+    {
+     "p": "foundation-top.above-street-max",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot with a natural drop of at least 1.5 m"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "26, 27",
+   "v": "Where a sanitary sewer exists, every building must have the appropriate protective devices (backwater valves, submersible pump, check valves) on the lines receiving wastewater from all basement and cellar fixtures, including foundation drains, sumps and floor drains. A valve goes on a branch line: never directly in a floor drain outlet and never on the building drain; a threaded plug does not count. 'Squeeze-in' compression valves are forbidden. This applies to new and existing buildings; owners of existing buildings had one year from the adoption of the amending by-law (in force 28 January 2020) to comply. If the owner does not install or maintain the devices, the city is not liable for damage.",
+   "q": "Cette disposition s’applique aux nouveaux immeubles ainsi qu’aux immeubles déjà",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where a sanitary sewer exists; new and existing buildings"
+     }
+    },
+    {
+     "p": "backwater-valve.on-building-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "backwater-valve.squeeze-in-type",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "28",
+   "v": "For all new buildings, sunken driveways, outside entrances below ground level and foundation drains must be connected to a retention pit with a lift pump, connected to the storm sewer or, where there is none, to a combined sewer, following the standard drawing in Annex B. Buildings existing before 13 February 2013 may use a lift pump in a sump under the basement floor in place of the pit. Every existing building with a basement or cellar below the level of the street had to have at least a retention pit or sump with a working lift pump by 28 January 2022. Buildings with no basement or cellar are not covered.",
+   "q": "Pour tous les nouveaux bâtiments, les allées d’accès en",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new buildings with a basement or cellar; existing buildings with a basement below street level"
+     },
+     "except": "buildings with no basement or cellar"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "29",
+   "v": "A chimney or flue projecting from an exterior wall must be covered in stone, brick, stucco, wood boards (clapboard or vertical), enamelled aluminium or steel boards, or an equivalent material.",
+   "q": "construction doit être recouverte par un revêtement en pierre, en brique, en stuco,",
+   "t": [
+    {
+     "p": "chimney.cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney projecting from an exterior wall"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "30",
+   "v": "No construction is allowed on land where organic waste has been deposited unless, at the authority's request, an engineer's study proves the soil's bearing capacity and the absence of danger from gas.",
+   "q": "Aucune construction ne sera autorisée sur des terrains où il a été déposé des"
+  },
+  {
+   "s": "fortification",
+   "art": "31, 32",
+   "v": "Armouring or fortifying any building is forbidden across the city, except buildings used by a bank or financial institution. Also forbidden: steel protection plates, bulletproof shutters, armoured doors, laminated (H-6) or bulletproof glass, walls or an observation tower built to resist gunfire, and metal grilles or bars on the entrance, doors or windows except those of the basement or cellar. Non-conforming construction had 6 months from the by-law coming into force.",
+   "q": "l’entrée d’accès, aux portes ou aux fenêtres, à l’exception de celles du sous",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "banks and financial institutions"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "doors and windows above the basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "31",
+   "v": "A gatehouse, gate, carriage gate or other installation to control or block vehicle access to a residential site is forbidden unless the main building's lot has an area of 10,000 m² or the residence is more than 30 m from the public road right-of-way. The text says 'an area of 10,000 m²' without 'at least'.",
+   "q": "ou empêcher l’accès des véhicules automobiles à un emplacement résidentiel sont",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "lot of 10,000 m²; residence more than 30 m from the road right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "31",
+   "v": "Any image-capture device, or system described as a night-vision system, may be installed and used outside a building other than a commercial or industrial one only to capture a scene at the front of the main building and on one other side of it. For a house this means cameras may cover the front and one other side; the other two sides may not be filmed. No number of cameras is set.",
+   "q": "autre que commercial ou industriel sauf pour capter une scène en façade du bâtiment",
+   "t": [
+    {
+     "p": "cameras.sides-of-house-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "commercial and industrial buildings"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "33 to 36",
+   "v": "Each mobile home site needs a level platform able to carry the home in all seasons. Hitch and running gear must be removed within 30 days of placing the unit, and the skirt closed in the same time. The skirt must run to the ground, with a removable panel at least 1.0 m wide and 0.60 m high, finished with a protective coating. The ground floor may be at most 1.50 m above the centre of the street. The home must be connected to municipal water and sewer, or to a drinking water source and septic tank, under city supervision and protected from frost.",
+   "q": "Une élévation maximale de 1,50 mètre du plancher du rez-de-chaussée par rapport",
+   "t": [
+    {
+     "p": "mobile-homes.floor-above-street-centre",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirting-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "37",
+   "v": "Despite any particular provision of the National Building Code, every dwelling in a basement must have a sink, a washbasin, a bathtub or shower and a toilet.",
+   "q": "tout logement occupant un sous-sol doit être pourvu d'un évier, d'un lavabo, d'une",
+   "t": [
+    {
+     "p": "basement-dwelling.sink-basin-bath-toilet",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling in a basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "38 to 45",
+   "v": "Fuel stations: the building must be noncombustible except the roof; separate public toilets for each sex and for people with disabilities; greasing, repair and washing inside a closed room; noncombustible ground floor not below surrounding ground; oil and grease pits never connected to public sewers; pumps on a concrete island; underground tanks, not under any building, at least 1 m from any building, other tank and lot line.",
+   "q": "Le bâtiment doit être une construction incombustible à l'exception du toit"
+  },
+  {
+   "s": "vacant-building",
+   "art": "46, 47",
+   "v": "An unoccupied, unfinished or unused construction must be properly closed or barricaded from the inside. One that is abandoned, unfinished, burned, damaged or destroyed and is a public safety risk must, within 7 days of a notice, be fully surrounded by a solid fence at least 1.80 m high of painted or stained boards or plywood, and repaired, demolished or barricaded.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement",
+   "n": 7,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.secure-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days after notice",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "public safety risk"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "47 to 49",
+   "v": "A damaged, run-down or partly destroyed construction must be repaired or demolished and the lot cleaned; no fixed deadline is given apart from the 7 days after a notice where there is a safety risk. An open foundation with no permit must be the subject of a building or demolition permit application within 3 months. A construction destroyed by a disaster may be rebuilt with proof of the structure's soundness. For a dangerous construction or one that has lost half its value through age, the city may ask the Superior Court to order works or demolition.",
+   "q": "Toute construction endommagée, délabrée ou partiellement détruite doit être",
+   "t": [
+    {
+     "p": "open-foundation.permit-application-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "47",
+   "v": "No deadline is set here: an unfinished construction must be completed within the times set in the permits and certificates by-law, which was not read.",
+   "q": "l’obligation de procéder au parachèvement des travaux conformément aux délais et"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "47, 52, 53",
+   "v": "An open excavation or unused open foundation must, within 7 days of a notice, be filled to ground level or surrounded by a solid fence at least 1.80 m high. An open foundation under a permit whose work is suspended needs a temporary safety fence at least 1.50 m high, as does an excavation or pool under construction that can hold water. After a demolition, the excavation may stay open while a building permit or application is valid if surrounded by a solid fence at least 2 m high of plywood or equivalent.",
+   "q": "temporaire d’une hauteur minimale de 1,50 mètre",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused open excavation or foundation, after notice"
+     }
+    },
+    {
+     "p": "excavation-fence.height-suspended-work",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "permit issued, work suspended"
+     }
+    },
+    {
+     "p": "excavation-fence.height-after-demolition",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation left after a demolition"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "51, 54, 60",
+   "v": "Safety measures must follow Part 8 of the National Building Code, with continuous barricades around sites, danger signs and warning lights at night. When work is within 2 m of the public road right-of-way the site must be closed on the street side. A container of sufficient capacity is required; equipment must be removed within 7 days of the end of work; the site must be kept clean and free of waste.",
+   "q": "Lorsque les travaux sont exécutés à moins de deux mètres (2 m) de l'emprise de la",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 2 m of the road right-of-way"
+     }
+    },
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "50, 52, 55 to 59",
+   "v": "Demolition must proceed without interruption. Glass is removed first; a floor may not be demolished before the walls, posts and structure above are removed. Debris must be watered, lowered by crane or closed chute with stop valves and a spray system, and may not be burned on site. Openings left in neighbouring walls must be filled with masonry and the walls cleaned or parged. Foundations must be removed (concrete, asphalt and brick residue may be used as fill under the Environment Quality Act), excavations filled with non-decaying material under at least 150 mm of topsoil, and the lot levelled and fully sodded within 10 days unless a building permit is issued with the demolition permit.",
+   "q": "gazonné dans les 10 jours suivant la fin des travaux sauf si un permis",
+   "t": [
+    {
+     "p": "demolition.site-sodded-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a building permit issued with the demolition permit"
+    },
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "18",
+   "v": "When the authority requires it, any material or assembly must be tested by an approved laboratory at the applicant's or owner's cost, and the authority may forbid a material that fails; tests and check calculations by an architect, engineer or technologist can also be required.",
+   "q": "Tout essai de matériau se fait aux frais du requérant ou du propriétaire"
+  },
+  {
+   "s": "other",
+   "art": "Section 13",
+   "v": "The sustainable-building measures that applied to zones P-319 to C-330 (articles 60.1 to 60.4) were repealed by by-law 1248-07 (28 January 2020).",
+   "q": "Les articles 60.1 à 60.4 sont abrogés"
+  }
+ ],
+ "notes": "Annex B is a drawing of the standard lift pump installation and was read only as labels. The scrape left the table of contents in pieces; the body text is complete. The by-law has no rule of its own on smoke alarms, sprinklers, party walls, wood stoves, factory-built homes or minimum house size; those come from the adopted code. Fines for a person: $250 to $1,000 for a first offence."
+}
