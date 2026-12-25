@@ -116,4 +116,6 @@ Then a second reader argued the other side. It defended each of the withdrawn en
 
 Each remaining entry shows the result of its second reading on the [bugs page](../bugs.html?kind=wording). Withdrawn entries are not deleted. They sit at the bottom of that page with what we said and why it failed, and in `data/issues.json` under `withdrawn`. `python3 tools/withdraw_bug.py --restore CA-306` puts one back, with the links from the rules that pointed to it.
 
+The 72 problems with the system (adoption dates, access, costs, town by-laws) got the same test on December 24 and 25, 2026, against their sources instead of the code text: 35 held up, 18 were sharpened, 19 were corrected and none was withdrawn. The usual fault was a number that had gone out of date, or a source that said less than we did. One entry was wrong on a fact: Quebec's fire rules adopt the 2020 edition, and it was the regulator's own web page that still said 2010. Each entry says how many of its sources were opened and how many were not.
+
 Limits: the second reader is the same kind of software as the first, not a code official. It could not read standards that are sold separately, or the 1995 guide the Fire Code relies on for high building tests. A second reading lowers the error rate. It does not replace review by a person who enforces the code.

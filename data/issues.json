@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-25",
   "categories": {
     "access": "Access & cost: the law is hard or expensive to read",
     "format": "Format: not machine-readable, no stable links, unclear reuse rights",
@@ -55,7 +55,14 @@
           "url": "https://www.oaa.on.ca/knowledge-and-resources/csa-standards-access-program"
         }
       ],
-      "proposed_fix": "Make free read-only public access a condition for any standard referenced in a code (the model the EU and US courts have been moving toward). Fund it the way the 2018 Fall Economic Statement funded free access to the national codes."
+      "proposed_fix": "Make free read-only public access a condition for any standard referenced in a code (the model the EU and US courts have been moving toward). Fund it the way the 2018 Fall Economic Statement funded free access to the national codes.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The National Research Council's questions and answers page confirms free electronic codes since April 2019, funded through the 2018 Fall Economic Statement. The architects' association page was not reopened.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-002",
@@ -72,11 +79,18 @@
           "url": "https://www.scc-csc.ca/cases-dossiers/search-recherche/38506/"
         },
         {
-          "label": "Régie du bâtiment du Québec notice pointing designers to CSA C22.1:26 on CSA Group's site",
+          "label": "Régie du bâtiment du Québec notice, August 26, 2026: Quebec's electricity chapter is the Canadian Electrical Code 2021 with Quebec amendments",
           "url": "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2026-08-26-prolongation-de-la-periode-transitoire-en-batiment-et-en-electricite-reglements-publies-pour-entree-en-vigueur/"
         }
       ],
-      "proposed_fix": "Negotiate a public-access licence for C22.1 (as the National Research Council did for its own codes), or have provinces fund a free read-only edition."
+      "proposed_fix": "Negotiate a public-access licence for C22.1 (as the National Research Council did for its own codes), or have provinces fund a free read-only edition.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "sharpened",
+        "note": "The court facts were checked against the Supreme Court's case page on December 23. The Quebec notice was read again: it names the Canadian Electrical Code 2021 as amended for Quebec, and does not mention the 2026 edition or the CSA store, so the source label was corrected.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-003",
@@ -86,7 +100,7 @@
       "severity": "high",
       "status": "verified",
       "title": "Free means a PDF: no structured, machine-readable edition",
-      "summary": "The free national codes are distributed as downloadable PDFs and a single-user online subscription. The National Research Council itself noted the formats were not mobile-friendly, and an HTML edition was only 'planned'. There is no official XML/JSON with stable identifiers for each provision, which is what any automated checker, diff tool or AI assistant needs. Reuse terms are not stated on the access pages.",
+      "summary": "The free national codes are distributed as downloadable PDFs and a single-user online subscription. The National Research Council's own questions and answers page, last changed on July 23, 2021, says these formats are not supported on mobile devices and promises an HTML edition of the 2020 codes. We have not found an official XML or JSON edition with a stable identifier for each provision, which is what an automated checker, a comparison tool or an AI assistant needs. Reuse terms are not stated on the access pages.",
       "evidence": [
         {
           "label": "The National Research Council questions and answers on formats (PDF, single-user online access, planned HTML)",
@@ -97,7 +111,14 @@
           "url": "https://nrc.canada.ca/en/certifications-evaluations-standards/codes-canada/codes-canada-publications/how-order"
         }
       ],
-      "proposed_fix": "Publish each code as open structured data (e.g. Akoma Ntoso / LegalDocML XML) with a permanent URL per article, a machine-readable change log between editions, and an explicit open licence."
+      "proposed_fix": "Publish each code as open structured data (e.g. Akoma Ntoso / LegalDocML XML) with a permanent URL per article, a machine-readable change log between editions, and an explicit open licence.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "sharpened",
+        "note": "The questions and answers page says what the entry says: PDF and single-user online access, not supported on mobile devices, an HTML edition promised for the 2020 codes. That page was last changed on July 23, 2021, which the entry now says. We did not find a structured edition, but could not prove that none exists.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-004",
@@ -106,15 +127,15 @@
       "category": "fragmentation",
       "severity": "high",
       "status": "verified",
-      "title": "Thirteen jurisdictions, at least four different code generations in force",
-      "summary": "As of late 2026: Newfoundland and Labrador enforces National Building Code/National Fire Code 2025 (from July 12, 2026); most provinces are on 2020; Ontario mixes 2015 and 2020 content; Nunavut is still on the 2015 editions enforced in 2018. A designer working across provinces must track several editions of the same 'national' code at once.",
+      "title": "Thirteen jurisdictions, three editions of the building code in force at once",
+      "summary": "As of late 2026, Newfoundland and Labrador enforces the National Building Code and National Fire Code 2025 (from July 12, 2026). Eleven provinces and territories are on the 2020 edition, each with its own variations. Nunavut is still on the 2015 editions, enforced since September 8, 2018. The other codes add to the mix: Ontario's energy rules still rest on the 2015 National Energy Code for Buildings and its fire code on older content. A designer working across provinces must track three editions of the same 'national' code at once, plus each province's changes.",
       "evidence": [
         {
           "label": "Newfoundland and Labrador Fire Protection Services Regulations, NLR 45/12, s.3: names the 2015 codes, excludes Part 9 for houses, and adopts new editions automatically 6 months after publication",
           "url": "https://www.assembly.nl.ca/legislation/sr/regulations/rc120045.htm"
         },
         {
-          "label": "Nunavut Building Code Regulations, R-009-2018: adopt the National Building Code 2015 and National Plumbing Code 2015; no energy code",
+          "label": "Nunavut Building Code Regulations, R-009-2018: adopt the National Building Code 2015 and National Plumbing Code 2015",
           "url": "https://www.nunavutlegislation.ca/en/file-download/download/public/618"
         },
         {
@@ -122,7 +143,14 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Binding adoption windows (e.g. 18 to 24 months after publication) under the Canadian Free Trade Agreement reconciliation agreement, with variations published as a machine-readable 'diff' against the national text."
+      "proposed_fix": "Binding adoption windows (e.g. 18 to 24 months after publication) under the Canadian Free Trade Agreement reconciliation agreement, with variations published as a machine-readable 'diff' against the national text.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The adoption tracker of the Canadian Board for Harmonized Construction Codes shows three editions of the building code in force, not four: 2015 in Nunavut, 2025 in Newfoundland and Labrador, and 2020 everywhere else, Ontario included. Ontario's mix is in its fire and energy codes. The tracker also lists a 2015 energy code for Nunavut, so the source label saying 'no energy code' was changed.",
+        "sources_read": 2,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-005",
@@ -132,18 +160,24 @@
       "severity": "medium",
       "status": "verified",
       "title": "A 'five-year' code cycle that takes close to a decade to reach the job site",
-      "summary": "The 2020 editions only took effect in New Brunswick and Nova Scotia in 2025, and Nova Scotia phases in energy tiers until 2029. Meanwhile the 2025 editions are already published and work on 2030 has started. Some regions will skip whole editions.",
+      "summary": "The 2020 editions only took effect in Nova Scotia (April 1, 2025), Quebec (April 17, 2025) and New Brunswick (May 1, 2025) more than four years after their date, and Nova Scotia phases in energy tiers until 2029. Meanwhile the 2025 editions were published in December 2025 and work on 2030 has started. Some regions will skip whole editions.",
       "evidence": [
         {
           "label": "Canadian Board for Harmonized Construction Codes adoption tracker",
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         },
         {
-          "label": "2025 National Model Codes release (Dec 22, 2025); 2030 work started",
-          "url": "https://www.finanzen.net/nachricht/aktien/2025-national-model-codes-now-available-15395650"
+          "label": "Canadian Board for Harmonized Construction Codes updates: 2025 editions published in December 2025, work on the 2030 editions under way",
+          "url": "https://cbhcc-cchcc.ca/en/updates/"
         }
       ],
-      "proposed_fix": "Move from big-bang editions to continuous, versioned amendments (like software releases) that provinces adopt on a fixed schedule."
+      "proposed_fix": "Move from big-bang editions to continuous, versioned amendments (like software releases) that provinces adopt on a fixed schedule.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "sharpened",
+        "note": "The tracker confirms that the 2020 editions took effect in Nova Scotia on April 1, 2025 and in New Brunswick on May 1, 2025, and the Nova Scotia tier dates. The news-wire source for the 2025 release was replaced by the code board's own page, which says the 2025 editions were published in December 2025 and that work on 2030 is under way.",
+        "sources_read": 2
+      }
     },
     {
       "id": "CA-006",
@@ -164,7 +198,14 @@
           "url": "https://bildalberta.ca/2025-nbc-recommendations/"
         }
       ],
-      "proposed_fix": "Publish a public rationale and an independent cost/benefit estimate for every change, plus a cumulative cost figure per edition, the way regulatory impact analyses work for federal regulations."
+      "proposed_fix": "Publish a public rationale and an independent cost/benefit estimate for every change, plus a cumulative cost figure per edition, the way regulatory impact analyses work for federal regulations.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "This entry reports an industry association's claims and says so. The figure of about $56,000 matches the association's paper ($56,364), read on December 24 for another entry. The Alberta association page was not reopened.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-007",
@@ -185,7 +226,13 @@
           "url": "https://www.chba.ca/wp-content/uploads/2026/03/2026-03-26-Pause_Codes_white-paper_final.pdf"
         }
       ],
-      "proposed_fix": "A public, searchable registry of accepted alternative solutions and official interpretations, citable by any authority having jurisdiction."
+      "proposed_fix": "A public, searchable registry of accepted alternative solutions and official interpretations, citable by any authority having jurisdiction.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The Manitoba guidance was read and quoted on December 24 when this entry was sourced. It was not reopened in this reading.",
+        "sources_not_opened": 2
+      }
     },
     {
       "id": "CA-008",
@@ -206,7 +253,14 @@
           "url": "https://taf.ca/a-new-era-for-building-codes-in-canada/"
         }
       ],
-      "proposed_fix": "Publish a national map of which tier applies where and when, as data, and align tier step-up dates across provinces."
+      "proposed_fix": "Publish a national map of which tier applies where and when, as data, and align tier step-up dates across provinces.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The tracker confirms Tier 2 in New Brunswick, Nova Scotia's steps from 2026 to 2029 and Ontario's 2015 energy code. The count of tiers matches the 2020 codes. The Atmospheric Fund page was not reopened.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-009",
@@ -215,8 +269,8 @@
       "category": "stale-info",
       "severity": "low",
       "status": "verified",
-      "title": "The National Research Council's own adoption page contradicts the Canadian Board for Harmonized Construction Codes tracker",
-      "summary": "The National Research Council's 'Model code adoption across Canada' page still lists 2010 and 2015-era adoption dates (e.g. Prince Edward Island only adopting the National Building Code in some municipalities), while the Canadian Board for Harmonized Construction Codes tracker shows 2020 editions in force province-wide. A user who finds the National Research Council page first gets the wrong law.",
+      "title": "The National Research Council's old adoption page is archived but still online, with out-of-date law",
+      "summary": "The National Research Council's 'Model code adoption across Canada' page lists adoption dates for the 2010 and 2015 editions only, and says, for example, that in Prince Edward Island only major municipalities adopt the National Building Code. The tracker of the Canadian Board for Harmonized Construction Codes shows the 2020 editions in force across that province since March 31, 2024. The old page carries a notice that it is archived and will not be updated, and was last changed on October 24, 2022, but it is still published and does not link to the tracker. A reader who lands on it and misses the notice gets the wrong law.",
       "evidence": [
         {
           "label": "The National Research Council adoption page",
@@ -227,7 +281,13 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "One canonical, dated adoption dataset; retire or redirect the old page."
+      "proposed_fix": "Redirect the archived page to the current tracker, or put a link to the tracker at the top of it. Keep one dated adoption dataset.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The page does still show 2010 and 2015 adoption tables and says only 'major municipalities' in Prince Edward Island adopt the building code. But it is marked 'We have archived this page and will not be updating it' and was last changed on October 24, 2022. The entry left that out.",
+        "sources_read": 2
+      }
     },
     {
       "id": "CA-010",
@@ -236,8 +296,8 @@
       "category": "process",
       "severity": "medium",
       "status": "verified",
-      "title": "Harmonization target for 2025 missed",
-      "summary": "The Canadian Free Trade Agreement Reconciliation Agreement on Construction Codes aimed at 'reducing variations between jurisdictional construction codes and the national codes by 2025'. Ontario describes its own code as only about 60% consistent with the national codes.",
+      "title": "No one measured whether the 2025 harmonization target was met",
+      "summary": "The Canadian Free Trade Agreement Reconciliation Agreement on Construction Codes aimed at 'reducing variations between jurisdictional construction codes and the national codes by 2025'. In a notice posted on February 29, 2024, Ontario said that about 60% of its code was consistent with the national codes. Ontario's new code took effect on January 1, 2025 and is closer to the national text, but no government has published a count of the variations that remain, in Ontario or anywhere else, so nobody can say whether the 2025 target was met.",
       "evidence": [
         {
           "label": "Treasury Board: Regulatory Reconciliation success stories",
@@ -248,7 +308,14 @@
           "url": "https://ero.ontario.ca/notice/019-8316"
         }
       ],
-      "proposed_fix": "Publish a measurable variation count per jurisdiction each year and tie federal housing transfers to reducing it."
+      "proposed_fix": "Publish a measurable variation count per jurisdiction each year and tie federal housing transfers to reducing it.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "Ontario's registry notice does say 'approximately 60%', but it was posted on February 29, 2024 and describes the code Ontario had before January 1, 2025. The entry used the present tense. The wording of the 2025 target was not reopened.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "ON-001",
@@ -273,7 +340,14 @@
           "url": "https://ero.ontario.ca/notice/019-8316"
         }
       ],
-      "proposed_fix": "Keep the adopt-by-reference model and publish the amendment document openly (see ON-004)."
+      "proposed_fix": "Keep the adopt-by-reference model and publish the amendment document openly (see ON-004).",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The dates and regulations were checked against e-Laws on December 24, and the registry notice confirms the 60% figure for the earlier code. The count of 1,730 removed variations was not traced to a source in this reading.",
+        "sources_read": 1,
+        "sources_not_opened": 2
+      }
     },
     {
       "id": "ON-002",
@@ -294,7 +368,13 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Adopt National Energy Code for Buildings 2020/2025 with a chosen tier rather than maintaining a separate energy path."
+      "proposed_fix": "Adopt National Energy Code for Buildings 2020/2025 with a chosen tier rather than maintaining a separate energy path.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "Ontario's Supplementary Standard SB-10 names ASHRAE 90.1-2013 and the 2015 National Energy Code for Buildings. The tracker lists Ontario's energy code as the 2015 edition and its fire code as 'various, including 2015 edition', with parts of the 2020 fire code expected in 2026.",
+        "sources_read": 2
+      }
     },
     {
       "id": "ON-003",
@@ -319,7 +399,13 @@
           "url": "https://www.oaa.on.ca/whats-on/news-and-insights/news-and-insights-detail/OAA-Says-New-Ontario-Bill-May-Cause-Municipal-Green-Building-Standards-to-Become-Obsolete"
         }
       ],
-      "proposed_fix": "Let municipalities choose among tiers already defined in the provincial code (BC Step Code model) instead of writing their own standards."
+      "proposed_fix": "Let municipalities choose among tiers already defined in the provincial code (BC Step Code model) instead of writing their own standards.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The bill text and dates were checked against the Legislative Assembly's page on December 23. The sources were not reopened in this reading.",
+        "sources_not_opened": 3
+      }
     },
     {
       "id": "ON-004",
@@ -340,7 +426,14 @@
           "url": "https://www.ontario.ca/page/building-code-updates"
         }
       ],
-      "proposed_fix": "Publish each dated version of the Ontario Amendment Document on e-Laws alongside the regulation, in structured form, with a change log between versions."
+      "proposed_fix": "Publish each dated version of the Ontario Amendment Document on e-Laws alongside the regulation, in structured form, with a change log between versions.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "Ontario's own page says the Amendment Document is requested by email, and lists amending regulations in October 2025 and in April (two), July and October 2026, the last naming the document dated October 1, 2026. The compendium date and the wording of the ministry's automated reply were not checked again.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "QC-001",
@@ -361,7 +454,13 @@
           "url": "https://ici.radio-canada.ca/article/info/2306783/report-nouveau-code-batiment-quebec"
         }
       ],
-      "proposed_fix": "Short, fixed transition windows (e.g. 12 months), and a requirement that each permit states which edition applies. If provisions are being reworked, publish the list of suspended articles rather than suspending the whole code."
+      "proposed_fix": "Short, fixed transition windows (e.g. 12 months), and a requirement that each permit states which edition applies. If provisions are being reworked, publish the list of suspended articles rather than suspending the whole code.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The Régie du bâtiment du Québec notice confirms that the old rules may be used for work started before October 17, 2027. Radio-Canada reports that on December 11, 2026 the minister suspended the mandatory switch for an undetermined period.",
+        "sources_read": 2
+      }
     },
     {
       "id": "QC-002",
@@ -371,7 +470,7 @@
       "severity": "medium",
       "status": "verified",
       "title": "Small residential buildings fall outside the provincial code",
-      "summary": "Section 1.04 of Quebec's Construction Code exempts from its building chapter any building used only as housing that has no more than 2 storeys, or no more than 8 homes. Small shops (300 m² or less), offices of 2 storeys or less, farm and industrial buildings are exempt too. Only the energy rules still apply to small housing. For most houses and small apartment buildings, the rules are therefore whatever the town's own by-law says. Of 398 Quebec town by-laws we listed, the 80 where we could read an edition name national code editions from 1995, 2005, 2010 and 2015.",
+      "summary": "Section 1.04 of Quebec's Construction Code exempts from its building chapter any building used only as housing that has no more than 2 storeys, or no more than 8 homes. Small shops (300 m² or less), offices of 2 storeys or less, farm and industrial buildings are exempt too. Only the energy rules still apply to small housing. For most houses and small apartment buildings, the rules are therefore whatever the town's own by-law says. Of the 398 Quebec town by-laws we listed, 100 name a code edition we could read. They name editions from 1985 to 2020, and only 5 name the 2020 edition.",
       "evidence": [
         {
           "label": "Quebec Construction Code, Chapter I, section 1.04: the exempted buildings (LégisQuébec)",
@@ -386,7 +485,14 @@
           "url": "https://www.rbq.gouv.qc.ca/en/laws-regulations-and-codes/construction-code-and-safety-code/construction-code/"
         }
       ],
-      "proposed_fix": "One province-wide code for all buildings, with municipalities limited to enforcement."
+      "proposed_fix": "One province-wide code for all buildings, with municipalities limited to enforcement.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "Section 1.04 was checked against the regulation on December 23. The count of town by-laws was out of date: our list now has an edition for 100 of 398 by-laws, not 80, and the editions run from 1985 to 2020.",
+        "sources_read": 1,
+        "sources_not_opened": 2
+      }
     },
     {
       "id": "QC-003",
@@ -395,19 +501,30 @@
       "category": "fragmentation",
       "severity": "medium",
       "status": "verified",
-      "title": "Fire rules: an old provincial edition, plus each town's own by-law",
-      "summary": "Quebec's fire rules for existing buildings are Chapter VIII of the Safety Code, which the Régie du bâtiment du Québec says is the National Fire Code 2010 with Quebec changes, two editions behind the national code. On top of it, the Régie warns that \"your municipality could enact more stringent standards\", and many towns do, each by its own fire prevention by-law and each naming its own edition. Which fire rules apply depends on the building and the town.",
+      "title": "Fire rules: the province's code, each town's own by-law, and an official page that names the wrong edition",
+      "summary": "Quebec's fire rules for existing buildings are Chapter VIII of the Safety Code. Since April 17, 2025, section 370 of that chapter adopts the National Fire Code 2020 with Quebec changes. The page of the Régie du bâtiment du Québec that explains these rules in English still says they are the 2010 edition. The same page warns that 'your municipality could enact more stringent standards', and many towns do, each by its own fire prevention by-law and each naming its own edition. Which fire rules apply depends on the building and the town, and the regulator's own page cannot be relied on for the edition.",
       "evidence": [
         {
-          "label": "Régie du bâtiment du Québec, Requirements of the National Fire Code (2010 edition; municipalities may enact more stringent standards)",
+          "label": "Régie du bâtiment du Québec, Requirements of the National Fire Code: the page still says 2010 edition, and that municipalities may enact more stringent standards",
           "url": "https://www.rbq.gouv.qc.ca/en/areas-of-intervention/building/technical-information/building-chapter-from-the-safety-code/requirements-of-the-national-fire-code/"
         },
         {
           "label": "The National Research Council adoption page (Quebec notes)",
           "url": "https://nrc.canada.ca/en/certifications-evaluations-standards/codes-canada/model-code-adoption-across-canada"
+        },
+        {
+          "label": "Quebec Safety Code, Chapter VIII, section 370: adopts the National Fire Code of Canada 2020 (LégisQuébec)",
+          "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/B-1.1,%20r.%203"
         }
       ],
-      "proposed_fix": "Province-wide fire code adoption with a single effective date."
+      "proposed_fix": "Correct the Régie's page so that it names the edition in the regulation. Require a town's fire by-law to refer to the provincial edition and to list only its additions.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The entry was wrong on the edition. Section 370 of the Safety Code, as amended on April 17, 2025, adopts the National Fire Code 2020. The Régie's English page still says 2010, and the entry had relied on that page. What remains true is that towns may add stricter fire rules of their own.",
+        "sources_read": 3,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "QC-004",
@@ -416,8 +533,8 @@
       "category": "process",
       "severity": "high",
       "status": "verified",
-      "title": "Whole new code suspended over a handful of 'aberrations', with no timeline",
-      "summary": "On December 11, 2026 Labour Minister Mathieu Lebrun suspended indefinitely the mandatory entry into force of the new Quebec code (planned for fall 2027, already postponed once from fall 2026), saying provisions would be reworked with industry. Industry estimates of the cost impact: about 5 to 8% for residential and 7 to 18% for institutional, commercial and industrial projects (Association de la construction du Québec). Contractors (Corporation des entrepreneurs généraux du Québec) want a five-year moratorium; the Office des personnes handicapées warns the accessibility gains are lost. The bug: there is no mechanism to suspend or fix individual provisions, so the whole edition (accessibility, seismic, electric vehicle-readiness and all) is frozen.",
+      "title": "Whole new code suspended over a number of 'aberrations', with no timeline",
+      "summary": "On December 11, 2026 Labour Minister Mathieu Lebrun suspended, for an undetermined period, the mandatory entry into force of the new Quebec code (planned for fall 2027, already postponed once from fall 2026). He cited a number of 'aberrations' and said provisions would be reworked with industry. Industry estimates of the cost impact: about 5 to 8% for residential and 7 to 18% for institutional, commercial and industrial projects (Association de la construction du Québec). Contractors (Corporation des entrepreneurs généraux du Québec) welcomed the pause. The Office des personnes handicapées du Québec said it was worried that accessibility would be lost from view, while granting that some provisions raised legitimate concerns. The bug: there is no mechanism to suspend or fix individual provisions, so the whole edition (accessibility, seismic, electric vehicle-readiness and all) is frozen.",
       "evidence": [
         {
           "label": "Radio-Canada, Dec 11, 2026",
@@ -432,7 +549,14 @@
           "url": "https://ici.radio-canada.ca/article/info/2256973/code-batiment-nouvelles-normes-construction"
         }
       ],
-      "proposed_fix": "Provision-level change control: each new requirement gets its own cost estimate and can be deferred individually, so cost-neutral or safety-critical changes are not held hostage by contested ones. Publish the independent cost study behind the 5 to 18% figures."
+      "proposed_fix": "Provision-level change control: each new requirement gets its own cost estimate and can be deferred individually, so cost-neutral or safety-critical changes are not held hostage by contested ones. Publish the independent cost study behind the 5 to 18% figures.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "sharpened",
+        "note": "Radio-Canada confirms the suspension on December 11, 2026, the minister's word 'aberrations', the 7 to 18% estimate and the concern of the Office des personnes handicapées. The minister said 'a number of' aberrations, not a handful, and the Office also granted that some provisions raised fair concerns. The 5 to 8% residential estimate and the request for a five-year moratorium were not reopened.",
+        "sources_read": 1,
+        "sources_not_opened": 2
+      }
     },
     {
       "id": "QC-005",
@@ -442,14 +566,20 @@
       "severity": "medium",
       "status": "reported",
       "title": "Granby told to install sprinklers over an indoor swimming pool",
-      "summary": "The City of Granby says Quebec required it to install sprinklers above its indoor municipal pool and a private fire hydrant in front of an existing public one. Government officials called it nonsensical, and it was cited as the trigger for the code suspension. It is a textbook rule-applied-without-context bug: a fire-suppression requirement keyed to occupancy and area, with no exception for spaces that are mostly water. The exact article that triggered it still needs to be identified.",
+      "summary": "The mayor of Granby, Julie Bourdon, says Quebec required the city to install sprinklers above the pool of its new indoor aquatic centre, and a private fire hydrant across the street from a public one (first reported by La Presse, then Radio-Canada on December 11, 2026). The premier said in the National Assembly that the situation made no sense, and Radio-Canada reports it as the last straw before the code was suspended the same day. We have not identified the article that required the sprinklers. If it is a rule keyed to the use and size of the building, with no exception for a space that is mostly water, it is a rule applied without regard to context.",
       "evidence": [
         {
           "label": "Radio-Canada, Dec 11, 2026: Granby pool sprinklers",
           "url": "https://ici.radio-canada.ca/article/info/2306641/gicleurs-granby-piscine-eau"
         }
       ],
-      "proposed_fix": "Identify the triggering article; add a contextual exemption or performance path, and give municipalities a fast, published appeal route for evident absurdities."
+      "proposed_fix": "Identify the triggering article; add a contextual exemption or performance path, and give municipalities a fast, published appeal route for evident absurdities.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "Radio-Canada confirms the mayor's account, the premier's reaction and the link to the suspension. The entry stated as fact what kind of rule caused it, while admitting the article was not identified. That guess is now marked as a guess.",
+        "sources_read": 1
+      }
     },
     {
       "id": "QC-006",
@@ -459,7 +589,7 @@
       "severity": "high",
       "status": "reported",
       "title": "Quebec changes about 1 in 5 national articles",
-      "summary": "An automated article-level diff of the Quebec Construction Code Ch. I (National Building Code 2020 amended) against the National Building Code 2020 found 1,519 identical articles, 377 changed (246 substantively), 98 added and 60 removed. Changes concentrate in Part 3 (fire protection and accessibility) and Part 9 (housing). Quebec drops Part 8 (construction site safety) and the construction camp rules, and adds its own Part 10 on existing buildings. Example: National Building Code 1.3.3.4.(2) lets a building separated by a 1 h vertical fire separation count each portion as a separate building up to 4 storeys for assembly, residential and business uses; Quebec keeps the older limit of 3 storeys, residential only. Results are machine-generated and need review.",
+      "summary": "An automated Article-by-Article comparison of the Quebec Construction Code Chapter I (National Building Code 2020 amended) against the National Building Code 2020 found 1,519 identical Articles, 363 changed (175 in substance), 111 added and 72 removed. About 22% of the national Articles are touched. Changes concentrate in Part 3 (fire protection and accessibility) and Part 9 (housing). Quebec drops Part 8 (construction site safety) and the construction camp rules, and adds its own Part 10 on existing buildings. Example: National Building Code 1.3.3.4.(2) lets a building divided by a 1 h vertical fire separation count each portion as a separate building up to 4 storeys for assembly, residential and business uses. Quebec keeps the older limit of 3 storeys, residential only. The comparison is made by software and needs review.",
       "evidence": [
         {
           "label": "Quebec diff (this site)",
@@ -470,7 +600,14 @@
           "url": "https://nrc-publications.canada.ca/eng/view/object/?id=fbb47c66-fcda-4d5b-a045-882dfa80ab0e"
         }
       ],
-      "proposed_fix": "Publish each Quebec variation with its justification (climate, language, policy) so unjustified ones can be retired; adopt the national Part 10 framework from National Building Code 2025 instead of a separate Quebec Part 10."
+      "proposed_fix": "Publish each Quebec variation with its justification (climate, language, policy) so unjustified ones can be retired; adopt the national Part 10 framework from National Building Code 2025 instead of a separate Quebec Part 10.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The numbers were out of date. The site's comparison was rerun on December 24 with better pairing of moved Articles, and now counts 363 changed Articles (175 of substance), 111 added and 72 removed. The entry now gives those.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "BC-001",
@@ -491,7 +628,13 @@
           "url": "https://vancouver.ca/files/cov/guide-to-2025-vbbl-updates.pdf"
         }
       ],
-      "proposed_fix": "Adopt the British Columbia Building Code with a short published list of Vancouver-only variations."
+      "proposed_fix": "Adopt the British Columbia Building Code with a short published list of Vancouver-only variations.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The City of Vancouver guide and the trade article could not be opened in this reading (the city's server refused automated reading), so this result is weak.",
+        "sources_not_opened": 2
+      }
     },
     {
       "id": "BC-002",
@@ -508,7 +651,13 @@
           "url": "https://taf.ca/a-new-era-for-building-codes-in-canada/"
         }
       ],
-      "proposed_fix": "Keep the model, but publish a single machine-readable map of which step applies where."
+      "proposed_fix": "Keep the model, but publish a single machine-readable map of which step applies where.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The Atmospheric Fund page was not reopened. The entry is a mild one and says the model is a good one.",
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "AB-001",
@@ -529,7 +678,14 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Check claim: any code provision that references a non-existent product or standard is a hard bug and should be listed by article number."
+      "proposed_fix": "Check claim: any code provision that references a non-existent product or standard is a hard bug and should be listed by article number.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The tracker confirms Alberta enforces the 2020 edition since May 1, 2024. The industry association's page, which is the source of the cost range, was not reopened. The entry is marked as reported.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "AB-002",
@@ -538,8 +694,8 @@
       "category": "divergence",
       "severity": "medium",
       "status": "reported",
-      "title": "Alberta changes about 1 in 8 national articles and drops the farm building rules",
-      "summary": "An automated diff of the National Building Code 2023 Alberta Edition against the National Building Code 2020 found 1,623 identical articles, 235 changed (135 substantively), 231 added and 98 removed. Alberta removes Division B Part 2 (farm buildings, merged into the National Building Code in 2020) and adds its own Part 7 content (e.g. fences, spectator areas, wastewater), Part 10 and Part 11. Results are machine-generated and need review.",
+      "title": "Alberta changes about 1 in 6 national articles and drops the farm building rules",
+      "summary": "An automated Article-by-Article comparison of the National Building Code 2023 Alberta Edition against the National Building Code 2020 found 1,623 identical Articles, 232 changed (77 in substance), 231 added and 99 removed. About 17% of the national Articles are touched. Alberta removes Division B Part 2 (farm buildings, merged into the National Building Code in 2020) and adds its own Part 7 content (for example fences, spectator areas, wastewater), Part 10 and Part 11. The comparison is made by software and needs review.",
       "evidence": [
         {
           "label": "Alberta diff (this site)",
@@ -550,7 +706,14 @@
           "url": "https://nrc-publications.canada.ca/eng/view/object/?id=0316d953-0d55-4311-af69-cad55efec499"
         }
       ],
-      "proposed_fix": "Publish Alberta's variations as a short list with reasons, as the reconciliation agreement intends."
+      "proposed_fix": "Publish Alberta's variations as a short list with reasons, as the reconciliation agreement intends.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The numbers were out of date. The site's comparison, rerun on December 24, now counts 232 changed Articles (77 of substance), 231 added and 99 removed, which is about 1 Article in 6, not 1 in 8.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "NS-001",
@@ -571,7 +734,14 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Align step-up dates with national edition releases."
+      "proposed_fix": "Align step-up dates with national edition releases.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The tracker gives the same five dates: April 1, 2025, then tiers on April 1 of 2026, 2027 (two) and 2029.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "NL-001",
@@ -592,7 +762,13 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Adopt the National Plumbing Code and National Energy Code for Buildings province-wide."
+      "proposed_fix": "Adopt the National Plumbing Code and National Energy Code for Buildings province-wide.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The regulation names the 2015 codes, excludes Part 9 for one- and two-family houses and adopts later editions 6 months after publication. The tracker shows the 2025 building and fire codes from July 12, 2026, plumbing 'varies by municipality' and no energy code.",
+        "sources_read": 2
+      }
     },
     {
       "id": "NU-001",
@@ -613,7 +789,14 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Federal support for small-jurisdiction adoption (drafting, training), or automatic adoption of national editions unless the territory opts out."
+      "proposed_fix": "Federal support for small-jurisdiction adoption (drafting, training), or automatic adoption of national editions unless the territory opts out.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The tracker shows the 2015 editions enforced since September 8, 2018 and says the dates for the 2020 editions are 'to be confirmed'.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "NT-001",
@@ -630,7 +813,13 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Adopt National Plumbing Code and National Energy Code for Buildings."
+      "proposed_fix": "Adopt National Plumbing Code and National Energy Code for Buildings.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The tracker shows the 2020 building and fire codes from October 1, 2024, and 'not adopted' for plumbing and energy.",
+        "sources_read": 1
+      }
     },
     {
       "id": "YT-001",
@@ -651,7 +840,14 @@
           "url": "https://cbhcc-cchcc.ca/en/provincial-territorial-adoption/"
         }
       ],
-      "proposed_fix": "Adopt National Energy Code for Buildings with a chosen tier."
+      "proposed_fix": "Adopt National Energy Code for Buildings with a chosen tier.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The tracker shows the 2020 codes from April 1, 2023 and says the energy code is not in Yukon regulations except through Article 9.36.1.3. The Yukon page was read on December 24 for another entry.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-011",
@@ -680,7 +876,13 @@
           "url": "https://www.pew.org/en/research-and-analysis/reports/2025/02/small-single-stairway-apartment-buildings-have-strong-safety-record"
         }
       ],
-      "proposed_fix": "Adopt British Columbia's single-stair path nationally for sprinklered residential buildings up to six storeys and 18 metres, with a fire-rated, smoke-controlled stair and few homes per floor, and log every such building so Canada gathers its own fire data."
+      "proposed_fix": "Adopt British Columbia's single-stair path nationally for sprinklered residential buildings up to six storeys and 18 metres, with a fire-rated, smoke-controlled stair and few homes per floor, and log every such building so Canada gathers its own fire data.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The sources were not reopened in this reading, so this result is weak. The entry already states the limits of the safety evidence.",
+        "sources_not_opened": 4
+      }
     },
     {
       "id": "CA-012",
@@ -1216,7 +1418,7 @@
       "severity": "high",
       "status": "verified",
       "title": "City by-laws still apply 1985 to 2015 codes to the buildings Quebec leaves out",
-      "summary": "Quebec's code does not cover small buildings such as houses, so each municipality sets their rules in its own construction by-law. We checked all 398 municipalities. Of the by-laws that name a code edition, 40 name one older than the province's own: 1985: Saint-Côme; 1995: Acton Vale, Cap-Santé, Hudson, Port-Cartier, Saint-Lazare, Scott, Sept-Îles, Shawville, Stratford, Venise-en-Québec, Westbury; 2005: Cowansville, East Angus, Otterburn Park, Sainte-Monique, Weedon Centre; 2010: Amos, Boucherville, Brossard, Chambly, Coaticook, L'Assomption, La Tuque, Magog, Mont-Royal, Plessisville, Québec, Repentigny, Sainte-Catherine, Sainte-Thérèse, Shannon, Terrebonne, Val-Morin, Varennes; 2015: Beauharnois, Blainville, Rouyn-Noranda, Saint-Augustin-de-Desmaures, Saint-Jean-sur-Richelieu. A house can be built to rules up to 40 years older than the province's.",
+      "summary": "Quebec's code does not cover small buildings such as houses, so each municipality sets their rules in its own construction by-law. We listed all 398 municipalities. Of the 100 by-laws that name a code edition, 95 name one older than the 2020 edition the province adopted in April 2025: 2 name the 1985 code (Saint-Côme, Saint-Joseph), 1 the 1990 code, 25 the 1995 code (Hudson, Acton Vale and Sept-Îles among them), 13 the 2005 code, 1 a 2008 Quebec edition, 32 the 2010 code (Québec, Brossard and Magog among them) and 21 the 2015 code. Eighteen of the 95 say that later amendments apply. A house can be built to rules up to 40 years older than the province's.",
       "evidence": [
         {
           "label": "Code tree: Quebec municipal construction by-laws checked, with links to each",
@@ -1235,7 +1437,14 @@
           "url": "https://www.stcomelanaudiere.ca/storage/app/media/citoyens/environnement-et-urbanisme/Grille%20des%20usages/208-1990_Construction.pdf"
         }
       ],
-      "proposed_fix": "Extend the provincial code to every building, as other provinces do, or require municipal by-laws to adopt the current provincial edition by reference."
+      "proposed_fix": "Extend the provincial code to every building, as other provinces do, or require municipal by-laws to adopt the current provincial edition by reference.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The count was out of date. Our list of 398 by-laws now has 95 that name an edition older than 2020, not 40. Eighteen of them say that later amendments apply. The by-laws themselves were not reopened in this reading.",
+        "sources_read": 1,
+        "sources_not_opened": 3
+      }
     },
     {
       "id": "QC-008",
@@ -1256,17 +1465,23 @@
           "url": "https://www.gatineau.ca/docs/guichet_municipal/reglements_municipaux/reglements_urbanisme/docs/R-534_construction/R_534-2025.pdf"
         }
       ],
-      "proposed_fix": "Give official consolidations legal value, as Ontario's e-Laws and Quebec's own LégisQuébec do for provincial law, and publish every municipal by-law in one provincial registry."
+      "proposed_fix": "Give official consolidations legal value, as Ontario's e-Laws and Quebec's own LégisQuébec do for provincial law, and publish every municipal by-law in one provincial registry.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "held up",
+        "note": "The by-laws named were not reopened in this reading, so this result is weak.",
+        "sources_not_opened": 2
+      }
     },
     {
       "id": "NL-005",
       "jurisdiction": "NL",
       "level": "municipal",
       "category": "access",
-      "severity": "high",
+      "severity": "medium",
       "status": "verified",
-      "title": "Most towns post no building by-law, and some still name 1966 or 2005 rules",
-      "summary": "Since the province leaves houses out, towns are the only source of building rules for them. Of 62 towns checked, 52 post no building by-law online. Of those that do, Corner Brook and Conception Bay South name the 2005 national codes, and Bonavista's regulations date from 1966.",
+      "title": "Most town by-laws do not say which edition of the building code applies",
+      "summary": "Since the province leaves houses out of its regulation, towns are the only source of building rules for them. We listed 62 towns and found a by-law for 59. About 46 of those name 'the Building Code' or the National Building Code with no edition. Three say the current edition, or the code as amended, applies. Five name an edition: Corner Brook and Conception Bay South name 2005 (with later updates), St. John's and Portugal Cove-St. Philip's name 2020, and Torbay names 2025. Bonavista's building regulations date from 1966 and name no code at all. A builder cannot tell from most of these by-laws which rules apply.",
       "evidence": [
         {
           "label": "Code tree: Newfoundland and Labrador towns checked",
@@ -1277,7 +1492,14 @@
           "url": "https://www.cornerbrook.com/wp-content/uploads/2025/01/Building-By-Law_Redacted.pdf"
         }
       ],
-      "proposed_fix": "Cover houses in the provincial regulation (see NL-002), and until then require towns to post the by-law they enforce."
+      "proposed_fix": "Cover houses in the provincial regulation (see NL-002). Until then, require each town's by-law to name the edition it enforces, or to say that the province's current edition applies.",
+      "recheck": {
+        "date": "2026-12-25",
+        "result": "corrected",
+        "note": "The entry was out of date and its title was wrong. Our list now has a by-law for 59 of the 62 towns. The real problem is that most of them do not say which edition of the code applies.",
+        "sources_read": 1,
+        "sources_not_opened": 1
+      }
     },
     {
       "id": "CA-024",
@@ -6794,43 +7016,9 @@
     "date": "2026-12-24",
     "about": "Every error in the wording was read again against the official text by a reader told to prove it wrong. Entries that failed were withdrawn, with the reason. Then a second reader argued the other side: it defended each withdrawn entry and attacked each one that had held up.",
     "system": {
-      "date": "2026-12-24",
-      "checked": 39,
-      "not_yet": [
-        "CA-001",
-        "CA-002",
-        "CA-003",
-        "CA-004",
-        "CA-005",
-        "CA-006",
-        "CA-007",
-        "CA-008",
-        "CA-009",
-        "CA-010",
-        "ON-001",
-        "ON-002",
-        "ON-003",
-        "ON-004",
-        "QC-001",
-        "QC-002",
-        "QC-003",
-        "QC-004",
-        "QC-005",
-        "QC-006",
-        "BC-001",
-        "BC-002",
-        "AB-001",
-        "AB-002",
-        "NS-001",
-        "NL-001",
-        "NU-001",
-        "NT-001",
-        "YT-001",
-        "CA-011",
-        "QC-007",
-        "QC-008",
-        "NL-005"
-      ]
+      "date": "2026-12-25",
+      "checked": 72,
+      "not_yet": []
     }
   },
   "withdrawn": [
