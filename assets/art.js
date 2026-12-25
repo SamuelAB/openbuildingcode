@@ -86,15 +86,15 @@
     doc(16, 28, 'PDF', 36, 48) + L(60, 52, 96, 52, 'm dash') + G('blink', cross(78, 52, 7)) +
     G('blink', braces(124, 58, 'huge tm'), { t: 3 }) + T(124, 76, 'no data', 'tm') + T(124, 86, 'no links', 'tm')];
 
-  S['CA-004'] = ['Thirteen jurisdictions run at least four different generations of the code.',
+  S['CA-004'] = ['Thirteen jurisdictions enforce three editions of the building code at once.',
     (() => {
-      const j = [['BC', 'as'], ['AB', 'as'], ['SK', 'as'], ['MB', 'as'], ['ON', 'ws'], ['QC', 'as'], ['NB', 'as'], ['NS', 'as'], ['PE', 'as'], ['NL', 'gs'], ['YT', 'as'], ['NT', 'as'], ['NU', 'bs']];
+      const j = [['BC', 'as'], ['AB', 'as'], ['SK', 'as'], ['MB', 'as'], ['ON', 'as'], ['QC', 'as'], ['NB', 'as'], ['NS', 'as'], ['PE', 'as'], ['NL', 'gs'], ['YT', 'as'], ['NT', 'as'], ['NU', 'bs']];
       return j.map(([n, c], i) => {
         const x = 12 + (i % 5) * 28 + (i >= 10 ? 28 : 0), y = 10 + Math.floor(i / 5) * 22;
         const t = R(x, y, 24, 17, c, 3);
         return c === 'as' ? t : G('pulse', t, { d: i * .1 });
       }).join('') +
-        [['2015', 'bs'], ['mix', 'ws'], ['2020', 'as'], ['2025', 'gs']].map(([n, c], i) => R(14 + i * 35, 86, 8, 8, c, 2) + T(25 + i * 35, 93, n, 'tm', 'start')).join('');
+        [['2015', 'bs'], ['2020', 'as'], ['2025', 'gs']].map(([n, c], i) => R(26 + i * 40, 86, 8, 8, c, 2) + T(37 + i * 40, 93, n, 'tm', 'start')).join('');
     })()];
 
   S['CA-005'] = ['A code published every five years takes close to ten years to reach the job site.',
@@ -115,14 +115,14 @@
     P('M14 96h26v-14h26v-14h26v-14h26v-14h26v56z', 'f') + [1, 2, 3, 4, 5].map(i => T(1 + i * 26, 106 - i * 14 + (i ? 0 : 0), i, 'tm')).join('') +
     G('bob', C(27, 72, 6, 'af')) + G('bob', C(79, 44, 6, 'wf'), { d: .5 }) + G('bob', C(105, 30, 6, 'gf'), { d: 1 }) + T(112, 18, 'differs in 3 provinces', 'tm sm') + T(40, 20, 'Tier', 'tm')];
 
-  S['CA-009'] = ['Two official pages give two different answers about which code is in force.',
-    win(10, 26, 58, 50, 'page A') + T(39, 62, '2015', 'big') + win(92, 26, 58, 50, 'page B') + T(121, 62, '2020', 'big') +
-    G('blink', T(80, 60, '≠', 'huge tb')) + T(80, 94, 'which one is right?', 'tm')];
+  S['CA-009'] = ['An archived official page still shows old adoption dates, next to the current tracker.',
+    win(10, 26, 58, 50, 'archived') + T(39, 62, '2015', 'big') + win(92, 26, 58, 50, 'current') + T(121, 62, '2020', 'big') +
+    G('blink', T(80, 60, '≠', 'huge tb')) + T(80, 94, 'the old page is still online', 'tm')];
 
-  S['CA-010'] = ['The 2025 harmonization target was missed.',
+  S['CA-010'] = ['Nobody measured whether the 2025 harmonization target was met.',
     C(62, 54, 30, 'bs') + C(62, 54, 20, 'f') + C(62, 54, 10, 'bf') + T(62, 100, 'target: 2025', 'tm') +
     G('shake', P('M110 60L138 24', 's') + P('M110 60l1-9M110 60l9-2', 's') + P('M138 24l-7 1M138 24l-1 7M134 29l-7 1M134 29l-1 7', 'm'), { t: 1.4 }) +
-    G('blink', T(132, 76, 'missed', 'tb'))];
+    G('blink', T(132, 76, 'hit or miss?', 'tb'))];
 
   S['ON-001'] = ['Ontario wrote its own full code until the end of 2024, then switched to the national code plus amendments.',
     L(14, 36, 148, 36, 'a') + T(14, 28, 'National code', 'ta', 'start') + P('M14 80H84C104 80 100 36 122 36', 'b draw', 'pathLength="100"') +
@@ -148,10 +148,10 @@
     P('M10 52a36 30 0 0 1 72 0z', 'as') + L(46, 52, 46, 98, 's') + bldg(26, 58, 40, 40, 3) + T(46, 40, 'Provincial') + ground() +
     house(96, 98, 22) + house(126, 98, 22) + G('pulse', tag(107, 66, 'A', 'wf'), { d: 0 }) + G('pulse', tag(137, 66, 'B', 'bf'), { d: .8 }) + T(122, 52, 'by-laws', 'tm')];
 
-  S['QC-003'] = ['In Quebec the fire code is adopted town by town, each on its own edition.',
+  S['QC-003'] = ['Quebec adopts the 2020 fire code, and each town can add a fire by-law that names its own edition.',
     [[12, '2010', 'bf'], [66, '2015', 'wf'], [120, '2020', 'af']].map(([x, y, c], i) => civic(x, 40) + G('pulse', flame(x + 14, 28), { d: i * .5 }) + tag(x + 14, 86, y, c)).join('')];
 
-  S['QC-004'] = ['Quebec suspended its whole new code over a handful of contested provisions.',
+  S['QC-004'] = ['Quebec suspended its whole new code over a number of contested provisions.',
     doc(50, 14, '', 60, 80) + L(56, 35, 92, 35, 'b') + L(56, 59, 84, 59, 'b') + L(56, 77, 96, 77, 'b') +
     G('pulse', pause(80, 54, 15), { t: 2 }) + T(134, 40, 'a few', 'tb') + T(134, 50, 'articles', 'tb') + T(80, 106, 'whole code paused', 'tm')];
 
@@ -175,8 +175,8 @@
     doc(16, 24, '2025', 36, 46) + G('pulse', pause(52, 26, 9)) + house(102, 92, 32) + ground(92, 84, 152) +
     G('go', coin(118, 58), { y: -22, t: 3 }) + G('go', coin(132, 62), { y: -22, t: 3, d: 1 }) + T(118, 20, '+$17k to $40k', 'tb') + T(118, 30, '(reported)', 'tm sm') + T(34, 84, 'pause?', 'tm')];
 
-  S['AB-002'] = ['Alberta changes about one in eight national articles and drops the farm building rules.',
-    tiles(12, 18, 4, 2, [5]) + T(54, 62, '1 in 8 changed', 'tb') + barn(110, 60) + G('blink', P('M104 26l40 38M144 26l-40 38', 'b')) + T(124, 76, 'farm rules', 'tm') + T(124, 86, 'removed', 'tb')];
+  S['AB-002'] = ['Alberta changes about one in six national articles and drops the farm building rules.',
+    tiles(12, 18, 3, 2, [4]) + T(54, 62, '1 in 6 changed', 'tb') + barn(110, 60) + G('blink', P('M104 26l40 38M144 26l-40 38', 'b')) + T(124, 76, 'farm rules', 'tm') + T(124, 86, 'removed', 'tb')];
 
   S['NS-001'] = ['Nova Scotia phases in energy tiers on four different dates through 2029.',
     P('M12 98h30v-16h30v-16h30v-16h30v-16h18', 's') + ['2026', '2027', '2027', '2029'].map((t, i) => T(57 + i * 30, 94 - i * 16, t, 'tm sm')).join('') +
@@ -356,7 +356,7 @@
     doc(18, 24, '2020', 34, 42) + doc(108, 24, '2025', 34, 42, 'as') + T(80, 36, '6 months', 'tm sm') + G('move', P('M58 46h44M97 42l5 4l-5 4', 's'), { x: 3 }) +
     R(40, 78, 80, 15, 'ns', 3) + T(80, 88, 'no notice in law', 'sm tm') + G('blink', T(134, 90, '?', 'tb big'))];
 
-  S['QC-007'] = ['City by-laws in Quebec still name code editions from 1995 to 2015 for small buildings.',
+  S['QC-007'] = ['City by-laws in Quebec still name code editions from 1985 to 2015 for small buildings.',
     T(80, 13, 'the province is on 2020', 'tm') + ground(82) + house(14, 82, 26) + house(67, 82, 26) + house(120, 82, 26) +
     G('pop', tag(27, 36, '1995', 'bf'), { t: 6 }) + G('pop', tag(80, 36, '2005', 'wf'), { d: .5, t: 6 }) + G('pop', tag(133, 36, '2015', 'wf'), { d: 1, t: 6 }) +
     T(80, 98, 'three towns, three old editions', 'tm sm')];
@@ -365,10 +365,10 @@
     doc(20, 18, '', 44, 56) + T(42, 12, 'what you can read', 'tm sm') + G('bob', tag(42, 88, 'no legal value', 'bf')) + T(80, 50, '≠', 'big tb') +
     T(120, 12, 'the law', 'tm sm') + doc(98, 20, '', 30, 38) + doc(106, 28, '', 30, 38) + doc(114, 36, '', 30, 38) + T(120, 90, 'original + every change', 'tm sm')];
 
-  S['NL-005'] = ['Of 62 towns checked in Newfoundland and Labrador, 52 post no building by-law online.',
-    T(80, 14, '62 towns checked', 'tm') +
-    Array.from({ length: 62 }, (_, i) => C(22 + (i % 13) * 9.7, 28 + Math.floor(i / 13) * 12, 3.4, i < 52 ? 'bs' : 'gf')).join('') +
-    T(80, 98, '52 post no by-law online', 'tb')];
+  S['NL-005'] = ['Of 59 town by-laws found in Newfoundland and Labrador, about 46 do not say which edition of the code applies.',
+    T(80, 14, '59 town by-laws found', 'tm') +
+    Array.from({ length: 59 }, (_, i) => C(22 + (i % 13) * 9.7, 28 + Math.floor(i / 13) * 12, 3.4, i < 46 ? 'bs' : 'gf')).join('') +
+    T(80, 98, '46 name no edition', 'tb')];
 
   // ---- drafting errors found while rewriting the code (houses, large buildings, structure)
   // a value printed large; shrinks to fit its box
