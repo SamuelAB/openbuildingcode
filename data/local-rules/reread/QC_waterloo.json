@@ -1,0 +1,707 @@
+{
+ "key": "QC|waterloo",
+ "doc": "Règlement de construction numéro 25-958",
+ "adopted": "2025 (the copy read is the adoption document posted by the town in September 2025; it prints no adoption date)",
+ "read_on": "2026-12-25",
+ "pages": 26,
+ "articles": 65,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "The by-law adopts no building code. It mentions 'the applicable codes' for testing materials (article 18) and for the use of concrete (article 43) without naming one, and cites the Civil Code and provincial environmental regulations. The rest is the town's own rules.",
+   "q": "conformes aux normes des codes applicables."
+  },
+  {
+   "s": "code-houses",
+   "art": "whole by-law",
+   "v": "No. No building code is adopted, so none is applied to houses by this by-law. It sets its own rules for dwellings instead: what a dwelling must contain, doors and windows, plumbing, heating and foundations.",
+   "q": "Le présent règlement s’applique à l’ensemble du territoire de la Ville de Waterloo.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "20",
+   "v": "No fire rating or material is set. Semi-detached or row buildings must be built at the same time.",
+   "q": "La construction des bâtiments jumelés ou contigus doit être réalisée simultanément.",
+   "t": [
+    {
+     "p": "party-wall.units-built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "21, 22",
+   "v": "Every main building, every accessory building attached to or built into it, every detached garage and every accessory building with a footprint of at least 55 m² must rest on a continuous concrete foundation, poured in place and protected from frost. This does not apply to: a mobile home; a foundation whose plans are signed and sealed by a competent professional; a carport; a sunroom, greenhouse or veranda; a temporary building; a public utility building. Screw piles installed by professionals, or concrete tube piles, are allowed for a single-module home and for an extension of a main building: one storey only, at most 25% of the building's footprint and no more than 25 m², piles at least 1.83 m deep with a polythene sleeve, frost measures validated by a professional for a main building, and the crawl space closed in.",
+   "q": "reposer sur une fondation continue de béton, coulé sur place et à l’abri du gel. Nonobstant ce qui",
+   "n": 55,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "continuous concrete poured in place",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, attached accessory building, detached garage, accessory building of 55 m2 or more"
+     },
+     "except": "mobile home; foundation with plans signed and sealed by a professional; carport; sunroom, greenhouse, veranda; temporary or public utility building; single-module home or extension (25%, max 25 m2) on piles"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "21",
+   "v": "Not a flat ban. The general rule is a continuous foundation of concrete poured in place, but a foundation whose plans are signed and sealed by a competent professional is exempt from that rule, and the article goes on to say that a foundation made of concrete blocks above finished grade must be covered with a cladding the zoning by-law allows. Because the text both requires poured concrete and provides for block foundations, no test is attached.",
+   "q": "Une fondation réalisée en blocs de béton située au-dessus du niveau fini du sol doit être recouverte"
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "21",
+   "v": "The visible part of the foundation wall may not be more than 1 m.",
+   "q": "cas, la partie du mur de fondation apparente ne peut être de plus de 1 m.",
+   "n": 1,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "21, 22",
+   "v": "No depth is given for foundation walls beyond 'protected from frost'. Screw piles or concrete piles must be at least 1.83 m deep.",
+   "q": "3° La profondeur minimale des pieux visés ou des pieux de béton doit être de 1,83 m. Ils doivent",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "screw piles or concrete piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23, 24, 32",
+   "v": "A building destroyed or made dangerous by a disaster may be rebuilt on its original foundation, whatever the loss of value, if a competent professional certifies the foundation's integrity and capacity. A cellar must be ventilated by openings to the outside, fitted with screens. Building or fitting out a habitable room under a garage is never allowed.",
+   "q": "En aucun cas, il n’est permis de construire ou d’aménager une pièce habitable sous un garage.",
+   "t": [
+    {
+     "p": "garage.habitable-room-below",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "25, 42",
+   "v": "All doors and windows of a residential building must be Energy Star certified, except on a heritage building. Every new ventilation appliance must be certified Energy Star or by the Home Ventilating Institute.",
+   "q": "Toutes portes et fenêtres d’un bâtiment résidentiel doivent être certifiées « EnergyStar », à l’exception",
+   "t": [
+    {
+     "p": "doors-windows.energy-star",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "heritage building"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "26",
+   "v": "Every outdoor light must have a shade so that it throws light downward and below the horizon. It must be controlled so as not to cause glare and to light only the building or lot it stands on. No wattage or height is set.",
+   "q": "Toute lumière extérieure doit être munie d’un abat-jour de manière à projeter la lumière vers le bas et",
+   "t": [
+    {
+     "p": "outdoor-lighting.shielded-downward",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "27",
+   "v": "Unless technically impossible, all electrical, telephone and other cable service entrances must be underground.",
+   "q": "et autres entrées par câbles doivent être souterraines.",
+   "t": [
+    {
+     "p": "service-entrance.underground",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "technically impossible"
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "28",
+   "v": "Any building whose sloped roof or roof covering can drop snow or ice toward a public road or a private or public parking area must have snow guards solidly fixed to the wall or roof. Tenants, owners and those in charge of a building may not let snow or ice build up where it may become a danger.",
+   "q": "glace vers une voie publique ou un stationnement privé ou public doit être pourvu de garde-neige",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof that can shed snow or ice toward a public road or a parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "29 to 31, 33",
+   "v": "No floor area is set, but every dwelling must contain at least: a kitchen with space for a cooking appliance and a refrigerator, a working sink, a food preparation area, a range hood ducted to the outside, and a 220-volt or natural gas supply for the cooking appliance; an extra space for eating; a bedroom; a living room; and an enclosed bathroom with at least a toilet, a bath or shower and a washbasin. Every habitable room, bathrooms included, must have electric lighting. In group housing a bathroom may be shared, and a room served by a shared bathroom needs its own washbasin.",
+   "q": "3° Une hotte raccordée à un conduit d’évacuation d’air donnant sur l’extérieur doit être installée",
+   "t": [
+    {
+     "p": "dwelling.range-hood-ducted-outside",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "dwelling.rooms",
+     "op": "=",
+     "val": "kitchen, eating space, bedroom, living room, bathroom",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "34, 35",
+   "v": "Where a building stands on a serviced or partly serviced lot, its water and sewer connections must be made to the town systems. On unserviced lots, the water supply and waste water installation must meet the Environment Quality Act and the regulations Q-2, r. 35.2 and Q-2, r. 22.",
+   "q": "d’égout doivent être raccordés au réseau d’égout. Le raccordement doit être effectué selon les",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "serviced or partly serviced lot"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "36, 41",
+   "v": "Connecting a garbage disposal unit to plumbing that drains to the town sewer is prohibited. Installing a heating, air-conditioning, cooling or refrigeration system that is water-cooled with drinking water and has no recirculation loop is prohibited.",
+   "q": "Il est prohibé de raccorder un broyeur à déchets à un système de plomberie raccordé au réseau",
+   "t": [
+    {
+     "p": "plumbing.garbage-disposal",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "plumbing connected to the town sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "37",
+   "v": "For every building, one or more backwater valves must be installed on a pipe receiving waste water from all fixtures (floor drains, retention pits, oil separators, interceptors, tanks and other traps) in basements and cellars; upstream on the discharge line from the retention pit to the storm or combined sewer; and on the private storm sewer connection inside the building. A valve may never sit directly in the outlet pipe of a floor drain. The owner must keep it working and accessible. Owners of buildings already built or under construction have 12 months from the by-law's coming into force to comply; otherwise the town is not liable for backup damage.",
+   "q": "Pour tout bâtiment, un ou plusieurs clapets antiretours doivent être installés sur un tuyau recevant les",
+   "n": 12,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fixtures in basements and cellars"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "38",
+   "v": "A main building with a garage in the basement must have a sump and a sump pump with enough capacity to protect the basement in heavy rain, flooding or water infiltration.",
+   "q": "Un bâtiment principal comportant d’un garage au sous-sol doit être muni d’un puits et d’une pompe",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building with a garage in the basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "39",
+   "v": "For any building with a sloped roof: within 3 m of the street line it must have gutters, with the downpipe ending less than 30 cm above the ground; roof water from gutters must be discharged on the surface at least 1.5 m from the building, inside the property and never in the street right-of-way, avoiding the French drain (flat roofs are exempt but need a flow control device); it may not be discharged onto impermeable surfaces such as asphalt, concrete or pavers; connecting gutters to the French drain is forbidden. Inside the urban perimeter, a new residential construction may not send gutter water directly to the sanitary sewer, storm sewer, ditch, road or watercourse system.",
+   "q": "gouttières et d’un tuyau de descente, doivent être déversées en surface et à au moins 1,5 m du",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.distance-from-building",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof"
+     },
+     "except": "flat roofs, which need a flow control device"
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.onto-impermeable-surface",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof 3 m or less from the street line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "solid-fuel-main",
+   "art": "40",
+   "v": "The first paragraph says a heating system, central or individual, that uses wood or any other solid fuel may not be used as a main or a backup heating system. The fourth paragraph of the same article then sets the standard for installing or replacing a solid-fuel appliance. The two are recorded as printed; the by-law does not say how they fit together, so no test is attached.",
+   "q": "comme source d'énergie ne peut être utilisé comme système de chauffage principal ou d’appoint."
+  },
+  {
+   "s": "wood-stoves",
+   "art": "40",
+   "v": "Replacing or installing a solid-fuel appliance must be done with one certified CSA B415.1-10 or EPA, with an emission rate of 2.5 g/h of fine particles or less, or a fixed rate of 2.0 g/h for pellet appliances. This does not apply to an appliance used for cooking food, such as a barbecue or pizza oven.",
+   "q": "ou inférieur à 2,5 g/h de particules fines dans l’atmosphère ou un taux fixe à 2,0 g/h pour les appareils",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "wood-stoves.emissions",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new and replacement solid-fuel appliances"
+     },
+     "except": "cooking appliances; pellet appliances at 2.0 g/h"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "40 (oil heating)",
+   "v": "In any building of three storeys or fewer, with at most 600 m² of floor area and occupied only by dwellings, installing a boiler, furnace or water heater that runs wholly or partly on heating oil is forbidden. Repairing one is forbidden where the boiler or furnace is more than 20 years old or the water heater more than 10 years old, except in the cases allowed by section 7 of the provincial regulation on oil-fired heating appliances.",
+   "q": "chaudière, un générateur d’air chaud ou un chauffe-eau fonctionnant en tout ou en partie au mazout.",
+   "t": [
+    {
+     "p": "heating.oil-appliance-install",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "building of 3 storeys or fewer, up to 600 m2 of floor area, dwellings only"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "43",
+   "v": "Using, assembling or keeping materials to armour or fortify a construction against gunfire, explosives, vehicle impact or other assault is prohibited for every building, except a bank or a building with an 'Institution and public administration' use. Not prohibited: concrete used under the applicable codes; a vault or secure room for data, collections, artefacts, works or documents; and anti-burglary protection on a window, door or other opening made only of steel bars up to 1 cm in diameter, wrought iron or welded metal, or wire mesh, provided it can be moved to clear the opening fully and unlocked from inside without special knowledge. Expressly prohibited: laminated (H-6) or other bulletproof glass, steel shutters, armoured doors, an observation tower, and grilles or metal bars on the driveway, doors or fixed windows other than those of the basement or cellar. Existing non-conforming buildings have six months to be made to comply.",
+   "q": "type d’assaut sont prohibés pour tout bâtiment, à l’exception d’une institution bancaire ou d’un bâtiment",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "banks; institution and public administration uses; concrete under the codes; vaults for records and collections; openable bars up to 1 cm, wrought iron or mesh"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "43 (6°)",
+   "v": "Allowed. Installing or using a surveillance camera is permitted provided it does not invade a person's privacy as set out in article 36 of the Civil Code of Québec. No number or placement limit is given.",
+   "q": "6° L’installation ou l’utilisation d’une caméra de surveillance est permise pourvu que cela ne porte",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "44",
+   "v": "A guardhouse, gate, carriage gate or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a site with a 'Habitation' use is prohibited, unless the lot of the main building is larger than 10,000 m² or it is more than 50 m from the street.",
+   "q": "superficie supérieure à 10 000 m<sup>2</sup> ou qu’il soit situé à plus de 50 m de la rue.",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates.vehicle-access-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "lot larger than 10,000 m2, or more than 50 m from the street"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "45 to 49",
+   "v": "Hitch and transport gear must be removed within 30 days of placement. A mobile home must sit on a level platform at least its own size, resting on piers, posts or concrete blocks at the bearing points identified by the manufacturer. Anchors are required at every corner of the platform and must resist a pull of at least 55 kg per metre of the home's length. The platform must be covered in asphalt or mechanically compacted gravel and drained away from. Unless it is on a foundation under article 21, the distance from the underside of the chassis to natural ground may not exceed 1 m.",
+   "q": "fin. L’ancre et le moyen de raccordement doivent pouvoir résister à une tension d’au moins 55 kg par",
+   "n": 1,
+   "t": [
+    {
+     "p": "mobile-homes.chassis-above-ground",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "home on a foundation"
+    },
+    {
+     "p": "mobile-homes.anchor-strength",
+     "op": ">=",
+     "val": 55,
+     "unit": "kg/m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "51, 61",
+   "v": "Any excavation deeper than 1.2 m and any open foundation must be surrounded by a fence at least 1.8 m and at most 2 m high. The excavation left by demolishing a foundation must be fenced the same way without delay, until it is filled.",
+   "q": "entourées d’une clôture d’une hauteur minimale de 1,8 m et maximale de 2 m.",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation deeper than 1.2 m, or any open foundation"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": "<=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "51, 50, 55",
+   "v": "Where work is done less than 3 m from the right-of-way of a public road, or where public safety requires, the whole site must be surrounded by a temporary safety fence at least 1.8 m and at most 2 m high. Site equipment may stay for the length of the work and seven days after. A street may be used for materials over no more than a third of its width, lit at night, materials no higher than 1.8 m, and cleared within three days after the work ends.",
+   "q": "Lorsque les travaux sont exécutés à moins de 3 m de l'emprise d'une voie publique, ou lorsque",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from the right-of-way of a public road"
+     }
+    },
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from the right-of-way of a public road"
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "52 to 54",
+   "v": "Erosion control, temporary or permanent, is required for building, extending, moving or demolishing a building where soil is stripped, graded, excavated or filled; for earthworks on shoreline lots, beside wetlands or on slopes over 25%; for wells and septic systems on shoreline lots; and for drainage, ditches, culverts and streets. Measures must be in place before the earthworks begin and stay until the soil is fully stabilized. During construction, trees near the work must be protected with boards around the trunk, a temporary fence, or a layer of wood chips at least 30 cm thick over a 3 m radius; nothing may be stored within 3 m of a trunk. Dusty debris must be watered continuously.",
+   "q": "c) Par une couche de copeaux de bois, d’une épaisseur minimale de 30 cm, disposée au sol",
+   "t": [
+    {
+     "p": "site.erosion-control",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work that strips, grades, excavates or fills soil"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "58, 60, 62",
+   "v": "A construction assessed by a competent professional as at risk of collapse or of harming people must be shored up or made inaccessible without delay; repairs must begin within 30 days, or it must be demolished within that time. A construction destroyed or damaged in a disaster must be demolished, foundations included, and the land cleared within 90 days, unless a building permit is issued before then and work starts within three months of the permit. Within 24 hours of the disaster the openings must be barricaded and the construction surrounded by a rigid fence 1.8 m to 2 m high. A building destroyed, dangerous or having lost at least half its value must be rebuilt under the by-law in force at that time.",
+   "q": "fondations, et le terrain doit être entièrement débarrassé des débris et gravats dans les 90 jours suivant",
+   "n": 90,
+   "t": [
+    {
+     "p": "damaged-building.demolished-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "building permit issued within the period and work started within three months"
+    },
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.repairs-begin-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dangerous construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "59",
+   "v": "The openings of a construction unoccupied, unfinished, unused or abandoned for more than 90 days must be barricaded from outside with boards or wood panels painted a colour that matches the cladding. The construction must be finished within six months of the barricading; if it is still unoccupied, unfinished, unused or abandoned after that, it must be demolished. An excavation from a building project abandoned for more than six months must be backfilled.",
+   "q": "à en interdire l’accès et à prévenir les accidents. La construction doit être achevée dans les six mois",
+   "n": 90,
+   "t": [
+    {
+     "p": "vacant-building.barricaded-after",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.finished-within-of-barricading",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "56, 57, 61, 63, 64",
+   "v": "Demolition, once begun, must continue without interruption. Openings left in neighbouring walls must be filled with masonry and the walls cleaned and rendered. After a demolition or a move the foundations must be removed and, within 15 days, the land cleaned, filled, graded and grassed or seeded. Burning debris on site is prohibited. Utilities must be given at least 10 days' notice before a demolition or move.",
+   "q": "Dans les 15 jours qui suivent la fin des travaux de démolition ou de déplacement, le terrain doit être"
+  }
+ ],
+ "notes": "Read from the adoption document the town posted in September 2025; it prints no notice, adoption or coming-into-force dates, and whether it has since been amended was not checked. It replaces by-law 09-850. Penalties, and the duties of owners and of the officer, are in the separate permits and certificates by-law, which was not read. Article 40 has two paragraphs on solid-fuel heating that pull in different directions; both are recorded. The by-law has no rule of its own on smoke alarms, sprinklers, guards, ceiling heights, insulation values, cladding, exterior finish deadlines or factory-built homes, and adopts no building code that would supply them."
+}

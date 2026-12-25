@@ -1,0 +1,452 @@
+{
+ "key": "QC|windsor",
+ "doc": "Règlement de construction numéro 96-2004 (administrative version including amendments 142-2006, 240-2010, 390-2019, 417-2020, 456-2022 and 520-2026)",
+ "adopted": "5 July 2004, in force 9 May 2005; last amended by 520-2026",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 25,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "7, 19",
+   "v": "The by-law defines the 'Code de construction du Québec' as the 2015 edition, in force 13 June 2015, which applies the National Building Code 2010 with Quebec changes. Under article 19 that code applies to all construction work except what its section 1.04 exempts, with the Régie du bâtiment du Québec as the authority; the by-law says this is given 'for information only'. The 2010 National Fire Code applies in the town. Future changes to the Quebec code apply on the date of the provincial decree for non-exempt buildings; for the rest they join the by-law only when the council accepts them by resolution.",
+   "q": "construction du Québec (édition 2015) qui est entré en",
+   "n": 2010
+  },
+  {
+   "s": "code-houses",
+   "art": "19 (2°)",
+   "v": "No. Buildings that the Quebec code exempts under its section 1.04, which includes houses and small buildings, are not made subject to the code by this by-law. They are subject instead to a short list of the town's own standards: room sizes, ceiling height, windows, retaining walls, guards, what a dwelling must contain, and no defective or used materials.",
+   "q": "par l’article 1.04) sont assujettis aux normes suivantes :",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9, 10",
+   "v": "The by-law applies to new buildings, extended or altered parts of existing ones, moved buildings, parts in dangerous condition and changes of use. It does not apply to accessory buildings with a ground area of 20 m² or less, lean-to wood shelters, or replacing cladding or roofing with an identical material where the structure is not changed.",
+   "q": "5<sup>o</sup> Aux bâtiments accessoires dont l'aire au sol est égale",
+   "t": [
+    {
+     "p": "by-law-applies",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "accessory building with a ground area of 20 m2 or less"
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "19 (2° a, f)",
+   "v": "For buildings the provincial code exempts: bedrooms must have a usable area of at least 7 m² with no dimension under 2 m; there must be an enclosed space large enough for a bath, a toilet and a washbasin. Every dwelling must include at least a kitchen or kitchenette with an eating space, a bedroom, a living room (which may double as the bedroom) and a toilet and bathroom, with drinking water, plumbing, heating and lighting, and a kitchen sink with hot and cold water.",
+   "q": "avoir une surface utile d’au moins 7 m<sup>2</sup> et ne doivent",
+   "n": 7,
+   "t": [
+    {
+     "p": "min-size.bedroom-area",
+     "op": ">=",
+     "val": 7,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "buildings exempt from the Quebec Construction Code"
+     }
+    },
+    {
+     "p": "min-size.bedroom-dimension",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "buildings exempt from the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "19 (2° b)",
+   "v": "For buildings the provincial code exempts: the minimum ceiling height of habitable rooms or spaces is 2.1 m at every point of the used area, over at least 50% of that area. Space under 1.4 m high does not count toward the required usable area. For an unfinished basement, laundry corner included, the minimum is 1.95 m under the beams.",
+   "q": "La hauteur minimale sous plafond des pièces ou des",
+   "n": 2.1,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "habitable rooms, over at least 50% of the area; buildings exempt from the Quebec Construction Code"
+     }
+    },
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 1.95,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "unfinished basement, under the beams"
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "19 (2° c)",
+   "v": "For buildings the provincial code exempts: every bedroom or living room must have an outside window that opens from inside without tools or special knowledge, unless there is a door leading directly outside. No opening size is given.",
+   "q": "Toute chambre à coucher ou salle de séjour doit être",
+   "t": [
+    {
+     "p": "bedroom-window.openable",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "bedrooms and living rooms; buildings exempt from the Quebec Construction Code"
+     },
+     "except": "room with a door directly to the outside"
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "19 (2° d)",
+   "v": "Walls built to hold back earth or rock must be strong and stable enough to carry a hydrostatic pressure equal to their height or a live load; masonry ones need a coping; metal cribs are allowed. No height or engineer threshold is given.",
+   "q": "Les murs construits pour retenir la terre ou le roc"
+  },
+  {
+   "s": "guards",
+   "art": "19 (2° e)",
+   "v": "For buildings the provincial code exempts: balconies, porches and outside or inside stairs more than 30 cm above the surrounding ground must have guards and a handrail. That is the only binding requirement. The article then lists standards 'for guidance only' and 'suggested': guards at least 1 m high (0.80 m where more than 50 cm thick), gaps no wider than 10 cm, and handrails between 865 mm and 965 mm high.",
+   "q": "du sol environnant doivent être munis de garde-corps",
+   "n": 30,
+   "t": [
+    {
+     "p": "guards.required-above",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "balconies, porches and stairs; buildings exempt from the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "19 (2° f iii, g)",
+   "v": "Every dwelling must have heating able to keep at least 21 °C in each habitable room and bathroom when it is minus 7 °C outside. Any heating appliance other than electric must be connected to a chimney or vent, and no combustion heating appliance may be installed in a room meant for sleeping. No new construction may be built, and no existing one repaired or altered, with defective or used materials.",
+   "q": "Aucun appareil de chauffage à combustion ne doit",
+   "t": [
+    {
+     "p": "heating.indoor-temperature",
+     "op": ">=",
+     "val": 21,
+     "unit": "C",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "materials.used-or-defective",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "20",
+   "v": "Applies to all buildings, new or existing, used for: tourist homes, inns, hotels, motels, boarding houses, restaurants, bars, taverns, nightclubs, sports centres, indoor recreation, commercial services, vehicle sales, social clubs, and any housing use. For these, materials meant to fortify the building against gunfire, explosions, vehicle impact or other assault are prohibited, in particular laminated (H-6) or other bulletproof glass, bulletproof shutters, armoured doors, an observation tower, and grilles or metal bars on the driveway, doors or windows other than those of the basement or cellar. Existing non-conforming buildings had 6 months to comply.",
+   "q": "L’installation d’une tour d’observation;",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "housing, lodging, restaurants and bars, sports and recreation, commercial services, vehicle sales, social clubs"
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "doors and windows above the basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "20",
+   "v": "Allowed. Installing or using a surveillance camera is permitted provided it does not invade a person's privacy as set out in article 36 (3) of the Civil Code of Québec. No number or placement limit is given.",
+   "q": "surveillance est permise pourvu que cela ne porte pas",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "21",
+   "v": "In the 0-20 year and 20-100 year flood zones shown in the zoning by-law, permitted works must be flood-proofed: no opening (window, door, garage) below the 100-year flood level; no ground floor below it; drains with backwater valves; structures below that level strong enough as to waterproofing, stability, reinforcement, pumping capacity and concrete strength; fill limited to the immediate surroundings with an average slope no steeper than 1 vertical to 3 horizontal. Where no 100-year level is set, the highest level of the reference flood plus 30 cm is used.",
+   "q": "la cote de crue à récurrence 100 ans;",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "0-20 year and 20-100 year flood zones"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "22, 23",
+   "v": "Every unoccupied or unfinished building must be properly closed or barricaded to prevent access. Foundations with a cellar or basement not used within 12 months of the building permit, or within 12 months of a fire, demolition or move, must be demolished and taken to a recognized site, or completely filled; the surface must be covered with at least 300 mm of earth and grassed, and no rotting material or debris may be used as fill.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être",
+   "n": 12,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "23",
+   "v": "Unused foundations of a burned, demolished or moved building that include a cellar or basement must be surrounded by a solid wood-board fence at least 1.5 m high.",
+   "q": "non ajourée d'au moins 1,5 m de hauteur.  Toutes",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "unused-foundation.fence-height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "24",
+   "v": "Every main building must be built on permanent continuous foundations of poured concrete. Mobile and modular homes are excepted, as are farm buildings on cultivated land other than residences. Concrete tube piles or metal screw piles may be used as the foundation for up to 50% of the main building's perimeter; porches, carports and lean-tos may also use them and do not count toward that percentage.",
+   "q": "Tout bâtiment principal doit être construit sur des",
+   "n": 50,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "permanent continuous poured concrete",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile and modular homes; farm buildings other than residences; piles for up to 50% of the perimeter"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "24",
+   "v": "Not allowed for a main building: the foundations must be permanent, continuous and of poured concrete. Concrete block is not named. Mobile and modular homes are exempt from the foundation rule.",
+   "q": "fondations permanentes continues de béton coulé.  Font",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile and modular homes; farm buildings other than residences"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "24",
+   "v": "No depth is given for poured foundations. Piles, concrete or metal, must go at least 1.83 m (6 ft) into the ground and have a polyethylene sleeve; where rock is closer than 1.83 m they may be used with frost measures, validated by an engineer for a main building.",
+   "q": "une profondeur minimale de 1,83 m (6 pi) et doivent être",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "concrete or metal piles"
+     },
+     "except": "rock at less than 1.83 m, with frost measures"
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "24",
+   "v": "Not banned. Modular homes are named only to exempt them, with mobile homes, from the continuous poured concrete foundation rule. No certification requirement is written.",
+   "q": "exception à cette règle les maisons mobiles et modulaires",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "11",
+   "v": "A building destroyed, made dangerous or having lost at least half its value through fire or any other cause must be rebuilt or repaired in conformity with the municipal by-laws in force at the time. No deadline is set in this by-law.",
+   "q": "La reconstruction ou la réfection de tout bâtiment détruit ou"
+  },
+  {
+   "s": "other",
+   "art": "12, 13, 15",
+   "v": "The building inspector applies the by-law, and the fire prevention technician also applies the National Fire Code. The officer may inspect any property at any reasonable hour, order a dangerous building evacuated, and issue statements of offence. Fines: 500 $ to 1,000 $ for a person and 1,000 $ to 2,000 $ for a company on a first offence, doubled for a repeat offence within two years; each day counts separately.",
+   "q": "amende minimale de 500 $ et d’une amende maximale de"
+  }
+ ],
+ "notes": "Read from the town's administrative version, which says it has no legal value and that the original prevails. Article numbers sit in the margin of the original and were scattered by the text extraction, so each was matched to its heading in order. The standards for houses in article 19 apply to buildings the provincial code exempts; several of the guard dimensions are expressly 'suggested' and not binding. The by-law has no rule on smoke alarms, sprinklers, party walls, backwater valves (outside flood zones), downspouts, cladding, exterior finish deadlines, gates or lighting."
+}
