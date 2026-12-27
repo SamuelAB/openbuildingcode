@@ -1,0 +1,654 @@
+{
+ "key": "QC|lascension",
+ "doc": "Règlement numéro 2000-350 relatif à la construction, Municipalité de L'Ascension (MRC d'Antoine-Labelle), as amended by by-laws 2005-396 and 2010-445",
+ "adopted": "Adopted 12 June 2000 (resolution 2000-06-175), in force 19 September 2000; amended by 2005-396 (in force 13 September 2005) and 2010-445 (in force 31 May 2010). Replaces by-law 228",
+ "read_on": "2026-12-25",
+ "pages": 15,
+ "articles": 36,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted. The only mention of the National Building Code is in the radon article, which says a depressurization system, if one becomes necessary, must be installed 'in accordance with the provisions of the NBC'. The by-law's standards are otherwise its own.",
+   "q": "Ce système doit être installé conformément aux dispositions du CNB",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.7",
+   "v": "No. Nothing in the by-law makes a building code apply to a house. A permit, the approval of plans and the inspections of the building inspector or the regional inspector do not release the owner from doing the work in conformity with this by-law or any other.",
+   "q": "ne libèrent aucunement le propriétaire d'un immeuble de l'obligation d'exécuter ou de faire exécuter les travaux conformément aux exigences du présent règlement ou de tout autre règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.1",
+   "v": "Exterior wood surfaces of any building must be protected from the weather with paint, stain, creosote, varnish or oil, or be covered with finish materials conforming to the zoning by-law (2000-348). Metal claddings of any building, farm buildings excepted, must be painted, enamelled, anodized or treated in an equivalent way. The list of permitted cladding materials is in the zoning by-law, not here.",
+   "q": "Les revêtements de métal de tout bâtiment, à l’exception des bâtiments de fermes, doivent être peints, émaillés, anodisés ou traités de façon équivalente",
+   "t": [
+    {
+     "p": "cladding.wood-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.metal-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm buildings"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.2",
+   "v": "Every main building must have continuous foundations or footings of concrete, of concrete blocks or of other approved waterproof materials, strong enough to carry the building. Other foundations the article allows: a reinforced floating concrete slab for any main building, provided it is safe from any frost disorder or heave; a 'twisted steel piece' (screw pile) system, for which a licensed contractor must issue a certificate attesting the conformity of the installation and the allowable loads; and concrete piles ('pilotis'), which must have metal reinforcement and a device anchoring the building's structure. The area of the building resting on piles may not exceed 20% of the building's footprint. A mobile home may sit on piers of stone, concrete or concrete block, or on a frost-protected concrete footing; forest shelters on private land must sit on such piers; a sugar shack may be built without a foundation; certain constructions named in the zoning by-law (article 12.4 a and b) are exempt.",
+   "q": "Tout bâtiment principal doit avoir des fondations ou des semelles continues de béton, de blocs de béton ou d’autres matériaux approuvés et à l’épreuve de l’eau",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "in",
+     "val": [
+      "concrete",
+      "concrete block",
+      "other approved waterproof material",
+      "reinforced floating slab",
+      "screw piles with a licensed contractor's certificate",
+      "reinforced concrete piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes, forest shelters and sugar shacks have their own rules"
+    },
+    {
+     "p": "foundation-type.share-on-piles",
+     "op": "<=",
+     "val": 20,
+     "unit": "% of the building footprint",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on concrete piles"
+     }
+    },
+    {
+     "p": "foundation-type.screw-pile-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on screw piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2",
+   "v": "Allowed by name: continuous foundations or footings 'of concrete blocks' are listed for a main building, and mobile homes and forest shelters may sit on concrete block piers.",
+   "q": "une maison mobile peut être érigée sur des piliers de pierres, de béton ou de blocs de béton ou encore être installée sur une semelle de béton mise à l’abri du gel",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.2",
+   "v": "No number. Foundations must be set 'at a depth sufficient to be sheltered from frost'.",
+   "q": "assises à une profondeur suffisante pour être à l’abri du gel et d’une solidité suffisante pour supporter le bâtiment",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.2",
+   "v": "The only rule for mobile homes in this by-law is about what they sit on: piers of stone, concrete or concrete block, or a frost-protected concrete footing. No anchoring, skirting or delay is given here.",
+   "q": "Nonobstant le premier alinéa, les abris forestiers sur les terres du domaine privé doivent être érigés sur des piliers de pierres, de béton ou de blocs de béton",
+   "t": [
+    {
+     "p": "mobile-homes.foundation",
+     "op": "in",
+     "val": [
+      "stone piers",
+      "concrete piers",
+      "concrete block piers",
+      "frost-protected concrete footing"
+     ],
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "2.4",
+   "v": "Every dwelling laid out on a level above the ground floor must have a balcony with a minimum area of 2.5 m². Awnings may not project over public property (article 2.3).",
+   "q": "Tout logement aménagé à un niveau supérieur au rez-de-chaussée doit être pourvu d'un balcon d'une superficie minimale de 2,5 mètres",
+   "t": [
+    {
+     "p": "balcony",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling above the ground floor"
+     }
+    },
+    {
+     "p": "balcony.area",
+     "op": ">=",
+     "val": 2.5,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling above the ground floor"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.5, 2.6, 2.9",
+   "v": "Cellars must be ventilated by basement windows or other devices approved by the building inspector. Buildings must be kept clean and in good condition and treated or refreshed as needed (paint, stain), with water infiltration prevented and no vermin. Every building must be built so as not to compromise public safety.",
+   "q": "Elles doivent être ventilées par des soupiraux ou autres dispositifs approuvés par l’inspecteur en bâtiments",
+   "t": [
+    {
+     "p": "cellar-ventilation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.7",
+   "v": "Foundations not immediately used, or the unused foundations of a burned, demolished or moved building, must be surrounded within 10 days by a fence 1.5 metres high, for a maximum of 12 months. After that the hole must be filled and levelled. Any abandoned building must be kept closed with its accesses blocked.",
+   "q": "d'une clôture de 1,5 mètres de hauteur pour une période maximale de 12 mois",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "abandoned building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.8",
+   "v": "A building destroyed or deteriorated in whole or in part, by accident or otherwise, must be renovated, rebuilt or demolished: within 24 months of the date of the damage when it was accidental ('acte fortuit'), and within six months in other cases. After a demolition the land must be cleared of all debris and levelled.",
+   "q": "dans un délai de 24 mois suivant la date à laquelle les dommages ont été causés lorsqu'il s'agit d'un acte fortuit et dans un délai de six mois dans les autres cas",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "accidental damage"
+     }
+    },
+    {
+     "p": "damaged-building.repaired-or-demolished-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "damage that was not accidental"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.10",
+   "v": "Buildings located less than 3 metres from the front lot line, with a sloped sheet-metal roof whose slope faces the front line, must have devices preventing snow and ice from sliding.",
+   "q": "Les bâtiments situés à moins de 3 mètres de la ligne avant et munis d’un toit de tôle à pente dont le versant est en direction de la ligne avant",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "less than 3 m from the front lot line, sloped sheet-metal roof facing the front line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.11",
+   "v": "Every owner of a new dwelling built in the municipality must equip it with a smoke detector meeting Canadian Standards Association standards. One detector; nothing on existing dwellings, location, power or interconnection.",
+   "q": "doit équiper ce logement d'un détecteur de fumée conforme aux normes de l'ACNOR",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.per-dwelling",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2.12, 2.13",
+   "v": "Every building not served by a sewer system must be connected to a septic installation conforming to the Environment Quality Act and its regulations. Connecting any building to a water or sewer system without authorization is forbidden. Temporary buildings are not subject to the by-law (article 2.14).",
+   "q": "Tout bâtiment non desservi par un réseau d'égout doit être relié à une installation septique",
+   "t": [
+    {
+     "p": "must-connect.septic-where-no-sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "2.15",
+   "v": "Every building meant to house people and fitted, or meant to be fitted, with heating or cooling must meet these minimum thermal resistances: roof or ceiling separating a heated space from an unheated space or outside air, RSI 5.6 (R-32); above-ground wall other than a foundation wall, RSI 3.6 (R-20); foundation wall separating a heated space from outside air or adjacent soil, RSI 2.2 (R-13); floor separating a heated space from an unheated space or outside air, RSI 4.7 (R-27). Exempt: seasonal residences (three-season cottages), forest shelters on private land, and sugar shacks for maple syrup production with no space for paid meal service.",
+   "q": "doit respecter les résistances thermiques minimales suivantes",
+   "t": [
+    {
+     "p": "insulation.roof-rsi",
+     "op": ">=",
+     "val": 5.6,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "seasonal residences, forest shelters, sugar shacks"
+    },
+    {
+     "p": "insulation.wall-rsi",
+     "op": ">=",
+     "val": 3.6,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "seasonal residences, forest shelters, sugar shacks"
+    },
+    {
+     "p": "insulation.foundation-wall-rsi",
+     "op": ">=",
+     "val": 2.2,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "seasonal residences, forest shelters, sugar shacks"
+    },
+    {
+     "p": "insulation.floor-rsi",
+     "op": ">=",
+     "val": 4.7,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "seasonal residences, forest shelters, sugar shacks"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.16, 2.16.1, 2.16.4",
+   "v": "Fortifications and watchtowers ('miradors') are prohibited across the territory, except those needed by detention establishments, police stations and courthouses; fortifications are also authorized for banking institutions and where needed to protect the documents of public establishments and professional-service establishments. Any material or assembly meant to armour all or part of a residential building, or of a commercial building of the hotel, motel, tourist home, boarding house, restaurant, tavern, bar, night club, social club, place of assembly, cabaret, association, closed business office, gymnasium, recreation centre or place of amusement type, or any mixed-use building, against firearm projectiles or explosives is prohibited. Notably prohibited: laminated (H-6) or other bullet-proof glass in windows and doors; armoured steel doors or doors specially reinforced; walls or parts of walls, inside or outside, or an observation tower, in reinforced or unreinforced concrete or armoured steel. Any non-conforming construction had to be rebuilt or redone within six months of these articles coming into force (2005). The list of prohibited materials refers to buildings 'as mentioned in article 4.18', an article that does not exist in this by-law.",
+   "q": "Les fortifications et les miradors sont prohibés sur l’ensemble du territoire à l’exception de ceux nécessaires aux établissements de détention, aux postes de police et aux palais de justice",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention establishments, police stations, courthouses; banks; protection of documents of public and professional-service establishments"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention establishments, police stations, courthouses"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.16.2",
+   "v": "'Strictly prohibited' as site access elements: a guardhouse, and a mechanical barrier or any other equipment meant to control or prevent vehicle access to the site. The sub-article sits in the fortification section and names no use, so as written it is not limited to particular buildings; an ordinary non-mechanical gate is not named.",
+   "q": "une barrière mécanique ou tout autre équipement visant à contrôler ou empêcher l’accès des véhicules au site",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "as written: guardhouses, mechanical barriers and other equipment controlling vehicle access"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.16.3",
+   "v": "Surveillance cameras 'and/or' night-vision systems are prohibited, except for commercial or industrial establishments where goods or equipment are stored. As written, the sub-article bans surveillance cameras on houses outright; it sits in the fortification section added in 2005 and names no other exception.",
+   "q": "Les caméras de surveillance et/ou systèmes de vision nocturne sont interdits, sauf en ce qui concerne les établissements commerciaux ou industriels où s’effectue de l’entreposage de marchandises ou d’équipements",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "commercial or industrial establishments storing goods or equipment"
+    }
+   ]
+  },
+  {
+   "s": "radon",
+   "art": "2.17, 2.17.1",
+   "v": "Every part of a new building in contact with the ground must be protected against the infiltration of soil gases, except detached garages and the unenclosed parts of a main building containing dwellings. Every new construction must have a soil-gas membrane of polyethylene at least 0.15 mm thick laid under the concrete slab (or on the slab if a separate floor covers it), with joints overlapping by at least 300 mm, and it must stay airtight at all times.",
+   "q": "Cette membrane doit être constituée de polyéthylène d’au moins quinze centièmes (0,15) mm d’épaisseur, posée sous la dalle de béton",
+   "t": [
+    {
+     "p": "radon.membrane",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     },
+     "except": "detached garages; unenclosed parts of a main building"
+    },
+    {
+     "p": "radon.membrane-thickness",
+     "op": ">=",
+     "val": 0.15,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.membrane-overlap",
+     "op": ">=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "radon",
+   "art": "2.17.2, 2.17.3",
+   "v": "Rough-in for a future depressurization system is required at construction: a pipe at least 100 mm in diameter passing vertically through the floor at or near its centre; the floor on ground resting on at least 150 mm of granular material within a radius of at least 300 mm around the pipe; the pipe's lower opening set into the granular layer; its top high enough to connect future equipment and fitted with an airtight, removable cover labelled as soil-gas equipment. If tests show radon in the building and basement above the harmful level set by Health Canada, a depressurization system must be connected to the pipe, installed in accordance with the National Building Code. Joints between the floor on ground and the inside face of adjacent walls must be sealed with flexible caulk, openings for pipes made gas-tight, and floor drains designed to block gas while letting water through.",
+   "q": "Un tuyau d’au moins cent (100) mm de diamètre doit traverser verticalement le plancher, au centre ou près du centre du plancher",
+   "t": [
+    {
+     "p": "radon.rough-in-pipe",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.rough-in-pipe-diameter",
+     "op": ">=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.granular-layer",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1, 3.2.1.1",
+   "v": "Fines: 500 to 1,000 dollars for a natural person and 1,000 to 2,000 for a legal person on a first offence; 1,000 to 2,000 and 2,000 to 4,000 on a repeat offence; an owner who permits or tolerates an offence on the property is also liable, and each day of a continuing offence is separate. The Superior Court or municipal court may, at the request of the Municipality or of the regional county, order a non-conforming use or construction to stop, the work needed to conform, or demolition; where a construction may endanger persons or has lost half its value, the Superior Court may order safety work or demolition.",
+   "q": "ladite amende ne peut être inférieure à 500 $ si le contrevenant est une personne physique et à 1 000 $ si le contrevenant est une personne morale"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the consolidated copy on the municipality's site (15 pages; three chapters, 36 numbered articles and sub-articles). This is the by-law of the Municipalité de L'Ascension, in the MRC d'Antoine-Labelle (Laurentides). It was first filed on this site under L'Ascension-de-Notre-Seigneur, a different municipality in Lac-Saint-Jean whose own construction by-law was not found online; the record has been moved to L'Ascension. The zoning plan and flood-zone map of zoning by-law 2000-348 form part of the by-law, and permit rules are in by-law 2000-346; neither was read. The fortification section cites an 'article 4.18' that does not exist here, and the radon section's amending by-law is printed once as 2010-443 and elsewhere as 2010-445. No rule in this by-law on: floor levels above the sewer, backwater valves, sump pumps, downspouts, flood-proofing measures, carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, building shape, factory-built homes, outdoor lighting, water fixtures, finish deadlines, site fences, retaining walls, pool fences, street numbers."
+}

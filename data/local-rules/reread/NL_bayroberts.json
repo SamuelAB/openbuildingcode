@@ -1,0 +1,271 @@
+{
+ "key": "NL|bayroberts",
+ "doc": "Town of Bay Roberts Development Regulations 2010-2020 (December 2010), with consolidated amendments updated to 9 August 2013; copy in the provincial registry",
+ "adopted": "Regulations dated December 2010; the adoption and approval pages of the copy read are signed by hand and their dates did not come through. Consolidated to 9 August 2013",
+ "read_on": "2026-12-25",
+ "pages": 110,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4",
+   "v": "'The Building Code including the Plumbing Code, the Fire Code, the Electrical Code and any other ancillary code', with any building regulations, apply to the planning area. The text does not say 'National' here and names no edition. The use zone tables add that where the National Building Code of Canada prescribes higher standards than a table, council uses the code's.",
+   "q": "Where the National Building Code of Canada prescribes higher standards than those in this table, Council shall use the standards of the Building Code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "Application 4; Part II regulation 4(2)",
+   "v": "Yes. The Building Code applies to the planning area and a permit is issued only for development that meets its standards. Nothing excepts houses.",
+   "q": "The standards set out in the Building Code and/or other ancillary codes, and any",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, the two residential tables",
+   "v": "Each residential table has a row of minimum figures right after lot area that the copy read labels 'Lot area' a second time: 70 m² for a single dwelling in the first table and 80 m² in the second, with 40, 50 and 60 m² for one-, two- and three-bedroom apartments in both. These read as minimum floor areas, but the label is wrong in the copy, so no test is set. The zone titles above the tables are images; by the schedule's own list the first is Residential I and the second Residential II.",
+   "q": "| Lot area (m2) (minimum) | 80 | 40 per unit | 65* | 40* | 50* | 60* |"
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, second residential table",
+   "v": "Single dwelling in the second residential table: lot 450 m²; frontage 15 m for infill on an existing street and 18 m in a new subdivision; building line setback 8 m; side yards 2 m; rear yard 8 m; flanking yard 6 m; lot coverage at most 33%; height at most 8 m. Residential development must connect to town water and sewer where available; otherwise lots of 1,400 m² (one service) or 1,860 m² (well and septic), subject to provincial approval.",
+   "q": "All residential development in this use zone must be connected to the town's municipal water and sewer system where available",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "second residential table (Residential II)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "second residential table (Residential II)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "second residential table (Residential II)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "second residential table (Residential II)"
+     }
+    },
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "where town water and sewer are available"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "Schedule C, second residential table, condition 8; Schedule A definitions 68 and 69",
+   "v": "A mobile or mini home may be permitted if, within three months of arriving on the lot, it is placed on a permanent foundation or otherwise permanently supported and fixed, with wheels and axles removed, and has a visible foundation or skirting similar in appearance to the foundations of dwellings nearby; it is new and certified to Canadian Standards Association construction standards, or a used home so certified and found on inspection to be in excellent condition; and its siding, trim and roofing are uniform and in good repair. In the Mixed Development zone a mobile home or prefabricated dwelling may be developed if it meets the single dwelling standards and council finds it visually compatible with the area.",
+   "q": "The home shall be new, certified as meeting construction standards set by the",
+   "t": [
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "or a visible foundation"
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "47",
+   "v": "An outdoor swimming pool accessory to a residential or commercial use must be enclosed by a fence at least 1.8 m high, at least 1.8 m from the water's edge, with a gate fitted with self-closing and self-latching devices at the top and on the inside. The pool may not exceed 7% of the lot, encroach on an easement or sit over a septic system.",
+   "q": "Be enclosed by a fence having a minimum height of 1.8 meters (6ft) from the",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool-fence.distance-from-water",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool-fence.self-closing-gate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "22; 23; Schedule C residential conditions",
+   "v": "An accessory building may be on the same lot as the main building or on an adjoining lot in the same ownership, and may not project in front of any building line. Floor area at most 7% of the lot and never more than 110 m², unless council allows more on a lot over 4,050 m² after public notice. Accessory uses must be 'balanced with the main building in terms of exterior finish, roof line, and pitch'.",
+   "q": "accessory buildings shall be limited to a floor area no greater than 7% of the lot area",
+   "t": [
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 110,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "and at most 7% of the lot; council may allow more on lots over 4,050 m²"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "Provincial regulations reproduced in the text, sections 14 and 16",
+   "v": "A residential building that does not conform, when repaired or rebuilt, must be repaired or rebuilt in accordance with the plan and development regulations that apply to it. A building that does not meet the standards may not be expanded so as to increase the non-conformity. No deadline is set for repairing or demolishing a damaged building.",
+   "q": "be repaired or rebuilt in accordance with the plan and development regulations applicable to that"
+  },
+  {
+   "s": "other",
+   "art": "Part II regulation 11(4)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable once for up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "This is a 110-page zoning-type regulation, as consolidated in August 2013; the town may have adopted newer regulations since, which were not looked for. Read here: the code and permit sections, accessory buildings (22, 23), outdoor swimming pools (47), the definitions of mini and mobile home, and the residential and Mixed Development zone tables and conditions. Zone titles and some table labels are images or garbled in the copy read, and the record says where. Not recorded: use lists, commercial, industrial and rural zones, signs, parking, subdivision design and home occupations. The regulations have no rule on foundations for ordinary houses, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings in the parts read."
+}

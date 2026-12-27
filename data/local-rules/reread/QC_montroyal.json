@@ -1,0 +1,863 @@
+{
+ "key": "QC|montroyal",
+ "doc": "Règlement de construction no 1443",
+ "adopted": "27 March 2017",
+ "in_force": "17 July 2017",
+ "read_on": "2026-12-24",
+ "pages": 25,
+ "articles": 118,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "8, 9, annexes I-III",
+   "v": "Annexes the Quebec Construction Code, Chapter I (Building) with the National Building Code 2010 (amended), Chapter III (Plumbing) with the National Plumbing Code 2010 (amended), and the regulation on energy conservation in new buildings (E-1.1, r.1), each as in force on 20 February 2017. Later amendments to these codes join the by-law without a new by-law, on the date council sets by resolution.",
+   "q": "en annexe I, le Code de construction du Québec, Chapitre I - Bâtiment et Code national du bâtiment Canada 2010 (modifié)",
+   "t": [
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2010,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3, 8, 31, 32",
+   "v": "The by-law applies to every building built, altered, repaired, enlarged, demolished or moved in the City (art. 3) and annexes the code without exempting houses. One- and two-family houses also get their own construction rules (art. 31); multifamily buildings must meet the National Building Code (art. 32).",
+   "q": "Le présent règlement s'applique à tout bâtiment ou toute construction"
+  },
+  {
+   "s": "foundation-type",
+   "art": "24, 25, 26",
+   "v": "Every main building needs poured concrete foundations, resting on rock or on a poured concrete footing. Wood foundations, masonry block foundations and screw piles are banned. Floating foundations and rafts are exempt from the depth rule only. Every exterior wall around the ground floor must sit on a continuous foundation wall, except balconies, bay windows and verandas or solariums of up to 10 m² that are more than 50% glazed and open to the house through no more than 3.5 m².",
+   "q": "Les fondations de tout bâtiment principal devront être de béton coulé.",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "required",
+     "val": "poured-concrete",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "foundation-type.material",
+     "op": "banned",
+     "val": [
+      "wood",
+      "block",
+      "screw-piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "25",
+   "v": "Foundations of a main building must go at least 1.80 m into the ground, unless they rest on rock. Floating foundations and rafts are exempt.",
+   "q": "enfoncé dans la terre à une profondeur minimum de un mètre quatre-vingt (1,80 m), à l'exception des fondations flottantes et radiers",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "foundation-depth.min",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "foundation on rock; floating foundation or raft"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "25",
+   "v": "Foundation walls of a main building must be at least 250 mm thick. The by-law gives no concrete strength.",
+   "q": "Les murs de fondation devront avoir une épaisseur minimale de deux cent cinquante millimètres (250 mm).",
+   "n": 250,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 250,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "26",
+   "v": "Masonry block foundations are banned, with no exception for existing buildings or additions.",
+   "q": "Les fondations de bois ou de bloc de maçonnerie et les pieux vissés sont interdites.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": "block",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "68, 69, 70",
+   "v": "Every owner must fit a backwater valve serving any fixture, holding pit, sump or trap below the level of the adjacent street. On a branch or drain pipe only a normally closed valve is allowed, with a cleanout that is easy to reach. A normally open valve on the main drain is allowed only in a detached single-family house without a flat roof, with a cleanout between the foundation wall and the valve. The by-law does not say the City is not liable.",
+   "q": "Tout propriétaire d'un bâtiment situé sur le territoire de la Ville doit installer un clapet antiretour conforme",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fixtures, pits, sumps and traps below the level of the adjacent street"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "71, 77",
+   "v": "Every garage attached to a main building needs a holding pit connected to the building's waste drainage (art. 71). Pumping sewage to the sewer is banned unless the town sewer is higher than the fixture; a pump may not be used to avoid laying underground pipe (art. 77).",
+   "q": "Tout garage attaché à un bâtiment principal doit être pourvu d'une fosse de retenue",
+   "t": [
+    {
+     "p": "sump-pump.garage-pit",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "garage attached to a main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "80, 81",
+   "v": "Pool filter backwash, overflow and drain water must go to the City's combined sewer. Pool water may not be emptied onto neighbouring lots or into a City storm drain in a lane or on a servitude.",
+   "q": "doivent être évacuées dans le réseau d'égout combiné de la Ville"
+  },
+  {
+   "s": "floor-above-street",
+   "art": "48, 49",
+   "v": "The garage floor of a detached or semi-detached single-family house must be at least 15 cm above the sidewalk of the street it faces, with no waiver (art. 48). For any other main building, the garage or loading-area floor must also be 15 cm above the sidewalk unless the owner registers a notarial deed that waives claims against the City for water, sewer backup or flood damage and binds later owners (art. 49). An existing single-family house with a sunken ramp built before 18 December 1989 may enlarge its garage and driveway with the same waiver.",
+   "q": "doit être à au moins quinze centimètres (15 cm) au-dessus du niveau du trottoir de la rue",
+   "n": 0.15,
+   "t": [
+    {
+     "p": "floor-above-street.garage",
+     "op": ">=",
+     "val": 0.15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "semi"
+      ],
+      "where": "parking garage floor, measured above the street sidewalk"
+     },
+     "except": "existing house with a sunken ramp built before 18 December 1989, with a registered waiver"
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "42",
+   "v": "Every building or part of a building of 3 storeys or more must be fully sprinklered. The article has no exception for houses.",
+   "q": "Tout bâtiment ou toute partie d'un bâtiment de trois (3) étages ou plus doit être entièrement protégé par des gicleurs.",
+   "t": [
+    {
+     "p": "sprinklers",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building or part of a building of 3 storeys or more"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "28, 29, 30",
+   "v": "Every party wall must be built as a firewall with a fire-resistance rating of at least 2 hours. A firewall must rise above the roof by 150 mm if rated 2 hours, or 900 mm if rated 4 hours. Exception: in a residential building with no dwelling above another, the party wall may be a fire separation of at least 1 hour, continuous from the top of the footing to the underside of the roof deck, with the gap at the top packed with mineral wool or another noncombustible material.",
+   "q": "il n'est pas obligatoire qu'un mur mitoyen soit construit comme un mur coupe-feu s'il est construit comme une séparation coupe-feu d'au moins une heure",
+   "n": 2,
+   "t": [
+    {
+     "p": "party-wall.rating",
+     "op": ">=",
+     "val": 1,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ],
+      "where": "party wall of a residential building with no dwelling above another"
+     }
+    },
+    {
+     "p": "party-wall.rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi",
+       "all"
+      ],
+      "where": "party wall where dwellings are stacked, and any non-residential building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "37",
+   "v": "Every habitable room on the ground floor or an upper storey of a main building must be at least 2.40 m high over at least 90% of its floor area and at least 2.10 m at every point. An attic must be at least 2.40 m high over at least 50% of its area. The article sets no height for basement rooms.",
+   "q": "une hauteur minimale de deux mètres quarante (2,40 m) sur au moins quatre-vingt-dix pour cent (90 %) de la superficie de plancher",
+   "n": 2.4,
+   "t": [
+    {
+     "p": "ceiling-height.habitable",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "habitable room on the ground floor or an upper storey of a main building, over 90% of the floor area"
+     },
+     "except": "basement rooms are not covered"
+    },
+    {
+     "p": "ceiling-height.min-point",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "any point of a habitable room on the ground floor or an upper storey"
+     }
+    },
+    {
+     "p": "ceiling-height.attic",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "attic, over 50% of its area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "lot-line-wall",
+   "art": "114",
+   "v": "After a demolition, openings and cavities left in the walls of adjoining properties must be filled with masonry, and the exposed wall cleaned and coated with cement render, or faced with 100 mm of solid masonry if it had no masonry (20 mm of render on metal lath where that is impossible).",
+   "q": "doivent être entièrement remplies de maçonnerie"
+  },
+  {
+   "s": "roof-colour",
+   "art": "40, 41",
+   "v": "Only in the City's industrial zones: a roof with a slope under 1:6 must be a green roof, a white or reflective-coated material or white ballast, or a membrane with a solar reflectance index of at least 78 over at least 75% of the roof. Parts of the roof holding mechanical equipment or a terrace are exempt. Commercial buildings of 5,000 m² or more in an industrial zone are covered too. Houses are not covered.",
+   "q": "Dans les zones industrielles de la Ville, toute toiture dont la pente est inférieure à 1 : 6",
+   "t": [
+    {
+     "p": "roof-colour.sri",
+     "op": ">=",
+     "val": 78,
+     "unit": "SRI",
+     "applies": {
+      "use": [
+       "industrial",
+       "commercial"
+      ],
+      "where": "roof with a slope under 1:6; one of three options",
+      "zone": "industrial zones"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "90, 96, 97",
+   "v": "An unused excavation or foundation may not stay open more than 4 months; it must then be demolished and filled (art. 90). When a vacant residential or downtown building is a danger, the director may require it to be barricaded: black-painted wood panels fitted inside the openings with windows and doors kept in place, a timed exterior light near the main entrance lit from 6 p.m. to 11 p.m. daily, no temporary fence around the building, water supply protected from frost, no graffiti or posters, and the grounds kept up (art. 96). Other vacant dangerous buildings may be boarded from the outside with panels painted to blend with the cladding (art. 97).",
+   "q": "Aucune excavation ou fondation non-utilisée ne peut demeurer à ciel ouvert plus de quatre (4) mois",
+   "n": 120
+  },
+  {
+   "s": "damaged-building",
+   "art": "91, 92, 93, 94",
+   "v": "A dilapidated building, or one damaged by fire, explosion or accident, may be repaired if it has not lost more than half its value on the assessment roll; if it has, art. 91 says it must be demolished, while art. 93 lets the owner rebuild or repair it by meeting the by-laws in force at that time. Either way the work must be done within 1 year. A dispute over the value goes to three arbitrators whose decision is final, with costs split equally.",
+   "q": "Les travaux de reconstruction ou de démolition doivent être exécutés dans un délai raisonnable, qui ne doit pas excéder un (1) an.",
+   "n": 365
+  },
+  {
+   "s": "excavation-fence",
+   "art": "57",
+   "v": "Every open excavation or foundation must be enclosed on all accessible sides by a solid fence or hoarding at least 1.80 m high.",
+   "q": "une clôture solide ou une palissade d'au moins un mètre quatre-vingt (1,80 m) de hauteur",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation or foundation, all accessible sides"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "50, 58, 109",
+   "v": "A construction site that presents a danger must be enclosed on all sides by a rigid fence 1.80 m high, kept in good repair for the whole job. Sites of industrial, commercial, institutional and multifamily buildings need an opaque fence on the street side and on sides next to a sensitive use. A site certificate from the City, setting the conditions, is a condition of the building permit (art. 50). Demolition sites need continuous barricades, danger signs and warning lights at night (art. 109).",
+   "q": "ceinturés de tous les côtés par une clôture rigide d'une hauteur d'un virgule quatre-vingt mètre (1,80m)",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": "=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction site that presents a danger"
+     }
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "78",
+   "v": "While a pool is being built, once the excavation is finished, a temporary solid fence at least 1.20 m high must stand around the future pool until the permanent fence required by the zoning by-law is built.",
+   "q": "une clôture solide temporaire, d'au moins un virgule vingt mètre (1,20 m) de hauteur",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "pool-fence.temporary-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "pool under construction, from the end of excavation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "87",
+   "v": "Installing a mobile home is strictly banned everywhere in the City. The article gives no exception.",
+   "q": "L'installation de maisons mobiles, bâtiments modulaires, bâtiments sectionnels, bâtiments usinés et structures gonflables est strictement interdite",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "87",
+   "v": "Installing modular, sectional or factory-built buildings and inflatable structures is strictly banned everywhere in the City. The article gives no exception and no route through CSA certification.",
+   "q": "bâtiments modulaires, bâtiments sectionnels, bâtiments usinés et structures gonflables est strictement interdite sur l'ensemble du territoire",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "31, 32, 34, 35, 36",
+   "v": "One- and two-family houses: the ground floor must be faced with masonry at least 90 mm thick, in clay brick, natural stone, or stucco or acrylic render on concrete block. Walls more than 50% glazed and architectural details are exempt. From the second-storey floor up, and on bay windows, dormers, verandas, solariums, porches, vestibules, gables and pediments, the cladding may be clay brick, natural stone, acrylic stucco on fibre-cement panels, stained treated wood, fibre cement, engineered wood, or aluminium or composite siding or panels. Roofs must be asphalt shingle, wood shingle, clay tile, slate, or copper, galvanized steel or zinc sheet. Multifamily and community residences need masonry at least 90 mm thick on at least 50% of each facade, from a fixed list of materials. Commercial, industrial and institutional buildings each have their own list by zone.",
+   "q": "le revêtement extérieur du rez-de-chaussée doit être formé d'un parement de maçonnerie d'au moins quatre-vingt-dix millimètres (90 mm) d'épaisseur",
+   "t": [
+    {
+     "p": "cladding.ground-floor",
+     "op": "in",
+     "val": [
+      "clay-brick",
+      "natural-stone",
+      "stucco-on-block"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family"
+      ],
+      "where": "ground floor exterior walls"
+     },
+     "except": "walls more than 50% glazed; architectural details"
+    },
+    {
+     "p": "cladding.roof",
+     "op": "in",
+     "val": [
+      "asphalt-shingle",
+      "wood-shingle",
+      "clay-tile",
+      "slate",
+      "metal-sheet"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "43, 44, 45, 46, 47",
+   "v": "Exterior stairs to any storey other than the ground floor are banned on the front and side facades of a main building; elsewhere, stairs reaching above the ground floor must be enclosed and stay out of the rear setback. In a two-family house the stair to the upper storey may be open, in black metal, out of the rear setback and, in a semi-detached one, 1.50 m from the shared lot line. A chimney or flue projecting from a wall or roof must be clad in brick, stone, block, or rendered cement panels matching the building, and measure at least 600 mm by 600 mm. An attic may have at most 4 openings, only dormers (at most 2 per roof slope, 1.20 m apart, 2.10 m wide) or skylights (at most 3 per slope, 1.50 m² each, flat to the roof, no domed ones; one of at most 0.75 m² on a slope facing the street).",
+   "q": "Les escaliers extérieurs donnant accès à tout étage autre que le rezde-chaussée d'un bâtiment principal sont prohibés sur les façades avant et latérales"
+  },
+  {
+   "s": "min-size",
+   "art": "38, 39",
+   "v": "Multifamily buildings only. Minimum room sizes in each dwelling: living room 14.0 m² and 3.0 m wide; dining room 7.5 m² (3.5 m² if combined with another area) and 2.5 m wide; kitchen 4.5 m² and 2.2 m wide (3.7 m² and 2.0 m in a studio); first bedroom 10.0 m² and 2.8 m wide; each other bedroom 7.5 m² and 2.2 m wide; a studio 12.0 m² and 3.0 m wide, not counting bathroom, dining area, kitchen and closets. Every dwelling other than a studio needs at least two rooms besides the kitchen or dining nook, closet, corridor and bathroom. The by-law sets no minimum size for a one- or two-family house.",
+   "q": "Les dimensions des pièces de tout logement d'une habitation multifamiliale doivent être conformes aux prescriptions suivantes",
+   "t": [
+    {
+     "p": "min-size.living-room",
+     "op": ">=",
+     "val": 14.0,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "min-size.first-bedroom",
+     "op": ">=",
+     "val": 10.0,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "min-size.other-bedroom",
+     "op": ">=",
+     "val": 7.5,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "min-size.kitchen",
+     "op": ">=",
+     "val": 4.5,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     },
+     "except": "3.7 m² in a studio"
+    },
+    {
+     "p": "min-size.studio",
+     "op": ">=",
+     "val": 12.0,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "8 (3°), annexe III",
+   "v": "Annexes the provincial regulation on energy conservation in new buildings (chapter E-1.1, r.1) as in force on 20 February 2017. The by-law sets no insulation values of its own.",
+   "q": "en annexe III, le règlement sur l'Économie d'énergie dans les nouveaux bâtiments"
+  },
+  {
+   "s": "other",
+   "art": "31 (1°)",
+   "v": "One- and two-family houses may be of combustible (wood-frame) construction. Wall studs must be at least 38 mm by 140 mm, at most 400 mm apart on centre, covered with plywood or wafer-board sheathing at least 12.7 mm thick, then cladding.",
+   "q": "poteaux de dimensions minimales de trente-huit millimètres sur cent quarante millimètres (38 mm x 140 mm), espacés de quatre cents millimètres (400 mm)",
+   "t": [
+    {
+     "p": "wall-studs.depth",
+     "op": ">=",
+     "val": 140,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family"
+      ],
+      "where": "exterior wall framing"
+     }
+    },
+    {
+     "p": "wall-studs.spacing",
+     "op": "<=",
+     "val": 400,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family"
+      ]
+     }
+    },
+    {
+     "p": "wall-sheathing.thickness",
+     "op": ">=",
+     "val": 12.7,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "27",
+   "v": "Every crawl space, basement or cellar must have a poured concrete slab at least 100 mm thick on a bed of crushed stone or gravel.",
+   "q": "doit être muni d'une dalle de béton coulé d'au moins cent millimètres (100 mm) d'épaisseur",
+   "t": [
+    {
+     "p": "basement-slab.thickness",
+     "op": ">=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "crawl space, basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33",
+   "v": "A private garage attached to or built into a one-family, two-family, multifamily or community residence must be of noncombustible construction. It must be separated from the living area by a masonry or cast-in-place concrete fire separation rated at least 2 hours; its walls must be masonry at least 150 mm thick rated 2 hours; its ceiling and the doors to the living area must be noncombustible and rated at least 1.5 hours; its floor must be a concrete slab at least 100 mm thick on 125 mm of crushed stone.",
+   "q": "isolé de l'aire d'habitation par une séparation coupe-feu de maçonnerie ou de béton coulé en place ayant un degré de résistance au feu d'au moins deux (2) heures",
+   "t": [
+    {
+     "p": "garage-separation.rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "multi"
+      ],
+      "where": "private garage attached to or built into the residence"
+     }
+    },
+    {
+     "p": "garage-separation.material",
+     "op": "in",
+     "val": [
+      "masonry",
+      "cast-in-place-concrete"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "garage-door-to-house.rating",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "32 (1°, 2°)",
+   "v": "Multifamily and community residences must be of noncombustible construction and meet the National Building Code. Exterior walls, columns, bearing arches and floors need a 2-hour fire-resistance rating; partitions around exits and vertical service shafts must be masonry rated 2 hours; non-bearing partitions around common corridors and stairs or between two adjoining dwellings must be rated 2 hours; the roof of a building of 3 storeys or more must be rated 1 hour.",
+   "q": "ils doivent être de construction incombustible. Les murs extérieurs, poteaux, arcs porteurs et planchers doivent avoir un degré de résistance au feu d'au moins deux (2) heures",
+   "t": [
+    {
+     "p": "construction-type",
+     "op": "required",
+     "val": "noncombustible",
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "dwelling-separation.rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "partitions between adjoining dwellings and around common corridors and stairs"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "34, 35, 36",
+   "v": "Commercial, industrial and institutional buildings must be of noncombustible construction and meet the Quebec Construction Code, Chapter I, with the National Building Code 2010 (amended).",
+   "q": "ils doivent être de construction incombustible"
+  },
+  {
+   "s": "other",
+   "art": "67",
+   "v": "Inside a building, only these pipe materials are allowed. Drain, waste and vent: cast iron, ABS DWV or PVC DWV. The whole drinking-water supply (other than radiant heating): copper or stainless steel pipe. Plastic water pipe such as PEX is therefore not allowed for drinking water.",
+   "q": "pour l'ensemble d'un réseau d'alimentation en eau potable à l'exception d'une installation de chauffage par rayonnement",
+   "t": [
+    {
+     "p": "water-pipe.material",
+     "op": "in",
+     "val": [
+      "copper",
+      "stainless-steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drinking-water supply inside a building"
+     },
+     "except": "radiant heating"
+    },
+    {
+     "p": "drain-pipe.material",
+     "op": "in",
+     "val": [
+      "cast-iron",
+      "ABS-DWV",
+      "PVC-DWV"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drain, waste and vent piping inside a building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "72, 73",
+   "v": "Every cemented or paved floor, or part of one, below ground level must have a floor drain at its lowest point. Any floor likely to receive wash water or overflow must be drained.",
+   "q": "doit comporter un avaloir de sol dans sa partie la plus basse",
+   "t": [
+    {
+     "p": "floor-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cemented or paved floor below ground level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "74, 76",
+   "v": "At least one plumbing stack must be at least 3 inches in diameter up to its outlet at the roof, and be the one farthest from the sewer connection. The main water service must be at least 3/4 inch in diameter.",
+   "q": "Au moins une colonne doit avoir au moins trois pouces (3 po) de diamètre jusqu'à sa sortie au toit.",
+   "t": [
+    {
+     "p": "plumbing-stack.diameter",
+     "op": ">=",
+     "val": 3,
+     "unit": "in",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "at least one stack"
+     }
+    },
+    {
+     "p": "water-service.diameter",
+     "op": ">=",
+     "val": 0.75,
+     "unit": "in",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "75",
+   "v": "Air admittance valves (automatic vents) may be used only for an island sink, and must be easy to reach for upkeep or replacement.",
+   "q": "Les évents automatiques ne peuvent être utilisés que pour un évier d'îlot",
+   "t": [
+    {
+     "p": "air-admittance-valve",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "island sink"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "63, 64, 65",
+   "v": "A plumbing permit may go only to a contractor who is a member of the Corporation des maîtres mécaniciens en tuyauterie du Québec or holds a valid plumbing licence from the Régie du bâtiment du Québec; work outside a building must be done by a Corporation member. All plumbing work must be inspected and approved by a City inspector when finished and must stay uncovered until then; using an installation that was not approved is prohibited.",
+   "q": "doit demeurer à découvert jusqu'à ce qu'elle ait été inspectée et approuvée par un inspecteur de la Ville"
+  },
+  {
+   "s": "other",
+   "art": "79, 82, 83, 84, 86",
+   "v": "Pools: a pool must be filled from the main building's metered water pipes; it needs a filtration and recirculation system that keeps the water clear enough to see the whole bottom at all times; when not in use it must be emptied or its filter kept running so that no water stands; the pool, its deck and its fence must be kept in good repair.",
+   "q": "Toute piscine doit être pourvue d'un système de filtration et de recirculation"
+  },
+  {
+   "s": "other",
+   "art": "59, 60, 61, 62, 102",
+   "v": "Trees, public and private, must be protected during excavation, construction, landscaping and demolition. For a tree within 4 m of the work whose trunk radius is over 20 cm: a plywood or wood-lath fence at least 1.50 m high, 2.50 m around the tree, or failing that planks on rubber strips around the trunk and a geotextile under 30 cm of non-compacting material within 3 m. Roots in the excavation must be cut cleanly and kept moist. Nothing that blocks air or water may be stored within 3 m of a trunk, and a tree may not be used as a support.",
+   "q": "une clôture d'au moins un virgule cinquante mètre (1,50 m) de haut doit être érigée à une distance de deux virgule cinquante mètre (2,50 m) autour d'un arbre"
+  },
+  {
+   "s": "other",
+   "art": "51, 52, 53, 54, 56",
+   "v": "Construction sites: using the street needs the City engineer's authorization, and may take at most one third of the street's width, with a free pedestrian way, overhead protection where needed, barriers, day signs and flashing lights at night. Site equipment and sheds must be removed within 7 days after the work ends. Debris must be removed at once or put in a container as work proceeds, and may not pile up.",
+   "q": "Ces appareils et ouvrages doivent être enlevés dans un délai de sept (7) jours après la fin des travaux."
+  },
+  {
+   "s": "other",
+   "art": "98",
+   "v": "Upkeep of all buildings: every part must be strong enough for its loads; the roof, exterior walls, foundation walls, doors and windows must be weathertight and in good repair; stairs, guards, balconies and galleries must be sound, with balconies firmly fixed and guards firmly anchored; roofs, driveways, sidewalks, ramps, parking areas, stairs, galleries and balconies must be kept free of snow and ice build-up.",
+   "q": "l'enveloppe extérieure d'un bâtiment, telle une toiture, un mur extérieur et un mur de fondation doit être étanche et maintenue en bon état"
+  },
+  {
+   "s": "other",
+   "art": "99-113, 115, 116",
+   "v": "Demolition: once started it must continue without interruption; glass comes out first; walls come down storey by storey from the top; the structure must be shored; debris must be lowered by crane, cable or closed chutes with stop gates every 8 m, and kept wet against dust; burning debris on site is banned. Afterwards the lot must be cleared, excavations filled to grade with rot-proof material under at least 150 mm of topsoil with grass (or crushed stone for a parking lot), and graded so water neither stands nor runs onto neighbours.",
+   "q": "La démolition des murs doit être effectuée étage par étage en commençant par le sommet et en descendant jusqu'au sol."
+  },
+  {
+   "s": "other",
+   "art": "19",
+   "v": "The department head may require any material or assembly to be tested by an approved laboratory, and may require load tests or check calculations by an architect or engineer on any part of a building thought to be too weak, all at the owner's expense.",
+   "q": "Les dépenses encourues pour ces essais ou calculs sont aux frais du propriétaire"
+  },
+  {
+   "s": "other",
+   "art": "20, 22, 88, 89",
+   "v": "Fines: $1,000 for a person and $2,000 for a company for a first offence; $2,000 and $4,000 for a repeat offence; each day counts as a separate offence. The department head may order work or use stopped. The City may ask a court to order demolition of a new building that does not meet the by-law, or repair or demolition of a dangerous one, at the owner's expense.",
+   "q": "dans le cas d'une personne physique de 1 000 $ et dans le cas d'une personne morale, de 2 000 $"
+  }
+ ],
+ "notes": "Articles 91 and 93 contradict each other on a building that lost more than half its value: one says it must be demolished, the other that it may be rebuilt to current by-laws."
+}

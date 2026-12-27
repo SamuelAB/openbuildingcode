@@ -1,0 +1,591 @@
+{
+ "key": "QC|saintsimon",
+ "doc": "Règlement no 130, Construction, Municipalité de Saint-Simon (consolidated with by-laws 98-02 and 2017-02)",
+ "adopted": "Adopted 28 October 1991, in force 6 December 1991; amended by 98-02 (in force 4 May 1998) and 2017-02 (in force 25 October 2017)",
+ "read_on": "2026-12-25",
+ "pages": 18,
+ "articles": 44,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.2.1.1",
+   "v": "No building code is adopted. The National Building Code is named once, with no edition: concrete piers or screw piles are allowed as a foundation provided they are 'approved by' that code.",
+   "q": "à la condition que ceux-ci soient approuvés par le Code National du bâtiment",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted; National Building Code (no edition) named for piers and screw piles only",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1, 3.2.2.1",
+   "v": "No. The by-law's own construction standards apply to siting, erecting or enlarging any building, to rebuilding a building destroyed, dangerous or having lost half its value, and to removing dangerous conditions; no code is made to apply to houses. Owners of residential buildings of 8 units or more and over 2 storeys, and of commercial, industrial or public buildings, must have plans examined by the provincial inspection directorate before a permit is issued.",
+   "q": "aux travaux d'implantation, d'édification ou d'agrandissement de tout bâtiment",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.2.1.1",
+   "v": "Every main building must be on continuous foundations of cement concrete, on piers of reinforced cement concrete, or on screw piles, the piers or piles being approved by the National Building Code. Piers or screw piles must be hidden from view from the street by vegetation, a fence or a closing skirt.",
+   "q": "Tout bâtiment principal doit être sur des fondations continues en béton de ciment, sur des piliers de béton de ciment armé ou sur pieux vissés",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous cement concrete foundation",
+      "reinforced concrete piers",
+      "screw piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "foundation-type.piers-screened-from-street",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings on piers or screw piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2.1.1",
+   "v": "The by-law does not mention concrete block as a foundation. It lists continuous 'cement concrete' foundations, reinforced concrete piers and screw piles; whether a block wall counts as a cement concrete foundation is not said, and block is not prohibited by name.",
+   "q": "sur des fondations continues en béton de ciment"
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.2.1.1",
+   "v": "The above-ground part of any continuous foundation must be covered with a cement coating. The above-ground foundation wall of the main facade may not show for more than 610 mm above the adjacent ground level.",
+   "q": "ne doit pas être apparent à une hauteur supérieure à 610 mm au-dessus du niveau du sol adjacent audit mur",
+   "n": 0.61,
+   "t": [
+    {
+     "p": "foundation-exposed",
+     "op": "<=",
+     "val": 0.61,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundation wall of the main facade"
+     }
+    },
+    {
+     "p": "foundation-exposed.cement-coating",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "above-ground part of a continuous foundation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.2.1.2 to 3.2.1.2.3",
+   "v": "Every building must have an exterior cladding on all its faces and its roof. Prohibited on roofs in all zones: tar paper (asphalt shingle is allowed); plastic or polythene film; canvas; straw and thatch; aluminium or steel sheet unless factory pre-painted and enamelled; galvanized sheet (galvalume is allowed); plywood and particle board; fibreglass, polycarbonate or PVC panels. Prohibited on walls in all zones: tar or mineralized paper or similar, asphalt shingle included; paper imitating stone, brick or another natural material (factory pre-painted wood-fibre panels imitating clapboard are allowed); plastic film; canvas; straw; aluminium or steel sheet unless factory pre-painted; galvanized sheet (galvalume allowed); plywood and particle board; fibreglass, polycarbonate or PVC panels; concrete block, except facing that imitates stone or architectural brick. Exceptions: translucent polythene, white canvas and plastic panels on a farm building or greenhouse; canvas or panels on a winter shelter, tent or yurt; woven polythene canvas on industrial storage or farm buildings; galvanized sheet on a farm building; plastic panels on a rear-yard veranda, solarium or awning of a dwelling.",
+   "q": "Tout bâtiment doit être pourvu d’un revêtement extérieur sur toutes ses faces et sur son toit",
+   "t": [
+    {
+     "p": "cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.wall-material",
+     "op": "not-in",
+     "val": [
+      "tar or mineralized paper",
+      "asphalt shingle",
+      "paper imitating natural materials",
+      "plastic or polythene film",
+      "canvas",
+      "straw",
+      "unpainted aluminium or steel sheet",
+      "galvanized sheet (other than galvalume)",
+      "plywood or particle board",
+      "fibreglass, polycarbonate or PVC panels",
+      "concrete block other than architectural facing"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm buildings, greenhouses, winter shelters, tents, industrial storage buildings and rear-yard verandas as listed"
+    },
+    {
+     "p": "cladding.roof-material",
+     "op": "not-in",
+     "val": [
+      "tar paper",
+      "plastic or polythene film",
+      "canvas",
+      "straw or thatch",
+      "unpainted aluminium or steel sheet",
+      "galvanized sheet (other than galvalume)",
+      "plywood or particle board",
+      "fibreglass, polycarbonate or PVC panels"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm buildings, greenhouses, winter shelters, tents and industrial storage buildings as listed"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.2.1.2, 3.2.2.2",
+   "v": "Two deadlines are printed. Article 3.2.1.2 says that when a building is built or altered, the exterior cladding must be installed within 2 years of the permit. Article 3.2.2.2 says the exterior facing of a building must be completed on all four sides within 36 months of the date of the permit. The by-law does not reconcile them; both are shown.",
+   "q": "le revêtement extérieur doit être posé dans les 2 ans suivant l’émission du permis",
+   "n": 2
+  },
+  {
+   "s": "insulation",
+   "art": "3.2.1.3",
+   "v": "Prohibited as insulating materials: urea-formaldehyde foam, and sawdust and wood shavings. No R-value is set.",
+   "q": "Sont prohibés comme matériaux isolants",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "3.2.1.4",
+   "v": "No building may be built or altered, wholly or in part, to take the shape of human beings, animals, fruits, vegetables, tanks or similar objects. Using railway cars, tramways, trailers, buses or motor vehicles for residential, commercial, industrial or community purposes is prohibited. Building any residence as a self-supporting metal dome is prohibited in all sectors.",
+   "q": "pour prendre la forme d'êtres humains, d'animaux, de fruits, de légumes, de réservoirs ou autres objets similaires",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "human being",
+      "animal",
+      "fruit",
+      "vegetable",
+      "tank"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "self-supporting metal dome"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residences"
+     }
+    },
+    {
+     "p": "vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.1, 3.3.2",
+   "v": "Any condition likely to bring vermin or rodents must be removed from buildings. The owner or occupant must remove icicles hanging from the roof where the building is less than 3 m from a public street, sidewalk or footpath.",
+   "q": "Le propriétaire ou occupant doit enlever les glaçons qui pendent au toit de son bâtiment lorsque celui-ci est situé à une distance de moins de 3 mètres d'une rue publique",
+   "t": [
+    {
+     "p": "roof-icicles.remove",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building strictly less than 3 m from a public street, sidewalk or footpath"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.3.3",
+   "v": "Any construction that is unoccupied, or has suffered a disaster, must be properly closed or barricaded to prevent accidents. After a disaster this must be done within 14 days of the event.",
+   "q": "ces mesures doivent être prises, au plus tard, dans les quatorze (14) jours qui suivent l'événement",
+   "n": 14,
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricade-after-disaster",
+     "op": "<=",
+     "val": 14,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.3.4, 3.3.4.1, 3.3.4.2",
+   "v": "Within 120 days of a disaster, work must begin to renovate or raze any construction destroyed in whole or in part, except parts that still meet the standards and are certified by the building inspector, and subject to the fire investigator's authorization to demolish. Renovation must be completed within at most 3 years of the date of the disaster. Where a building is destroyed, dangerous or has lost at least half its assessed value and may endanger people, a Superior Court judge may, at the municipality's request, order the work or, with no other remedy, demolition, and in an exceptional emergency authorize the municipality to act at once.",
+   "q": "Dans les cent-vingt (120) jours suivant la date du sinistre, doivent être entrepris les travaux destinés à rénover ou à raser au sol toute construction détruite en tout ou en partie par un sinistre",
+   "n": 120,
+   "t": [
+    {
+     "p": "damaged-building.start",
+     "op": "<=",
+     "val": 120,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.repair-complete",
+     "op": "<=",
+     "val": 3,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.3.5, 3.3.6.2",
+   "v": "Unused foundations with a hollow that was or will be a basement must be surrounded by a fence at least 1 m high; the owner has 30 days to put it up. Unused foundations of a burned or moved building must, within 120 days of the fire or move, be razed and the space inside filled. Reusable foundations must be closed so no opening is accessible and have a working floor drain or other system so water does not collect. After a demolition, open excavations must be filled to ground level or the lot fenced within 30 days so no one can enter.",
+   "q": "doivent être entourées d'une clôture d'une hauteur minimale de 1 mètre",
+   "n": 1,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a basement hollow"
+     }
+    },
+    {
+     "p": "excavation-fence.delay",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.raze-and-fill",
+     "op": "<=",
+     "val": 120,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations of a burned or moved building"
+     },
+     "except": "reusable foundations, closed and drained"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.6.1, 3.3.6.2, 3.3.7",
+   "v": "Anyone applying to demolish or move a building must show that the electricity, telephone, cable and other affected services were notified at least 10 days before. Within 14 days of the end of demolition the owner must clean the lot of all debris; debris must go to a place approved by the environment ministry. Burning construction or demolition materials and debris on the site is permitted, under municipal by-law 97 on burning.",
+   "q": "Il est permis de brûler sur les lieux de la construction ou de la démolition les matériaux ou débris provenant de la construction ou de la démolition d'un bâtiment",
+   "t": [
+    {
+     "p": "demolition.clear-site",
+     "op": "<=",
+     "val": 14,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.burn-on-site",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "subject to municipal by-law 97 on burning"
+    },
+    {
+     "p": "demolition.notify-utilities",
+     "op": ">=",
+     "val": 10,
+     "unit": "days before the work",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3.8, 1.5",
+   "v": "Every septic installation must conform to the provincial regulation on waste water from isolated dwellings, which is annexed to the by-law along with an extract of the air quality regulation on burning.",
+   "q": "Toute installation septique doit être conforme au règlement sur l'évacuation et le traitement des eaux usées des résidences isolées"
+  },
+  {
+   "s": "other",
+   "art": "3.4.1",
+   "v": "Every dwelling unit must have at least two exits leading outside the building.",
+   "q": "Tout logement doit être pourvu d'au moins deux (2) issus donnant à l'extérieur du bâtiment",
+   "t": [
+    {
+     "p": "dwelling.exits-to-outside",
+     "op": ">=",
+     "val": 2,
+     "unit": "exits",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.5.1, 3.5.2",
+   "v": "Anchors must be provided at every corner of the mobile home's platform and wherever needed to tie it down solidly against wind; the chassis anchoring devices must be approved. The void between the ground and the underside of the home must be closed in.",
+   "q": "Des ancres doivent être prévues à tous les angles de la plate-forme de la maison mobile",
+   "t": [
+    {
+     "p": "mobile-homes.anchors",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.6.1, 3.6.2, 3.6.3",
+   "v": "Added by 98-02. Applies to any construction used wholly or partly as a hotel, motel, tourist or boarding house, dwelling or other lodging; restaurant; tavern, bar, nightclub; social club or place of assembly; gym, recreation centre or amusement place. Not applicable to the part of a construction mainly used as a provincial or federal institution, a municipal, provincial or federal office, a bank, or the public part of a jewellery, grocery or convenience store. Using, assembling and keeping materials to armour, fortify or protect a construction against gunfire, explosives, vehicle impact or other assault is prohibited. Notably: steel protective plate more than 2 mm thick, or alloy plate of similar resistance; laminated glass more than 12 mm thick, or an opaque composite of similar resistance; metal grilles or bars at the entrance, doors or windows, except those of the basement or cellar. Exceptionally allowed: a fireproof room or non-habitable safe for documents or valuables; a steel plate within 2 m of the central furnace as spark protection; a below-ground nuclear shelter not otherwise used. No deadline is given for existing constructions.",
+   "q": "plaque de protection en acier d’une épaisseur de plus de 2 millimètres",
+   "n": 2,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     },
+     "except": "institutions, government offices, banks, and the public part of jewellery, grocery and convenience stores; fireproof rooms, safes, furnace spark plates and nuclear shelters"
+    },
+    {
+     "p": "fortification.steel-plate-thickness",
+     "op": "<=",
+     "val": 2,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "fortification.laminated-glass-thickness",
+     "op": "<=",
+     "val": 12,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement or cellar openings"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.6.3",
+   "v": "Allowed with a limit. An image-capture device or night-vision system may be used outside a building with a use other than commercial or industrial only to capture a scene at the front of the main building and on one other side of it.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre des côtés dudit bâtiment",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "outside buildings other than commercial or industrial, in the uses the fortification section covers"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the municipality's consolidated copy (18 pages; the file name says 2023), which lists amendments 98-02 and 2017-02; later amendments, if any, are not reflected. The annexed provincial regulations (septic systems, burning) were not recorded as town rules. The article on exceptional claddings refers to sections '3.2.1.1.1 and 3.2.1.1.2', which do not match the numbers of the roof and wall lists (3.2.1.2.1 and 3.2.1.2.2); copied as printed. Fines are in the permits and certificates by-law, not read. The by-law has no rule of its own on foundation depth, backwater valves, sump pumps, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling heights, wood stoves or chimneys, factory-built homes, gates, outdoor lighting, street numbers, minimum house size or water fixtures."
+}

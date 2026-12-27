@@ -1,0 +1,659 @@
+{
+ "key": "QC|saintbrunodemontarville",
+ "doc": "Règlement de construction URB-C2018 (administrative consolidation, up to date to 25 March 2026)",
+ "adopted": "11 June 2018; in force 22 June 2018",
+ "read_on": "2026-12-25",
+ "pages": 24,
+ "articles": 30,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "12",
+   "v": "The Quebec Construction Code, Chapter I (Building), with the National Building Code of Canada 2010 (amended), is part of the by-law, as changed by article 13. The National Farm Building Code 1995 covers farm buildings. Amendments to these codes join the by-law without a new by-law, but each takes effect only on a date the council fixes by resolution.",
+   "q": "bâtiment – Canada 2010 (modifié) (CNRC 56189F)",
+   "n": 2010,
+   "t": [
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2010,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "13 (1), (2)",
+   "v": "The city rewrites the code's scope so that it covers all construction work on the buildings listed in article 1.04 of the provincial code's Chapter 1, that is, the small buildings the province exempts, houses included. The code's administrative Division C is mostly deleted.",
+   "q": "Sous réserve d’indications contraires, le CNB vise tous les travaux de",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "13 (7)",
+   "v": "Local change to code article 9.4.2.3: balconies, decks and other accessible outdoor platforms serving a single dwelling must be designed for the roof snow load or 4.8 kPa, whichever is greater. The 2010 code's own figure for this case is 1.9 kPa.",
+   "q": "neige sur le toit ou 4,8 kPa, si cette dernière valeur est plus élevée",
+   "n": 4.8,
+   "t": [
+    {
+     "p": "balcony.design-load",
+     "op": ">=",
+     "val": 4.8,
+     "unit": "kPa",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "balcony, deck or platform serving a single dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "13 (8)",
+   "v": "Local change to code article 9.8.8.1 (6): a window needs no guard or opening limiter where its only opening part larger than 100 mm by 380 mm is more than 450 mm above the finished floor, or where the sill is more than 450 mm above the finished floor on one side.",
+   "q": "si l’appui de la fenêtre est situé à plus de 450 mm au-dessus du",
+   "n": 450,
+   "t": [
+    {
+     "p": "guards.window-sill-height",
+     "op": ">=",
+     "val": 450,
+     "unit": "mm above the floor (no window guard needed above this)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "13 (9), (10)",
+   "v": "Local change to code article 9.10.11.1: a party wall must be built as a firewall, with no exception. Code article 9.10.11.2, which lets houses use a 1-hour fire separation in place of a firewall on a party wall, is deleted. So every semi-detached or row house on its own lot needs a true firewall between units.",
+   "q": "Un mur mitoyen doit être construit comme un mur coupe-feu",
+   "t": [
+    {
+     "p": "party-wall.firewall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "party wall on a property line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "lot-line-wall",
+   "art": "13 (11)",
+   "v": "Local addition to code article 9.10.14.15: where combustible construction is allowed, a wall at or near the property line that the code would require to be noncombustible may have a combustible frame if it is clad as follows. A wall built on a property line that does not face a street (other than a garage or secondary building already covered) must be faced with concrete or mortared masonry at least 75 mm thick and have at least half the fire rating of the firewall required for the main use.",
+   "q": "du mortier, d’une épaisseur nominale d’au moins 75 mm, et avoir au",
+   "n": 75,
+   "t": [
+    {
+     "p": "lot-line-wall.masonry-thickness",
+     "op": ">=",
+     "val": 75,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "wall on a property line not facing a street, with combustible frame"
+     },
+     "except": "garages and secondary buildings under code 9.10.14.15 (15) and (16)"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "13 (12)",
+   "v": "Local change to code article 9.12.2.2 (7): the frost depth rule does not apply to decks and other accessible outdoor platforms of at most 1 storey, at most 55 m², with joists no more than 2 m above the ground, carrying no roof and not attached to another structure (unless differential movement can be shown to be harmless). Otherwise the code's depths apply; the by-law gives none of its own.",
+   "q": "Les exigences du paragraphe 1) relatives à la profondeur des",
+   "t": [
+    {
+     "p": "foundation-depth.deck-exempt-area",
+     "op": "<=",
+     "val": 55,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "deck or platform of one storey, no roof, joists at most 2 m above ground, not attached"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "13.1, 13.2",
+   "v": "Alternative solutions: a request goes to a technical review committee of at least three city employees and one member of the Longueuil agglomeration fire service, which may ask for tests at the applicant's cost. The council accepts or refuses by resolution, with conditions if any. At the end, a professional must certify the work matches the approved solution.",
+   "q": "Une demande de solution de rechange est soumise à un comité d’examen"
+  },
+  {
+   "s": "foundation-type",
+   "art": "14",
+   "v": "A building or construction must have a continuous foundation of monolithic concrete poured in place, on a proper footing. Exempt: a carport; a detached accessory building under 50 m²; an accessory construction under 50 m²; a temporary building; a farm building; a public utility building; and any case where an engineer prepares and approves a specific foundation plan. An engineer's plan is mandatory where a habitable room is built over a carport.",
+   "q": "Un bâtiment ou une construction doit avoir une fondation continue de béton",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "in",
+     "val": [
+      "continuous monolithic concrete poured in place"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "carport; detached accessory building or construction under 50 m²; temporary, farm and public utility buildings; foundation plan prepared and approved by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "14",
+   "v": "Not named, but excluded: the foundation must be continuous monolithic poured concrete. A block foundation is possible only under the exceptions (accessory buildings under 50 m², farm buildings) or with a foundation plan prepared and approved by an engineer.",
+   "q": "monolithe coulé sur place avec un empattement approprié",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detached accessory buildings under 50 m²; farm buildings; a foundation plan approved by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "14",
+   "v": "A carport, a detached accessory building under 50 m² and an accessory construction under 50 m² do not need a poured concrete foundation. At 50 m² and over they do, unless an engineer approves another design.",
+   "q": "À un bâtiment accessoire isolé du bâtiment principal de moins de 50 m2",
+   "n": 50,
+   "t": [
+    {
+     "p": "accessory-foundation.threshold",
+     "op": "<=",
+     "val": 50,
+     "unit": "m2 (below this no poured foundation is required)",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "detached from the main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "15, 16",
+   "v": "Armouring or fortifying a building is banned for housing, commercial (except jewellers and banking or credit services) and industrial uses. Banned items, unless the code requires them: metal protection plates; laminated (H-6) or bullet-resistant glass in a window or door; bullet- or blast-resistant shutters; armoured doors; grilles and bars of metal or other material across a door, window or opening, except at a basement or cellar opening; and an observation tower.",
+   "q": "Les grillages et les barreaux faits de métal ou d’un autre matériau",
+   "t": [
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "basement and cellar openings; jewellers and banking or credit services"
+    },
+    {
+     "p": "fortification.armoured-door",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "jewellers and banking or credit services"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "16 (7)",
+   "v": "Listed among banned protection items for housing, commercial and industrial buildings: any device that captures images by day or night, except one fixed directly to a wall of the main building. So cameras are allowed on the house wall itself, with no limit on number or on where they point; a camera on a pole, fence, tree or accessory building is not.",
+   "q": "Un appareil servant à capter des images le jour ou la nuit, à l’exception de",
+   "t": [
+    {
+     "p": "cameras.not-on-main-building-wall",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "jewellers and banking or credit services"
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "17",
+   "v": "A construction whose sloped roof could send snow or ice sliding toward a street, a lane or a private or public parking area must have snow guards firmly attached to the wall or roof.",
+   "q": "doit être pourvue de garde-neige solidement attaché au mur ou à la toiture",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "18",
+   "v": "Every wood-burning appliance, including any type of fireplace, must carry a CSA or EPA certification mark showing fine-particle emissions of no more than 4.5 g per hour. This applies to every new installation and to the replacement of an existing appliance; existing appliances may stay (amended 2022).",
+   "q": "particules fines dans l’atmosphère n’excède pas 4,5 g/heure",
+   "n": 4.5,
+   "t": [
+    {
+     "p": "wood-stoves.emissions",
+     "op": "<=",
+     "val": 4.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new installations and replacements"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "19",
+   "v": "A building's storm and waste drainage, including water from a foundation drain, sump, floor drain, holding pit, interceptor, tank or floor trap, must have one or more check valves placed so as to stop backflow into the building, installed to the plumbing code, kept in working order and easy to reach. A threaded plug in a floor drain does not replace a valve. Squeeze-in (compression) check valves are banned except on existing fixtures. If the owner fails to install or maintain the valves, the city is not liable for flood or backup damage.",
+   "q": "doit être muni d’un ou de plusieurs clapets",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "backwater-valve.squeeze-in-type",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "existing fixtures"
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "20",
+   "v": "A holding pit with a lift pump is required anywhere in the city where the basement floor is less than 1 metre above the crown of the storm sewer pipe at its connection, and for all properties north-west of rue Chauveau in zone HA-516, north-west of rue Frontenac Ouest in zone HA-517, and in zone HA-519.",
+   "q": "Une fosse de retenue munie d’une pompe élévatoire est exigée",
+   "n": 1,
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement floor less than 1 m above the crown of the storm sewer at its connection"
+     }
+    },
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "HA-516 north-west of rue Chauveau, HA-517 north-west of rue Frontenac Ouest, HA-519"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "21, 22",
+   "v": "Inside the urban perimeter, a building on a lot served by a combined or sanitary sewer must be connected to it, and one served by the water main must be connected to that, following the city's connections by-law. Existing buildings inside the perimeter without these services, and buildings outside it, need a septic system and water supply that meet the Environment Quality Act. In industrial zones the average sanitary discharge is capped at 15 m³ per hectare per day (2026).",
+   "q": "Le branchement d’égout du bâtiment doit être raccordé au réseau d’égout",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot inside the urban perimeter served by a sewer or water main"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21.1",
+   "v": "Industrial zones only (IA, IB, IC), on lots beside a street built after 1 January 2020: stormwater must be managed on the lot, removing at least 80% of suspended solids, holding the one-year 24-hour storm for 24 hours, and matching pre-development flows for the 10-year and 100-year storms. Houses are not covered (added 2025).",
+   "q": "éliminer au minimum 80 % des matières en suspension (MES)"
+  },
+  {
+   "s": "downspouts",
+   "art": "23",
+   "v": "A downspout may not be connected, directly or indirectly, to a building's French drain. Every roof, with its projections, must keep rainwater from falling straight onto a traffic lane. Downspouts of a main building and attached accessory buildings must release the water at ground level at least 1.5 metres from the foundation wall, by an elbow and extension or a sloped impervious surface. Owners must correct a non-conforming set-up on written notice.",
+   "q": "gouttière à la surface du sol à une distance d’au moins 1,5 mètre du mur de",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m from the foundation wall",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building and attached accessory buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "24, 27",
+   "v": "The owner of land made unsafe by an excavation, work in progress or a burned, unfinished or damaged construction must, without delay or on written notice, secure it by one or more of: a fence firmly fixed, 1.2 m high, that a 10 cm ball cannot pass through; filling the excavation to ground level; shoring anything that might collapse. Where the risk is inside a building, openings are locked or boarded, with a danger sign on the main door if the risk cannot be seen from outside. The city may do the work at the owner's cost. After a demolition or a move, the excavation must be filled and the ground levelled within 30 days.",
+   "q": "hauteur de 1,2 m empêchant le passage d’un objet sphérique de 10 cm",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.opening",
+     "op": "<=",
+     "val": 10,
+     "unit": "cm ball",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.fill-after-demolition",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "25",
+   "v": "Work started under a permit or certificate must be finished within the permit's period of validity. Work that needs no permit must be finished within three months of starting. In both cases a written notice from the official can also set the time.",
+   "q": "doivent être terminés dans un délai de trois mois suivant le début des travaux",
+   "n": 3,
+   "t": [
+    {
+     "p": "finish-deadline.no-permit-work",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work that needs no permit or certificate"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "25.1, 28",
+   "v": "A damaged, dilapidated or partly destroyed construction must be repaired or demolished and the lot fully cleaned within three months of a notice from the city (subject to getting the permit). A building destroyed, dangerous or having lost at least 50% of its value must be rebuilt to the by-laws in force at the time of rebuilding.",
+   "q": "et le terrain entièrement nettoyé dans un délai de trois mois suivants la",
+   "n": 3,
+   "t": [
+    {
+     "p": "damaged-building.repair-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months after the city's notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "26",
+   "v": "Openings of an unused or abandoned building, or part of one, must be locked or boarded so it cannot be entered from outside. Boards over openings may stay no more than 180 days from when they were put up; after that the building must be demolished or reoccupied.",
+   "q": "n’est permise que pour un délai d’au plus 180 jours suivant",
+   "n": 180,
+   "t": [
+    {
+     "p": "vacant-building.barricade-max",
+     "op": "<=",
+     "val": 180,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "28.1",
+   "v": "For a new main building used for housing (added 25 March 2026), whatever the code says: doors and windows must be Energy Star certified or equivalent; all ventilation appliances must be Energy Star or HVI certified; total thermal resistance must be at least RSI 9.0 (R-51) for the roof of a building of at most 2 storeys and 8 dwellings, RSI 5.11 (R-29) for an above-ground outside wall, and RSI 2.99 (R-17) for a foundation wall.",
+   "q": "égale ou supérieure à RSI 9.0 (R-51), pour la toiture d’une habitation",
+   "n": 9.0,
+   "t": [
+    {
+     "p": "insulation.roof-rsi",
+     "op": ">=",
+     "val": 9.0,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main building, housing, at most 2 storeys and 8 dwellings",
+      "new_only": true
+     }
+    },
+    {
+     "p": "insulation.wall-rsi",
+     "op": ">=",
+     "val": 5.11,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main building, housing; above-ground outside wall",
+      "new_only": true
+     }
+    },
+    {
+     "p": "insulation.foundation-wall-rsi",
+     "op": ">=",
+     "val": 2.99,
+     "unit": "RSI",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main building, housing",
+      "new_only": true
+     }
+    },
+    {
+     "p": "windows.energy-star",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main building, housing",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "28.1 (4)",
+   "v": "In a new main building used for housing, the kitchen of each dwelling must have a cabinet fitted with at least two separate bins of suitable size, to make sorting waste easier (added 25 March 2026).",
+   "q": "équipée d’au moins deux bacs distincts d’une grosseur adaptée",
+   "t": [
+    {
+     "p": "kitchen.sorting-bins",
+     "op": ">=",
+     "val": 2,
+     "unit": "bins",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "kitchen of each dwelling, new main building",
+      "new_only": true
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the city's administrative consolidation up to date to 25 March 2026 (amendments URB-C2018-001 to 006). The site had no rules on record for this town before. The by-law has no rule of its own on smoke or carbon monoxide alarms, sprinklers, cladding, mobile homes, factory-built homes, minimum house size or pools; fire safety sits in the city's and the Longueuil agglomeration's fire by-laws, which the by-law makes prevail over the code and which were not read. Whether the council has set dates for later code amendments (article 12) was not checked."
+}

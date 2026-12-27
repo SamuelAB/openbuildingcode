@@ -1,0 +1,381 @@
+{
+ "key": "QC|saintvalere",
+ "doc": "Règlement de construction numéro 008-2024, Municipalité de Saint-Valère",
+ "adopted": "The closing lines say adopted 3 June 2024 and in force 26 June 2024; the cover page of the same copy prints those dates with the year 2026 (notice of motion 6 May, adoption 3 June, in force 26 June) and 'administrative update: 2026'. Repeals construction by-law 122-88 (adopted 6 February 1989) and interim control by-law 335-2014. The table of amendments is empty",
+ "read_on": "2026-12-25",
+ "pages": 8,
+ "articles": 18,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1.1",
+   "v": "No building code is adopted. The by-law says a permit does not relieve the owner from meeting the Code de construction du Québec, the National Building Code and the minimum energy-efficiency standards in force, 'for which the Municipality gives itself neither the power nor the duty to enforce them'. No edition is named.",
+   "q": "pour lesquels la Municipalité ne se donne ni le pouvoir ni le devoir de les faire appliquer",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1",
+   "v": "Not enforced by the municipality. The owner is told the provincial and national codes must still be met, but the municipality expressly declines the power and the duty to apply them, for houses as for everything else.",
+   "q": "La délivrance d’un permis ou d’un certificat ne soustrait pas le propriétaire, ni son requérant, de l’obligation de satisfaire aux lois et aux règlements applicables",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1.2",
+   "v": "Every main building must have continuous foundations of monolithic cast-in-place concrete; for uses of the Housing (H) group, continuous monolithic cast-in-place concrete with appropriate footings. Exceptions: a carport, glassed-in room ('verrière') or annex building attached to a main building need not have that foundation; screw piles or concrete sonotubes may be used for a main building if plans and specifications signed and sealed by a member of the Ordre des ingénieurs du Québec come with the application; and a main building or its enlargement may sit on any other type of foundation not mentioned, with the attestation of an engineer. In every case the foundation must be watertight and rest on rock or at a depth sufficient to be safe from frost (no figure). The space under a construction on piles must be closed with a conforming exterior cladding where it is visible from the street; closing it with lattice is prohibited.",
+   "q": "il est permis d’utiliser des pieux vissés ou des sonotubes en béton comme fondation pour un bâtiment principal si des plans et devis signés et scellés",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "attached carport, glassed-in room or annex; screw piles or sonotubes with an engineer's sealed plans; any other type with an engineer's attestation"
+    },
+    {
+     "p": "foundation-type.continuous",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "same"
+    },
+    {
+     "p": "foundation-type.piles",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building, with an engineer's sealed plans"
+     }
+    },
+    {
+     "p": "foundation-type.piles-engineer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on screw piles or sonotubes"
+     }
+    },
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "or on rock"
+    },
+    {
+     "p": "foundation-type.pile-skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "space under a construction on piles visible from the street"
+     },
+     "except": "lattice is prohibited"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1.2",
+   "v": "Not allowed for a new main building: foundations must be monolithic cast-in-place concrete, unless an engineer attests another type. Any foundation made of concrete block before the by-law came into force may be repaired, renovated or enlarged with the same foundation structure.",
+   "q": "toute fondation fabriquée de bloc de béton avant l’entrée en vigueur du présent règlement peut être réparée, rénovée ou agrandie selon la même structure de fondation existante",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building",
+      "new_only": true
+     },
+     "except": "not prohibited by name; existing block foundations may be repaired, renovated or enlarged in block; another foundation type is possible with an engineer's attestation"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.2.1",
+   "v": "Any abandoned, unfinished, damaged or dilapidated construction presenting safety risks must be restored or barricaded to prevent access. If the construction stays unfinished or abandoned for more than 180 days, it must be demolished. Where a construction is demolished or partly demolished, the foundations must be removed, no demolition material may be used as fill, and the land must be cleaned of all rubble and waste.",
+   "q": "Si la construction demeure inachevée ou abandonnée depuis plus de 180 jours, cette dernière devra être démolie",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions presenting safety risks"
+     },
+     "except": "or restored"
+    },
+    {
+     "p": "vacant-building.finished-or-demolished-within",
+     "op": "<=",
+     "val": 180,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.2.2",
+   "v": "An opaque fence 1.2 metres high, solidly fixed to the ground, must be installed around any open excavation left unfinished or abandoned for more than 10 days. If the excavation stays open more than 90 days, it must be backfilled and the ground levelled so that no water collects.",
+   "q": "Une clôture de 1,2 mètre de hauteur, opaque et solidement fixée au sol, doit être installée au pourtour de toute excavation à ciel ouvert inachevée ou abandonnée depuis plus de 10 jours",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": "=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation unfinished or abandoned for more than 10 days"
+     }
+    },
+    {
+     "p": "excavation-fence.solid",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.open-no-longer-than",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.2.3",
+   "v": "Any building destroyed or damaged by a disaster must be demolished and the land fully levelled within 12 months of the disaster. The next sentence says that 'in such a case' reconstruction work must have begun within 12 months of the disaster. The article does not say in words that repair is an alternative to demolition.",
+   "q": "doit être démoli et le terrain doit être entièrement nivelé dans les 12 mois suivant le sinistre",
+   "t": [
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuild-started-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.2.4",
+   "v": "Prohibited across the territory, for every building with no exempt use: using or assembling materials to armour or fortify a building against explosives, impact, firearm projectiles or any other assault, such as openwork or opaque steel plates; bullet-proof protective shutters; armoured doors; metal grilles or bars on doors and windows, except those in the building's basement; bullet-proof glass. No deadline for existing buildings; nothing on towers or gates.",
+   "q": "Les grillages ou barreaux de métal installés aux portes et fenêtres, à l’exception de celles situées au sous-sol du bâtiment",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.2.4",
+   "v": "No rule on surveillance cameras, gates or outdoor lighting. The anti-fortification article lists steel plates, shutters, armoured doors, bars and bullet-proof glass.",
+   "q": "Les volets de protections pare-balles",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "2.2.5",
+   "v": "Every gallery, balcony, stair, terrace, mezzanine and other surface accessible for purposes other than maintenance that is more than 60 centimetres above the ground must have a guard on each side not protected by a wall. A guard must be at least 90 centimetres high; at least 107 centimetres where the top of the protected space is more than 1.8 metres above the ground and outside a building. Guards must have no gap letting a 10-centimetre sphere pass and no element that makes climbing easier.",
+   "q": "Un garde-corps doit être d’une hauteur minimale de 90 centimètres",
+   "t": [
+    {
+     "p": "guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "surfaces more than 60 cm above the ground"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "guards.height-over-1.8m-outside",
+     "op": ">=",
+     "val": 107,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "outside, surface more than 1.8 m above the ground"
+     }
+    },
+    {
+     "p": "guards.opening",
+     "op": "<=",
+     "val": 10,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly: a 10 cm sphere must not pass"
+    },
+    {
+     "p": "guards.climbable",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.3.2, 3.1.1",
+   "v": "Enforcement. The responsible officer may visit and examine any property and the outside and inside of any building between 7 a.m. and 7 p.m.; owners, tenants and occupants must receive the officer and answer questions. Fines for a person: 300 $ to 1,000 $, and 1,000 $ to 2,000 $ for a repeat offence; for a legal person: 600 $ to 2,000 $, and 2,000 $ to 4,000 $ for a repeat; each day of a continuing offence is a separate one.",
+   "q": "il est passible d'une amende minimale de 300 $ et maximale de 1 000 $"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy on the municipality's site (8 pages; articles numbered 1.1.1 to 3.1.2). The copy prints two sets of years for the same dates (2024 at the end, 2026 on the cover); both are given above. The text names no regional county. No rule in this by-law on: floor levels, backwater valves, sump pumps, downspouts, sewer connections, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, ceiling height, bedroom windows, radon, mobile homes, factory-built homes, cladding, building shape, cameras, gates, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, retaining walls, pool fences, street numbers."
+}

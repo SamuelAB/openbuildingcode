@@ -1,0 +1,683 @@
+{
+ "key": "QC|latuque",
+ "doc": "Règlement régissant les normes de construction, no 1000-179-2014 (administrative version with amendments 1000-179-01-2017, 02-2019 and 03-2022)",
+ "adopted": "18 November 2014; amended 2017, 2019 and 2022",
+ "read_on": "2026-12-25",
+ "pages": 20,
+ "articles": 57,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "19",
+   "v": "The Quebec Construction Code, Chapter I, Building, and the National Building Code – Canada 2010, with their revisions, 'form part of this by-law for reference purposes only'. The by-law then says the town gives itself neither the power nor the duty to have them applied. The owner or the owner's agent carries the whole responsibility for building to those codes.",
+   "q": "référence seulement. La Ville ne se donne ni le pouvoir, ni le",
+   "n": 2010,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I – Building, and National Building Code – Canada 2010 (for reference only; not enforced by the town)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "19, 20",
+   "v": "Named but not enforced. The codes are in the by-law 'for reference only', the town does not undertake to apply them, and the owner alone is responsible for meeting them. The same wording is used for the laws on architects and engineers: they must be respected, but the town gives itself neither the power nor the duty to enforce them.",
+   "q": "Le propriétaire ou son mandataire, s’il y a lieu, a l’entière\nresponsabilité d’exécuter ou de faire exécuter tous les travaux de"
+  },
+  {
+   "s": "foundation-type",
+   "art": "21",
+   "v": "Every building must rest on foundations with a suitable footing. The only foundations authorized are: monolithic concrete poured in place, with or without steel; concrete slabs; concrete blocks; piles and piers of wood, concrete, stone, steel or similar material; and treated-wood cribs, only for vacation cottages and accessory buildings. Railway ties are forbidden for any foundation. No depth or thickness is set.",
+   "q": "empattement approprié. Les seules fondations autorisées sont :",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "monolithic poured concrete",
+      "concrete slab",
+      "concrete blocks",
+      "piles or piers of wood, concrete, stone or steel",
+      "treated-wood cribs (vacation cottages and accessory buildings only)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "21",
+   "v": "Allowed. Concrete blocks are one of the five foundation types authorized for every building.",
+   "q": "c) les blocs de béton;",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "22, 37",
+   "v": "The top of a foundation must never be less than 0.30 metre nor more than 1.50 metre above the level of the street in front of the building, except where the lot's natural topography has a drop of more than 1.50 metre. For a mobile home, the ground floor may be at most 1.50 metre above the centre of the street.",
+   "q": "être inférieure à 0,30 mètre, ni supérieure à 1,50 mètre par",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "foundation-top-above-street",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot with a natural drop of more than 1.50 m"
+    },
+    {
+     "p": "foundation-top-above-street",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot with a natural drop of more than 1.50 m"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "23",
+   "v": "Every owner must install safety valves on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, retention pits, interceptors, tanks, toilets, baths, sinks and traps, to the Plumbing Code. No branch fitted with a check valve may receive rainwater or waste water from fixtures on upper storeys; but branches receiving rainwater from exterior surfaces below the surrounding ground, such as a garage ramp, outside entrance or French drain, must be protected by a check valve.",
+   "q": "Tout propriétaire doit installer des soupapes de sûreté sur les",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "23, 28",
+   "v": "Connecting any agricultural (French) drain or any roof drainage system to the sanitary sewer is strictly prohibited. Any building on or less than 3 metres from the street line must have gutters, and the downspout must end less than 0.30 metre from the ground.",
+   "q": "Il est strictement prohibé de raccorder au réseau d’égout sanitaire",
+   "n": 3,
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building on or within 3 m of the street line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "25, 26",
+   "v": "Ground-mounted satellite dishes need a metal structure riveted to a buried concrete base; roof-mounted ones need a tripod fixed to the rafters; guy wires are prohibited. The electrical service entrance on the main building must be on the side wall next to the parking area.",
+   "q": "L'installation des entrées électriques par les compagnies de"
+  },
+  {
+   "s": "snow-guards",
+   "art": "27",
+   "v": "Any building whose sloped roof could send snow or ice slides toward a street, a lane or a private or public parking area must have snow guards solidly attached to the wall or roof.",
+   "q": "pente pourrait causer des avalanches de neige ou de glace vers",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed onto a street, lane or parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "29, 30, 31",
+   "v": "Not banned. A prefabricated main building is subject to every rule that applies to a main building. Any prefabricated main building meant for housing must meet Canadian Standards Association standards and carry its seal. Visible running or transport gear (axles) must be removed, and the crawl-space skirt closed, within thirty days of the unit being set on its platform.",
+   "q": "Tout bâtiment principal préfabriqué destiné à l'habitation doit",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "32, 35",
+   "v": "Using or keeping materials to armour or fortify any building against gunfire, explosives, vehicle impact or other assault is forbidden across the territory. Also forbidden: steel protective plates; bulletproof shutters; armoured or specially reinforced doors; metal grilles or bars at the access, doors or windows, except those of the basement or cellar; laminated (H-6) or other bulletproof glass; and reinforced walls or an observation tower. Exempt: financial institutions and exchange offices (not pawnshops), cash transport firms, police stations and detention facilities, shelters for abused persons, jewellers, makers, stores or sellers of dangerous, explosive or radioactive materials, fur shops and warehouses, and municipal and government services; also vaults inside a business, bank machines and lawful shooting ranges. Non-conforming construction had 6 months to comply.",
+   "q": "d’assurer le blindage ou la fortification de tout bâtiment contre les",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial institutions, cash transport, police and detention, shelters, jewellers, dangerous-materials businesses, fur shops, municipal and government services, vaults, bank machines, lawful shooting ranges"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "33",
+   "v": "A guardhouse, gate, carriage gate or any other installation meant to control or prevent motor vehicle access to a residential lot is prohibited, unless the lot of the main building has an area of 10,000 square metres or the house is more than 30 metres from the public right-of-way.",
+   "q": "installation visant à contrôler ou empêcher l’accès des véhicules",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates.vehicle-access-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "lot of 10,000 m2, or house more than 30 m from the public right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "34",
+   "v": "Limited to one. It is forbidden to install or keep more than one surveillance camera, except at commercial, industrial or public establishments where goods or equipment are stored. Installing or keeping a night-vision system is forbidden, with the same exception. More than one camera is allowed for the 'vacation' use (Va). The article does not say whether the limit is per building or per lot.",
+   "q": "Il est interdit d’installer ou de maintenir plus d’une caméra de",
+   "n": 1,
+   "t": [
+    {
+     "p": "cameras.count",
+     "op": "<=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "vacation use (Va); commercial, industrial or public establishments with storage"
+    },
+    {
+     "p": "cameras.night-vision",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "commercial, industrial or public establishments with storage"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "36, 37, 38",
+   "v": "Hitch and running gear must be removed within 30 days of the unit being placed, and the skirt closed in the same time. Every mobile home needs a skirt from its underside to the ground with a removable panel at least 1.0 metre wide and 0.60 metre high for access to water and sewer connections, in materials matching the home. The ground floor may be at most 1.50 metre above the centre of the street. Anchors are required at every corner of the platform, and a platform of gravel, asphalt or other suitable material on each site.",
+   "q": "ayant un panneau amovible d’au moins 1,0 mètre de largeur et",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "mobile-homes.ground-floor-above-street",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.wheels-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "39, 40, 41",
+   "v": "Every unoccupied, unfinished, dangerous or unused construction must be properly closed or barricaded from inside the construction. A building under construction or unfinished must be secured so no one can get in. An unfinished construction must be completed within the time set in the by-law on managing the planning by-laws. No number of days is given here.",
+   "q": "inutilisée doit être convenablement fermée ou barricadée à partir",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "42, 44, 47",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished and the lot fully cleaned. A construction damaged by a disaster must be closed or barricaded within 72 hours, and may be rebuilt under this and other by-laws, subject to acquired rights. Within 30 days after any building is demolished, after a fire or otherwise, the lot must be fully cleaned, levelled and seeded, turfed or otherwise treated to control dust. Amended 2022.",
+   "q": "La construction endommagée doit être fermée ou barricadée dans",
+   "n": 72,
+   "t": [
+    {
+     "p": "damaged-building.barricaded-within",
+     "op": "<=",
+     "val": 72,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "43, 45",
+   "v": "An excavation or foundation of a demolished, deteriorated, burned or moved building may not stay open. Except for a building under construction, any open excavation or foundation must be surrounded by a temporary safety fence at least 1.50 metre high, put up within 24 hours. No excavation or foundation may stay open more than 6 months, on a construction site included; after that the foundations must be demolished and the excavation filled with earth.",
+   "q": "sécurité temporaire, d’une hauteur minimale de 1,50 mètre.",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "building under construction"
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "45, 46, 48, 49",
+   "v": "Where work is done less than 3 metres from the right-of-way of a road, or where the town judges it necessary, the site must be closed off. No fence height is given. Every site must be kept clean at all times, with no scattered materials or waste. A container for debris is required for every construction or demolition project, and site equipment must be removed within 7 days after the work ends.",
+   "q": "Lorsque les travaux sont exécutés à moins de 3 mètres de\nl’emprise d’une voie de circulation, ou lorsque la Ville juge à\npropos pour la sécurité publique, les chantiers doivent être clos et\ntoutes les mesures doivent être prises pour assurer la protection\ndu public.\n### PROPRETÉ DES TERRAINS",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from a road right-of-way"
+     }
+    },
+    {
+     "p": "site.waste-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "50, 51",
+   "v": "Buildings shaped like an animal, a human or part of one, a container, a fruit or vegetable, or any natural or manufactured product are forbidden, except in a recreational complex or theme park. Half-round (arch) buildings are forbidden except for farm use in a farm zone, industrial use in an industrial zone, or ready-to-camp units in campgrounds and integrated projects. Buildings set wholly or partly into the ground, backfilled above their foundations, hut-shaped, made of straw or similar material, or perched in the air or in trees are prohibited, other than hunters' blinds, children's cabins, and ready-to-camp huts and tree houses. Every main building must have at least four exterior walls. Railway cars, containers, buses, planes, boats and similar disused vehicles may not be used, installed or stored for other than their purpose, nor converted into a building; containers are allowed as accessory buildings or storage only in zones the zoning by-law provides. Amended 2017 and 2019.",
+   "q": "bâtiment remblayé au-delà de ses fondations, tout bâtiment ayant",
+   "n": 4,
+   "t": [
+    {
+     "p": "building-shape.walls",
+     "op": ">=",
+     "val": 4,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    },
+    {
+     "p": "building-shape.straw-or-earth-sheltered",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.arch",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm use in a farm zone; industrial use in an industrial zone; ready-to-camp units"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "containers as accessory buildings in zones the zoning by-law provides"
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "52",
+   "v": "Where two main buildings adjoin, they must be separated by a party firewall built to the specifications of the Construction Code. No rating or material is set by the by-law itself.",
+   "q": "séparés par un mur mitoyen coupe-feu construit selon les",
+   "t": [
+    {
+     "p": "party-wall.firewall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "53",
+   "v": "Every building must have an exterior cladding. Prohibited as cladding (roof included) in every zone: paper, cardboard and coatings imitating stone, brick or other natural materials; tar paper; insulating products such as polyurethane and polystyrene; unfinished galvanized steel or aluminium sheet (galvanized sheet is allowed on farm buildings other than a residence in a farm zone, and for vacation, forestry, recreation-forestry and farm uses); plywood, particle board and other wood panels not made as exterior cladding; corrugated fibreglass or asbestos panels; asphalt shingles (except on the roof); tarps and polyethylene (except on prefabricated structures made for them); concrete blocks that are not decorative or not covered, and structural concrete blocks, painted or not; used materials of different kinds on one part of a building; deteriorated, rotten or rusted materials; untreated or unpainted natural wood, except cedar and log construction; and salvaged materials meant for other uses.",
+   "q": "Tout bâtiment doit posséder un revêtement extérieur. Sous",
+   "t": [
+    {
+     "p": "cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "unfinished galvanized or aluminium sheet",
+      "plywood",
+      "particle board",
+      "tar paper",
+      "asphalt shingles on walls",
+      "bare or structural concrete block",
+      "polyethylene",
+      "untreated natural wood other than cedar or logs"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "54",
+   "v": "The exterior finish of every building must be fully completed within 24 months of the permit or certificate being issued. The duty to finish the exterior applies to buildings that existed before the by-law as well. An existing building whose cladding is non-conforming and whose permit period has run out must be finished within 12 months of receiving the town's notice of infraction.",
+   "q": "totalement à l’intérieur d’un délai maximal de 24 mois suivant",
+   "n": 24,
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "55",
+   "v": "Prohibited for insulating any building: urea-formaldehyde foam, sawdust and wood shavings. No R-value is set.",
+   "q": "Les matériaux suivants sont prohibés pour isoler tout bâtiment :",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "56",
+   "v": "Every main use must be identified by its own street number, in figures or letters, readable horizontally and visible from the street at all times. Each character must be at least 7.6 centimetres (3 in) wide and at most 12.7 centimetres (5 in) high, as the by-law words it. The number goes on the front wall where that wall is less than 30 metres from the street line; otherwise on the mailbox or a built structure such as an entrance post, never on a tree or rock. Numbers are assigned by the town with the permit.",
+   "q": "civique doit respecter une largeur minimale de 7,6 centimètres",
+   "n": 7.6,
+   "t": [
+    {
+     "p": "street-number",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "street-number.character-width",
+     "op": ">=",
+     "val": 7.6,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "street-number.character-height",
+     "op": "<=",
+     "val": 12.7,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The copy read is an administrative version that says it has no legal value; it shows struck-through and bold text where amendments changed articles 50, 51 and 53. In the copy the headings of articles 37, 38 and 46 are displaced from their text. Fines are in the by-law on managing the planning by-laws. The by-law has no rule of its own on foundation depth, smoke alarms, sprinklers, guards, ceiling heights or sump pumps."
+}

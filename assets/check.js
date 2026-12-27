@@ -1,24 +1,37 @@
 /* Check a house in a second (check.html).
    Reads an IFC model in the browser (assets/ifc.js), checks it with the open engine (assets/engine.js) against the
-   Clear Code rules (data/code/nbc2020-part9.json) and the code layers in force at the chosen place
-   (api/v1/applies/{place}.json), then shows the result, a floor plan of every storey and the full report. */
+   Clear Code rules (data/code/nbc2020-part9.json) as they read at the chosen place: api/v1/applies/{place}.json names the
+   layers in force, data/code/overlays/{PLACE}.json holds a province's, territory's or city's own values, and
+   api/v1/local/{place}.json holds a town's construction by-law. Then it shows the result, a floor plan of every storey
+   and the full report. */
 (async function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   const [doc, factsDoc, dir, muni] = await Promise.all([get('data/code/nbc2020-part9.json'), get('data/code/facts.json'), get('data/codes-directory.json'), get('data/municipalities.json')]);
   const FACTS = factsDoc.facts;
-  const ruleById = Object.fromEntries(doc.rules.map(r => [r.id, r]));
+  let ruleById = Object.fromEntries(doc.rules.map(r => [r.id, r])); // rebuilt on every run from the rules as they read at the place
   // the rules this demo runs: those that say which part of a design they apply to
   const subset = { ...doc, edition: doc.edition + ': rules that name the part of the design they apply to', rules: doc.rules.filter(r => Array.isArray(r.applies_to)) };
+
+  // how far each layer goes today (api/v1/applies/layers.json), said once under the page title
+  get('api/v1/applies/layers.json').then(l => {
+    const el = $('#ck-cover'); if (!l || !el) return;
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    // a place counts as read only when every changed Article that carries a check has been read
+    const all = l.own_values || [], lb = l.local_bylaws || {}, part = all.filter(o => !o.read).map(o => o.name);
+    el.textContent = [part.length ? `Provincial and territorial values are read from the official text everywhere except ${list(part)}, where we know which Articles changed but have not read all of them. Those results are marked.` : 'Provincial and territorial values are read from the official text for every province and territory.',
+      lb.towns ? `Local by-laws: ${lb.towns} towns in ${list(Object.keys(lb.by_province || {}).map(c => provName[c] || c))}.` : ''].filter(Boolean).join(' ');
+  });
 
   // ---------- place picker ----------
   const provs = (dir?.places || []).filter(p => p.kind === 'province' || p.kind === 'territory');
   const provName = Object.fromEntries(provs.map(p => [p.code, p.name]));
   const towns = (muni?.places || []).filter(t => t.id);
-  $('#place').innerHTML = `<optgroup label="Provinces and territories">${provs.map(p => `<option value="${p.code}">${esc(p.name)}</option>`).join('')}</optgroup>`;
+  $('#place').innerHTML = `<option value="">Not picked: national code</option><optgroup label="Provinces and territories">${provs.map(p => `<option value="${p.code}">${esc(p.name)}</option>`).join('')}</optgroup>`;
   $('#towns').innerHTML = towns.map(t => `<option value="${esc(t.name)}, ${esc(provName[t.prov] || t.prov)}"></option>`).join('');
-  let placeId = new URLSearchParams(location.search).get('place') || 'NB-fredericton';
+  // '' = not picked yet: the national code. pickedPlace: the visitor chose it, so a model does not change it.
+  let placeId = new URLSearchParams(location.search).get('place') || '', pickedPlace = !!placeId;
   const townByLabel = Object.fromEntries(towns.map(t => [`${t.name}, ${provName[t.prov] || t.prov}`.toLowerCase(), t]));
   function showPlace() {
     const t = towns.find(x => x.id === placeId);
@@ -26,15 +39,15 @@
     $('#town').value = t ? `${t.name}, ${provName[t.prov] || t.prov}` : '';
   }
   showPlace();
-  $('#place').addEventListener('change', e => { placeId = e.target.value; $('#town').value = ''; run(); });
-  $('#town').addEventListener('change', e => { const t = townByLabel[e.target.value.trim().toLowerCase()]; if (t) { placeId = t.id; $('#place').value = t.prov; run(); } });
+  $('#place').addEventListener('change', e => { placeId = e.target.value; pickedPlace = !!placeId; $('#town').value = ''; run(); });
+  $('#town').addEventListener('change', e => { const t = townByLabel[e.target.value.trim().toLowerCase()]; if (t) { placeId = t.id; pickedPlace = true; $('#place').value = t.prov; run(); } });
 
   // ---------- site address: zoning at the site (assets/zoning.js) ----------
   let site = null; // { hit, town, z }
   if (window.BCZoning && $('#addr')) BCZoning.attach($('#addr'), async hit => {
     const m = BCZoning.matchTown(hit, towns);
     if (!m) { $('#site').innerHTML = '<p class="fine">We could not place that address in a Canadian city or town.</p>'; return; }
-    placeId = m.town.id; showPlace();
+    placeId = m.town.id; pickedPlace = true; showPlace();
     $('#site').innerHTML = `<p class="fine">Asking ${esc(m.town.name)}'s zoning map and finding the nearest fire station…</p>`;
     const [z, f] = await Promise.all([BCZoning.lookup(m.town.id, hit.lat, hit.lon), BCZoning.fire(hit.lat, hit.lon)]);
     site = { hit, m, z, f };
@@ -64,6 +77,7 @@
   }
 
   async function applies(id) {
+    if (!id) return null;
     let a = await get(`api/v1/applies/${encodeURIComponent(id)}.json`);
     if (!a && id.includes('-')) a = await get(`api/v1/applies/${encodeURIComponent(id.split('-')[0])}.json`); // a town with no file of its own: its province
     if (!a) return null;
@@ -75,8 +89,16 @@
       const prs = pa && (pa.rulesets || []).find(r => r.id === 'clear-code/nbc2020-part9');
       changed = prs && prs.changed_articles;
     }
-    return { a, rs, changed: changed || [] };
+    // the layers under the national text: overlays (an edition, a province or territory, a city with its own code) and a town's by-law
+    const own = u => String(u || '').replace(/^https?:\/\/openbuildingcode\.ca\//, '');
+    const [overlays, local] = await Promise.all([
+      Promise.all(((rs && rs.overlays) || []).map(o => get(own(o.url)))).then(l => l.filter(o => o && o.place)),
+      a.local ? get(own(a.local.url)) : null
+    ]);
+    return { a, rs, changed: changed || [], overlays, local: local && local.ruleset ? local : null };
   }
+  const applyCache = {};
+  const appliesOnce = id => applyCache[id] || (applyCache[id] = applies(id));
 
   // ---------- model input ----------
   let model = null; // { text, name } for IFC, { buf, name } for VIM; credit = where a catalogue model came from
@@ -94,6 +116,7 @@
     model = isVim(name) ? { buf: data, name } : { text: data, name };
     model.title = o.title; model.credit = o.credit;
     overrides = { ...(o.overrides || {}) }; fills = {};
+    if (!pickedPlace) { placeId = o.place || ''; showPlace(); }
     await run();
     (o.to3d ? box3d : $('#out')).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -150,8 +173,7 @@
       const got = await OBCCmhc.load(it.package, { file: f.name, progress: t => { catSay.textContent = t; busy(t); } });
       catSay.textContent = `Loaded ${got.name} from CMHC (${(got.bytes / 1048576).toFixed(1)} MB fetched).`;
       history.replaceState(null, '', `?cmhc=${encodeURIComponent(it.id)}${it.ifc.length > 1 ? '&file=' + it.ifc.indexOf(f) : ''}`);
-      if (!Q.get('place') || placeId === 'NB-fredericton') { placeId = it.place; showPlace(); }
-      await load(got.text, got.name, { title: `${it.title}, ${it.region_name}`, credit: `Source: Canada Mortgage and Housing Corporation (CMHC), <a href="${esc(it.page)}">Housing Design Catalogue: ${esc(it.title)}, ${esc(it.region_name)}</a>, 2025. Fetched from CMHC's server by your browser just now and not stored on this site. CMHC has not reviewed or endorsed these results. Under CMHC's terms a catalogue design cannot be used for a permit until qualified local professionals have completed it.` });
+      await load(got.text, got.name, { place: it.place, title: `${it.title}, ${it.region_name}`, credit: `Source: Canada Mortgage and Housing Corporation (CMHC), <a href="${esc(it.page)}">Housing Design Catalogue: ${esc(it.title)}, ${esc(it.region_name)}</a>, 2025. Fetched from CMHC's server by your browser just now and not stored on this site. CMHC has not reviewed or endorsed these results. Under CMHC's terms a catalogue design cannot be used for a permit until qualified local professionals have completed it.` });
     } catch (e) {
       catSay.textContent = ''; $('#out').innerHTML = `<div class="box key"><p class="lbl">Could not load the design from CMHC</p><p>${esc(e.message)} You can still <a href="${esc(it.page)}">download its technical package</a>, unzip it and drop the .ifc file from its BIM folder above.</p></div>`;
     }
@@ -165,7 +187,7 @@
       const fr = new FileReader(); fr.onload = async () => { try { const got = await OBCCmhc.fromBuffer(fr.result); history.replaceState(null, '', location.pathname); load(got.text, got.name); } catch (e) { problem('Could not read the zip file', e.message); } };
       return fr.readAsArrayBuffer(f);
     }
-    if (!/\.(ifc|vim)$/i.test(f.name)) return problem('Not a model file', `${f.name} is not an .ifc or .vim file. Export one from your design program first.`);
+    if (!/\.(ifc|vim)$/i.test(f.name)) return problem('Not a model file', `${f.name} is not an .ifc or .vim file. Export one from your design program first (in Revit: File, Export, IFC).`);
     const fr = new FileReader(); fr.onload = () => { history.replaceState(null, '', location.pathname); load(fr.result, f.name); };
     isVim(f.name) ? fr.readAsArrayBuffer(f) : fr.readAsText(f);
   };
@@ -184,28 +206,65 @@
   function fmt(k, v) {
     if (v === true) return 'yes'; if (v === false) return 'no'; if (v === null || v === undefined) return 'not given';
     const t = unitOf(k);
-    if (t === 'mm') return `${num(v, 0)} mm`;
+    if (t === 'mm') return `${num(v, v < 50 ? 1 : 0)} mm`;
     if (t === 'm2') return `${num(v)} m²`;
     if (t === 'minutes') return `${num(v, 0)} min`;
     if (k === 'stair_class') return { private: 'private (serves one home)', public: 'shared by several homes', service: 'service' }[v] || v;
     if (k === 'group') return { C: 'residential (Group C)' }[v] || 'Group ' + v;
     if (k === 'door_role') return { room: 'room door', outside: 'door to the outside', bathroom: 'bathroom door', garage: 'door to the garage' }[v] || v;
+    if (/_slope$/.test(k) && v > 0 && v < 1) return `1 in ${num(1 / v, 1)}`;
+    if (unitOf(k) === 'enum') return String(v).replace(/-/g, ' ');
     return typeof v === 'number' ? num(v) : String(v);
   }
   const label = k => (FACTS[k] || {}).label || k.replace(/_/g, ' ');
   function says(c) {
-    if (c.test === 'condition') return `${c.required || label(c.fact)} (${Object.entries(c.actual || {}).map(([k, v]) => `${label(k).toLowerCase()}: ${fmt(k, v)}`).join('; ')})`;
+    if (c.test === 'condition') return `${String(c.required || label(c.fact)).replace(/^./, x => x.toUpperCase())} (${Object.entries(c.actual || {}).map(([k, v]) => `${label(k).replace(/^./, x => x.toLowerCase())}: ${fmt(k, v)}`).join('; ')})`;
     if (c.test === 'equals') return `${label(c.fact)}: ${fmt(c.fact, c.actual)}${c.ok ? '' : `, must be ${fmt(c.fact, c.required)}`}`;
     if (c.test === 'present') return `${label(c.fact)}: ${c.actual ? 'present' : 'none'}${c.ok ? '' : `, ${c.required ? 'required' : 'not allowed'}`}`;
     const req = fmt(c.fact, c.required);
     return `${label(c.fact)}: ${fmt(c.fact, c.actual)}; ${c.test === 'min' ? 'at least' : 'at most'} ${req}${c.required_from ? ` (${label(c.required_from.fact)}${c.required_from.plus ? ' + ' + c.required_from.plus + ' mm' : ''})` : ''}`;
   }
+  // a failed check in two halves: what the rule asks for, and what the model has
+  function asks(c) {
+    const low = label(c.fact).replace(/^[A-Z](?![A-Z])/, x => x.toLowerCase());
+    if (c.test === 'condition') return { need: 'Required: ' + (c.required || low), found: Object.entries(c.actual || {}).map(([k, v]) => `${label(k).replace(/^[A-Z](?![A-Z])/, x => x.toLowerCase())}: ${fmt(k, v)}`).join(', ') };
+    if (c.test === 'min' || c.test === 'max') {
+      const lim = c.test === 'min' ? 'at least' : 'at most';
+      return unitOf(c.fact) === 'count' ? { need: `Required: ${lim} ${fmt(c.fact, c.required)} (${low})`, found: fmt(c.fact, c.actual) } : { need: `${label(c.fact)} must be ${lim} ${fmt(c.fact, c.required)}`, found: fmt(c.fact, c.actual) };
+    }
+    if (typeof c.required === 'boolean') return { need: `${c.required || c.test === 'present' ? 'Required' : 'Not allowed'}: ${low}`, found: '' };
+    return { need: `${label(c.fact)} must be ${fmt(c.fact, c.required)}`, found: fmt(c.fact, c.actual) };
+  }
   const STATUS = { pass: ['Pass', 'ok'], fail: ['Fail', 'no'], 'missing-info': ['Not in the model', 'miss'], 'not-automated': ['Unclear rule', 'person'] };
   const FROM = { ifc: 'read from the model', obc: 'read from the model', derived: 'worked out', assumed: 'assumed', user: 'you set this' };
   const chip = p => p ? `<span class="ck-from ${p.from === 'obc' ? 'ifc' : p.from}">${FROM[p.from]}</span>` : '';
   const prov = (code) => provName[code] || code;
+  // ---------- layers: who set the value a result was tested at ----------
+  let layerInfo = { names: {}, urls: {}, bylaw: null, nat: new Set() }; // filled on every run
+  const layerName = l => l.level === 'local' ? `${layerInfo.town || 'Local'} by-law` : layerInfo.names[l.place] || prov(l.place);
+  function layerTag(r) {
+    const l = r.layer;
+    if (!l) return r.source.amended_here ? ' <span class="ck-amend">changed here</span>' : '';
+    if (l.level === 'local') return ` <span class="ck-lt local">${esc(layerName(l))}</span>`;
+    if (l.how === 'same') return ` <span class="ck-lt same"${l.why ? ` title="${esc(l.why)}"` : ''}>same in ${esc(layerName(l))}</span>`;
+    return ` <span class="ck-lt own"${l.why ? ` title="${esc(l.why)}"` : ''}>${esc(layerName(l))} value</span>`;
+  }
+  // the sentence under a result that says what the place changed, or how far to trust a local rule
+  function layerWhy(r) {
+    const l = r.layer; if (!l) return '';
+    const by = layerInfo.bylaw;
+    if (l.level === 'local') return `<br><span class="ck-why">${r.advisory ? 'From a summary of the by-law that no person has confirmed yet. ' : ''}${by && by.url ? `<a href="${esc(by.url)}" rel="noopener">Open the by-law</a>${r.source.provision ? `, ${esc(r.source.provision)}` : ''}.` : ''}</span>`;
+    return l.why && l.how !== 'same' ? `<br><span class="ck-why">${esc(l.why)}</span>` : '';
+  }
+  // a rule's title, linked to its plain text: the Clear Code page for national rules, the source for rules only a place has
+  function ruleLink(r) {
+    const l = r.layer;
+    if (l && l.level === 'local') return layerInfo.bylaw && layerInfo.bylaw.url ? `<a href="${esc(layerInfo.bylaw.url)}" rel="noopener">${esc(r.title)}</a>` : esc(r.title);
+    if (!layerInfo.nat.has(r.rule)) return l && layerInfo.urls[l.place] ? `<a href="${esc(layerInfo.urls[l.place])}" rel="noopener">${esc(r.title)}</a>` : esc(r.title);
+    return `<a href="code.html#r-${esc(r.rule)}">${esc(r.title)}</a>`;
+  }
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-  const KINDS = [['home', 'The whole building', 'building'], ['storey', 'Floors', 'floor'], ['room', 'Rooms', 'room'], ['bedroom', 'Bedrooms', 'bedroom'], ['hallway', 'Hallways and corridors', 'hallway'], ['door', 'Doors', 'door'], ['separation', 'Walls between homes', 'wall'], ['stair', 'Stairs', 'stair'], ['guard', 'Guards', 'guard']];
+  const KINDS = [['home', 'The whole building', 'building'], ['storey', 'Floors', 'floor'], ['room', 'Rooms', 'room'], ['bedroom', 'Bedrooms', 'bedroom'], ['hallway', 'Hallways and corridors', 'hallway'], ['door', 'Doors', 'door'], ['separation', 'Walls and floors between homes', 'part'], ['stair', 'Stairs', 'stair'], ['landing', 'Landings', 'landing'], ['ramp', 'Ramps', 'ramp'], ['guard', 'Guards', 'guard'], ['garage', 'Garages', 'garage'], ['wall-type', 'Wall make-up', 'wall type'], ['floor-type', 'Floor make-up', 'floor type'], ['roof-type', 'Roof make-up', 'roof type'], ['foundation-wall', 'Foundation walls', 'foundation wall'], ['footing', 'Footings', 'footing'], ['slab', 'Slabs on the ground', 'slab'], ['column', 'Columns', 'column']];
 
   // ---------- run ----------
   let last = null;
@@ -218,7 +277,9 @@
       if (model.buf) { busy('Reading the VIM file…'); await needVim(); parsed = await OBCVim.read(model.buf, model.name, { overrides }); }
       else parsed = OBCIfc.read(model.text, model.name, { overrides });
     }
-    catch (e) { return problem('Could not read the file', e.message); }
+    catch (e) { return problem('Could not read the file', /Bfast|Cannot read|undefined/.test(e.message) ? 'This is not a VIM file, or it is damaged. Export the model again.' : e.message); }
+    // a file with no building in it must not come back as "no failures found"
+    { const c = parsed.counts || {}; if (!(c.spaces || c.doors || c.stairs || c.railings || c.windows || c.alarms)) return problem('Nothing to check', 'This file holds no rooms, doors, stairs, railings, windows or smoke alarms, so there is nothing to test. Export the whole building, with its rooms.'); }
     // a model that names its town (OpenBEP project parameters) sets the place, once
     if (!model.placed) {
       model.placed = true;
@@ -240,12 +301,21 @@
       }
     }
     const t1 = performance.now();
-    const ap = await applies(placeId);
-    const placeName = ap ? ap.a.place.name + (ap.a.place.kind === 'municipality' ? ', ' + prov(ap.a.place.province) : '') : placeId;
+    const ap = await appliesOnce(placeId);
+    // the national rules as they read here, then the town's own rules as a second rule set
+    const here = OBCEngine.localize(subset, ap ? ap.overlays : []);
+    const localRs = ap && ap.local && (ap.local.ruleset.rules || []).length ? ap.local.ruleset : null;
+    ruleById = Object.fromEntries([...here.doc.rules, ...(localRs ? localRs.rules : [])].map(r => [r.id, r]));
+    layerInfo = { names: Object.fromEntries((ap ? ap.overlays : []).map(o => [o.place, o.level === 'edition' ? (o.code || o.title) : provName[o.place] || o.name || o.code || o.place])),
+      urls: Object.fromEntries((ap ? ap.overlays : []).map(o => [o.place, o.source_url])), bylaw: ap && ap.local ? ap.local.bylaw : null,
+      town: ap && ap.a.place.kind === 'municipality' ? ap.a.place.name : '', nat: new Set(subset.rules.map(r => r.id)) };
+    const placeName = ap ? ap.a.place.name + (ap.a.place.kind === 'municipality' ? ', ' + prov(ap.a.place.province) : '') : placeId || 'Canada, national code';
     const t2 = performance.now();
     const check = () => OBCEngine.check({
-      place: { id: placeId, name: placeName, ruleset_stack: ap ? ap.a.ruleset_stack : 'NBC2020', ...(ap ? { applies_url: `https://openbuildingcode.ca/api/v1/applies/${placeId}.json`, as_of: ap.a.as_of } : {}) },
-      rulesets: [{ id: 'clear-code/nbc2020-part9', title: 'Clear Code: Part 9 houses and small buildings (pilot), rules with a named part of the design', code: 'NBC 2020', based_on: 'National Building Code of Canada 2020, Part 9 (pilot)', url: 'https://openbuildingcode.ca/data/code/nbc2020-part9.json', valid_here: ap && ap.rs ? ap.rs.valid_here : 'unknown', amended_articles: ap ? ap.changed : [], doc: subset }],
+      place: { id: placeId || 'CA', name: placeName, ruleset_stack: ap ? ap.a.ruleset_stack : 'NBC2020', ...(ap ? { applies_url: `https://openbuildingcode.ca/api/v1/applies/${placeId}.json`, as_of: ap.a.as_of } : {}) },
+      rulesets: [{ id: 'clear-code/nbc2020-part9', title: 'Clear Code: Part 9 houses and small buildings (pilot), rules with a named part of the design', code: 'NBC 2020', based_on: 'National Building Code of Canada 2020, Part 9 (pilot)', url: 'https://openbuildingcode.ca/data/code/nbc2020-part9.json', valid_here: ap && ap.rs ? ap.rs.valid_here : 'unknown', amended_articles: ap ? ap.changed : [], doc: here.doc,
+        ...(ap && ap.overlays.length ? { overlays: ap.overlays.map(o => ({ place: o.place, level: o.level || 'provincial', code: o.code || o.place, url: `https://openbuildingcode.ca/data/code/overlays/${o.place}.json` })) } : {}) },
+      ...(localRs ? [{ id: localRs.id, title: localRs.title, code: localRs.code, level: 'local', based_on: (ap.local.bylaw || {}).title || localRs.title, url: `https://openbuildingcode.ca/api/v1/local/${placeId}.json`, valid_here: 'yes', version: (ap.local.bylaw || {}).adopted || 'as read', doc: { rules: localRs.rules } }] : [])],
       elements: parsed.elements
     });
     let report = await check();
@@ -261,19 +331,51 @@
       report = await check();
     }
     const t3 = performance.now();
-    last = { parsed, report, ap, ms: { read: t1 - t0, check: t3 - t2 } };
+    last = { parsed, report, ap, removed: here.removed, ms: { read: t1 - t0, check: t3 - t2 } };
     render(last);
   }
 
+  // ---------- drawings of what was measured (assets/checkfig.js) ----------
+  // one per failed size; for a hallway also when it passes, so the widths can be checked by eye
+  function figure(parsed, e, checks, caption) {
+    const c = (checks || []).find(x => !x.ok && x.test !== 'condition') || (checks || []).find(x => x.fact === 'hallway_width');
+    const d = c && e && OBCFig.draw(parsed, { id: e.id, facts: e.facts }, c, unitOf(c.fact));
+    return d ? `<figure class="cf-fig">${d.svg}<figcaption>${caption ? `<b>${caption}</b>` : ''}${d.key.map(([k, t]) => `<span>${k ? `<i class="cf-k ${k}"></i>` : ''}${esc(t)}</span>`).join('')}</figcaption></figure>` : '';
+  }
+
   // ---------- render ----------
-  function render({ parsed, report, ap, ms }) {
+  function render({ parsed, report, ap, removed, ms }) {
     const res = report.results.filter(r => r.status !== 'not-applicable');
-    const by = s => res.filter(r => r.status === s);
-    const n = { pass: by('pass').length, fail: by('fail').length, miss: by('missing-info').length, person: by('not-automated').length };
+    // a local rule known only from a summary no person has confirmed: falling short of it is a warning, not a failure
+    const softFail = r => r.status === 'fail' && !!r.advisory;
+    const soft = res.filter(softFail);
+    const softRules = [...new Set(soft.map(r => r.rule))];
+    const by = s => res.filter(r => r.status === s && !softFail(r));
+    const n = { pass: by('pass').length, fail: by('fail').length, miss: by('missing-info').length, person: by('not-automated').length, soft: soft.length };
+    // the three layers of law: national text, the province's or territory's (or a city's) own values, the town's by-law
+    const local = ap && ap.local, town = ap && ap.a.place.kind === 'municipality' ? ap.a.place.name : '';
+    const provCode = ap ? (ap.a.place.province || ap.a.place.id) : '';
+    const L = { nat: 0, own: 0, same: 0, open: 0, local: 0 };
+    for (const r of res) {
+      if (r.layer && r.layer.level === 'local') L.local++;
+      else if (r.layer && r.layer.how === 'same') L.same++;
+      else if (r.layer) L.own++;
+      else if (r.source.amended_here) L.open++;
+      else L.nat++;
+    }
     const elOf = Object.fromEntries(report.elements.map(e => [e.id, e]));
     const personRules = [...new Set(by('not-automated').map(r => r.rule))];
     const failRules = [...new Set(by('fail').map(r => r.rule))];
     const amended = res.filter(r => r.source.amended_here);
+    const hereName = ap ? prov(provCode) : '';
+    const layers = !ap ? '' : `<ul class="ck-lay" aria-label="The three layers of rules checked">
+        <li><span class="ck-lv">National</span><span><b>${plural(L.nat, 'check')}</b> at the national value.</span></li>
+        <li><span class="ck-lv">${ap.a.layers && ap.a.layers.some(l => l.level === 'territorial') ? 'Territorial' : 'Provincial'}</span><span>${esc(hereName)}: ${
+          (ap.rs || {}).valid_here === 'unknown' && !L.own && !L.same ? 'not compared with the national code yet, so every check uses the national value.'
+          : !L.own && !L.same && !L.open ? 'no changes to the rules checked here.'
+          : [L.own ? `<b>${plural(L.own, 'check uses', 'checks use')}</b> ${ap.overlays.length === 1 && ap.overlays[0].place === provCode ? `${esc(hereName)}'s own values` : `the values in force here (${ap.overlays.map(o => esc(layerInfo.names[o.place])).join(', then ')})`}` : '', L.same ? `${plural(L.same, 'check')} on a changed Article, read and confirmed the same` : '', L.open ? `<b>${plural(L.open, 'check')}</b> on Articles ${esc(hereName)} changes that we have not read yet, tested at the national value and marked <span class="ck-amend">changed here</span>` : ''].filter(Boolean).join('; ') + '.'}${(removed || []).length ? ` Not a rule in ${esc(removed[0].layer.place === provCode ? hereName : layerName(removed[0].layer))}: ${removed.map(x => `${esc(x.title)} (${esc((x.source || {}).article || '')})`).join(', ')}.` : ''}</span></li>
+        <li><span class="ck-lv">Local</span><span>${local ? `${esc(town)} by-law: ${L.local ? `<b>${plural(L.local, 'check')}</b>` : 'no rule a model can show'}${(local.paper || []).length ? `, and <a href="#ck-paper">${plural(local.paper.length, 'more rule')} listed below</a> that a model cannot show` : ''}.` : town ? `${esc(town)}: no local construction by-law on file. <a href="bylaws.html">Local by-laws</a>` : `<button class="linklike" id="say-place">Pick a town</button> to add its local rules.`}</span></li>
+      </ul>${local && local.code && local.code.v ? `<p class="ck-localcode"><b>Which code ${esc(town)}'s by-law names:</b> ${esc(local.code.v)}${local.code.art ? ` <span class="ck-art">(art. ${esc(local.code.art)})</span>` : ''}${provCode === 'QC' ? ' <span class="fine">In Quebec the provincial code leaves out most small houses, so the town\'s by-law decides which code a house follows.</span>' : ''}</p>` : ''}`;
     const placeShort = report.place.name;
     const D = report.decision.outcome;
     // missing facts, most-wanted first
@@ -286,17 +388,20 @@
     const head = {
       reject: [`${plural(failRules.length, 'rule is', 'rules are')} broken`, 'no'],
       incomplete: [missKeys.length ? `No failures found, but ${plural(missKeys.length + (alarmWait ? 1 : 0), 'fact is', 'facts are')} missing` : 'No failures found, but the smoke alarms are not drawn', 'miss'],
-      refer: [amended.length ? 'Passes every national check a computer can make' : 'Passes every check a computer can make', 'ok'],
+      refer: soft.length ? [`No rule is broken, but ${plural(softRules.length, 'local rule looks', 'local rules look')} unmet`, 'miss'] : [amended.length ? 'Passes every check this checker runs, some at the national value only' : 'Passes every check this checker runs', 'ok'],
       approve: ['Passes every check', 'ok']
     }[D];
-    const sub = D === 'refer' && !personRules.length ? `No rule failed and no fact is missing. ${amended.length ? `${plural(amended.length, 'result rests', 'results rest')} on articles ${esc(prov(ap.a.place.province || ap.a.place.id))} changes, so read the local text for those.` : 'These rules have not yet been compared line by line with the code in force here, so confirm the local changes.'}`
+    const failParts = new Set(by('fail').map(r => r.element)).size;
+    const sub = D === 'refer' && soft.length ? `${plural(soft.length, 'check falls', 'checks fall')} short of a local rule we only know from a summary of ${esc(town || 'the town')}'s by-law that no person has confirmed. Open the by-law before you change the design.${personRules.length ? ` ${plural(personRules.length, 'rule')} can't be decided by a computer.` : ''}`
+      : D === 'refer' && !personRules.length && !ap ? 'No rule failed and no fact is missing.'
+      : D === 'refer' && !personRules.length ? `No rule failed and no fact is missing. ${amended.length ? `${plural(amended.length, 'result rests', 'results rest')} on Articles ${esc(hereName)} changes that we have not read yet, so read the local text for those.` : (ap.rs || {}).valid_here === 'unknown' ? 'These rules have not yet been compared with the code in force here, so confirm the local changes.' : ''}`
       : D === 'refer'
-      ? `${plural(personRules.length, 'rule')} can't be decided by a computer because of how the code words ${personRules.length > 1 ? 'them' : 'it'}${amended.length ? `, and ${plural(amended.length, 'result rests', 'results rest')} on articles ${esc(prov(ap.a.place.province || ap.a.place.id))} changes` : ''}. They are listed at the bottom.`
-      : D === 'reject' ? `${plural(n.fail, 'check')} failed on ${plural(new Set(by('fail').map(r => r.element)).size, 'part')} of the building. Each one names the rule, the article and the number that broke it.`
+      ? `${plural(personRules.length, 'rule')} can't be decided by a computer because of how the code words ${personRules.length > 1 ? 'them' : 'it'}${amended.length ? `, and ${plural(amended.length, 'result rests', 'results rest')} on Articles ${esc(hereName)} changes that we have not read yet` : ''}. They are listed at the bottom.`
+      : D === 'reject' ? `${failRules.length > 1 ? 'They fail' : 'It fails'} ${plural(n.fail, 'check')} on ${plural(failParts, 'part')} of the building, because one rule can apply to several parts. What to fix is listed below, with what was measured and what the rule asks for.`
       : D === 'incomplete' ? `The model doesn't say, so ${plural(n.miss, 'check')} can't be made. Answer once below and every check that waits on it runs.`
       : 'Every rule that applies was decided by arithmetic.';
     const time = ms.read + ms.check;
-    const elStatus = id => { const rs = res.filter(r => r.element === id); return rs.some(r => r.status === 'fail') ? 'no' : rs.some(r => r.status === 'missing-info') ? 'miss' : rs.length ? 'ok' : 'na'; };
+    const elStatus = id => { const rs = res.filter(r => r.element === id); return rs.some(r => r.status === 'fail' && !r.advisory) ? 'no' : rs.some(r => r.status === 'missing-info' || softFail(r)) ? 'miss' : rs.length ? 'ok' : 'na'; };
     const home = report.elements.find(e => e.kind === 'home') || report.elements[0];
     const f = home ? home.facts : {};
     const hp = (home && parsed.provenance[home.id]) || {};
@@ -307,16 +412,18 @@
 
     let h = `<section class="ck-result">
       <div class="box ck-verdict ${head[1]}">
-        <p class="lbl">${esc(name)} in ${esc(placeShort)} <span class="tag">demonstration, not a permit</span></p>
+        <p class="lbl">${esc(name)}${ap ? ` in ${esc(placeShort)}` : ', against the national code'} <span class="tag">demonstration, not a permit</span></p>
         <h2>${esc(head[0])}</h2>
         <p>${sub}</p>
+        ${ap ? layers : '<p>No place picked yet, so only the national layer is checked. <button class="linklike" id="say-place">Say where it is built</button> to add the province\'s or territory\'s own values and the town\'s by-law.</p>'}
         <div class="ck-tiles">
           <div class="ck-tile ok"><b>${n.pass}</b>checks passed</div>
-          <div class="ck-tile no"><b>${n.fail}</b>failed</div>
-          <div class="ck-tile miss"><b>${n.miss}</b>wait on ${plural(missKeys.length + (alarmWait ? 1 : 0), 'missing fact')}</div>
-          <div class="ck-tile person"><b>${n.person}</b>rest on ${plural(personRules.length, 'unclear rule')}</div>
+          <div class="ck-tile no"><b>${n.fail}</b>${n.fail === 1 ? 'check' : 'checks'} failed</div>
+          ${n.soft ? `<div class="ck-tile miss"><b>${n.soft}</b>short of a local rule known only from a summary</div>` : ''}
+          ${n.miss ? `<div class="ck-tile miss"><b>${n.miss}</b>can't be made: ${plural(missKeys.length + (alarmWait ? 1 : 0), 'fact is', 'facts are')} missing from the model</div>` : ''}
+          ${n.person ? `<div class="ck-tile person"><b>${n.person}</b>need a person: ${plural(personRules.length, 'rule is', 'rules are')} unclear</div>` : ''}
         </div>
-        <p class="fine">${esc(what)}, ${f.storeys ? plural(f.storeys, 'storey') : 'storeys not known'}${parsed.counts.spaces ? ', ' + plural(parsed.counts.spaces, 'room') : ''}. Read the model and made ${plural(res.length, 'check')} on ${plural(report.elements.length, 'part')} of it in <b>${time < 1000 ? Math.max(1, Math.round(time)) + ' milliseconds' : (time / 1000).toFixed(1) + ' seconds'}</b>, in your browser. Report id <code title="${esc(report.id)}">${esc(report.id.slice(7, 19))}</code>: the same model and the same rules always give the same id.
+        <p class="fine">${esc(what)}, ${f.storeys ? plural(f.storeys, 'storey') : 'storeys not known'}${parsed.counts.spaces ? ', ' + plural(parsed.counts.spaces, 'room') : ''}. Read the model and made ${plural(res.length, 'check')} on ${plural(report.elements.length, 'part')} of it in <b>${time < 1000 ? Math.max(1, Math.round(time)) + ' milliseconds' : (time / 1000).toFixed(1) + ' seconds'}</b>, in your browser.
         <button class="linklike" id="dl">Download the report (open format, JSON)</button></p>
         ${model.credit ? `<p class="fine ck-credit">${model.credit}</p>` : ''}
       </div>`;
@@ -327,10 +434,26 @@
     if (n.fail) {
       h += `<div class="box ck-sum no"><p class="lbl">What to fix</p><ul class="ck-list">${failRules.map(id => {
         const rs = by('fail').filter(r => r.rule === id), r0 = rs[0];
-        const items = rs.map(r => { const v = (r.checks || []).filter(c => !c.ok).map(c => c.test === 'condition' ? says(c) : typeof c.actual === 'boolean' ? '' : fmt(c.fact, c.actual)).filter(Boolean).join(', '); return go(r.element, elOf[r.element]?.label || 'part') + (v ? ': ' + esc(v) : ''); });
-        const c0 = (r0.checks || []).find(c => !c.ok);
-        const need = c0 && (c0.test === 'min' || c0.test === 'max') ? `${label(c0.fact)} must be ${c0.test === 'min' ? 'at least' : 'at most'} ${fmt(c0.fact, c0.required)}` : c0 && c0.test === 'equals' ? (typeof c0.required === 'boolean' ? `Required: ${label(c0.fact).replace(/^./, x => x.toLowerCase())}` : `${label(c0.fact)} must be ${fmt(c0.fact, c0.required)}`) : '';
-        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r0.title)}</a></b> <span class="ck-art">${esc(r0.source.provision)}</span>${r0.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br>${need ? esc(need) + '. ' : ''}Fails on ${items.slice(0, 6).join('; ')}${items.length > 6 ? `; and ${items.length - 6} more` : ''}.</li>`;
+        const asked = new Map();
+        for (const r of rs) for (const c of (r.checks || []).filter(x => !x.ok)) { const a = asks(c); if (!asked.has(a.need)) asked.set(a.need, []); asked.get(a.need).push([r.element, a.found]); }
+        const found = l => { const t = l.map(([id, v]) => go(id, elOf[id]?.label || 'part') + (v ? ': ' + esc(v) : '')); return `${l[0][1] ? 'In the model:' : 'Fails on'} ${t.slice(0, 6).join('; ')}${t.length > 6 ? `; and ${t.length - 6} more` : ''}.`; };
+        // the first four that look different; every other one is drawn beside its own check further down
+        const drawn = new Map();
+        for (const r of rs) { const e = elOf[r.element], fig = figure(parsed, e, r.checks), key = fig.replace(/cf\d+/g, ''); if (fig && !drawn.has(key)) drawn.set(key, figure(parsed, e, r.checks, esc(e.label))); }
+        const figs = drawn.size ? `<div class="cf-row">${[...drawn.values()].slice(0, 4).join('')}</div>` : '';
+        return `<li><b>${ruleLink(r0)}</b> <span class="ck-art">${esc(r0.source.provision)}</span>${layerTag(r0)}${[...asked].map(([need, l]) => `<br>${esc(need)}. ${found(l)}`).join('')}${layerWhy(r0)}${figs}</li>`;
+      }).join('')}</ul></div>`;
+    }
+    // 1b. short of a local rule we only know from an unconfirmed summary: a warning, never a failure
+    if (soft.length) {
+      h += `<div class="box ck-sum miss"><p class="lbl">Short of a local rule: check the by-law</p>
+        <p>These come from a summary of ${esc(town || 'the town')}'s by-law that no person has confirmed yet. About one summary in three had an error when a sample was read again, so read the by-law before you change the design.</p>
+        <ul class="ck-list">${softRules.map(id => {
+        const rs = soft.filter(r => r.rule === id), r0 = rs[0];
+        const asked = new Map();
+        for (const r of rs) for (const c of (r.checks || []).filter(x => !x.ok)) { const a = asks(c); if (!asked.has(a.need)) asked.set(a.need, []); asked.get(a.need).push([r.element, a.found]); }
+        const found = l => { const t = l.map(([id, v]) => go(id, elOf[id]?.label || 'part') + (v ? ': ' + esc(v) : '')); return `${l[0][1] ? 'In the model:' : 'On'} ${t.slice(0, 6).join('; ')}${t.length > 6 ? `; and ${t.length - 6} more` : ''}.`; };
+        return `<li><b>${ruleLink(r0)}</b> <span class="ck-art">${esc(r0.source.provision)}</span>${layerTag(r0)}${r0.plain ? `<br>${esc(r0.plain)}` : ''}${[...asked].map(([need, l]) => `<br>${esc(need)}. ${found(l)}`).join('')}${layerWhy(r0)}</li>`;
       }).join('')}</ul></div>`;
     }
 
@@ -380,10 +503,20 @@
     // what applies here
     if (ap) {
       const a = ap.a, rs = ap.rs || {};
-      h += `<details class="box info ck-applies"><summary><b>What applies in ${esc(placeShort)}</b> <span class="fine">${esc(a.ruleset_stack_label || a.ruleset_stack)}${rs.valid_here === 'yes' ? '' : amended.length ? `, ${plural(amended.length, 'result')} on changed articles` : ''}</span></summary>
+      h += `<details class="box info ck-applies"><summary><b>What applies in ${esc(placeShort)}</b> <span class="fine">${esc(a.ruleset_stack_label || a.ruleset_stack)}${amended.length ? `, ${plural(amended.length, 'result')} on changed Articles not read yet` : ''}</span></summary>
         <ol class="ck-layers">${(a.layers || []).map(l => `<li><span class="ck-lv">${esc(l.level)}</span> ${esc(l.name || (l.code === 'CA' ? 'National Building Code of Canada' : l.code))}${l.edition && !String(l.name || '').includes(l.edition) ? ' ' + esc(l.edition) : ''}${l.building_code_in_force ? `: building code ${esc(l.building_code_in_force)}` : ''}${l.meaning ? `. ${esc(l.meaning)}` : ''}</li>`).join('')}</ol>
-        <p>${rs.valid_here === 'yes' ? `The rules checked here match the code in force: ${esc((rs.why || 'no local change to the articles they encode').replace(/\.+$/, ''))}.` : `${esc(rs.why || '')} ${amended.length ? `${amended.length} of the results below rest on a changed article and are marked <span class="ck-amend">changed here</span>: read the local text for those.` : 'None of the results below rest on a changed article.'}`}</p>
-        <p class="fine"><a href="find.html">Find your code</a> for the official sources. For software: <a href="api/v1/applies/${esc(placeId)}.json">api/v1/applies/${esc(placeId)}.json</a>.</p></details>`;
+        <p>${esc(rs.why || '')}</p>
+        ${ap.overlays.length ? `<p class="fine">Values in force here come from: ${ap.overlays.map(o => `${o.source_url ? `<a href="${esc(o.source_url)}" rel="noopener">${esc(o.title || o.code || o.place)}</a>` : esc(o.title || o.code || o.place)}${o.read ? `, read ${esc(o.read)}` : ''}`).join('; ')}. A result tagged <span class="ck-lt own">${esc(hereName)} value</span> was tested at that text, not the national one.</p>` : amended.length ? `<p class="fine">We know which Articles ${esc(hereName)} changes, by number, but have not read the new values into the checker yet. Own values are in for some provinces only; <a href="docs/COMPLIANCE-REPORT.html">how the layers work</a>.</p>` : ''}
+        ${(removed || []).length ? `<p class="fine">Left out here: ${removed.map(x => `${esc(x.title)} (${esc((x.source || {}).article || '')})${x.layer.why ? ': ' + esc(x.layer.why) : ''}`).join(' ')}</p>` : ''}
+        <p class="fine"><a href="find.html">Find your code</a> for the official sources. For software: <a href="api/v1/applies/${esc(placeId)}.json">api/v1/applies/${esc(placeId)}.json</a>${local ? `, <a href="api/v1/local/${esc(placeId)}.json">api/v1/local/${esc(placeId)}.json</a>` : ''}.</p></details>`;
+    }
+
+    // the rest of the town's by-law: rules about the site, the paperwork or the work, which a model cannot show
+    if (local && (local.paper || []).length) {
+      const by = local.bylaw || {};
+      h += `<details class="box ck-paper" id="ck-paper"><summary><b>Also in ${esc(town)}'s by-law</b> <span class="fine">${plural(local.paper.length, 'rule')} a model cannot show</span></summary>
+        <p class="fine">${by.url ? `From <a href="${esc(by.url)}" rel="noopener">${esc(by.title || 'the by-law')}</a>` : esc(by.title || 'From the by-law')}${by.adopted ? `, adopted ${esc(by.adopted)}` : ''}${by.read === 'part' ? '. Only part of it could be read' : ''}. These are summaries written by a computer reading the by-law, so read the Article itself before you rely on one. <a href="local-rules.html#town=${encodeURIComponent(local.key || '')}">How this by-law compares with other towns</a></p>
+        <ul class="ck-paper-l">${local.paper.map(x => `<li><b>${esc(x.name || x.subject)}</b>${x.art ? ` <span class="ck-art">${esc(x.art)}</span>` : ''}<br>${esc(x.v)}</li>`).join('')}</ul></details>`;
     }
 
     // drawing
@@ -408,14 +541,15 @@
       const cnt = c => sts.filter(s => s === c).length;
       h += `<h3>${k === 'home' && f.is_house ? 'The whole house' : title} <span class="fine">${k === 'home' ? '' : `${els.length}: `}${[cnt('no') ? `<span class="ck-no">${cnt('no')} with a failure</span>` : '', cnt('miss') ? `${cnt('miss')} with a missing fact` : '', cnt('ok') ? `${cnt('ok')} pass` : ''].filter(Boolean).join(', ')}</span></h3>`;
       for (const e of els) {
-        const rs = res.filter(r => r.element === e.id).sort((a, b) => ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(a.status) - ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(b.status));
+        const rank = r => softFail(r) ? 0.5 : ['fail', 'missing-info', 'not-automated', 'pass'].indexOf(r.status);
+        const rs = res.filter(r => r.element === e.id).sort((a, b) => rank(a) - rank(b));
         const st = elStatus(e.id);
         const pv = parsed.provenance[e.id] || {};
-        const shown = Object.keys(e.facts).filter(k2 => k === 'home' ? !['home'].includes(k2) : !(k2 in f && f[k2] === e.facts[k2]) && !['stair', 'bedroom', 'storey', 'room', 'hallway', 'door', 'separation', 'guard'].includes(k2));
-        const c = s => rs.filter(r => r.status === s).length;
+        const shown = Object.keys(e.facts).filter(k2 => k === 'home' ? !['home'].includes(k2) : !(k2 in f && f[k2] === e.facts[k2]) && !['stair', 'bedroom', 'storey', 'room', 'hallway', 'door', 'separation', 'guard', 'wall_type', 'floor_type', 'roof_type', 'slab_on_ground', 'foundation_wall', 'footing', 'column', 'garage', 'ramp', 'landing'].includes(k2));
+        const c = s => rs.filter(r => r.status === s && !softFail(r)).length, sf = rs.filter(softFail).length;
         h += `<details class="ck-el ${st}" id="el-${esc(e.id)}"${st === 'no' || st === 'miss' ? ' open' : ''}>
-          <summary><span class="ck-dot ${st}"></span><b>${esc(e.label)}</b> <span class="fine">${[c('fail') ? `<span class="ck-no">${c('fail')} failed</span>` : '', c('missing-info') ? `${c('missing-info')} waiting on a fact` : '', c('not-automated') ? `${c('not-automated')} unclear` : '', `${c('pass')} passed`].filter(Boolean).join(', ')}</span></summary>
-          <ul class="ck-rows">${rs.map(r => line(r)).join('')}</ul>
+          <summary><span class="ck-dot ${st}"></span><b>${esc(e.label)}</b> <span class="fine">${[c('fail') ? `<span class="ck-no">${c('fail')} failed</span>` : '', sf ? `${sf} short of a local rule` : '', c('missing-info') ? `${c('missing-info')} waiting on a fact` : '', c('not-automated') ? `${c('not-automated')} unclear` : '', `${c('pass')} passed`].filter(Boolean).join(', ')}</span></summary>
+          <ul class="ck-rows">${rs.map(r => line(r, r.status === 'fail' || k === 'hallway' ? figure(parsed, e, r.checks) : '')).join('')}</ul>
           ${shown.length ? `<details class="ck-facts"><summary>${plural(shown.length, 'fact')} read for this ${one}</summary><ul>${shown.map(k2 => `<li><span>${esc(label(k2))}</span> <b>${esc(fmt(k2, e.facts[k2]))}</b> ${chip(pv[k2])} <span class="fine">${pv[k2] ? esc(pv[k2].note || '') : ''}</span></li>`).join('')}</ul></details>` : ''}
         </details>`;
       }
@@ -428,13 +562,13 @@
     if (Object.keys(site).length) {
       h += `<details class="box ck-site"><summary><b>Left for the site inspection</b> <span class="fine">${plural(Object.keys(site).length, 'point')} a drawing can't show</span></summary>
         <p class="fine">These are about how the thing is built or installed, not how it is drawn. They don't hold up the result: an inspector confirms them on site, as today.</p>
-        <ul>${Object.entries(site).map(([s, x]) => `<li>${esc(s)} <span class="fine"><a href="code.html#r-${esc(x.r.rule)}">${esc(x.r.title)}</a>, ${esc(x.r.source.provision)}, on ${plural(x.n, 'part')}</span></li>`).join('')}</ul></details>`;
+        <ul>${Object.entries(site).map(([s, x]) => `<li>${esc(s)} <span class="fine">${ruleLink(x.r)}, ${esc(x.r.source.provision)}, on ${plural(x.n, 'part')}</span></li>`).join('')}</ul></details>`;
     }
 
     // unclear rules
     if (personRules.length) {
       h += `<div class="box ck-sum person"><p class="lbl">Rules a computer can't decide</p><p>${plural(personRules.length, 'rule is', 'rules are')} worded so that two people can read ${personRules.length > 1 ? 'them' : 'it'} differently. We log each as a bug in the code, with a clearer wording to fix it.</p><ul class="ck-list">${personRules.map(id => { const r = ruleById[id]; const man = (r.require || []).filter(q => q.manual).map(q => q.manual); const at = by('not-automated').filter(x => x.rule === id).length;
-        return `<li><b><a href="code.html#r-${esc(id)}">${esc(r.title)}</a></b> <span class="ck-art">${esc(provision(r))}</span> <span class="fine">on ${plural(at, 'part')}</span><br>${esc(man.join(' '))}${(r.issues || []).length ? ` <span class="closes">${r.issues.map(i => `<a href="bugs.html#${esc(i)}">${esc(i)}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ul></div>`;
+        return `<li><b>${ruleLink(by('not-automated').find(x => x.rule === id))}</b> <span class="ck-art">${esc(provision(r))}</span> <span class="fine">on ${plural(at, 'part')}</span><br>${esc(man.join(' '))}${(r.issues || []).length ? ` <span class="closes">${r.issues.map(i => `<a href="bugs.html#${esc(i)}">${esc(i)}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ul></div>`;
     }
 
     // assumptions the result rests on
@@ -444,7 +578,7 @@
     if (asmList.length) h += `<details class="box ck-asm"><summary><b>What the checker assumed</b> <span class="fine">${plural(asmList.length, 'assumption')} the result rests on</span></summary><p class="fine">Where the model is silent and one answer is by far the usual one, the checker takes it and says so. Change the ones under About the building, or add the fact to the model.</p><ul>${asmList.map(a => `<li>${esc(label(a.k))}: <b>${esc(fmt(a.k, a.v))}</b>. <span class="fine">${esc(a.note || '')}${a.n > 1 ? `, on ${a.n} parts` : ''}</span></li>`).join('')}</ul></details>`;
 
     if (parsed.warnings.length) h += `<details class="box key ck-notes"><summary><b>Notes on the model</b> <span class="fine">${plural(parsed.warnings.length, 'thing')} the reader skipped or could not tell</span></summary><ul>${parsed.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>`;
-    h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} ${parsed.schema === 'VIM' ? 'Revit elements from the VIM file' : `IFC objects (${esc(parsed.schema)})`}: ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.doors ?? 0} doors, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc((model.buf ? OBCVim : OBCIfc).VERSION)}.</p></section>`;
+    h += `<p class="fine">Read ${parsed.counts.entities.toLocaleString('en-CA')} ${parsed.schema === 'VIM' ? 'Revit elements from the VIM file' : `IFC objects (${esc(parsed.schema)})`}: ${parsed.counts.storeys} storeys, ${parsed.counts.spaces} rooms, ${parsed.counts.doors ?? 0} doors, ${parsed.counts.stairs} stairs, ${parsed.counts.railings} railings, ${parsed.counts.alarms} smoke alarms, ${parsed.counts.windows} windows. Engine ${esc(report.engine.version)}, reader ${esc((model.buf ? OBCVim : OBCIfc).VERSION)}. This report's fingerprint is <code title="${esc(report.id)}">${esc(report.id.slice(7, 19))}</code>: the same model and the same rules always give the same one.</p></section>`;
     $('#out').innerHTML = h;
     show3d(parsed, report);
 
@@ -466,10 +600,15 @@
       run();
     }));
     out.querySelectorAll('[data-unfill]').forEach(b => b.addEventListener('click', () => { delete fills[b.dataset.unfill]; run(); }));
-    out.querySelectorAll('[data-go]').forEach(g => g.addEventListener('click', ev => {
-      const t = document.getElementById('el-' + g.dataset.go); if (!t) return;
-      ev.preventDefault(); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600);
-    }));
+    out.querySelectorAll('[data-go]').forEach(g => g.addEventListener('click', ev => goTo(g.dataset.go, ev)));
+    const sp = $('#say-place'); if (sp) sp.addEventListener('click', () => { $('#town').scrollIntoView({ block: 'center' }); $('#town').focus({ preventScroll: true }); });
+  }
+
+  // open one part's checks and go there
+  function goTo(id, ev) {
+    const t = document.getElementById('el-' + id); if (!t) return;
+    if (ev) ev.preventDefault();
+    t.open = true; t.scrollIntoView({ behavior: 'smooth', block: t.offsetHeight > innerHeight * 0.8 ? 'start' : 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600);
   }
 
   // ---------- 3D view, coloured by result ----------
@@ -478,15 +617,18 @@
   const href = id => document.getElementById(id).getAttribute('href');
   async function show3d(parsed, report) {
     const run = ++v3dRun;
-    ($('#out .ck-applies') || $('#out .ck-about')).after(box3d);
+    $('#out .ck-verdict').after(box3d);
     if (v3d) { v3d.dispose(); v3d = null; }
-    const BTN = [['fail', 'no', 'Not compliant'], ['pass', 'ok', 'Compliant'], ['unclear', 'miss', 'Unclear'], ['all', 'all', 'Show all']];
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const failing = report.elements.filter(e => report.results.some(r => r.element === e.id && r.status === 'fail' && !r.advisory)), unseen = failing.filter(e => !((parsed.parts || {})[e.id] || []).length);
+    const BTN = [['fail', 'no', 'Parts that fail'], ['pass', 'ok', 'Parts that pass'], ['unclear', 'miss', 'Unclear'], ['all', 'all', 'All parts']];
     box3d.innerHTML = `<div class="ck-3d-head"><p class="lbl">The model in 3D</p><div class="ck-3d-btns" role="group" aria-label="Show parts by result">${BTN.map(([m, c, t]) => `<button class="b3 ${c}${m === 'all' ? ' on' : ''}" data-m="${m}" aria-pressed="${m === 'all'}">${t}<b data-n="${m}"></b></button>`).join('')}</div></div>
       <div class="ck-3d-view"><p class="fine ck-3d-wait">Loading the 3D viewer…</p></div>
-      <p class="fine">Drag to turn, right-drag to move, scroll to zoom. Coloured: the rooms, doors, stairs, guards, windows and smoke alarms the rules checked. Red: at least one check fails. Green: passes every check a computer can make (some rules still need a person, listed below). Amber: unclear, because a fact is missing from the model or no rule could be checked by computer. Rules about the whole house aren't drawn. ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
+      <div class="ck-pick" role="status"><p class="fine">${touch ? 'Tap' : 'Click'} a coloured part to see its checks.</p></div>
+      <p class="fine">${touch ? 'Drag with one finger to turn, with two to move, and pinch to zoom.' : 'Drag to turn, right-drag to move, scroll to zoom.'} Red: at least one check fails. Green: passes every check this checker runs. Amber: unclear, because the model lacks a fact or the rule needs a person.${unseen.length ? ` ${plural(failing.length, 'part fails', 'parts fail')} a check and ${failing.length - unseen.length} of them can be coloured here. The other ${unseen.length > 1 ? unseen.length : 'one'} (${unseen.slice(0, 4).map(e => esc(e.label)).join(', ')}${unseen.length > 4 ? '…' : ''}) ${unseen.length > 1 ? 'have' : 'has'} no single shape in the model.` : ''} ${model.buf ? 'Viewer: <a href="https://github.com/vimaec/vim-web">vim-web</a>, open source.' : 'Viewer: <a href="https://threejs.org/">three.js</a> with the open source <a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a> reader.'}</p>`;
     const view = box3d.querySelector('.ck-3d-view');
     try {
-      const v = await OBC3D.show(view, { kind: model.buf ? 'vim' : 'ifc', data: model.buf || model.text, parts: parsed.parts, results: report.results, base: { vim: href('vim-web'), ifc: href('ifc-view'), wasm: new URL('assets/vendor/', location.href).href } });
+      const v = await OBC3D.show(view, { kind: model.buf ? 'vim' : 'ifc', data: model.buf || model.text, parts: parsed.parts, results: report.results.map(r => r.status === 'fail' && r.advisory ? { ...r, status: 'missing-info' } : r), onPick: ids => showPick(ids, report), base: { vim: href('vim-web'), ifc: href('ifc-view'), wasm: new URL('assets/vendor/', location.href).href } });
       if (run !== v3dRun) { v.dispose(); return; }
       v3d = v;
       view.querySelector('.ck-3d-wait')?.remove();
@@ -501,9 +643,22 @@
   }
 
 
+  // the part someone tapped in the 3D view: what fails on it, and a way to all its checks
+  function showPick(ids, report) {
+    const p = box3d.querySelector('.ck-pick'); if (!p) return;
+    const els = ids.map(id => report.elements.find(e => e.id === id)).filter(Boolean);
+    p.innerHTML = !els.length ? '<p class="fine">No checked part there. Try one that is red, green or amber.</p>' : els.slice(0, 3).map(e => {
+      const rs = report.results.filter(r => r.element === e.id), fails = rs.filter(r => r.status === 'fail' && !r.advisory), miss = rs.filter(r => r.status === 'missing-info' || (r.status === 'fail' && r.advisory)).length, pass = rs.filter(r => r.status === 'pass').length;
+      return `<div class="ck-picked ${fails.length ? 'no' : miss ? 'miss' : 'ok'}"><b>${esc(e.label)}</b> <span class="fine">${[fails.length ? `<span class="ck-no">${fails.length} failed</span>` : '', miss ? `${miss} waiting on a fact` : '', `${pass} passed`].filter(Boolean).join(', ')}</span>
+        ${fails.length ? `<ul>${fails.slice(0, 5).map(r => `<li><b>${esc(r.title)}.</b> ${(r.checks || []).filter(c => !c.ok).map(c => { const a = asks(c); return esc(a.need) + '.' + (a.found ? ` In the model: ${esc(a.found)}.` : ''); }).join(' ')}</li>`).join('')}</ul>` : ''}
+        <button class="linklike" data-pick="${esc(e.id)}">See all its checks</button></div>`;
+    }).join('');
+    p.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', ev => goTo(b.dataset.pick, ev)));
+  }
+
   function provision(r) { const s = r.source || {}; return (s.division === 'A' ? 'Division A, ' : '') + (s.sentences || []).map(x => s.article + x).join(', ') || s.article; }
-  function line(r) {
-    const [t, c] = STATUS[r.status];
+  function line(r, fig) {
+    const [t, c] = r.status === 'fail' && r.advisory ? ['Check the by-law', 'miss'] : STATUS[r.status];
     const fails = (r.checks || []).filter(x => !x.ok), oks = (r.checks || []).filter(x => x.ok);
     let what = '';
     if (r.status === 'fail') what = esc(fails.map(says).join('. '));
@@ -511,7 +666,7 @@
     else if (r.status === 'missing-info') what = `Waiting on: ${r.missing.map(m => esc(label(m))).join(', ')}`;
     else what = esc((r.not_automated || []).join(' ') + (oks.length ? ` The numbers pass: ${oks.map(says).join('. ')}.` : ''));
     if ((r.site_checks || []).length) what += ` <span class="ck-onsite">On site: ${esc(r.site_checks.join(' '))}</span>`;
-    return `<li class="ck-row ${c}"><span class="ck-chip ${c}">${t}</span><span class="ck-rule"><a href="code.html#r-${esc(r.rule)}">${esc(r.title)}</a> <span class="ck-art">${esc(r.source.provision)}</span>${r.source.amended_here ? ' <span class="ck-amend">changed here</span>' : ''}<br><span class="ck-what">${what}</span></span></li>`;
+    return `<li class="ck-row ${c}"><span class="ck-chip ${c}">${t}</span><span class="ck-rule">${ruleLink(r)} <span class="ck-art">${esc(r.source.provision)}</span>${layerTag(r)}<br><span class="ck-what">${what}</span>${layerWhy(r)}${fig || ''}</span></li>`;
   }
 
   function plans(parsed, res, elStatus) {
@@ -526,11 +681,15 @@
     const cen = p => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
     const bedFail = new Set(res.filter(r => r.rule === 'smoke-alarms-bedrooms' && r.status === 'fail').map(r => r.element));
     const storeyFail = new Map(res.filter(r => (r.rule === 'smoke-alarms-placement' || r.rule === 'smoke-alarms-hallway') && r.status === 'fail').map(r => [r.element + '|' + r.rule, true]));
+    const widthFail = new Map(res.filter(r => r.status === 'fail').flatMap(r => (r.checks || []).filter(c => !c.ok && c.fact === 'hallway_width').map(c => [r.element, c.required])));
     const svgs = P.map(p => {
-      let s = '';
+      let s = '', late = ''; const names = [];
       for (const r of p.rooms) {
         const st = elStatus(r.id);
-        s += poly(r.pts, 'pl-room' + (st !== 'na' ? ' bed ' + st : ''), st !== 'na' ? `data-go="${esc(r.id)}"` : '');
+        // a hallway that is only too narrow in places: colour those places, not all of it
+        const narrow = r.widths && widthFail.get(r.id), only = narrow && res.filter(x => x.element === r.id && x.status === 'fail').length === 1;
+        s += poly(r.pts, 'pl-room' + (st !== 'na' ? ' bed ' + (only ? 'ok' : st) : ''), st !== 'na' ? `data-go="${esc(r.id)}"` : '');
+        if (narrow) for (const w of OBCFig.stretches(r, narrow)) if (w.counted && Math.round(w.w) < narrow) s += `<g data-go="${esc(r.id)}"><title>${Math.round(w.w)} mm wide, needs ${narrow} mm</title>${poly(w.rect, 'pl-narrow')}</g>`;
       }
       for (const i of p.items) {
         const st = elStatus(i.id);
@@ -541,14 +700,23 @@
           const nT = Math.max(3, Math.round((horiz ? bx - ax : by - ay) / 6));
           for (let j = 1; j < nT; j++) tr += horiz ? `<line x1="${(ax + (bx - ax) * j / nT).toFixed(1)}" y1="${ay}" x2="${(ax + (bx - ax) * j / nT).toFixed(1)}" y2="${by}"/>` : `<line x1="${ax}" y1="${(ay + (by - ay) * j / nT).toFixed(1)}" x2="${bx}" y2="${(ay + (by - ay) * j / nT).toFixed(1)}"/>`;
           s += `<g class="pl-stair ${st}" data-go="${esc(i.id)}"><title>${esc(i.label)}</title>${poly(i.pts, 'pl-st')}<g class="pl-tr">${tr}</g>${horiz ? `<path class="pl-up" d="M${ax + 4} ${(ay + by) / 2}H${bx - 6}m-4 -3l4 3l-4 3"/>` : `<path class="pl-up" d="M${(ax + bx) / 2} ${by - 4}V${ay + 6}m-3 4l3 -4l3 4"/>`}</g>`;
-        } else s += `<g class="pl-guard ${st}" data-go="${esc(i.id)}"><title>${esc(i.label)}</title>${poly(i.pts, 'pl-gd')}</g>`;
+        } else if (i.kind === 'ramp' || i.kind === 'landing') {
+          s += `<g class="pl-stair ${st}" data-go="${esc(i.id)}"><title>${esc(i.label)}</title>${poly(i.pts, 'pl-st')}</g>`;
+        } else if (i.kind === 'guard') s += `<g class="pl-guard ${st}" data-go="${esc(i.id)}"><title>${esc(i.label)}</title>${poly(i.pts, 'pl-gd')}</g>`;
+        // a name beside the ones that fail; the others say theirs when pointed at
+        if (st === 'no' && i.kind !== 'garage') { const b = i.pts.map(q => [X(q[0]), Y(q[1])]), top = Math.min(...b.map(q => q[1])), mid = (Math.min(...b.map(q => q[0])) + Math.max(...b.map(q => q[0]))) / 2; names.push([mid, top - 3]); late += `<text class="pl-lbl no" x="${mid.toFixed(1)}" y="${(top - 3).toFixed(1)}" text-anchor="middle">${esc(i.kind[0].toUpperCase() + i.kind.slice(1))}</text>`; }
       }
       for (const r of p.rooms) {
         const [cx, cy] = cen(r.pts); const w = Math.max(...r.pts.map(q => X(q[0]))) - Math.min(...r.pts.map(q => X(q[0])));
-        if (w > 34) s += `<text class="pl-lbl" x="${X(cx).toFixed(1)}" y="${(Y(cy) + 10).toFixed(1)}" text-anchor="middle">${esc(r.label.length > w / 4.6 ? r.label.slice(0, Math.floor(w / 4.6) - 1) + '…' : r.label)}</text>`;
+        // in a thin room, such as a hallway, the name sits in the middle and to the left of an alarm drawn there
+        const thin = Math.max(...r.pts.map(q => Y(q[1]))) - Math.min(...r.pts.map(q => Y(q[1]))) < 26, by = thin && p.alarms.some(a => Math.abs(X(a.pt[0]) - X(cx)) < 26 && Math.abs(Y(a.pt[1]) - Y(cy)) < 12) ? -32 : 0;
+        // move a room's name off the name of a failing part
+        const dy = thin ? 2.6 : [10, -4, 20].find(d => !names.some(([x, y]) => Math.abs(x - X(cx)) < 34 && Math.abs(y - Y(cy) - d) < 9)) ?? 10;
+        if (w > 34) s += `<text class="pl-lbl" x="${(X(cx) + by).toFixed(1)}" y="${(Y(cy) + dy).toFixed(1)}" text-anchor="middle">${esc(r.label.length > w / 4.6 ? r.label.slice(0, Math.floor(w / 4.6) - 1) + '…' : r.label)}</text>`;
         if (r.bedroom && bedFail.has(r.id)) s += `<g class="pl-missing"><title>No smoke alarm in ${esc(r.label)}</title><circle cx="${X(cx).toFixed(1)}" cy="${(Y(cy) - 6).toFixed(1)}" r="6"/><text x="${X(cx).toFixed(1)}" y="${(Y(cy) - 3).toFixed(1)}" text-anchor="middle">!</text></g>`;
       }
       for (const a of p.alarms) s += `<g class="pl-alarm"><title>${esc(a.name || 'Smoke alarm')}</title><circle cx="${X(a.pt[0]).toFixed(1)}" cy="${Y(a.pt[1]).toFixed(1)}" r="5"/><text x="${X(a.pt[0]).toFixed(1)}" y="${(Y(a.pt[1]) + 2.6).toFixed(1)}" text-anchor="middle">S</text></g>`;
+      s += late;
       const noAlarm = storeyFail.has(p.guid + '|smoke-alarms-placement');
       const noHall = storeyFail.has(p.guid + '|smoke-alarms-hallway');
       const lvl = p.elev === 0 ? '±0' : (p.elev > 0 ? '+' : '−') + Math.abs(p.elev).toLocaleString('en-CA');
@@ -561,7 +729,7 @@
     const bar = 2000 * k;
     return `<div class="box ck-plans"><p class="lbl">Floor plans read from the model</p><div class="pl-row">${svgs.join('')}</div>
       <p class="fine pl-key"><svg viewBox="0 0 ${bar + 40} 22" width="${bar + 40}" height="22" aria-hidden="true"><path class="pl-scale" d="M4 14h${bar}M4 9v10M${4 + bar / 2} 11v6M${4 + bar} 9v10"/><text class="pl-sub" x="${bar + 10}" y="18">2 m</text></svg>
-      <span><i class="k ok"></i>passes</span> <span><i class="k no"></i>fails</span> <span><i class="k miss"></i>missing facts</span> <span><b class="ks">S</b> smoke alarm</span> <span><b class="ks km">!</b> alarm required, none found</span> <span>Click a room, stair or guard for its checks.</span></p></div>`;
+      <span><i class="k ok"></i>passes</span> <span><i class="k no"></i>fails</span> <span><i class="k miss"></i>missing facts</span> <span><b class="ks">S</b> smoke alarm</span> <span><b class="ks km">!</b> alarm required, none found</span> ${P.some(p => p.items.some(i => i.kind === 'guard')) ? '<span><i class="k bar"></i>guard</span>' : ''} <span>Red on part of a hallway: the stretch that is too narrow.</span> <span>Pick a room, stair, ramp, landing or guard for its checks.</span></p></div>`;
   }
 
   // ---------- what the address asks for ----------

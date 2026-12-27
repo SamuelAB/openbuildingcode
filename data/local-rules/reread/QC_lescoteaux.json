@@ -1,0 +1,659 @@
+{
+ "key": "QC|lescoteaux",
+ "doc": "Règlement de construction no 314",
+ "adopted": "in force 12 November 2025 (the cover gives adoption on 15 September 2025; the certificate at the end gives 20 January 2025)",
+ "read_on": "2026-12-25",
+ "pages": 27,
+ "articles": 51,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.1.3, 1.1.5",
+   "v": "The by-law adopts no building code. No article names the Quebec Construction Code, the National Building Code or any edition. It only says that nothing in it removes a person from the application of a provincial or federal law or regulation.",
+   "q": "Aucune disposition du règlement ne peut être interprétée comme ayant pour effet de soustraire une",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.1.3",
+   "v": "No building code is adopted for houses. The by-law sets its own rules on foundations, levels, drainage and upkeep only.",
+   "q": "personne à l’application d’une loi ou d’un règlement du gouvernement provincial ou fédéral.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "3.1.1 to 3.1.4",
+   "v": "A lot fully served, or that could be served, by the municipal water and sewer systems and meant to be built on must be served by them; private wells and septic systems are prohibited there, except a well used only for watering vegetation. The same applies separately to lots partly served by water only or by sewer only. Extending the municipal systems outside the urban perimeter is allowed only for health and sanitation problems.",
+   "q": "municipaux et destiné à être construit doit obligatoirement être desservi par ces réseaux. Toutes les",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lots served or servable by municipal water and sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.1",
+   "v": "Before excavating and building the foundations of a new building or an enlargement, the permit applicant must make sure a land surveyor's markers are in place to define the lot limits, and must give the municipality a site plan.",
+   "q": "par un arpenteur-géomètre soient en place pour définir les limites du terrain et doit fournir un plan"
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.2.2, 3.3.5.1",
+   "v": "In all zones, basements and cellars are authorized provided the floor is at least 60 cm above the crown of the sewer pipes in the street (sanitary and storm) where the connections drain by gravity; in other cases a pumping system is necessary. The same 60 cm is also a condition of the municipality's liability for backup damage.",
+   "q": "Le niveau de plancher de la cave ou du sous-sol doit être à un minimum de 60 cm au-dessus de la",
+   "n": 60,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basements and cellars drained by gravity"
+     },
+     "except": "a pumping system where drainage is not by gravity"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.2.2, 3.2.3",
+   "v": "A safety device or backwater valve must be installed on every horizontal branch receiving waste water from any plumbing fixture, including a floor drain, holding pit, oil separator, tank or any other trap in a basement or cellar, and be accessible at all times. Without it the municipality is not liable for backup damage.",
+   "q": "Un dispositif de sûreté ou clapet de retenue doit être installé sur tout embranchement horizontal qui",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fixtures in basements and cellars"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.2.4, 3.2.5",
+   "v": "Site equipment must be removed within 30 days after the work ends. Where work is done less than 2 m from the street line, or where the officer judges it fit, the site must be closed on the street side. Any excavation more than 3 m deep must be surrounded by a fence at least 2 m high. Building a new main building requires a waste container on site of at least 15 m³.",
+   "q": "Toute excavation de plus de 3 m de profondeur doit être entourée d’une clôture d’au moins 2 m de",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 2 m from the street line"
+     }
+    },
+    {
+     "p": "site.deep-excavation-fence-height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavations more than 3 m deep"
+     }
+    },
+    {
+     "p": "site.waste-container-volume",
+     "op": ">=",
+     "val": 15,
+     "unit": "m³",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction of a new main building"
+     }
+    },
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.6",
+   "v": "In all zones, every owner or occupant must take temporary or permanent erosion control measures so that run-off does not carry sediment off the site, into a shoreline strip, lake, watercourse or wetland, or onto the road network. Measures must be in place before the soil is disturbed and stay until it is fully stabilized. A sediment barrier is mandatory along any pile of excavated soil stored on site.",
+   "q": "barrière à sédiment doit obligatoirement être installée le long de l’amas de terre.",
+   "t": [
+    {
+     "p": "erosion-control",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "any work that disturbs the soil"
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "3.3.1",
+   "v": "A civic number plate must be displayed from the time a building is first occupied. Arabic numerals at least 10 cm high when 15 m or less from the public road and at least 20 cm high when farther, in a colour contrasting with the background, visible at all times from the road. Lighting of the number may not send any light beyond the lot.",
+   "q": "10 cm lorsqu’ils se trouvent à 15 m et moins de la voie publique et une hauteur minimale de 20 cm",
+   "n": 10,
+   "t": [
+    {
+     "p": "street-number.height",
+     "op": ">=",
+     "val": 10,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "15 m or less from the public road"
+     }
+    },
+    {
+     "p": "street-number.height",
+     "op": ">=",
+     "val": 20,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "more than 15 m from the public road"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.3.2",
+   "v": "Any unoccupied or unfinished building must be properly closed or barricaded.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être convenablement clos ou barricadé.",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.3.3, 3.4.4",
+   "v": "Unused foundations of an unfinished, burned, demolished or moved building that include a cellar or basement must be surrounded by a fence at least 1.2 m high within 48 hours of falling out of use. Foundations unused for more than 6 consecutive months must be filled, inside and around, to ground level; under a permit still in force the 6 months run from the permit's expiry.",
+   "q": "ou un sous-sol, doivent être entourées d’une clôture d’au moins 1,2 m de hauteur dans un délai de",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    },
+    {
+     "p": "excavation-fence.within",
+     "op": "<=",
+     "val": 48,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.3.4",
+   "v": "The foundations of a main building must have a permanent, continuous foundation wall around the whole perimeter, built of concrete poured in place up to finished ground level. Authorized for a main building: a poured-in-place foundation; a concrete or structural slab approved and signed by an engineer; and, for an enlargement of at most 30 m², screwed metal piles or concrete sonotubes, signed by an engineer, with a skirt hiding the void and installation by a licensed contractor. A mobile home is exempt but must be anchored and skirted. A gallery, carport, shed, veranda or solarium may also stand on piles or stilts.",
+   "q": "tout son périmètre. Le mur de fondation, jusqu’au niveau fini du sol, doit être construit de béton coulé sur place.",
+   "n": 30,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "engineer-signed concrete or structural slab"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "main buildings"
+     },
+     "except": "mobile homes; engineer-signed screw piles or sonotubes under an enlargement of 30 m² or less"
+    },
+    {
+     "p": "foundation.addition-on-piles-area",
+     "op": "<=",
+     "val": 30,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "enlargement of a main building on screw piles or sonotubes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.3.4, 3.3.9",
+   "v": "Not authorized for a main building: the foundation wall up to finished ground level must be of concrete poured in place, and concrete block is not among the authorized foundations. The by-law does not use the word 'prohibited' for block. The flood-plain article still speaks of concrete-block foundations, saying none may be reached by the 100-year flood.",
+   "q": "Les fondations d’un bâtiment principal doivent comporter un mur de fondation permanent et continu sur",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "foundation wall of a main building, up to finished ground level"
+     },
+     "except": "mobile homes"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.3.4",
+   "v": "On every facade of a building, the visible part of the foundation wall may be at most 1 m above finished ground level, except works made for flood-proofing.",
+   "q": "d’un maximum de 1 m au-dessus du niveau fini du sol, à l’exception des ouvrages réalisés pour des",
+   "n": 1,
+   "t": [
+    {
+     "p": "foundation-exposed",
+     "op": "<=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "flood-proofing works in a flood zone"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.3.4",
+   "v": "A gallery, carport, shed, veranda, solarium and the like may use piles or stilts as a foundation; they do not count toward the 30 m² limit for piles under an enlargement.",
+   "q": "Une galerie, un abri d’auto, une remise, une véranda, un solarium, etc., peuvent également utiliser des"
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.3.5",
+   "v": "A maximum, not a minimum: the ground floor, measured at the main entrance, may not be more than 1.85 m above the level of the street at its centre in front of the building. This does not apply on streets with no water or sanitary sewer service.",
+   "q": "supérieure à 1,85 m par rapport au niveau de la rue pris en son centre, en face du bâtiment.",
+   "n": 1.85,
+   "t": [
+    {
+     "p": "floor-above-street.max",
+     "op": "<=",
+     "val": 1.85,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "ground floor at the main entrance, on streets with water or sanitary sewer service"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.3.6",
+   "v": "Any building whose sloped roof could send snow or ice slides toward a street or a private or public parking area must have snow guards solidly attached to the wall or roof.",
+   "q": "neige ou de glace vers une rue, ou un stationnement privé ou public, doit être pourvu de garde-neige",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roofs that could shed snow or ice toward a street or a parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.3.7",
+   "v": "The only cladding rule in the construction by-law: wherever unfinished concrete building blocks are used as exterior facing, they must be covered with stucco or poured cement.",
+   "q": "Dans tous les cas où des blocs de béton non finis de construction sont employés comme parement",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.3.8",
+   "v": "The exterior finish (cladding materials) of a building must be completed within 12 months of the date the building permit was issued.",
+   "q": "délai de 12 mois à partir de la date d’émission du permis de construction.",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.3.9",
+   "v": "Constructions permitted in a flood plain must be flood-proofed: no opening and no ground floor reached by the 100-year flood; no concrete-block foundation (or its equivalent) reached by it; drains with check valves; an engineer's signed study for any structure below that level; fill limited to the immediate surroundings with an average slope not under 33 1/3%. Where no 100-year level was set, the highest level of the reference flood plus 30 cm is used.",
+   "q": "Aucune fondation en bloc de béton (ou son équivalent) ne peut être atteinte par la crue à",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.block-foundation-below-100-year-flood",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.3.10",
+   "v": "Using materials to armour or fortify a construction or building against firearm projectiles, explosives, or the impact or thrust of an assault vehicle is forbidden for all constructions and buildings, except those meant wholly or partly for a use arising from public authority, detention centres, government administrative establishments, schools and health establishments, and banks. Prohibited in particular: laminated (H-6) or other bullet-proof glass in windows and doors; steel protective shutters, perforated or solid; armoured or specially reinforced steel doors; walls or an observation tower in reinforced or unreinforced concrete or armoured steel. Window bars are not mentioned and no deadline is set for existing buildings.",
+   "q": "L’emploi de matériaux en vue de blinder ou de fortifier une construction ou un bâtiment contre les",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public authority uses, detention centres, government offices, schools and health establishments, banks"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.3.10",
+   "v": "The by-law has no rule on surveillance cameras. Its armouring article lists glass, shutters, doors, walls and observation towers only.",
+   "q": "L’installation de verre de type laminé (H-6) ou tout autre verre « anti-balles » dans les fenêtres et",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "3.3.11",
+   "v": "A basement garage may never be on the same storey as, or above, a dwelling in the building. Where a driveway slopes down from the street to a garage or other part of a building, its level at the property line must be 100 mm higher than the street pavement, and a catch basin is mandatory at the bottom, tied to the storm sewer through a holding pit with a backflow valve. Where it cannot be tied to a municipal storm sewer, the drain must go to a holding pit with a watertight cover and an automatic lift pump discharging onto a paved surface draining to the street. Any such lift pump must be connected to an emergency generator, and the pumping system must be sealed by an engineer.",
+   "q": "Toute pompe élévatoire exigée concernant la construction d’une allée d’accès doit être",
+   "n": 100,
+   "t": [
+    {
+     "p": "sloped-driveway.rise-at-property-line",
+     "op": ">=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "driveways sloping down from the street to a garage"
+     }
+    },
+    {
+     "p": "sloped-driveway.catch-basin",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "driveways sloping down from the street to a garage"
+     }
+    },
+    {
+     "p": "sloped-driveway.pump-on-emergency-generator",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where a lift pump is required at the bottom of a sloped driveway"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.4.1 to 3.4.4, 3.5.4",
+   "v": "After a fire or other loss, the lot must be cleared of all debris within 3 months and any unoccupied construction left must be closed or barricaded. A building destroyed, dangerous or having lost at least half its value must be rebuilt to the rules in force at the time, within 6 months of the destruction; where legal proceedings affect the building, within 12 months of their settlement. It may be rebuilt on its original foundations if they are intact and an engineer attests their integrity. A demolition must be carried out within 60 days of the damage, with debris in a container, watered against dust and not burned on site; the lot must be clean no later than 60 days after the demolition ends. Open foundations must be filled, unless reused within 6 months, in which case they are fenced at 1.2 m.",
+   "q": "Cette reconstruction doit être effectuée dans un délai de 6 mois après la date de destruction et doit être",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.rebuilt-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "12 months from the settlement where legal proceedings affect the building"
+    },
+    {
+     "p": "damaged-building.debris-cleared-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.demolished-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4.5",
+   "v": "Moving a building on municipal streets requires a deposit set in the tax and tariff by-law, returned within 30 days after the lot is restored; all costs to the municipality are the owner's.",
+   "q": "dépôt est exigé pour garantir les frais passibles d’être encourus par la Municipalité pour le déplacement"
+  },
+  {
+   "s": "other",
+   "art": "3.5.1 to 3.5.4",
+   "v": "Every owner must keep buildings in good repair and clean, and lots free of scrap, waste and brush that could spread fire. A building must be maintained so that it does not look dilapidated or abandoned. Where an owner will not clean, mow or drain a lot after an order, the municipality may have the work done at the owner's cost.",
+   "q": "Tout propriétaire doit maintenir ses bâtiments en bon état de conservation et de propreté."
+  },
+  {
+   "s": "other",
+   "art": "2.1.2",
+   "v": "Fines: for an individual $400 to $1,000 for a first offence and $800 to $2,000 for a repeat; for a legal person $600 to $2,000 and $1,000 to $4,000. Each day of a continuing offence is a separate offence.",
+   "q": "Toute personne qui agit en contravention du règlement de construction commet une infraction."
+  }
+ ],
+ "notes": "Read from the signed copy on the municipality's site. Its cover gives adoption on 15 September 2025 and coming into force on 12 November 2025, while the certificate at the end gives adoption on 20 January 2025; both are recorded. The diagrams of article 3.3.11 came through as labels only. The by-law has no rule of its own on smoke or carbon monoxide alarms, sprinklers, party walls, ceiling heights, guards, bedroom windows, cameras, water fixtures, downspouts, mobile-home installation, factory-built homes, gates or outdoor lighting."
+}

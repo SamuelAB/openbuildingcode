@@ -1,0 +1,411 @@
+{
+ "key": "QC|senneterre",
+ "doc": "Règlement de construction de la Ville de Senneterre, numéro 2015-628",
+ "adopted": "Draft 16 November 2015; notice of motion 21 December 2015; adopted 7 March 2016; regional county certificate and coming into force 27 April 2016. No amendments shown",
+ "read_on": "2026-12-25",
+ "pages": 19,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1, 2.2",
+   "v": "Every building not subject to the Public Buildings Safety Act must conform to the requirements of the National Building Code of Canada, 'latest edition', published by the National Research Council. No edition year is named. Public buildings follow the Public Buildings Safety Act (RLRQ, c. S-3) and its regulations.",
+   "q": "doit être conforme aux exigences du *Code national du bâtiment du\nCanada,* dernière édition, publié par le Conseil national de recherche du Canada",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, latest edition (no year named)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings not subject to the Public Buildings Safety Act"
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.2",
+   "v": "Yes. Every building that is not a public building under the Public Buildings Safety Act, houses included, must conform to the National Building Code of Canada, latest edition.",
+   "q": "Tout bâtiment qui n’est pas soumis à la *Loi sur la Sécurité dans les édifices publics",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3",
+   "v": "Collective or individual drinking water and waste water projects (wells, septic tanks, leaching fields) must follow the Environment Quality Act and its regulations.",
+   "q": "d’alimentation en eau potable et d’épuration des eaux usées (tels que puits, fosses"
+  },
+  {
+   "s": "other",
+   "art": "3.1",
+   "v": "Temporary buildings put up during construction are not subject to the by-law if they are no danger to workers or the public. They must be demolished or removed within thirty (30) days of the end of the work, and none may be used as a dwelling unless specifically fitted out for it.",
+   "q": "Tels bâtiments doivent être démolis ou enlevés dans les trente (30) jours qui suivent la",
+   "t": [
+    {
+     "p": "temporary-building.removed",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after the work ends",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "3.2",
+   "v": "Using or fitting out railway cars, buses, truck boxes or other disused vehicles of the same kind is prohibited for all purposes across the municipality. No rule on building shapes otherwise.",
+   "q": "L’usage ou l’aménagement des wagons de chemin de fer, d’autobus, de boîtes de",
+   "t": [
+    {
+     "p": "building-shape.vehicles-as-buildings",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3",
+   "v": "Every owner must keep a building in good repair and clean, as to appearance, safety and hygiene; failing that, council or the permits officer may take the measures the by-law or the law provide.",
+   "q": "Tout propriétaire d’un bâtiment devra le maintenir en bon état de conservation et de"
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.4",
+   "v": "Every building must have continuous foundations of stone, of concrete or cement blocks, of concrete or of treated wood, or sit on piers of stone, concrete, brick or wood, or on a concrete slab. Where a building is on piers of concrete, brick or wood, the gaps between piers must be closed by a lattice or another authorized finish material.",
+   "q": "Tout bâtiment doit avoir des fondations continues de pierre, de béton ou de blocs de",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation of stone, concrete, concrete or cement block or treated wood",
+      "piers of stone, concrete, brick or wood",
+      "concrete slab"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-type.gaps-between-piers-closed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building on piers of concrete, brick or wood"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.4",
+   "v": "Materials for continuous foundations: stone, concrete, concrete or cement blocks, or treated wood. No thickness or depth is given.",
+   "q": "ciment, de béton ou de bois traité ou être assis sur des piliers de pierre, de béton, de",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "stone",
+      "concrete",
+      "concrete or cement block",
+      "treated wood"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.4",
+   "v": "Allowed. Concrete or cement blocks are named among the materials for continuous foundations.",
+   "q": "des fondations continues de pierre, de béton ou de blocs de\nciment",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.4",
+   "v": "No foundation may be higher than 1.6 metres above finished ground level in the front yard.",
+   "q": "Toute fondation ne peut avoir une hauteur supérieure à 1,6 mètre au-dessus du niveau",
+   "n": 1.6,
+   "t": [
+    {
+     "p": "foundation-exposed",
+     "op": "<=",
+     "val": 1.6,
+     "unit": "m above finished ground",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "front yard"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.5",
+   "v": "Every owner of a property served by a municipal sewer must install a safety valve, flap or check valve on the horizontal branches that carry away waste water, in conformity with the National Building Code and/or the Plumbing Code, and keep it working at all times. Otherwise the City is not liable for backup damage.",
+   "q": "un réseau municipal d’égout, doit installer une soupape de sûreté, clapet ou",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "property served by a municipal sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.6",
+   "v": "Anyone planning to build must first get from the permits officer the minimum floor elevation relative to the street and/or municipal services. The level of every ground floor must be at least 0.30 metre above the final level (existing or planned) of the street in front.",
+   "q": "Le niveau de tout plancher de rez-de-chaussée doit être d’au moins 0,30 mètre",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "floor-above-street",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m above the final street level in front",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "ground floor"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.7",
+   "v": "Radio and television antennas must be installed to the manufacturer's recommendations and the applicable regulations, with their supports kept safe.",
+   "q": "Les antennes de radio et de télévision doivent être installées selon les recommandations"
+  },
+  {
+   "s": "other",
+   "art": "3.8, 3.9",
+   "v": "Fences must be built to resist frost heave and wind and kept in good condition. Wrought metal or ornamental iron fences need rust-proof paint; solid wood fences need water-repellent paint or stain or factory-treated wood. Prohibited fence materials: metal or sheet metal panels not prepainted and factory-baked; plywood and chipboard panels; solid wood boards less than 2.0 cm thick; wire mesh that is not galvanized, anodized or equivalently factory-treated. Fence walls must be of masonry made of ornamental materials on stable, well-drained concrete foundations.",
+   "q": "Les planches de bois massif d’une épaisseur inférieure à",
+   "t": [
+    {
+     "p": "fence.board-thickness",
+     "op": ">=",
+     "val": 2.0,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "solid wood fence boards"
+     }
+    },
+    {
+     "p": "fence.material",
+     "op": "not-in",
+     "val": [
+      "unpainted metal or sheet metal panels",
+      "plywood and chipboard panels",
+      "untreated wire mesh"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.10",
+   "v": "Only four kinds of structure count as a retaining wall: gabion wall, reinforced concrete wall, crib wall and wall of factory-made retaining blocks. Each has construction rules: gabions on a footing of aggregate below the erodible level with a geotextile membrane behind and under; reinforced concrete resistant to frost, on a reinforced footing resting below frost (more than 1.0 metre), with drainage behind and through the wall; crib walls of pressure-treated wood on stable ground below frost (more than 1.0 metre), drained, with a geotextile and anchored back; retaining blocks on a compact footing with a geotextile and drainage. The maximum height of a retaining wall, in the front, side or rear yard, is 3.0 metres; it may be raised to 5.0 metres if a construction plan is prepared by an engineer who is a member of the Ordre des ingénieurs du Québec and the work follows it. A deficient wall must be repaired immediately.",
+   "q": "latérale ou arrière, est fixée à 3,0 mètres",
+   "n": 3,
+   "t": [
+    {
+     "p": "retaining-wall.height",
+     "op": "<=",
+     "val": 3.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "up to 5.0 m with a construction plan prepared by an engineer"
+    },
+    {
+     "p": "retaining-wall.height",
+     "op": "<=",
+     "val": 5.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "with an engineer's construction plan"
+     }
+    },
+    {
+     "p": "retaining-wall.type",
+     "op": "in",
+     "val": [
+      "gabion wall",
+      "reinforced concrete wall",
+      "crib wall",
+      "retaining-block wall"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "retaining-wall.footing-depth",
+     "op": ">=",
+     "val": 1.0,
+     "unit": "m (strictly more than 1.0 m, below frost)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "reinforced concrete walls and crib walls"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.1",
+   "v": "Every unoccupied or unfinished construction must be closed or barricaded after prior notice from the municipality, subject to the article on dangerous constructions.",
+   "q": "Toute construction inoccupée ou inachevée doit être close ou barricadée après avis",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after notice from the municipality"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.2, 4.3",
+   "v": "The repair or rebuilding of a building destroyed, dangerous or having lost at least half its assessed value through fire or another cause must be done in conformity with this by-law, the zoning by-law and any other law, regulation or code in force at that time. Where a construction may endanger people or has lost more than half its assessed value by age, fire or explosion, the Superior Court may, on application by the municipality or any interested person, order the work needed or, failing another remedy, demolition. The by-law sets no delay of its own.",
+   "q": "perdu au moins la moitié de sa valeur portée au rôle d’évaluation par suite d’un",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.4",
+   "v": "Unused foundations of a building burned, otherwise destroyed or moved must be surrounded by a solid fence at least 2.0 metres high. Within twelve (12) months of the fire, demolition or move, they must be razed and the cellar filled. If council judges public safety is at risk, it may ask the court for authorization to do the protective work at the owner's cost.",
+   "q": "devront être entourées d’une clôture non ajourée d’au moins 2,0 mètres de hauteur",
+   "n": 2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2.0,
+     "unit": "m (solid fence)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations of a burned, destroyed or moved building"
+     }
+    },
+    {
+     "p": "excavation-fence.foundations-razed",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the fire, demolition or move",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.2",
+   "v": "Fines: for an individual, $100 to $1,000 on a first offence and $200 to $2,000 on a repeat offence; for a legal person, $200 to $2,000 and $300 to $4,000. Each day of a continuing offence is a separate offence.",
+   "q": "Pour une première infraction, d’une amende minimale de 100 $ et"
+  }
+ ],
+ "notes": "Read from the copy the City publishes (19 pages), signed and with the mayor's and clerk's certificate of dates. 'Dernière édition' of the National Building Code is as printed: the by-law does not say whether that means the latest edition at adoption or whichever edition is latest at the time of the work. Article 3.4 applies to 'every building', with no distinction between main and accessory buildings. The by-law has no fortification article and so no rule on cameras, gates or outdoor lighting; it also has no rule of its own on foundation depth, sump pumps, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, bedroom windows, guards, ceiling heights, wood stoves or chimneys, cladding materials, insulation, mobile homes, factory-built homes, flood zones, snow guards, water-saving fixtures, street numbers, a deadline to finish the exterior or minimum house size."
+}

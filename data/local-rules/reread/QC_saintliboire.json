@@ -1,0 +1,660 @@
+{
+ "key": "QC|saintliboire",
+ "doc": "Règlement de construction numéro 363-23, Municipalité de Saint-Liboire (MRC des Maskoutains; prepared by Métivier Urbanistes conseils, 2023)",
+ "adopted": "Draft adopted 7 November 2023; public consultation 28 November 2023; in force 19 March 2024, as far as the date block can be read (its lines came out of order in the conversion). Repeals by-law 88-97",
+ "read_on": "2026-12-25",
+ "pages": 15,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2, 4",
+   "v": "No building code is adopted or named anywhere in the by-law. Its own standards are the eight articles of Article 4, the fortification rules and the mobile home rules. Where the construction, zoning and subdivision by-laws conflict, the zoning by-law prevails.",
+   "q": "La réglementation particulière sur la construction prescrit les dispositions régissant la construction",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1",
+   "v": "No. The by-law names no code; the building inspector applies only the by-law's own provisions.",
+   "q": "Le fonctionnaire municipal désigné par le Conseil municipal est chargé d'appliquer le présent",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3, 2.4",
+   "v": "An owner who plans to put up a main building along a street must have the property staked. A location plan prepared by a land surveyor must be given to the building inspector as soon as the permanent foundations are poured; agricultural buildings are excepted, as are gazebos, pergolas and accessory buildings without a permanent foundation, and enlargements where an existing plan or certificate is enough.",
+   "q": "Un plan de localisation préparé par un arpenteur-géomètre doit être remis, à l'inspecteur des",
+   "t": [
+    {
+     "p": "location-plan-after-foundations",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings on permanent foundations"
+     },
+     "except": "agricultural buildings; gazebos, pergolas and accessory buildings without a permanent foundation; enlargements already covered by a plan or certificate"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3",
+   "v": "The owner or contractor must keep the permit or authorization posted where it is clearly visible from the street for the length of the work, and tell the building inspector in writing of any change to the plans and specifications.",
+   "q": "Faire en sorte que le permis et/ou le certificat d'autorisation soit affiché à un endroit bien"
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.1",
+   "v": "Any building burned or otherwise destroyed or become dangerous, having lost at least half its assessed value, must be demolished or repaired at the latest six (6) months after the event, to the by-laws in force at that time and the zoning rules on acquired rights.",
+   "q": "moitié de sa valeur portée au rôle d'évaluation, doit être démoli ou réparé au plus tard six (6) mois",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.demolish-or-repair",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the event",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building that lost at least half its assessed value"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.1",
+   "v": "Every unoccupied or burned building must be closed or barricaded: barricaded with panels or planks to prevent any access to the building.",
+   "q": "Tout bâtiment inoccupé ou incendié doit être clos ou barricadé de la façon suivante",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.1",
+   "v": "Foundations of an unoccupied or burned building must be surrounded by a safety fence at least 1.2 metres high, with no gap between its parts or under it that would let through a sphere 8 cm or more in diameter. Unused foundations may not stay in place for more than twelve (12) months; after that the foundation must be demolished and the excavation filled and levelled.",
+   "q": "Les fondations doivent être entourées d'une clôture sécuritaire d'au moins 1,2 mètres",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations of an unoccupied or burned building"
+     }
+    },
+    {
+     "p": "excavation-fence.max-gap",
+     "op": "<=",
+     "val": 8,
+     "unit": "cm (strictly less than 8 cm)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.foundations-demolished",
+     "op": "<=",
+     "val": 12,
+     "unit": "months unused",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.2",
+   "v": "Every main building must be built on permanent concrete foundations. A cottage may however be built on treated wood foundations or on piers, but only in the resort (villégiature) zones shown on the zoning plan.",
+   "q": "Tout bâtiment principal doit être construit sur des fondations permanentes de béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "permanent concrete foundation"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "cottages in resort zones (treated wood foundations or piers)"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "4.2",
+   "v": "Foundations of a main building must be of concrete; the text does not say 'poured' and gives no thickness or depth.",
+   "q": "Il est toutefois permis d'ériger un chalet sur des fondations de bois traité ou sur des piliers",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "cottages in resort zones"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.2",
+   "v": "Not addressed by name. The article requires 'permanent concrete foundations'; whether that admits concrete block reads two ways (poured concrete only, or concrete including concrete masonry), so no test is recorded.",
+   "q": "sur des fondations permanentes de béton"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.3",
+   "v": "A check valve must be installed on all horizontal branches of every fixture installed in a cellar or basement, including the floor drain, holding pit, interceptor, tank and any other trap there. It must be kept working and be installed inside the building where it is easy to reach and maintain.",
+   "q": "Une soupape de retenue doit être installée sur tous les branchements horizontaux de tout",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches of fixtures in a cellar or basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.4",
+   "v": "Septic work on lots without a sanitary sewer must follow the provincial regulation on waste water disposal for isolated dwellings (Q-2, r.22).",
+   "q": "Les travaux d'installations septiques devront se faire conformément au règlement provincial"
+  },
+  {
+   "s": "site-fence",
+   "art": "4.5, 4.6",
+   "v": "During construction no rubbish, disordered materials or fire-spreading substances may be left on the lot, and materials that could blow away must be removed. Every construction or demolition project needs a container for debris. Site equipment must be removed within seven (7) days of the end of the work. Where work is done less than two metres from the right-of-way of the public road, the site must be closed off on the street side.",
+   "q": "Lorsque les travaux sont exécutés à moins de deux mètres (2 m) de l'emprise de la voie",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work strictly less than 2 m from the road right-of-way"
+     }
+    },
+    {
+     "p": "site-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction or demolition project"
+     }
+    },
+    {
+     "p": "site-equipment.removed",
+     "op": "<=",
+     "val": 7,
+     "unit": "days after the work ends",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "4.7",
+   "v": "The level of every cellar or basement must be at least thirty centimetres (30 cm) above the crown of the sewer pipes in place (sanitary and storm) where connections are by gravity; otherwise there must be a suitable pumping system. Where there is a drainage ditch, the cellar or basement level must be at least 30 cm above the bottom of the ditch at the front of the lot.",
+   "q": "Le niveau de toute cave ou de tout sous-sol doit excéder d'au moins trente centimètres (30 cm)",
+   "n": 30,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the crown of the sewer pipes",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement, gravity connection"
+     },
+     "except": "a suitable pumping system where connections are not by gravity"
+    },
+    {
+     "p": "floor-above-ditch",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the bottom of the front ditch",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement, lot with a drainage ditch"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "4.7",
+   "v": "Where sewer connections are not by gravity, there must be a suitable pumping system. No general sump pump rule is given.",
+   "q": "se font par gravité. Dans les autres cas, il doit y avoir un système de pompage approprié",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellar or basement where sewer connections are not by gravity"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "4.8",
+   "v": "Where two buildings are contiguous, they must be separated by a fire wall of concrete with a minimum resistance of four hours, and no opening may be made in that wall. The article makes no exception for houses.",
+   "q": "ayant une résistance minimale de quatre heures et aucune ouverture ne doit être pratiquée",
+   "n": 4,
+   "t": [
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 4,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "wall between two contiguous buildings"
+     }
+    },
+    {
+     "p": "party-wall.material",
+     "op": "in",
+     "val": [
+      "concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "wall between two contiguous buildings"
+     }
+    },
+    {
+     "p": "party-wall.openings",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "wall between two contiguous buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "5.1, 5.2, 5.4",
+   "v": "Any material or assembly meant to armour, fortify or protect any type of building against gunfire, explosions, vehicle impact, assault or violent impact is forbidden for buildings of every use group, except: public-authority establishments such as fire stations, penitentiaries, police stations and prisons; financial institutions; exchange offices (not pawn or consignment businesses); service buildings of a quarry storing explosives; jewellery stores; shelters for victims of violence; municipal, government or para-government services; automated teller machines. Forbidden in particular: bullet- or blast-resistant glass, glazing or panels in windows and doors; steel protection shutters; armoured or specially reinforced steel doors; walls of armoured steel or specially reinforced; metal grilles or bars in doors and windows or any other part of a building, except basement or cellar windows and the ground-floor doors and windows of a jewellery store or fur store or warehouse; observation and surveillance posts on a roof and watchtowers. The chapter applies to existing constructions too: they have at most six (6) months to conform, and no acquired right is recognized.",
+   "q": "un délai maximal de six (6) mois est accordé pour rendre conforme en tout point la construction",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public-authority establishments such as fire stations, penitentiaries, police stations and prisons; financial institutions; exchange offices (not pawn or consignment businesses); service buildings of a quarry storing explosives; jewellery stores; shelters for victims of violence; municipal, government or para-government services; automated teller machines"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar windows; ground-floor doors and windows of a jewellery store or fur store or warehouse; the exempt uses"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing constructions"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "5.2 g)",
+   "v": "An image- or motion-capture device, or a night-vision system, may not be installed outside a building whose use is other than commercial, industrial or institutional, except to capture a scene on the front and on one (1) other side of the building.",
+   "q": "bâtiment à usage autre que commercial, industriel ou institutionnel sauf pour capter une",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other side)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "buildings in commercial, industrial or institutional use"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "5.3 a)",
+   "v": "On every residential lot, cottages and mobile homes included: a lamp post more than 2.5 metres high is prohibited. Outdoor lighting by a fixture, adjustable or not, casting a beam of more than one hundred and fifty (150) watts is limited to two (2) such fixtures, installed on the front facade or on the entrance side of the residential building.",
+   "q": "Un lampadaire d’une hauteur de plus de 2,5 mètres est prohibé",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "mobile"
+      ],
+      "where": "property in residential use"
+     }
+    },
+    {
+     "p": "outdoor-lighting.floodlights-over-150W",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "mobile"
+      ],
+      "where": "fixtures of strictly more than 150 W, adjustable or not"
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "5.3 b), c)",
+   "v": "A guardhouse, gate, carriage door, metal grilles or bars, or any other installation meant to control or prevent motor vehicle access by the driveway of a residential lot is prohibited, unless the lot carrying the main building is larger than 10,000 m² or the residence is more than fifty (50) metres from the right-of-way of the public road. Barbed or electrified wire is prohibited for a residential use.",
+   "q": "la résidence soit située à plus de cinquante (50) mètres de l’emprise de la voie publique",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates.vehicle-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "mobile"
+      ],
+      "where": "driveway of a residential lot"
+     },
+     "except": "lot strictly larger than 10,000 m²; residence strictly more than 50 m from the road right-of-way"
+    },
+    {
+     "p": "fence.barbed-or-electrified-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "mobile"
+      ],
+      "where": "residential use"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "6.1 to 6.8",
+   "v": "A foundation under a mobile home may not be more than one metre (1 m) high above the adjacent ground. Without a foundation, a platform must carry the home in all seasons, covered in asphalt or well-packed gravel and graded to drain away. Homes must be anchored and the underside enclosed within sixty (60) days of the authorization; anchors at every corner of the platform, each resisting a pull of at least 2,180 kg. Hitch and running gear must be removed within thirty (30) days of placing the unit, and the skirt closed in the same time; the skirt needs a removable panel at least 90 cm wide and 60 cm high. An annex may not be larger than the home in its dimensions, pass its main facade, or exceed fifty per cent (50%) of its area. Steps, landings and railings are required at all entrances, the steps at least 90 cm wide and of painted wood, concrete, steel or aluminium. No more than one oil tank; drums and barrels as oil tanks are forbidden; oil tanks and gas cylinders go in the side or rear yard.",
+   "q": "Lorsqu'une maison mobile repose sur une fondation, celle-ci ne doit pas avoir plus de un mètre",
+   "n": 1,
+   "t": [
+    {
+     "p": "mobile-homes.foundation-height",
+     "op": "<=",
+     "val": 1,
+     "unit": "m above the adjacent ground",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchor-strength",
+     "op": ">=",
+     "val": 2180,
+     "unit": "kg",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored-and-enclosed",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the authorization",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-delay",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after placing the unit",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.annex-area",
+     "op": "<=",
+     "val": 50,
+     "unit": "% of the home's area",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.step-width",
+     "op": ">=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.oil-tanks",
+     "op": "<=",
+     "val": 1,
+     "unit": "tank",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4",
+   "v": "Fines: at least $300 and at most $1,000 for an individual or $2,000 for a legal person on a first offence; at least $600 and at most $2,000 or $4,000 on a repeat offence. Each day of a continuing offence is a separate offence.",
+   "q": "doit pas excéder, pour une première infraction, mille dollars (1 000 $) si le contrevenant est une"
+  }
+ ],
+ "notes": "Read from the copy the municipality publishes (15 pages), headed 'Métivier Urbanistes conseils 2023'. The by-law refers to the Municipalité régionale de comté des Maskoutains. The block of dates at the front came out of order in the conversion, so the notice of motion and adoption dates could not be matched with certainty; the in-force date of 19 March 2024 is printed. The by-law numbers its chapters 'Article 1' to 'Article 7' and its provisions 1.1, 1.2 and so on; article 5.4 calls its part 'le présent chapitre'. Article 4.1 still carries a reference to the repealed by-law ('#88-97/02-08, 10-03-08'). The by-law has no rule of its own on foundation depth, exposed foundations, accessory building foundations, downspouts, smoke or carbon monoxide alarms, sprinklers, bedroom windows, guards, ceiling heights, wood stoves or chimneys, cladding materials, insulation, building shapes, factory-built homes, flood zones, snow guards, water-saving fixtures, street numbers, a deadline to finish the exterior or minimum house size."
+}

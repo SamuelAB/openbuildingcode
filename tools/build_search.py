@@ -94,7 +94,7 @@ def towns(prov):
 
 def pages():
     for _, _, items in MENU + [('', '', [CTA])]:
-        for href, _, label in items:
+        for href, _, label in (i[:3] for i in items):
             if href == 'search.html':
                 continue
             s = open(os.path.join(ROOT, href), encoding='utf-8').read()

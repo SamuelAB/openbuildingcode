@@ -1,0 +1,610 @@
+{
+ "key": "QC|plessisville",
+ "doc": "Règlement 1705 de construction (consolidated copy including amendments 1740, 1784, 1832, 010-25 and 011-26)",
+ "adopted": "6 March 2018; amended 2019, 2021, 2023, 24 March 2025 and 11 May 2026",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 60,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1",
+   "v": "Part 9 of the 'Code de construction du Québec, Chapitre 1 - Bâtiment, et Code national du bâtiment - Canada', with its Supplement, forms part of the by-law so far as it does not conflict with the by-law's own articles. The consolidated copy prints the year as '2010 (2015)', which looks like an amendment mark replacing one year with the other; the copy does not say which now applies. Later amendments to the code become part of the by-law and take effect on the date the council sets by resolution.",
+   "q": "La partie 9 du « Code de construction du Québec, Chapitre 1- Bâtiment, et Code national du bâtiment -",
+   "n": 2015
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1, 1.1.8",
+   "v": "Yes, through Part 9. The by-law makes Part 9 of the code (the part for houses and small buildings) part of itself, and applies to every construction put up in the town. Only Part 9 is adopted, not the rest of the code.",
+   "q": "du présent règlement comme s’il était récité au long pourvu qu’il n’y ait pas incompatibilité avec les",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4.1, 3.4.2",
+   "v": "The main façade of a main building visible from a road or public space must have a minimum share of windows, counting at least one door: 20% for residential buildings, 15% for commercial and service, 5% for industrial, 15% for recreation and community. For non-residential uses, simulated windows may make up to 50% of the total. The wall of a garage built into the main building is left out of the calculation. Where a building has several uses, the lowest share applies.",
+   "q": "| résidentiel (R) | 20% |",
+   "t": [
+    {
+     "p": "front-facade.window-share",
+     "op": ">=",
+     "val": 20,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "main façade visible from a road or public space"
+     },
+     "except": "wall of a garage built into the main building is excluded"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.1",
+   "v": "Every main building must have continuous foundations of monolithic concrete poured in place. For housing uses, the foundations must be continuous, of monolithic poured concrete with suitable footings, and have a compressive strength of at least 15 MPa at 28 days. Piles are allowed for an extension of a main building in the rear or side yard of less than 50% of the original building's total area, on a signed opinion from a competent member of a professional order that the piles can carry the structure. A carport, glazed sunroom or accessory building attached to a main building may rest on piles.",
+   "q": "Tout bâtiment principal doit avoir des fondations continues de béton monolithe coulé en place. Dans le",
+   "n": 15,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "continuous monolithic concrete poured in place",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "piles for a rear or side extension of less than 50% of the original building, with a professional’s signed opinion"
+    },
+    {
+     "p": "foundation.concrete-strength",
+     "op": ">=",
+     "val": 15,
+     "unit": "MPa",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.1",
+   "v": "Not allowed for a main building: the foundations must be continuous monolithic concrete poured in place. Concrete block is not named, and no exception for existing block foundations is stated.",
+   "q": "cas des usages du groupe « Habitation (H) », les fondations doivent être continues et constituées de",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "4.1",
+   "v": "On the façade of any building, the foundations must not show for more than 120 centimetres above ground level. The space under a construction built on piles must be fully closed so it is not visible from the street, with opaque cladding of a quality like the main building's.",
+   "q": "En façade de tout bâtiment, les fondations ne doivent pas être apparentes sur plus de 120 centimètres",
+   "n": 120,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 120,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "façade"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.2, 4.3, 4.17, 4.18",
+   "v": "A dwelling in a basement must have a kitchen sink, a washbasin, a bath or shower and a toilet. Rooftop constructions visible from public roads must be clad like the main building. Any construction under a public or private garage is forbidden unless there is a structural slab approved by an engineer. No construction may be built or repaired with defective materials or materials of lower quality than those ordinarily used.",
+   "q": "Toute construction est interdite sous un garage public ou privé à moins qu’une dalle structurale ne soit"
+  },
+  {
+   "s": "building-shape",
+   "art": "4.4, 4.5, 4.14, 4.26",
+   "v": "Any chimney or flue projecting from an exterior wall must be clad in stone, brick, stucco, wood, vinyl, aluminium or enamelled steel siding, fibre-cement panels or an equivalent; an uncovered prefabricated flue is prohibited on the main façade. An open outside stair to any storey other than the ground floor is forbidden on the front and side façades, except on buildings that existed when the by-law took effect, where emergency stairs and a second-access stair are allowed on side or rear façades. Any electrical service entrance, meter included, is prohibited on the front wall of a main building.",
+   "q": "Tout escalier extérieur ouvert conduisant à tout étage autre que le rez-de-chaussée est interdit sur les",
+   "t": [
+    {
+     "p": "exterior-stair.front-or-side-facade",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open stair to a storey above the ground floor"
+     },
+     "except": "existing buildings: emergency or second-access stairs on side or rear façades"
+    },
+    {
+     "p": "electrical-entrance.on-front-wall",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "4.6",
+   "v": "Not banned. Every modular, sectional or factory-built residential building must hold a certificate issued by the Canadian Standards Association.",
+   "q": "Tout bâtiment résidentiel modulaire, sectionnel ou usiné doit être détenteur d'un certificat émis par",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.7",
+   "v": "A check valve must be installed on every horizontal or vertical branch of any plumbing fixture installed in a cellar, a basement, or a ground floor that is below street level, including the floor drain, retention pit, interceptor, tank and any other trap there.",
+   "q": "Une soupape de retenue ou un clapet anti-retour doit être installé sur tous les branchements horizontaux",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fixtures in a cellar, basement, or ground floor below street level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "4.8, 4.23",
+   "v": "Where public sewers are separate, sanitary and storm water must be carried in separate systems connected to the sanitary and storm sewers, with the storm sewer to the left of the sanitary one looking toward the street from the building site. Clean-out risers must be provided on French drains so they can be maintained.",
+   "q": "Dans un système séparatif d'égouts publics, les eaux sanitaires et pluviales doivent être canalisées",
+   "t": [
+    {
+     "p": "sewer-connection.separate-sanitary-and-storm",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "street with separate sewers"
+     }
+    },
+    {
+     "p": "foundation-drain.clean-outs",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "4.9",
+   "v": "Across the whole town, the downspouts carrying water from roof gutters must discharge onto the ground so that as much roof water as possible soaks in; dry wells may be used. Downspouts running down to the foundation drain are prohibited, as are downspouts emptying directly into a sunken garage ramp.",
+   "q": "Les colonnes qui descendent jusqu'au drain de fondation sont prohibées et doivent être installées en",
+   "t": [
+    {
+     "p": "downspouts.onto-ground",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "4.10, 4.11",
+   "v": "Where work is done less than 2 metres from the public right-of-way, the site must be closed off on the street side. No fence height is given. A container for debris is required for every construction or demolition project; site equipment must be removed within 7 days after the work ends. With the town's authorization a street may be used for materials, over at most one third of its width, stacked no higher than 1.80 m, and cleared within 3 days after the work ends.",
+   "q": "Lorsque les travaux sont exécutés à moins de deux mètres (2 m) de l'emprise de la voie publique, tout",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 2 m from the public right-of-way"
+     }
+    },
+    {
+     "p": "site.waste-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "4.12",
+   "v": "Exterior wood surfaces of any building must be protected from the weather by paint, varnish, oil or a recognized exterior finish; cedar is exempt. Metal surfaces must be painted, enamelled, anodized or treated in an equivalent way. The by-law has no list of permitted or banned cladding materials.",
+   "q": "Les surfaces extérieures en bois de tout bâtiment doivent être protégées contre les intempéries par de"
+  },
+  {
+   "s": "finish-deadline",
+   "art": "4.13",
+   "v": "The exterior finish of every building must be completed within 12 months of the date the building permit was issued.",
+   "q": "La finition extérieure de tout bâtiment doit être complétée dans un délai de douze (12) mois à partir de",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "4.19",
+   "v": "Any material or assembly meant to armour a building, or part of one, used for residential, commercial or service purposes against gunfire or explosives is prohibited across the town. In particular: bulletproof glass in windows and doors; steel protective shutters; armoured or specially reinforced doors; and walls or an observation tower of reinforced concrete or armoured steel. This does not apply to buildings used for banking, public security, or commercial or industrial storage of explosives. Bars on windows are not mentioned.",
+   "q": "bâtiment ou d’une partie de bâtiment à usage résidentiel, commercial et de service, contre les projectiles",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ]
+     },
+     "except": "banking, public security, commercial or industrial storage of explosives"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "4.20",
+   "v": "A lamp post more than 2.5 metres high is prohibited on a property in residential use. No wattage or direction rule is given.",
+   "q": "Un lampadaire d’une hauteur de plus de 2,5 mètres est prohibé sur une propriété à usage résidentiel.",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "4.21",
+   "v": "A guardhouse, gate, carriage gate or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a residential lot is prohibited, unless the lot of the main building is larger than 10,000 square metres or the house is more than 30 metres from the public right-of-way, and the installation is more than 6.0 metres from the street right-of-way. Amended 2019 and 2026.",
+   "q": "que la résidence soit située à plus de 30 mètres de l’emprise de la voie publique et que ces installations",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates.vehicle-access-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "lot larger than 10,000 m2 or house more than 30 m from the public right-of-way, with the installation more than 6 m from the street right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "4.22",
+   "v": "Allowed, limited by what they capture. No image-capture device or night-vision system may be installed and used outside a building with a use other than commercial, industrial or public, except to capture a scene on the front or on one side of the building. No number of cameras is set.",
+   "q": "public, sauf pour capter une scène en façade ou sur un côté du bâtiment.",
+   "n": 1,
+   "t": [
+    {
+     "p": "cameras.scene",
+     "op": "in",
+     "val": [
+      "front of the building",
+      "one side of the building"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "4.24",
+   "v": "Prohibited insulation materials: urea-formaldehyde foam, sawdust and wood shavings. No R-value is set by the by-law itself.",
+   "q": "Les matériaux isolants suivants sont prohibés :",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "4.25",
+   "v": "A building whose roof can shed snow or ice toward a public space must have a device solidly fixed to the building that stops the snow or ice from falling.",
+   "q": "Un bâtiment, dont le toit peut causer des chutes de neige ou de glace vers un espace public, doit être",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof that can shed snow or ice toward a public space"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.1, 5.2",
+   "v": "Any construction that is abandoned, unfinished, burned, damaged, dilapidated or destroyed in whole or part and is a safety risk must be closed or barricaded with plywood panels or an equivalent. Damaged, dilapidated or partly destroyed buildings must be repaired or demolished and the site fully cleaned; if the owner does not comply with a notice, the town may go to court, where a judge may order the work or, failing any other remedy, demolition at the owner's cost. No number of days is set in the by-law.",
+   "q": "en partie et présentant un risque pour la sécurité doit être close ou barricadée au moyen de panneaux",
+   "t": [
+    {
+     "p": "damaged-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.2",
+   "v": "Unoccupied or unfinished constructions must be properly closed or barricaded. Unused foundations may not stay in place more than six (6) months; past that time the owner must give the officer a schedule of the work planned to carry on.",
+   "q": "Les fondations non utilisées ne peuvent demeurer en place plus de six (6) mois. De même, les",
+   "n": 6,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "owner files a schedule to carry on the work"
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.2, 8.2, 8.3",
+   "v": "Any open cellar or basement foundation other than that of a building under construction must be surrounded by a fence at least 2 m high that completely prevents access. The sentence ends 'unless the work in progress is interrupted for a period of thirty (30) days, consecutive or not', which reads as if the fence were not needed when work stops; the wording is recorded as printed and not resolved. After a demolition the foundations must be removed, the excavation filled with rot-proof material (never demolition debris) and covered with at least 150 mm of topsoil; excavations may stay open while a permit for a new building is valid or applied for, if fenced at least 1.80 m high.",
+   "q": "cours de construction doit être entourée d’une clôture d’une hauteur minimum de deux mètres (2 m)",
+   "n": 2
+  },
+  {
+   "s": "mobile-homes",
+   "art": "7.1 to 7.6",
+   "v": "A mobile home must rest on a temporary base no more than 1.2 m high, measured from the top of the ground floor to the adjacent ground. It needs a platform able to carry its load in all seasons, compacted gravel under it, and ground graded to drain away from the platform. It must be anchored at every corner, and its underside enclosed, within 30 days of the certificate of authorization; hitch and running gear must be removed within 30 days of placement. The skirt needs a removable panel at least 90 cm wide and 60 cm high. Steps, landings and railings are required at every entrance, the steps at least 90 cm wide.",
+   "q": "Une maison mobile doit reposer sur une assise temporaire. Celle-ci ne doit pas avoir plus d’un mètre",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "mobile-homes.floor-above-ground",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.step-width",
+     "op": ">=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "8.1, 8.4 to 8.9",
+   "v": "Demolition, once begun, must continue without interruption. Burning debris on site is forbidden. Glass must be removed first; walls come down storey by storey from the top; debris must be watered and lowered by crane, cable or closed chute, and chutes must have stop gates so materials do not fall freely more than 8 metres.",
+   "q": "descente des matériaux ou des débris d’une hauteur de plus de huit (8) mètres. La base de la chute doit"
+  },
+  {
+   "s": "other",
+   "art": "6.1 to 6.5",
+   "v": "Fuel businesses: combustible waste goes in a covered metal container emptied weekly; fuelling must take place on private property; greasing, repairs and washing must be done in an enclosed room; oil and grease pits may never be connected to public sewers; pumps must stand on a concrete island protected from vehicles.",
+   "q": "Les fosses de récupération d'huile et de graisse ne doivent en aucun cas être raccordées et se déverser"
+  },
+  {
+   "s": "other",
+   "art": "2.3.2",
+   "v": "Fines: 200 $ to 600 $ for a person and 300 $ to 900 $ for a company; each day of a continuing offence counts separately.",
+   "q": "1º une amende minimale de 200 $ et maximale de 600 $ pour une personne physique;"
+  }
+ ],
+ "notes": "The copy read is an information copy that says to contact the town clerk for an official one; it lists amendments up to by-law 011-26 of 11 May 2026. Many articles are marked repealed (1.1.4 to 1.1.7, 1.2, 2.1, 3.4.3, 4.15, 4.16, 4.27, 7.4, 7.7). The code year is printed as '2010 (2015)'. The by-law has no rule of its own on foundation depth, smoke alarms, sprinklers, party walls, guards or ceiling heights; those would come from Part 9 of the code it adopts."
+}

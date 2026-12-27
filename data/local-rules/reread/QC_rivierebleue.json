@@ -1,0 +1,642 @@
+{
+ "key": "QC|rivierebleue",
+ "doc": "Règlement de construction numéro 2015-366",
+ "adopted": "Adopted and in force 6 July 2015 (draft adopted 2 September 2014); the amendment table in the copy read is empty",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 48,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1, 2.2",
+   "v": "No code is adopted by the by-law. It applies only to buildings exempt from Chapter I of the Quebec Construction Code under the provincial regulation, and says the municipality 'cannot be held responsible for the quality of a work'. The contractor, or the owner where there is none, is responsible for quality under the Civil Code and must make sure the applicable provisions of the Construction Code are followed. The Code is named again as the standard for foundations and for water connections.",
+   "q": "La Municipalité ne peut être tenue responsable de la qualité d’un ouvrage.",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1",
+   "v": "Only buildings exempt from Chapter I of the Quebec Construction Code, which include most houses, are subject to this by-law. The by-law does not apply a code to them as a whole.",
+   "q": "Seuls les bâtiments exemptés de l’application du chapitre I du",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.4",
+   "v": "Every main building, and every accessory building integrated with it, must have a foundation of uniform poured concrete, or of a concrete and steel combination, built to the standards of the Construction Code, except floating foundations and rafts. Foundations made of piers are prohibited, except for the enlargement of a main building that already stands on blocks or piers, a mobile home, a cottage, a tourist or resort complex (small cottages, cabins), and a forest or recreational camp or shelter.",
+   "q": "doit être doté d’une fondation faite de béton coulé et uniforme, ou d’une combinaison",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete and steel",
+      "floating slab",
+      "raft"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and accessory buildings integrated with them"
+     },
+     "except": "blocks or piers for an enlargement of a building already on them, mobile homes, cottages, resort cabins, camps and shelters"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.4",
+   "v": "Foundations made of piers and of concrete blocks are prohibited. Blocks or piers are allowed for the enlargement of a main building that already has a block or pier foundation, a mobile home, a cottage, a tourist or resort complex, and a forest or recreational camp or shelter.",
+   "q": "béton sont prohibées.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and accessory buildings integrated with them"
+     },
+     "except": "enlargement of a building already on blocks or piers, mobile homes, cottages, resort cabins, camps and shelters"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.4",
+   "v": "Deep enough to avoid damage by frost or other effects; no figure is given. Floating foundations and rafts are excepted.",
+   "q": "pour éviter qu’elle soit endommagée par l’effet du gel ou d’autre effets, à l’exception des"
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "2.5",
+   "v": "No height limit. The visible part of a poured concrete foundation must be parged, covered with an exterior cladding that is not prohibited, painted uniformly, or hidden by plants.",
+   "q": "La partie apparente d’une fondation de béton coulé doit être recouverte de crépi, être",
+   "t": [
+    {
+     "p": "foundation-exposed.finished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.6",
+   "v": "For every building served by a municipal sewer, a check valve must be installed on the main horizontal branch between the last fixture served and the sewer connection, or on every horizontal branch receiving a fixture's wastewater, inside the building, accessible and kept in working order. Buildings already built had 12 months from the coming into force to conform. Separately, no check valve may be installed on a building drain (article 2.12).",
+   "q": "doit être installée sur le branchement horizontal principal entre le dernier appareil",
+   "n": 12,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings served by a municipal sewer"
+     }
+    },
+    {
+     "p": "backwater-valve.existing-conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings already built, from the coming into force"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "2.7",
+   "v": "Water connections must conform to Chapter III of the Construction Code. Between the building and the service entry: a 150 millimetre bed of compacted stone under the pipe; storm sewer entries of SDR-28 plastic pipe 150 millimetres in diameter; domestic sewer entries of SDR-28 plastic pipe 125 millimetres in diameter (larger where needed); water entries of 19 to 50 millimetres in soft type K copper, or of 100 millimetres and more in DR-18 PVC.",
+   "q": "plastique de type S.D.R.-28 d’un diamètre de 125 millimètres. L’entrée pourra",
+   "n": 125,
+   "t": [
+    {
+     "p": "sewer-connection.domestic-pipe-diameter",
+     "op": ">=",
+     "val": 125,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.storm-pipe-diameter",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2.8",
+   "v": "On a lot not served by water and sewer, any construction that may release wastewater must conform to the Environment Quality Act and its regulations. Connection is not ordered in so many words.",
+   "q": "Toute construction dont l’usage ou l’activité est susceptible de produire l’émission, le"
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.9",
+   "v": "At least one smoke detector in every dwelling, and at least one on each storey, basement and cellar where there is more than one level. Every detector must conform to CAN/ULC-S531-02, be in working order, and have a battery supply so it works in a power failure. The rule is not limited to new dwellings.",
+   "q": "Au moins un détecteur de fumée doit être installé dans tout logement. Si un logement",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.battery-supply",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "2.10",
+   "v": "Burglar protection may be installed in the windows and other openings of a basement or cellar, using only steel bars of at most 10 millimetres in diameter, or wrought or welded iron on a frame fixed to the opening. In a bedroom window the protection must be movable so the window can be completely cleared for escape, and must unlock and open from inside without a key or special knowledge. Steel bars in any other exterior wall opening are prohibited (article 2.11).",
+   "q": "fenêtre d’une chambre à coucher, il doit être mobile de manière à ce qu’il soit possible",
+   "n": 10,
+   "t": [
+    {
+     "p": "bedroom-window.bars-openable-from-inside",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "basement or cellar bedroom windows with burglar protection"
+     }
+    },
+    {
+     "p": "fortification.bar-diameter",
+     "op": "<=",
+     "val": 10,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement and cellar openings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.11",
+   "v": "No material or assembly may be used that makes a wall, floor, partition or roof resistant to gunfire, explosions or vehicle impact. Prohibited for any construction: laminated (H-6) bullet-proof glass in doors and windows; steel protection plates; bullet-proof shutters or material resisting explosives or shocks around openings; armoured or specially reinforced steel doors; walls of armoured steel or reinforced concrete designed to resist gunfire, explosives or shocks; an observation tower or surveillance post on a roof not open to the public, or a watchtower; steel bars in an exterior wall opening, other than the basement protection allowed by article 2.10. Exempt: detention centre, financial institution, museum, jewellery store, shelter for victims of violence, lawful storage of substances needing special custody, any use of a public authority, archery and firearms ranges. Existing buildings had 12 months from the coming into force to be rebuilt or altered.",
+   "q": "cloison ou un toit résistant aux projectiles d’armes à feu, aux explosions ou aux impacts",
+   "n": 12,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention centre, financial institution, museum, jewellery store, shelter, lawful storage of special substances, public authority uses, shooting and archery ranges"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement and cellar openings, with bars of at most 10 mm or wrought iron"
+    },
+    {
+     "p": "fortification.conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing buildings, from the coming into force"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.11",
+   "v": "A surveillance camera or night vision system to protect a residential building is prohibited unless it is placed so as to capture only the facades of the building. No number of cameras is set. The exemptions and the 12-month deadline of the fortification article apply.",
+   "q": "bâtiment résidentiel sauf ceux localisés de manière à capter uniquement les",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "cameras.view-beyond-building-facades",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.12, 2.13",
+   "v": "Every basement, cellar or slab must have a drain that is not connected to a septic installation, and no check valve may be installed on a building drain. Every cellar or crawl space must have natural ventilation openings of at least 0.1 square metre for each 50 square metres of its area.",
+   "q": "moins 0.1 mètre carré pour chaque tranche de 50 mètres carrés de surface de cave ou",
+   "t": [
+    {
+     "p": "crawl-space.vent-area-per-50m2",
+     "op": ">=",
+     "val": 0.1,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cellars and crawl spaces"
+     }
+    },
+    {
+     "p": "floor-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basements, cellars and slabs"
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "2.14",
+   "v": "Prohibited for insulating a building: urea formaldehyde foam; sawdust; wood shavings; newspaper and other paper, except paper-fibre or cellulose products certified as thermal insulation; polystyrene granules. No insulation value is set.",
+   "q": "Il est interdit d’utiliser les matériaux suivants pour l’isolation d’un bâtiment :",
+   "t": [
+    {
+     "p": "insulation.banned-materials",
+     "op": "in",
+     "val": [
+      "urea formaldehyde foam",
+      "sawdust",
+      "wood shavings",
+      "uncertified paper",
+      "polystyrene granules"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "2.15",
+   "v": "Every main building must carry its own street number in Arabic numerals, assigned by the designated officer, displayed on a facade facing a public street so it is clearly visible from the street. On a private street, the number must also be posted at the junction of the private and public streets, without blocking visibility, and on the facade facing the private street.",
+   "q": "Tous les bâtiments principaux doivent être identifiés avec un numéro civique distinct en",
+   "t": [
+    {
+     "p": "street-number",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.16",
+   "v": "Any building whose sloped roof may send snow sliding toward a street or lane must have a snow guard firmly attached to the building.",
+   "q": "ruelle, doit être pourvu d'un garde-neige solidement rattaché au bâtiment, de manière à",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roofs that can shed toward a street or lane"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.17 to 2.20",
+   "v": "Every part of a mobile home must be certified to Canadian Standards Association standards. A mobile home installed permanently must be on foundations of the kind allowed for other residential buildings (the article cites 'article 2.7', which is the water connection article; foundations are article 2.4) or on a gravel or asphalt platform that carries it in all seasons without settling. On a platform it must be anchored to the ground by blocks, piers, stilts, jacks or other anchoring devices at every corner; no tension figure is given. The hitch and transport equipment must be removed within 30 days of installation. Any crawl space must be closed within 30 days with panels of the same or similar materials as the home's cladding, or lattice.",
+   "q": "Le dispositif d’accrochage et les équipements servant au transport d’une maison mobile",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.csa-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.21 to 2.27",
+   "v": "Upkeep: the parts of a residence and of any building must be kept in good condition, strong enough for their loads, and repaired or replaced as needed. The envelope (roof, exterior wall, foundation wall) and openings must be watertight. Exterior wood must be fully protected with paint or stain, and paint may not be so chipped that a layer of another colour shows. Anything affected by water infiltration or fire must be cleaned, fully dried or replaced. Balconies, galleries and outdoor stairs must be free of rot and rust, and their structural parts must 'meet the building code'. Exterior surfaces must keep out birds, vermin, rodents and insects, look uniform and not be left without covering.",
+   "q": "Une peinture ne doit pas être écaillée de manière à ce que l’on voie une couche"
+  },
+  {
+   "s": "party-wall",
+   "art": "2.28",
+   "v": "No fire rating or material is set. A semi-detached or row building may not be built without building all the adjoining buildings.",
+   "q": "Il n’est pas permis de construire un bâtiment jumelé ou en rangée sans construire",
+   "t": [
+    {
+     "p": "party-wall.units-built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.29",
+   "v": "An open foundation, other than that of a building under construction, must be surrounded by a fence at least 1.2 metres high. If no building is put up on it within 24 months of its construction, the foundation must be destroyed and the land returned to its natural state. If the owner does not conform within 10 days of the notice of offence, the municipality may do protective work at the owner's cost.",
+   "q": "construction, doit être entourée d’une clôture d’une hauteur minimale de 1,2 mètre.",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.30",
+   "v": "No building may remain unfinished. Any unfinished or unoccupied building, under construction or renovation, whose work has been stopped or suspended for at least 3 months must be closed or barricaded so no one can get in. A construction unfinished and unoccupied when its building permit expires must be closed or barricaded.",
+   "q": "construction ou en rénovation dont les travaux sont arrêtés ou suspendus depuis au",
+   "n": 3,
+   "t": [
+    {
+     "p": "vacant-building.barricaded-after",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after work stops"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.31 to 2.34",
+   "v": "A construction partly destroyed and made dangerous by its dilapidation must be repaired: the owner must apply for a permit within 10 days of the officer's order and start work within 30 days of the permit. After a fire or similar event the officer must wait for the results of any investigation before giving notice. Any building that is worn out, damaged or has lost half its value must be repaired or demolished; a dispute over the valuation goes to three arbitrators whose decision is final. The officer may require repair or upkeep work by written notice with a deadline. If the owner refuses protective work, the Superior Court may authorize the municipality to do it at the owner's cost, secured by a legal hypothec.",
+   "q": "Tout bâtiment vétuste, endommagé ou ayant perdu la moitié de sa valeur, doit être",
+   "n": 10,
+   "t": [
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after the officer's order"
+     }
+    },
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after the permit is issued"
+     }
+    },
+    {
+     "p": "damaged-building.repair-or-demolish-when-value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1, 3.2",
+   "v": "A public street project needs a subdivision permit; ditches, where required, at least 0.30 metre deep and 0.30 metre wide; a roadway with a running surface at least 6.4 metres wide and two shoulders of 1 metre (the text gives the roadway a minimum 'length' of 8.4 metres); a shoulder may be replaced by a sidewalk at least 1 metre wide or a cycle lane at least 2.5 metres wide; a dead-end street must end in a turning area at least 28 metres in diameter. Driveway culverts and ditch piping are governed by a separate municipal by-law.",
+   "q": "ou non, d’une largeur minimale de 6,4 mètres et de deux accotements, revêtus",
+   "t": [
+    {
+     "p": "street.surface-width",
+     "op": ">=",
+     "val": 6.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "public streets"
+     }
+    },
+    {
+     "p": "street.turning-diameter",
+     "op": ">=",
+     "val": 28,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dead-end streets"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the copy on the municipality's site, which is the council minute extract and certified by-law of 6 July 2015 with its public notice; its amendment table is empty. The mobile home article cites 'article 2.7' for foundations, which is the water connection article; recorded as printed. Infractions and fines are set in the permits and certificates by-law (2015-367), not here. The by-law has no rule of its own on carbon monoxide alarms, sprinklers, guards, ceiling height, sump pumps, downspouts, wood stoves, factory-built homes, cladding, building shape, outdoor lighting, driveway gates, finish deadlines, radon or house size."
+}

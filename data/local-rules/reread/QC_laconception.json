@@ -1,0 +1,653 @@
+{
+ "key": "QC|laconception",
+ "doc": "Règlement de construction numéro 23-2024 (administrative compilation, with amendment 16-2025)",
+ "adopted": "Adopted 15 October 2024, in force 3 December 2024; amendment 16-2025 adopted 19 January 2026, in force 23 February 2026",
+ "read_on": "2026-12-25",
+ "pages": 18,
+ "articles": 44,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "11",
+   "v": "The by-law does not adopt a code as its own or say the municipality checks it. It makes the permit applicant responsible for preparing and submitting plans that conform to the Quebec Construction Code, the Quebec Safety Code and the other codes in force under the Building Act. No edition is named.",
+   "q": "préparer et de soumettre des plans conformes au",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code in force (applicant responsible for conforming plans)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "11",
+   "v": "Plans for any permit, houses included, must conform to the Quebec Construction Code; the duty rests on the applicant. The article gives no exemption by building size.",
+   "q": "Il est de la responsabilité du requérant d’une demande de permis ou de certificat de",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "the applicant's responsibility; the by-law does not say the municipality verifies it"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "18 to 21",
+   "v": "A building or construction must rest on: poured concrete walls on a footing, insulated concrete forms included; a monolithic or floating concrete slab on ground; or, for a main building, screw piles or monolithic concrete or steel stilts under at most 30% of the building's footprint. That share may be 100% where the building is outside the urban perimeter and piles avoid blasting, in zone RR-13, or where a flood-proofed foundation is needed in a flood zone. An accessory building or construction may be entirely on screw piles or stilts. Where piles or stilts are under the exterior walls and the space below the floor is more than 0.3 metre, a screen or planting must hide it, except under a second storey (amended by 16-2025).",
+   "q": "béton ou d’acier sur une superficie correspondant à un maximum de 30 % de la",
+   "n": 30,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "insulated concrete forms",
+      "slab",
+      "screw piles",
+      "stilts"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-type.pile-share-of-footprint",
+     "op": "<=",
+     "val": 30,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "100% outside the urban perimeter where piles avoid blasting, in zone RR-13, or for a flood-proofed foundation"
+    },
+    {
+     "p": "foundation-type.pile-skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "space of more than 0.3 m under the floor"
+     },
+     "except": "piles or stilts under a second storey"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "18 to 20",
+   "v": "Concrete block is not among the foundation types listed for a building. It is named only where no foundation is required or allowed: accessory buildings under 25 m², accessory constructions, temporary buildings and 'refuge' accessory buildings may rest on concrete blocks or on wood stilts anchored to concrete blocks.",
+   "q": "blocs de béton ou sur des pilotis de bois ancrés sur des blocs de béton ou des piquets",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, and accessory buildings of 25 m² or more"
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "19, 20",
+   "v": "No foundation is required for accessory buildings with a footprint of less than 25 m², accessory constructions, and temporary buildings and constructions; they may rest on concrete blocks, or on wood stilts anchored to concrete blocks or metal anchor stakes. A foundation is forbidden under a 'refuge' accessory building and under a mobile home.",
+   "q": "Malgré l’obligation générale énoncée à la présente section, une fondation est non requise",
+   "n": 25,
+   "t": [
+    {
+     "p": "accessory-foundation.area-needing-foundation",
+     "op": ">=",
+     "val": 25,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "20, 22",
+   "v": "A mobile home may not be placed on a foundation. It must be anchored so it can resist wind, by a mechanism recommended by a professional when the permit is applied for; no tension figure is given. Wheels, hitches and all other running gear must be removed within 30 days of placing the home on the lot.",
+   "q": "doivent être enlevés dans un délai maximum de 30 jours après la mise en place de la",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchor-recommended-by-professional",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "12",
+   "v": "Cantilevered construction is allowed up to 3 metres deep, measured at right angles from the facade resting on foundations. Beyond 1.5 metre, an engineer must attest the building's structural capacity.",
+   "q": "plan de façade visé reposant sur des fondations, est de 3 mètres ;",
+   "t": [
+    {
+     "p": "cantilever.depth",
+     "op": "<=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cantilever.depth-without-engineer",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "13",
+   "v": "In buildings whose main use is housing, electric garage doors must have an auto-reverse device.",
+   "q": "Pour les bâtiments dont l’usage principal est l’habitation, les portes de garage électriques",
+   "t": [
+    {
+     "p": "garage-door.auto-reverse",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "electric garage doors"
+     }
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "14",
+   "v": "Every chimney must be fitted with a protective screen. No mesh size is given.",
+   "q": "Toute cheminée doit être munie d'un treillis protecteur.",
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "15",
+   "v": "No fire rating or material is set. Main buildings sited as semi-detached or contiguous must be built at the same time.",
+   "q": "Les bâtiments principaux implantés en mode jumelé ou contigu doivent être construits en",
+   "t": [
+    {
+     "p": "party-wall.units-built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "16",
+   "v": "The by-law sets no flood-proofing measures of its own. Work allowed in a flood zone under the zoning by-law must follow the flood-proofing rules of provincial law, in particular the provisional flood-risk regulation (Q-2, r. 32.2) and the two other provincial regulations it names.",
+   "q": "Les constructions, ouvrages et travaux autorisés dans une zone d’inondation en vertu du"
+  },
+  {
+   "s": "fortification",
+   "art": "17",
+   "v": "Fortifying a building or using a fortification element is prohibited, except where a code, law or safety standard requires it, or for a building whose use requires it by the nature of its activities, never a use of the Housing group: for example a financial institution and its cash machines, a research laboratory, a jewellery store, a pharmacy, a police station, a shelter for victims of violence, municipal and government services, cannabis growing and processing. When such a use ends, the elements must be dismantled when a new use that does not need them occupies the building; a vault may stay. Fortification elements are: protection plates of metal or other material; laminated or other bullet-proof glass or material near or in windows or doors; bullet-proof or blast-resistant shutters and curtains; armoured or specially reinforced doors; an observation tower. Window bars are not named.",
+   "q": "La fortification d’un bâtiment ou l’utilisation d’élément de fortification est prohibée sauf dans",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ]
+     },
+     "except": "uses that require it by the nature of their activities, or where a code or law requires it"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "17",
+   "v": "No rule. The fortification article does not mention cameras, lighting or gates.",
+   "q": "2. Une tour d’observation.",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23",
+   "v": "Green roofs, extensive or intensive, are allowed if a professional demonstrates the roof's load-bearing capacity for the type planned.",
+   "q": "Les toits verts ou végétalisés sont autorisés sous réserve d’une démonstration par un"
+  },
+  {
+   "s": "water-fixtures",
+   "art": "24",
+   "v": "Toilets must use less than 6 litres per flush. This applies to a new installation or the replacement of an existing one.",
+   "q": "Les toilettes doivent avoir un débit d’eau inférieur à 6 litres par chasse (L / ch). Cette",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new installations and replacements"
+     },
+     "except": "strictly less than 6 L"
+    }
+   ]
+  },
+  {
+   "s": "ev-outlet",
+   "art": "25",
+   "v": "For a new main building served by one or more parking spaces, an electrical supply dedicated to electric vehicle charging must be provided, and charging stations installed, by use group. Housing: 1 supply per dwelling, and 1 charging station per 10 dwellings. Commerce and Public: 1 supply per 600 m² of floor area per building, and 1 station per 30 parking spaces. Industry: 1 supply per 1,000 m², and 1 station per 30 spaces. Agricultural: 1 supply per lot, and 1 station per 30 spaces.",
+   "q": "une infrastructure d’alimentation en électricité dédiée exclusivement à accueillir une ou",
+   "n": 1,
+   "t": [
+    {
+     "p": "ev-outlet.supply-per-dwelling",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main buildings served by parking",
+      "new_only": true
+     }
+    },
+    {
+     "p": "ev-outlet.stations-per-10-dwellings",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main buildings served by parking",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "26, 27",
+   "v": "The water entry between the street and the building must be of the same diameter as the municipality's at the connection point; sanitary and storm outlets must be of the same diameter and material as the municipality's. The service pipe must lie only on the building's own lot and the part of the street right-of-way in front of it. Industrial and commercial waste and anything that could damage the sewers may not be discharged into them.",
+   "q": "Les sorties d'égout sanitaire et pluvial entre un bâtiment et le raccordement avec les"
+  },
+  {
+   "s": "downspouts",
+   "art": "27, 33",
+   "v": "Where a building is connected to the sewer, roof storm water may not go to the municipal sewers unless it is a storm sewer, and never to the sanitary sewer except by infiltration into a foundation drain installed under the Plumbing chapter of the Quebec Construction Code. Unless tied to the storm sewer or a road ditch, the downspouts of a gutter system must end at least 0.15 metre from the ground. The owner must also keep water and snow from ending up on public property or a neighbouring lot, for example with gutters or a snow guard.",
+   "q": "de gouttières doivent se terminer à une distance minimale de 0,15 mètre du sol.",
+   "n": 0.15,
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.end-height-above-ground",
+     "op": ">=",
+     "val": 0.15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "downspouts tied to the storm sewer or a road ditch"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "27",
+   "v": "Where a building is connected to the sewer, the owner must install a check valve on the horizontal branches receiving wastewater from all fixtures on the ground floor, and a shut-off valve on the collecting branch receiving wastewater from all fixtures in the basement, cellar or crawl space, floor drains, sumps, interceptors, tanks and other traps there. The text says ground floor for the check valve; it is recorded as printed.",
+   "q": "Le propriétaire d'immeuble doit installer une soupape de retenue sur les branchements",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings connected to the sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "28 to 30",
+   "v": "No duty to connect is stated. A water withdrawal installation and a geothermal system must conform to the provincial water withdrawal regulation, and a septic installation to the provincial regulation on isolated dwellings.",
+   "q": "Une installation septique doit être conforme au"
+  },
+  {
+   "s": "snow-guards",
+   "art": "33",
+   "v": "Not required in so many words: the owner must take adequate measures so that snow does not end up on public property or a neighbouring lot, 'for example' by installing a snow guard.",
+   "q": "se retrouve sur le domaine public ou sur un terrain voisin, par exemple, par l’installation"
+  },
+  {
+   "s": "cladding",
+   "art": "31, 32",
+   "v": "No list of allowed or banned claddings in this by-law. Exterior cladding must be recognized as rot-proof or protected from the weather by paint, stain, varnish, oil or a generally recognized finish; metal cladding must be painted, enamelled or treated in an equivalent way. Buildings must be kept clean and in good condition, and a construction that looks dilapidated must be repaired.",
+   "q": "reconnus comme imputrescibles ou protégés des intempéries au moyen de peinture,"
+  },
+  {
+   "s": "other",
+   "art": "34",
+   "v": "A driveway crossing a public or private street ditch needs a culvert of high-density polyethylene, on a 0.15 metre bed of compacted sand or gravel, sloped at least 0.5%, straight, and at least 0.45 metre in diameter; at least 0.30 metre of fill above it; ends projecting 0.3 metre beyond the fill and protected with stone of at least 100-200 millimetres over twice the culvert's diameter; a geotextile membrane. Changes are allowed on an engineer's written recommendation aiming at a higher level of quality and environmental protection. On a public road the public works director may attest in writing that no culvert is needed. Installation, replacement and upkeep are the owner's responsibility.",
+   "q": "vertical et avoir un diamètre minimal de 0,45 mètre. Des modifications à ces exigences",
+   "t": [
+    {
+     "p": "driveway-culvert.diameter",
+     "op": ">=",
+     "val": 0.45,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "driveways crossing a street ditch"
+     },
+     "except": "an engineer's written recommendation may change it"
+    },
+    {
+     "p": "driveway-culvert.cover",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "37",
+   "v": "Any construction burned, destroyed or dangerous, in whole or part, must be completely closed or barricaded without delay, and the site surrounded by a security fence at least 1.80 metre high. Within 60 days of the event the foundations, structures and materials must be removed from the lot, unless the owner has applied within those 60 days for a permit to rebuild or renovate.",
+   "q": "Dans les 60 jours suivant le sinistre, les fondations, structures et matériaux doivent être",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.removed-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after the event"
+     },
+     "except": "a permit application to rebuild or renovate filed within the 60 days"
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "38",
+   "v": "A construction unfinished or abandoned for more than 30 days after its permit expires must be completely closed and barricaded without delay and the site surrounded by a security fence at least 1.80 metre high. Within the next 60 days the foundations, structures and materials must be removed from the lot, unless the owner applies within that time for a permit to complete the work.",
+   "q": "Une construction inachevée ou abandonnée depuis plus de 30 jours suivant la fin de la",
+   "n": 30,
+   "t": [
+    {
+     "p": "vacant-building.barricaded-after",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after the permit expires"
+     }
+    },
+    {
+     "p": "vacant-building.removed-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after those 30 days"
+     },
+     "except": "a permit application to complete the work"
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "39, 40",
+   "v": "Every excavation and every foundation of an unfinished, burned, destroyed or moved construction must be surrounded without delay by a security fence at least 1.80 metre high. An excavation must be backfilled, and a foundation removed, within 60 days at most, unless the owner applies before then for a permit to reuse it. When a construction is demolished, its foundations, structures and materials must be removed within 60 days of the demolition.",
+   "q": "déplacée doivent être ceinturées sans délai par une clôture de sécurité d’une hauteur",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a permit application to reuse the excavation or foundation"
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "36, 41",
+   "v": "No site fence rule for ordinary work. Construction, renovation and demolition residues must be taken to a dry materials depot or an ecocentre to be recovered. During and after demolition the lot must be cleared of rubble and waste, and restored within 30 days of the end of the demolition as the zoning by-law provides (amended by 16-2025).",
+   "q": "Les résidus de construction, rénovation et démolition doivent être acheminés à un lieu de",
+   "t": [
+    {
+     "p": "demolition.site-restored-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "43",
+   "v": "Fines: 500 to 1,000 dollars for an individual and 1,000 to 2,000 dollars for a corporation; for a repeat offence, 1,000 to 2,000 dollars and 2,000 to 4,000 dollars. Each day of a continuing offence is a separate offence, and costs are added.",
+   "q": "et est passible d’une amende d’un montant minimal de 500 $ et d’au plus de 1 000 $ pour",
+   "t": [
+    {
+     "p": "fine.individual.min",
+     "op": "=",
+     "val": 500,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fine.individual.max",
+     "op": "=",
+     "val": 1000,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the municipality's administrative compilation, which says it is not the official version. Two chapters are both numbered IV in the copy read (acquired rights, then final provisions). Street construction is governed by a separate by-law (08-2024), and acquired rights by the zoning by-law. The by-law has no rule of its own on smoke or carbon monoxide alarms, sprinklers, guards, ceiling height, bedroom windows, sump pumps, wood stoves, factory-built homes, building shape, outdoor lighting, cameras, driveway gates, finish deadlines, radon, street numbers or house size."
+}

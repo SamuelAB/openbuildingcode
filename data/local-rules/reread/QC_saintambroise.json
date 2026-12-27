@@ -1,0 +1,618 @@
+{
+ "key": "QC|saintambroise",
+ "doc": "Règlement de construction numéro 2015-16",
+ "adopted": "Adopted 15 February 2016 (notice of motion 7 December 2015)",
+ "read_on": "2026-12-25",
+ "pages": 21,
+ "articles": 51,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1, 3.11",
+   "v": "The by-law lists laws and codes that 'are applicable, by the authority provided within those laws, regulations and codes', among them the National Building Code of Canada 2005 with its amendments in force, the Quebec Construction Code, the National Fire Code 2005, the National Farm Building Code, CSA standards, the plumbing and electrical codes in force, and a 1980 provincial guide on wood-heating appliances. Article 3.11 separately says the National Fire Code of Canada, 2005 edition, applies to every building from the by-law's coming into force. Elsewhere the by-law speaks of 'the construction code applicable under this by-law'.",
+   "q": "1° Le Code national du bâtiment du Canada 2005, publié par le Conseil national de recherches du",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "NBC 2005 (listed)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "listed as applicable by the authority each code itself provides"
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1, 3.5, 3.7",
+   "v": "The text reads two ways. Article 3.1 says the listed codes apply 'by the authority provided within' them, which would leave houses outside the provincial code's reach to no municipal code. Articles 3.5 and 3.7 then require fire walls and dwelling accesses to follow 'the construction code applicable under this by-law', which reads as if the by-law itself makes a code apply. No test is set.",
+   "q": "Chaque logement doit comporter les accès prévus au code de construction applicable en vertu du présent"
+  },
+  {
+   "s": "building-shape",
+   "art": "3.2, 3.3",
+   "v": "Any building in the shape of a person, an animal, a fruit or vegetable or the like is forbidden. Any building of circular, semi-circular or elliptical shape (for example a dome) is forbidden unless the zoning by-law authorizes it. Using buses, trams, intermodal containers, trailers or semi-trailers, rail cars, truck boxes or disused vehicles or vehicle parts as a building or part of one is prohibited for all purposes; containers may serve for storage in farm, forestry and industrial uses where the zoning by-law allows.",
+   "q": "Tout bâtiment en forme de personne, d’animal, de fruit et/ou légume ou assimilable est interdit sur le territoire",
+   "t": [
+    {
+     "p": "building-shape.banned",
+     "op": "in",
+     "val": [
+      "person",
+      "animal",
+      "fruit or vegetable",
+      "circular",
+      "semi-circular",
+      "elliptical or dome"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "rounded shapes where the zoning by-law authorizes them"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "containers for storage in farm, forestry and industrial uses"
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.4",
+   "v": "Allowed. Every prefabricated main building meant for housing must meet the standards of the Canadian Standards Association and bear its seal of approval (ACNOR-CSA).",
+   "q": "Tout bâtiment principal préfabriqué et destiné à l'habitation doit satisfaire aux Normes de l'association",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-seal",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "prefabricated main buildings for housing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.5",
+   "v": "A semi-detached or attached residential building must be separated from the building or buildings attached to it by a fire wall as defined and provided for in the construction code applicable under the by-law. No rating or material of the by-law's own.",
+   "q": "bâtiments qui lui est ou sont contigu (s) par un mur coupe-feu en conformité de la définition et des dispositions",
+   "t": [
+    {
+     "p": "party-wall.fire-wall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.6",
+   "v": "Basement dwellings are authorized in detached single-family houses that existed when the by-law came into force, where zoning allows: one extra dwelling per house; its own civic number; no change to the building's architecture and outside appearance except for conformity with the Quebec Construction Code; its own outside entrance on a side or rear wall; all rooms and fittings needed to live in it; one extra off-street parking space; a fire extinguisher and a smoke detector; an amenity area of at least 100 m² for its exclusive use on the lot; conformity with the Quebec Construction Code, shown by plans from a professional such as an architect or architectural technologist.",
+   "q": "1° Un seul logement supplémentaire est autorisé par habitation unifamiliale isolée;",
+   "t": [
+    {
+     "p": "basement-dwelling.count",
+     "op": "<=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "detached single-family houses existing when the by-law came into force"
+     }
+    },
+    {
+     "p": "basement-dwelling.smoke-alarm",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    },
+    {
+     "p": "basement-dwelling.amenity-area",
+     "op": ">=",
+     "val": 100,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.6 (7)",
+   "v": "The by-law's only smoke alarm rule is for an extra basement dwelling in an existing detached house, which must have a fire extinguisher and a smoke detector. Nothing is set for other dwellings.",
+   "q": "7° Le logement supplémentaire doit être muni d’un extincteur et d’un détecteur de fumée;",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "an extra dwelling in the basement of an existing detached house"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.8",
+   "v": "No door or gate may, in opening, obstruct the sidewalk or public road in any way; the Municipality may remove any nuisance or obstruction on sidewalks, streets, lanes and public land.",
+   "q": "Aucune porte ou barrière ne doit, en s'ouvrant, obstruer d'une façon ou d'une autre le trottoir ou la voie"
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.9",
+   "v": "Every foundation must be built of perfectly watertight materials and according to good practice, and must be drained and backfilled with granular materials. No foundation type, material, thickness or depth is prescribed.",
+   "q": "Toute fondation doit être construite de matériaux parfaitement imperméables et selon les règles de l’art. Les",
+   "t": [
+    {
+     "p": "foundation-wall.waterproofed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.9",
+   "v": "No foundation type is prescribed. The by-law asks only that every foundation be watertight, drained and backfilled with granular materials.",
+   "q": "fondation doit être drainée et remblayée de matériaux granulaires."
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.9",
+   "v": "Not mentioned. No foundation material is named, so concrete block is neither allowed nor prohibited by name.",
+   "q": "matériaux, l’assemblage et les produits opportuns doivent être utilisés pour atteindre cet objectif. Toute",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "no foundation material is named in the by-law"
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.10",
+   "v": "Where a roof is such (for example a metal roof) that falls of snow or ice are possible and could threaten public safety, a device must be installed to control or hold the snow and ice or to bar access to the fall zone, and signs must be posted to show the danger.",
+   "q": "possibles et pourraient menacer la sécurité publique, un dispositif doit être mis en place pour contrôler ou",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roofs from which snow or ice could fall and threaten public safety"
+     },
+     "except": "barring access to the fall zone is accepted instead"
+    }
+   ]
+  },
+  {
+   "s": "fire-access",
+   "art": "3.12",
+   "v": "New private streets and extensions of existing ones must: have a clear drivable width of at least 6 m, unless a smaller width is shown to be satisfactory; a curve radius of at least 12 m; a clear height of at least 5 m under any raised structure; a slope above 0.5% and below 10%; be built to carry firefighting equipment and surfaced in concrete, asphalt or another all-weather material; have a turnaround for each dead-end part longer than 90 m; be tied to a public road; and be located by a land surveyor or engineer on a scale plan. For private streets serving more than two properties, plans signed and sealed by an engineer and an attestation of conformity after the work are required.",
+   "q": "1° Avoir une largeur libre et carrossable d’au moins six mètres (6 m), à moins qu’il ne soit démontré",
+   "n": 6,
+   "t": [
+    {
+     "p": "fire-access.width",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new private streets and extensions"
+     },
+     "except": "a smaller width shown to be satisfactory"
+    },
+    {
+     "p": "fire-access.curve-radius",
+     "op": ">=",
+     "val": 12,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new private streets and extensions"
+     }
+    },
+    {
+     "p": "fire-access.clear-height",
+     "op": ">=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new private streets and extensions"
+     }
+    },
+    {
+     "p": "fire-access.slope",
+     "op": "<=",
+     "val": 10,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new private streets and extensions"
+     },
+     "except": "strictly less than 10% and more than 0.5%"
+    },
+    {
+     "p": "fire-access.turnaround-beyond",
+     "op": ">=",
+     "val": 90,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dead-end parts"
+     },
+     "except": "strictly longer than 90 m"
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.13",
+   "v": "It is strictly forbidden to connect any French drain around a building's foundations or elsewhere, any roof drain, pool drain or other, to a private sanitary sewer pipe tied to the municipal sanitary network. A foundation drain may be connected to a storm or combined pipe; in all other cases no connection may be made to the storm drain tied to a storm or combined pipe. Where roof water must go instead is not said. All new buildings connected to the sewer must have separate sanitary and storm systems tied to the municipal sanitary and storm networks, where they exist.",
+   "q": "bâtiment ou ailleurs, de même que tout drain de toit, drain de piscine, ou autre, à un tuyau d'égout sanitaire",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-storm-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.14, 3.15",
+   "v": "Every main or accessory building connected to a sanitary sewer pipe, existing or new, must have on that pipe a safety valve conforming to the Quebec Plumbing Code, to prevent backflow from the public sewer and the entry of vermin, at the owner's or occupant's cost. The valve must be on the horizontal branches receiving wastewater from all fixtures, in particular floor drains, retention pits, interceptors, tanks and all other traps in basements and cellars, be easy to reach and be kept working. Any access pit to the valve must be concreted. The Municipality is not liable for sewer backup damage if these and three other prescriptions were not followed.",
+   "q": "existant ou d'un nouveau bâtiment, doit être muni sur ladite conduite d'une soupape de sûreté conforme aux",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main and accessory buildings connected to a sanitary sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.15 (1)",
+   "v": "Written as a condition of the Municipality's liability, not as a direct duty: the top of the basement floor of any new building to be connected to the sewer must be 60 centimetres higher than the top of the main sewer pipe in the street, and the slope of the connection pipe never less than 2%.",
+   "q": "doit être à une hauteur de soixante centimètres (60 cm) plus élevée que le dessus de la conduite",
+   "n": 60,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement floor of new buildings connected to the sewer",
+      "new_only": true
+     },
+     "except": "a condition of the Municipality's liability for backup damage"
+    },
+    {
+     "p": "sewer-connection.slope",
+     "op": ">=",
+     "val": 2,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     },
+     "except": "a condition of the Municipality's liability for backup damage"
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "3.15 (3)",
+   "v": "Also a condition of the Municipality's liability: the ground floor of any new building must not be lower than the centre of the street in front.",
+   "q": "3° Le rez-de-chaussée de tout nouveau bâtiment ne doit pas être à un niveau inférieur à celui du",
+   "t": [
+    {
+     "p": "floor-above-street",
+     "op": ">=",
+     "val": 0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "ground floor of new buildings, against the centre of the street in front",
+      "new_only": true
+     },
+     "except": "a condition of the Municipality's liability for backup damage"
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "3.13, 3.15 (4), 3.16",
+   "v": "New buildings on the sewer need separate sanitary and storm systems. The connection must be checked and accepted by a competent public works employee before it is backfilled (a condition of the Municipality's liability). In any commercial or industrial building, or any building on the municipal sewer where vehicles are mechanically serviced or washed, wastewater must pass through an oil separator and a separator for sand and other abrasives.",
+   "q": "4° Le raccordement au réseau d'égout doit avoir été vérifié et accepté par un employé compétent du",
+   "t": [
+    {
+     "p": "sewer-connection.inspected-before-backfill",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a condition of the Municipality's liability for backup damage"
+    },
+    {
+     "p": "sewer-connection.separate-sanitary-and-storm",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.17",
+   "v": "A water meter is mandatory when building 'a new building other than residential with fewer than five (5) dwellings'. The sentence reads two ways (every new building except small residential ones, or new non-residential buildings with fewer than five dwellings); recorded as printed, with no test.",
+   "q": "Lors de la construction d’un nouveau bâtiment autre que résidentiel comprenant moins de cinq (5) logements, il"
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.18, 3.19, 3.21, 3.22, 4.1 to 4.4",
+   "v": "Where a building is to be repaired, the work must begin within 90 days of the disaster that caused the damage, or of a notice from the building inspector in other cases. Where it is to be demolished, demolition must begin within 30 days of the disaster or of the inspector's notice, and the lot must be cleared of debris and levelled within 30 days of the start of demolition. Meanwhile the owner must protect the property and bar public access; a demolition lasting more than 24 hours must be protected by fences or barricades; utilities must be shut off or sealed. Loss of value is measured by an architect, engineer or technologist in a report ordered by the municipality at its own cost. A non-conforming construction that lost at least 50% of its value in a disaster must be demolished and the site restored within 30 days of the report. For a conforming one, or one that lost less than 50%, a permit application is due within 30 days of the inspector's notice, failing which demolition is ordered within 30 days. Where at least 50% of the value is lost to decay, a non-conforming construction must be demolished within 30 days; a conforming one may be renovated if the owner's expert report shows it can regain its full value. In imminent danger the owner must say within 15 days how the danger will be remedied.",
+   "q": "Dans le cas où un bâtiment est réparé, les travaux afférents doivent débuter dans les quatre-vingt-dix (90) jours",
+   "n": 90,
+   "t": [
+    {
+     "p": "damaged-building.repair-started-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the disaster or the inspector's notice"
+     }
+    },
+    {
+     "p": "damaged-building.demolition-started-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the disaster or the inspector's notice"
+     }
+    },
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the start of demolition"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.20",
+   "v": "An open excavation or foundation must be surrounded by a fence at least 1.50 m high; this does not apply to the excavation or foundation of a building under construction. No excavation or foundation may stay open more than six months: after that the excavation must be filled and the foundation destroyed to 50 centimetres below the adjacent ground level, the basement hole filled only with earth or granular materials, the last 30 centimetres in granular materials.",
+   "q": "Aucune excavation ou fondation ne peut demeurer à ciel ouvert plus de six (6) mois. Après ce délai,",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavations or foundations"
+     },
+     "except": "buildings under construction"
+    },
+    {
+     "p": "excavation-fence.open-no-longer-than",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.23",
+   "v": "Using, assembling and keeping materials to armour or fortify any building against firearm projectiles, explosives, the impact or push of vehicles or other assault is forbidden over the whole territory, except for civil protection, police, national defence, financial institutions, alarm centres and computer centres. Also forbidden: steel protection plates, openwork or solid, inside or outside; reinforced glass or other bullet-proof material in windows and doors; bullet-proof shutters or other blast- or shock-resistant material around the openings of a main or accessory building; metal mesh or bars at doors or windows, except in the basement or cellar and in wholesale and retail businesses; armoured or specially reinforced doors; an interior or exterior wall or observation tower specially reinforced against firearm projectiles; using a berm or low wall to raise a fence above the height the zoning by-law allows. No deadline for existing buildings is stated.",
+   "q": "sauf pour la protection civile, la",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "civil protection, police, national defence, financial institutions, alarm centres and computer centres"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basements, cellars, and wholesale and retail businesses"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.23",
+   "v": "The by-law has no rule on surveillance cameras. Its fortification article lists plates, glass, shutters, bars, doors, walls, towers and raised fences only.",
+   "q": "7° L’utilisation d’un talus ou d’un muret pour rehausser une clôture qui aurait ainsi une hauteur",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6",
+   "v": "Fines: $200 to $500 for a first offence and $500 to $1,000 for a repeat offence, plus costs; each day a continuing infraction lasts is a separate infraction.",
+   "q": "passible, outre les frais, d’une amende selon les montants indiqués au tableau suivant :"
+  },
+  {
+   "s": "other",
+   "art": "3.24, 3.25",
+   "v": "Every septic installation and every groundwater catchment work must respect the Environment Quality Act and the regulations made under it.",
+   "q": "Toute installation septique doit respecter les dispositions de la"
+  }
+ ],
+ "notes": "Read from the copy on the municipality's site, which carries a consultant's project number; the coming-into-force date is not shown. The inspector's powers are in the permits and certificates by-law, and definitions in the zoning by-law, neither read here. Article 3.6 cites zoning by-law number 2006-02 for parking, while the preamble says the 2006 by-laws are being replaced; recorded as printed. The by-law has no rule of its own on carbon monoxide alarms, sprinklers, guards, ceiling height, bedroom windows, wood stoves, sump pumps, mobile homes, cladding, insulation, pool fences, driveway gates, outdoor lighting, radon, street numbers, house size or a deadline to finish the exterior."
+}

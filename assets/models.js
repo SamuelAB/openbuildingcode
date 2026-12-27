@@ -8,7 +8,7 @@
   if (g) for (const box of document.querySelectorAll('.ck-cards')) {
     box.innerHTML = g.items.filter(it => it.group === box.dataset.group && it.url).map(it => `<article class="ck-card">
       ${it.thumb ? `<a href="check.html?model=${esc(it.id)}#3d"><img src="${esc(it.thumb)}" alt="${esc(it.title)} in 3D, coloured by result" loading="lazy" width="660" height="412"></a>` : ''}
-      <h4>${esc(it.title)} <span class="tag">${it.kind.toUpperCase()}</span></h4>
+      <h3>${esc(it.title)} <span class="tag">${it.kind.toUpperCase()}</span></h3>
       <p>${esc(it.about)}</p>
       <p class="fine">${esc(it.by)}${it.home ? ` (<a href="${esc(it.home)}">source</a>)` : ''}. Licence: ${lic(it.licence)}.${it.size_mb ? ` ${it.size_mb} MB.` : ''}</p>
       <p class="ck-card-go"><a class="btn primary" href="check.html?model=${esc(it.id)}#3d">See it in 3D</a> <a class="fine" href="${esc(it.url)}" download>Download</a></p>

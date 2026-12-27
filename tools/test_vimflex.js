@@ -49,7 +49,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   const web = await OBCVim.read(buffer, 'sample.vim', {});
   // the web path, with the place and rules the workflow picks (the sample house names no province: national code)
   const pl = OBCFlex.placeFor(web.project, D.places);
-  const webReport = await OBCEngine.check({ place: flex.report.place, rulesets: [OBCFlex.rulesetFor(D, pl), OBCFlex.zoningRuleset(D)], elements: web.elements, created });
+  const webReport = await OBCEngine.check({ place: flex.report.place, rulesets: [OBCFlex.rulesetFor(D, pl, OBCEngine), OBCFlex.zoningRuleset(D)], elements: web.elements, created });
   const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); };
   ok(strip(flex.parsed) === strip(web), 'Flex columns give the same parts of the design as reading the .vim file');
   ok(JSON.stringify(flex.report) === JSON.stringify(webReport), 'and the same building code report, digest included');

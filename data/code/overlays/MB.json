@@ -1,0 +1,63 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "MB",
+ "level": "provincial",
+ "base": "clear-code/nbc2020-part9",
+ "code": "Manitoba Building Code",
+ "title": "Manitoba Building Code, Manitoba Regulation 78/2023 (National Building Code 2020 with Manitoba amendments)",
+ "source_url": "https://web2.gov.mb.ca/laws/regs/annual/2023/078.php?lang=en",
+ "read": "2026-12-24",
+ "method": "The amending instructions in section 2 of the regulation were read for each Article the checker tests.",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "co-alarms",
+   "why": "Manitoba adds Clause 9.32.3.9.(2)(e): a carbon monoxide alarm must be interconnected to the smoke alarms where smoke alarms are required. Where the alarm goes is unchanged.",
+   "set": {
+    "plain": "Residential buildings with a fuel-burning appliance or an attached garage need CO alarms (CSA 6.19, built-in sounder, no switch on the circuit, fixed at the maker's height). In a home with a fuel appliance, and in every suite sharing a wall or floor with a fuel-fired service room or a garage, put one in each bedroom or within 5 m of each bedroom door. Also put one in the service room, and near the ceiling in a room with a wood stove. In a house with a secondary suite, interconnect them so all sound together. In Manitoba the carbon monoxide alarms are also interconnected to the smoke alarms.",
+    "require": [
+     {
+      "fact": "co_alarm_on_floor",
+      "is": true
+     },
+     {
+      "fact": "co_alarm_distance",
+      "max": 5000,
+      "only_if": [
+       {
+        "fact": "co_alarm_on_floor",
+        "present": true
+       },
+       {
+        "fact": "co_alarm_on_floor",
+        "is": true
+       }
+      ]
+     },
+     {
+      "site": "The distance along hallways and through doorways, the CSA 6.19 listing, and the interconnection to the smoke alarms that Manitoba requires are checked on site."
+     }
+    ]
+   }
+  }
+ ],
+ "same": [
+  {
+   "article": "B:9.10.19.1.",
+   "why": "Manitoba leaves the smoke alarm Articles as they are. It adds a new Subsection 9.10.19.A. after them: a fixed-temperature heat sensor in every storage garage attached to a home, wired to sound the home's smoke alarms. A model does not show heat sensors, so that addition is confirmed on site."
+  },
+  {
+   "article": "B:9.10.19.3.",
+   "why": "Manitoba leaves the smoke alarm Articles as they are. It adds a new Subsection 9.10.19.A. after them: a fixed-temperature heat sensor in every storage garage attached to a home, wired to sound the home's smoke alarms. A model does not show heat sensors, so that addition is confirmed on site."
+  },
+  {
+   "article": "B:9.10.19.4.",
+   "why": "Manitoba leaves the smoke alarm Articles as they are. It adds a new Subsection 9.10.19.A. after them: a fixed-temperature heat sensor in every storage garage attached to a home, wired to sound the home's smoke alarms. A model does not show heat sensors, so that addition is confirmed on site."
+  },
+  {
+   "article": "B:9.10.19.5.",
+   "why": "Manitoba leaves the smoke alarm Articles as they are. It adds a new Subsection 9.10.19.A. after them: a fixed-temperature heat sensor in every storage garage attached to a home, wired to sound the home's smoke alarms. A model does not show heat sensors, so that addition is confirmed on site."
+  }
+ ],
+ "open": []
+}

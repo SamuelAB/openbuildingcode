@@ -1,0 +1,273 @@
+{
+ "key": "NL|clarkesbeach",
+ "doc": "Town of Clarke's Beach Land Use Zoning, Subdivision and Advertisement Regulations (Development Regulations), gazetted 17 December 1993, consolidated on 23 September 2014; copy in the provincial registry",
+ "adopted": "Approved by the Minister 8 December 1993; gazetted 17 December 1993; consolidated with amendments to 23 September 2014 (the adoption line of the copy prints the year as '1923')",
+ "read_on": "2026-12-25",
+ "pages": 75,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4",
+   "v": "'The Building code including the Plumbing code, the Fire code, the Electrical code, and any other ancillary code' and any building regulations apply. The section does not say 'National' and names no edition. The use classification schedule says it is based on a table of the National Building Code, 1980.",
+   "q": "The Building code including the Plumbing code, the Fire code, the Electrical code, and",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4; 8(b)",
+   "v": "Yes. A permit is issued for development that meets the standards of the Building Code, and nothing excepts houses.",
+   "q": "The standards set out in the Building code and/or other ancillary codes, and any",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, Residential table",
+   "v": "Residential zone, minimum floor area: 110 m² for a single dwelling; 110 m² per unit for a double dwelling; 100 m² per unit for a row dwelling; 50, 60, 70 and 80 m² for one- to four-bedroom apartments.",
+   "q": "| Floor area (m2) minimum | 110 | 110* | 100* | 50* | 60* | 70* | 80* |",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 110,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential"
+     },
+     "except": "per dwelling unit"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 100,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "row"
+      ],
+      "zone": "Residential"
+     },
+     "except": "per dwelling unit"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Residential table",
+   "v": "Residential zone, single dwelling: lot at least 650 m²; frontage 20 m; side yards 1 m; rear yard 15 m; height at most 12 m; lot coverage at most 33%. The building line setback is marked '**' in the table and the note it points to did not come through in the copy read. Not more than 30% of the units in a residential zone may be apartments or row housing.",
+   "q": "| Lot area (m2) minimum | 650 | 550* | 450*(average) | 300* | 400* | 450* | 500* |",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 650,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential"
+     }
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 20,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential"
+     }
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential"
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 12,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "33; Schedule C, Residential condition 6",
+   "v": "Accessory buildings may not project in front of any building line. In the Residential zone: floor area at most 95 m² or 10 percent lot coverage, whichever is less, and at most 6 m high. Accessory buildings on two adjoining properties may be built to the boundary with a common firewall.",
+   "q": "Accessory buildings shall have a floor area no greater than 95 square meters or 10 percent of the lot coverage, whichever is the lesser and a height of no more than 6 meters.",
+   "t": [
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 95,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential"
+     },
+     "except": "and at most 10% lot coverage"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Residential"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "44; Schedule C, Residential uses",
+   "v": "A mobile home is a discretionary use in the Residential zone. Groups of more than five go only in approved mobile home parks and subdivisions, under the provincial Mobile Home Development Regulations; a mobile home lot must meet Regulation 23 of those regulations.",
+   "q": "Groups of more than five mobile homes shall be located only in approved mobile",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "zone": "Residential"
+     },
+     "except": "at council discretion"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "45(3)",
+   "v": "A building that does not conform to its zone and is damaged or deteriorates by more than fifty percent of its replacement value, excluding land, may be reconstructed only in conformity with the zone's regulations. But the owner may apply within one year of the damage to rebuild for the same purpose, and the Authority must then, within sixty days of a complete application, either serve a notice of expropriation or say it is willing to issue a permit.",
+   "q": "deterioration to an extent greater than fifty percent of its replacement value,",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly more than 50% of replacement value; applies to buildings that do not conform to their zone"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "20(4)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be started",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable for up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "These regulations date from 1993, in a 2014 consolidation; the copy is typed with some misprints ('as may be started therein'). Read here: the code and permit sections, accessory buildings (33), mobile homes (44), non-conforming uses (45) and the Residential zone table and conditions. Not recorded: other zones, signs, parking, subdivision design. No rule on swimming pool fences, heat pumps, tiny houses, modular or mini homes was found by search. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings in the parts read."
+}

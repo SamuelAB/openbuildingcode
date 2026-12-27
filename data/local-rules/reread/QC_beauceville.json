@@ -1,0 +1,496 @@
+{
+ "key": "QC|beauceville",
+ "doc": "Règlement de construction numéro 2016-343, Ville de Beauceville (version including by-law 2021-450)",
+ "adopted": "Draft and notice of motion 15 February 2016; replacement by-law adopted 8 May 2017 after the MRC disapproved the first version; in force 6 July 2017. Amended by 2021-450 (in force 6 December 2021)",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 19,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1 to 19",
+   "v": "No building code is adopted or named anywhere in the by-law. Its nineteen articles cover cladding, fortification, finishing delays, forbidden building types, exterior stairs, damaged or unfinished constructions, demolition and flood-proofing.",
+   "q": "Aucune construction nouvelle ne doit être érigée et aucune construction existante ne doit être réparée ou modifiée avec des matériaux défectueux ou détériorés",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1 to 19",
+   "v": "No. The by-law names no code, so none is applied to houses through it.",
+   "q": "Les articles 1 à 18 du Règlement de zonage de la Ville s'appliquent intégralement à ce règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2, 7",
+   "v": "Subject to the zoning by-law, forbidden as exterior cladding on any part of a main or accessory building: tar paper, mineralized paper and similar papers; fibreglass derived from plastic or polyurethane; non-architectural sheet metal; coatings imitating stone or other natural materials; concrete block that is not decorative or not covered with a finish material or opaque paint; non-architectural steel or aluminium panels, except on agricultural buildings; chipboard or particle board. A construction not meeting article 2 had to be redone within 6 months of the by-law coming into force. No construction may be built, repaired or altered with defective or deteriorated materials.",
+   "q": "les matériaux suivants sont prohibés comme revêtement extérieur de toute partie d’un bâtiment principal ou accessoire",
+   "n": 6,
+   "t": [
+    {
+     "p": "cladding",
+     "op": "not-in",
+     "val": [
+      "tar or mineralized paper",
+      "plastic or polyurethane fibreglass",
+      "non-architectural sheet metal",
+      "coatings imitating stone or natural materials",
+      "bare non-decorative concrete block",
+      "non-architectural steel or aluminium panels",
+      "chipboard or particle board"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "non-architectural steel or aluminium panels on agricultural buildings; subject to the zoning by-law"
+    },
+    {
+     "p": "cladding.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the coming into force",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.1, 3.2",
+   "v": "Installing or keeping materials to armour or fortify a building against gunfire, explosives, shocks, vehicle thrust or any other violent unnatural impact is prohibited. Strictly forbidden, among others: bullet-resistant glass in doors and windows; steel protection plates; bullet-resistant shutters or blast-resistant material around openings; armoured or specially reinforced doors; walls or parts of walls designed to resist gunfire, explosives or shocks; metal grilles or bars on exterior doors or windows, except those of a basement or cellar; an observation tower. Armouring is authorized for: constructions of a public authority; detention centres; municipal, provincial and federal administrative establishments; banks; jewellery stores; museums; research centres and medical laboratories; archive centres and data-server centres; any establishment where armouring is required by a federal or provincial law. No delay is given for existing fortifications.",
+   "q": "L’installation ou le maintien de matériaux en vue de blinder ou de fortifier un bâtiment à l’encontre des projectiles d’armes à feu",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "constructions of a public authority; detention centres; municipal, provincial and federal administrative establishments; banks; jewellery stores; museums; research centres and medical laboratories; archive centres and data-server centres; any establishment where armouring is required by a federal or provincial law"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar doors and windows; the authorized uses"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.1 h)",
+   "v": "An image-capture system, or one designated as a night-vision system, may not be installed outside, except to capture a scene on the front and on one other side of the construction. The rule sits in the list of forbidden fortification installations.",
+   "q": "ne peut être installé à l’extérieur, sauf pour capter une scène en façade et sur un autre des côtés de la construction",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other side)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "constructions of a public authority; detention centres; municipal, provincial and federal administrative establishments; banks; jewellery stores; museums; research centres and medical laboratories; archive centres and data-server centres; any establishment where armouring is required by a federal or provincial law"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "3.1 i)",
+   "v": "An outdoor lighting system that includes a fixture casting an adjustable beam of more than 150 watts is prohibited.",
+   "q": "faisceau orientable d’une intensité supérieure à 150 watts est prohibée",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.adjustable-beam",
+     "op": "<=",
+     "val": 150,
+     "unit": "W",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "constructions of a public authority; detention centres; municipal, provincial and federal administrative establishments; banks; jewellery stores; museums; research centres and medical laboratories; archive centres and data-server centres; any establishment where armouring is required by a federal or provincial law"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.1 j)",
+   "v": "A gate, guardhouse or carriage door meant to control or prevent vehicles passing through the access to a residential lot is prohibited unless the lot has an area of at least 10,000 m² or the residence is more than 30 m from the right-of-way of the public road.",
+   "q": "terrain ait une superficie minimale de 10 000 mètres carrés ou que la résidence soit située à plus de 30 mètres",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates.vehicle-control",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "access to a residential lot"
+     },
+     "except": "lot of at least 10,000 m²; residence strictly more than 30 m from the road right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "4",
+   "v": "The exterior finish of every main building must be completed within 12 months of the date the building permit was issued. The same 12 months applies to every complementary (accessory) building.",
+   "q": "la finition extérieure de tout bâtiment principal doit être complétée dans un délai de 12 mois à partir de la date d’émission du permis de construction",
+   "n": 12,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 12,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "5",
+   "v": "Prohibited everywhere: a building shaped like an animal, fruit, vegetable or container, or tending by its shape to symbolize one; railway cars, tramways, buses or similar vehicles used as a main or complementary building. Buildings with a half-cylinder structure are forbidden in all zones other than those dominated by primary resource uses. Residential buildings whose form is not compatible with that of neighbouring buildings are forbidden, except those built in a sector laid out for at least 10 such buildings forming a group (the number is printed 'l0').",
+   "q": "Les bâtiments d’habitation dont la forme n’est pas compatible avec celles des bâtiments voisins sont interdits",
+   "n": 10,
+   "t": [
+    {
+     "p": "building-shape.object-shapes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.vehicles-as-buildings",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape.half-cylinder",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "all zones other than those dominated by primary resource uses"
+     }
+    },
+    {
+     "p": "building-shape.incompatible-with-neighbours",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "a sector laid out for at least 10 such buildings forming a group"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6",
+   "v": "Exterior stairs are prohibited on the front facade of a building for any storey other than the ground floor. Metal fire escapes used only for that purpose are allowed on side and rear facades; on a corner lot, on the side facade away from the street or on the rear.",
+   "q": "Les escaliers extérieurs sont prohibés sur les façades avant d’un bâtiment pour tout étage autre que le rez-de-chaussée",
+   "t": [
+    {
+     "p": "exterior-stairs.front-facade-above-ground-floor",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "7, 8, 9, 10",
+   "v": "A damaged, partly destroyed or dilapidated construction must be repaired: within 2 days of the inspector's notice the owner must apply for a building permit or a demolition authorization, and the work must start within 10 days of its issue. At most 5 days after demolition work ends, and at most 30 days after a fire or the moving of a construction, the lot must be cleaned of all debris; open excavations must be filled to ground level or the lot fenced. A building that cannot be occupied after a fire must be barricaded within 48 hours. A construction that has lost at least half its assessed value must be rebuilt or restored to the by-laws in force at that time, subject to the zoning rules on non-conforming constructions.",
+   "q": "Un bâtiment ou une partie de bâtiment qui ne peut être occupé suite à un incendie doit être barricadé au plus tard 48 heures après l’incendie",
+   "n": 48,
+   "t": [
+    {
+     "p": "damaged-building.permit-application",
+     "op": "<=",
+     "val": 2,
+     "unit": "days from the inspector's notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.work-begun",
+     "op": "<=",
+     "val": 10,
+     "unit": "days from the permit or certificate",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.barricade",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours from the fire",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleaned",
+     "op": "<=",
+     "val": 30,
+     "unit": "days from the fire or move",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned",
+     "op": "<=",
+     "val": 5,
+     "unit": "days after demolition work ends",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "11",
+   "v": "Every construction unoccupied or unfinished after the building permit expires must be closed or barricaded.",
+   "q": "Toute construction inoccupée ou inachevée après l’expiration du permis de construction doit être close ou barricadée",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unoccupied or unfinished after the permit expires"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "11",
+   "v": "Any excavation or open foundation that is a danger to public safety must be surrounded by a fence at least 1.2 m high, made of plywood panels or equivalent solid materials strong enough to keep the public safe.",
+   "q": "doit être entourée d’une clôture d’une hauteur minimum de 1,2 mètre composée de panneaux de contreplaqué",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m (solid plywood or equivalent)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "12, 13",
+   "v": "Burning on site the debris of a demolished construction is forbidden, except for supervised firefighter practice. After demolition the lot must be cleaned; excavations must be filled to the surrounding ground level with rot-proof material and covered with at least 0.3 m of topsoil finished in grass, or in crushed stone for a parking lot.",
+   "q": "Il est interdit de brûler sur les lieux les décombres ou autres matériaux provenant d’une construction démolie",
+   "t": [
+    {
+     "p": "demolition.burning-debris",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "supervised firefighter practice"
+    },
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "14",
+   "v": "Flood-proofing in the flood plain: no opening (window, basement window, access door, garage) may be reached by the 100-year flood level plus a safety margin of at least 30 cm; the level of every ground floor must be at least 30 cm above the 100-year level; drains must have check valves; any structure below the 100-year level needs a prior study by an engineer or other competent professional showing it can resist the flood; fill limited to the immediate surroundings of the work, with the average slope printed as 'should not be' less than 33⅓% (1 vertical to 3 horizontal). Where foundations are completely buried below the 100-year level, the engineer's report may find waterproofing and pumping measures unnecessary.",
+   "q": "le niveau de tout rez-de-chaussée doit être à un minimum de 30 centimètres au-dessus de la cote de récurrence de 100 ans",
+   "n": 30,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the 100-year level",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm above the 100-year level",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "16",
+   "v": "Fines: at least $300 for an individual and $600 for a legal person on a first offence; at least $600 and $1,200 on a repeat offence. Each day an offence continues is a separate offence.",
+   "q": "pour une première infraction, à 300,00$ si le contrevenant est une personne physique ou à 600,00$ si le contrevenant est une personne morale"
+  }
+ ],
+ "notes": "Read from the version the town publishes (17 pages, including by-law 2021-450). The reader returned the text directly; the articles were saved by hand without the preamble, table of contents and page headers. The preamble says the regional county disapproved the first version adopted in September 2016 and that this replacement was adopted on 8 May 2017. Article 1 makes articles 1 to 18 of the zoning by-law apply. The copy does not mark which passages by-law 2021-450 changed. Article 7 gives 6 months to bring constructions into line with 'article 2' (cladding), not with the fortification article. The by-law has no rule of its own on foundations of any kind, concrete block foundations, backwater valves outside the flood plain, sump pumps, downspouts, sewer connections, smoke or carbon monoxide alarms, sprinklers, party walls, bedroom windows, guards, ceiling heights, wood stoves or chimneys, insulation, mobile homes, factory-built homes, snow guards, water-saving fixtures, street numbers or minimum house size."
+}

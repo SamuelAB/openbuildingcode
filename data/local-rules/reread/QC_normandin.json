@@ -1,0 +1,671 @@
+{
+ "key": "QC|normandin",
+ "doc": "Règlement numéro 426-2011, Construction (updated with by-laws 577-2021 and 593-2023)",
+ "adopted": "4 July 2011; copy dated 28 December 2011 and updated to 6 July 2023",
+ "read_on": "2026-12-25",
+ "pages": 23,
+ "articles": 72,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted and no edition is named. The National Building Code is mentioned once, as one of three ways a pile technology may be accepted. The backflow article refers to 'the code' without naming it and says the by-law prevails over it. Where the text refers to a reference document for technical details, that document forms part of the by-law, and the by-law prevails in case of difference.",
+   "q": "3. la technologie de pieux utilisés doit être conforme au Code national du bâtiment ou accréditée par le",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "whole by-law",
+   "v": "No. No code is adopted, so none is applied to houses by this by-law. It sets its own rules on foundations, insulation materials, smoke detectors, backflow, rain water and fortification.",
+   "q": "Le présent règlement est identifié par le numéro 426-2011 et s’intitule «Règlement de construction».",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.6.1",
+   "v": "A rampart, wall, gatehouse, gate, carriage entrance or other installation meant to control or prevent vehicle access to the land of a residential building is prohibited, unless the land is larger than 10,000 square metres and the residence keeps a front setback of thirty metres. Both conditions are required ('and'). The rule sits in the terminology section of the by-law.",
+   "q": "résidentiel sont prohibés, à moins que le terrain ait une superficie supérieure à 10 000",
+   "n": 30,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "land larger than 10,000 m² and a front setback of 30 m (both)"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.6.2",
+   "v": "Installing and using an image-capture device or night-vision system is prohibited outside a building whose use is other than industrial, public-service or commercial, except to capture a scene on the front façade of the main building and on one other side only. So a house may film its front and one more side. No number of cameras is set.",
+   "q": "scène en façade avant du bâtiment principal et sur un seul autre côté de ce bâtiment.",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras.sides-filmed",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ],
+      "where": "the front façade and one other side of the main building"
+     },
+     "except": "industrial, public-service and commercial buildings"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.6.3",
+   "v": "For a use in the Housing group: a lamp post may not be higher than 2.5 metres; and adjustable fixtures throwing a beam 'of a capacity of 150 watts and more' are limited to two per main building, installed on the front façade or on the entrance side.",
+   "q": "la hauteur d’un lampadaire ne doit pas excéder 2,5 mètres;",
+   "n": 150,
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "outdoor-lighting.adjustable-fixtures-150W-and-over",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "per main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.1",
+   "v": "Allowed. The building elements of every modular, sectional or factory-built residential building must be certified by the Canadian Standards Association.",
+   "q": "Les éléments de construction de tout bâtiment résidentiel modulaire, sectionnel ou usiné doivent être",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.2",
+   "v": "The foundations of every main building must rest on rock or on a poured concrete footing, except floating foundations and rafts. A cottage, a secondary residence or a farm building, or an extension of one, may be on concrete piles or stilts (amended 2021): no more than 1.5 metres above the average adjacent ground, with the void hidden by an authorized cladding all round; plans and specifications signed by an engineer; a pile technology that meets the National Building Code or is accredited by the Bureau de normalisation du Québec or the Standards Council of Canada; and deep enough to be clear of frost. A principal residence is not in that list.",
+   "q": "Les fondations de tout bâtiment principal doivent reposer sur le roc ou sur un empattement de béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "on rock or a poured concrete footing",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "floating foundations and rafts; cottages, secondary residences and farm buildings on engineered piles"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.2",
+   "v": "Foundations of a main building must go at least 1.5 metres into the ground, except floating foundations and rafts. Piles must be 'at a sufficient depth to be clear of frost'.",
+   "q": "coulé et enfoncées dans la terre à une profondeur minimum de 1,5 mètre, à l'exception des fondations",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "floating foundations and rafts"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.2",
+   "v": "Foundation walls must be at least 205 millimetres thick.",
+   "q": "flottantes et radiers. Les murs des fondations doivent avoir une épaisseur minimum de 205 millimètres.",
+   "n": 205,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 205,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2",
+   "v": "Prohibited in so many words for every main building: 'the use of concrete blocks is prohibited'. The next sentence limits it: 'this provision applies only to any habitable room'. So block is banned under habitable rooms of a main building, and not addressed elsewhere.",
+   "q": "Pour tout bâtiment principal, l'emploi de blocs de béton est prohibé. La présente disposition s’applique",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, for any habitable room"
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "3.3",
+   "v": "These insulation materials are prohibited: urea-formaldehyde foam, sawdust and wood shavings. The by-law sets no insulation values.",
+   "q": "1. mousse d'urée formaldéhyde;",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood shavings"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.4",
+   "v": "Materials meant to armour or fortify a building against projectiles, firearms, explosives, vehicle impact or other assault are forbidden for: all Housing uses; restaurants; lodging; bars and night clubs; social clubs and places of assembly; business offices not receiving clients; establishments offering erotic shows or services; and all Recreation uses. Prohibited in particular: steel protection plates, bulletproof shutters, armoured doors, and grilles or metal bars at entrances, doors or windows except those of the basement or cellar.",
+   "q": "bâtiment contre les projectiles, les armes à feu, l’utilisation d’exploisifs, le choc ou la poussée",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "housing, restaurants, lodging, bars, clubs, offices without clients, recreation"
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "entrances, doors and windows above the basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.5",
+   "v": "Exterior wood surfaces of any construction must be protected by paint, stain, varnish or another permitted coating, and exterior metal surfaces by paint or another coating. Exterior surfaces must be kept uniform in appearance, not bare in places and not damaged. The list of permitted claddings is in the zoning by-law.",
+   "q": "Les surfaces extérieures en bois de toute construction doivent être protégées par de la peinture, de la",
+   "t": [
+    {
+     "p": "cladding.exterior-wood-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.6",
+   "v": "Anyone who finds archaeological remains during excavation or construction must tell the building inspector at once.",
+   "q": "archéologiques doit immédiatement en aviser l'inspecteur en bâtiment, lequel doit en aviser"
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.1",
+   "v": "Any construction still unfinished or unoccupied 12 months after the building permit was issued must be secured so that no one can get in.",
+   "q": "Toute construction inachevée ou inoccupée 12 mois après l’émission du permis de construction doit",
+   "n": 12,
+   "t": [
+    {
+     "p": "vacant-building.secured",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unfinished or unoccupied 12 months after the permit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.2, 6.1.1",
+   "v": "A construction that is damaged, partly destroyed, dilapidated or has lost more than half its value must be repaired or demolished if it is a risk to public safety. The owner must apply for a certificate within 10 days of the municipality's notice, and work must begin within 15 days of the permit or certificate; from the start of those 15 days the construction must be secured against entry. A non-conforming building destroyed, dangerous or having lost more than half its value must be rebuilt in conformity with the by-laws in force; if that is not possible it may be rebuilt or repaired on the same foundations if the work is done within 12 months.",
+   "q": "présente des risques pour la sécurité publique. Le propriétaire doit, dans les 10 jours suivant l'avis de la",
+   "n": 10,
+   "t": [
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the municipality’s notice"
+     }
+    },
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the permit or certificate"
+     }
+    },
+    {
+     "p": "damaged-building.rebuilt-on-same-foundations-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "non-conforming building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.3",
+   "v": "Any open excavation or foundation must be surrounded by a fence 1.50 metres high, except those of a building under construction. No excavation or foundation may stay open more than 6 months; after that it must be filled with earth.",
+   "q": "Toute excavation ou fondation à ciel ouvert doit être entourée d'une clôture de 1,50 mètre de hauteur.",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavations and foundations not under construction"
+     }
+    },
+    {
+     "p": "excavation.filled-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.4, 4.5, 4.6",
+   "v": "Every dwelling must have a smoke detector in good working order. The article gives no number, place or power source and is not limited to new buildings. In a tourist home (gîte), in a rooming house and in a home with rented rooms or foster care, every such room must have a smoke detector and each storey a chemical extinguisher; in a tourist home no bedroom is allowed in a basement or cellar or above the second storey, and each rented room needs an opening window.",
+   "q": "Tout logement doit être muni d’un détecteur de fumée en bon état de fonctionnement.",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "4.7",
+   "v": "The by-law sets no flood rules of its own. Conditions for building or rebuilding in the high-current or low-current flood plain are those of section 17.2 of zoning by-law 423-2011 (amended 2023).",
+   "q": "autorisé dans la plaine inondable de grand courant ou de faible courant sont définies à la section 17.2"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.8.1, 4.8.2, 4.8.4, 4.8.5",
+   "v": "Whatever the year of construction, the owner of any construction served by a sanitary, storm or combined sewer must install the number of backwater valves needed to prevent any backup, on the horizontal branches receiving waste or rain water from all fixtures below the level of the street manhole covers (floor drains, retention pits, interceptors, foundation drains, tanks, other traps). The valve may not go on the main collector, and insert-type ('squeeze-in') valves are forbidden. The owner must check and maintain the device every year and keep it accessible. Buildings already standing have 2 years from the coming into force to comply. The town is not liable where the owner fails to install or maintain the devices.",
+   "q": "Quelle que soit l’année de construction, le propriétaire de toute construction desservie par le",
+   "n": 2,
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions served by a sanitary, storm or combined sewer"
+     },
+     "except": "existing buildings have 2 years to comply"
+    },
+    {
+     "p": "backwater-valve.on-main-collector",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "backwater-valve.insert-type",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "4.8.1, 4.8.2",
+   "v": "An owner who has a sump must have a backwater valve on the sump pump's discharge pipe. Where there is no municipal sewer, each owner must install a sump where needed to avoid water damage. The sump and its pump must be accessible at all times and the pump maintained every year.",
+   "q": "Le propriétaire ayant un puisard doit obligatoirement être protégé par un clapet antiretour sur",
+   "t": [
+    {
+     "p": "sump-pump.backwater-valve-on-discharge",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where there is a sump"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.8.3",
+   "v": "Any construction served by the town water system must be protected by enough water-hammer arresters to protect the construction and its contents against a pressure surge from the system.",
+   "q": "nombre d’amortisseurs suffisant pour protéger cette construction et son contenu contre un",
+   "t": [
+    {
+     "p": "water-hammer-arrester",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions on the town water system"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.9, 4.10",
+   "v": "Septic installations and groundwater wells must meet the provincial Environment Quality Act and its regulations. A satellite dish fixed to the ground needs a metal structure on a buried concrete base; one on a roof needs a tripod fixed to the rafters; guy wires are prohibited.",
+   "q": "Les haubans ou câbles de soutien sont prohibés pour le maintien de toute antenne parabolique."
+  },
+  {
+   "s": "snow-guards",
+   "art": "4.11",
+   "v": "Where a roof is such that falls of snow or ice are possible and could threaten public safety, a device must be put in place to control or hold the snow and ice or to keep people out of the fall zone, and signs must show the danger.",
+   "q": "pourraient menacer la sécurité publique, un dispositif doit être mis en place pour contrôler ou retenir la",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof whose snow or ice could threaten public safety; barring access to the fall zone is an alternative"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "4.13",
+   "v": "Rain water from a roof carried by gutters or a downpipe must be discharged onto a permeable surface, and the downpipe must extend at least 2 m from the foundation wall without passing the street line (amended 2023). Where that is impossible, the water may go to an infiltration well or other retention work, whose base may not be below the water table and which must be at least 4 m from the foundation wall and 2 m from the street line. Connecting a gutter or downpipe to the foundation drain is forbidden at all times.",
+   "q": "de descente pluviale doit se prolonger d’au moins 2 m à partir du mur de fondation du bâtiment, sans",
+   "n": 2,
+   "t": [
+    {
+     "p": "downspouts.distance-from-foundation",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "infiltration-well.distance-from-foundation",
+     "op": ">=",
+     "val": 4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.12",
+   "v": "During construction no waste, disorderly materials or flammable substances may be left on the land. Owners must keep land and buildings clean; a motor vehicle more than seven years old, unregistered for the current year and not in running order is a nuisance and must be removed. Failing that, council may have the land cleaned at the owner's cost.",
+   "q": "Il est défendu de laisser sur un terrain lors de la construction d'un bâtiment, des rebuts de quelque"
+  },
+  {
+   "s": "other",
+   "art": "5.1 to 5.4",
+   "v": "Private residences and rooming houses for people aged 65 and over, with 1 to 9 rooms: each room at least 7 m² of usable area, with a window to daylight, a lock that works from inside and heating kept at 20 °C or more; one bathroom per two units; a responsible adult on the premises at all times. Fire safety: exit doors at least 900 mm wide and corridors at least 1,100 mm; exit signs in red; at least two exits per floor area; service rooms in new constructions separated by a one-hour fire separation; self-contained emergency lighting to CSA C22.2 No. 141; smoke alarms to CAN/ULC-S531 in every sleeping room and on every storey (the text prints 'C531'); a 10 lb ABC extinguisher on each storey; no candles in rooms; a yearly inspection by the fire service.",
+   "q": "la largeur des portes utilisées comme issues doit avoir au moins 900mm (2'-11¼ \").",
+   "t": [
+    {
+     "p": "seniors-residence.bedroom-area",
+     "op": ">=",
+     "val": 7,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence or rooming house for people 65 and over, 9 rooms or fewer"
+     }
+    },
+    {
+     "p": "seniors-residence.exit-door-width",
+     "op": ">=",
+     "val": 900,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence or rooming house for people 65 and over, 9 rooms or fewer"
+     }
+    },
+    {
+     "p": "seniors-residence.corridor-width",
+     "op": ">=",
+     "val": 1100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence or rooming house for people 65 and over, 9 rooms or fewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.1",
+   "v": "Fines are not in this by-law: they are those of the permits and certificates by-law 427-2011, whose procedures, sanctions and remedies apply as if reproduced here.",
+   "q": "amendes prévues au règlement sur les permis et certificats. En outre, l’ensemble des dispositions sur"
+  }
+ ],
+ "notes": "Read from the copy on the municipality's document server, updated with by-laws 577-2021 and 593-2023 (last update 6 July 2023). Text extracted from the PDF; margin notes and page headers interrupt some paragraphs. The delay clause for existing buildings in the backflow article still carries a drafting note in brackets ('replace with the date of coming into force'), so the end date of the 2 years is not printed. The by-law has no rule of its own on floor levels, carbon monoxide alarms, sprinklers, party walls, ceiling heights, guards, toilets, exterior finish deadlines, mobile homes or site fences."
+}

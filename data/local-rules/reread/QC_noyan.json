@@ -1,0 +1,484 @@
+{
+ "key": "QC|noyan",
+ "doc": "Règlement de construction de la Municipalité de Noyan numéro 444 (certificate of conformity from 'la MRC', not named)",
+ "adopted": "Adopted 6 February 2006, in force 13 April 2006. Replaces by-law 346",
+ "read_on": "2026-12-25",
+ "pages": 9,
+ "articles": 27,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1; 3.2",
+   "v": "Subject to the by-law's own changes, the National Building Code of Canada, 'latest edition in force', with its supplement, is part of the by-law. The latest editions of a list of other texts apply 'where relevant': the National Fire Code, the Canadian Housing Code (cited as C.N.R.C. No. 30624), the National Farm Building Code, the Quebec Plumbing Code, the energy conservation act and regulation, and a dozen provincial acts.",
+   "q": "le Code national du bâtiment du Canada (dernière édition en vigueur), ainsi que son supplément, font partie intégrante du présent règlement de construction",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, latest edition in force",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1",
+   "v": "Yes. The National Building Code is part of the by-law with no exemption for houses.",
+   "q": "Toute référence à ce Code constitue, le cas échéant, une référence au présent règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.3; 3.4",
+   "v": "A main building or its enlargement must rest on a concrete slab or on continuous foundations with proper footings, protected from frost and meeting the National Building Code in force. The only materials allowed for foundations are monolithic concrete poured in place and steel, 'of a minimum thickness of 20.32 cm (8 inches)'. Piers and piles must be of wood, concrete, stone, steel or similar. Any other foundation type may be accepted if approved by an engineer.",
+   "q": "Les seuls matériaux autorisés pour la construction des fondations sont le béton monolithe coulé sur place et l'acier d'une épaisseur minimale de 20,32 cm (8 pouces)",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous poured concrete",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building and enlargements"
+     },
+     "except": "another type approved by an engineer; block for one enlargement of an existing block foundation outside the flood plain"
+    },
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 20.32,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.3",
+   "v": "No depth in metres: foundations must be 'protected from frost' and meet the National Building Code in force.",
+   "q": "sur des fondations continues avec empattements appropriés, à l'abri du gel et conforme au Code national du bâtiment du Canada en vigueur",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, detached garages and carports"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.4; 4.3.1",
+   "v": "Banned for new foundations: only poured concrete and steel are allowed. One exception: an existing building outside the flood plain whose foundations are already concrete block may be enlarged on block, once only, by no more than 50% of its original area, on a frost-protected footing meeting the code, and the block must be parged. In a flood zone, an enlargement of a permanent building on block foundations must instead meet article 4.1 (reinforced concrete footing or code foundation).",
+   "q": "Les blocs de béton sont permis seulement pour un agrandissement d'un bâtiment existant pour lequel des murs de fondation en blocs de béton sont déjà utilisés",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one enlargement, of at most 50% of the original area, of an existing building already on block, outside the flood plain, parged"
+    },
+    {
+     "p": "block-foundation.enlargement-share",
+     "op": "<=",
+     "val": 50,
+     "unit": "% of the original building area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "existing buildings on block outside the flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.3",
+   "v": "A garage detached from the main building must rest on a concrete slab or a continuous foundation with proper footings, frost-protected and meeting the code. A carport must rest on piers, piles or a continuous foundation, frost-protected. For any other accessory or temporary building, no foundation is required.",
+   "q": "Pour tout autre bâtiment accessoire ou temporaire non mentionné dans le présent article, aucune fondation n'est exigée",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ]
+     },
+     "except": "detached garages need a slab or continuous foundation; carports need piers, piles or a continuous foundation"
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.5",
+   "v": "The top of the foundation wall must never be less than 0.15 metre above the finished ground level, except where the land's natural topography has a drop of at least 1.50 metres. This is a minimum; no maximum exposed height is set.",
+   "q": "ne doit jamais être inférieure à 0,15 mètre par rapport au niveau du sol fini",
+   "t": [
+    {
+     "p": "foundation-exposed.top-above-finished-grade",
+     "op": ">=",
+     "val": 0.15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "land with a natural drop of at least 1.50 m"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "4.1; 4.2",
+   "v": "A mobile home, unless set on a foundation meeting section 9.15.3 of the National Building Code, must be protected from frost and stabilized on a level platform designed to carry the maximum expected load evenly, or on a reinforced concrete footing. The platform or footing must rest on undisturbed soil, rock or well-compacted granular fill. Any footing carrying a mobile home must be at least 45 centimetres wide and 30 centimetres thick. Hitch and transport equipment must be removed, and the crawl-space skirting closed, within 30 days of placing the unit. Every mobile home needs skirting from the underside to the ground with a removable panel at least 1.0 metre wide and 0.60 metre high, finished with a protective coating. Existing permanent buildings may be enlarged in keeping with their existing support structure (4.3).",
+   "q": "Toute semelle supportant une maison mobile doit avoir au moins 45 cm de largeur et une épaisseur d'au moins de 30 cm",
+   "t": [
+    {
+     "p": "mobile-homes.platform",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "or a foundation meeting section 9.15.3 of the code, or a reinforced concrete footing"
+    },
+    {
+     "p": "mobile-homes.footing-width",
+     "op": ">=",
+     "val": 45,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.footing-thickness",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.1; 5.2",
+   "v": "Any unoccupied, unfinished or unused construction must be suitably closed or barricaded. The owner, creditor or buyer of an unfinished construction must complete the work within the times in the permits and certificates by-law. The land of an unoccupied building must never be used for parking (6.1).",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement fermée ou barricadée",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.3; 5.4",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished and the land fully cleaned. For an open foundation with no building permit, a building or demolition permit must be applied for within 12 months of the building's destruction or the complete stop of work. A construction destroyed or damaged by a disaster may be rebuilt under the by-laws in force. A non-conforming livestock building protected by acquired rights and destroyed by fire may be rebuilt so the producer can carry on, in a way that improves cohabitation with neighbouring uses.",
+   "q": "doit faire l'objet d'une demande de permis de construction ou de démolition dans les douze (12) mois suivant la destruction du bâtiment ou l'arrêt complet des travaux",
+   "t": [
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months after the destruction or the complete stop of work",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "6.1",
+   "v": "Every open foundation must be surrounded by a temporary safety fence at least 1.50 metres high. Any excavation, or pool under construction, that can collect water must also have a temporary safety fence at least 1.50 metres high. After destruction or demolition, the land must be cleared quickly and fully cleaned.",
+   "q": "Toute fondation à ciel ouvert doit être entourée d'une clôture de sécurité temporaire d'une hauteur minimale de 1,50 mètre",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations; excavations or pools under construction that can collect water"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "6.1",
+   "v": "Every work site must be clean and well kept at all times. Where work is done less than 3 metres from the right-of-way of a traffic route, or where the designated officer judges it necessary for public safety, the site must be enclosed and the public protected as Part 8 of the National Building Code provides. No height is given.",
+   "q": "Lorsque les travaux sont exécutés à moins de trois (3) mètres de l'emprise d'une voie de circulation",
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 3 m from a road right-of-way, or where the officer requires it"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "7.1; 7.2",
+   "v": "Assembling, keeping and using materials to fortify a place or make it, in whole or part, impenetrable to firearm projectiles or indestructible by explosives, vehicle thrust or other assault is prohibited. Excepted: civil security services; public defence services; correctional services; banks, caisses and other places for banking and financial operations; jewellery, goldsmith and similar businesses; municipal public utility buildings protecting dangerous equipment and products. Specifically prohibited: protection plates inside or outside; bullet-proof shutters or glass or other material resisting explosives or impact on or around openings; armoured or specially reinforced doors or windows; grilles or bars in any opening except those of the basement or cellar; an observation tower, part of a building or not; barricades, cones, blocks or other obstacles of concrete, metal or other material, and ditches or trenches not needed for surface drainage. A construction with these features not justified by its use must be rebuilt or redone within 3 months of the officer noting the offence, whether built before or after the by-law.",
+   "q": "L'installation et le maintien de grillage ou de barreaux dans quelque ouverture que ce soit, à l'exception de celles du sous-sol ou de la cave",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "civil security, public defence, correctional services, banks and financial places, jewellery businesses, municipal buildings protecting dangerous equipment"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings; the exempt uses"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months after the offence is noted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "7.2 g)",
+   "v": "Limited on buildings that are not commercial or industrial: an image-capture device, or a system designated as night vision, may not be installed and used outside such a building, except to capture a scene at the front of the main building and on one other of its sides. (The sentence can be read as covering every image-capture device or only night-vision ones; it is given as written.)",
+   "q": "ne peut être installé et utilisé à l extérieur d'un bâtiment à usage autre que commercial ou industriel, sauf pour capter une scène en façade du bâtiment principal et sur un autre des cotés dudit bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "8.1",
+   "v": "Permitted constructions, works and work in a flood plain must be flood-proofed, adapted to the structure: no opening (window, basement window, access door, garage) reached by the 100-year flood; no ground floor reached by it; drains fitted with check valves; for any structure or part below the 100-year level, a study showing it can resist that flood (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill limited to immediate protection around the construction, with an average slope that 'should' not be less than 33 1/3% (1 vertical to 3 horizontal). Where no 100-year level was established, the highest level of the reference flood plus 30 centimetres is used.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "structures below the 100-year flood level"
+     },
+     "except": "the text asks for a study and does not name a profession"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3; 2.4",
+   "v": "The designated officer may visit any property, inside or outside buildings, between 7 a.m. and 7 p.m., Monday to Friday except holidays. Fines, for each day or part of a day the offence lasts: 100 $ to 1,000 $ for a person and 200 $ to 2,000 $ for a legal person for a first offence; 200 $ to 2,000 $ and 400 $ to 4,000 $ for each repeat. Unpaid fines may be recovered by seizure of goods.",
+   "q": "d'une amende d'au moins 100,00 $ et d'au plus 1 000,00 $ lorsqu'il s'agit d'une personne physique"
+  }
+ ],
+ "notes": "Read by an AI model from the text of a scanned minute-book copy on the municipality's site (9 pages); the scan runs some articles together and has a few character-recognition slips. The certificate refers to 'la MRC' without naming it. Article 7.2 refers to 'articles 8.1 and 8.2' where 7.1 and 7.2 are meant. The steel 'minimum thickness of 20.32 cm' in 3.4 is given as printed. No rule was found on: backwater valves outside flood plains, sump pumps, downspouts, floor levels above the sewer or street, sprinklers, smoke or carbon monoxide alarms, party walls, wood stoves, guards, ceiling height, radon, insulation, factory-built homes, cladding, building shape, driveway gates, outdoor lighting, finish deadlines, retaining walls, pool fences (other than pools under construction), water fixtures, snow guards, street numbers."
+}

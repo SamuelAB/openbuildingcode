@@ -22,6 +22,8 @@ def note(r, town):
     nm = nm if nm and slug(nm) != slug(town) else ''
     y = year(r); what = f"{nm}{f', adopted {y}' if y and nm else ''}"
     if r['prov'] == 'QC':
+        if r['status'] == 'unchecked':
+            return f"Quebec's code leaves out most houses, so {town} regulates them by its own construction by-law. We have not looked for it yet."
         if r['status'] == 'missing':
             return f"Quebec's code leaves out most houses, so {town} covers them with its own construction by-law{f' ({what})' if what else ''}. We could not find its text online. {r['why']}".strip()
         return ' '.join(x for x in [f"Quebec's code leaves out most houses, so {town}'s own construction by-law{f' ({what})' if what else ''} sets the rules for them.", edition_sentence(r)] if x)

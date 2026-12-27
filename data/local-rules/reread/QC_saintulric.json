@@ -1,0 +1,556 @@
+{
+ "key": "QC|saintulric",
+ "doc": "Règlement de construction numéro 2008-84, Municipalité de Saint-Ulric (consolidated with by-laws 2009-100 and 2011-119)",
+ "adopted": "By-law number 2008-84; the copy read gives no adoption date. Amended by 2009-100 (9 July 2009) and 2011-119 (18 August 2011)",
+ "read_on": "2026-12-25",
+ "pages": 15,
+ "articles": 33,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4.2, 3.2.2",
+   "v": "No building code is adopted as a whole. The National Building Code 'presently in force' is named, with no edition, as a source of other approved foundation types, and the National Building Code and Quebec Construction Code are named as a ground for allowing fortification where they require it.",
+   "q": "Toutes autres types de fondations approuvées par le Code  national du bâtiment  présentement en vigueur et le Conseil national de recherche du Canada",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted as a whole; National Building Code in force (no edition) named for alternative foundation types only",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4.2",
+   "v": "No, not as a whole. The by-law sets its own foundation, basement-dwelling and safety rules and does not make a building code apply to houses.",
+   "q": "Tout autre type de matériaux utilisé pour la fondation doit être approuvé par un professionnel",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.1",
+   "v": "Allowed. Every prefabricated residential building must hold a certificate issued by the Canadian Standards Association.",
+   "q": "Tout bâtiment résidentiel préfabriqué doit être détenteur d'un certificat émis par l'Association canadienne de normalisation (ACNOR)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "prefabricated residential buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.2.1, 3.2.2",
+   "v": "Using and assembling building materials to armour a building in whole or part against gunfire and explosions is forbidden. Prohibited: bullet-resistant glazing in windows and doors; steel protective plates inside and outside; bullet-resistant shutters or other blast- or impact-resistant material; armoured or specially reinforced doors; an observation tower, except at airports and air-traffic installations, prisons and detention facilities, military bases and reserves, and parks and playgrounds; anti-burglary grilles or metal bars in openings, except those of the basement or cellar, and inside ground-floor openings of a building used for commerce and services; loophole windows. Allowed only where the National Building Code or Quebec Construction Code requires it, where justified by the activities in the building or the value of the heritage it houses, or for listed uses (correctional centres, government and public bodies, electrical stations, hydro-electric plants, computer and telecommunication installations, dangerous-materials establishments, financial institutions and exchange offices other than pawn or consignment businesses, jewellery). No deadline is given for existing buildings.",
+   "q": "L'utilisation et l'assemblage de matériaux de construction en vue d'assurer le blindage d'un bâtiment en tout ou en partie contre les projectiles d'armes à feu et les explosions sont interdits",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "where a code requires it; where justified by the activities in the building; listed government, utility, financial and jewellery uses"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement or cellar openings"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.2.1 h)",
+   "v": "Allowed with limits. In residential constructions, an image-capture device or night-vision system is not authorized except to capture scenes of the vehicle access on the main facade and scenes of a secondary exit. For non-residential constructions, use is limited to scenes of storage areas, parking areas, openings and vehicle access points.",
+   "q": "n'est pas autorisée sauf pour le captage de scènes sur l'accès véhiculaire sur la façade principale du bâtiment et le captage de scènes sur une issue secondaire",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.view",
+     "op": "in",
+     "val": [
+      "vehicle access on the main facade",
+      "a secondary exit"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential constructions"
+     }
+    },
+    {
+     "p": "cameras.view",
+     "op": "in",
+     "val": [
+      "storage areas",
+      "parking areas",
+      "openings",
+      "vehicle access points"
+     ],
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "non-residential constructions"
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "4.1",
+   "v": "Any building in the shape of an animal, fruit, vegetable or container, or tending by its shape to symbolize one, is prohibited across the municipality. Using all or part of a shipping container, railway car, tramway, bus or truck box as a permanent building or as a structural component of one is prohibited (as replaced in 2011). Buildings with a half-cylinder structure are forbidden in zones that are mainly residential, commercial and service.",
+   "q": "tout bâtiment en forme d'animal, de fruit, de légume ou de contenant ou tendant par sa forme à symboliser un animal, un fruit, un légume ou un contenant est prohibé",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "animal",
+      "fruit",
+      "vegetable",
+      "container"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "half-cylinder (arch)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "mainly residential, commercial and service zones"
+     }
+    },
+    {
+     "p": "vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "shipping container, railway car, tramway, bus or truck box as a permanent building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.2",
+   "v": "As replaced in 2011. The foundations of every main building must be of poured concrete or concrete block, resting on rock or on a poured concrete footing. Other foundation types approved by the National Building Code in force and the National Research Council are accepted, and any other foundation material must be approved by a professional. For a mobile home, the foundations must meet these standards or article 14.3.2 of zoning by-law 2008-82. Foundations are not required for a secondary residence such as a cottage (added in 2009).",
+   "q": "Les fondations de tout bâtiment principal devront être de béton coulé ou de bloc de béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete block",
+      "other type approved by the National Building Code",
+      "other material approved by a professional"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "secondary residences such as cottages, which need no foundation; mobile homes may follow the zoning by-law"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.2",
+   "v": "Expressly allowed. Concrete block is one of the two foundation materials named for main buildings.",
+   "q": "de bloc de béton, reposer sur le roc ou sur un empattement de béton coulé",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "4.2",
+   "v": "Foundations must be set into the ground to a minimum depth of 1,450 mm, on rock or on a poured concrete footing, except floating foundations and rafts.",
+   "q": "enfoncées dans la terre à une profondeur minimum de 1 450 mm, à l'exception des fondations flottantes et radiers",
+   "n": 1.45,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.45,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "floating foundations and rafts; foundations on rock; secondary residences such as cottages"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "4.2",
+   "v": "Foundation walls must be at least 0.205 m thick.",
+   "q": "Les murs des fondations devront avoir une épaisseur minimum de 0,205 mètres",
+   "n": 0.205,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 0.205,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.3, 4.4",
+   "v": "A tourist home (gîte): no bedroom in a basement or cellar or above the second storey; every rented bedroom must have at least one window that opens and a smoke detector; each storey must have a chemical extinguisher. A building with rented rooms as a use complementary to a residence: a smoke detector in every such room and a chemical extinguisher on each storey.",
+   "q": "toute chambre en location doit avoir au moins une fenêtre pouvant s'ouvrir",
+   "t": [
+    {
+     "p": "rented-room.smoke-detector",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "tourist homes and rented rooms"
+     }
+    },
+    {
+     "p": "rented-room.extinguisher-per-storey",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "tourist homes and rented rooms"
+     }
+    },
+    {
+     "p": "rented-room.in-basement",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "tourist homes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.5",
+   "v": "Exterior stairs are prohibited on the front facades of a building for any storey other than the ground floor. Exterior service stairs are allowed at the rear of a building on an interior lot; on corner lots or through lots, service stairs must be inside. For constructions existing before the by-law, stairs to upper storeys may be installed on front and side facades if they respect the setbacks.",
+   "q": "Les escaliers extérieurs sont prohibés sur les façades avant d’un bâtiment pour tout étage autre que le rez-de-chaussée",
+   "t": [
+    {
+     "p": "exterior-stairs.front-facade-above-ground-floor",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "constructions existing before the by-law, within the setbacks"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "4.6.1",
+   "v": "Every owner of a building served by the municipal sanitary sewer must install, at the owner's cost, a check valve on all horizontal branches of every fixture in a cellar or basement, notably the floor drain, holding pit, interceptor, tank and any other trap, kept in working order and placed inside the building for easy access. The by-law then says that failing to install or maintain the valves is not an offence under the by-law; the consequence is that the municipality is not liable for backup damage.",
+   "q": "ne constitue pas une infraction au présent règlement; toutefois, la municipalité ne sera pas responsable des dommages causés à l'immeuble ou à son contenu par suite d'inondation causée par le refoulement des eaux d'égout",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings served by the municipal sanitary sewer, fixtures in a cellar or basement"
+     },
+     "except": "failure is expressly not an offence; it removes the municipality's liability"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.6.2, 4.6.3",
+   "v": "Every owner, tenant or occupant of a building served by the municipal water system must install and maintain a pressure-reducing valve on each water entrance; failure is not an offence, but the municipality is then not liable for damage from excess pressure. The supply of a pressurized water tank must be protected by a backflow preventer, and a water heater by an anti-siphon valve.",
+   "q": "L'alimentation d'un réservoir d'eau sous pression doit être protégée contre le refoulement du contenu",
+   "t": [
+    {
+     "p": "pressure-reducing-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings served by the municipal water system"
+     },
+     "except": "failure is expressly not an offence"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.7",
+   "v": "Any construction unoccupied or unfinished 18 months after the building permit was issued must be closed or barricaded.",
+   "q": "Toute construction inoccupée ou inachevée 18 mois après l'émission du permis de construction doit être close ou barricadée",
+   "n": 18,
+   "t": [
+    {
+     "p": "vacant-building.barricade-after",
+     "op": "<=",
+     "val": 18,
+     "unit": "months from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.8, 4.13",
+   "v": "Any damaged, partly destroyed or dilapidated construction must be repaired or demolished if it is a risk to public safety. The owner must apply for a repair or demolition certificate within 10 days of the inspector's notice, and the work must begin within 30 days of the permit. A non-conforming building that is dilapidated or damaged by fire, explosion or accident may be restored to its original state if the cost does not exceed 50% of its physical value the day before the damage, or if the repairs do not change the exterior; otherwise all planning standards apply. A dispute on the valuation goes to a three-person arbitration committee whose decision is final (added in 2011).",
+   "q": "demander un certificat d'autorisation de réparation ou de démolition et les travaux doivent être entrepris dans les 30 jours",
+   "n": 10,
+   "t": [
+    {
+     "p": "damaged-building.apply",
+     "op": "<=",
+     "val": 10,
+     "unit": "days from the inspector's notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.start",
+     "op": "<=",
+     "val": 30,
+     "unit": "days from the permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.9",
+   "v": "No detail in this by-law. Any construction of a main building must meet the standards in by-laws 84-04 and 176 on equipment that warns in case of fire; those by-laws were not read.",
+   "q": "doit répondre aux normes établies dans le règlement 84-04 et 176 concernant l'installation d'équipement destiné à avertir en cas d'incendie"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.10",
+   "v": "Any open cellar or basement foundation, other than the foundation of a building under construction, must be surrounded by a fence at least 1,500 mm high. No deadline to fill it is given.",
+   "q": "doit être entourée d'une clôture d'une hauteur minimum de 1 500 mm",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open cellar or basement foundations"
+     },
+     "except": "a building under construction"
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "4.11",
+   "v": "Dwelling units independent of the main unit in the basement of a residential building must have a clear height of 2,400 mm. The basement ceiling must be more than 1,200 mm above the adjacent graded ground for more than 50% of the building's perimeter.",
+   "q": "la hauteur libre doit être de 2 400 mm",
+   "n": 2.4,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "independent dwelling unit in a basement"
+     }
+    },
+    {
+     "p": "ceiling-height.basement-ceiling-above-ground",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m (strictly more), for more than 50% of the perimeter",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "independent dwelling unit in a basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.12",
+   "v": "Any septic installation and any groundwater-capture work must respect the Environment Quality Act and its regulations.",
+   "q": "Tout aménagement d’une installation septique doit respecter les dispositions de la"
+  },
+  {
+   "s": "other",
+   "art": "5.1.1, 5.1.2",
+   "v": "Any offence carries a minimum fine of $800; for a first offence at most $1,000 for a person and $2,000 for a corporation, and for a repeat offence at most $2,000 and $4,000. On finding a contravention the building inspector must order the work or use stopped at once and/or notify the offender.",
+   "q": "d'une amende minimale de 800 $"
+  }
+ ],
+ "notes": "Read from the municipality's consolidated copy (15 pages), which lists amendments 2009-100 and 2011-119 and marks the passages they changed; no adoption date for 2008-84 is printed, and later amendments, if any, are not reflected. The copy has no chapter 3 heading above articles 3.1 and 3.2. The 2,400 mm clear height for a basement dwelling is written as the height it 'must be', recorded here as a minimum. The by-law has no rule of its own on sump pumps, downspouts, carbon monoxide alarms, sprinklers, party walls, guards, wood stoves or chimneys, cladding materials, gates, outdoor lighting, street numbers, a deadline to finish the exterior, minimum house size or water fixtures."
+}

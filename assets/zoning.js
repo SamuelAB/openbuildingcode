@@ -78,7 +78,7 @@
         const d = await get(`/api/geocode?q=${encodeURIComponent(q)}${document.documentElement.lang === 'fr' ? '&lang=fr' : ''}`);
         if (my !== seq) return;
         items = (d && d.results) || []; active = -1;
-        if (d && d.error) { list.innerHTML = '<li class="muted zn-none">The address finder is not answering right now. Pick the town below instead.</li>'; list.hidden = false; return; }
+        if (!d || d.error) { list.innerHTML = '<li class="muted zn-none">The address finder is not answering right now. Pick the town below instead.</li>'; list.hidden = false; return; }
         draw();
       }, 250);
     });

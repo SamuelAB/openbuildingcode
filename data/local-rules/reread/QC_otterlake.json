@@ -1,0 +1,336 @@
+{
+ "key": "QC|otterlake",
+ "doc": "Construction By-law No. 034-05-2003, Municipality of Otter Lake (English version; the text says the French version is the official one)",
+ "adopted": "The adoption date is blank in this copy: it reads 'this XXth day of September 2004', with the notice of motion and draft adopted 27 May 2003 and a public consultation on 14 June 2003. Replaces by-law 136-004",
+ "read_on": "2026-12-25",
+ "pages": 11,
+ "articles": 24,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law; 2.2",
+   "v": "No building code is adopted. The owner is 'fully responsible' for having all construction work done in accordance with federal, provincial and municipal laws, standards and by-laws.",
+   "q": "The owner is fully responsible to perform or to have performed all of the construction work in accordance with the Laws, standards or By-laws Federal, Provincial and Municipal",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1",
+   "v": "No code is adopted for houses. The by-law applies to every building and part of a building. Seasonal dwellings must meet all its requirements for permanent residences except thermal insulation standards and standards relating to foundations (the by-law itself sets neither).",
+   "q": "In the case of seasonal dwellings, all of the requirements of the present By-law concerning permanent residences must be respected, except for thermal insulation standards and standards relating to foundations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.1",
+   "v": "Prohibited as exterior covering on main buildings: tar or mineralized paper or similar papers; asphalt shingles as a wall covering; paper imitating stone, brick or other natural materials; rigid or thermal insulation materials; plywood, pressed wood sheets and non-architectural metal panels. Applies to main buildings only. Concrete block is not on the list.",
+   "q": "Plywood, pressed wood sheets and metallic panels that are non-architectural",
+   "t": [
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.2",
+   "v": "The exterior covering shown on the approved plan must be installed before the building permit, or its renewal, expires. No number of months in this by-law.",
+   "q": "must be installed before the expiry of the building permit or of its renewal, if applicable"
+  },
+  {
+   "s": "building-shape",
+   "art": "3.3; 4.8",
+   "v": "A building in the general form of a horizontal half-cylinder, whose walls and roof form a whole with a more or less circular or elliptic cross-section, is prohibited in all of the municipality; farm buildings on farmed agricultural land are excluded. Using railway cars, tramways, buses or any other vehicle not made to shelter persons, disused or not, is prohibited for all purposes.",
+   "q": "The use of railway cars, tramways, busses or any other vehicle not manufactured to shelter persons, disused or not, and of the same nature, is prohibited for all purposes",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "semi-cylinder (arch) building"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm buildings on farmed agricultural land"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the text names railway cars, tramways, buses and other vehicles; containers are not named"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4; 3.6",
+   "v": "In a building combining a residential use and a commercial use, each must have a separate entrance door, except a complementary residential use, which may share. Each housing unit must be reachable without going through another housing unit.",
+   "q": "Each of the housing units must be accessible without having to go through another housing unit",
+   "t": [
+    {
+     "p": "dwelling.own-access",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.5",
+   "v": "On a work site with a valid building permit, a camper trailer, commercial vehicle or trailer may be installed for as long as the permit is valid.",
+   "q": "it is permitted to install, for the period of validity of the construction permit, a camper trailer, a commercial vehicle or a trailer"
+  },
+  {
+   "s": "other",
+   "art": "4.1",
+   "v": "No door or gate may, by opening, obstruct the sidewalk or the public roadway. The municipality can have stoops, stairs, porches, balustrades, decks, buildings or other constructions that encroach on the road alignment removed at the owner's expense.",
+   "q": "No door or gate, by opening, will obstruct in any manner either the sidewalk or the public roadway"
+  },
+  {
+   "s": "retaining-wall",
+   "art": "4.2",
+   "v": "Where the designated officer deems it necessary, for a retaining wall 1 metre or more high at any point, a plan prepared by an engineer or an architect 'can be requested', showing the existing and modified ground, the elevation, plan and a section of the wall, and confirming its stability. Tires are prohibited in retaining walls. A safety fence must be installed at the top of any part of a retaining wall that gives onto a public roadway and exceeds a continuous height of 2 metres. The officer can ask for an engineer's certificate or demolition of an existing wall that presents risks.",
+   "q": "The use of tires is prohibited in the construction of retaining walls",
+   "t": [
+    {
+     "p": "retaining-wall.tires",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "retaining-wall.fence-on-top-above-height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "parts giving onto a public roadway"
+     },
+     "except": "strictly more than 2 m"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.3",
+   "v": "Every owner or occupant must remove snow and ice from the roof of houses or other buildings bordering a public road if they are a danger to the public. No snow guards are required.",
+   "q": "Every owner or occupant will be obligated to remove snow and ice from the roof of houses or other buildings constructed bordering a public road"
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.4; 4.7",
+   "v": "When a construction endangers the safety of persons, the designated officer first tells the owner in writing that the work needed for safety must be done immediately or the construction made inaccessible; the owner bears the cost of barricades, intermittent lights, supports or guards. The construction must then be returned to a safe state or demolished no later than 90 days after the officer's written notice. Main buildings and their annexes must be kept in good order, repaired and painted when necessary.",
+   "q": "must be returned to its original safety state or demolished, no later than ninety (90) days after the designated officer issued the written notice",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished",
+     "op": "<=",
+     "val": 90,
+     "unit": "days after the officer's written notice",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.5",
+   "v": "A fence at least 2 metres high must be erected around dangerous excavations or dangerous construction sites to keep the public out. Nothing on unused foundations.",
+   "q": "A fence of at least two (2) meters in height must be erected around dangerous excavations or dangerous construction sites",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dangerous excavations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "4.5",
+   "v": "The same article covers dangerous construction sites: a fence at least 2 metres high to prevent public access. A site that is not 'dangerous' has no fence rule.",
+   "q": "in order to prevent access by the public",
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "dangerous construction sites"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.6",
+   "v": "All unoccupied, incomplete or abandoned construction must be appropriately closed or barricaded to prevent accidents. Where work stops for 30 consecutive days, incomplete construction must be closed or barricaded within 30 days following the stoppage.",
+   "q": "all incomplete construction must be appropriately closed or barricaded within thirty (30) days following this work stoppage",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.barricaded-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after work has been stopped for 30 consecutive days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "incomplete construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "4.9",
+   "v": "A pool must respect the zone's setbacks and not cover more than 1/3 of its lot. Any pool of more than 0.5 metres must be surrounded by a fence or approved wall; the English text then says 'the said pool must be a minimum of 1.2 m high', which reads as the height of the fence. The owner must make sure the door has a lock. For an above-ground pool, a fence mounted on the pool of 75 centimetres, giving a total of at least 1.2 metres above the adjacent ground, can serve as the fence, as can an elevated patio, but the fence must surround the pool completely. Walkways around the pool must be slip-resistant and at least 0.6 metres wide. Pool lighting must not affect neighbours, and draining must not cause them drainage problems. No new pool may be used before the designated officer authorizes it.",
+   "q": "Any pool of more than 0.5 metres (1.64 feet) must be surrounded by a fence or an approved wall",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "pools of more than 0.5 m"
+     }
+    },
+    {
+     "p": "pool-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "pools of more than 0.5 m"
+     },
+     "except": "the English text attaches the 1.2 m to 'the said pool'; read here as the fence"
+    },
+    {
+     "p": "pool-fence.gate-lock",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool.walkway-width",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "pool.lot-coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "% of the lot",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.10",
+   "v": "Each restaurant operator must build and maintain an enclosed garbage storage area that keeps out animals and insects.",
+   "q": "Each restaurant operator must build and maintain an enclosed storage area to hold all garbage"
+  }
+ ],
+ "notes": "Read by an AI model from the English version on the municipality's site (11 pages); the text states that the French version is the official and legal document. The adoption date and certificate date are blank in this copy, though it is not marked as a draft. The text names no regional county and sets no penalties (they would be in the administration by-law 031-050-2003). No rule was found on: foundations of any kind, concrete block, backwater valves, sump pumps, downspouts, floor levels, sprinklers, smoke or carbon monoxide alarms, party walls, wood stoves, guards, ceiling height, radon, flood zones, insulation, mobile homes, factory-built homes, minimum house size, fortification, cameras, driveway gates, outdoor lighting (other than pool lighting), water fixtures, street numbers."
+}

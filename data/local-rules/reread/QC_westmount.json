@@ -1,0 +1,376 @@
+{
+ "key": "QC|westmount",
+ "doc": "Building By-law 1391 (consolidation with By-laws 1439, 1539 and 1574)",
+ "adopted": "3 May 2010",
+ "read_on": "2026-12-24",
+ "pages": 21,
+ "articles": 70,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2",
+   "v": "\"Code\" means the Quebec Construction Code, Chapter 1 (Building). The by-law names no year. Amendments or revisions to the Code made after the by-law came into force become part of it only if council decides to adopt them, from the date council fixes by resolution. The consolidation records one such resolution, no. 2015-06-145 of 1 June 2015, for Orders in Council 857-2012 and 858-2012 (the edition based on the National Building Code 2010).",
+   "q": "any and all amendments or revisions to the Code subsequent to the coming into force of this By-law which Council decides to adopt",
+   "t": [
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 2010,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings exempt from the provincial code; inferred from the 2015 council resolution adopting Orders in Council 857-2012 and 858-2012"
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.2, 1.5, 1.6",
+   "v": "The by-law applies the Code to all buildings that the provincial regulation exempts from it, which is where small houses fall. Its requirements that are stricter than the Code, or not in the Code, also apply to every building that is under the Building Act. It covers new buildings and the alteration, reconstruction, repair, demolition, moving and change of occupancy of existing ones; when a building is altered it applies to the altered parts.",
+   "q": "This By-law applies to all buildings exempted of the Code application",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "all"
+      ],
+      "where": "buildings exempt from the provincial code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.17",
+   "v": "Wood and unit masonry (block) are prohibited for the exterior walls of foundations. The by-law does not otherwise name a foundation type; the Code governs.",
+   "q": "The use of wood or unit masonry for the exterior walls of foundations is hereby prohibited.",
+   "t": [
+    {
+     "p": "foundation-type.material",
+     "op": "banned",
+     "val": [
+      "wood",
+      "block"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "exterior walls of foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.17",
+   "v": "Unit masonry (concrete block) is prohibited for the exterior walls of foundations, with no exception for existing buildings or additions.",
+   "q": "L'utilisation du bois ou de blocs de maçonnerie pour les murs extérieurs de fondations est interdite par les présentes.",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": "block",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "exterior walls of foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.6.1",
+   "v": "The smoke alarms the Code requires must also have an auxiliary power supply (a battery), in case a power failure cuts off the wired alarm.",
+   "q": "the required smoke alarms shall be equipped with an auxiliary power supply",
+   "t": [
+    {
+     "p": "smoke-alarms.backup-power",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "2.5, 3.1",
+   "v": "Every building built after 8 October 1987 must be sprinklered throughout, houses included: to the Code, and for one- and two-family buildings to NFPA 13D or NFPA 13R. A one- or two-family dwelling that existed on 8 October 1987 never has to add sprinklers while it stays a one- or two-family dwelling, and an existing house that is enlarged by more than 50% must meet all new-building rules except the sprinkler rule. Sprinkler systems must be kept in working order at all times.",
+   "q": "any building constructed after the 8th of October 1987 shall be sprinkled throughout",
+   "t": [
+    {
+     "p": "sprinklers",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every building built after 8 October 1987, one- and two-family houses included (NFPA 13D or 13R)",
+      "new_only": true
+     },
+     "except": "one- and two-family dwellings that existed on 8 October 1987"
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "2.8",
+   "v": "No party wall may be built unless it is a firewall with a 4-hour fire-resistance rating. Every firewall must rise at least 24 inches (610 mm) above a combustible roof as a parapet; 12 inches (305 mm) is enough on residential (Group C) buildings of three storeys or fewer, and 36 inches (915 mm) is required for mercantile (Group E) and higher-hazard industrial (Group F, Division 1 or 2) buildings. The article has no exception for houses.",
+   "q": "no party wall shall be constructed unless it is constructed as a firewall having a four (4) hour fire resistance rating",
+   "n": 4,
+   "t": [
+    {
+     "p": "party-wall.rating",
+     "op": ">=",
+     "val": 4,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "two-family",
+       "multi",
+       "all"
+      ],
+      "where": "every party wall"
+     }
+    },
+    {
+     "p": "party-wall.parapet",
+     "op": ">=",
+     "val": 305,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "two-family",
+       "multi"
+      ],
+      "where": "above a combustible roof, residential buildings of three storeys or fewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "lot-line-wall",
+   "art": "2.3, 2.4, 2.16, 2.19",
+   "v": "Whatever the Code says, one-family and two-family buildings and all buildings under Part 9 of the Code must have exterior walls of 8 inches (200 mm) of brick or equivalent solid masonry with a fire-resistance rating of at least 4 hours. The English text limits this to the \"exposing building face\"; the French text says all exterior walls. Other buildings need a noncombustible exposing face rated at least 2 hours. Exceptions: wood-frame sunrooms of up to 100 sq ft (9.3 m²), not above the third storey, on one- and two-family buildings; wood-frame additions of up to 25% of the area of an existing building that is mainly wood-frame and was clad in wood; and oriel windows up to two storeys high, 10 ft wide and 2.5 ft deep, which may be combustible with a 1-hour rating, at least 5 ft of masonry apart. Bay and oriel windows may cover at most 50% of the wall of their storey.",
+   "q": "shall have exterior walls composed of eight (8) inches (200 mm) of brick or equivalent masonry having a fire resistance rating of at least four (4) hours",
+   "t": [
+    {
+     "p": "exterior-wall.material",
+     "op": "required",
+     "val": "200 mm brick or solid masonry",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "exterior walls (English text: exposing building face) of one- and two-family and Part 9 buildings"
+     },
+     "except": "wood-frame sunrooms up to 9.3 m²; wood-frame additions up to 25% to existing wood-frame buildings"
+    },
+    {
+     "p": "exterior-wall.rating",
+     "op": ">=",
+     "val": 4,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "2.11",
+   "v": "Whatever the Code says, no habitable room or work room (office, store) may have a ceiling lower than 8 feet (2.4 m). A habitable room built in an attic follows the Code's minimum instead. Assembly rooms need 10 ft (3.1 m) and classrooms 9 ft (2.75 m), or 8 ft with mechanical ventilation to ASHRAE standards. The article makes no exception for basements.",
+   "q": "shall have a ceiling height of less than 8 feet (2.4 m)",
+   "n": 2.4,
+   "t": [
+    {
+     "p": "ceiling-height.habitable",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every habitable room and work room"
+     },
+     "except": "habitable room in an attic (Code minimum applies)"
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "2.13.1",
+   "v": "No insulation values. Every building must have heating and ventilation systems, natural or mechanical, able to heat and ventilate all its areas at all times, kept in good working order.",
+   "q": "with the capacity to heat and ventilate all areas within a building at all times shall be installed and maintained"
+  },
+  {
+   "s": "site-fence",
+   "art": "2.15",
+   "v": "Before any work on a project starts, excavation included, a strongly built fence, boarding or barricade forming a solid enclosure at least 1.8 m (6 ft) high must be put up on every construction site, between the project and the public way and on all open sides. It must be kept up for the whole job and removed only with the City's approval. There is no exception for house sites.",
+   "q": "not less than 1.8 m (6 feet) in height, shall be erected on all construction sites",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "site-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "every construction site, solid enclosure, before any work starts"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.15",
+   "v": "There is no separate rule for excavations: the solid 1.8 m site fence must be in place before any excavation of the site begins.",
+   "q": "including, without limitation, any excavation whatsoever of the site",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "site fence in place before any excavation"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.9, 2.18",
+   "v": "Only masonry and stone are permitted as exterior wall coverings, except on sunrooms. The by-law then says that on an existing building only wood, vinyl and metal exterior wall coverings are permitted. Wood roof shingles and shakes are prohibited except on roofs of buildings originally finished in them, where they must be pressure-impregnated with fire retardant and classified under NFPA 256. Glass-reinforced polyester and other synthetic roofing is prohibited.",
+   "q": "Only masonry and stone are permitted as exterior wall coverings, except for sunrooms.",
+   "t": [
+    {
+     "p": "cladding.walls",
+     "op": "in",
+     "val": [
+      "masonry",
+      "stone"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "exterior wall covering of new buildings"
+     },
+     "except": "sunrooms; existing buildings (wood, vinyl and metal only)"
+    },
+    {
+     "p": "cladding.roof",
+     "op": "not-in",
+     "val": [
+      "wood-shingle",
+      "wood-shake",
+      "synthetic"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "fire-retardant wood shingles on buildings originally roofed in wood"
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "2.10",
+   "v": "Temporary buildings and structures, such as viewing stands, tents and air-supported structures, are prohibited, except for a limited time by special permission of the City on its conditions; they must be removed completely when the time is up.",
+   "q": "air-supported structures are prohibited"
+  },
+  {
+   "s": "pool-fence",
+   "art": "2.21",
+   "v": "The by-law has no pool fence rule. It regulates the pool itself: a recirculation and filtration system to the City's plumbing by-law; water of no more than 200 bacteria colonies per cc, no fecal coliform and at least 0.5 ppm free chlorine; decks sloped and drained away from the pool; a shallow end between 2 ft 9 in (838 mm) and 3 ft 4 in (1,016 mm) deep, at most 5 ft (1,524 mm) at the transition, with a slope of no more than 10%; at least 9 ft (2,743 mm) of water within 6 ft of the end of a diving board; corrosion-resistant ladders with non-slip treads, at least one at the deep end and steps or a ladder at the shallow end. Outdoor public pools may not be used between 11 p.m. and 7 a.m.",
+   "q": "The water depth at the shallow end of a swimming pool shall be not less than two (2) feet nine (9) inches (838 mm)"
+  },
+  {
+   "s": "other",
+   "art": "2.7",
+   "v": "In buildings that are not sprinklered throughout, major occupancies and suites must be separated by fire separations rated at least 1 hour, whatever the Code says.",
+   "q": "shall have fire separations with a minimum fire-resistance rating of one (1) hour",
+   "t": [
+    {
+     "p": "dwelling-separation.rating",
+     "op": ">=",
+     "val": 1,
+     "unit": "h",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi",
+       "all"
+      ],
+      "where": "between suites and occupancies in a building not sprinklered throughout"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.14",
+   "v": "Courts: an inner court with a window that lights or ventilates a habitable room must be at least as wide (least horizontal dimension) as it is high; half as wide as high if it serves only other rooms. An outer court serving habitable rooms must be at least as wide as it is long, with no limit on length if it is 65 ft or more wide, or if it is bounded by two walls and a property line, opens onto a yard and is at least 7 ft (2.2 m) wide.",
+   "q": "its least horizontal dimension will not be less than its height"
+  },
+  {
+   "s": "other",
+   "art": "2.20",
+   "v": "Every apartment building of 10 storeys or more must have an emergency generator that keeps the emergency lighting, at least one elevator serving every floor, the fire alarm and the lobby intercom running when the regular power fails.",
+   "q": "in any apartment building of 10 storeys and more in height an emergency generator shall be installed"
+  },
+  {
+   "s": "other",
+   "art": "3.1",
+   "v": "Existing buildings (those existing on 3 September 1992) that do not meet the rules for new buildings: a change of use requires the whole building to be brought up to them (a building returning to its original residential use is spared the sprinkler rule); no storey may be added unless the whole building complies; an addition of more than 25% of the building area (50% for one- and two-family buildings, which are spared the sprinkler rule) requires the whole building to comply; any structural part that is altered or repaired must comply; and no alteration, extension or change of use is allowed unless, in the City's opinion, it is likely to reduce the fire risk and improve the appearance of the building. Houses of worship in use on 6 May 2019 are exempt.",
+   "q": "is likely to reduce the fire risk and improve the appearance of the building"
+  },
+  {
+   "s": "other",
+   "art": "5.1, 5.2, 5.3",
+   "v": "Fines: $500 to $1,000 for a person and $1,000 to $2,000 for a company for a first offence; $1,000 to $2,000 and $2,000 to $4,000 for a later offence; each day a separate offence. A permit or occupancy certificate may also be revoked.",
+   "q": "this fine shall not be less than $1,000 (minimum fine) nor exceed $2,000"
+  }
+ ],
+ "notes": "The by-law is published in French and English side by side; where the two differ (article 2.3.1) both readings are given. It has no rules on backwater valves, cameras, fortification, mobile homes, factory-built homes or minimum house size."
+}

@@ -34,13 +34,15 @@
     if (p.read.length) steps.push(`<li><b>${p.kind === 'city' ? 'Read the local rules' : p.code === 'CA' ? 'Read the national codes' : 'Read the base code'}</b><ul>${links(p.read)}</ul></li>`);
     if (p.changes.length || counts[p.code]) steps.push(`<li><b>${p.code === 'CA' ? 'Check who adopted what' : 'Apply the local changes'}</b><ul>${links(p.changes)}${counts[p.code] ? `<li><a href="diff.html#${p.code}">See the ${esc(counts[p.code])}</a> <span class="muted">our comparison</span></li>` : ''}</ul></li>`);
     steps.push(`<li><b>Ask</b><ul>${links([p.ask])}</ul></li>`);
+    // a homeowner's next step: the town issues the permit, and the house rules are here in plain words
+    if (p.code !== 'CA') steps.push(`<li><b>Building a house?</b><ul><li>Your town's building department issues the permit. Ask it first what it needs from you.</li><li><a href="code.html">The rules for houses, in plain words</a> <span class="muted">our rewrite, not the law</span></li></ul></li>`);
     return `<article class="box ${also ? '' : 'info'} place" id="card-${p.code}">
       ${also ? `<p class="lbl">Also applies: ${esc(p.name)}</p>` : ''}
       <h2>${window.BCFlag ? BCFlag(p.parent || p.code, 1) : ''}${esc(p.name)}</h2>
       <p class="lede">${esc(p.plain)}</p>
       ${editions(p.code)}
       <ol class="steps">${steps.join('')}</ol>
-      ${b.length ? `<p class="closes">Known bugs here ${b.map(i => `<a href="bugs.html#${i.id}" title="${esc(i.title)}">${i.id}</a>`).join('')}</p>` : ''}
+      ${b.length ? `<p class="closes">Known problems with the code here: ${b.map(i => `<a href="bugs.html#${i.id}" title="${esc(i.title)}">${i.id}</a>`).join(' ')}</p>` : ''}
     </article>`;
   }
   const RULE = { 'provincial': ['Provincial code applies', 'good'], 'own-code': ['Own building code', 'bad'], 'bylaw': ['Code adopted by local by-law', 'warn'], 'adds-standard': ['Adds a local standard', 'warn'], 'partial': ['Local by-law for some buildings', 'warn'] };

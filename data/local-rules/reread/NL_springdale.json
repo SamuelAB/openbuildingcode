@@ -1,0 +1,397 @@
+{
+ "key": "NL|springdale",
+ "doc": "Town of Springdale Development Regulations 2015; copy in the provincial registry",
+ "adopted": "Adopted by council 1 February 2016; signed and sealed 14 March 2016",
+ "read_on": "2026-12-25",
+ "pages": 107,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5",
+   "v": "'The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code' and any building regulations apply to the planning area. The section does not say 'National' and names no edition.",
+   "q": "The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code and any Building Regulations",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "5",
+   "v": "Yes. The code applies to the entire planning area and nothing excepts houses.",
+   "q": "shall, under these Regulations apply to the entire Planning Area.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "31(7); Schedule C, Residential Medium Density table",
+   "v": "No minimum floor area for a dwelling appears in the Residential Medium Density table, and the accessory building regulation says no floor area requirements are set for accessory buildings. The Residential Low Density table did not come through in the copy read. A subsidiary dwelling in a rear yard is capped at 60 m².",
+   "q": "the maximum floor area shall be 60 square metres;",
+   "t": [
+    {
+     "p": "subsidiary-dwelling.floor-area",
+     "op": "<=",
+     "val": 60,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "subsidiary dwelling in the rear yard of a single dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Residential Medium Density table",
+   "v": "Residential Medium Density zone, single dwelling: lot at least 450 m²; frontage 15 m; building line 6 m; side yards 2 m and 1 m (6 m on a flanking road); rear yard 9 m; all buildings cover at most 33% of the lot; height at most 8 m. A mini home is a permitted use; mobile homes and mobile home parks are discretionary.",
+   "q": "| Lot Area (minimum) | 450 m2 | 390 m2 | 180 m2 (average) | 280 m2 |",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "all buildings combined"
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "31",
+   "v": "Residential accessory buildings: building line 6 m in the Residential Medium Density zone and 8 m in Residential Low Density; side and rear yards 1 m for a building up to 4 m high and 2 m for a taller one (a row or double dwelling's accessory building may sit on the side lot line if that wall is fire-resistant); 3 m from a dwelling; no higher than the dwelling, and no higher than 4 m when within 2 m of a side or rear lot line. All buildings on the lot together cover at most 33% (15% in Residential Low Density). No floor area limit.",
+   "q": "Accessory buildings shall maintain a minimum separation distance of 3 metres from a dwelling.",
+   "t": [
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "2 m if the building is over 4 m high; row and double dwellings may build to the side line with a fire-resistant wall"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "within 2 m of a side or rear lot line"
+     },
+     "except": "otherwise no higher than the dwelling"
+    }
+   ]
+  },
+  {
+   "s": "pool-fence",
+   "art": "53(14)",
+   "v": "A fence at least 1.8 m high must be put up and kept around an open swimming pool that is 300 mm or deeper.",
+   "q": "A fence with a minimum height of 1.8 metres shall be erected and maintained around an open swimming pool that is 300 mm or deeper.",
+   "t": [
+    {
+     "p": "pool-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "pools 300 mm or deeper"
+    },
+    {
+     "p": "pool-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "53",
+   "v": "Fences: at most 1.8 m high (2.4 m where the town requires more for screening or security); at most 0.75 m between the building line and the street and in corner sight triangles; kept sound, plumb, anchored and free of peeling paint; materials need council's approval. No electric fences except for livestock or crops. Barbed wire only on top of a fence over 2.1 m around a commercial or industrial lot that does not abut residential land. No snow fences on residential or commercial land from 1 May to 31 October.",
+   "q": "The maximum height of a fence shall not exceed 1.8 metres except where additional height is required by the Town for screening or security",
+   "t": [
+    {
+     "p": "fence.height",
+     "op": "<=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "2.4 m where the town requires it for screening or security"
+    },
+    {
+     "p": "fence.height-in-front-yard",
+     "op": "<=",
+     "val": 0.75,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless required for screening or safety"
+    },
+    {
+     "p": "fence.barbed-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "on top of a fence over 2.1 m around a commercial or industrial lot not abutting residential land"
+    },
+    {
+     "p": "fence.electric",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "livestock containment or crop protection"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "62; 63",
+   "v": "A mobile home 'can only be located in an approved mobile home park containing ten or more mobile home lots' (at most fifty). Park lot: 360 m², 12.2 m frontage, 6 m building line, side yards 1.2 m and 3.7 m, rear yard 3.6 m, 33% coverage. Each home needs a hard-surfaced stand supported below frost; anchors at all corners able to withstand 2,180 kg of tension; 0.6 to 1.2 m of clearance under the steel frame; skirting of at least 1.25 cm plywood on 5 by 5 cm framing at 60 cm centres with an access panel; and 40 m² of outdoor living area. Attached structures at most 10 percent of the lot or 70 m²; accessory buildings at most 7% coverage, 56 m² and 4 m high, in the rear yard only.",
+   "q": "A mobile home can only be located in an approved mobile home park containing ten or more mobile home lots.",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "outside an approved mobile home park of ten or more lots"
+     }
+    },
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "in a mobile home park"
+     }
+    },
+    {
+     "p": "mobile-homes.anchor-tension",
+     "op": ">=",
+     "val": 2180,
+     "unit": "kg",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "in a mobile home park"
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "in a mobile home park"
+     }
+    },
+    {
+     "p": "mobile-homes.clearance-under-frame",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "in a mobile home park"
+     },
+     "except": "and at most 1.2 m"
+    },
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 360,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "in a mobile home park"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "65",
+   "v": "The regulations set no rule of their own for a damaged building; regulation 65 points to section 108 of the Urban and Rural Planning Act and the Ministerial Development Regulations, and adds that a non-conforming use may be resumed within one year of being discontinued.",
+   "q": "a non-conforming use of land may be resumed within one year of its discontinuance;"
+  },
+  {
+   "s": "other",
+   "art": "21(3)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for a specified period, not to exceed two years.",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable once for up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "This is a 107-page zoning-type regulation. Read here: the code and permit sections, accessory buildings (31), fences (53), mobile homes and mobile home parks (62, 63), non-conforming uses (65), subsidiary dwellings (77) and the Residential Medium Density zone table. In the copy read, the Residential Low Density table and the text of several zone conditions (including the mini-home condition) came through as headings only, so they are not recorded. Not recorded: other zones, signs, parking, waterways, subdivision design. The regulations have no rule of their own on foundations for ordinary houses, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings in the parts read."
+}

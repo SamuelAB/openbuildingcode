@@ -1,0 +1,514 @@
+{
+ "key": "QC|saintebeatrix",
+ "doc": "Règlement de construction n° 528-2012, Municipalité de Sainte-Béatrix, codified version with by-laws 546-2012, 633-2020 and 645-2021",
+ "adopted": "Adopted 7 May 2012, in force 26 July 2012; replaces by-law 331-97. Amended by 546-2012 (2013), 633-2020 (21 October 2020) and 645-2021 (13 September 2021). The copy says it has no official value",
+ "read_on": "2026-12-25",
+ "pages": 15,
+ "articles": 28,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1.1",
+   "v": "No code is adopted by the by-law. It says the municipality does not check conformity with the National Building Code before issuing a permit, and that every owner is responsible for respecting 'the National Building Code in force' during work on their property; no edition is named.",
+   "q": "La municipalité ne vérifie pas la conformité au Code national du bâtiment avant l’émission d’un permis",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted; the owner is made responsible for the National Building Code in force (no edition named)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1",
+   "v": "Not enforced as a rule, but the inspector may act on what he sees: where the designated inspector observes a failure to respect the National Building Code, he may require the owner or applicant to change the application to make it conform before issuing the permit.",
+   "q": "il peut exiger de tout propriétaire ou requérant d’un permis, de modifier la demande afin de la rendre conforme au Code national du bâtiment, avant d’émettre le permis",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "the inspector may require a permit application to be made to conform where a non-conformity is observed"
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "2.1.2, 2.1.3",
+   "v": "Semi-detached or grouped buildings must be separated by a party fire wall with a fire-resistance rating of two (2) hours. No material is prescribed. The parts of a semi-detached or grouped building must be built at the same time; half of one may not be built unless it rests on a party wall already built.",
+   "q": "ils doivent être séparés par un mur mitoyen pare-feu ayant un degré de résistance au feu de deux (2) heures",
+   "n": 2,
+   "t": [
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.units-built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     },
+     "except": "where the new unit rests on a party wall already built"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.4",
+   "v": "Each dwelling of a multiple dwelling must be accessible without passing through another dwelling. For a single-family dwelling, every main entrance must be on the ground floor. Every main building must have at least two (2) exits; an opening leading to a fire escape may be one of them.",
+   "q": "Tout bâtiment principal doit être pourvu d’au moins deux (2) issues",
+   "t": [
+    {
+     "p": "exits",
+     "op": ">=",
+     "val": 2,
+     "unit": "exits",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "main-entrance.on-ground-floor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.1.5",
+   "v": "Every main building must have a working smoke detector, one per storey. Nothing on wiring, batteries or location within the storey.",
+   "q": "Tout bâtiment principal doit être pourvu de détecteur de fumée opérationnel. Un détecteur de fumée devra être installé par étage",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "per storey",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.6, 2.1.7",
+   "v": "Cellars must be ventilated by basement windows or similar devices. An attic must have an opening to the outside that is easy to reach from inside and a permanent fixed interior stair; it may have a balcony of at most 2.3 m² (25 sq ft), only on a gable wall. Buildings with pitched roofs need at least one hatch to the roof space, those with flat roofs one to the roof space or the roof; at least two hatches where the top storey has more than two dwellings or exceeds 371 m² (4,000 sq ft).",
+   "q": "L’attique doit être desservi par un escalier intérieur permanent et fixe",
+   "t": [
+    {
+     "p": "attic.fixed-interior-stair",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "attics"
+     }
+    },
+    {
+     "p": "attic.balcony-area",
+     "op": "<=",
+     "val": 2.3,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "attics"
+     }
+    },
+    {
+     "p": "roof-space.access-hatch",
+     "op": ">=",
+     "val": 1,
+     "unit": "hatch",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.8",
+   "v": "All buildings, constructions, premises and lots must be kept in good condition of construction, maintenance and cleanliness; waste, debris and flammable materials may not be left lying.",
+   "q": "Tous les bâtiments, constructions, locaux et terrains doivent être tenus en bon état de construction, d’entretien et de propreté"
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.1.1, 3.1.2",
+   "v": "Every main building, additions included, must be built on foundations resting on a continuous concrete footing or directly on rock. Any other type of foundation must be approved by a professional who is a member of a competent building order (added by 633-2020). Piles and stilts 'are not considered foundations', but since 645-2021 a main building may be put on concrete, steel or wood stilts or on piles as its foundation where an engineer's report filed with the permit application attests that the proposed foundation is sufficient and safe. Also allowed on stilts or piles: an addition to an existing main residential building of at most 35% of the total area after the addition; accessory buildings under 40 m² (430 sq ft); temporary buildings; balconies, galleries, verandas and solariums; carports; farm buildings; buildings in a recreational-tourism integrated project. The crawl space under such a building may not be more than 1.5 m high and must be closed with exterior cladding all around. Stilts and piles must be removed if the building is removed.",
+   "q": "Les fondations doivent reposer sur une semelle de béton continu ou directement sur le roc",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "foundation on a continuous concrete footing",
+      "foundation directly on rock",
+      "another type approved by a member of a professional order",
+      "stilts or piles with an engineer's report"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     }
+    },
+    {
+     "p": "foundation-type.addition-on-piles-share",
+     "op": "<=",
+     "val": 35,
+     "unit": "% of total area after the addition",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "addition to an existing main residential building on stilts or piles"
+     },
+     "except": "more with an engineer's report"
+    },
+    {
+     "p": "foundation-type.crawl-space-under-piles-height",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings on stilts or piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.1.1",
+   "v": "Foundations must sit at a frost-safe depth and never less than 1.2 metres (3.9 feet), except where the water table is higher.",
+   "q": "à une profondeur à l’abri du gel et jamais inférieure à 1,2 mètre (3,9 pieds), sauf dans le cas où la nappe phréatique est située à un niveau supérieur",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     },
+     "except": "where the water table is higher; foundations directly on rock are not addressed separately"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "3.1.1",
+   "v": "Foundation walls must be at least twenty (20) centimetres (7.8 inches) thick and of poured concrete, stone masonry or concrete block. Footings must extend at least fifteen (15) centimetres (5.9 inches) beyond the walls on each side and be at least twenty-five (25) centimetres (9.8 inches) thick. Foundations must be waterproofed with a coating up to average ground level.",
+   "q": "L’épaisseur minimale des murs de fondation est de vingt (20) centimètres (7,8 pouces), ils doivent être en béton coulé, en maçonnerie de pierre ou en bloc de béton",
+   "n": 20,
+   "t": [
+    {
+     "p": "foundation-wall.thickness",
+     "op": ">=",
+     "val": 20,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     }
+    },
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "stone masonry",
+      "concrete block"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     }
+    },
+    {
+     "p": "footing.projection",
+     "op": ">=",
+     "val": 15,
+     "unit": "cm each side",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     }
+    },
+    {
+     "p": "footing.thickness",
+     "op": ">=",
+     "val": 25,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     }
+    },
+    {
+     "p": "foundation-wall.waterproof-coating",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings and their additions"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.1.1",
+   "v": "Allowed. Concrete block is one of the three materials named for foundation walls.",
+   "q": "ils doivent être en béton coulé, en maçonnerie de pierre ou en bloc de béton",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.1.2",
+   "v": "Accessory buildings of less than forty (40) square metres (430 sq ft) may be on stilts of concrete, steel or wood made for the purpose, or on piles; so may carports, temporary buildings and farm buildings. The by-law's foundation requirements are written for main buildings only.",
+   "q": "Les bâtiments accessoires de moins de quarante (40) mètres carrés",
+   "n": 40,
+   "t": [
+    {
+     "p": "accessory-foundation.stilts-or-piles-allowed",
+     "op": "=",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "accessory buildings strictly under 40 m²"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.1.2",
+   "v": "No general rule on visible foundation walls. Under a building on stilts or piles, the crawl space may not be more than 1.5 metres high and must be covered with exterior cladding around the whole perimeter.",
+   "q": "doit être recouvert d’un revêtement extérieur et ce, sur tout le périmètre",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "foundation-exposed.piles-enclosed-with-cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings on stilts or piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.1.1 to 4.1.3",
+   "v": "The owner of a destroyed or damaged building must demolish or repair it in line with the applicable by-laws; no deadline is given for the repair itself. If it is demolished, the lot must be cleared of debris and levelled within sixty (60) days of the start of the demolition. Within five (5) days of finding a destroyed or broken building that may be a public danger, the owner must fence the dangerous element.",
+   "q": "il doit libérer le terrain de tout débris et niveler ledit terrain dans les soixante (60) jours suivants le début de la démolition",
+   "n": 60,
+   "t": [
+    {
+     "p": "demolition.site-cleared",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the start of demolition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-delay",
+     "op": "<=",
+     "val": 5,
+     "unit": "days from the finding",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "destroyed or broken building that may be a public danger"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.1.4",
+   "v": "The owner has at most fifteen (15) days to isolate cellars, basements, foundation excavations and the foundations of a building that burned, was demolished, whose construction stopped or that is not immediately completed with walls. Where possible the foundations must be completely covered with solid materials to close the hole; otherwise the owner must fence them. No fence height is given.",
+   "q": "Un délai de quinze (15) jours maximum est accordé au propriétaire pour isoler les caves, les sous-sols, les excavations aux fins de fondations",
+   "n": 15,
+   "t": [
+    {
+     "p": "excavation-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "or the foundations covered completely with solid materials"
+    },
+    {
+     "p": "excavation-fence.delay",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "5.1.1",
+   "v": "Applies to residential buildings and to commercial buildings where alcoholic drinks are served: none may be built or altered to fortify it against firearm projectiles, explosives or another type of assault. Prohibited in particular: armouring materials; interior or exterior walls or an observation tower 'of reinforced or unreinforced concrete and/or armoured steel and/or specially reinforced' to resist such impact; laminated (H-6) or bulletproof glass in windows and doors; bulletproof protection plates around openings; metal grilles or bars, electrified or not, at the entrance, doors or windows, except that non-electrified grilles or bars are allowed on basement or cellar windows; armoured or specially reinforced steel doors and shutters. Other commercial, industrial and institutional buildings are outside the article. No delay to bring existing buildings into line is given.",
+   "q": "Aucun bâtiment à usage résidentiel ou à usage commercial où l’on sert des boissons alcoolisées ne peut être construit ou modifié en vue d’assurer la fortification",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential buildings and commercial buildings where alcoholic drinks are served"
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential buildings and commercial buildings where alcoholic drinks are served"
+     },
+     "except": "non-electrified bars on basement or cellar windows"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "5.1.1",
+   "v": "Reads two ways. The last item of the fortification list says 'any image-capturing device and/or system designated as a night-vision system may not be installed outside a building'. Read literally, any camera outside a residential building (or a commercial building serving alcohol) is prohibited; read with the closing words applying to both, only night-vision devices and systems are. The by-law does not say which, so no test is recorded. Buildings outside the article's scope are not covered either way.",
+   "q": "Tout appareil de captage d’images et/ou système désigné comme étant un système de vision nocturne ne peut être installé à l’extérieur d’un bâtiment"
+  },
+  {
+   "s": "other",
+   "art": "1.2.2",
+   "v": "Fines: for an individual $300 to $1,000, and $600 to $2,000 for a second contravention of the same provision; for a legal person $600 to $2,000 and $1,200 to $4,000. Each day or part of a day is a separate offence.",
+   "q": "passible d’une amende ne devant pas être inférieure à trois cents dollars (300,00 $) et n’excédant pas mille dollars (1000,00 $)"
+  }
+ ],
+ "notes": "Read from the codified version the municipality publishes (15 pages), which says it has no official value. The text does not name its regional county. The procedural dates at the end came out of the conversion out of order; adoption on 7 May 2012 and coming into force on 26 July 2012 read clearly. Article 3.1.1 says piles and stilts are not foundations while article 3.1.2, as amended in 2021, lets them be the foundation of a main building with an engineer's report; both are recorded. Definitions are those of zoning by-law 526-2012. The by-law has no rule on accessory building foundations beyond the stilts allowance, backwater valves, sump pumps, downspouts, sewer connection, flood zones, carbon monoxide alarms, sprinklers, bedroom windows, ceiling heights, guards, wood stoves or chimneys, snow guards, retaining walls, cladding, building shapes, mobile homes, factory-built homes, gates, outdoor lighting, vacant buildings, a deadline to finish the exterior, insulation, water-saving fixtures, street numbers or minimum house size."
+}

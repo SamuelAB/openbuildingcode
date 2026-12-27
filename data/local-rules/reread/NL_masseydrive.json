@@ -1,0 +1,732 @@
+{
+ "key": "NL|masseydrive",
+ "doc": "Town of Massey Drive Property Development By-Law (under the Towns and Local Service Districts Act and the Urban and Rural Planning Act)",
+ "adopted": "Adopted by resolution of council on 11 March 2025. It repealed all previous residential and property development regulations of the town",
+ "read_on": "2026-12-25",
+ "pages": 10,
+ "articles": 14,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2; 7.5",
+   "v": "The town 'has adopted and/or respect' the National Building Code of Canada 'and supplements or amendments to that code', the National Energy Code of Canada, the National Energy Code of Canada for Buildings, the National Fire Code, the Electrical Code and the Plumbing Code. No edition year is named.",
+   "q": "National Building Code of Canada and supplements or amendments to that code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "7.5",
+   "v": "Yes. 'As a minimum standard', the permit holder must follow the National Building Code, the Plumbing Code, the Fire Code, the Electrical Code and the provincial Occupancy and Maintenance Regulations 'for all development in the Town'.",
+   "q": "As a minimum standard, the permit holder must adhere to the National Building Code, the Plumbing Code, the Fire Code, the Electrical Code",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2; 3.3; 5.1",
+   "v": "A building permit is required for all new construction, extensions, additions, structural changes to load-bearing members, floor layout changes, subsidiary units and relocations; all repairs or renovations of existing buildings; demolition; building, altering or repairing a fence; clearing or grubbing land; and building parking areas. It must be obtained before any development starts and displayed throughout (allow at least two weeks for council review). Permits are valid 2 years for new residential construction and 1 year for accessory buildings, exterior renovations, patios or decks, small business or apartment, lot development and demolition.",
+   "q": "A building permit must be obtained prior to the start of any development and displayed in a conspicuous place throughout construction",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "year",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4; 3.9",
+   "v": "An occupancy permit is required before occupying a building or part that was erected, extended or relocated, repaired after being uninhabitable, vacant for six months or more, or changed in use. It is not issued, and town services are not turned on, until all required inspections pass, all taxes and connection fees are paid, the units are 75% completed, and the unit meets the safety features of section 11. Electrical service must be certified, tagged and signed by an electrician licensed in the province.",
+   "q": "Units must be 75% completed",
+   "t": [
+    {
+     "p": "occupancy-permit",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "occupancy-permit.unit-completion",
+     "op": ">=",
+     "val": 75,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.4.1.4",
+   "v": "A building that has been vacant for six months or more needs an occupancy permit before it is occupied again. The by-law has no rule on closing up or securing a vacant building.",
+   "q": "Been vacant for a period of six (6) months or greater",
+   "t": [
+    {
+     "p": "vacant-building.occupancy-permit-after-vacancy",
+     "op": ">=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4",
+   "v": "Before a demolition permit the town requires its water and sewer services discontinued, utilities cut and service wires removed, all foundations removed if applicable, and, if the town finds it necessary, fencing or barriers around the building. Conditions may include disposal at an approved facility, pest control treatment, and backfilling and grading with ground cover such as sod or seed. Whoever demolishes an attached building must leave the neighbour weathertight and structurally sound. Engineered demolition plans are required where adjoining buildings may be structurally affected, where the building is three storeys or more or over 600 m², or when the town requires.",
+   "q": "Engineered demolition plans will be required when adjoining buildings may be structurally affected, when a building is greater or equal to three (3) storeys in height",
+   "t": [
+    {
+     "p": "demolition.foundation-removed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "if applicable"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.2; 12.3.1",
+   "v": "Permit costs: residential $2,400, which includes a $1,000 conditionally refundable landscape security deposit and a water meter supplied by the town; commercial $1,400 including the meter; apartment $50; garage $30; shed $30; renovations $20; patio or deck $20; fence $20; demolition $100. The $1,000 landscape security must be paid before a building permit is issued.",
+   "q": "landscape security must be submitted to the Town before a building permit can be issued to ensure timely completion of landscaping",
+   "t": [
+    {
+     "p": "permit.fee-new-house",
+     "op": "=",
+     "val": 2400,
+     "unit": "$",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "new_only": true
+     },
+     "except": "includes a $1,000 refundable landscape deposit and the water meter"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6",
+   "v": "The town may revoke a permit for non-compliance, breach of a condition, error or incorrect information, or danger to life or property. Lifting a stop work order issued for work without a permit costs $25 plus any fine. First offence: work stops until compliance. Second offence: a fine of $500 may be imposed. Third: $1,000. Renewing an expired permit is the holder's duty; an outdated permit is treated as an infraction.",
+   "q": "2nd offense of initial infraction: a $500 fine may be imposed and a stop work order will be issued"
+  },
+  {
+   "s": "other",
+   "art": "7.6; 7.7; 9.1",
+   "v": "Plans showing layout and construction specification must be filed before development starts, with a plot plan showing the dwelling, accessory buildings and all boundary measurements. Once footings are formed and before concrete is poured, the permit holder must give council a real property report by a registered land surveyor showing the building lines match the plans, with 48 hours' notice for staff to check it.",
+   "q": "Once footings are formed up and before cement is poured, the permit holder must submit to Council, a real property report prepared by a registered land surveyor",
+   "t": [
+    {
+     "p": "survey.real-property-report-before-pour",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "inspection.notice-at-stages",
+     "op": ">=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "for the check of the real property report at the footings"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "10.1",
+   "v": "Minimum standards for a single dwelling: lot area 450 m² (550 m² with an apartment; 390 m² per unit for a double dwelling); frontage 15 m (18.3 m with a subsidiary apartment; 26 m for double dwellings); building setback 7.6 m or in line with existing homes; side yards 1.2 m and 3 m, the 3 m side next to the neighbour's 1.2 m side so that homes are at least 4.2 m apart (1.2 m where there is no common boundary with an adjacent lot); lot coverage at most 33%; rear yard 9 m; corner lots at least 18.3 m by 30.5 m with an exterior side yard of at least 5 m.",
+   "q": "The 3m side must be adjacent to the 1.2m side of the neighboring lot to have a minimum of 4.2m (13.8') separating homes",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "550 m² with an apartment; 390 m² per unit for a double dwelling"
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "18.3 m with a subsidiary apartment; 26 m for double dwellings"
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 7.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "or in line with existing homes"
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "3 m on the other side"
+    },
+    {
+     "p": "building-separation",
+     "op": ">=",
+     "val": 4.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 9,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "10.1.8; 10.1.9",
+   "v": "The by-law sets no minimum floor area. Each main wall of the main building must be at least 6 m long. Each dwelling unit, including each subsidiary apartment, must have at least 19 m² of storage space, inside the dwelling or in an accessory building on the lot.",
+   "q": "The minimum dimension of each main wall in the main building shall be 6m",
+   "t": [
+    {
+     "p": "min-size.main-wall-length",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    },
+    {
+     "p": "storage-space.area",
+     "op": ">=",
+     "val": 19,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "per dwelling unit, including each subsidiary apartment; may be in an accessory building"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "10.2",
+   "v": "Off-street parking: two spaces for a single dwelling, four for a single dwelling with an apartment, deep enough that a vehicle parks at least 3 m from the curb.",
+   "q": "Parking requirements for a single dwelling is two (2) parking spaces",
+   "t": [
+    {
+     "p": "parking.spaces",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "four with an apartment"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "10.3",
+   "v": "Accessory buildings: floor area at most 7% of the lot or 55 m², whichever is less (on lots over 930 m², council may allow more, still within 7%); 1.2 m from rear and side lines, 3 m from the main building and 7.5 m from the front boundary; maximum height 3 m, and a taller one must be set back a further 3 m for every metre of height. The setbacks are checked before and after the foundation is placed.",
+   "q": "Rear and side yard setbacks 1.2m (4'). 3m (10') from nearest part of main building and 7.5m (25') from front boundary",
+   "t": [
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 55,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "and at most 7% of the lot; council may allow more on lots over 930 m²"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "taller if set back a further 3 m per metre of height"
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "10.3.4",
+   "v": "The by-law does not prescribe a foundation for sheds and garages. The permit application must state whether the foundation is 'floating or fixed'.",
+   "q": "Stipulation on permit application if foundation is floating or fixed"
+  },
+  {
+   "s": "other",
+   "art": "10.4; 10.5",
+   "v": "Culverts must be at least 6 m long and 400 mm in diameter, installed with a council representative present; council may grant variances. The builder must remove construction debris (shingles, lumber, gypsum board); it is not part of curbside pickup.",
+   "q": "All culverts must be a minimum 6m (20') long and 400mm",
+   "t": [
+    {
+     "p": "culvert.length",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "culvert.diameter",
+     "op": ">=",
+     "val": 400,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "11.1.1; 11.2.1",
+   "v": "Each unit must have at least one smoke detector in each sleeping area, wired on a separate circuit, and all detectors wired together so that one sounding sets off all in the building. Each apartment needs the same, wired to all detectors in the dwelling unit. The text describes the detector as '100 volt UHC approved', as printed. An occupancy permit is not issued until the unit has these.",
+   "q": "Multi detectors must be wired together so that if a detector is activated all detectors in the building will be activated",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.in-each-bedroom",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "11.1.2 to 11.1.5; 11.2",
+   "v": "Each unit and each apartment must also have at least one 2 lb ABC multipurpose fire extinguisher, a vacuum break valve and a temperature and pressure relief valve on the hot water tank; each unit must have a pressure reducing valve on the main cold water line.",
+   "q": "Minimum of one (1) 2lb ABC multipurpose fire extinguisher",
+   "t": [
+    {
+     "p": "fire-extinguisher",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "water.pressure-reducing-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "11.1.6; 12.2.4",
+   "v": "Each unit must have a backwater valve on the main sewer line. It 'should be installed at an easily accessible point' so it can be maintained or repaired.",
+   "q": "Back water valve on main sewer line",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "the text says 'should'"
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "11.2.5",
+   "v": "Every bedroom in an apartment must have an egress window with no dimension under 15 inches (the metric figure is printed '38am'), an unobstructed opening of at least 3,800 cm² (589 in²) and, if a window well is needed, a well 55.88 cm (22 in) wide. The rule is written for apartments; the list for 'each unit' does not repeat it.",
+   "q": "All apartments are required to have in each bedroom an egress window with no dimensions less than",
+   "t": [
+    {
+     "p": "bedroom-window.opening-area",
+     "op": ">=",
+     "val": 3800,
+     "unit": "cm²",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi"
+      ],
+      "where": "each bedroom of an apartment"
+     }
+    },
+    {
+     "p": "bedroom-window.min-dimension",
+     "op": ">=",
+     "val": 15,
+     "unit": "in",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi"
+      ],
+      "where": "each bedroom of an apartment"
+     }
+    },
+    {
+     "p": "bedroom-window.well-width",
+     "op": ">=",
+     "val": 22,
+     "unit": "in",
+     "applies": {
+      "use": [
+       "two-family",
+       "multi"
+      ],
+      "where": "where a window well is needed"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "12.1; 12.2",
+   "v": "On unserviced lots, only council employees or contractors it authorises install curb stops and sewer connections, at the owner's cost, after a $5,000 deposit; no pavement is cut between 15 October and 15 May. On serviced lots, a council representative must be present when the owner's water, sewer, storm sewer and weeping tile are installed and backfilled, and council staff run a dye test of the sanitary and storm connections before occupancy. Water line: 3/4 inch 'Type Municiplex', with at least 1.5 m of fill or insulation, sand over the first 4 m. Sewer line: 4 inch SDR pipe, minimum grade 1/4 inch per foot, as straight as possible, at least 1 m of cover. Fill over pipes: at least 30 cm. Hook-ups stop on 15 October each year.",
+   "q": "A dye test, conducted by Council employees, is required to ensure proper connection of sanitary sewer and storm sewer lines",
+   "t": [
+    {
+     "p": "sewer-connection.inspected-before-backfill",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sewer-connection.pipe-cover",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "water-line.cover",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the text says 'should'; insulating the line is the alternative"
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "12.2.9",
+   "v": "All new construction must have a water meter, supplied by the town with the development permit. The by-law has no rule on low-flow fixtures.",
+   "q": "All new construction must be equipped with a water meter supplied by the Town with the development permit",
+   "t": [
+    {
+     "p": "water-meter",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "12.3.2 to 12.3.4",
+   "v": "Backfilling that alters a watercourse or drainage must not damage adjacent properties. A property that has been backfilled must be tested by an engineer, whose certificate that it is safe and suitable for residential construction accompanies the permit application. All backfill on residential lots needs council's prior inspection and approval; fill containing solid waste is not permitted, and fill from industrial sites may need soil testing.",
+   "q": "Any property that has been backfilled has to be tested by an engineer and a certificate from the engineer stating the property is safe and suitable for residential construction",
+   "t": [
+    {
+     "p": "backfilled-lot.engineer-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "lots that have been backfilled"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "12.5",
+   "v": "Council requires copies of pre-blasting surveys and proof of blasting insurance before approving any blasting in town, and may add conditions.",
+   "q": "Council requires copies of pre-blasting surveys and proof of blasting insurance prior to approving any blasting operations in Town"
+  },
+  {
+   "s": "other",
+   "art": "12.6; 3.2.4",
+   "v": "No fence may extend beyond the front building line setback of the house. On a corner lot, a fence on the exterior side yard may not extend beyond a point 3 m from the boundary line. Building, altering or repairing a fence needs a permit. The by-law gives no fence height.",
+   "q": "No fence in the Town of Massey Drive shall extend beyond the front building line set back of the house",
+   "t": [
+    {
+     "p": "fence.forward-of-front-building-line",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "13",
+   "v": "The town may vary a development standard by up to 10%, not more than 10% in total for the same property, and never where it would increase an existing non-conformity. It may give neighbours written notice with at least 7 days to respond.",
+   "q": "vary the applicable development standards to a maximum of 10%"
+  }
+ ],
+ "notes": "Read in full from the 10-page copy on the town's website. Several figures are printed with apparent typing slips and are given as printed or in the unit that is clear: the smoke detector is '100 volt UHC approved', the egress window dimension is '38am (15\")', and 930 m² is given as 3,051 ft². Fees and deposits are those printed in March 2025. The by-law has no rule on foundation materials or depth for houses, concrete block, sprinklers, party walls, cladding, excavation fences, damaged buildings or mobile homes. The town's Development Regulations 2017-2027 were not read here."
+}

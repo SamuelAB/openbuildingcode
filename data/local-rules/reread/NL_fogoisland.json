@@ -1,0 +1,274 @@
+{
+ "key": "NL|fogoisland",
+ "doc": "Town of Fogo Island, Policies and Procedures: Building Permit Requirements (a council policy, not a by-law or regulation)",
+ "adopted": "In effect 20 September 2011; amended 31 July 2017 (motion 2017-184) and 31 January 2023 (motion 2023-012)",
+ "read_on": "2026-12-25",
+ "pages": 5,
+ "articles": 12,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4(a)(ii)",
+   "v": "The policy names no code edition. A permit is issued for development that conforms to the town's Development Regulations and to 'the standards set out in the Building Code and/or other ancillary codes', and any building regulations in force. Which building code is meant is not said here.",
+   "q": "The standards set out in the Building Code and/or other ancillary codes, and any Building Regulations"
+  },
+  {
+   "s": "code-houses",
+   "art": "1(a); 4(a)",
+   "v": "The policy does not exempt houses: no one may erect, construct, demolish or alter 'any building' without a town permit, and a permit is issued for development that conforms to the Building Code standards. The chief administrative officer, town clerk or a designated employee may approve a residential permit that meets the regulations and this policy; council approves commercial and institutional ones.",
+   "q": "No person shall erect, construct, demolish or alter any building, or subdivide any building lot, except under a permit issued by the Town of Fogo Island",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "2(h); 2(n); 2(o)",
+   "v": "Minimum residential floor area is 80 m². Maximum floor area of all accessory buildings is 30 m². Maximum height is 10 m.",
+   "q": "Minimum residential floor area shall be 80 square metres",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "accessory.total-floor-area",
+     "op": "<=",
+     "val": 30,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory"
+      ]
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 10,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2(e) to 2(m); 2(p); 2(q)",
+   "v": "Lot standards for all permits: frontage on a public road (existing lots may have deeded access instead); minimum lot frontage 15 m; minimum lot area 450 m² for fully serviced residential lots; building line setback at least 6 m; side yard at least 1.5 m; rear yard at least 5 m; separation between buildings 1.5 m; all buildings together cover at most 33% of the lot; only one residential building per lot.",
+   "q": "Minimum lot area for fully serviced residential lots shall be 450 square metres",
+   "t": [
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "existing lots may have deeded access rather than frontage"
+    },
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "fully serviced residential lots"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "building-separation",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "residential-buildings-per-lot",
+     "op": "<=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "2(b); 2(c)",
+   "v": "No permit is issued until an approved water and sewer hookup is arranged, or the provincial Department of Environment has approved on-site water or sewer. Each residential and commercial property must have its own water and sewer service.",
+   "q": "Each residential and commercial property shall have its own water and sewer service",
+   "t": [
+    {
+     "p": "must-connect.own-water-and-sewer-service",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "5(a)(iii)",
+   "v": "No permit where the applicant cannot give building plans or other assurance that the building 'will be erected upon a competent permanent foundation'. A temporary use, such as a beach kiosk put up for the season, may be exempted. The policy does not say what a competent permanent foundation is made of.",
+   "q": "will be erected upon a competent permanent foundation",
+   "t": [
+    {
+     "p": "foundation-type.permanent",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "temporary uses specifically exempted, such as a seasonal beach kiosk"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1(c); 1(d)",
+   "v": "A permit is valid for not more than 2 years from issue, whether or not the development has started, and may be renewed for not more than one more year at 50% of the fee if nothing has changed. A permit may be revoked for non-compliance or where it was issued in error or on incorrect information.",
+   "q": "Permits shall be valid for a period of not more than 2 years from the date of issue",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable once for up to one more year"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2(a); 2(r); 5(a)",
+   "v": "The applicant must show title to the land or a valid lease or licence to occupy. All construction debris goes to the Waste Transfer Station. No permit where the site lacks adequate road access, power, drainage, sanitary facilities or water unless the applicant pays for the services; where ownership cannot be shown; or where lot boundaries relevant to yards and building lines cannot be shown (a survey may be required).",
+   "q": "All construction debris must be disposed of at the Waste Transfer Station"
+  },
+  {
+   "s": "other",
+   "art": "6(a)",
+   "v": "The town may vary a development standard by up to 10% where applying it would prejudice the proper development of the land or be contrary to the public interest; several variances on the same property may not add up to more than 10%, and neighbours get 14 days' written notice.",
+   "q": "vary the applicable development standards to a maximum of 10%"
+  },
+  {
+   "s": "other",
+   "art": "12",
+   "v": "Development in a body of water or within 15 m of its high-water mark needs approval under section 48 of the provincial Water Resources Act. Wharves and sheds for traditional small-scale marine operations may be approved along the coast, but infill of coastal waters is limited to the structure's footprint and is prohibited within 15 m of a municipal sewer outfall and within 5 m of a single residential outfall.",
+   "q": "within 15 metres of the high-water marks thereof, shall be subject to approval under Section 48 of the Water Resources Act",
+   "t": [
+    {
+     "p": "setback.water-body-approval-zone",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "development inside this distance needs provincial approval; it is not banned outright"
+    }
+   ]
+  }
+ ],
+ "notes": "Read in full from the 5-page policy on the town's website. This is a council policy on issuing permits, not a by-law; it repeats lot standards and refers to the town's Development Regulations, which were not read here. Sections 6(b) to 11 (variance notices, application form, register of applications, deferral, approval in principle, reasons for refusal) are procedural and are summarised only for the 10% variance. The policy has no rule on concrete block, alarms, sprinklers, party walls, cladding, fences, damaged or vacant buildings, or mobile homes, and names no code edition."
+}

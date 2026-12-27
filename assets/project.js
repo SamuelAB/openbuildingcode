@@ -261,19 +261,21 @@ if missing:
     ans.uses = usesOf(ans); delete ans.use;
     $('#pj-uses').innerHTML = USES.map(([k, n, eg, , col]) => `<label class="pj-use" style="--c:${col}"><input type="checkbox" value="${k}"${ans.uses.includes(k) ? ' checked' : ''}>${icon(k)}<span><b>${esc(n)}</b><small>${esc(eg)}</small></span></label>`).join('');
     $('#pj-uses').addEventListener('change', () => { ans.uses = [...document.querySelectorAll('#pj-uses input:checked')].map(i => i.value); render(); });
+    // a number outside the box's own limits (a negative area, 0 storeys) counts as not answered
+    const inRange = el => { const v = el.value === '' ? NaN : Number(el.value); return isFinite(v) && !(el.min !== '' && v < +el.min) && !(el.max !== '' && v > +el.max) ? v : undefined; };
     const F = { homes: $('#pj-homes'), suite: $('#pj-suite'), storeys: $('#pj-storeys'), bedrooms: $('#pj-bedrooms'), lot: $('#pj-lot'), sprinklered: $('#pj-spr'), combustible: $('#pj-comb') };
     for (const k in F) { if (F[k].type === 'checkbox') F[k].checked = !!ans[k]; else F[k].value = ans[k] ?? ''; }
     // every keystroke counts: nobody should have to press Enter to see the answer
     // ('input' only: a second redraw on 'change' would replace a button in the middle of a click)
     for (const k in F) for (const ev of ['input']) F[k].addEventListener(ev, () => {
-      ans[k] = F[k].type === 'checkbox' ? F[k].checked : (F[k].value === '' ? undefined : Number(F[k].value));
+      ans[k] = F[k].type === 'checkbox' ? F[k].checked : inRange(F[k]);
       render();
     });
     // footprint in square metres or square feet; the parameter is always written in m²
     const A = $('#pj-area'), AU = $('#pj-area-unit');
     const shownArea = () => ans.area === undefined ? '' : ans.area_unit === 'ft2' ? Math.round(ans.area / M2_PER_FT2) : +ans.area.toFixed(1);
     AU.value = ans.area_unit === 'ft2' ? 'ft2' : 'm2'; A.value = shownArea();
-    const readArea = () => { const v = A.value === '' ? undefined : Number(A.value); ans.area = v === undefined || !isFinite(v) ? undefined : ans.area_unit === 'ft2' ? +(v * M2_PER_FT2).toFixed(1) : v; render(); };
+    const readArea = () => { const v = inRange(A); ans.area = v === undefined ? undefined : ans.area_unit === 'ft2' ? +(v * M2_PER_FT2).toFixed(1) : v; render(); };
     A.addEventListener('input', readArea);
     AU.addEventListener('change', () => { ans.area_unit = AU.value; A.value = shownArea(); render(); });
 
@@ -318,7 +320,7 @@ if missing:
       const rs = ap && (ap.rulesets || []).find(r => r.id === 'clear-code/nbc2020-part9');
       let h = `<div class="box ck-verdict ${c.part === 9 ? 'ok' : c.part === 3 ? 'miss' : ''}">
         <p class="lbl">Which rules apply</p>
-        <h2>${c.part === 9 ? 'Part 9: the rules for houses and small buildings' : c.part === 3 ? 'Part 3: the rules for larger and higher-risk buildings' : 'Not decided yet'}</h2>
+        <h2>${c.part === 9 ? 'Part 9: the <a href="code.html">rules for houses and small buildings</a>' : c.part === 3 ? 'Part 3: the rules for larger and higher-risk buildings' : 'Not decided yet'}</h2>
         <p>${esc(c.why.join('; '))}. ${c.part === 9 ? 'Part 9 is a set of ready-made answers: follow its sizes and spacings and no engineer has to prove fire safety or structure from scratch.' : c.part === 3 ? 'Part 3 needs an architect and engineers. The house checker on this site does not cover it yet.' : ''} <span class="ck-art">National code Division A 1.3.3.2. and 1.3.3.3.</span></p>
         ${c.notes.length ? `<ul class="pj-notes">${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
         ${ap ? `<p><b>${esc(site.town || ap.place.name)}:</b> ${esc(ap.ruleset_stack_label || ap.ruleset_stack)}.${rs && rs.why ? ' ' + esc(rs.why) : ''} <a href="find.html">Official sources</a>.</p>` : '<p class="fine">Add the address to see which edition of the code is in force and what the town changes.</p>'}

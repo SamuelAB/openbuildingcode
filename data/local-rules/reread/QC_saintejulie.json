@@ -1,0 +1,592 @@
+{
+ "key": "QC|saintejulie",
+ "doc": "Règlement de construction numéro 1102 (Ville de Sainte-Julie)",
+ "adopted": "signed in 2012 (the day and month are blank in the copy read); the copy lists no amendments",
+ "read_on": "2026-12-25",
+ "pages": 31,
+ "articles": 62,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.3.1.1, 3.3.1.2",
+   "v": "The 'Code de construction du Québec, Chapitre I – Bâtiment, et Code national du bâtiment – Canada 2005 (modifié)', with its annexes and modifications, applies and is part of the by-law. Parts 2 and 3 of Division A (objectives and functional statements) may apply only to buildings under the Régie du bâtiment. Also applied 'as the case may be': the National Fire Code 2005, the national housing code and illustrated guide 1998, the farm building code 1995, the plumbing chapter (2005 modified), the electrical chapter (2009 modified) and the provincial energy regulation for new buildings.",
+   "q": "national du bâtiment – Canada 2005 (modifié), les annexes et les",
+   "n": 2005,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I, Building (NBC 2005 modified)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1.1, 3.3.1.1, 3.3.1.3",
+   "v": "Yes. The by-law applies to the construction of any building whatever, to demolition, extensions, alterations and repairs, to any building over 15 m² moved within the town, and to changes of use; the adopted code is part of it, with no exemption for houses. Earlier codes continue to apply to buildings erected under them, except a building that has been moved.",
+   "q": "1° lors de la construction d’un bâtiment, quel qu’il soit, ou de toute autre",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.1.1.1 (2°), 2.2.1.2",
+   "v": "All work tied to a building permit must be fully finished within a maximum of 18 consecutive (the word 'months' is missing in the text) from the issue of the first building permit, and 9 consecutive months for an accessory construction. Selling the property, or a lender taking possession, does not extend the permit.",
+   "q": "accessoire) à compter de l’émission du premier permis de",
+   "n": 18,
+   "t": [
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 18,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "finish-deadline",
+     "op": "<=",
+     "val": 9,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.2.1.3, 2.2.1.4",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished and the lot fully cleaned; no number of days is given. For an open foundation with no valid building permit, a building or demolition permit must be applied for within 3 months of the destruction of the building or the complete stop of work. To rebuild after a disaster, proof of the soundness and safety of the structure must be given.",
+   "q": "de démolition dans les 3 mois suivant la destruction du bâtiment ou",
+   "n": 3,
+   "t": [
+    {
+     "p": "open-foundation.permit-applied-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.3.1.3",
+   "v": "An open foundation for which a permit was issued but where work is suspended must be surrounded by a temporary safety fence at least 1.8 m high. Any excavation or pool under construction that can collect water must be surrounded by a temporary safety fence at least 1.2 m high. Excavations left by a demolition may stay open while a building permit for the same site is valid or applied for, if fenced.",
+   "q": "d’une clôture de sécurité temporaire d’une hauteur minimale de 1,8",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation where work is suspended"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation or pool under construction that can collect water"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "2.3.1.2 to 2.3.1.7",
+   "v": "Continuous barricades around sites, danger signs in plain view and warning lights at night are required. Every construction or demolition project needs a container large enough for the debris. Site equipment must be removed within 10 days of the end of work, and after a demolition the lot must be cleared, levelled and cleaned within 10 days. Dusty debris must be watered; burning debris on site is forbidden. After demolition the foundations must be removed, no demolition material may be used as fill, and excavations must be filled with rot-proof materials.",
+   "q": "doivent être enlevés dans les 10 jours suivant la fin des travaux",
+   "n": 10,
+   "t": [
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.waste-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.4.1.1",
+   "v": "A main building or dwelling counts as unsanitary where, among other things, there are vermin or rodents, foul odours, water standing on a basement, cellar or crawl space floor, mould, no heating, lighting, drinking water or working sanitary equipment, a foundation, walls or roof that are not watertight, or where it is 'occupied by one or more persons in a cellar'.",
+   "q": "12°qui est occupé par une ou des personnes dans une cave;",
+   "t": [
+    {
+     "p": "dwelling-in-cellar",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.5.1.1",
+   "v": "Any main building that has been moved must comply with the provisions and standards in force in the applicable by-laws and codes, so a moved house must meet the current code, not the code it was built under.",
+   "q": "Tout bâtiment principal ayant fait l’objet d’un déménagement doit se"
+  },
+  {
+   "s": "foundation-type",
+   "art": "Chapter 2, section 6 (1° to 3°)",
+   "v": "Every building or part of a building, except an isolated accessory building or a temporary one, must stand on stable, continuous foundations of monolithic concrete poured in place. Stone or wood foundation walls are not counted as a foundation. Screw piles or piers are allowed for any extension or part of the main building whose area is less than 25% of the footprint of the main building on its continuous concrete foundation, raised to 35% for a property with a lot of 1,300 m² or more.",
+   "q": "fondations stables et continues en béton monolithique coulé sur",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "continuous monolithic poured concrete",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "isolated accessory or temporary buildings; part on screw piles or piers under 25% of the footprint (35% on lots of 1,300 m² or more)"
+    },
+    {
+     "p": "main-building.part-on-piles",
+     "op": "<=",
+     "val": 25,
+     "unit": "% of the footprint",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot under 1,300 m²"
+     }
+    },
+    {
+     "p": "main-building.part-on-piles",
+     "op": "<=",
+     "val": 35,
+     "unit": "% of the footprint",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "lot of 1,300 m² or more"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "Chapter 2, section 6 (2°)",
+   "v": "Foundations must go to a minimum depth of 1.35 m below finished ground level.",
+   "q": "place, à une profondeur minimale de 1,35 mètre sous le niveau du sol",
+   "n": 1.35,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.35,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "isolated accessory or temporary buildings"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "Chapter 2, section 6 (2°)",
+   "v": "Not named, but excluded in effect: every building other than an isolated accessory or temporary one must be on monolithic concrete poured in place. The section gives no allowance for extending an existing block foundation.",
+   "q": "accessoire de type « isolé » ou temporaire, doit être érigé sur des",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "isolated accessory or temporary buildings"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "Chapter 2, section 6 (2°, 4°)",
+   "v": "Isolated accessory buildings and temporary buildings are exempt from the continuous concrete foundation rule. Screw piles or piers are allowed at all times for a carport, a canopy and any other accessory building or construction.",
+   "q": "temps autorisés pour la construction d’un abri d’automobiles, d’une",
+   "t": [
+    {
+     "p": "accessory-foundation.on-piles",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Chapter 2, section 7",
+   "v": "Green roofs: any green roof with a slope over 20 degrees needs a support lattice or equivalent; materials containing bitumen or other organic matter must be permanently separated from the plant layer unless they contain a root barrier agent or metal sheet; and unless the planting is entirely fire-retardant plants or the roof has sprinkler irrigation tied to a fire alarm, firebreaks of gravel or concrete 0.6 m wide are required at the building perimeter, around every opening and every 40 m.",
+   "q": "constitués de gravier ou de béton de 0,6 mètre de largeur",
+   "t": [
+    {
+     "p": "green-roof.firebreak-width",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "fire-retardant planting only, or sprinkler irrigation tied to a fire alarm"
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "2.8.1.1",
+   "v": "Any solid-fuel stove, specifically a wood stove, must carry a certification mark showing it meets the Canadian CSA standard or the American EPA standard. Cookstoves and pellet stoves are exempt.",
+   "q": "marque d’homologation certifiant sa conformité à la norme canadienne",
+   "t": [
+    {
+     "p": "wood-stoves.certification",
+     "op": "in",
+     "val": [
+      "CSA",
+      "EPA"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "cookstoves and pellet stoves"
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "2.9.1.1",
+   "v": "Every new main building must have reduced-flow toilets on all floor levels; only toilets installed in the basement are exempt. No litre figure is given.",
+   "q": "Tout nouveau bâtiment principal doit obligatoirement comporter des",
+   "t": [
+    {
+     "p": "water-fixtures.low-flow-toilets",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "all floors except the basement",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.10.1.1, 2.10.1.2",
+   "v": "Any exterior wood surface, except cedar or a material made not to deteriorate, must be protected by paint, varnish or oil, or covered with a cladding allowed by the zoning by-law. Any exterior metal surface, except materials that do not need it, must be painted, enamelled, anodized or treated equivalently in the factory.",
+   "q": "Toute surface extérieure en bois, à l’exception du cèdre ou de tout autre"
+  },
+  {
+   "s": "other",
+   "art": "2.11.1.1",
+   "v": "Residential buildings: every dwelling must be reachable without passing through another dwelling; main rooms, toilets and main bathrooms must be reachable without passing through a bedroom; a wall between two dwellings may have no opening for passage, except in two-generation dwellings; semi-detached and row buildings must be built at the same time, and half of one may not be built alone. Stairs and landings at the main entrance of buildings in residential classes H3 to H6 must be of concrete or open concrete steps; existing ones may be rebuilt in the same materials.",
+   "q": "simultanément. Il n’est pas permis de construire la moitié d’un",
+   "t": [
+    {
+     "p": "semi-detached.both-halves-built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "main-entrance-stairs.material",
+     "op": "=",
+     "val": "concrete",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "zone": "residential classes H3, H4, H5 and H6"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.11.1.2",
+   "v": "Soundproofing: for buildings of classes H2 and H3 it must meet the national building code in force. For classes H4, H5 and H6 the minimum sound transmission rating is 54 dB for floors, and 51 dB for walls separating a dwelling from another dwelling, a stairwell, a garage or a common corridor.",
+   "q": "minimal du son est fixé à 54 dB pour les planchers",
+   "t": [
+    {
+     "p": "sound-transmission.floors",
+     "op": ">=",
+     "val": 54,
+     "unit": "dB",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "zone": "residential classes H4, H5 and H6"
+     }
+    },
+    {
+     "p": "sound-transmission.walls",
+     "op": ">=",
+     "val": 51,
+     "unit": "dB",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "zone": "residential classes H4, H5 and H6"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.12",
+   "v": "Parking areas: continuous curbs must be of monolithic concrete poured in place or precast concrete or granite, 0.15 m above the adjacent paving and 0.4 m overall, at least 200 mm wide at the base and 150 mm at the top, on a bed of compacted crushed stone. For residential classes H3 to H6 and commercial, industrial and public uses, paving must be one layer of MB-5 at least 50 mm thick on 0.15 m of 0-20 mm crushed stone over 0.15 m of 0-56 mm crushed stone.",
+   "q": "2° l’épaisseur minimale totale de pavage requis est fixé à 50 mm;",
+   "t": [
+    {
+     "p": "parking.paving-thickness",
+     "op": ">=",
+     "val": 50,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "multi",
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "zone": "residential classes H3 to H6 and non-residential uses"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.13.1.1, 2.13.1.2, 2.13.1.5",
+   "v": "Using, assembling or keeping materials to armour or fortify a building against gunfire, explosives, vehicle impact or other assault is forbidden for all buildings, except uses in these sectors: specialized energy utilities; manufacture, storage or sale of dangerous, explosive or radioactive materials; financial institutions and exchange offices (not pawn businesses); computer or communication installations; correctional or detention services; firearm shooting ranges; and municipal or government services. Prohibited elements: steel protection plates, bullet-resistant shutters, armoured doors, metal grilles or bars at entrances, doors or windows (except those of the basement or cellar), laminated or 'bullet-proof' glass, and walls or observation towers of reinforced or unreinforced concrete specially strengthened against gunfire. Owners had a maximum of 6 months to comply.",
+   "q": "L’utilisation, l’assemblage et le maintien de matériaux en vue de blinder",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "energy utilities, dangerous materials, financial institutions, computer or communication installations, detention, shooting ranges, government services"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "entrances, doors and windows other than those of the basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.13.1.3",
+   "v": "Cameras are allowed. The use of an image-capture or night-vision system is limited to scenes inside the property's limits (storage areas, parking, openings, vehicle entrances, side or rear setbacks) and to scenes at the front of the building and on the street. A sign announcing a surveillance system is required for non-residential properties. There is no limit on the number of cameras.",
+   "q": "L’utilisation d’un système de captage d’images ou de vision nocturne,",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.view-limited-to-own-property-and-street",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.notice-sign",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.13.1.4",
+   "v": "A gatehouse, wicket, gate, carriage door or any other installation meant to control or prevent road vehicle access through the driveway entrance of a residential site is prohibited, unless the lot of the main building is larger than 10,000 m² or the residence is more than 30 m from the road right-of-way.",
+   "q": "Une guérite, guichet, portail, porte-cochère ou toute autre installation",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "lot over 10,000 m², or residence more than 30 m from the road right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "2.14.1.1",
+   "v": "Constructions and works allowed in a flood plain must be flood-proofed: no opening (window, basement window, door, garage) and no ground floor may be reached by the 100-year flood; drains have check valves; any structure below the 100-year level needs a study by an engineer (waterproofing, stability, reinforcement, pumping capacity, concrete strength), and the engineer must certify the project gives adequate protection; fill is limited to the immediate surroundings with an average slope of not less than 33 1/3%. Where no 100-year level is set, the highest level of the reference flood plus 30 cm is used.",
+   "q": "b) aucun plancher de rez-de-chaussée ne peut être atteint par la",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1.1.1, 3.2.1.1",
+   "v": "A permit, plan approval or inspection does not relieve the owner of responsibility for building to the permit and the by-law, and the town is not liable for the owner's or builder's failure to meet construction and safety standards. Changes to plans after a permit need written approval before the work. When the authority requires it, materials and assemblies must be tested by an approved laboratory, and a construction thought too weak checked by an architect or engineer, at the applicant's or owner's cost. The authority may also refuse a plan drawn up in English.",
+   "q": "5° refuser un plan inversé ou un plan rédigé en anglais;"
+  }
+ ],
+ "notes": "The copy read is the by-law as signed in 2012 and shows no later amendments, so it may not be the latest consolidation. Sections 6 and 7 of chapter 2 have no article numbers in the text. Fines are $100 to $1,000 for a person and $200 to $2,000 for a company on a first offence. The by-law has no rule of its own on backwater valves, sump pumps, smoke alarms, sprinklers, party walls, snow guards, mobile homes or factory-built homes."
+}

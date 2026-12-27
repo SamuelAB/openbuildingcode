@@ -1,0 +1,693 @@
+{
+ "key": "QC|fermeneuve",
+ "doc": "Règlement numéro 25 relatif à la construction, Municipalité de Ferme-Neuve (MRC d'Antoine-Labelle), consolidated with by-laws 41, 73, 99, 25-04, 25-05, 25-06 and 25-07",
+ "adopted": "Adopted 13 September 1999. Amended by by-laws 41 (2002), 73 (2006), 99 (2008), 25-04 (2011), 25-05 (2013), 25-06 (2021) and 25-07 (adopted 22 August 2022, in force 14 March 2023)",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 37,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.7, 4.10",
+   "v": "No building code is adopted for buildings in general. The by-law's own standards are those of Chapter 4, including stair, handrail and guard dimensions written into the by-law itself. One provision mentions 'the building code and the fire prevention code' without naming an edition: buildings of more than 2 storeys outside the urban perimeter must respect them. Plans for public buildings must be approved by the provincial authority.",
+   "q": "doit respecter le code du bâtiment et du code de prévention incendie",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted (a building code is mentioned, without edition, only for buildings of more than 2 storeys outside the urban perimeter)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.7",
+   "v": "No code is applied to houses by this by-law. A permit, the approval of plans and the inspector's inspections do not release the owner from doing the work to the by-law's requirements.",
+   "q": "ne libèrent aucunement le propriétaire d'un immeuble de l'obligation d'exécuter ou de faire exécuter les travaux conformément aux exigences du présent règlement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "4.1, 4.5",
+   "v": "Upkeep rule; no list of materials. Exterior wood surfaces of every building must be protected from the weather by paint, stain, creosote, varnish or oil or covered with generally recognized finish materials. Metal cladding of every building, except farm buildings, must be painted, enamelled, anodized or equivalently treated. Buildings must be kept clean and in good condition, free of water infiltration and vermin.",
+   "q": "Les revêtements de métal de tout bâtiment, à l’exception des bâtiments de ferme, doivent être peints, émaillés, anodisés ou traités de façon équivalente",
+   "t": [
+    {
+     "p": "cladding.wood-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.metal-finished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm buildings"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "4.2",
+   "v": "Every main building must have foundations of concrete, of concrete blocks, of piers or of other approved materials, waterproof, set deep enough to be safe from frost and strong enough to carry the building. Slabs on grade (floating slabs) are also allowed. A main building may be built on a screwed steel pile system, with a licensed contractor's certificate of conformity and allowable loads, or on concrete piers with steel reinforcement and an anchoring device. The area of the building resting on screwed steel piles may not exceed 50% of its footprint, except in a flood zone. A mobile home may be on piers or on a frost-protected concrete footing. Forest shelters on private land must be on piers.",
+   "q": "Tout bâtiment principal doit avoir des fondations de béton, de blocs de béton, de piliers ou d’autres matériaux approuvés",
+   "n": 50,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "concrete foundation",
+      "concrete block foundation",
+      "piers",
+      "other approved materials",
+      "slab on grade",
+      "screwed steel piles with a licensed contractor's certificate",
+      "reinforced concrete piers"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    },
+    {
+     "p": "foundation-type.share-on-screw-piles",
+     "op": "<=",
+     "val": 50,
+     "unit": "% of the building footprint",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "flood zones"
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "4.2",
+   "v": "Foundations of concrete, concrete blocks, piers or other approved materials, waterproof. No thickness is given.",
+   "q": "à l’épreuve de l’eau et assises à une profondeur suffisante pour être à l’abri du gel",
+   "t": [
+    {
+     "p": "foundation-wall.waterproof",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "4.2",
+   "v": "Allowed. Concrete blocks are named among the foundations of a main building.",
+   "q": "des fondations de béton, de blocs de béton, de piliers",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "4.2",
+   "v": "Foundations must be set deep enough to be safe from frost. No depth in metres is given.",
+   "q": "d’une solidité suffisante pour supporter le bâtiment",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "4.2",
+   "v": "A mobile home may be put up on piers or installed on a concrete footing protected from frost; articles 5.2.1.1 to 5.2.1.4 of the zoning by-law must be respected. No anchoring or skirt rule is given in this by-law.",
+   "q": "une maison mobile peut être érigée sur des piliers ou encore être installée sur une semelle de béton mise à l’abri du gel"
+  },
+  {
+   "s": "other",
+   "art": "4.3",
+   "v": "Awnings: none may be installed, in whole or in part, over public property; they must be of canvas or another woven material; awnings used as signs on commercial buildings follow the sign rules.",
+   "q": "les auvents doivent être faits de toile ou de tout autre matériau tissé"
+  },
+  {
+   "s": "balcony",
+   "art": "4.4",
+   "v": "Every dwelling laid out on a level above the first storey must have a balcony of at least 2.5 m².",
+   "q": "doit être pourvu d'un balcon d'une superficie minimale de 2.5 mètres",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "balcony.area",
+     "op": ">=",
+     "val": 2.5,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling on a level above the first storey"
+     }
+    },
+    {
+     "p": "balcony",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling on a level above the first storey"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.6",
+   "v": "Foundations not immediately used, or unused foundations of a burned, demolished or moved building, must be surrounded within 10 days by a fence 1.2 metres high, for at most 12 months. After that the hole must be filled and levelled.",
+   "q": "d'une clôture de 1,2 mètre de hauteur pour une période maximale de 12 mois",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.delay",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.filled-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.6",
+   "v": "Every abandoned building must be kept closed and its entrances blocked to prevent any danger to public safety.",
+   "q": "Tout bâtiment abandonné doit être tenu fermé et ses accès obstrués afin de prévenir tout danger à la sécurité du public",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "abandoned buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.7, 5.1",
+   "v": "A building destroyed or deteriorated in whole or in part, by accident or otherwise, must be renovated, rebuilt or demolished: within 24 months of the damage where it was accidental, and within six months in other cases. After a demolition the lot must be cleared of debris and levelled. A court may order work or demolition where a construction endangers people or has lost half its value.",
+   "q": "doit s'effectuer dans un délai de 24 mois suivant la date à laquelle les dommages ont été causés lorsqu'il s'agit d'un acte fortuit et dans un délai de six mois dans les autres cas",
+   "n": 24,
+   "t": [
+    {
+     "p": "damaged-building.repair-or-demolish",
+     "op": "<=",
+     "val": 24,
+     "unit": "months from the damage",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "damage by accident"
+     }
+    },
+    {
+     "p": "damaged-building.repair-or-demolish",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "damage not caused by accident"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "4.9",
+   "v": "Buildings located less than three metres from the front lot line that have a sloped sheet-metal roof whose slope faces the front line must have devices that stop snow and ice from sliding.",
+   "q": "doivent être munis de dispositifs empêchant le glissement de la neige et de la glace",
+   "n": 3,
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building strictly less than 3 m from the front lot line with a sloped sheet-metal roof facing it"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "4.10",
+   "v": "Every owner of a new dwelling must equip it with a smoke detector meeting CSA standards. Smoke alarms to CAN/ULC-S531-M must be installed in each dwelling and in each sleeping room that is not part of a dwelling: at least one per floor level; one within five (5) metres of the door of a bedroom, measured along the corridor; on or near the ceiling; powered electrically or by batteries, batteries being replaced twice a year.",
+   "q": "qu’un avertisseur de fumée soit situé à moins de cinq (5) mètres de la porte d’une chambre en mesurant le long du corridor",
+   "n": 5,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "unit": "per floor level",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.distance-from-bedroom-door",
+     "op": "<=",
+     "val": 5,
+     "unit": "m along the corridor",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.battery-allowed",
+     "op": "=",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "4.10 (3)",
+   "v": "Every building of more than 2 storeys located outside the urban perimeter must have an effective fire management system, 'such as dry hydrants, underground tanks, a sprinkler system, etc.', and respect the building code and the fire prevention code. Sprinklers are one of the listed options, not the only one. Added by by-law 25-06.",
+   "q": "Tout bâtiment de plus de 2 étages se situant hors du périmètre urbain, doit être muni d’un système de gestion efficace contre les incendies",
+   "n": 2,
+   "t": [
+    {
+     "p": "fire-water-system",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building of strictly more than 2 storeys outside the urban perimeter"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "4.11, 4.12",
+   "v": "Connecting any building to a water or sewer system without authorization is forbidden. Every building not served by a sewer must be connected to a septic installation meeting the Environment Quality Act and its regulations.",
+   "q": "Il est interdit de raccorder tout bâtiment à un réseau d'aqueduc ou d'égout sans avoir obtenu d'autorisation à cet effet",
+   "t": [
+    {
+     "p": "sewer-connection.authorization",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.13",
+   "v": "Temporary buildings used for construction purposes are not subject to the by-law.",
+   "q": "Les bâtiments temporaires servant à des fins de construction ne sont pas soumis aux exigences du présent règlement"
+  },
+  {
+   "s": "insulation",
+   "art": "4.14",
+   "v": "No rule. Article 4.14 (insulation of buildings) was repealed by by-law 25-07 in 2022, as were 4.15 (fire protection and soundproofing), 4.18 (minimum glazed area per room) and 4.20 (door between a dwelling and a garage).",
+   "q": "4.14 Abrogé 2022, R. 25-07 a.3.6"
+  },
+  {
+   "s": "fortification",
+   "art": "4.16",
+   "v": "Fortifications and watchtowers are prohibited across the territory, except those needed by detention establishments, police stations and courthouses. The by-law does not define 'fortification' or list forbidden elements.",
+   "q": "Les fortifications et les miradors sont prohibés sur l’ensemble du territoire à l’exception de ceux nécessaires aux établissements de détention, aux postes de police et aux palais de justice",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "detention establishments, police stations and courthouses"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "4.16",
+   "v": "No rule. The fortification article is one sentence and does not mention cameras.",
+   "q": "Les fortifications et les miradors sont prohibés sur l’ensemble du territoire",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.17",
+   "v": "Exterior stairs on the main facade of a building are forbidden for any storey other than the first storey or the basement.",
+   "q": "Les escaliers extérieurs sur la façade principale d’un bâtiment sont interdits pour tout étage autre que le premier étage ou le sous-sol",
+   "t": [
+    {
+     "p": "exterior-stairs.front-facade-above-first-storey",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.19.1.1 to 4.19.1.6",
+   "v": "Stairs, written into the by-law: private stairs (inside dwellings, and exterior stairs serving one dwelling) need a rise of 125 to 200 mm, a run of 210 to 355 mm and a tread depth of 235 to 355 mm; common stairs a rise of 125 to 200 mm, a run of 230 to 355 mm and a tread depth of 250 to 355 mm; rise and run constant within a flight. Nosings may not reduce the tread depth by more than 15 mm or project more than 25 mm. An exit stair or a stair used by the public must be at least 900 mm wide. Landings at the top and bottom of each interior flight, with exceptions inside a dwelling; a landing at the top of every exterior stair, except a secondary entrance of a one-dwelling building with no more than 3 risers. Winders inside a dwelling: each at 30 degrees, turning at most 90 degrees, one set between two floors. Handrails on at least one side of a stair under 1,100 mm wide and on both sides from 1,100 mm; required on an exterior stair with more than 3 risers serving one dwelling; height between 800 mm and 965 mm.",
+   "q": "Un escalier d’issue ou un escalier utilisé par le public doit avoir une largeur d’au moins 900 mm",
+   "t": [
+    {
+     "p": "stairs.rise",
+     "op": "<=",
+     "val": 200,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "private and common stairs"
+     }
+    },
+    {
+     "p": "stairs.rise",
+     "op": ">=",
+     "val": 125,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "stairs.run",
+     "op": ">=",
+     "val": 210,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "private stairs"
+     }
+    },
+    {
+     "p": "stairs.run",
+     "op": ">=",
+     "val": 230,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "common stairs"
+     }
+    },
+    {
+     "p": "stairs.tread-depth",
+     "op": ">=",
+     "val": 235,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "private stairs"
+     }
+    },
+    {
+     "p": "stairs.run",
+     "op": "<=",
+     "val": 355,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "stairs.width",
+     "op": ">=",
+     "val": 900,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "exit stairs and stairs used by the public"
+     }
+    },
+    {
+     "p": "handrail.height",
+     "op": ">=",
+     "val": 800,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "handrail.height",
+     "op": "<=",
+     "val": 965,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "up to 1,070 mm on landings where guards are required"
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "4.19.1.7",
+   "v": "Exterior landings, porches, balconies, mezzanines, galleries and raised walkways must be protected by a guard on each side not protected by a wall where the drop is more than 600 mm. An interior stair with more than 2 risers must have its sides, landing and floor opening closed by walls or protected by guards. Guards must be at least 1,070 mm high; at least 900 mm where the terrace, landing or balcony is at most 1,800 mm above finished ground and serves a single dwelling; all guards required inside a dwelling at least 900 mm. Added by by-law 25-04 (2011).",
+   "q": "Les garde-corps doivent avoir une hauteur minimale de 900 mm, si l’aire piétonnière de la terrasse, du palier ou du balcon",
+   "n": 900,
+   "t": [
+    {
+     "p": "guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "landing, porch, balcony, mezzanine, gallery or raised walkway with a drop strictly more than 600 mm"
+     }
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 1070,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "900 mm where the surface is at most 1,800 mm above finished ground and serves a single dwelling; 900 mm inside a dwelling"
+    },
+    {
+     "p": "guards.height",
+     "op": ">=",
+     "val": 900,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "terrace, landing or balcony at most 1,800 mm above finished ground serving a single dwelling; guards inside a dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.2.1.1",
+   "v": "Fines: for a first offence $200 to $1,000 for an individual and $500 to $2,000 for a legal person; on a repeat offence $500 to $2,000 and $1,000 to $4,000. Each day of a continuing offence is a separate offence.",
+   "q": "ladite amende ne peut être inférieure à 200 $ si le contrevenant est une personne physique et à 500 $ si le contrevenant est une personne morale"
+  }
+ ],
+ "notes": "Read from the consolidated copy ('refonte') the municipality publishes (17 pages). The reader returned the text directly and it was saved by hand without the table of contents, page numbers and preamble. The list of amendments on the cover came out with its adoption and in-force dates misaligned, so only the dates that read clearly are given. Article 4.19.1.7 has no paragraph 3 in the copy. Article 4.19.1.6 (2) prints 'un escalier extérieur qui a plus 3 contremarches', where the next paragraph requires a handrail above 3 risers; the record follows paragraph 3. The interpretive and administrative provisions are those of by-law 21 on permits and certificates. The by-law has no rule of its own on exposed foundations, accessory building foundations, backwater valves, sump pumps, downspouts, carbon monoxide alarms, party walls, bedroom windows, ceiling heights, wood stoves or chimneys, building shapes, factory-built homes, gates, outdoor lighting, flood-proofing measures (the flood zone plans are attached by reference), water-saving fixtures, street numbers, a deadline to finish the exterior or minimum house size."
+}

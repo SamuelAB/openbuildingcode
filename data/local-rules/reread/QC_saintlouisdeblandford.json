@@ -1,0 +1,574 @@
+{
+ "key": "QC|saintlouisdeblandford",
+ "doc": "Règlement de construction no 393-2026, Municipalité de Saint-Louis-de-Blandford",
+ "adopted": "The copy on the Municipality's site leaves the dates blank: 'Avis de motion', 'Adoption' and 'Entrée en vigueur' are empty on the cover, and the closing lines for the adoption date, the signatures and the coming into force are unfilled. It is not marked as a draft. It says it replaces construction by-law 197 from its coming into force. Whether and when it came into force cannot be told from this copy",
+ "read_on": "2026-12-25",
+ "pages": 16,
+ "articles": 33,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1.1",
+   "v": "No building code is adopted. The by-law says a permit or certificate does not relieve the owner or applicant from meeting the laws, regulations and codes applicable to construction and their amendments in force, 'for which the municipality gives itself neither the power nor the duty to enforce them'. No code is named and no edition given.",
+   "q": "relatifs à la construction pour lesquels la municipalité ne se donne ni le pouvoir ni le devoir de les faire appliquer",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1, 1.3.2",
+   "v": "The municipality does not check a house against a building code: it states that it has neither the power nor the duty to enforce the applicable construction codes, and leaves the owner to meet them. Where a law or government regulation requires it, a plan must be signed and sealed by an authorized professional. The officer may visit and examine any property and the inside and outside of any house or building between 7 a.m. and 7 p.m.",
+   "q": "La délivrance d’un permis ou d’un certificat ne soustrait pas le propriétaire, ni son requérant, de l’obligation de satisfaire aux lois, aux règlements et aux codes applicables",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1.2",
+   "v": "Every main building (not counting accessory buildings attached to it) must have continuous foundations of monolithic concrete poured in place, or be on a concrete slab, or on a pile foundation. Pile foundations must be approved by a competent professional and be hidden by a skirt or an authorized cladding; no limit on the share of the house on piles. Any other type of foundation may be accepted on three conditions: a competent professional attests that poured monolithic concrete, piles or (for an existing one) block is not advisable; a building professional attests and recommends the other type; and it respects the construction codes in force.",
+   "q": "doit avoir des fondations continues de béton monolithe coulé en place ou être sur dalle de béton ou sur une fondation sur pieu",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous monolithic poured concrete",
+      "concrete slab",
+      "piles"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "another type with two professional attestations and conformity to the codes in force; existing block foundations"
+    },
+    {
+     "p": "foundation-type.piles-professional-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on piles"
+     }
+    },
+    {
+     "p": "foundation-type.pile-skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building on piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1.2",
+   "v": "Concrete block is not among the foundations listed for a new main building. A foundation made of concrete block before the by-law's coming into force may be repaired, renovated or enlarged with the same foundation structure. A new block foundation would have to pass as 'another type' under the three professional conditions.",
+   "q": "toute fondation fabriquée de bloc de béton avant l’entrée en vigueur du présent règlement peut être réparée, rénovée ou agrandie selon la même structure de fondation existante",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main building",
+      "new_only": true
+     },
+     "except": "not listed rather than prohibited by name; existing block foundations may be repaired, renovated or enlarged; another type may be accepted with professional attestations"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "2.1.3",
+   "v": "A mobile home may be set on a foundation conforming to this section or anchored to the ground. It must be anchored so as to resist the wind, with an anchoring mechanism recommended by a professional at the time of the permit application. The space between the ground and the underside must be closed. Wheels, hitching devices and all other running gear must be removed within 30 days of the home being placed on the land. No anchor capacity, skirt panel size or platform is given.",
+   "q": "Une maison mobile doit être ancrée au sol de manière à être capable de résister au vent",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchor-recommended-by-professional",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1.4",
+   "v": "Allowed. Any prefabricated main building meant for housing must meet the standards of the Canadian Standards Association and carry its seal of approval (ACNOR-CSA).",
+   "q": "Tout bâtiment principal préfabriqué et destiné à l'habitation doit satisfaire aux normes de l'association canadienne de normalisation et en porter le sceau d'approbation",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.1.5",
+   "v": "A check valve must be installed on all horizontal branches of every fixture installed in a cellar or basement, notably the floor drain, sump, interceptor, tank and any other trap there. It must be kept working and be installed inside the building so that access and upkeep are easy. Not limited to new buildings or to buildings on the municipal sewer; no liability clause.",
+   "q": "Une soupape de retenue doit être installée sur tous les branchements horizontaux de tout appareil installé dans une cave ou un sous-sol",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fixtures in a cellar or basement"
+     }
+    },
+    {
+     "p": "backwater-valve.accessible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "2.1.6",
+   "v": "Every new main building must be equipped with a submersible pump in working order, placed so as to limit the damage to the main building in case of water damage. No exception for buildings without a basement and no capacity or discharge rule.",
+   "q": "Tout nouveau bâtiment principal doit être équipé d’une pompe submersible en bon état de fonctionnement",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main building",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "2.1.7",
+   "v": "Across the whole municipality, the downpipes carrying water from roof gutters must discharge onto the ground, to let as much roof water as possible soak in. Downpipes running down to the foundation drain are prohibited and must be re-installed to discharge on the ground; so must downpipes that empty directly into a ramp to a basement or below-grade garage. No distance from the building is given.",
+   "q": "Les colonnes qui descendent jusqu'au drain de fondation sont prohibées",
+   "t": [
+    {
+     "p": "downspouts.discharge-on-ground",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.1.8",
+   "v": "Across the whole territory it is prohibited to use or assemble materials to armour or fortify any building against explosives, impact, firearm projectiles or any other assault, such as: steel plates, perforated or solid; bullet-proof shutters; armoured doors; metal grilles or bars on doors and windows, except those in the basement; and bullet-proof glass. The article does not apply where fortification is required by a provincial or federal law or regulation, nor to a financial institution, a jeweller's or a government body. No delay is set for existing buildings to conform, and observation towers and reinforced walls are not listed.",
+   "q": "Les grillages ou barreaux de métal installés aux portes et fenêtres, à l’exception de celles situées au sous-sol du bâtiment",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where required by provincial or federal law; financial institutions, jewellers and government bodies"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement doors and windows; same exempt uses"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.1.8",
+   "v": "No rule on surveillance cameras. The anti-fortification article lists plates, shutters, armoured doors, bars and bullet-proof glass only.",
+   "q": "Le présent article ne s’applique pas lorsque la fortification est requise en vertu d’une loi ou d’un règlement de juridiction provinciale ou fédérale",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "2.1.9",
+   "v": "Not required on houses. Any building with a use other than residential and agricultural whose roof is sloped and of metal, and which could send avalanches of snow or ice toward a street, a lane or a private or public parking area, must have snow guards solidly attached to the wall or roof, and a sign must be posted to indicate the danger.",
+   "q": "Tout édifice, à usage autre que résidentiel et agricole, dont le toit est en pente et en métal",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ],
+      "where": "sloped metal roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    },
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "2.1.10",
+   "v": "Every work site must be clean and well kept at all times; no rubbish, disorderly or flammable materials may be left on the land during construction. For any construction or demolition project the owner or contractor must have a container for the debris. Where work is done less than two metres from the right-of-way of the public road, the site must be closed off on the street side to protect the public. Any device or equipment installed on a site must be removed within seven days after the end of the work.",
+   "q": "Lorsque les travaux sont exécutés à moins de deux mètres (2 m) de l'emprise de la voie publique, tout chantier doit être clos du côté de la rue",
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work less than 2 m from the public road right-of-way, on the street side"
+     }
+    },
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days after the end of the work",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.2.1, 2.2.3, 2.2.6",
+   "v": "Any construction that is dangerous, destroyed or burned, in whole or in part, must be completely closed or barricaded without delay, and the land must be ringed by a safety fence at least 1.80 metres high. The owner must apply for a permit or certificate to rebuild or renovate within 60 days of the disaster; failing that, the foundations, structures and materials must be removed from the land. A dilapidated construction must be repaired, put back in good condition or demolished; where a construction can endanger persons or has lost half of its assessed value through dilapidation, fire or explosion, the Superior Court may, at the municipality's request, order the work needed for safety or, failing another useful remedy, demolition at the owner's cost. The land must be cleaned of all debris and materials no later than 60 days after a disaster or after a construction is moved.",
+   "q": "Le propriétaire doit déposer une demande de permis ou de certificat pour la reconstruction ou la rénovation de la construction dans les 60 jours suivant le sinistre",
+   "t": [
+    {
+     "p": "damaged-building.barricaded-immediately",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.permit-applied-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the disaster",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the disaster or the move",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.2.2",
+   "v": "A construction left unfinished or unoccupied for more than 60 days after the end of the validity of its permit or certificate must be completely closed and barricaded without delay, and the land ringed by a safety fence at least 1.80 metres high. The owner must apply for a permit or certificate to finish it within the 60 days following that delay; failing that, the foundations, structures and materials must be removed. The rule is tied to a permit's expiry: a finished house that is simply vacant is not covered.",
+   "q": "Une construction inachevée ou inoccupée depuis plus de 60 jours suivant la fin de la durée de validité du permis ou du certificat",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unfinished or unoccupied more than 60 days after its permit expired"
+     }
+    },
+    {
+     "p": "vacant-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same case"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.4, 2.2.6",
+   "v": "During demolition, measures to protect the public and workers must be taken; debris must be watered to keep dust down, placed in a waste container and taken to a recognized or authorized site; burning debris on the demolition site is forbidden. The land must be cleaned of all debris and left clean no later than 30 days after the end of demolition work.",
+   "q": "Il est interdit de brûler sur les lieux de démolition les débris ou décombres résultant des travaux",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days after the end of demolition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "demolition.burning-debris-on-site",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.2.5",
+   "v": "Any excavation or foundation abandoned, unfinished, burned or destroyed for more than 10 days must be ringed by an opaque safety fence at least 1.80 metres high. An excavation must be backfilled within 60 days at most and a foundation removed within the same delay, unless the owner has applied within that delay for a permit or certificate to complete the construction. Nothing on fencing an excavation while work is under way.",
+   "q": "doivent être ceinturées d’une clôture de sécurité opaque d’une hauteur minimale de 1,80",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation or foundation abandoned, unfinished, burned or destroyed for more than 10 days"
+     }
+    },
+    {
+     "p": "excavation-fence.open-foundation-fenced-after",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.backfilled-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "if a permit application to complete the construction is filed within the delay"
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "same exception"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1.1 to 3.1.3",
+   "v": "Fines: for an individual, $400 to $1,000 plus costs per offence, and $1,000 to $2,000 for a repeat offence; for a legal person, $750 to $2,000, and $2,000 to $4,000 for a repeat offence. Each day of a continuing offence is a separate offence. The court may also order the offender to comply, failing which the municipality does the work at the offender's cost; council may use the civil remedies of the Act respecting land use planning and development, up to demolition or restoration of the land at the owner's cost.",
+   "q": "il est passible d’une amende minimale de 400 $ et maximale de 1 000 $"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy on the Municipality's site (16 pages, three chapters). The copy's adoption, notice and coming-into-force dates and its signature lines are blank, and its table of amendments is empty; it is numbered 393-2026 and is not marked as a draft, so it is recorded as published with that oddity stated. The text names no regional county. No rule in this by-law on: foundation depth, floor levels, sewer connections, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, cladding, building shape, cameras, gates, outdoor lighting, water fixtures, finish deadlines, retaining walls, pool fences, street numbers."
+}

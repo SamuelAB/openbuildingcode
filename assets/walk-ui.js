@@ -1,6 +1,8 @@
 /* Walk-through page: open an IFC or VIM model, run assets/walk3d.js on it, show the result on a plan and in 3D. */
 (function () {
   'use strict';
+  // a library error about its own internals tells a visitor nothing: say what the file must be
+  const whyNot = e => /Cannot read|undefined|null|C\/C\+\+|Bfast|is not a function|out of memory|Aborted/i.test(e.message) ? 'It is not an IFC file in text (STEP) format or a VIM file, or it is damaged. Export the model again as .ifc or .vim.' : e.message;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const m = mm => (mm / 1000).toFixed(1).replace(/\.0$/, '') + ' m';
@@ -36,7 +38,7 @@
       }
     }));
     const q = new URLSearchParams(location.search).get('model');
-    const first = $(`#walk-gallery button[data-id="${q || 'duplex'}"]`) || $('#walk-gallery button');
+    const first = $(`#walk-gallery button[data-id="${CSS.escape(q || 'duplex')}"]`) || $('#walk-gallery button');
     if (first) { auto = true; first.click(); }
   }
   $('#walk-file').addEventListener('change', async e => {
@@ -69,7 +71,7 @@
       $('#walk-out').hidden = false;
       render();
       draw3d();
-    } catch (e) { console.error(e); status(`This model could not be walked: ${e.message}`); }
+    } catch (e) { console.error(e); status(`This file could not be read. ${whyNot(e)}`); }
   }
 
   // ---------- where the wheelchair user is stopped, grouped by place ----------

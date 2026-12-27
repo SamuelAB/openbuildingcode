@@ -1,0 +1,303 @@
+{
+ "key": "NL|grandfallswindsor",
+ "doc": "Town of Grand Falls-Windsor Development Regulations 2022-2032; copy in the provincial registry. Partial record: only the first 120 of 304 pages could be read",
+ "adopted": "Adopted by council 1 June 2021; approved, signed and sealed 10 March 2022",
+ "read_on": "2026-12-25",
+ "pages": 304,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2 (definitions)",
+   "v": "In the pages read, no clause adopts a building code by name and edition. 'Building Code' is defined as the provincial or federal legislation that applies to constructing a building, and the building inspector is defined as the person who enforces the National Building Code.",
+   "q": "Building Code means the provincial and/or federal government legislation and related policies, regulations and requirements that are applicable to constructing a Building or Structure, and similar such activities."
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "7.5.1",
+   "v": "No rule on accessory building foundations. Detached accessory buildings: at least 2.5 m from the principal building, 3.8 m from exterior lot lines, 1 m from rear and interior lot lines, and no closer to the front lot line than the principal building. Height at most 6 m to the peak and never higher than the principal building. In residential zones the accessory building may not be larger than the house, and house plus accessory buildings must stay within the zone's lot coverage. A permit is needed for garages, carports, sheds, greenhouses and permanent pools.",
+   "q": "The maximum height of an accessory building from finished grade to roof peak shall not exceed the maximum permitted height 6 m and in no instance shall the height of any accessory building exceed the height of the principal building(s) on the lot.",
+   "t": [
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "detached; not multi-unit dwellings in the RM-1 and RM-2 zones"
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "rear and interior lot lines; 3.8 m from exterior lot lines"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "and not higher than the principal building"
+    },
+    {
+     "p": "accessory.in-front-of-building-line",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "7.5.1(9)",
+   "v": "Except for greenhouses, an accessory building's exterior cladding and roof materials must match or coordinate with the siding of the main dwelling and be residential in character.",
+   "q": "the exterior cladding and roof materials of the accessory building shall match or coordinate with the exterior siding of the main dwelling on the lot and shall be residential in character.",
+   "t": [
+    {
+     "p": "cladding.accessory-matches-house",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "greenhouses; match or coordinate"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.5.2",
+   "v": "Shipping containers count as accessory storage buildings and need a building permit and inspection so that they are modified to meet the National Building Code and National Fire Code (the text gives ventilation as an example). Storage only, never the only structure on a lot, in the interior side or rear yard, not stacked, free of rust. In residential zones they may be permitted if repurposed and retrofitted to meet the regulations and both codes; in the Rural zone only on lots of 0.4 hectares or more.",
+   "q": "Not be permitted as the sole structure on any property;"
+  },
+  {
+   "s": "mobile-homes",
+   "art": "7.8; definitions",
+   "v": "In the Urban Development Area, no new building or occupancy permit for a mobile home or trailer used as a dwelling or as living or sleeping quarters, except in the Residential Mobile Home Park zone. A mobile home is defined with a minimum floor area of 50 m² and a permanent foundation.",
+   "q": "No new building permits or occupancy permits to use or occupy a mobile home or trailer as a dwelling unit or living or sleeping quarters within the Urban Development Area shall be approved by the Town except where such mobile home or trailer is located within a RMHP zone.",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "Urban Development Area"
+     },
+     "except": "allowed in the Residential Mobile Home Park (RMHP) zone"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 50,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "by definition of a mobile home"
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "definitions",
+   "v": "Allowed. A modular home is defined as a single family dwelling at least 6.5 m wide, factory-built in finished sections to CSA standards and installed on foundation supports; the definition of a single family residence includes modular homes.",
+   "q": "Modular Home means a Single Family Residential dwelling of a minimum 6.5 m width, constructed of finished sections of a complete dwelling that are built in a factory in accordance with CSA standards",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.width",
+     "op": ">=",
+     "val": 6.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "by definition of a modular home"
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "definitions",
+   "v": "The zone tables with minimum floor areas are in the pages that could not be read. The definitions say a 'tiny home' (typically under 50 m²) is allowed only on a confined lot or in a tiny home subdivision or park, and a 'little home' (the text gives 'a maximum floor area of 51 m² and 79 m²') only on a confined lot. Both must be designed for a permanent foundation.",
+   "q": "with a maximum floor area of 51 m² and 79 m² and only allowed on a Confined lot;",
+   "t": [
+    {
+     "p": "tiny-house.permanent-foundation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9.4; 9.5",
+   "v": "Setbacks measured from the top of bank of a watercourse or water body: at least 15 m for single family residential development, 30 m for multi-unit residential, commercial and industrial projects, and 30 m from the shoreline of all ponds. At least 30 m from a hazard feature. No building, structure or development inside these setbacks.",
+   "q": "No buildings, no structures and no development shall occur within the setback separation area to the environmentally sensitive and hazard areas.",
+   "t": [
+    {
+     "p": "setback.watercourse",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ]
+     },
+     "except": "30 m from the shoreline of a pond"
+    },
+    {
+     "p": "setback.watercourse",
+     "op": ">=",
+     "val": 30,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "10.1",
+   "v": "Fences may be built only of wood, masonry (not poured concrete), metal or precast decorative concrete blocks or panels; materials other than wood or wood with metal need an application. In residential zones: at most 1.8 m high, and at most 1 m within 6 m of the corner where an exterior side lot line meets the front lot line, with no exception accepted for that corner. Electric, barbed and razor fencing is prohibited in residential and multi-unit residential zones.",
+   "q": "The installation of electrical, barbed, or razor fencing is prohibited in all residential and multi-unit residential zones.",
+   "t": [
+    {
+     "p": "fence.height",
+     "op": "<=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "residential zones"
+     },
+     "except": "1 m within 6 m of the street corner of a corner lot; more by written request"
+    },
+    {
+     "p": "fence.barbed-wire",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "residential and multi-unit residential zones"
+     }
+    },
+    {
+     "p": "fence.electric",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "residential and multi-unit residential zones"
+     }
+    }
+   ]
+  },
+  {
+   "s": "street-number",
+   "art": "6.8",
+   "v": "A civic number must be fixed to the front of the building, visible from the street, before an occupancy permit is issued.",
+   "q": "number has been affixed on the front of the structure in a manner visible from the street"
+  },
+  {
+   "s": "other",
+   "art": "5.5(7) and (8)",
+   "v": "A non-conforming building may not be rebuilt in a non-conforming manner once 50% or more of its value or footprint has been destroyed. A separate paragraph says a building zoned or used mainly for residential purposes that loses 50% or more of its value may be repaired or rebuilt 'in accordance with the Town's Plan and Development Regulations'.",
+   "q": "Where 50 % or more of the value or building footprint of a non-conforming building, structure or development has been destroyed by fire or other event, the use shall not be reconstructed or repaired in a non-conforming manner.",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "value or building footprint"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.6.9(4)",
+   "v": "A development permit is valid for the period stated in it, at most two years. If development has not started in that time it may be renewed for up to one more year.",
+   "q": "A Development Permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 24,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable for up to one year if development has not commenced"
+    }
+   ]
+  }
+ ],
+ "notes": "Partial record, read by an AI model. The registry copy has 304 pages and only the first 120 could be read (the reading tool timed out on the whole file four times). Those pages run from the resolution and definitions to the start of section 10 (fences). Not read: the rest of section 10, the sections after it and every zone table, so lot sizes, yards, minimum floor areas and the Residential Mobile Home Park zone are not recorded here. In the pages read, no rule was found on swimming pool fences, and the regulations set no construction rules of their own on foundations, alarms, stairs or materials."
+}

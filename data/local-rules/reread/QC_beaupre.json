@@ -1,0 +1,604 @@
+{
+ "key": "QC|beaupre",
+ "doc": "Règlement de construction numéro 1194 (administrative version no. 1, to 12 November 2026)",
+ "adopted": "2 May 2016, in force 14 June 2016",
+ "read_on": "2026-12-25",
+ "pages": 24,
+ "articles": 59,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted and no edition is named. The by-law refers only to 'the applicable codes' (concrete may be used where placed in conformity with them) and to protection 'specifically required by a code'. It sets its own rules for foundations, smoke alarms, backwater valves, toilets, dwelling fittings, upkeep and fortification.",
+   "q": "des planchers, dans la mesure où il est mis en œuvre conformément aux codes applicables.",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "18, 23",
+   "v": "No. No code is adopted, so none is applied to houses by this by-law. Every owner must make sure a building is built 'so as not to compromise public safety', and the officer may require plans and specifications confirming that applicable standards and by-laws are respected.",
+   "q": "Tout propriétaire doit s’assurer que tout bâtiment devant être construit le soit de manière à ne pas",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "15, 58",
+   "v": "The officer may ask that a dangerous construction be surrounded by a painted, solid wooden fence at least 1.8 metres and at most 2 metres high, or properly barricaded; failing that the work is done at the owner's cost. A protected non-conforming construction that has lost more than 50% of its value may be rebuilt only in conformity, on a chartered appraiser's valuation; but a building non-conforming as to foundations may be rebuilt on the same or similar foundations if the perimeter does not grow, everything else conforms, and work begins within 12 months of the disaster unless the insurer's delays cause the lateness.",
+   "q": "bois peinte et non ajourée d’une hauteur minimale de 1,8 mètre et d’une hauteur maximale de 2 mètres,",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "damaged-building.rebuild-started-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "rebuilding on non-conforming foundations"
+     },
+     "except": "delays caused by the insurer"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "16, 42",
+   "v": "The openings of a construction that is unoccupied, unfinished, unused or abandoned must be barricaded with boards or wood panels solidly fixed. Separately, the upkeep article says no opening or window may be boarded up with any material, except after a fire to keep people out while the building awaits repair or demolition. The two provisions are recorded as printed.",
+   "q": "Les ouvertures d’une construction inoccupée, inachevée, inutilisée ou abandonnée doivent être",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "16, 17",
+   "v": "An open excavation or foundation of an unfinished construction must be surrounded by a solid fence at least 1.8 metres and at most 2 metres high. An open foundation may not stay in place more than 6 months; after that it must be demolished and the excavation filled to the average adjacent ground level. When a construction is demolished, its foundations must be entirely demolished and removed from the ground; the resulting excavation must be surrounded without delay by a solid fence at least 1.2 metres high until filled, and within 15 days after the work the land must be cleaned, filled and graded.",
+   "q": "clôture non ajourée d’une hauteur minimale de 1,8 mètre et d’une hauteur maximale de 2 mètres. Une",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation or foundation of an unfinished construction"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": "<=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open excavation or foundation of an unfinished construction"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation left by a demolished foundation"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "19",
+   "v": "Moving a permanent building of more than 10 m² from one lot to another: the new foundations must be built before the moving date; the move follows the date, time and route approved; the old foundations must be levelled within 7 days and barricaded meanwhile.",
+   "q": "les fondations sur lesquelles était érigé le bâtiment doivent être nivelées dans les 7 jours de la"
+  },
+  {
+   "s": "factory-built",
+   "art": "20",
+   "v": "Allowed. Every modular, multi-module or factory-built residential building must hold a certificate issued by the Canadian Standards Association.",
+   "q": "Tout bâtiment résidentiel modulaire, multimodulaire ou usiné doit être détenteur d’un certificat émis par",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "21",
+   "v": "Every owner of a building or part of a building must install smoke alarms: at least one per storey, within 6 months of the by-law coming into force, so existing buildings are covered. In an establishment renting rooms, every rented room needs one. For residential uses, installation and upkeep follow section 9 of the town's by-law 1157, which was not read. For other uses the owner must keep alarms working and put in a new battery when premises occupied 6 months or more are re-let; a tenant of 6 months or more must keep them working, battery included.",
+   "q": "fumée en cas d’incendie. Au moins un avertisseur de fumée doit être installé par étage, dans les 6 mois",
+   "n": 1,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "at least one per storey"
+     }
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "22",
+   "v": "Any chimney built less than 3.5 metres from any building or woodland must have a protective screen.",
+   "q": "Toute cheminée construite à moins de 3,5 mètres de tout bâtiment ou boisé doit être munie d’un treillis",
+   "n": 3.5,
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney less than 3.5 m from a building or woodland"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "24",
+   "v": "A main building must have a continuous foundation with a concrete footing, made of stone, concrete, concrete blocks, steel or wood specially designed for the purpose, waterproof and set at a depth clear of frost. A mobile or modular home may instead sit on a platform on piers, screw piles, posts or concrete blocks.",
+   "q": "Un bâtiment principal doit avoir une fondation continue avec semelle de béton, et doit être constituée de",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous stone on concrete footing",
+      "continuous concrete on concrete footing",
+      "continuous concrete block on concrete footing",
+      "continuous steel on concrete footing",
+      "continuous purpose-designed wood on concrete footing"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "mobile or modular homes on a platform"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "24",
+   "v": "Allowed in so many words: a main building's continuous foundation may be 'of concrete blocks', on a concrete footing.",
+   "q": "pierre, de béton, de blocs de béton, d’acier ou de bois spécialement conçu à cet effet, être à l’épreuve",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "24",
+   "v": "The bottom of any foundation wall, other than a surface slab system or a wall resting on rock, may not be at a depth of less than 1.22 metres.",
+   "q": "fondation reposant sur le roc ne doit pas être à une profondeur moindre que 1,22 mètre.",
+   "n": 1.22,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.22,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "surface slab systems; walls resting on rock"
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "25",
+   "v": "Where the property lies in the Sainte-Anne River watershed upstream of the drinking-water intake, rain water must be managed by rain gardens, a cistern or other methods under zoning by-law 1192. Nothing is set for other properties.",
+   "q": "La gestion des eaux pluviales doit se faire par l’aménagement de jardins de pluie, de citerne ou d’autres",
+   "t": [
+    {
+     "p": "rainwater.managed-on-site",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Sainte-Anne River watershed upstream of the drinking-water intake"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "26",
+   "v": "In every building already built, under construction or to be built, every toilet, basin, bath, shower or opening in the drain must have, separately or in groups, one or more automatic safety valves or backwater valves preventing any backup of the town sewer into cellars or basements. Owners of existing constructions are put on notice by the by-law to comply; where they do not, the town is not liable for backup damage. Valves must be of rust-proof materials and tight under pressure.",
+   "q": "Dans tout bâtiment déjà construit, en construction ou à être construit, tout cabinet à chasse d’eau, lavabo,",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "27",
+   "v": "These insulation materials are prohibited: urea-formaldehyde foam; sawdust; wood panels; and any other insulation that does not meet the standards of recognized standards bodies. The by-law sets no insulation values.",
+   "q": "tout autre matériau isolant qui ne satisfait pas les normes des organismes de normalisation",
+   "t": [
+    {
+     "p": "insulation.material",
+     "op": "not-in",
+     "val": [
+      "urea-formaldehyde foam",
+      "sawdust",
+      "wood panels"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "28 to 36",
+   "v": "What a dwelling must have: an enclosed room with a toilet, a bath or shower and a basin (in a rooming house it may be shared, reachable without passing through another room and no more than one storey away); mechanical ventilation to the outside for a bathroom with no natural ventilation; dining rooms, living rooms and bedrooms ventilated by one or more windows opening directly outside; a sink in a meal-preparation space large enough for a cooking appliance and a refrigerator, with a range hood and a 220-volt or natural-gas supply for the cooker; drinking water, drainage, hot and cold water; a permanent heating installation; and electric lighting for all rooms, common spaces, inside stairs and shared outside entrances.",
+   "q": "Une salle à manger, une salle de séjour et une chambre doivent être ventilées par circulation d’air naturel",
+   "t": [
+    {
+     "p": "dwelling.bathroom",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "dwelling.window-in-bedroom-living-dining",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "dwelling.range-hood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "31",
+   "v": "In a new construction, toilets must be low-flow with a tank capacity of no more than 4.8 litres (as amended; the text cites by-law 1337). The only urinals allowed flush by presence detector and use no more than 1.9 litres per flush on average. In an existing building, toilets and urinals must meet the article when they are replaced.",
+   "q": "toilette à faible débit et la capacité du réservoir ne doit pas excéder 4,8 litres. (Règl.1337)",
+   "n": 4.8,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 4.8,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction, and replacements in existing buildings"
+     }
+    },
+    {
+     "p": "water-fixtures.urinal-flush",
+     "op": "<=",
+     "val": 1.9,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction, and replacements in existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "balcony",
+   "art": "37, 42",
+   "v": "A balcony, porch, gallery or outside stair must be kept in good condition and repaired or replaced when deteriorated. Where one is a danger to people, access must be prevented without delay once notice is given, and repairs begun and completed within a reasonable time. Loose or weak boards and guards, and rotten wood, are named as dangers.",
+   "q": "un balcon, un perron, une galerie ou un escalier extérieur d’un bâtiment doit être maintenu en",
+   "t": [
+    {
+     "p": "balcony.kept-in-good-condition",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "37, 38, 42, 43",
+   "v": "Upkeep and salubrity: the building envelope must be watertight; exterior surfaces cleaned, repainted or recoated; a broken window repaired without delay; bathroom floors and shower walls waterproof; no building left looking abandoned or dilapidated. Prohibited conditions include dirt and clutter, blocked means of egress, an obstacle that stops a required fire door closing, ice or condensation on an inside surface other than a window, vermin, and visible mould. Free ground must be grassed or planted and kept at no more than 0.2 metre high, and laid out within 24 months of the permit or 12 months of occupancy, whichever is shorter. No building material, scrap or unregistered motor vehicle may be stored on a lot.",
+   "q": "ensemencements n’excède en tout temps une hauteur de 0,2 mètre."
+  },
+  {
+   "s": "other",
+   "art": "39",
+   "v": "Council may forbid, for up to 12 months, the demolition of any building that may be cultural property under the Cultural Property Act or lies in an area that may become a historic or natural district; the ban takes effect from the notice of motion.",
+   "q": "Le Conseil de ville peut interdire, pendant une période n’excédant pas 12 mois, la démolition de tout"
+  },
+  {
+   "s": "fortification",
+   "art": "40, 41, 57",
+   "v": "It is forbidden to use in a building a material or assembly that makes a wall, floor, partition or roof resistant to gunfire, explosions or vehicle impact; ordinary concrete placed to the applicable codes is not prohibited. In an opening of an exterior wall it is forbidden to install laminated or treated bullet-resistant glass (multi-layer polyester film included), an armoured door, steel bars except on a basement window, or a steel shutter or metal curtain. Anti-burglary protection is nonetheless permitted in a window, door or opening using only steel bars of at most 10 mm diameter or a wrought or welded iron assembly; in a bedroom window it must open from inside without special knowledge. Exempt: financial establishments, cash-transport centres, government establishments, commercial or industrial establishments whose substances or processes require protection by law, and vaults or secure rooms. Fortification elements have no acquired rights and had to be removed within 6 months of the coming into force.",
+   "q": "Il est interdit d’utiliser dans un bâtiment ou une construction, un type de matériaux ou un mode",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial establishments, cash-transport centres, government establishments, establishments required by law to be protected, vaults"
+    },
+    {
+     "p": "fortification.window-bar-diameter",
+     "op": "<=",
+     "val": 10,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "anti-burglary bars, which are permitted"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "40, 41",
+   "v": "The by-law has no rule on cameras, vehicle gates or outdoor lighting. Its fortification section covers wall assemblies, glass, doors, bars and shutters.",
+   "q": "SECTION 4 : ÉLÉMENT DE FORTIFICATION",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "44",
+   "v": "Every retaining wall must be built to resist the lateral thrust of the soil and repeated freezing and thawing. Fences must be solidly anchored against freeze-thaw, stand vertical and be of uniform materials. No height or engineer's plan is set.",
+   "q": "Tout mur de soutènement doit être érigé de façon à résister à une poussée latérale du sol ou à l'action"
+  },
+  {
+   "s": "must-connect",
+   "art": "45, 46",
+   "v": "The by-law does not order connection to the town systems. Waste water from a building not connected to a sewer must go to an installation that meets the Environment Quality Act and the regulation on isolated dwellings; a water supply not connected to the town system must meet the provincial water withdrawal regulation.",
+   "q": "Les eaux usées d’un bâtiment qui n’est pas raccordé à un réseau d’égout doivent être évacuées dans"
+  },
+  {
+   "s": "mobile-homes",
+   "art": "47, 48, 49",
+   "v": "Unless it is on a foundation, a mobile or modular home must sit on a level platform at least its own size, covered with asphalt or mechanically compacted gravel and graded to drain away, resting on piers, screw piles, posts or concrete blocks; the same applies to an extension or annex. Hitch and running gear must be removed within 30 days of placement and the skirt fully closed within 30 days, in materials matching the home, with a movable panel at least 1 metre wide by 0.6 metre high. The underside of the frame may be no more than 1.2 metres above the natural ground. These articles refer to a foundation 'conforming to article 23', though the foundation article is numbered 24 in this copy.",
+   "q": "mobile ne doit pas excéder 1,2 mètre.",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "mobile-homes.gap-under",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "not on a foundation"
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "50, 51, 52",
+   "v": "No general site fence is required. Site equipment may stay for the duration of the work; that right ends 30 days after the work ends. A public street may be used for materials: no more than one third of its width, no more than 15 days per 3-month period for the same property, the space marked off by trestles, barriers or a fence with reflective strips or lighting, materials no higher than 1.8 metres, sidewalks kept free, and liability insurance in force. For a demolition, the person responsible must take the measures needed to protect the public.",
+   "q": "il est interdit d’utiliser plus du tiers de la largeur de la rue publique ;",
+   "n": 30,
+   "t": [
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "53, 54, 55",
+   "v": "Demolition: debris must be watered against dust and may not be dropped from a storey above the ground floor except by a closed chute, crane or cables; burning debris is forbidden, 'except natural materials'. Afterwards the land must be cleaned, excavations filled with rot-proof material to the surrounding ground level and covered with at least 0.10 metre of topsoil, finished in grass or another permitted material.",
+   "q": "imputrescibles, le tout recouvert par une hauteur minimale de 0,10 mètre de terre arable avec finition en",
+   "t": [
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 0.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "10",
+   "v": "Offences, penalties and remedies are those of the permits and certificates by-law 1190; no fines are printed in this by-law.",
+   "q": "Les dispositions relatives à une contravention, une sanction, un recours ou une poursuite judiciaire à"
+  }
+ ],
+ "notes": "Read from administrative version no. 1 on the town's document server, to date as of 12 November 2026. Its cover table lists amending by-law 1336, while the amended articles cite '1337'; both are recorded as printed. Text extracted from the PDF; article numbers sit on their own lines and page headers interrupt some paragraphs. The by-law has no rule of its own on floor levels, carbon monoxide alarms, sprinklers, party walls, ceiling heights, guards, cladding, exterior finish deadlines, cameras, gates or lighting."
+}

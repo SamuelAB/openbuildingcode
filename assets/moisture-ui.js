@@ -3,6 +3,8 @@
    temperature and dew point on the coldest day. */
 (function () {
   'use strict';
+  // a library error about its own internals tells a visitor nothing: say what the file must be
+  const whyNot = e => /Cannot read|undefined|null|C\/C\+\+|Bfast|is not a function|out of memory|Aborted/i.test(e.message) ? 'It is not an IFC file in text (STEP) format or a VIM file, or it is damaged. Export the model again as .ifc or .vim.' : e.message;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f2 = x => (Math.round(x * 100) / 100).toLocaleString('en-CA');
@@ -41,7 +43,7 @@
       }
     }));
     const q = new URLSearchParams(location.search).get('model');
-    const first = $(`#mo-gallery button[data-id="${q || 'duplex'}"]`) || $('#mo-gallery button');
+    const first = $(`#mo-gallery button[data-id="${CSS.escape(q || 'duplex')}"]`) || $('#mo-gallery button');
     if (first) { auto = true; first.click(); }
   }
   $('#mo-file').addEventListener('change', async e => {
@@ -56,7 +58,7 @@
       if (kind === 'vim') { await script('assets/vendor/vim-format.js'); items = await BCFireRating.fromVim(buf, window.VimFormat); }
       else items = BCFireRating.fromIfc(new TextDecoder().decode(new Uint8Array(buf)));
       render();
-    } catch (e) { console.error(e); status(`This model could not be read: ${e.message}`); }
+    } catch (e) { console.error(e); status(`This file could not be read. ${whyNot(e)}`); }
   }
 
   // ---------- a wall drawn as a section: layers outside (left) to inside (right), temperature and dew point ----------

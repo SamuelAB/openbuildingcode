@@ -1,0 +1,153 @@
+{
+ "key": "NL|wabush",
+ "doc": "Town of Wabush Development Regulations (2018); scanned copy in the provincial registry",
+ "adopted": "Adopted by council 27 September 2018; approved, signed and sealed 25 October 2018",
+ "read_on": "2026-12-25",
+ "pages": 118,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.4",
+   "v": "'The Building Code, including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code' and any building regulations apply to the planning area. The section does not say 'National' and names no edition; the mobile home rule and the definition of mini home refer to the National Building Code.",
+   "q": "The Building Code, including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code and any Building Regulations",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.4; 3.3(2)",
+   "v": "Yes. A permit is issued for development that meets the standards of the Building Code, and nothing in the parts read excepts houses.",
+   "q": "the standards set out in the Building Code and/or other ancillary codes, and any Building Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "4.27; 8.8",
+   "v": "A mobile home is a permitted use in the Residential Small Lot zone. It must meet space standards 'substantially equal' to the National Building Code and be supported on its wheels, jacks, posts or piers or on a permanent foundation. In that zone every mobile home must be blocked up with approved materials so that the underside of its steel frame is 0.6 m to 1.2 m above the ground. The zone also has conditions on skirting, outdoor living area and accessory buildings whose text did not come through.",
+   "q": "All mobile homes shall be blocked up, with approved materials, so that there is a minimum clearance of 0.6 metres from the underside of the steel beam frame to the ground.",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "zone": "Residential Small Lot"
+     }
+    },
+    {
+     "p": "mobile-homes.clearance-under-frame",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "zone": "Residential Small Lot"
+     },
+     "except": "and at most 1.2 m"
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "8.9.4.1",
+   "v": "In the Cabin Development zone, ISO shipping or freight containers may not be used as an accessory building, and accessory buildings other than canvas sheds must be built 'in a similar nature, in terms of architectural design and aesthetics to the main building'. The matching conditions of the residential zones did not come through.",
+   "q": "ISO shipping or freight containers shall be prohibited for use as an accessory building in the Cabin Development Zone.",
+   "t": [
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Cabin Development"
+     }
+    },
+    {
+     "p": "cladding.accessory-matches-house",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "zone": "Cabin Development"
+     },
+     "except": "canvas sheds"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.26",
+   "v": "A development may not alter the natural flow of water so as to damage other properties, and must have a drainage system that keeps surface water from standing on the site. Council may require off-site drainage.",
+   "q": "Each development shall be provided with a drainage system that is adequate to prevent the retention of surface water on the development site.",
+   "t": [
+    {
+     "p": "site.drainage-system",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.16(4)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed once for up to one year.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable once for up to one year if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "Partial record. The copy in the provincial registry is a scan and most section bodies did not come through: for the general development standards (accessory buildings, building height, non-conforming use, design guidelines) and for the Residential Medium Density zone's lot standards and conditions, only the headings could be read. Recorded here is what could be read with confidence. That a subject is missing from this record does not show the regulations have no rule on it."
+}

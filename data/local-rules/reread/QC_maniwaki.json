@@ -1,0 +1,678 @@
+{
+ "key": "QC|maniwaki",
+ "doc": "Règlement de construction no 1049, Ville de Maniwaki",
+ "adopted": "Adopted 2 June 2025, in force 2 July 2025 (notice of motion and draft 24 March 2025, public consultation 22 April 2025). Replaces construction by-law 967. The table of amendments is empty",
+ "read_on": "2026-12-25",
+ "pages": 18,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "21, whole by-law",
+   "v": "No building code is adopted: the National Building Code and Quebec's Construction Code are not named anywhere. The one code made part of the by-law is the National Fire Code of Canada 1995, with its amendments at the by-law's coming into force, except section 1.1.3 of Part 1 (documents incorporated by reference); later amendments apply once accepted by council.",
+   "q": "Les dispositions du Code national de prévention des incendies Canada 1995 et ses amendements en date d’entrée en vigueur du présent règlement font partie intégrante du présent règlement",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted (National Fire Code of Canada 1995 only)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "12, whole by-law",
+   "v": "Nothing in this by-law makes a house subject to a building code. The designated officer may require tests of any material or assembly by an approved laboratory, and, where there is reason to believe part of a building lacks structural strength, tests or verification calculations by an architect or engineer, at the owner's or applicant's cost; if they show weaknesses, the construction must be made to conform to 'the applicable standards'.",
+   "q": "Lesdits épreuves et calculs doivent être faits par un architecte ou par un ingénieur et un rapport écrit doit être soumis au fonctionnaire désigné",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "13, 14, 17",
+   "v": "No list of permitted or prohibited cladding in this by-law. Except on agricultural buildings, exterior surfaces of wood, metal and concrete block must be protected by paint, stain or another coating not prohibited by the planning by-laws. Brick, stone, stucco, wood and other facings must be kept in good condition and repaired or replaced to keep out air and water, masonry joints kept tight, and facings periodically maintained and repainted. No new construction may be built, and no existing one repaired or altered, with materials that are defective, old or dirty or of a quality lower than those ordinarily used.",
+   "q": "les surfaces extérieures en bois, en métal et en bloc de béton de toute construction doivent être protégées par de la peinture ou de la teinture",
+   "t": [
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "agricultural buildings"
+    },
+    {
+     "p": "cladding.metal-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "agricultural buildings"
+    },
+    {
+     "p": "cladding.bare-concrete-block",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "agricultural buildings; block must be painted, stained or coated"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "14, 15, 16",
+   "v": "Upkeep and occupancy. Main buildings: foundation walls in contact with the ground treated to keep water out of the cellar and basement; cellars ventilated by operable windows or other openings in the exterior walls; balconies, galleries, walkways and stairs kept safe; walls and ceilings free of holes, cracks and dangerous defects; floors sound, and bathroom, shower and toilet room floors waterproof; roofs kept tight. Accessory buildings that are not stable enough for live, roof and wind loads or that are a danger must be altered, repaired or demolished. Dwellings: one that endangers its occupants' safety or health is unfit for habitation; every dwelling must have at least a kitchen or kitchenette, space to live, eat and sleep, and a toilet and bathroom, with drinking water, plumbing, heating and lighting; heating must hold at least 21 °C in every habitable room, toilet room and bathroom when it is -7 °C outside; any non-electric heater must be connected to a conforming chimney or vent with enough air supply; no combustion heater may be installed in a room meant for sleeping.",
+   "q": "Aucun appareil de chauffage à combustion ne doit être installé dans une pièce destinée à une occupation de nuit",
+   "t": [
+    {
+     "p": "dwelling.heating-capacity",
+     "op": ">=",
+     "val": 21,
+     "unit": "°C in habitable rooms at -7 °C outside",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "dwelling.combustion-heater-in-bedroom",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "18",
+   "v": "Every main building must be built on permanent continuous foundations of poured concrete or of framing lumber ('bois de charpente'). One sentence: no exception for piles, slabs, enlargements, seasonal buildings or accessory buildings, and nothing on depth or frost. Mobile homes have their own section (platform and piers).",
+   "q": "Tout bâtiment principal doit être construit sur des fondations permanentes continues de béton coulé ou bois de charpente",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "wood"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes on a platform under section V"
+    },
+    {
+     "p": "foundation-type.continuous",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "mobile homes on a platform"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "18",
+   "v": "Not allowed for a main building: its foundations must be of poured concrete or wood. Block is not prohibited by name.",
+   "q": "des fondations permanentes continues de béton coulé ou bois de charpente",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "19",
+   "v": "Constructions and works permitted in low-current flood zones must be flood-proofed: no opening (window, basement window, access door, garage) may be reached by the 100-year flood; no ground floor may be reached by it; drains must have check valves; for any structure or part below the 100-year flood level, a study by a member of the Ordre des ingénieurs must show it can resist that flood, with calculations on waterproofing, stability, reinforcement, pumping capacity and the concrete's compressive and tensile strength; fill must be limited to the immediate protection around the construction, with an average slope of no less than 33 1/3% (1 vertical to 3 horizontal). Where no 100-year level was established, the highest level reached by the reference flood plus 30 centimetres is used. The fill rule is printed twice in this copy.",
+   "q": "Aucun plancher de rez-de-chaussée ne peut être atteint par la crue à récurrence de 100 ans",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "low-current flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "low-current flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.drain-check-valves",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "low-current flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "structures below the 100-year flood level"
+     }
+    }
+   ]
+  },
+  {
+   "s": "radon",
+   "art": "20",
+   "v": "The article opens in the conditional ('should be built so as to minimize radon entry'), then sets requirements with 'must'. Every new main building, and every new secondary building with regular occupants, must have a soil-gas barrier under the concrete slab: polyethylene at least 0.15 mm thick, under the whole slab and sealed to the foundation walls before the pour, joints lapped at least 300 mm, laid over a gas-permeable layer of clean coarse aggregate at least 100 mm (4 in) thick under the whole floor in contact with the ground. A radon collection pipe at least 100 mm in diameter must pass vertically through the floor, its lower end in the granular layer near the centre of the slab, with a pipe for each floor section where footings or party foundation walls interrupt the layer. A passive depressurization system must be installed at construction: a vertical stack at least 100 mm in diameter connected to that pipe and running up through the roof near its highest point to 30 cm above it, as straight as possible and airtight, insulated where it crosses an unconditioned space such as an attic, with a fine stainless steel screen at the top, labelled at the floor outlet, every 1.8 m and at every change of direction, and an electrical outlet in the attic for a future extraction fan. Joints between the slab and the walls must be sealed with flexible sealant, openings for pipes through a floor on ground made gas-tight, and floor drains designed to stop gas while letting water through.",
+   "q": "Cette membrane doit être constituée de polyéthylène d’au moins 0,15 mm d’épaisseur",
+   "t": [
+    {
+     "p": "radon.membrane",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main buildings and new secondary buildings with regular occupants",
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.membrane-thickness",
+     "op": ">=",
+     "val": 0.15,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same",
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.granular-layer",
+     "op": ">=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same",
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.pipe-diameter",
+     "op": ">=",
+     "val": 100,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same",
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.passive-stack",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same",
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.stack-above-roof",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same",
+      "new_only": true
+     }
+    },
+    {
+     "p": "radon.attic-outlet",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "22, 23",
+   "v": "Using, assembling and keeping building materials to fortify or protect a building against firearm projectiles, explosions, vehicle impact or thrust or other assaults is prohibited across the whole territory, for main and accessory buildings; the article lists no exempt use. Forbidden in particular: steel plates inside or outside; laminated (H-6) or other bullet-proof glass around or on openings; bullet-proof shutters or any material resisting explosives or impact, unless needed for fire safety as the by-law requires; armoured or specially reinforced doors; an observation tower or watchtower in concrete or armoured steel or specially reinforced; metal grilles or bars at the access drive, doors or windows, except those of the basement or cellar; rigid or flexible materials with ballistic properties; and loophole windows. Any construction not conforming to article 22 must be rebuilt or redone within 180 days of the by-law's coming into force.",
+   "q": "De grillage ou de barreaux de métal, que ce soit à l’allée d’accès ou aux portes ou aux fenêtres, à l’exception de celles du sous-sol ou de la cave",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 180,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "22 (9º)",
+   "v": "Guardhouses, gates ('portails'), carriage gates or any other installation meant to control or prevent the access of any vehicle through the driveway entrance of a lot are forbidden, unless the lot on which the main or accessory building stands has an area of more than 10,000 m² and it is more than 50 m from the right-of-way of the public road (highway, road, range road, public or private street). Both conditions are joined by 'and'. The rule is not limited to residential lots.",
+   "q": "soit d’une superficie de plus de 10 000",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "driveway entrance of any lot"
+     },
+     "except": "lot of more than 10,000 m² and more than 50 m from the public road right-of-way (both conditions)"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "22",
+   "v": "No rule on surveillance cameras or outdoor lighting. The anti-fortification article lists plates, glass, shutters, doors, towers, bars, ballistic materials, loophole windows and gates.",
+   "q": "Des fenêtres meurtrières",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "24 to 29",
+   "v": "Unless set on a conforming foundation, a mobile home must be installed on a level platform at least as large as the home, resting on piers, posts or concrete blocks placed at the bearing points identified by the manufacturer and certified for that purpose by an accredited body; the same applies to an enlargement. If anchored to a conforming foundation, the floor must be fixed by adjustable anchors so the tension can be changed to balance frost forces. Otherwise, anchors (metal eyes set in cast-in-place concrete, corkscrew anchors or arrowhead anchors) must be provided at every corner of the platform and where needed to resist the wind, tied to the chassis by a cable or other certified device; the anchor and its connection must resist a tension of at least 55 kilograms per metre of length of the mobile home. The platform must be covered with asphalt or mechanically compacted gravel and the ground around it graded to drain away. Unless on a conforming foundation, the vertical distance between the underside of the chassis and the natural ground may not exceed 1.2 m, and that crawl space must be ventilated. The hitch and transport equipment must be removed within 30 days of the home being placed on its platform. Within 365 days, a skirt must fully close the space under the chassis, with a movable panel at least 900 mm wide by 600 mm high giving access to the water and sewer connections; the skirt must be painted, stained or varnished or covered with an authorized cladding.",
+   "q": "L’ancre et le moyen de raccordement doivent pouvoir résister à une tension d’au moins 55 kilogrammes par mètre de longueur de la maison mobile",
+   "t": [
+    {
+     "p": "mobile-homes.platform",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "a mobile home on a conforming foundation"
+    },
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchor-tension-per-metre",
+     "op": ">=",
+     "val": 55,
+     "unit": "kg/m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "a mobile home anchored to a conforming foundation"
+    },
+    {
+     "p": "mobile-homes.chassis-height",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m above natural ground",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "a mobile home on a conforming foundation"
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-within",
+     "op": "<=",
+     "val": 365,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 90,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 60,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "30",
+   "v": "The openings of an unoccupied, unfinished, unused or abandoned construction must be barricaded with solidly fixed wood boards or panels, so as to prevent access and accidents. The construction must be finished within 180 days of the openings being barricaded. If it remains unoccupied, unused or abandoned after that delay, the construction must be demolished.",
+   "q": "Si la construction demeure inoccupée, inutilisée ou abandonnée après ce délai, la construction doit être démolie",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "vacant-building.finished-or-demolished-within",
+     "op": "<=",
+     "val": 180,
+     "unit": "days from the barricading",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "31, 33, 34",
+   "v": "A burned construction must be demolished or renovated within 30 days of the insurance company's verdict, where there is one, or within 180 days of the fire. The rebuilding or repair of a building destroyed, become dangerous (at risk of collapse or a risk to persons) or having lost at least half of its value through a fire or natural disaster must follow the municipal by-laws in force at the time of rebuilding. Anyone demolishing a building must clear the land of all debris; excavations, wells, pits and unused in-ground pools must be filled and the land levelled within 60 days of the demolition or of the end of use.",
+   "q": "Une construction incendiée doit être démolie ou rénovée dans les 30 jours suivant le verdict de la compagnie d’assurance le cas échéant, ou dans les 180 jours suivant l’incendie",
+   "t": [
+    {
+     "p": "damaged-building.demolish-or-renovate",
+     "op": "<=",
+     "val": 180,
+     "unit": "days from the fire",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "or 30 days from the insurer's verdict, where there is one"
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days from the demolition",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "32",
+   "v": "The unused foundations of a burned, demolished or moved building that include a cellar or basement must be surrounded by a solid (non-openwork), firmly fixed fence at least 1.5 m high. Foundations with a cellar or basement not used within 180 days of the building permit's issue, or within 180 days of a fire, demolition or move, must be demolished and the materials taken to a site recognized by Quebec's environment ministry; the land must be filled and levelled, covered with at least 0.30 m of earth and grassed, with no rot-prone material or debris in the fill. Nothing on fencing an excavation while work is under way.",
+   "q": "doivent être entourées d’une clôture non ajourée d’au moins 1,5 m de hauteur et solidement fixée",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations with a cellar or basement"
+     }
+    },
+    {
+     "p": "excavation-fence.solid",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "same"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 180,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "35",
+   "v": "No rule on retaining walls as such. For cut and fill: a cut or fill up to 2 m from the ground level before the work is allowed; above 2 m, a horizontal terrace 3 m deep is required at every 2 m of height, or instead a continuous slope of less than 35°. Fill may not contain waste, refuse, manufactured objects or construction residue, except cement block.",
+   "q": "le requérant doit prévoir un palier horizontal de 3 m de profondeur à chaque dénivellation de 2 m de hauteur",
+   "t": [
+    {
+     "p": "fill.height-without-terrace",
+     "op": "<=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "higher with a 3 m terrace every 2 m, or a continuous slope under 35°"
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "36, 37",
+   "v": "For every building in the town, new or existing: a check valve must be installed on branches that receive storm water from exterior surfaces lower than the adjoining ground next to the building, such as garage ramps, exterior entrances, French drains or other traps installed in the basement. The valve must be vented, except a floor drain with a flap; a threaded plug closing a floor drain does not replace a valve; the owner must keep it working at all times. The section is about storm drainage; the by-law has no general rule on valves for sanitary fixtures outside flood zones.",
+   "q": "L’emploi d’un tampon fileté pour fermer l’ouverture d’un renvoi de plancher ne dispense pas de l’obligation d’installer une soupape de retenue",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches receiving storm water from exterior surfaces below the adjoining ground, French drains and basement traps; existing buildings included"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy on the Town's site (18 pages, 38 articles). The closing line leaves the date of the adopting sitting blank although the cover gives the adoption and coming-into-force dates. Two figures (sealing method, floor drain design) are described here from their captions only. Powers, penalties and remedies are in the permits and certificates by-law, not read here. The text names no regional county. No rule in this by-law on: foundation depth, floor levels, sump pumps, downspouts, sewer connections, smoke or carbon monoxide alarms (beyond the 1995 fire code it adopts), sprinklers, party walls, chimneys or wood stoves (beyond the bedroom heater rule), guards, ceiling height, bedroom windows, building shape, factory-built homes, cameras, outdoor lighting, snow guards, water fixtures, site fences, finish deadlines, pool fences, street numbers."
+}

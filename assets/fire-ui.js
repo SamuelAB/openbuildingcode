@@ -1,6 +1,8 @@
 /* fire.html: open a VIM or IFC model, place a property line, run assets/spatial.js and assets/firerating.js, draw the results. */
 (function () {
   'use strict';
+  // a library error about its own internals tells a visitor nothing: say what the file must be
+  const whyNot = e => /Cannot read|undefined|null|C\/C\+\+|Bfast|is not a function|out of memory|Aborted/i.test(e.message) ? 'It is not an IFC file in text (STEP) format or a VIM file, or it is damaged. Export the model again as .ifc or .vim.' : e.message;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f1 = x => (Math.round(x * 10) / 10).toLocaleString('en-CA');
@@ -29,7 +31,7 @@
       }
     }));
     const q = new URLSearchParams(location.search).get('model');
-    const first = $(`#fc-gallery button[data-id="${q || 'wolford'}"]`) || $('#fc-gallery button');
+    const first = $(`#fc-gallery button[data-id="${CSS.escape(q || 'wolford')}"]`) || $('#fc-gallery button');
     if (first) { auto = true; first.click(); }
   }
   $('#fc-file').addEventListener('change', async e => {
@@ -58,7 +60,7 @@
       $('#fc-out').hidden = false;
       setSide(new URLSearchParams(location.search).get('side') || 'S');
       renderRatings();
-    } catch (e) { console.error(e); status(`This model could not be read: ${e.message}`); }
+    } catch (e) { console.error(e); status(`This file could not be read. ${whyNot(e)}`); }
   }
 
   // plan bounds of the walls, windows and doors
@@ -84,7 +86,7 @@
     side = s;
     document.querySelectorAll('.fc-sides button').forEach(b => b.classList.toggle('on', b.dataset.side === s));
     if (s === 'draw') { drawPts = []; status('Click two points on the plan to draw the property line.'); drawPlan(); return; }
-    try { line = sideLine(s, +$('#fc-gap').value || 0); run(); } catch (e) { console.error(e); status(e.message); }
+    try { { const g = $('#fc-gap'), v = Math.min(40, Math.max(0, +g.value || 0)); if (String(v) !== g.value) g.value = v; line = sideLine(s, v); } run(); } catch (e) { console.error(e); status(e.message); }
   }
   document.querySelectorAll('.fc-sides button').forEach(b => b.addEventListener('click', () => setSide(b.dataset.side)));
   $('#fc-gap').addEventListener('change', () => { if (side !== 'draw') setSide(side); });

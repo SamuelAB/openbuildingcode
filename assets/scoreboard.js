@@ -26,7 +26,7 @@
     const notes = new Map();
     for (const m of d.models) for (const f of m.fails) if (f.verdict === k) { const x = notes.get(f.note) || { f, models: [], checks: 0 }; x.models.push(m); x.checks += f.checks; notes.set(f.note, x); }
     if (!notes.size) return '';
-    return `<div class="box sb-group"><h3>${HEAD[k]}: ${plural(t.verdicts[k], 'check')}</h3><ul>${[...notes.values()].map(x => `<li><b>${esc(x.f.title)}</b> (${esc(x.f.provision)}), ${plural(x.checks, 'check')}. ${esc(x.f.note)}${x.f.amended_here ? ' The province has changed this article, so check its own text.' : ''}<br><span class="fine">${x.models.map(m => `<a href="${run(m)}">${esc(full(m))}</a>`).join(' · ')}</span></li>`).join('')}</ul></div>`;
+    return `<div class="box sb-group"><h3>${HEAD[k]}: ${plural(t.verdicts[k], 'check')}</h3><ul>${[...notes.values()].map(x => `<li><b>${esc(x.f.title)}</b> (${esc(x.f.provision)}), ${plural(x.checks, 'check')}. ${esc(x.f.note)}${x.f.amended_here ? ' The province has changed this article and we have not read its text yet, so check it.' : x.f.tested_at ? ` Tested at the value in force there (${esc(x.f.tested_at)}).` : ''}<br><span class="fine">${x.models.map(m => `<a href="${run(m)}">${esc(full(m))}</a>`).join(' · ')}</span></li>`).join('')}</ul></div>`;
   }).join('');
 
   $('sb-miss-lead').textContent = `${t.designs_with_alarms ? `Only ${t.designs_with_alarms} of the ${t.designs} designs have` : 'No design has'} a smoke alarm in its model, and ${t.designs_without_rooms} have no rooms, so nothing about bedrooms or hallways can be checked there. The drawings may well show these things. The model is what software can read.`;
@@ -58,7 +58,7 @@
     <p class="fine">A design is left out of a row when its sheet is blank, gives two answers, or describes only part of what is modelled.</p>`;
 
   const fixedChecks = d.fixed.reduce((s, f) => s + f.checks, 0);
-  $('sb-fixed-lead').textContent = `The first run reported ${d.first_run.failed} failed checks in ${d.first_run.designs} designs. ${fixedChecks} of them were our mistakes, found by reading the drawings. They are fixed for every model, not only these.`;
+  $('sb-fixed-lead').textContent = `The first run reported ${d.first_run.failed} failed checks in ${d.first_run.designs} designs. ${fixedChecks} of them were our mistakes, found by reading the drawings. They are fixed for every model, not only these. The checker then learned ${d.later_rules.rules} more rules, which found ${plural(d.later_rules.failed, 'more failed check')}.`;
   $('sb-fixed').innerHTML = d.fixed.map(f => `<li>${esc(f.what)} <span class="fine">${f.checks ? plural(f.checks, 'false failure') + ' in ' : ''}${f.designs.map(id => esc(full(byId(id)))).join(', ')}.</span></li>`).join('');
   $('sb-source').innerHTML = `Source of the designs: ${esc(d.owner)}, <a href="${esc(d.source)}">Housing Design Catalogue</a>, 2025. CMHC has not reviewed or endorsed this test. We host none of its files. Run on ${esc(d.run_on)} with reader ${esc(d.reader)} and engine ${esc(d.engine)}, against the 2020 national code, noting where a province has changed an article.`;
 })();

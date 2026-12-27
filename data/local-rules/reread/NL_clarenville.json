@@ -1,0 +1,480 @@
+{
+ "key": "NL|clarenville",
+ "doc": "Town of Clarenville Development Regulations 2022-2032 (under the Urban and Rural Planning Act, 2000), copy on the town's website marked final, May 2023",
+ "adopted": "The copy read carries no adoption or registration page; its file is dated May 2023. The regulations take effect on publication in the provincial Gazette",
+ "read_on": "2026-12-25",
+ "pages": 196,
+ "articles": 104,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5; Schedule C general condition 17",
+   "v": "The town's building and fire regulations apply to the planning area, and 'the National Building Code of Canada, the Fire Code of Canada, and all ancillary codes and regulations' also apply to all of it. No edition is named. A further condition says the code 'includes updated information regarding energy efficiency requirements for new buildings' and that the town and all proponents must comply with them for all new development.",
+   "q": "The Town and all proponents must comply with these new energy efficiency requirements",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "National Building Code of Canada, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "5; 9(2)",
+   "v": "Yes. The code applies to the entire planning area and a permit is issued only for development that meets the Building Code standards. Nothing excepts houses.",
+   "q": "The standards set out in the Building Code and/or other ancillary codes, and any Building Regulations",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, Residential Medium Density table and condition 11",
+   "v": "Minimum floor area in the Residential Medium Density zone: single dwelling 80 m²; double dwelling 75 m² per unit; row dwelling 65 m² per unit; apartments 40, 45 and 50 m² per unit for the three apartment types. A subsidiary apartment must have at least 40 m² for one bedroom plus 10 m² for each additional bedroom.",
+   "q": "Minimum Floor Area (m2) | 80 | 75* | 65* | 40* | 45* | 50*",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 75,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "per dwelling unit"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 65,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "per dwelling unit"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 40,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     },
+     "except": "per unit, smallest apartment type; subsidiary apartment 40 m² plus 10 m² per extra bedroom"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Residential Medium Density table and conditions 4 to 6",
+   "v": "Single dwelling in the Residential Medium Density zone: lot 450 m², frontage 15 m, front yard 7.5 m, side yards 2.5 m and 1 m, flanking street side yard 7.5 m, rear yard 8 m, all buildings cover at most 35% of the lot, height at most 8 m (10 m for row dwellings and apartment buildings). All new development in the zone, other than accessory buildings, must connect to municipal piped services.",
+   "q": "shall connect to municipal piped services",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 7.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 35,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential Medium Density (RMD)"
+     }
+    },
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "Residential Medium Density (RMD)",
+      "new_only": true
+     },
+     "except": "accessory buildings"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "61 (definitions); Schedule C, Residential Medium Density use classes",
+   "v": "A mini-home is a prefabricated single dwelling that complies with the National Building Code and CSA standards, is 'designed to be used with or without a permanent foundation', is under 6 m wide along its whole length, has no towing gear, and travels on a single trailer. In the Residential Medium Density zone a premanufactured (mini) home is a discretionary use, decided by council case by case.",
+   "q": "is designed to be used with or without a permanent",
+   "t": [
+    {
+     "p": "mobile-homes.width",
+     "op": "<=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "strictly less than 6 m"
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "61 (definitions); Schedule C, Residential Medium Density use classes",
+   "v": "A modular home is a dwelling built to the National Building Code and CSA standards, of components assembled in a plant and joined on site 'on a permanent foundation'. A modular house is a permitted use in the Residential Medium Density zone, alongside single, double and row dwellings.",
+   "q": "plant and transported to the building site for final assembly on a permanent foundation",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "the definition names CSA standards; no certificate is named"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "38; Schedule C, Residential Medium Density condition 12",
+   "v": "Accessory buildings on residential lots. Maximum floor area 80 m² on lots up to 750 m², 100 m² on lots of 751 to 1,500 m², 150 m² on larger lots; maximum height 6 m, 7.5 m and 8 m; at least 1 m from side and rear lot lines, 2 m from another building and 1.5 m from a utility easement; all accessory buildings together cover at most 35% of the rear yard. Behind the building line unless council allows otherwise; not for a home occupation or for repairing, painting or dismantling vehicles beyond minor maintenance.",
+   "q": "no accessory building will be permitted that is larger than the maximum floor",
+   "t": [
+    {
+     "p": "accessory.floor-area",
+     "op": "<=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "lots up to 750 m²"
+     },
+     "except": "100 m² on lots of 751 to 1,500 m²; 150 m² on larger lots"
+    },
+    {
+     "p": "accessory.height",
+     "op": "<=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "lots up to 750 m²"
+     },
+     "except": "7.5 m and 8 m on larger lots"
+    },
+    {
+     "p": "accessory.setback-side-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "accessory.distance-from-building",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "Schedule C, general condition 33(iv) and Residential Medium Density condition 12(g)",
+   "v": "School buses, semi-trailers, ISO sea, shipping or freight containers and other vehicle bodies may not be used as accessory buildings, in the Residential Medium Density zone and in the other zones. The regulations say nothing on vehicles or containers used as a main building.",
+   "q": "School buses, semi-trailers, ISO sea/shipping/freight containers or other vehicle body types shall",
+   "t": [
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "35",
+   "v": "An open or partly enclosed deck attached to a building may not extend into the minimum front and side yards or the flanking road setback, and must stay at least 1 m from the rear lot line. Council may allow a wheelchair ramp in a minimum yard where there is no other way and it creates no hazard.",
+   "q": "front and sideyards and flanking road setback and shall not be closer to the rear lot line than 1 metre",
+   "t": [
+    {
+     "p": "deck.setback-rear",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "47(3)",
+   "v": "The only rule is for non-conforming buildings: one may not be rebuilt or repaired for the same non-conforming use where 50% or more of its value has been destroyed, except that a building zoned and used mainly as a residence may be repaired or rebuilt, in accordance with the plan and regulations that apply to it. A right to resume a discontinued non-conforming use lapses after one year. No deadline is set for repairing or demolishing a damaged building.",
+   "q": "may, in accordance with the appropriate plan and regulations, be repaired or rebuilt where 50% or",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial",
+       "institutional"
+      ]
+     },
+     "except": "residential buildings may be rebuilt"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "56; Schedule C general conditions 9 to 11",
+   "v": "No development on slopes greater than 20%. No building, structure or fill on slopes over 20% that are 4 m or more high and 25 m or more long, or within 8 m of the top or bottom of such slopes. On slopes of 15 to 20%, council requires a geotechnical report before development. Council may require engineered drawings on slopes of 11 to 15%. Clearing, excavation and filling are limited to what council finds necessary.",
+   "q": "Within 8 metres of the top or bottom of slopes that exceed 20% over a height of 4 or more metres",
+   "t": [
+    {
+     "p": "site.slope",
+     "op": "<=",
+     "val": 20,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "setback.steep-slope",
+     "op": ">=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "from the top or bottom of slopes over 20% that are 4 m or more high"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "Schedule C general condition 8; Flood Risk zone and floodway overlays, condition 6",
+   "v": "'Generally' no development within 15 to 30 m of rivers, streams, lakes and ponds. Coastal land along Smith Sound and Northwest Arm below the 4.0 m contour may be restricted. In the designated flood areas, development needs the provincial minister's prior written approval, and where a project is permitted with conditions: the ground floor must be higher than the 1:100 year flood level and the climate change flood zone; the structure must not worsen flooding for others; structure and utilities must follow the province's flood proofing guidelines, with entrances and exits usable during a flood; and no storage of pollutants such as fuels or chemicals.",
+   "q": "The ground floor elevation of the structure is higher than the 1:100 year flood level and the climate",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "designated 1:20 floodway and 1:100 floodway fringe"
+     }
+    },
+    {
+     "p": "flood-zone.engineer-approval",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "designated flood areas"
+     },
+     "except": "the approval is the provincial minister's, in writing"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "22",
+   "v": "A permit to develop is valid for one year and may be extended twice, to a total of three years. Council may revoke it for non-compliance or error. A copy of the permit and plans must be kept on site.",
+   "q": "A Permit to Develop is valid for a period of 1 year and may be extended twice up to a total maximum",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "year",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "extendable twice, to three years in all"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "54",
+   "v": "Wind turbines need provincial and federal approvals. In a built-up residential area only a single unit serving an individual property is allowed, with adequate separation from nearby buildings.",
+   "q": "A wind turbine, within a built-up residential area will be limited to a single unit that serves an individual"
+  }
+ ],
+ "notes": "This is a 196-page zoning-type regulation. Read here: the general regulations and development standards for anything about how a building is built or placed (regulations 5, 9, 22, 35, 38, 47, 54, 56), the definitions of mini-home and modular home, the general conditions of Schedule C, the Residential Medium Density zone table and conditions, and the flood overlay conditions. Not recorded: use lists, the Mixed Use, commercial, industrial and rural zones, signs, subdivision design, parking, home occupations and the full provincial flood policy reproduced in Appendix 1. The regulations have no rule on foundations for ordinary houses, concrete block, alarms, sprinklers, party walls, cladding, excavation fences or vacant buildings."
+}

@@ -1,0 +1,643 @@
+{
+ "key": "QC|morinheights",
+ "doc": "Règlement 644-2022 de construction, administrative version with amendments 765-2024 and 779-2025 (file dated 26 January 2026)",
+ "adopted": "In force 27 February 2023; amended by 765-2024 (in force 12 December 2024, article 26) and 779-2025 (in force 28 November 2025, article 13); replaces construction by-law 418",
+ "read_on": "2026-12-25",
+ "pages": 14,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "13",
+   "v": "The by-law does not adopt a code by name and edition as its own text. It makes the permit applicant responsible for preparing and submitting plans that conform to the Quebec Construction Code, the Quebec Safety Code and the other codes in force under the Building Act. No edition is named, so the reference follows whatever is in force.",
+   "q": "préparer et de soumettre des plans conformes au *Code de construction du Québec,* au",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code as in force (plans must conform; no edition named)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "stated as the applicant's responsibility"
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "13",
+   "v": "Plans for any permit, houses included, must conform to the Quebec Construction Code; that is the applicant's responsibility. Since 28 November 2025, plans must be signed and sealed by a member of a recognized professional order for: the construction or enlargement of a main building, adding a dwelling, any renovation changing the load-bearing structure of a main building, and an accessory building of more than 25 m². Where the Architects Act, the Engineers Act or another law requires it, the plans must be signed and sealed by the professional those laws name.",
+   "q": "Les plans doivent être signés et scellés par un professionnel membre en règle d'un ordre",
+   "n": 25,
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "applicant's responsibility to submit conforming plans"
+    },
+    {
+     "p": "plans.signed-by-professional",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "construction or enlargement of a main building, added dwelling, structural renovation, accessory building over 25 m²"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "14",
+   "v": "A building or construction must rest on one of: (1) continuous foundations of monolithic concrete poured in place; (2) a concrete slab on grade; (3) screw piles or concrete or steel piers, provided at least 70% of the building's footprint has a foundation of type 1 or 2. Where piles or piers are used for 25 m² or more, or for a building meant to be lived in, the plans must be signed and sealed by an engineer. The requirement does not apply to accessory buildings with a footprint under 25 m², accessory constructions, and temporary buildings; for those, wooden piers are allowed.",
+   "q": "1. Sur des fondations continues de béton monolithe coulé sur place ;",
+   "n": 70,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete slab on grade",
+      "screw piles or concrete or steel piers (at most 30% of the footprint)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "accessory buildings under 25 m², accessory constructions and temporary buildings"
+    },
+    {
+     "p": "foundation-type.share-on-concrete",
+     "op": ">=",
+     "val": 70,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "share of the footprint on poured concrete or slab when piles or piers are used"
+     }
+    },
+    {
+     "p": "foundation-type.piles-engineer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "piles or piers for 25 m² or more, or for a building meant to be lived in"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "14",
+   "v": "Concrete block is not among the three foundation types allowed (monolithic poured concrete, slab on grade, piles or piers for at most 30% of the footprint). Block is not prohibited by name.",
+   "q": "Un bâtiment ou une construction doit reposer sur l’une ou l’autre des types de fondations",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "not listed rather than prohibited by name; accessory buildings under 25 m², accessory and temporary constructions are outside the rule"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "14",
+   "v": "Accessory buildings with a footprint of less than 25 m², accessory constructions and temporary buildings are exempt from the foundation types; wooden piers are allowed for them.",
+   "q": "Dans les cas prévus au 3",
+   "n": 25,
+   "t": [
+    {
+     "p": "accessory-foundation.exempt-below",
+     "op": "<=",
+     "val": 25,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     },
+     "except": "strictly less than 25 m² of footprint"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "15",
+   "v": "It is forbidden to install a mobile home on a foundation. A mobile home must be anchored so as to resist wind, with an anchoring mechanism recommended by a professional at the permit application. Wheels, hitch and other running gear must be removed within 30 days of placing the home on the lot.",
+   "q": "d’installer une maison mobile sur une fondation.",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.on-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "16",
+   "v": "Cantilevered constructions are allowed up to a maximum depth of 3 m, measured perpendicular from the facade plane that rests on foundations. Where the cantilever is deeper than 1.5 m, a technologist, architect or engineer must attest to the building's structural capacity.",
+   "q": "1. La profondeur maximale de la construction, mesurée perpendiculairement à partir du",
+   "t": [
+    {
+     "p": "cantilever.depth",
+     "op": "<=",
+     "val": 3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cantilever.professional-attestation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "cantilever deeper than 1.5 m"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "17",
+   "v": "For buildings whose main use is housing, electric garage doors must have a reversing device.",
+   "q": "Pour les bâtiments dont l’usage principal est l’habitation, les portes de garage électriques",
+   "t": [
+    {
+     "p": "garage-door.auto-reverse",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "electric garage doors"
+     }
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "18",
+   "v": "Every chimney must have a protective mesh. No exception or distance condition is given.",
+   "q": "Toute cheminée doit être munie d'un treillis protecteur.",
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "19",
+   "v": "The owner of a building whose roof edge, projected to the ground, is less than 3 m from the street and whose roof slope is steeper than 8/12 must take adequate measures to keep snow off the public domain, for example a snow guard, and to keep water off the public domain, whether or not it forms ice, for example gutters. A snow guard is given as an example, not the only means.",
+   "q": "moins de 3 mètres de la rue et dont la pente du toit est supérieure à 8 / 12 doit prendre les",
+   "n": 3,
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof edge less than 3 m from the street and slope steeper than 8/12"
+     },
+     "except": "or another adequate measure"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "20",
+   "v": "Constructions and works authorized in a flood plain under the zoning by-law must be flood-proofed: no opening (window, vent, door, garage) reachable by the 100-year flood; no ground floor reachable by the 100-year flood; drains fitted with backwater valves; for any structure below the 100-year level, a study showing it can resist that flood (waterproofing, stability, reinforcement, pumping capacity, concrete strength); fill limited to the immediate surroundings of the work, with an average slope of not less than 33⅓% (1 vertical to 3 horizontal). Where no 100-year level has been set, the highest level reached by the reference flood plus 0.30 m is used.",
+   "q": "1. Aucune ouverture (fenêtre, soupirail, porte d’accès, garage, etc.) ne peut être atteinte",
+   "n": 100,
+   "t": [
+    {
+     "p": "flood-zone.openings-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "works authorized in a flood plain"
+     }
+    },
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "works authorized in a flood plain"
+     }
+    },
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "drains of works in a flood plain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "21",
+   "v": "Fortifying a building or using a fortification element is prohibited, except where the element is required by the Quebec Construction Code, another code under the Building Act or a provincial or federal safety law, or for a building housing a use that needs it by the nature of its activities, housing excluded: for example a financial institution and its teller machines, a research laboratory, a pharmacy, a jeweller, a police station, a shelter for victims of violence, municipal and government services, cannabis establishments. When such a use ceases, the elements must be dismantled when a new use that does not need them occupies the building; a vault inside a building may stay. Fortification elements are: protection plates of metal or other material; laminated or other bullet-proof glass or material near or in windows or in doors; bullet-proof or blast-resistant shutters and curtains; armoured or specially reinforced doors; and an observation tower. Window bars are not listed, and no deadline for existing houses is given.",
+   "q": "La fortification d’un bâtiment ou l’utilisation d’élément de fortification est prohibée sauf dans",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where required by a code or safety law; non-residential uses that need it (bank, pharmacy, jeweller, police, shelter, public services, cannabis)"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "21",
+   "v": "The by-law has no rule on surveillance cameras. Its fortification article lists plates, glass, shutters, doors and an observation tower only.",
+   "q": "2. Une tour d’observation.",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "22",
+   "v": "During earthworks likely to cause erosion, erosion control measures must be taken to stop soil particles being carried by runoff or wind. Where work is at the limit of a shoreline strip, a sediment barrier or similar temporary measure must be installed and kept in good condition for the duration of the work.",
+   "q": "Lorsque des travaux se situent aux limites de la rive, une barrière de sédimentation ou",
+   "t": [
+    {
+     "p": "erosion-control",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "earthworks likely to cause erosion"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23",
+   "v": "Green or planted roofs are authorized, subject to a professional demonstrating the roof's bearing capacity for the type of green roof planned (extensive or intensive).",
+   "q": "Les toits verts ou végétalisés sont autorisés sous réserve d’une démonstration par un",
+   "t": [
+    {
+     "p": "green-roof",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "professional's demonstration of bearing capacity required"
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "24",
+   "v": "Toilets must have a flow of less than 6 litres per flush. The rule applies to a new installation or the replacement of an existing one.",
+   "q": "Les toilettes doivent avoir un débit d’eau inférieur à 6 litres par chasse (L / ch). Cette",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new or replacement toilets"
+     },
+     "except": "strictly less than 6 L"
+    }
+   ]
+  },
+  {
+   "s": "ev-outlet",
+   "art": "25",
+   "v": "For a new main building served by one or more parking spaces, a dedicated electrical supply infrastructure for electric vehicle charging must be provided, and in some cases chargers installed. Housing: at least 1 supply infrastructure per dwelling, and 1 charger installed per 10 dwellings. Commercial and public: 1 infrastructure per 600 m² of floor area and 1 charger per 30 parking spaces. Industrial: 1 per 1,000 m² and 1 charger per 30 spaces. Agricultural: 1 per lot and 1 charger per 30 spaces.",
+   "q": "une infrastructure d’alimentation en électricité dédiée exclusivement à accueillir une ou",
+   "n": 1,
+   "t": [
+    {
+     "p": "ev-outlet",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main building with parking",
+      "new_only": true
+     }
+    },
+    {
+     "p": "ev-outlet.per-dwelling",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new main building with parking",
+      "new_only": true
+     }
+    },
+    {
+     "p": "ev-charger.dwellings-per-installed-charger",
+     "op": "<=",
+     "val": 10,
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "new residential buildings",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "26",
+   "v": "Installing, inside or outside a construction, any appliance or fireplace that can burn a solid fuel is forbidden. The ban is lifted (wording as amended by 765-2024) for an appliance certified EPA or CAN/CSA-B415.1, or a solid-fuel appliance with an EPA rating certifying fine particle emissions of less than 2.5 grams per hour, with a certificate of conformity from the installer or a certified expert filed with the municipality. Existing constructions that had such an appliance on 27 February 2023 must remove it or replace it with a certified pellet appliance or a solid-fuel appliance rated under 2.5 g/h, within 5 years of 27 February 2023. The article does not apply to indoor open fireplaces used occasionally, barbecues, cooking appliances and masonry heaters (at least 800 kg, airtight door, outer surface not above 110 °C, 250 mm of masonry; installer must be a member of the association the by-law names, MHA).",
+   "q": "permettant l’utilisation d’un combustible solide est interdite.",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "wood-stoves.uncertified",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "indoor open fireplaces used occasionally, barbecues, cooking appliances, masonry heaters"
+    },
+    {
+     "p": "wood-stoves.emissions",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "g/h",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly less than 2.5 g/h; or an appliance certified EPA or CAN/CSA-B415.1"
+    },
+    {
+     "p": "wood-stoves.existing-replaced-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "appliances in place on 27 February 2023, counted from that date"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "27, 28, 29",
+   "v": "Water intakes and geothermal systems must conform to the provincial water withdrawal regulation (Q-2, r. 35.2); septic installations to the provincial regulation on isolated dwellings (Q-2, r. 22).",
+   "q": "Une installation septique doit être conforme au *Règlement sur l’évacuation et le traitement"
+  },
+  {
+   "s": "cladding",
+   "art": "30, 31",
+   "v": "Buildings must be maintained, clean and in good condition. Exterior cladding materials must be rot-proof or protected from the weather by paint, stain, varnish, oil or recognized finishing materials; metal cladding must be painted, enamelled or treated equivalently. The construction by-law lists no prohibited or required cladding.",
+   "q": "Les matériaux de revêtement extérieur de métal doivent être peints, émaillés ou traités de"
+  },
+  {
+   "s": "damaged-building",
+   "art": "33, 35, 37",
+   "v": "Any construction burned, destroyed or dangerous, in whole or part, must be completely closed or barricaded without delay, and the site surrounded by a security fence at least 1.80 m high. Within 60 days of the loss, the foundations, structures and materials must be removed from the lot, unless the owner has applied within those 60 days for a permit to rebuild or renovate. After a demolition, foundations, structures and materials must be removed within 60 days and the lot backfilled or levelled within 60 days of the end of the work.",
+   "q": "Dans les 60 jours suivant le sinistre, les fondations, structures et matériaux doivent être",
+   "n": 60,
+   "t": [
+    {
+     "p": "damaged-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless a permit to rebuild or renovate is applied for within the 60 days"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "34",
+   "v": "A construction unfinished or abandoned for more than 30 days after the end of validity of its permit must be completely closed and barricaded without delay, with a security fence at least 1.80 m high around the site. Within 60 days after that 30-day period, the foundations, structures and materials must be removed, unless the owner has applied within that time for a permit to complete the work.",
+   "q": "Une construction inachevée ou abandonnée depuis plus de 30 jours suivant la fin de la",
+   "n": 30,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unfinished or abandoned more than 30 days after the permit expires"
+     }
+    },
+    {
+     "p": "vacant-building.fence-height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "36",
+   "v": "Any excavation and any foundation of an unfinished, burned, destroyed or moved construction must be surrounded without delay by a security fence at least 1.80 m high. An excavation must be backfilled within 60 days and a foundation removed within the same delay, unless a permit application to complete the construction is filed within that delay.",
+   "q": "déplacée doivent être ceinturées sans délai par une clôture de sécurité d’une hauteur",
+   "n": 1.8,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation.filled-within",
+     "op": "<=",
+     "val": 60,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless a permit to complete the construction is applied for"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "9, 32, 38",
+   "v": "Fines are fixed amounts: $1,000 for an individual and $2,000 for a legal person; $2,000 and $4,000 for a repeat offence; each day is a separate offence. Culverts and streets follow separate municipal by-laws. Acquired rights for destroyed buildings are in the zoning by-law.",
+   "q": "et est passible d’une amende d’un montant de 1 000 $ pour une personne physique et de"
+  }
+ ],
+ "notes": "Read in full from the municipality's administrative version (14 pages), which says only the original by-laws have legal value. The exemption wording in article 26, as amended in 2024, lists 'an appliance certified EPA or CAN/CSA-B415.1' and 'a solid-fuel appliance with an EPA rating under 2.5 g/h' as alternatives; it is recorded as printed. The by-law has no rule of its own on cameras, gates, outdoor lighting, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling height, bedroom windows, sump pumps, downspouts, insulation, radon, factory-built homes, building shape, finishing deadlines, pool fences, exposed foundations, street numbers or house size."
+}

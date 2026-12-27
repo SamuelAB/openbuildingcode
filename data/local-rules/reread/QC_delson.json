@@ -1,0 +1,650 @@
+{
+ "key": "QC|delson",
+ "doc": "Règlement de construction numéro 903, Ville de Delson (unofficial consolidated version with by-laws 903-1 and 903-02)",
+ "adopted": "Adopted 14 October 2014, in force 12 December 2014; amended by 903-1 (26 August 2015) and 903-02 (3 July 2017)",
+ "read_on": "2026-12-25",
+ "pages": 31,
+ "articles": 53,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "19, 20",
+   "v": "The Quebec Construction Code, Chapter I, Building (National Building Code of Canada, 2005 edition, amended) forms part of the by-law, subject to the by-law's own changes. The National Fire Code of Canada, 1995 edition, with its supplement, also forms part of it.",
+   "q": "Code national du bâtiment du Canada, édition 2005 (modifié),",
+   "n": 2005,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I – Building (National Building Code of Canada 2005, amended)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "constructions the province exempts from Chapter I"
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "9, 19",
+   "v": "Yes. The town's jurisdiction to apply the code is limited to the constructions that the provincial regulation exempts from Chapter I of the Construction Code, which is the class that includes small residential buildings. The by-law applies to buildings to be erected, on a change of use, to buildings damaged by fire, earthquake or other cause, to dangerous conditions, and to moved buildings.",
+   "q": "se limite aux seules constructions qui sont exemptées de l’application du chapitre I du Code de construction du Québec",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "constructions exempt from Chapter I of the Quebec Construction Code"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "21",
+   "v": "A main building must rest on continuous foundations with suitable footings, protected from frost; piles or stilts of wood, concrete, stone, steel or other types are not considered foundations. An enlargement of a dwelling may rest on piles or stilts if: it does not exceed 25% of the footprint of the existing main building that has a continuous frost-protected foundation; a document signed and sealed by a qualified engineer accompanies the permit application; it is located only in the rear yard; and its underside is closed in with a conforming cladding so the piles are not visible. A carport must rest on piles, stilts or a continuous foundation below frost.",
+   "q": "ne sont pas considérées comme des fondations, les pieux ou pilotis de bois, de béton, de pierre, d’acier ou d’autres types",
+   "n": 25,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous foundation with footings below frost"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "enlargement of a dwelling on piles within the limits below"
+    },
+    {
+     "p": "foundation-type.piles-enlargement-share",
+     "op": "<=",
+     "val": 25,
+     "unit": "% of the footprint of the existing main building",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "enlargement of a dwelling on piles or stilts, rear yard only, with an engineer's sealed document"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "22",
+   "v": "The only materials authorized for building foundations are monolithic concrete poured in place, and steel for reinforcement where applicable. Piles and stilts must be of concrete or steel. In every case the materials must meet the National Building Code.",
+   "q": "sont le béton monolithe coulé sur place et l’acier pour l’armature, le cas échéant",
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "monolithic poured-in-place concrete (steel for reinforcement)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "22",
+   "v": "Not allowed, without being prohibited by name: monolithic poured-in-place concrete is the only authorized foundation material. No exception is written for existing block foundations.",
+   "q": "Les seuls matériaux autorisés pour la construction des fondations",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "21",
+   "v": "Foundations and footings must be protected from frost. No depth in metres is given.",
+   "q": "Un bâtiment principal doit reposer sur des fondations continues avec empattements appropriés, à l’abri du gel",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "21",
+   "v": "A garage detached from the main building must rest on a concrete slab on the ground or on a continuous foundation with footings below frost. For any other accessory or temporary building, no foundation is required.",
+   "q": "Un garage détaché du bâtiment principal doit reposer sur une dalle de béton sur sol ou sur une fondation continue",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab on ground",
+      "continuous foundation with footings below frost"
+     ],
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "detached garages"
+     }
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "accessory or temporary buildings other than garages and carports"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-street",
+   "art": "23",
+   "v": "The top of the foundation wall may never be less than 0.30 m nor more than 1.50 m above the level of the street in front of the building, except where the lot's natural topography has a drop of at least 1.50 m.",
+   "q": "être inférieure à 0,30 mètre ni supérieure à 1,50 mètre par rapport au niveau de la rue en face du bâtiment",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "floor-above-street.foundation-top",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m above the street",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lots whose natural topography has a drop of at least 1.50 m"
+    },
+    {
+     "p": "floor-above-street.foundation-top",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m above the street",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lots whose natural topography has a drop of at least 1.50 m"
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "24, 25",
+   "v": "Only in one named sector (bounded by Route 132 and the Candiac limit to the north, the Saint-Constant limit to the south, Autoroute 15 to the east and the La Tortue river to the west): buildings with more than one suite whose permit was issued after 10 June 2008 must have each suite isolated from the others by firewalls with a fire-resistance rating of at least 2 hours, with no openings, built to the National Building Code; suites on a storey other than the ground floor must be separated by a 2-hour fire separation, with floors, walls, columns and arches of the same rating. In that sector, buildings permitted before 10 June 2008 may instead have 2-hour fire separations between suites, built only of concrete block, ending at the underside of the roof with smoke-tight joints, in the same places as originally built (elsewhere only if sprinklered). Separately, everywhere: in buildings housing commercial uses with more than one suite, suites must be isolated by fire separations rated at least 2 hours, with no openings. Outside the named sector the by-law adds no party-wall rule for dwellings.",
+   "q": "chacune des suites doivent être isolées les unes des autres par des murs coupe-feu ayant un degré de résistance au feu d’au moins deux heures",
+   "n": 2,
+   "t": [
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings with more than one suite, permit issued after 10 June 2008",
+      "zone": "sector between Route 132, the Saint-Constant limit, Autoroute 15 and the La Tortue river"
+     }
+    },
+    {
+     "p": "party-wall.openings",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings with more than one suite",
+      "zone": "sector between Route 132, the Saint-Constant limit, Autoroute 15 and the La Tortue river"
+     }
+    },
+    {
+     "p": "party-wall.fire-rating",
+     "op": ">=",
+     "val": 2,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "commercial"
+      ],
+      "where": "commercial buildings with more than one suite"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "26",
+   "v": "Any chimney or flue, other than a prefabricated chimney, projecting from an exterior wall must be covered with stone, brick, stucco, wood clapboard or vertical boards, enamelled aluminium or steel siding, or an equivalent material.",
+   "q": "autre qu’une cheminée préfabriquée, faisant saillie à un mur extérieur d’une construction doit être recouverte par un revêtement en pierre",
+   "t": [
+    {
+     "p": "chimney.cladding",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney or flue projecting from an exterior wall"
+     },
+     "except": "prefabricated chimneys"
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "27, 28",
+   "v": "Using, assembling and keeping materials to armour or fortify any building against gunfire, explosives, vehicle impact or other assault is forbidden across the territory, with no exempt uses written. Also forbidden: steel protective plates, perforated or solid, inside or outside; bullet-resistant shutters or other blast- or impact-resistant material around openings; armoured or specially reinforced doors; metal grilles or bars at the entrance, doors or windows, except those of the basement or cellar; laminated (H-6) or other bullet-resistant glass in windows and doors; walls or an observation tower of concrete, reinforced or not, or specially reinforced against gunfire. Any non-conforming construction had to be rebuilt or repaired within 6 months of the by-law's coming into force.",
+   "q": "sont interdits sur l’ensemble du territoire",
+   "n": 6,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar windows"
+    },
+    {
+     "p": "fortification.conform-delay",
+     "op": "<=",
+     "val": 6,
+     "unit": "months from the coming into force",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "27",
+   "v": "A guardhouse, gate, carriage gate or any other installation to control or prevent vehicle access to a residential site is prohibited unless the lot on which the main building stands has an area of 10,000 m² or the residence is more than 30 m from the public right-of-way.",
+   "q": "sont prohibés à moins que le terrain sur lequel est érigé le bâtiment principal soit d’une superficie de 10 000 mètres carrés",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "residential sites"
+     },
+     "except": "lot of 10,000 m² (as worded), or residence strictly more than 30 m from the public right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "27",
+   "v": "Allowed with a limit. An image-capture device or night-vision system may be installed and used outside a building with a use other than commercial or industrial only to capture a scene at the front of the main building and on one other side of it.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre des côtés dudit bâtiment",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ],
+      "where": "outside buildings other than commercial or industrial"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "29",
+   "v": "Any building whose sloped roof could send snow or ice sliding toward a street, a lane or a private or public parking area must have snow guards solidly attached to the wall or roof so that snow or ice cannot fall.",
+   "q": "doit être pourvu de garde-neige solidement attaché au mur ou à la toiture",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "30",
+   "v": "Every building must have gutters to collect roof water, and the downspout must be directed so the water runs out at least 1.50 m from the building, on the lot. Water may never run onto adjacent properties. Gutters may never be connected directly to the foundation drain.",
+   "q": "la descente d’eau doit être orientée de sorte que l’eau s’écoule à au moins de 1,50 mètre du bâtiment sur le terrain",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.discharge-distance",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m from the building",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "downspouts.to-foundation-drain",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "31",
+   "v": "Despite the plumbing code, a trap may not be installed on a garage floor drain. The floor drain must connect directly to a holding pit at least 450 mm by 600 mm by 450 mm, tied to the main building's sanitary drainage, installed and kept so that sand, solids, oil or grease do not run into the sanitary drainage.",
+   "q": "il est interdit d’installer un siphon sur le drain de plancher d’un garage",
+   "t": [
+    {
+     "p": "garage-floor-drain.trap",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "garage"
+      ]
+     }
+    },
+    {
+     "p": "garage-floor-drain.holding-pit",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "garage"
+      ],
+      "where": "garages with a floor drain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "32, 33, 34, 35, 36",
+   "v": "Fuel distribution centres: oil and grease recovery pits may never be connected to public sewers; the lot needs a drainage system approved by the town; dispensers stand on a concrete island protected from vehicles; gasoline is stored in underground tanks not placed under any building. Any mechanized car wash must, when built, have a permanent system that recycles all its water.",
+   "q": "Toute installation de lave-auto mécanisé lors de sa construction devra être munie d’un système permanent assurant le recyclage total de l’eau"
+  },
+  {
+   "s": "vacant-building",
+   "art": "37, 38, 45",
+   "v": "Any construction unoccupied, unfinished or unused for more than 3 months must be properly closed or barricaded to prevent accidents. The owner, creditor or buyer of an unfinished construction must complete the work within the times in the permits and certificates by-law. The lot of an unoccupied building may never be used for parking.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée depuis plus de 3 mois doit être convenablement fermée ou barricadée afin de prévenir tout accident",
+   "n": 3,
+   "t": [
+    {
+     "p": "vacant-building.barricade-after",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "39, 40, 44",
+   "v": "Any damaged, dilapidated or partly destroyed construction must be repaired or demolished and the lot fully cleaned, within 3 months. An open foundation with no building permit must be the subject of an application for a building or demolition permit within 3 months of the destruction of the building or the complete stop of work. A construction destroyed or damaged by a disaster may be rebuilt to the by-laws, with proof of the soundness and safety of the structure. Acquired rights end if the construction is demolished, destroyed or has lost at least half (50%) of its assessed value.",
+   "q": "doit être réparée ou démolie et le terrain entièrement nettoyé et ce, à l’intérieur d’un délai de 3 mois",
+   "n": 3,
+   "t": [
+    {
+     "p": "damaged-building.repair-or-demolish",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.permit-application",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundation with no building permit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "40, 45",
+   "v": "Unused open foundations of a burned, demolished, moved or unfinished building must be surrounded by a safety fence at least 1.20 m high until the foundations are fully removed and the excavation filled; 7 days are allowed to comply. An open foundation for which a building permit has been issued must be surrounded by a temporary safety fence at least 1.20 m high. Any excavation or pool under construction that can collect water must have a temporary safety fence at least 1.50 m high.",
+   "q": "entourées d’une clôture de sécurité d’une hauteur minimale de 1,20 mètre",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavations or pools under construction that can collect water"
+     }
+    },
+    {
+     "p": "excavation-fence.delay",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused open foundations of a burned, demolished, moved or unfinished building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "45, 46",
+   "v": "Every construction site must be clean and well kept at all times. Before any new construction or enlargement, a stone base must be laid where the vehicles and equipment will park, to reduce mud on the public road. Where work is done less than 3 m from the right-of-way of a traffic route, or where the planning department judges it fitting, sites must be closed and the public protected, in conformity with Part 8 of the National Building Code. Using part of the public road, or placing equipment or materials on it, needs written authorization; never more than a third of its width; damage is repaired at the permit holder's cost.",
+   "q": "Lorsque les travaux sont exécutés à moins de 3 mètres de l’emprise d’une voie de circulation",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work strictly less than 3 m from the right-of-way of a traffic route"
+     }
+    },
+    {
+     "p": "site-fence.stone-parking-base",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction or enlargement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "46.1, 46.2, 46.3, 46.4",
+   "v": "Across the town, for all buildings and uses (added by 903-02, 2017): every new toilet installed must be a low-flow toilet delivering 6 litres or less per flush. Automatic-flush urinals with a purge tank using drinking water are prohibited; any new urinal must be manual-flush or motion-sensor. Air-conditioning or refrigeration systems and compressors using drinking water are prohibited unless connected to a regularly maintained water recirculation loop.",
+   "q": "Toute nouvelle toilette installée doit être une toilette à faible débit, soit une toilette fournissant 6 litres ou moins par chasse d’eau",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L per flush",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    },
+    {
+     "p": "water-fixtures.once-through-cooling",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "systems on a regularly maintained recirculation loop"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "47, 48",
+   "v": "Maintenance and sanitation: building parts must be kept in good condition and able to do their job; anything affected by water infiltration or fire must be cleaned, fully dried or replaced to prevent odour or mould; balconies, galleries and exterior stairs kept free of dangerous snow or ice; the envelope (roof, exterior walls, foundation walls, doors, windows) must be watertight; exterior surfaces must keep out birds, vermin, rodents and insects, stay uniform in appearance and keep their covering; floors of toilets and bathrooms and walls around the shower or bath must have a watertight finish. A building must always be kept sanitary; listed causes to be removed include dirt, dead animals, toxic vapours, accumulated waste, ice or condensation on interior surfaces other than windows, mould, vermin, and the lack of heating, lighting, drinking water or working sanitary equipment.",
+   "q": "Un bâtiment doit, en tout temps, être maintenu dans un bon état de salubrité"
+  },
+  {
+   "s": "other",
+   "art": "17",
+   "v": "Fines for each day or part of a day an offence lasts (as amended by 903-1, 2015): first offence $250 to $1,000 for a person and $1,000 to $2,000 for a corporation; repeat offence $450 to $2,000 and $2,000 to $4,000.",
+   "q": "Si l'infraction continue, elle constitue, jour par jour, une offense séparée"
+  }
+ ],
+ "notes": "Read from the town's consolidated copy (31 pages), marked 'unofficial version', with by-laws 903-1 (2015) and 903-02 (2017) worked in; later amendments, if any, are not reflected. The gate exception is worded 'an area of 10,000 m²', not 'more than'; it is recorded as printed. Article 28's 6-month conformity delay is written for every article of the by-law. The by-law has no rule of its own on backwater valves, sump pumps, smoke or carbon monoxide alarms, sprinklers, guards, ceiling heights, wood stoves, cladding materials, building shapes, factory-built or mobile homes, outdoor lighting, street numbers, a deadline to finish the exterior or minimum house size."
+}

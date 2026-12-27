@@ -7,7 +7,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.OBCEngine = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
-  const VERSION = '1.2.0';
+  const VERSION = '1.3.0';
   const FORMAT = 'open-compliance-report/1';
   const STATUSES = ['pass', 'fail', 'not-applicable', 'missing-info', 'not-automated'];
 
@@ -100,9 +100,12 @@
     const facts = element.facts || {};
     const base = {
       rule: rule.id, ruleset: ruleset.id, element: element.id, title: rule.title, plain: rule.plain,
-      source: { code: ruleset.code, provision: provision(rule.source || {}) }
+      source: { code: (rule.source && rule.source.code) || ruleset.code, provision: provision(rule.source || {}) }
     };
-    if (amended) base.source.amended_here = true;
+    // layer: which level of law this result was tested at (see localize). No layer = the national text.
+    if (rule.layer) base.layer = rule.layer;
+    if (rule.advisory) base.advisory = rule.advisory;
+    if (amended && !rule.layer) base.source.amended_here = true;
     if (rule.issues && rule.issues.length) base.issues = rule.issues.slice();
     if (!kindOk(rule, element)) return { ...base, status: 'not-applicable' };
     const a = applies(rule, facts);
@@ -167,6 +170,43 @@
     return !!src.article && amendedArticles.has(`${src.division || 'B'}:${src.article}`);
   }
 
+  /* localize(doc, overlays): the national rule file as it reads in one place.
+     An overlay (data/code/overlays/{PLACE}.json) lists what a province, territory or city does to the rules of one rule file:
+       rules: [{ op: 'replace', id, why, set: { fields that differ } }   the same rule with the local values
+               { op: 'add', why, rule: { a whole rule } }                a rule only this place has
+               { op: 'remove', id, why }]                                a national rule this place did not adopt
+       same:  [{ article: 'B:9.8.2.1.', rules?: [ids], why }]            the place changed the Article, but not what these rules test
+     Overlays apply in order (an edition first, then the province, then a city with its own code).
+     Every rule an overlay touches carries layer = { level, place, code, how: 'replaced' | 'added' | 'same', why }.
+     Returns { doc, removed: [{ id, title, source, layer }] }. The input is not changed. */
+  function localize(doc, overlays) {
+    let rules = doc.rules.map(r => ({ ...r }));
+    const removed = [];
+    for (const ov of overlays || []) {
+      const tag = (how, why) => ({ level: ov.level || 'provincial', place: ov.place, code: ov.code, how, ...(why ? { why } : {}) });
+      const at = id => rules.findIndex(r => r.id === id);
+      for (const o of ov.rules || []) {
+        if (o.op === 'add') { rules = rules.filter(r => r.id !== o.rule.id); rules.push({ ...o.rule, source: { code: ov.code, ...(o.rule.source || {}) }, layer: tag('added', o.why) }); continue; }
+        const i = at(o.id);
+        if (i < 0) continue;
+        if (o.op === 'remove') { removed.push({ id: o.id, title: rules[i].title, source: rules[i].source, layer: tag('removed', o.why) }); rules.splice(i, 1); continue; }
+        const set = o.set || {};
+        rules[i] = { ...rules[i], ...set, source: { ...(rules[i].source || {}), ...(set.source || {}), code: ov.code }, layer: tag('replaced', o.why) };
+      }
+      for (const s of ov.same || []) {
+        for (const r of rules) {
+          const src = r.source || {};
+          if (`${src.division || 'B'}:${src.article}` !== s.article || (s.rules && !s.rules.includes(r.id))) continue;
+          if (r.layer && r.layer.place === ov.place) continue; // already replaced or added by this overlay
+          r.layer = tag('same', s.why);
+        }
+      }
+    }
+    const gone = new Set(removed.map(r => r.id));
+    for (const r of rules) if (r.overridden_by) r.overridden_by = r.overridden_by.filter(id => !gone.has(id));
+    return { doc: { ...doc, rules }, removed };
+  }
+
   /* check({ place, rulesets: [{ id, code, based_on, url, version, valid_here, amended_articles, doc }], elements, engine })
      doc = the parsed rule file. Returns a Promise of the report. */
   async function check(input) {
@@ -174,6 +214,7 @@
       id: rs.id, title: rs.title || rs.doc.edition, based_on: rs.based_on || ((rs.doc.based_on || {}).code || ''),
       valid_here: rs.valid_here || 'unknown', version: rs.version || rs.doc.edition,
       digest: await sha256(canonical(rs.doc)), url: rs.url,
+      ...(rs.overlays ? { overlays: rs.overlays } : {}), ...(rs.level ? { level: rs.level } : {}),
       _doc: rs.doc, _code: rs.code || ((rs.doc.based_on || {}).short || ''), _amended: rs.amended_articles ? new Set(rs.amended_articles) : null
     })));
     const results = [];
@@ -190,14 +231,17 @@
     const changed = rulesets.filter(r => r.valid_here !== 'yes');
     const amendedHits = results.filter(r => r.source.amended_here && r.status !== 'not-applicable').map(r => `${r.rule}@${r.element}`);
     let decision;
-    if (summary.fail) decision = { outcome: 'reject', reason: `${summary.fail} rule check${summary.fail > 1 ? 's' : ''} failed.`, blocking: pick('fail') };
+    // an advisory rule (a local by-law known only from a summary no person has confirmed) can fail without rejecting the design
+    const hard = results.filter(r => r.status === 'fail' && !r.advisory), soft = results.filter(r => r.status === 'fail' && r.advisory).map(r => `${r.rule}@${r.element}`);
+    if (hard.length) decision = { outcome: 'reject', reason: `${hard.length} rule check${hard.length > 1 ? 's' : ''} failed.`, blocking: hard.map(r => `${r.rule}@${r.element}`) };
     else if (summary['missing-info']) decision = { outcome: 'incomplete', reason: `${summary['missing-info']} rule${summary['missing-info'] > 1 ? 's' : ''} could not be decided because a fact is missing from the design.`, blocking: pick('missing-info') };
-    else if (summary['not-automated'] || amendedHits.length || changed.length) {
+    else if (summary['not-automated'] || amendedHits.length || changed.length || soft.length) {
       const why = [];
+      if (soft.length) why.push(`${soft.length} result${soft.length > 1 ? 's' : ''} fall short of a local rule we know only from an unconfirmed summary`);
       if (summary['not-automated']) why.push(`${summary['not-automated']} rule${summary['not-automated'] > 1 ? 's' : ''} still need a person's judgment (logged as bugs: a rule a computer cannot decide is a rule two inspectors can read differently)`);
       if (amendedHits.length) why.push(`${amendedHits.length} result${amendedHits.length > 1 ? 's' : ''} rest on articles this place changes`);
       if (changed.length && !amendedHits.length) why.push(`no comparison yet between these rules and the code in force here`);
-      decision = { outcome: 'refer', reason: why.join('; ') + '.', blocking: [...pick('not-automated'), ...amendedHits] };
+      decision = { outcome: 'refer', reason: why.join('; ') + '.', blocking: [...soft, ...pick('not-automated'), ...amendedHits] };
     } else decision = { outcome: 'approve', reason: 'Every applicable rule passed by arithmetic alone.', blocking: [] };
 
     const place = { ...input.place };
@@ -211,5 +255,5 @@
     };
   }
 
-  return { VERSION, FORMAT, check, canonical, sha256, test, applies };
+  return { VERSION, FORMAT, check, localize, canonical, sha256, test, applies };
 });

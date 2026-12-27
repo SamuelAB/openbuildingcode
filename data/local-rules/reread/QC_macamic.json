@@ -1,0 +1,409 @@
+{
+ "key": "QC|macamic",
+ "doc": "Règlement de construction no. 07-082 (codified to 15 March 2023)",
+ "adopted": "7 May 2007, in force 5 July 2007",
+ "read_on": "2026-12-25",
+ "pages": 16,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1",
+   "v": "No code is adopted and no edition is named. The by-law says the Building Act and its regulations, 'particularly the Quebec Building Code', take precedence over the by-law. Its own chapter 3 is said to set minimum standards for the safety and salubrity of buildings and constructions 'not covered by that Act'.",
+   "q": "particulièrement le Code du bâtiment du Québec, ont préséance sur les dispositions du",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1",
+   "v": "No. For buildings the provincial Act does not cover, which includes houses and small buildings, the by-law does not apply a code; it gives its own short list instead (foundations, window areas, basement dwellings, exits).",
+   "q": "de favoriser la sécurité et la salubrité de bâtiments et constructions non couverts par cette",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.1, 3.2",
+   "v": "An owner must keep a building in good repair and clean 'from the point of view of looks, safety and hygiene'. A temporary building set up during construction is not subject to the by-law if it is no danger; it must be removed within 30 days after the work ends and may not be lived in unless fitted out for that.",
+   "q": "Un tel bâtiment temporaire doit être démoli ou enlevé dans les 30 jours qui suivent la fin",
+   "t": [
+    {
+     "p": "site.temporary-building-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.3",
+   "v": "Every main building, except a mobile home, a secondary residence or a hunting camp, must have continuous foundations of stone, concrete, cement blocks or treated wood, built to resist freeze-thaw and ground movement such as settling. A mobile home, a secondary residence or a secondary building not on continuous foundations must sit on a concrete slab or on piers of stone, concrete, brick or wood. Where a building sits on piers, the gaps must be closed with lattice or another authorized finishing material.",
+   "q": "d'un camp de chasse, doit avoir des fondations continues de pierre, de béton, de blocs de",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous stone",
+      "continuous concrete",
+      "continuous cement block",
+      "continuous treated wood"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "mobile homes, secondary residences and hunting camps, which may sit on a slab or piers"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.3",
+   "v": "Allowed in so many words: continuous foundations may be 'of cement blocks'.",
+   "q": "ciment ou de bois traité. Les fondations doivent être construites de manière à résister à l'effet",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.3",
+   "v": "No depth is given. Foundations must be built 'so as to resist the effect of freezing and thawing and ground movements, such as settling'. Where a secondary building is attached to a main building, both foundations must resist frost and ground movement.",
+   "q": "du gel et du dégel et aux mouvements du sol, comme le tassement."
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.3, 3.4",
+   "v": "Foundations may not rise more than 1.6 metres above finished grade in the front yard. Under a building that is not on permanent foundations, the space between finished ground and the underside may be at most 1.0 metre on the front façade and must be at least 0.5 metre.",
+   "q": "Les fondations ne peuvent avoir une hauteur supérieure à 1,6 mètres au-dessus du niveau",
+   "n": 1.6,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "front yard"
+     }
+    },
+    {
+     "p": "gap-under-building",
+     "op": "<=",
+     "val": 1.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building not on permanent foundations, front façade"
+     }
+    },
+    {
+     "p": "gap-under-building",
+     "op": ">=",
+     "val": 0.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building not on permanent foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.3, 3.4",
+   "v": "A mobile home need not have continuous foundations; if it has none it must sit on a concrete slab or on piers of stone, concrete, brick or wood, with the gaps between piers closed. Any mobile home not on permanent foundations must have a ground-anchoring device so that it resists wind. The gap underneath is 0.5 metre at least and 1.0 metre at most on the front façade.",
+   "q": "sur des fondations permanentes doit être munie d'un dispositif d'ancrage au sol installée de",
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "not on permanent foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.5",
+   "v": "Where two main buildings are attached, they must be separated by a shared fire wall built to the requirements of the Quebec Construction Code. The by-law sets no rating or material of its own.",
+   "q": "Lorsque deux bâtiments principaux sont contigus, ils doivent être séparés par un mur",
+   "t": [
+    {
+     "p": "party-wall",
+     "op": "=",
+     "val": "fire wall as the Quebec Construction Code requires",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "attached main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.6",
+   "v": "Minimum glazed area by room of a dwelling (Table 1). Living and dining rooms: 7% of the floor area served, with or without electric lighting. Bedrooms and other finished rooms: 5%, with or without electric lighting. Kitchen: 7% without electric lighting, no window required with it. Toilet room: 0.37 m² without electric lighting, none required with it. Laundry, basement playroom, unfinished basement: 4% without electric lighting, none required with it.",
+   "q": "| Salle de séjour, salle à manger | 7 % de la surface desservie* | 7 % de la surface desservie |",
+   "t": [
+    {
+     "p": "window-area.living-and-dining",
+     "op": ">=",
+     "val": 7,
+     "unit": "% of floor area",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "window-area.bedroom",
+     "op": ">=",
+     "val": 5,
+     "unit": "% of floor area",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.7",
+   "v": "Using or fitting out a railway car, a bus, a container, a truck box or another disused vehicle of the same kind as a building is prohibited on the whole territory.",
+   "q": "d'un conteneur, d'une boîte de camion ou d'un autre véhicule désaffecté de même nature est",
+   "t": [
+    {
+     "p": "container-or-vehicle-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "3.8",
+   "v": "For a dwelling in a basement, in a zone where one is allowed: a height of at least 2.3 metres at every point between the floor and the finished ceiling, and an entrance independent of the main dwelling (the outside entrance may be shared). The by-law gives no ceiling height for other rooms.",
+   "q": "-ce logement a une hauteur minimale de 2,3 mètres en tout point entre le plancher et",
+   "n": 2.3,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "a dwelling in a basement, at every point"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.9",
+   "v": "Dwelling exits: every dwelling needs means of egress to a public way. A dwelling needs enough exits that no one has to go up or down more than one storey to reach a level served by an exit; where no other dwelling is above, that limit may be exceeded if the floor has an opening window of at least 1.0 m high by 0.55 m wide, with its sill no more than 1.0 m above the floor and 7.0 m above the ground. Where a dwelling's exit door opens on a shared corridor or outside passage, two independent exits in opposite directions must be reachable unless the dwelling has a second means of egress; a dwelling whose door opens on an enclosed exit stair serving several dwellings needs a second means of egress. An outside fire escape counts as an exit only on an existing building; none may be installed on a new building.",
+   "q": "ouverture dégagée d'au moins 1,0 mètre de hauteur et 0,55 mètre de largeur, située",
+   "t": [
+    {
+     "p": "egress.storeys-to-an-exit",
+     "op": "<=",
+     "val": 1,
+     "unit": "storey",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "dwelling with none above, with an egress window of 1.0 m by 0.55 m"
+    },
+    {
+     "p": "egress.outside-fire-escape",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.10",
+   "v": "Any retaining wall higher than 3.0 metres must be built to a plan approved by an engineer.",
+   "q": "Tout mur de soutènement d'une hauteur supérieure à 3,0 mètres doit être construit selon un",
+   "n": 3.0,
+   "t": [
+    {
+     "p": "retaining-wall.engineer-plan-above",
+     "op": ">=",
+     "val": 3.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly more than 3.0 m"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "4.1",
+   "v": "Any unoccupied or unfinished construction must be closed or barricaded.",
+   "q": "Toute construction inoccupée ou inachevée doit être close ou barricadée.",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.3",
+   "v": "The unused foundations of a building that burned, was otherwise destroyed, was moved or is not yet built must be surrounded by a solid fence at least 1.5 metres high. They must also be razed and the cellar filled within 12 months of the fire, demolition, move or absence of construction.",
+   "q": "encore construit doivent être entourées d'une clôture non ajourée d'au moins 1,5 mètre de",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations"
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "4.2, 4.4",
+   "v": "Where a construction endangers people or has lost more than half its assessed value through age, fire or explosion, the Superior Court may order safety work or demolition on the application of the town or any interested person. A non-conforming building that has lost 50% or more of its assessed value, or has become dangerous, may be rebuilt and occupied only in conformity with the planning by-laws. If it has lost less than 50%, it may be repaired or rebuilt without becoming more non-conforming, on a detailed valuation signed by a chartered appraiser; cleaning costs after a fire are not counted. No deadline for repair or demolition is set.",
+   "q": "Si un bâtiment dérogatoire a perdu 50% ou plus de sa valeur portée au rôle d'évaluation par",
+   "n": 50
+  },
+  {
+   "s": "other",
+   "art": "4.5",
+   "v": "A non-conforming livestock installation that was demolished, burned or damaged with a loss of more than 50% of its real value may be rebuilt on the same conditions (same size, place, number of animal units, type of production and manure management), provided the work begins within 24 months.",
+   "q": "conditions pourvu que les travaux de reconstruction soient entrepris à l’intérieur d’un délai"
+  },
+  {
+   "s": "other",
+   "art": "5.2",
+   "v": "Fines are single amounts, not ranges: 1,000 $ for a person and 2,000 $ for a company on a first offence; 2,000 $ and 4,000 $ for a repeat offence. Each day of a continuing offence is a separate offence.",
+   "q": "contrevenant passible, pour une première offense, d'une amende de 1 000 $ s'il est une"
+  }
+ ],
+ "notes": "Read from the codified copy on the town's site (file dated 15 March 2023; amendments 22-332 and 22-334 noted in it). The table of contents in the copy is incomplete. A short by-law: it has no rule of its own on backwater valves, floor levels, smoke or carbon monoxide alarms, sprinklers, guards, insulation, toilets, cladding, fortification, cameras, gates, lighting, exterior finish deadlines, site fences or factory-built homes."
+}

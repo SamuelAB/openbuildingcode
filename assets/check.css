@@ -2,7 +2,7 @@
 .ck-input{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:20px 0}
 @media (max-width:760px){.ck-input{grid-template-columns:1fr}}
 .ck-drop{border:2px dashed var(--accent);border-radius:var(--r);background:var(--surface);padding:22px;text-align:center;cursor:pointer;transition:background .2s}
-.ck-drop:hover,.ck-drop:focus,.ck-drop.over{background:var(--accent-soft);outline:none}
+.ck-drop:hover,.ck-drop:focus-within,.ck-drop.over{background:var(--accent-soft);outline:none}
 .ck-drop .ni{width:40px;height:40px;color:var(--accent)}
 .ck-drop p{margin:6px 0}
 .ck-samples{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
@@ -111,7 +111,7 @@
 .ck-card>*:not(img):not(.ck-card-pic){margin-left:14px;margin-right:14px}
 .ck-card img,.ck-card-pic{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--sunk);display:block}
 .ck-card-pic{display:grid;place-items:center;color:var(--muted);font:600 .9rem var(--f-body);letter-spacing:.1em}
-.ck-card h4{margin:12px 14px 4px}
+.ck-card h3,.ck-card h4{margin:12px 14px 4px;font-size:1rem}
 .ck-card p{margin-top:4px;margin-bottom:6px}
 .ck-card-go{margin-top:auto!important;padding-top:6px}
 .ck-card .btn{cursor:pointer;font:inherit;font-weight:600;margin-right:8px}
@@ -203,3 +203,54 @@ a.btn.primary{text-decoration:none}
 .pj-t{fill:var(--muted);font-family:var(--f-body)}.pj-t.lim{fill:var(--accent)}.pj-t.you{fill:var(--ink)}.pj-t.b{font-weight:600}
 .pj-notes{margin:8px 0 0;padding-left:20px}.pj-notes li{margin:3px 0}
 .pj-out .lbl{display:flex;align-items:center;gap:8px}
+
+.pl-narrow{fill:var(--bad);fill-opacity:.3;stroke:var(--bad);stroke-width:1.4;cursor:pointer}
+
+/* What was measured, drawn to scale (checkfig.js): red is too small or too big, green meets the rule, dashed is the limit */
+.cf-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 4px}
+.cf-fig{margin:8px 0 4px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);width:fit-content;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.cf-fig svg{display:block;max-width:100%;height:auto}
+.cf-fig figcaption{font-size:.85rem;font-weight:400;color:var(--muted);display:grid;gap:3px;max-width:27rem}
+.cf-fig figcaption b{color:var(--ink)}
+.cf-k{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;background:var(--good)}
+.cf-k.no{background:var(--bad)}.cf-k.na{background:repeating-linear-gradient(45deg,var(--muted) 0 1px,transparent 1px 4px);outline:1px solid var(--muted);outline-offset:-1px}
+.cf-k.need{height:0;border-top:2px dashed var(--ink);background:none;border-radius:0;vertical-align:4px}
+.cf-wall{fill:none;stroke:var(--muted);stroke-linejoin:miter}
+.cf-room{fill:var(--sunk)}.cf-room.main{fill:var(--surface)}
+.cf-door{fill:var(--surface)}.cf-leaf{stroke:var(--ink);stroke-width:1}
+.cf-stair{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:5 3}
+.cf-hatch{stroke:var(--muted);stroke-width:1;fill:none}
+.cf-zone{stroke-width:1}.cf-zone.ok{fill:var(--good-soft);stroke:var(--good)}.cf-zone.no{fill:var(--bad-soft);stroke:var(--bad)}.cf-zone.na{stroke:var(--muted);stroke-dasharray:3 2}
+.cf-name{font:11px var(--f-body);fill:var(--muted)}
+.cf-dim path{fill:none;stroke-width:1.6}.cf-dim text,.cf-t{font:700 12.5px var(--f-body)}
+.cf-dim text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.cf-dim.ok path{stroke:var(--good)}.cf-dim.no path{stroke:var(--bad)}.cf-dim.na path{stroke:var(--muted)}.cf-dim.need path{stroke:var(--ink);stroke-dasharray:4 3}
+.cf-dim.ok text,.cf-t.ok{fill:var(--good)}.cf-dim.no text,.cf-t.no{fill:var(--bad)}.cf-dim.na text{fill:var(--muted)}.cf-dim.need text,.cf-t.need{fill:var(--ink)}
+.cf-ground{fill:none;stroke:var(--ink);stroke-width:1.6}
+.cf-thick{fill:none;stroke-width:4}.cf-thick.ok{stroke:var(--good)}.cf-thick.no{stroke:var(--bad)}
+.cf-need{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
+@media (max-width:560px){.cf-dim text,.cf-t{font-size:17px}.cf-name{font-size:14px}}
+
+/* The part picked in the 3D view, right under it */
+.ck-pick{min-height:2.2rem;margin:6px 0}
+.ck-pick p{margin:4px 0}
+.ck-picked{border-left:4px solid var(--good);background:var(--sunk);border-radius:var(--r);padding:8px 14px;margin:0 0 8px}
+.ck-picked.no{border-left-color:var(--bad)}.ck-picked.miss{border-left-color:var(--warn)}
+.ck-picked ul{margin:4px 0;padding-left:18px}
+#\33 d{scroll-margin-top:12px}
+.pl-lbl{paint-order:stroke;stroke:var(--surface);stroke-width:2px;stroke-linejoin:round}
+.pl-lbl.no{fill:var(--bad)}
+.pl-key i.bar{height:4px;vertical-align:3px;border-radius:0;background:var(--ink)}
+@media (max-width:760px){.ck-3d-view{height:min(48vh,380px)}.b3{padding:8px 11px;font-size:.92rem}.cf-row .cf-fig:nth-child(n+2){display:none}}
+
+/* the three layers of rules: national, provincial or territorial, local */
+.ck-lay{list-style:none;margin:.5rem 0 .6rem;padding:0;display:grid;gap:.3rem}
+.ck-lay li{display:grid;grid-template-columns:6.2rem 1fr;gap:.6rem;align-items:baseline;font-size:.95rem}
+.ck-lay .ck-lv{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ck-localcode{font-size:.95rem;margin:.2rem 0 .7rem;padding:.5rem .7rem;border-left:3px solid var(--accent);background:var(--accent-soft,rgba(0,0,0,.04))}
+.ck-lt{font:600 .75rem var(--f-body);padding:0 7px;border-radius:999px;white-space:nowrap;border:1.5px solid var(--accent);color:var(--accent)}
+.ck-lt.same{border-color:var(--line,#ccc);color:var(--muted);font-weight:500}
+.ck-lt.local{background:var(--accent);color:var(--surface)}
+.ck-why{font-size:.85rem;color:var(--muted)}
+.ck-paper-l{padding-left:1.1rem}.ck-paper-l li{margin:.45rem 0}
+@media (max-width:520px){.ck-lay li{grid-template-columns:1fr;gap:0}.ck-lt,.ck-amend{white-space:normal}}

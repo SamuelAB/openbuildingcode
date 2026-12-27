@@ -18,14 +18,11 @@
   $('#tp-toc').innerHTML = tpl.parts.map(p => `<a href="#part-${p.id}"><b>${p.id}</b> ${esc(p.title)}</a>`).join('');
 
   // how the towns we read stand against one clause
-  const LAB = { same: 'in line', option: 'use a menu option', good: 'good idea', diff: 'different number or detail', copy: 'repeat the code', bad: 'bad idea', bug: 'bug', adds: 'other' };
   const ORDER = ['same', 'good', 'option', 'diff', 'copy', 'bug', 'bad'];
   const today = c => {
     const s = cmp.clauses[c.id]; if (!s) return '';
     const tot = ORDER.reduce((n, k) => n + (s[k] || 0), 0); if (!tot) return '';
-    const segs = ORDER.filter(k => s[k]).map(k => `<i class="vd-${k}" style="flex:${s[k]}" title="${s[k]} ${LAB[k]}"></i>`).join('');
-    const txt = ORDER.filter(k => s[k]).map(k => `<span class="tp-k vd-${k}"><b>${s[k]}</b> ${LAB[k]}</span>`).join(' ');
-    return `<div class="tp-today"><p class="lbl">Town rules on this today</p><div class="tp-bar" role="img" aria-label="${ORDER.filter(k => s[k]).map(k => `${s[k]} ${LAB[k]}`).join(', ')}">${segs}</div><p class="tp-keys">${txt} <a href="local-rules.html#clause=${c.id}">See the towns</a></p></div>`;
+    return `<div class="tp-today"><p class="lbl">Town rules on this today</p><p class="tp-keys"><b>${tot}</b> of the ${cmp.read} by-laws we read have a rule on this. <a href="local-rules.html#clause=${c.id}">See what each town says</a></p></div>`;
   };
   $('#tp-body').innerHTML = tpl.parts.map(p => `
     <div class="tp-part" id="part-${p.id}">

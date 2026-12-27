@@ -1,0 +1,483 @@
+{
+ "key": "QC|danville",
+ "doc": "Règlement sur la construction no 2025-07, Ville de Danville (prepared by La Boîte d'urbanisme)",
+ "adopted": "Notice of motion 10 February 2025; adopted 7 April 2025; in force 26 May 2025. Repeals construction by-law 147-2015 (adopted 1 February 2016) and its amendments. The table of amendments in the copy is empty",
+ "read_on": "2026-12-25",
+ "pages": 13,
+ "articles": 32,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1.1",
+   "v": "No code is adopted as the Town's own. The article says a permit or certificate does not release the owner or the applicant from the obligation to satisfy applicable laws and regulations and the Quebec Construction Code or the 'most recent' National Building Code and minimum energy efficiency standards, 'for which the Town gives itself neither the power nor the duty to have them applied'.",
+   "q": "pour lesquels la Ville ne se donne ni le pouvoir ni le devoir de les faire appliquer",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code or most recent National Building Code named; the Town gives itself neither the power nor the duty to apply them",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1.1",
+   "v": "The Town does not check a house against a building code. The owner and applicant remain bound by whatever code applies to them, but the by-law states the Town takes on neither the power nor the duty to apply the Quebec Construction Code or the National Building Code.",
+   "q": "La délivrance d’un permis ou d’un certificat ne soustrait pas le propriétaire, ni son requérant, de l’obligation de satisfaire aux lois et aux règlements applicables",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     },
+     "except": "codes are named, but the Town does not apply them"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.1.6",
+   "v": "The by-law does not apply to public works in a street or transit right-of-way; utility poles, pylons and antennas (except the loads of those on or fixed to a building); dams, hydroelectric and flow-regulation works and mechanical or other equipment not specifically mentioned; or temporary buildings, including temporary sales kiosks.",
+   "q": "Les bâtiments temporaires incluant les kiosques de vente temporaire"
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1.2",
+   "v": "Every main building must be erected on continuous foundations of poured concrete or of concrete blocks, or on a concrete slab. Piles may be accepted in one case only: for enlargements of main buildings, provided the enlargement is not more than 20% of the area of the main building that sits on the authorized foundations, and the space between the ground and the underside of the residence is closed in and covered with an exterior finish material. No depth or thickness is given.",
+   "q": "Tout bâtiment principal doit être érigé sur des fondations continues de béton coulé, de blocs de béton ou sur une dalle de béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete block",
+      "concrete slab"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "piles for an enlargement of at most 20% of the main building's area, with the space underneath closed in"
+    },
+    {
+     "p": "foundation-type.pile-enlargement-share",
+     "op": "<=",
+     "val": 20,
+     "unit": "% of the main building area",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "enlargement on piles"
+     }
+    },
+    {
+     "p": "foundation-type.pile-skirting",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "enlargement on piles"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1.2",
+   "v": "Allowed by name: continuous foundations 'of concrete blocks' are one of the three foundations listed for a main building.",
+   "q": "l’utilisation de pieux peut être acceptée dans le cas suivant",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "2.1.3",
+   "v": "An accessory ('complémentaire') building of more than 1 storey and more than 50 m² of floor area must be erected on continuous foundations of poured or precast concrete, of concrete blocks, or on a concrete slab. Piles are also allowed provided they are buried deep enough to reach the bearing capacity the building needs and below the limit of frost penetration. Smaller or single-storey accessory buildings have no foundation rule.",
+   "q": "Tout bâtiment complémentaire de plus de 1 étage et de plus de 50 mètres carrés de superficie de plancher doit être érigé sur des fondations continues de béton coulé ou préfabriquée, de blocs de béton ou sur une dalle de béton",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "more than 1 storey and more than 50 m² of floor area"
+     },
+     "except": "piles below the frost line are also allowed"
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "1 storey, or 50 m² of floor area or less"
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.1.4",
+   "v": "Allowed. Every prefabricated residential building must hold a certificate issued by the Canadian Standards Association.",
+   "q": "Tout bâtiment résidentiel préfabriqué doit être détenteur d'un certificat émis par l'Association canadienne de normalisation (ACNOR)",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1.5",
+   "v": "A water meter must be installed in every new construction served by the water main, in conformity with the applicable regulation.",
+   "q": "Un compteur d’eau doit être installé dans toute nouvelle construction desservie par l’aqueduc",
+   "t": [
+    {
+     "p": "water-meter",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "served by the water main",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.1, 2.2.2",
+   "v": "Septic installations and groundwater catchment works must respect the Environment Quality Act and the regulations made under it.",
+   "q": "Tout aménagement d’une installation septique doit respecter les dispositions de la Loi sur la qualité de l’environnement"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.3.1, 2.3.2",
+   "v": "Two articles overlap. Article 2.3.1: around any excavation unfinished or abandoned for more than 10 days, a fence 1.83 metres high, opaque and solidly fixed to the ground; an excavation open for more than 3 months must be filled to ground level, covered with at least 0.3 metre of topsoil and levelled so water cannot collect. Article 2.3.2: an excavation or foundation open to the sky is allowed for at most 10 days, after which it must be surrounded by a fence at least 2 metres high of plywood panels or equivalent solid materials; no unused excavation or foundation may stay open more than 6 months, after which it must be demolished and filled. The two heights (1.83 m and 2 m) and the two delays (3 months and 6 months) are both in the text; article 1.3.1 says the most restrictive provision applies where provisions conflict.",
+   "q": "Une excavation ou une fondation à ciel ouvert est permise pour une période maximale de 10 jours, après cette période, elle doit être entourée d’une clôture d’une hauteur minimale de 2 mètres",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "article 2.3.1 says 1.83 m for an abandoned excavation; the most restrictive provision applies"
+    },
+    {
+     "p": "excavation-fence.open-foundation-fenced-after",
+     "op": "<=",
+     "val": 10,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "article 2.3.1 requires an excavation open more than 3 months to be filled"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.3.2",
+   "v": "Any construction unoccupied or unfinished after the building permit has expired must be closed or barricaded with plywood panels or equivalent solid materials strong enough to keep the public safe. An empty in-ground pool unused for more than 1 year must be demolished and filled with earth.",
+   "q": "Toute construction inoccupée ou inachevée après l’expiration du permis de construction doit être close ou barricadée de panneaux de contreplaqué",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unoccupied or unfinished after the permit expires"
+     }
+    },
+    {
+     "p": "pool.empty-in-ground-removed-after",
+     "op": "<=",
+     "val": 1,
+     "unit": "year",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.3.3",
+   "v": "Where a building is destroyed or damaged in whole or in part by a disaster, or where an appraiser hired at the owners' expense finds the loss of 50% or more of the building's physical value, foundations excluded, through age or another cause, the owner must demolish it within the delays of this by-law and the demolition by-law. As written, the duty to demolish is not limited to buildings that cannot be repaired. Rebuilding with the same footprint and volume must conform to the by-laws in force without making a non-conformity worse, and the work must start within 12 months of the date of destruction. A non-conforming building with acquired rights in a constraint sector shown on the zoning plan must respect the zoning standards.",
+   "q": "Les travaux doivent débuter à l’intérieur d’une période de 12 mois à compter de la date de la destruction",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of physical value, foundations excluded",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.rebuilding-started-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.3.4",
+   "v": "At the latest 15 days after demolition work ends, and at the latest 30 days after a fire or after a construction is moved, the land must be cleaned of all debris and materials. Demolition debris must be taken to an authorized sanitary landfill within the same delays. Excavations left open must be filled to ground level, or the land fenced so no one can get in; filled parts must be covered with at least 0.3 metre of topsoil and levelled.",
+   "q": "Au plus tard 15 jours après la fin des travaux de démolition et au plus tard 30 jours après la date d’un incendie ou après le déplacement d’une construction",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.site-cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a fire or a move"
+     }
+    },
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.3.5",
+   "v": "During demolition, debris and materials likely to give off dust must be watered continuously during handling. Dropping debris from one storey to another is forbidden; it must be lowered by crane, by cable, or in chutes closed on all sides. Burning rubble on site is forbidden. Afterwards the land must be cleaned, excavations filled to the surrounding ground with non-putrescible materials, and the whole covered with at least 0.1 metre of topsoil finished in grass, or in crushed stone for a parking lot. (Article 2.3.4 asks for 0.3 metre of topsoil over filled excavations; both figures are in the text.)",
+   "q": "Il est interdit de laisser tomber les débris et les matériaux d’un étage à l’autre"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.3.6",
+   "v": "Every building owner must install one or more check valves or backwater valves receiving the grey water of all fixtures, notably foundation drains, catch basins, floor drains, sumps, interceptors, tanks, other traps and other accessories installed in basements and cellars, so that water cannot back up into the building. The article is not limited to new buildings or to sewered sectors.",
+   "q": "Tout propriétaire d’immeuble doit obligatoirement procéder à l’installation d’un ou de clapet antiretour",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "fixtures and drains in basements and cellars; existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.4.1, 2.4.2",
+   "v": "Using and assembling materials to armour or fortify a construction or building against firearm projectiles, explosives, impact or thrust by a vehicle or another assault is prohibited for all constructions and buildings, except those used in whole or in part for a public-authority use or as a detention centre, a government administrative establishment, a school or health establishment, a bank, other institutional establishments, or a police station. Prohibited elements: bullet-proof glazing in windows and doors; steel protection plates inside and outside; bullet-proof shutters or other material resisting explosives or impact; armoured or specially reinforced doors; an observation tower (except airports and air-traffic installations, prisons, military bases, and parks and playgrounds); anti-burglary grilles or metal bars in openings, except those of the basement or cellar and except inside ground-floor openings of a building used for commerce and services; and loophole windows ('fenêtres meurtrières'). No delay is given for existing buildings.",
+   "q": "sont prohibés pour toutes les constructions et bâtiments à l’exception de ceux destinés en tout ou en partie à un usage émanant de l’autorité publique",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public-authority uses, detention centres, government offices, schools, health establishments, banks, other institutional establishments, police stations"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement or cellar openings; inside ground-floor openings of commercial and service buildings"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "airports, prisons, military bases, parks and playgrounds"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.4.2",
+   "v": "Reads two ways. The text says that installing 'an image-capture device or system designated as a night-vision system' in residential constructions is not authorized, except to capture the vehicle access on the building's main facade and a secondary exit; for non-residential constructions, use is limited to storage areas, parking areas, openings and vehicle access points. Read one way, the limit covers any image-capture device, so an ordinary camera on a house may only watch the driveway on the main facade and one secondary exit. Read the other way, 'designated as a night-vision system' qualifies both nouns and only night-vision equipment is limited. The by-law does not say which, so no test is recorded.",
+   "q": "L'installation d'un appareil de captage d'images ou système désigné comme étant un système de vision nocturne dans les constructions résidentielles n'est pas autorisée sauf pour le captage de scènes sur l'accès véhiculaire"
+  },
+  {
+   "s": "gates",
+   "art": "2.4.3",
+   "v": "Allowed, with a number limit. A guardhouse, gate, carriage gate 'or any other armoured installation' meant to control or prevent vehicle access through the street access of a residential lot is authorized, to a maximum of two per lot. No material, height or openwork condition is given. The word 'armoured' sits in the same sentence that authorizes them, inside a section that prohibits armouring; the by-law does not reconcile the two.",
+   "q": "est autorisé, pour un maximum de deux par terrain",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "gates.per-lot",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.2.2",
+   "v": "The responsible officer may visit and examine, between 7 a.m. and 7 p.m., any movable or immovable property and the outside and inside of any house or building to see whether the by-laws are observed; owners, tenants and occupants must receive the officer and answer questions about the carrying out of the by-laws.",
+   "q": "L’officier responsable peut visiter et examiner, entre 7h et 19h, toute propriété mobilière ou immobilière"
+  },
+  {
+   "s": "other",
+   "art": "3.1.1",
+   "v": "Fines: for a natural person 500 to 1,000 dollars, and 1,000 to 2,000 on a repeat offence; for a legal person 1,000 to 2,000 dollars, and 2,000 to 4,000 on a repeat offence, plus costs. Each day of a continuing offence is a separate offence.",
+   "q": "il est passible d'une amende minimale de 500 $ et maximale de 1 000 $, plus les frais pour chaque infraction"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy on the Town's site (13 pages; three chapters, 32 numbered articles). The table of amendments is empty. Words not defined in the zoning by-law take the meaning given in the Office québécois de la langue française's terminology dictionary (article 1.3.3). The text does not name the regional county. Internal differences recorded as printed: 1.83 m and 2 m fences, 3 and 6 months for open excavations, 0.3 m and 0.1 m of topsoil. No rule in this by-law on: foundation depth, floor levels above the sewer, sump pumps, downspouts, flood zones, smoke or carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, insulation, cladding, building shape, mobile homes, outdoor lighting, snow guards, water fixtures, finish deadlines, site fences, retaining walls, pool fences, street numbers."
+}

@@ -1,0 +1,731 @@
+{
+ "key": "QC|sainteannedelaperade",
+ "doc": "Règlement de construction no. 2008-264",
+ "adopted": "By-law number of 2008; the adoption date is not shown in the copy read",
+ "read_on": "2026-12-25",
+ "pages": 14,
+ "articles": 45,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.2",
+   "v": "No building code is adopted. The by-law contains its own provisions on the construction and demolition of buildings; the only outside texts named are the provincial regulations on groundwater wells and on septic systems.",
+   "q": "l'urbanisme. Il contient les dispositions relatives à la construction et la démolition de tout bâtiment",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.2",
+   "v": "No building code is applied to houses by this by-law.",
+   "q": "l'urbanisme. Il contient les dispositions relatives à la construction et la démolition de tout bâtiment",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.1, 4.2, 4.5",
+   "v": "A permit allows the equipment and materials needed for the work to be kept on site; those not used must be removed as soon as they are no longer needed. The owner and the person in charge of the work may at no time tolerate a condition that is a danger to people's health and safety. The municipality may, where there is no alternative, allow the public road to be used for temporary storage of materials if pedestrians and vehicles can still pass, the spot is fenced with the ban posted, and it is cleaned and restored right after the work.",
+   "q": "Le propriétaire et toute personne responsable des travaux ne doivent en aucun moment tolérer"
+  },
+  {
+   "s": "other",
+   "art": "4.3, 4.4",
+   "v": "Demolition or moving of a building: the owner must clear the lot of all waste, debris and materials no later than 48 hours after the work ends; no debris or building materials may be dropped or piled less than 1.5 m from an adjacent lot or on the public road; demolition materials may not be burned on site; all debris must go to an authorized disposal site, with proof of delivery on request. Electricity, telephone and cable companies must be notified before the work, and connection to or disconnection from municipal sewer and water needs the municipality's authorization.",
+   "q": "le propriétaire doit libérer le terrain de tous rebuts, débris et matériaux au plus tard 48 heures après la fin des travaux;",
+   "t": [
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after the work ends"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.3, 5.3",
+   "v": "After a demolition or a move, unused foundations and excavations must be backfilled and levelled to the adjacent ground within 48 hours. Where the existing foundations will carry a new construction, they must be surrounded by a fence at least 1.5 m high, for at most 6 months, after which they must be backfilled. Separately, excavations and foundations left open must be surrounded by a fence 1.2 m high to bar access.",
+   "q": "lorsque les fondations existantes serviront d'assises à une nouvelle construction, cellesci doivent être entourées d'une clôture d'au moins 1,5 mètre de hauteur afin de prévenir",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavations and foundations left open"
+     }
+    },
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations kept after a demolition or move for a new construction"
+     }
+    },
+    {
+     "p": "excavation-fence.open-no-longer-than",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations kept after a demolition or move for a new construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.1, 5.2, 5.3",
+   "v": "Any building destroyed wholly or partly, any building that is a danger to people, and any building that has lost at least half its value on the standardized assessment roll, not counting foundations, must be demolished or rebuilt in conformity with this by-law and the zoning by-law. A building without enough stability to resist the combined live, roof and wind loads, or dangerous because of physical defects, is declared unfit and must be demolished or repaired. Within 48 hours of a notice from the municipality, the owner of a destroyed or dangerous building must bar access with a fence 1.2 m high and, where needed, by closing the building's openings. No deadline for the rebuilding itself is given.",
+   "q": "danger pour les personnes doit, dans un délai de 48 heures d'un avis de la municipalité, interdire",
+   "n": 48,
+   "t": [
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from a notice of the municipality"
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "6.1",
+   "v": "A main building must be built on foundations of concrete poured in place, of concrete blocks, or on a concrete slab on the ground. Foundations on concrete piers or screw piles are allowed only for a part of the main building not exceeding 30% of the area of the building resting on foundation walls, or to carry all or part of a main building in the 0-20 year flood risk zones. Piers and piles must rest below the frost line and be designed, in number and quality, to carry the loads. Galleries, terraces, carports and other open-air constructions projecting outside the walls of the main building may stand on concrete, steel or wood piers.",
+   "q": "Un bâtiment principal doit être érigé sur des fondations de béton coulé sur place, en blocs de",
+   "n": 30,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "poured concrete",
+      "concrete block",
+      "concrete slab on ground"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     },
+     "except": "piers or screw piles for up to 30% of the area, or in 0-20 year flood zones; galleries, terraces, carports and open projections"
+    },
+    {
+     "p": "foundation-type.piles-share",
+     "op": "<=",
+     "val": 30,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings, share of the building area resting on foundation walls"
+     },
+     "except": "0-20 year flood risk zones"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "6.1",
+   "v": "Concrete block foundations are allowed for a main building, by name.",
+   "q": "Un bâtiment principal doit être érigé sur des fondations de béton coulé sur place, en blocs de",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "6.1",
+   "v": "The foundation wall must rest on a concrete footing or directly on rock at a depth sufficient to be protected from frost. No depth figure is given. Piers and piles must rest below the frost line.",
+   "q": "béton ou directement sur le roc à une profondeur suffisante pour être à l’abri du gel. Le mur de",
+   "t": [
+    {
+     "p": "foundation-depth.below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-wall",
+   "art": "6.1",
+   "v": "The foundation wall must be waterproofed with a coating over its whole outside surface below ground level. No thickness is set.",
+   "q": "fondation doit être imperméabilisé avec un enduit sur toute sa surface extérieure au-dessous du",
+   "t": [
+    {
+     "p": "foundation-wall.dampproofed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "6.2",
+   "v": "A mobile home must be installed on a foundation like that of a main building or on concrete or steel piers. On piers, a platform must be laid out under the whole area of the mobile home to carry the maximum expected load in any season without settling or movement. The foundation wall or piers may not exceed 1.2 m above ground. The chassis must be fixed to the foundation or, on piers, tied to anchors firmly fixed in the ground, installed as the manufacturer indicates. A mobile home on piers must have a skirt around the crawl space down to the ground, with a removable panel at least 1 m wide and 0.6 m high, and the skirt must be painted or covered with a permitted cladding. No tension figure is given.",
+   "q": "La hauteur maximale du mur de fondation ou des piliers ne doit pas excéder 1,2 mètre au dessus",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "mobile-homes.foundation-height",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "mobile homes on piers"
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-width",
+     "op": ">=",
+     "val": 1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "mobile homes on piers"
+     }
+    },
+    {
+     "p": "mobile-homes.access-panel-height",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "where": "mobile homes on piers"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "6.3",
+   "v": "Where two residential buildings are attached, they must be separated by a party fire wall built of non-combustible materials, and this wall must rise 30 centimetres above the roof covering of the building. No fire rating in hours is given.",
+   "q": "coupe-feu construit de matériaux incombustibles. Ce mur doit dépasser de 30 centimètres le",
+   "n": 30,
+   "t": [
+    {
+     "p": "party-wall.noncombustible",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "two attached residential buildings"
+     }
+    },
+    {
+     "p": "party-wall.above-roof",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "two attached residential buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "6.4",
+   "v": "Any materials or assembly of building materials meant to armour a building or part of one are prohibited, in any building. In particular: laminated (H-6) glass, wired glass or any other bullet-proof glass in windows and doors; steel bars in a door or window, except for basement accesses; steel protection shutters, perforated or solid, inside or outside; armoured or specially reinforced steel doors; walls or parts of walls of reinforced or unreinforced concrete, or armoured steel, specially reinforced against firearm projectiles. Does not apply to public buildings or to a building used by a financial institution. Buildings already built had 12 months from the by-law's coming into force to be made to conform.",
+   "q": "Tous matériaux ou assemblage de matériaux de construction en vue d'assurer le blindage d'un",
+   "n": 12,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "public buildings and buildings used by a financial institution"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement accesses; public buildings and financial institutions"
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "6.4",
+   "v": "The by-law has no rule on surveillance cameras. Its fortification article covers armouring materials only.",
+   "q": "Tous matériaux ou assemblage de matériaux de construction en vue d'assurer le blindage d'un",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "6.5",
+   "v": "Urea formaldehyde foam is prohibited in any building. Insulating materials such as polystyrene foam, urethane or similar may not be used as exterior cladding or on the roof. No insulation value is set.",
+   "q": "L’emploi de la mousse d'urée formaldéhyde est prohibé dans tout bâtiment.",
+   "t": [
+    {
+     "p": "insulation.banned-materials",
+     "op": "in",
+     "val": [
+      "urea formaldehyde foam"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "insulation.exposed-as-cladding",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "6.6",
+   "v": "A chimney whose top is less than 4 m from a building other than the one it stands on must have a protective metal mesh.",
+   "q": "Une cheminée dont l'extrémité est située à moins de 4 mètres d’un bâtiment autre que celui sur",
+   "n": 4,
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney top less than 4 m from another building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.7",
+   "v": "Exterior wood or metal surfaces of any construction must be protected by paint, stain, varnish or another coating made for the purpose, and exterior surfaces kept uniform in appearance, weather-protected and undamaged.",
+   "q": "Les surfaces extérieures en bois ou en métal de toute construction doivent être protégées par de"
+  },
+  {
+   "s": "building-shape",
+   "art": "6.8",
+   "v": "It is forbidden to convert, alter or enlarge a container, a trailer, a temporary carport, a travel trailer, a bus or any other vehicle to make a building of it or to join it to a building. Nothing is said about buildings shaped like objects.",
+   "q": "Il est interdit de transformer, modifier ou agrandir un conteneur, une remorque, un abri d'auto",
+   "t": [
+    {
+     "p": "building-shape.vehicles-as-buildings",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "7.1, 7.3",
+   "v": "Each dwelling must have at least one separate entrance from outside, from a vestibule or from a common corridor, without passing through another dwelling. A separate dwelling in a non-residential building must have its own outside entrance, all the rooms and sanitary, heating, lighting and drinking water fittings needed, and a floor level equal to or higher than the floor of the non-residential part.",
+   "q": "Chaque logement doit posséder au moins une entrée distincte à partir de l’extérieur, d’un"
+  },
+  {
+   "s": "ceiling-height",
+   "art": "7.2",
+   "v": "Only for a separate dwelling in the basement of a residential building: clear height of at least 2.1 m between floor and ceiling, free of any obstruction, with at least one third of that height above the average level of the adjacent ground. The dwelling must also have its own outside entrance and all the rooms and fittings needed. No ceiling height is set for other rooms.",
+   "q": "d'un minimum de 2,1 mètres;",
+   "n": 2.1,
+   "t": [
+    {
+     "p": "ceiling-height.basement-dwelling",
+     "op": ">=",
+     "val": 2.1,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "separate dwelling in a basement"
+     }
+    },
+    {
+     "p": "basement-dwelling.height-above-ground",
+     "op": ">=",
+     "val": 33.3,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "separate dwelling in a basement, share of the room height above average ground level"
+     }
+    },
+    {
+     "p": "basement-dwelling.own-outside-entrance",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "7.2",
+   "v": "Only for a separate basement dwelling: at least one window per room (kitchen, living room and bedroom), and the total area of these windows must be at least 10% of the dwelling's floor area. No opening size for escape is given.",
+   "q": "superficie totale de ces fenêtres doit totaliser un minimum de 10% de la superficie de",
+   "n": 10,
+   "t": [
+    {
+     "p": "bedroom-window",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each kitchen, living room and bedroom of a separate basement dwelling"
+     }
+    },
+    {
+     "p": "window.total-area",
+     "op": ">=",
+     "val": 10,
+     "unit": "% of dwelling floor area",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "separate basement dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "8.1, 8.2",
+   "v": "Building or altering a drinking water well must conform to the provincial groundwater catchment regulation, and a septic installation to the provincial regulation on waste water disposal for isolated dwellings.",
+   "q": "La construction ou la modification d’une installation septique doit être conforme aux dispositions"
+  },
+  {
+   "s": "downspouts",
+   "art": "8.3",
+   "v": "Groundwater and rain water carried off by a French drain must be directed to a drainage ditch or a dry well. Roof downspouts are not mentioned.",
+   "q": "Les eaux souterraines et pluviales évacuées par un drain français doivent être dirigées dans un",
+   "t": [
+    {
+     "p": "foundation-drain.discharge",
+     "op": "in",
+     "val": [
+      "drainage ditch",
+      "dry well"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "8.4, 8.5",
+   "v": "The system carrying a building's seepage or waste water to the municipal sewer must have one or more backwater valves installed inside the building, designed to prevent backup toward floor drains, sumps and other plumbing fixtures in the basement. Sumps, deep-seal traps, backwater valves, interceptors and sump pumps must be cleaned and kept in working order. No deadline for existing buildings is stated.",
+   "q": "d’égout municipal doit être muni d’un ou plusieurs clapets anti-retour ou soupapes de sûreté",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings draining to the municipal sewer"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "9.1 to 9.5",
+   "v": "Smoke alarms must be approved and bear the seal of the competent authorities. In all new dwellings, alarms wired to the electrical circuit are mandatory, with a battery for power failures, permanently connected with no disconnect between the overcurrent device and the alarm; where a dwelling has several wired alarms they must be interconnected so all sound together. In existing dwellings without wired alarms, battery alarms are mandatory. Location: between each sleeping area and the other rooms, or in the corridors serving the sleeping areas; at least one on each storey of a dwelling of more than one storey, except unheated attics; one more for each 130 m² or part where a storey exceeds 130 m²; in buildings other than residential, in each room where people sleep. Fixed on or near the ceiling as the manufacturer directs. A smoke detector and alarm system is accepted as equivalent.",
+   "q": "Dans tous les nouveaux logements, l'installation d’avertisseurs de fumée raccordés au circuit",
+   "n": 130,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new dwellings",
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.battery-backup",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new dwellings",
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwellings with several wired alarms"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "unheated attics"
+    },
+    {
+     "p": "smoke-alarms.area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "per storey"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the copy on the municipality's site; its table of amendments is empty and the adoption date and signatures are not in the text read. The whole by-law was read. Administration and penalties are in the permits and certificates by-law, not read here. The by-law has no rule of its own on cameras, gates, outdoor lighting, sprinklers, carbon monoxide alarms, guards, wood stoves, factory-built homes, cladding materials, finishing deadlines, pool fences, radon, street numbers or house size."
+}

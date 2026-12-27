@@ -1,0 +1,466 @@
+{
+ "key": "QC|saintedouarddelotbiniere",
+ "doc": "Règlement de construction no 2008-232, Municipalité de Saint-Édouard-de-Lotbinière (MRC de Lotbinière)",
+ "adopted": "Passed 3 March 2008 (draft 14 January 2008, public consultation and second draft 4 February 2008). Replaces construction by-law 91-81. No amendment is marked in this copy",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 31,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "whole by-law",
+   "v": "No building code is adopted. The National Building Code of Canada is named once, without an edition, only for a fire detection and alarm network that an owner may use in place of smoke alarms (3.4.4); the 'Code de plomberie' is named once for check valves (3.5).",
+   "q": "toute l'installation est faite suivant les recommandations des manufacturiers et les exigences du Code national du bâtiment du Canada",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "whole by-law",
+   "v": "Nothing in this by-law makes a house subject to a building code. Its own construction rules are the ones below.",
+   "q": "Les dispositions du présent règlement s'appliquent à l'ensemble du territoire sous juridiction de la municipalité de Saint-Édouard de Lotbinière",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.1",
+   "v": "Any commercial or private greenhouse must be covered with glass, plastic (plexiglass), polyethylene at least 0.6 millimetre thick, or a similar material.",
+   "q": "Toute serre commerciale ou privée doit être recouverte de verre, de plastique (plexiglass), de polyéthylène d'une épaisseur minimale de 0,6 millimètre",
+   "t": [
+    {
+     "p": "greenhouse.polyethylene-thickness",
+     "op": ">=",
+     "val": 0.6,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "accessory",
+       "commercial"
+      ],
+      "where": "greenhouse covered in polyethylene"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2",
+   "v": "Concrete blocks are prohibited for the foundations of any main building. This is the whole foundation article: nothing on poured concrete, piles, piers, depth or frost, and no exception for existing block foundations. Accessory buildings are not covered.",
+   "q": "L'emploi de blocs de béton est prohibé pour les fondations de tout bâtiment principal",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.3",
+   "v": "No list of permitted or prohibited cladding in this by-law. Exterior wood surfaces of any construction must be protected by paint, stain, varnish or another coating not prohibited by this by-law or the zoning by-law; exterior metal surfaces by paint or another such coating. Exterior surfaces must be kept uniform in appearance, not stripped in places of their covering or weather protection, and undamaged.",
+   "q": "Les surfaces extérieures en métal de toute construction doivent être protégées par de la peinture ou par tout autre enduit",
+   "t": [
+    {
+     "p": "cladding.wood-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.metal-surfaces-coated",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.4, 2.5, 2.9",
+   "v": "Any material or assembly of building materials meant to armour all or part of a residential building, or of a commercial building where alcoholic drinks are served, against firearm projectiles or explosives is prohibited across the municipality. In those buildings, prohibited in particular: laminated (H-6) or other bullet-proof glass in windows and doors; steel protection shutters, perforated or solid, inside or outside; armoured steel doors or doors specially reinforced against firearm projectiles; and interior or exterior walls or parts of walls, or an observation tower, in reinforced or unreinforced concrete or armoured steel or specially reinforced. Window bars are not mentioned. A non-conforming construction must be rebuilt or redone to conform; the article gives no delay and cites 'articles 5.1 to 5.5 of this section', numbers that do not exist in this by-law (the armouring, lighting, gate and camera articles are 2.4 to 2.8).",
+   "q": "contre des explosifs est prohibé sur l'ensemble du territoire municipal",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "residential buildings, and commercial buildings where alcohol is served"
+     }
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "same buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.6",
+   "v": "A lamp post more than 2.5 metres high is prohibited on a property in residential use. Outdoor lighting by an adjustable fixture throwing a beam of more than 150 W is limited to two such fixtures, installed on the front or on the entrance side of the residential building.",
+   "q": "Un lampadaire d'une hauteur de plus de 2,5 mètres est prohibé sur une propriété à usage résidentiel",
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "outdoor-lighting.floodlights-over-150w",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "counts only adjustable fixtures with a beam over 150 W; they must be on the front or the entrance side"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.7",
+   "v": "A guardhouse, gate ('portail'), carriage gate or any other installation meant to control or prevent motor vehicle access through the driveway entrance of a residential site is prohibited, unless the lot on which the main building stands has an area of more than 10,000 square metres or the residence is more than thirty metres from the right-of-way of the public road.",
+   "q": "à moins que le terrain sur lequel est érigé le bâtiment principal soit d'une superficie de plus de 10 000 mètres carrés",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway entrance of a residential site"
+     },
+     "except": "lot of more than 10,000 m², or residence more than 30 m from the public road right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.8",
+   "v": "Cameras are allowed but limited. An image-capture device, or a system described as night vision, may be installed outside a building whose use is other than commercial or industrial only to capture a scene at the front of the main building and on one other side of it. Commercial and industrial buildings are not limited.",
+   "q": "ne peut être installé à l'extérieur d'un bâtiment à usage autre que commercial ou industriel sauf pour capter une scène en façade du bâtiment principal et sur un autre des côtés dudit bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ]
+     },
+     "except": "commercial and industrial buildings"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.1",
+   "v": "Any unfinished building must be the subject of appropriate measures so that no one can get in. Nothing on vacant finished buildings.",
+   "q": "Tout bâtiment inachevé doit faire l'objet de mesures appropriées afin qu'aucune personne ne puisse y avoir accès",
+   "t": [
+    {
+     "p": "vacant-building.unfinished-secured",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.2, 4.1",
+   "v": "Any damaged, partly destroyed, dilapidated or dangerous building must be repaired or demolished and secured so that no one can get in; no delay is given. Where a building is to be demolished, the land must be completely cleaned. The rebuilding or repair of a building destroyed, become dangerous or having lost more than half of its assessed value through fire or other causes must conform to the planning by-laws in force at that time. If it cannot conform, the building may be rebuilt or repaired on the same foundations if the work is done within 12 months.",
+   "q": "le bâtiment touché peut être reconstruit ou réparé sur les mêmes fondations si les travaux sont effectués dans un délai de 12 mois",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of assessed value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "more than half; if conformity is impossible, rebuilding on the same foundations within 12 months"
+    },
+    {
+     "p": "damaged-building.rebuilt-on-same-foundations-within",
+     "op": "<=",
+     "val": 12,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building that cannot be rebuilt in conformity"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.3",
+   "v": "Any open excavation or foundation must be surrounded by a fence of solid (non-openwork) boards 1.25 metre high. This does not apply to the excavations or foundations of a building under construction. No excavation or foundation may stay open more than 6 months; after that it must be filled with earth.",
+   "q": "Aucune excavation ou fondation ne peut demeurer à ciel ouvert plus de 6 mois",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.25,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "excavations or foundations of a building under construction"
+    },
+    {
+     "p": "excavation-fence.solid-wood-boards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.open-no-longer-than",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.4.1 to 3.4.6",
+   "v": "Smoke alarms are required in every dwelling and in every room where people sleep that is not part of a dwelling. Inside a dwelling the text reads 'between each sleeping area and in the other rooms'; where sleeping areas are served by corridors the alarms go in the corridors. A dwelling of more than one storey needs at least one more alarm on each storey, unheated attics excepted, and where a storey is over 130 m², one more alarm for each 130 m² or part. Alarms are fixed to or near the ceiling per the manufacturer. In buildings erected after the coming into force, and in those renovated at an estimated cost over 10% of the building's assessment, the alarms must be permanently connected to an electrical circuit with no disconnect between the overcurrent device and the alarm; a building with no electricity may use batteries. Several wired alarms in one dwelling must be interconnected so all sound together, and must not be connected to a fire detection and alarm network installed under other rules. The owner installs, repairs and replaces alarms, puts in a new battery when renting a dwelling or room that the previous tenant occupied for 6 months or more, and posts the maintenance directions; a tenant of 6 months or more keeps them working, changes the battery and reports a defect. Prisons, hospitals, reception centres and other care establishments with continuous supervision on every sleeping floor are exempt. This copy sets no deadline for existing buildings.",
+   "q": "les avertisseurs de fumée doivent être raccordés de façon permanente à un circuit électrique",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "every dwelling and every sleeping room outside a dwelling"
+     }
+    },
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "unheated attics"
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-alarm",
+     "op": "<=",
+     "val": 130,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "smoke-alarms.hardwired",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "buildings erected after the coming into force, and renovations costing over 10% of the building's assessment"
+     },
+     "except": "buildings with no electricity"
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "where several circuit-wired alarms are required in one dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.5",
+   "v": "Every owner must install check valves ('soupapes de sûreté') on the horizontal branches receiving waste or seepage water from plumbing fixtures such as floor drains, sumps, interceptors, tanks, toilets, bathtubs, sinks and traps, in conformity with the Plumbing Code. Not limited to fixtures below street level or to new buildings. If the owner fails to install or maintain them, the municipality is not liable for damage to the building or its contents from flooding caused by sewer backup.",
+   "q": "la municipalité n'est pas responsable des dommages causés au bâtiment ou à son contenu par suite d'inondation causée par le refoulement des eaux d'égouts",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "horizontal branches receiving waste or seepage water from plumbing fixtures; existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.1",
+   "v": "Anyone who finds archaeological remains during excavation or construction work must immediately tell the building inspector, who must immediately tell the ministère des Affaires culturelles.",
+   "q": "quiconque fait la découverte de vestiges archéologiques doit immédiatement en aviser l'inspecteur en bâtiment"
+  }
+ ],
+ "notes": "Read by an AI model from the full text of the copy linked from the Municipality's site (17 pages). The recitals name the MRC de Lotbinière. Two cross-references are wrong as printed: article 2.5 says 'without restricting article 2.5' (the general ban is 2.4), and article 2.9 cites articles 5.1 to 5.5. No penalty article and no inspection powers are printed in this by-law. The numbering table of article 1.4 is not reproduced. No rule in this by-law on: foundation type other than the block ban, foundation depth, floor levels, sump pumps, downspouts, sewer connections, flood zones, carbon monoxide alarms, sprinklers, party walls, chimneys or wood stoves, guards, ceiling height, bedroom windows, building shape, mobile homes, factory-built homes, snow guards, water fixtures, site fences, finish deadlines, retaining walls, pool fences, street numbers."
+}

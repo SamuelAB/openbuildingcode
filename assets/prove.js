@@ -11,7 +11,7 @@
     tools: { label: 'Software exists; open version to build', cls: 'st-partial' },
     planned: { label: 'Simulation designed, to build', cls: 'st-gap' }
   };
-  const dots = n => '<span class="gm-dots" aria-label="' + n + ' of 5">' + [1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('') + '</span>';
+  const dots = n => '<span class="gm-dots" role="img" aria-label="' + n + ' of 5">' + [1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('') + '</span>';
   const kind = k => ({ open: 'open source', free: 'free', commercial: 'commercial', method: 'published method', test: 'product testing', mixed: 'several' }[k] || k);
   const NEW = ' (new parameter to add)';
   const input = s => s.endsWith(NEW) ? `${esc(s.slice(0, -NEW.length))} <span class="tag new">new parameter to add</span>` : esc(s);

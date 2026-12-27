@@ -1,0 +1,228 @@
+{
+ "key": "QC|coaticook",
+ "doc": "Règlement de construction no 6-3 (2002), Ville de Coaticook: chapter 5 only (Title III, general provisions), the one chapter the town's website still serves",
+ "adopted": "The file's folder is named 'Construction no 6-3 (2002)'; the chapter read gives no adoption date and shows no amendments",
+ "read_on": "2026-12-25",
+ "pages": 3,
+ "articles": 9,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "5.1",
+   "v": "The 'Quebec Construction Code, Chapter 1, Building, and National Building Code of Canada 1995 (amended)' is attached to the by-law and forms part of it. For ventilation, the National Building Code 1990 applies instead. Later amendments to the code become part of the by-law without a new by-law, but each takes effect only on the date council sets by resolution.",
+   "q": "Code national du bâtiment – Canada 1995 (modifié)», ci-après nommé Code de construction, est joint au présent règlement et en fait partie intégrante",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter I (NBC 1995 amended)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "ventilation follows the National Building Code 1990"
+    },
+    {
+     "p": "code-edition.year",
+     "op": "=",
+     "val": 1995,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "5.1",
+   "v": "Yes. Every building exempted from the Building Act by the provincial exemption regulation, which is where small houses fall, is also made subject to the code.",
+   "q": "est également assujetti au Code de construction",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.2; 5.5",
+   "v": "Any excavation more than 1.5 m deep must be surrounded by a fence at least 1.2 m high, protecting the public at all times. Excavations left open after a demolition must be filled to ground level or fenced at least 1.2 m high.",
+   "q": "Toute excavation de plus de 1,5 mètre de profondeur doit être entourée d'une clôture d'au moins 1,2 mètre de hauteur",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation more than 1.5 m deep"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.3",
+   "v": "Any unoccupied, unfinished or unused construction must be properly closed or barricaded to prevent accidents.",
+   "q": "Toute construction inoccupée, inachevée ou inutilisée doit être convenablement close ou barricadée",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.4",
+   "v": "A burned construction must be demolished, its foundations demolished and the lot fully cleared within six months of the fire, unless restoration or reconstruction work has started. Until then it must be closed or barricaded or, where needed, fenced as article 5.2 requires.",
+   "q": "Toute construction incendiée doit être démolie, les fondations démolies et le terrain entièrement déblayé dans les six mois suivant l'incendie",
+   "t": [
+    {
+     "p": "damaged-building.repaired-or-demolished-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "unless restoration or reconstruction has started"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.5",
+   "v": "Whoever is responsible for a demolition must take all measures needed to protect the public and workers. Debris must be treated to keep dust down, may not be burned on site, and the lot must be cleaned of all debris no later than fifteen days after the demolition ends.",
+   "q": "Au plus tard quinze jours après la fin des travaux de démolition, le terrain doit être nettoyé de tout débris ou matériau",
+   "t": [
+    {
+     "p": "demolition.site-cleaned-within",
+     "op": "<=",
+     "val": 15,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "5.6.1",
+   "v": "Across the municipality, using and assembling materials to armour a building against gunfire or explosions is prohibited for every main or accessory building, except a financial institution, an art gallery, a jewellery shop, a detention centre or a government administrative building. Named as prohibited: bullet-resistant glass in doors and windows, steel protection plates, bullet-resistant shutters, armoured doors and an observation tower. This list does not mention bars on windows.",
+   "q": "est prohibé pour tout bâtiment principal ou accessoire, sauf s’il s’agit",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "financial institution, art gallery, jewellery shop, detention centre, government administrative building"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "same exceptions"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "5.6.2",
+   "v": "Cameras are allowed with a limit. Outside a building whose use is not commercial or industrial, an image-capture device or night-vision system may be installed only to capture a scene on the front of the main building and on one other of its sides.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre des côtés dudit bâtiment",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "only to view the front of the main building and one other side"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "5.6.3",
+   "v": "On a residential property, outdoor lighting that can be aimed by any mechanism is limited to two beams of at most 300 watts each.",
+   "q": "est limité à deux faisceaux lumineux d’une capacité maximale de 300 watts chacun",
+   "t": [
+    {
+     "p": "outdoor-lighting.aimable-beams",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "outdoor-lighting.beam-power",
+     "op": "<=",
+     "val": 300,
+     "unit": "W",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Only chapter 5 of the by-law was read: it is the one chapter file the town's website still serves (the addresses for chapters 4, 6 and 7 answer that the page is gone, after the town rebuilt its site). The chapters on administration and any other chapter could not be read, so this record may be missing rules, and the copy may be older than later amendments. The first reading could not open the Word file. Within chapter 5 there is no rule on foundations, concrete block, backwater valves, alarms, party walls, gates, cladding, mobile homes or factory-built homes."
+}

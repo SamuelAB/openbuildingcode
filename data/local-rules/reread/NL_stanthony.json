@@ -1,0 +1,322 @@
+{
+ "key": "NL|stanthony",
+ "doc": "Town of St. Anthony Land Use Zoning, Subdivision and Advertisement Regulations (Development Regulations) 2017-2027; copy in the provincial registry",
+ "adopted": "Adopted by council 27 June 2017; approved 12 September 2017; signed and sealed 23 October 2017",
+ "read_on": "2026-12-25",
+ "pages": 117,
+ "articles": null,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4",
+   "v": "'The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code' and any building regulations 'or practices' apply to the planning area. The section does not say 'National' and names no edition.",
+   "q": "The Building Code including the Plumbing Code, the Fire Code, the Electrical Code, and any other ancillary code and any Building Regulations",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Building Code, no edition named",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "4",
+   "v": "Yes. The code applies to the entire planning area and nothing excepts houses.",
+   "q": "shall, under these Regulations apply to the entire Planning Area.",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "min-size",
+   "art": "Schedule C, Residential (RES) table",
+   "v": "Residential zone, minimum floor area per dwelling unit: 80 m² for a single dwelling or mobile home and for each unit of a double dwelling; 65 m² per row dwelling unit; 40, 50, 60 and 70 m² for one- to four-bedroom apartments. A note says single dwellings and mobile homes may be built in phases under the zone's condition 9, whose text did not come through. Every main wall of a dwelling must be at least 4.8 m long (10 m for apartment buildings).",
+   "q": "| Minimum length of all main walls in dwelling structures (m) | 4.8 | 4.8 | 4.8 | 10 | 10 | 10 | 10 |",
+   "t": [
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 80,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "mobile",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "per dwelling unit; may be built in phases under condition 9"
+    },
+    {
+     "p": "min-size.floor-area",
+     "op": ">=",
+     "val": 65,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "per dwelling unit"
+    },
+    {
+     "p": "min-size.main-wall-length",
+     "op": ">=",
+     "val": 4.8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "mobile",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "Schedule C, Residential (RES) table",
+   "v": "Residential zone, single dwelling or mobile home: lot at least 450 m²; frontage 15 m; building line setback 6 m; side yards 1.5 m; rear yard 5 m (3 m for mobile homes); lot coverage at most 33%; height at most 10 m.",
+   "q": "| Lot area (m2) minimum | 450 | 390* | 350* (average) | 200* | 250* | 280* | 300* |",
+   "t": [
+    {
+     "p": "lot.area",
+     "op": ">=",
+     "val": 450,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "house",
+       "mobile"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "lot.frontage",
+     "op": ">=",
+     "val": 15,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "mobile"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "setback.front",
+     "op": ">=",
+     "val": 6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "mobile",
+       "two-family",
+       "semi"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "setback.side",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "mobile"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "setback.rear",
+     "op": ">=",
+     "val": 5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "3 m for mobile homes"
+    },
+    {
+     "p": "lot.coverage",
+     "op": "<=",
+     "val": 33,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "zone": "Residential (RES)"
+     }
+    },
+    {
+     "p": "building-height",
+     "op": "<=",
+     "val": 10,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "mobile"
+      ],
+      "zone": "Residential (RES)"
+     },
+     "except": "wind turbines and antennas"
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "51",
+   "v": "All development must be above the present 2 metre contour above mean sea level and at least 30 m back from the seashore. Council may allow wharves, slipways, boathouses and the like, and may reduce the setback to no less than 15 m where the building would be founded directly on bedrock. A structure on a site that may flood, erode or be reached by sea level rise must be certified by a professional engineer as safe over a one hundred year horizon.",
+   "q": "All development must be above the current 2 metre above mean sea level contour, and set back at least 30 metres from the seashore",
+   "t": [
+    {
+     "p": "flood-zone.ground-elevation-above-sea-level",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "strictly above the 2 m contour; structures needing direct access to salt water, at council discretion"
+    },
+    {
+     "p": "setback.seashore",
+     "op": ">=",
+     "val": 30,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "15 m where founded directly on bedrock; structures needing direct access to salt water"
+    },
+    {
+     "p": "flood-zone.engineer-certificate",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sites potentially subject to flooding, sea level rise or coastal erosion"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "Schedule C, Residential (RES) uses and table",
+   "v": "The mobile home class is a permitted use in the Residential zone, on the single dwelling standards with a 3 m rear yard. The zone's condition 9 on mobile homes and minimum dwelling dimensions came through as a heading only.",
+   "q": "| 2) Mobile home class |  |  |",
+   "t": [
+    {
+     "p": "mobile-homes",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "mobile"
+      ],
+      "zone": "Residential (RES)"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "38; Schedule C, Residential (RES) uses and condition 2",
+   "v": "Accessory buildings in side or rear yards are a permitted use in the Residential zone; in any other yard they need council's discretionary approval, and never in the part of the front yard directly in front of the dwelling. Accessory buildings on two adjoining properties may be built to the boundary if of fire-resistant construction with a common firewall. Size and height limits, if any, are in a condition whose text did not come through.",
+   "q": "Accessory buildings may (as a discretionary use) be located in areas B and C, but not in area A."
+  },
+  {
+   "s": "damaged-building",
+   "art": "49(3)",
+   "v": "A non-conforming building may not be rebuilt or repaired for the same non-conforming use once 50% or more of its value has been destroyed. A building zoned and used mainly for residential purposes may be repaired or rebuilt, but 'in accordance with the plan and development regulations applicable to that building'. No deadline for repair or demolition is set.",
+   "q": "shall not be reconstructed or repaired for use in the same non-conforming manner where 50% or more of the value of that building, structure or development has been destroyed;",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "residential buildings may be rebuilt, in accordance with the plan and regulations"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "21(4)",
+   "v": "A permit is valid for the period it states, not more than two years; if work has not started it may be renewed.",
+   "q": "A permit is valid for such period, not in excess of two years, as may be stated therein",
+   "t": [
+    {
+     "p": "permit.expires-after",
+     "op": "<=",
+     "val": 2,
+     "unit": "years",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "renewable if work has not started"
+    }
+   ]
+  }
+ ],
+ "notes": "This is a 117-page zoning-type regulation. In the copy read, the text of most zone conditions (accessory buildings, services, mobile homes and minimum dwelling dimensions, fences along streets) came through as headings only, so they are not recorded. Read here: the code and permit sections, accessory buildings (38), non-conforming uses (49), hazards to building (51) and the Residential (RES) zone table. Not recorded: other zones, signs, parking, subdivision design. No rule on swimming pool fences, heat pumps, tiny houses or modular homes was found by search. The regulations have no rule of their own on foundations, concrete block, alarms, sprinklers, party walls, excavation fences or vacant buildings in the parts read."
+}

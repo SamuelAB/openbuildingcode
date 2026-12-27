@@ -1,0 +1,729 @@
+{
+ "key": "QC|coteaudulac",
+ "doc": "Règlement de construction numéro URB 402 (administrative codification)",
+ "adopted": "signed 'Donnée à Coteau-du-Lac, le 1er octobre 2025'",
+ "read_on": "2026-12-25",
+ "pages": 22,
+ "articles": 66,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1, 3.9, 3.37",
+   "v": "No building code is adopted and no edition is named. Article 3.1 says a project must meet the standards of any higher body or government with jurisdiction and lists several provincial acts. The National Building Code is mentioned twice only: foundation materials 'must meet the requirements of the National Building Code', and sites near a road must be protected 'in conformity with Part 8 of the National Building Code'.",
+   "q": "Dans tous les cas, les matériaux doivent répondre aux exigences du *Code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1",
+   "v": "The by-law does not make a building code apply to houses. It gives its own rules (foundations, floor levels, smoke detectors, toilets) and otherwise points to whatever provincial law applies.",
+   "q": "Tout projet formant l'objet d'une demande de permis doit être conforme",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.5, 3.6",
+   "v": "A main construction other than a farm one must stand on one or more distinct lots adjacent to a public road and, inside the urban perimeter, must be connected to the services available along the road. The ground-floor level and the grading must take account of the water and sewer connections and be set in relation to neighbouring main buildings.",
+   "q": "plusieurs lots distincts qui sont adjacents à une voie publique. De plus, à"
+  },
+  {
+   "s": "must-connect",
+   "art": "3.5, 3.31",
+   "v": "Inside the urban perimeter a main construction must be connected to the services available along the public road. A mobile home must be connected to the town water and sewer systems or, where applicable, to a drinking-water source and a septic tank meeting provincial standards; the connection is made under the town's supervision and protected from frost.",
+   "q": "l’intérieur du périmètre d’urbanisation, cette construction principale doit",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "inside the urban perimeter"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.7",
+   "v": "In all zones, basements and cellars are allowed provided their floor level is at least 30 centimetres above the crown of the sewer pipes in place (sanitary and storm), where the sewer connections work by gravity. In other cases a pumping system may be authorized.",
+   "q": "que le niveau de plancher excède d’au moins 30 centimètres la couronne",
+   "n": 30,
+   "t": [
+    {
+     "p": "floor-above-sewer",
+     "op": ">=",
+     "val": 30,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement or cellar floor above the sewer crown, gravity connections"
+     },
+     "except": "a pumping system may be authorized"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.8",
+   "v": "Every building, every extension and every garage must be built on continuous foundations with a suitable footing. This does not apply to mobile homes, rural or farm buildings other than residences, or temporary buildings. An extension of a main building of at most 30 m² may be on piles, stilts or a raft if an engineer's signed report assures the load transfer and frost protection. Piles or stilts are also allowed for cantilevered parts, mobile homes and a three-season veranda. A detached private garage, a multi-purpose pavilion and a detached accessory dwelling unit must rest on a concrete slab or a continuous foundation protected from frost. No foundation is required for any other detached accessory or temporary building.",
+   "q": "doit être construit sur des fondations continues avec empattement",
+   "n": 30,
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "=",
+     "val": "continuous with footing",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "buildings, extensions and garages"
+     },
+     "except": "mobile homes; farm buildings other than residences; temporary buildings; extension up to 30 m² on piles or raft with an engineer’s report; cantilevers; three-season veranda"
+    },
+    {
+     "p": "extension-on-piles.area",
+     "op": "<=",
+     "val": 30,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "extension of a main building on piles, stilts or raft, with an engineer’s report"
+     }
+    },
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "concrete slab",
+      "continuous foundation"
+     ],
+     "applies": {
+      "use": [
+       "garage",
+       "accessory"
+      ],
+      "where": "detached private garage, multi-purpose pavilion, detached accessory dwelling unit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.8",
+   "v": "'A sufficient depth to protect it from frost'; no figure is given. Where the soil's bearing capacity is considered critical, the town may require an engineer's plan of the footing and foundations.",
+   "q": "approprié à une profondeur suffisante pour le protéger de la gelée. Cette"
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.8",
+   "v": "A detached private garage, a multi-purpose pavilion and a detached accessory dwelling unit must rest on a concrete slab or on a continuous foundation with suitable footings, protected from frost. Any other detached accessory or temporary building needs no foundation.",
+   "q": "dans le présent article, aucune fondation n’est exigée.",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "detached accessory buildings other than a private garage, multi-purpose pavilion or accessory dwelling unit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.9",
+   "v": "Not allowed for new work, by a closed list: 'the only materials authorized for the construction of foundations are monolithic concrete poured in place and steel'. One exception: a building existing when the by-law came into force whose foundations are already concrete block may be extended by at most 50 m², once only per building. Piles and stilts may be wood, concrete, stone, steel or a similar material.",
+   "q": "Les seuls matériaux autorisés pour la construction des fondations sont le",
+   "n": 50,
+   "t": [
+    {
+     "p": "foundation-wall.material",
+     "op": "in",
+     "val": [
+      "monolithic concrete poured in place",
+      "steel"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "one extension of at most 50 m² to an existing building already on concrete block"
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "3.10",
+   "v": "The top of the foundation wall must be no less than 0.3 metre and no more than 1.5 metres above the level of the street in front of the building, except where the land naturally drops at least 1.5 metres. No foundation wall may be more than 1.2 metres high above the average ground level on any façade visible from the street. The finished floor level may not differ by more than 0.6 metre from those of neighbouring residences; between two existing buildings it must be near their average.",
+   "q": "supérieure à 1,2 mètre par rapport au niveau moyen du sol, sur toute sa",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "foundation-exposed.height",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "façade visible from the street"
+     }
+    },
+    {
+     "p": "foundation-top.above-street",
+     "op": ">=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "land with a natural drop of at least 1.5 m"
+    },
+    {
+     "p": "foundation-top.above-street",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "land with a natural drop of at least 1.5 m"
+    },
+    {
+     "p": "floor-level.difference-from-neighbours",
+     "op": "<=",
+     "val": 0.6,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "3.11, 3.12",
+   "v": "Any construction that is unoccupied, unfinished, burned or damaged must be properly closed or barricaded. An open foundation with no building permit must be the subject of a building or demolition permit application within 3 months of the building's destruction or the complete stop of work. Any disused or unused foundation or swimming pool must be removed and the land filled. The land of an unoccupied building may never be used for parking.",
+   "q": "Toute fondation ou piscine désaffectée ou non utilisée doit être enlevée et",
+   "n": 3,
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.11",
+   "v": "A construction that is damaged, dilapidated, partly destroyed or has lost at least half its assessed value must be repaired, demolished or closed and barricaded, and the site fully cleaned, within 3 months of a notice from the officer. The owner must secure the premises within 24 hours of a disaster. A construction destroyed or damaged by a disaster, accidental or deliberate, may be rebuilt under this and other by-laws; rebuilding must begin within 18 months of the disaster, and proof of the structure's soundness must be supplied with the application.",
+   "q": "nettoyé dans un délai de trois (3) mois à la suite d’une signification du",
+   "n": 3,
+   "t": [
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.repaired-or-demolished-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the officer’s notice"
+     }
+    },
+    {
+     "p": "damaged-building.rebuild-started-within",
+     "op": "<=",
+     "val": 18,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.13",
+   "v": "Any building whose sloped roof could send snow or ice sliding toward a street, a lane or a private or public parking area must have snow guards solidly fixed to the wall or roof. Any building on or within 3 metres of the street line must have gutters, and the downpipe must come to less than 0.3 metre from the ground.",
+   "q": "garde-neige solidement attaché au mur ou à la toiture, de manière à",
+   "n": 3,
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that could shed snow or ice toward a street, lane or parking area"
+     }
+    },
+    {
+     "p": "gutters",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building on or within 3 m of the street line"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.13",
+   "v": "The by-law does not say where roof water must go. It only requires gutters on a building on or within 3 metres of the street line, with the downpipe ending less than 0.3 metre above the ground.",
+   "q": "des gouttières pour recueillir les eaux de la toiture et la descente d’eau doit",
+   "n": 0.3,
+   "t": [
+    {
+     "p": "downspouts.outlet-height",
+     "op": "<=",
+     "val": 0.3,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building on or within 3 m of the street line"
+     },
+     "except": "strictly less than 0.3 m"
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.14",
+   "v": "New dwellings only: the owner of a new dwelling must install a smoke detector for each dwelling unit and for each storey of any new construction, approved by the Canadian Standards Association. Where several detectors are required in a building they must be electrically linked so that all sound when one does. Nothing is required of existing dwellings by this article.",
+   "q": "Tout propriétaire de nouveau logement doit installer un détecteur de fumée",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each dwelling unit and each storey",
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.interconnected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "where several are required",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.15",
+   "v": "Any chimney or flue projecting from an exterior wall must be covered with a cladding that conforms to the zoning by-law; this also applies to prefabricated flues. The by-law has no other cladding rule.",
+   "q": "Toute cheminée ou toute conduite de fumée faisant saillie à un mur extérieur",
+   "t": [
+    {
+     "p": "cladding.chimney-covered",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.16",
+   "v": "Materials meant to armour or fortify any building against gunfire, explosives, vehicle impact or other assault are forbidden on the whole territory, with no list of exempt uses. Also forbidden: steel protection plates; bulletproof shutters; armoured doors; grilles or metal bars at the entrance, doors or windows, except those of the basement or cellar; laminated (H-6) or other bulletproof glass; and reinforced walls or an observation tower.",
+   "q": "type d’assaut, sont interdits sur l’ensemble du territoire.  Sans restreindre",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "doors and windows above the basement or cellar"
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.16",
+   "v": "A gatehouse, gate, carriage entrance or other installation meant to control or prevent vehicle access to a residential site is prohibited unless the lot of the main building has an area 'of 10,000 square metres' or the residence is more than 50 metres from the right-of-way of the public road.",
+   "q": "à contrôler ou empêcher l’accès des véhicules automobiles à un",
+   "n": 50,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "lot of 10,000 m², or residence more than 50 m from the public road right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "3.16",
+   "v": "On a building whose use is other than commercial or industrial, an image-capture device or night-vision system may be installed and used outside only to capture a scene on the façade of the main building and on one other side of the building. So a house may film its front and one more side. No number of cameras is set.",
+   "q": "système de vision nocturne, ne peut être installé et utilisé à l’extérieur d’un",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras.sides-filmed",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ],
+      "where": "the façade and one other side of the main building"
+     },
+     "except": "commercial and industrial buildings"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.17, 3.18",
+   "v": "Moving a building needs a certificate of authorization, and the officer must first see the state of the house and approve the move. Where the building travels on town streets, a deposit of 1,500 $ and proof of insurance are required; the deposit less the town's costs is returned within thirty days after the land is restored.",
+   "q": "au site proposé, un dépôt de mille-cinq-cents dollars (1500 $) est exigé"
+  },
+  {
+   "s": "other",
+   "art": "3.19, 3.20, 3.21",
+   "v": "Private residences for autonomous seniors: one full bathroom per 3 bedrooms; lever handles on exit doors; one person per bedroom; each bedroom at least 14 m²; a common room of at least 14 m²; a single kitchen; mains-powered, interconnected smoke detectors in the other rooms and an unlinked smoke alarm in every bedroom; emergency lighting in exits; bedroom door sills no higher than 12 mm; non-slip bathroom floors and tubs with 2 grab bars; exit doors at least 0.92 m wide; corridors at least 1.12 m clear; 2 exits on each level with bedrooms; an extinguisher on each storey. Residences of 4 to 9 bedrooms add a fire alarm system to ULC-S524 with a flashing light in each bedroom, 45-minute fire doors on all bedrooms, a heat detector in each bedroom, and (for new construction or renovation) a sound transmission class of at least 36 for walls and 48 for floors between bedrooms and common rooms. Residences of 10 bedrooms or more fall under the provincial Public Buildings Safety Act.",
+   "q": "f. chaque chambre doit avoir une superficie minimale de 14",
+   "t": [
+    {
+     "p": "seniors-residence.bedroom-area",
+     "op": ">=",
+     "val": 14,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence for autonomous seniors"
+     }
+    },
+    {
+     "p": "seniors-residence.exit-door-width",
+     "op": ">=",
+     "val": 0.92,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence for autonomous seniors"
+     }
+    },
+    {
+     "p": "seniors-residence.corridor-width",
+     "op": ">=",
+     "val": 1.12,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence for autonomous seniors"
+     }
+    },
+    {
+     "p": "seniors-residence.bedroom-door-fire-rating",
+     "op": ">=",
+     "val": 45,
+     "unit": "min",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private residence for autonomous seniors with 4 to 9 bedrooms"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.22 to 3.26",
+   "v": "Every building or unit occupied by a commercial or industrial use must have a water meter, supplied, installed and maintained by the town; the owner provides the place and pays for the plumbing needed to receive it. The article does not require meters in houses, though the town 'may have one installed anywhere it believes consumption or use requires it'.",
+   "q": "doit obligatoirement être muni d’un compteur d’eau.",
+   "t": [
+    {
+     "p": "water-meter",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "commercial",
+       "industrial"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "water-fixtures",
+   "art": "3.27",
+   "v": "Every toilet in a new construction or in an extension of the main building must use six litres of water or less. The same applies when toilets are replaced in an existing construction. Taps and shower heads are not covered.",
+   "q": "bâtiment principal doit utiliser six litres d’eau ou moins.",
+   "n": 6,
+   "t": [
+    {
+     "p": "water-fixtures.toilet-flush",
+     "op": "<=",
+     "val": 6,
+     "unit": "L",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new construction, extension of the main building, and replacement toilets"
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.28 to 3.35",
+   "v": "Each mobile-home site needs a level platform designed to carry the home in every season without settling. Hitches and running gear must be removed or hidden, and the skirt closed, within 30 days of placing the unit; the skirt must have a removable panel at least 1 metre wide and 0.60 metre high for access to the water and sewer connections. The ground floor may be at most 1.5 metres above the centre of the street. The area under the home must be covered with asphalt or well-packed gravel, and 'no permanent foundation is authorized'. A mobile home may never be enlarged in any way; it may have one accessory construction, not in front, not over 3 metres high and not used as a dwelling, plus an entrance vestibule of at most 6 m².",
+   "q": "doit être recouverte d’asphalte ou de gravier bien tassé. Aucune fondation",
+   "n": 30,
+   "t": [
+    {
+     "p": "mobile-homes.permanent-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.extension",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     },
+     "except": "an entrance vestibule of at most 6 m²"
+    },
+    {
+     "p": "mobile-homes.ground-floor-above-street",
+     "op": "<=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-closed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.36",
+   "v": "A groundwater well serving 20 people or fewer, with a capacity under 75 m³ per day, must meet the provincial groundwater catchment regulation.",
+   "q": "Tout projet d’ouvrages de captage des eaux souterraines desservant 20"
+  },
+  {
+   "s": "excavation-fence",
+   "art": "3.37",
+   "v": "Any open foundation for which a building permit has been issued must be surrounded by a temporary safety fence at least 1.5 metres high. Any excavation or pool under construction that lets water collect must be fenced the same way.",
+   "q": "été émis, doit être entourée d’une clôture de sécurité temporaire d’une",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "open foundations under permit; excavations and pools under construction that can hold water"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "3.37",
+   "v": "Where work is done within 3 metres of the right-of-way of a road, or where the planning service judges it fitting for public safety, the site must be enclosed and the public protected in conformity with Part 8 of the National Building Code. Every building site must be clean and well kept at all times; after a destruction or demolition the land must be promptly cleared and fully cleaned.",
+   "q": "Lorsque les travaux sont exécutés à moins de 3 mètres de l’emprise d’une",
+   "n": 3,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 3 m of a road right-of-way, or where the planning service requires it"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2, 3.3, 3.4",
+   "v": "The officer may require tests of any material or assembly by an approved laboratory, and tests or check calculations by an architect or engineer where part of a building seems not strong enough, all at the owner's cost; a material that fails may be forbidden.",
+   "q": "Tout essai de matériau doit être fait par un laboratoire approuvé, sous"
+  },
+  {
+   "s": "other",
+   "art": "2.11",
+   "v": "Fines: 300 $ to 1,000 $ for a person and up to 2,000 $ for a company; for a repeat offence 600 $ to 2,000 $ for a person and up to 4,000 $ for a company. Each day of a continuing offence counts separately 'if there is no good faith'.",
+   "q": "peut être inférieure à 300 $ ou supérieure à 1 000 $ si le contrevenant est"
+  }
+ ],
+ "notes": "Read from the administrative codification on the town's site, which warns it has no official value; its table of amendments is empty and the only date in the copy is the signature line, 1 October 2025. It replaces by-law URB 302. The table of contents in the copy is incomplete. Article 3.35 refers to a 'chapter 8' that this by-law does not have. The by-law has no rule of its own on backwater valves, sprinklers, party walls, ceiling heights, guards, insulation, carbon monoxide alarms, outdoor lighting, exterior finish deadlines or factory-built homes."
+}

@@ -1,0 +1,598 @@
+{
+ "key": "QC|saintalphonsedegranby",
+ "doc": "Règlement de construction numéro 374-2017, Municipalité de Saint-Alphonse-de-Granby (copy revised 24 October 2018, with amendment 386-2018)",
+ "adopted": "Adopted 21 March 2017; public notice of coming into force 14 June 2017. Amended by 386-2018 (adopted 10 July 2018, notice 24 October 2018). It replaced by-law 91-176",
+ "read_on": "2026-12-25",
+ "pages": 22,
+ "articles": 49,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "1.4",
+   "v": "No article adopts a building code. Article 1.4 ranks 'the collections of construction standards forming part of this by-law' below the zoning and construction by-laws, but the by-law never names any such collection.",
+   "q": "le règlement de zonage, le règlement de construction et les recueils de"
+  },
+  {
+   "s": "code-houses",
+   "art": "1.9",
+   "v": "The by-law does not make a building code apply to houses. It puts on the owner the whole responsibility of having the work done to the applicable laws and regulations, of having plans signed by a professional where required, and of making sure the soil can bear the building.",
+   "q": "Le propriétaire a l’entière responsabilité d’exécuter ou de faire exécuter tous les travaux",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.1",
+   "v": "Every main building must be built on permanent poured concrete foundations. Concrete piers (sonotubes) or screwed metal piles may serve as the foundation for no more than 50% of the main building's perimeter; porches, carports and lean-tos may also use them. Exempt: farm buildings, sheds of 25 m² or less, garden tool sheds, gazebos, garden pavilions, carports and other small accessory buildings of 25 m² or less. The permit holder must call the inspector to inspect the foundations before backfilling.",
+   "q": "Tout bâtiment principal doit être construit sur des fondations permanentes de béton",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "permanent poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "piers or screw piles for up to 50% of the perimeter; farm buildings"
+    },
+    {
+     "p": "foundation-type.piles-share-of-perimeter",
+     "op": "<=",
+     "val": 50,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.1",
+   "v": "Not listed: the article asks for poured concrete and does not mention concrete block. Block is not prohibited by name.",
+   "q": "comme fondation pour au plus 50% du périmètre du bâtiment principal",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "main building"
+     },
+     "except": "not listed rather than prohibited by name"
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "2.1",
+   "v": "Piers and piles, concrete or metal, must be set at least 1.83 m into the ground and have a polyethylene sleeve. Where rock is less than 1.83 m down they may still be used if special measures against frost are taken, validated by an engineer for a main building. The by-law gives no depth for poured foundation walls.",
+   "q": "doivent être plantés dans le sol à une profondeur minimale de 1,83 m et doivent être munis d’une gaine en polyéthylène",
+   "t": [
+    {
+     "p": "foundation-depth.piles",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "rock at less than 1.83 m, with frost measures validated by an engineer for a main building"
+    }
+   ]
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "2.1",
+   "v": "Inside the urbanisation perimeter, every accessory building larger than 16 m² must be on permanent poured concrete foundations. Elsewhere, accessory buildings of 25 m² or less are exempt from the foundation rule.",
+   "q": "tous les bâtiments accessoires ayant une superficie supérieure à 16 m2 doivent être construits sur des fondations",
+   "t": [
+    {
+     "p": "accessory-foundation",
+     "op": "in",
+     "val": [
+      "permanent poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ],
+      "where": "inside the urbanisation perimeter, building over 16 m²"
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "2.2; 2.9",
+   "v": "Mobile homes, trailers, buses, rail cars or any similar vehicle, or parts of them, may not be used in building any main or accessory building. Dome-shaped constructions (a curved roof on a centred plan with a continuous slope) are prohibited everywhere except for farm purposes in agricultural zones.",
+   "q": "Les constructions en forme de dôme, c’est-à-dire avec un toit galbé de plan centré, à versant continu, sont interdites",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "dome"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "farm purposes in agricultural zones"
+    },
+    {
+     "p": "building-shape.vehicle-or-container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "2.3; 2.4",
+   "v": "Sanitary and storm sewer outlets between a building and the municipal pipes must be the same diameter and material as the municipal pipe at the connection. The trench may not be backfilled before the inspector has inspected and authorised it; otherwise it must be reopened at the holder's cost. Rainwater may not go to the municipal sewers: it must drain to the street ditches.",
+   "q": "doivent être de même diamètre et de même matériau que celles de la Municipalité au point de raccordement"
+  },
+  {
+   "s": "backwater-valve",
+   "art": "2.4",
+   "v": "Every building owner must install a backwater valve (check valve) on the horizontal branches receiving waste water from all fixtures 'on the ground floor', as the text has it, and a shut-off valve on the collector branch receiving waste water from all fixtures in the basement and cellar, including floor drains, sump pits, interceptors and tanks. If they are missing or not kept working, the municipality is not responsible for flood damage from sewer backup.",
+   "q": "Tout propriétaire d'immeuble doit installer une soupape de retenue (clapet de non-retour)",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.5; 2.5.1",
+   "v": "Each assessed property with one or more main buildings must have at least one septic installation unless served by a sanitary sewer, built under the Environment Quality Act, and only one per main building. A septic installation must still be built and working where a composting toilet is installed. Composting toilets are prohibited in accessory buildings except in agricultural zones (A and AR). Added by by-law 386-2018.",
+   "q": "Il ne doit y avoir qu’une (1) seule installation septique par"
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "2.6",
+   "v": "In each dwelling unit a smoke alarm must be installed between the bedrooms and the living areas, and on every storey if the unit has more than one. Alarms must meet standards approved by CSA or ULC. The article says nothing on wiring or interconnection.",
+   "q": "un avertisseur de fumée doit être installé entre les chambres et les aires de séjour",
+   "t": [
+    {
+     "p": "smoke-alarms.per-storey",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "2.7",
+   "v": "Allowed. Every modular, sectional or factory-built residential building must hold a certificate from the Canadian Standards Association.",
+   "q": "Tout bâtiment résidentiel modulaire, sectionnel ou usiné doit être détenteur d'un certificat",
+   "t": [
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "2.8 a), b), f)",
+   "v": "Materials that armour or fortify a building against gunfire, explosives, vehicle impact or other assault are prohibited for buildings used, in whole or part, as lodging, bars, erotic businesses, restaurants, social clubs, assembly places, associations, dwellings (including cottages, mobile homes and trailers), offices not receiving clients, gyms, recreation centres and amusement places. Prohibited for them: steel plates; laminated (H-6) or other bullet-resistant glass; bullet-resistant shutters, unless needed for fire safety; armoured doors; an observation tower; metal grilles or bars at the driveway, doors or windows, except those of the basement or cellar; ballistic materials; and loophole windows. Non-conforming construction had to be rebuilt within six months of the by-law coming into force.",
+   "q": "Habitations incluant chalet, maison mobile, roulotte",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "mobile",
+       "commercial"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "basement or cellar openings"
+    },
+    {
+     "p": "fortification.observation-tower",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "fortification.existing-conform-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.8 c)",
+   "v": "A lamp post taller than 8 m is prohibited on any property. Aimable floodlights of more than 150 watts are limited to two, on a facade or the entrance side of the main or accessory building.",
+   "q": "Un lampadaire d’une hauteur de plus de 8 mètres en prohibé sur toute propriété",
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 8,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "outdoor-lighting.floodlights-over-150w",
+     "op": "<=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.8 d)",
+   "v": "A guardhouse, gate or other installation controlling vehicle access at a lot's driveway is prohibited unless the lot is larger than 10,000 m² or 'it is located' more than 50 m from the front lot line. The paragraph is not limited to residential lots.",
+   "q": "soit d’une superficie de plus de 10 000 mètres carrés ou qu’il soit situé à plus de 50",
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lot over 10,000 m², or located more than 50 m from the front lot line"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.8 e)",
+   "v": "As written, an image-capture device or night-vision system may not be installed or used outside a main or accessory building. The paragraph has no exception and is not limited to the uses listed in paragraph a).",
+   "q": "ne peut être installé ou utilisé à l’extérieur d’un bâtiment principal ou",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the paragraph gives no exception"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.10",
+   "v": "A non-conforming building destroyed involuntarily, become dangerous, or having lost at least half its assessed value must be rebuilt or repaired under the by-laws in force at that time. Even so, one destroyed or damaged beyond 50% of its assessed value by fire, explosion or the like may be rebuilt if work starts within 12 months: on the same foundations, to the same dimensions, without making the non-conformity worse.",
+   "q": "doit débuter dans les douze (12) mois suivants le sinistre",
+   "t": [
+    {
+     "p": "rebuild-to-current-rules.value-lost",
+     "op": ">=",
+     "val": 50,
+     "unit": "% of value",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "may be rebuilt on the same foundations and to the same dimensions if work starts within 12 months"
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "3.1 to 3.3",
+   "v": "Every mobile home must be built on permanent poured concrete foundations. Hitch and running gear must be removed within 30 days of installation. One oil tank at most; drums, barrels and similar containers may not serve as oil tanks.",
+   "q": "Toute maison mobile doit être construite sur des fondations permanentes de béton coulé",
+   "t": [
+    {
+     "p": "mobile-homes.foundation",
+     "op": "in",
+     "val": [
+      "permanent poured concrete"
+     ],
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.running-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "4.1 to 4.5",
+   "v": "The public road may be used for permitted work only with the inspector's authorisation: no more than a third of its width, a free passage for pedestrians (a temporary protective structure where there is danger), trestles or barriers, signs by day and flashing lights by night. Cranes, hoists, site offices and equipment must be removed within 7 days after the work ends. Unused materials may not be burned on site without a permit. A debris container may be kept on the lot during the work. Temporary construction or forestry buildings are exempt from the by-law, must go within 30 days after the work ends and may never be lived in.",
+   "q": "Ces appareils et ouvrages doivent être enlevés dans un délai de sept (7) jours après la",
+   "t": [
+    {
+     "p": "site.equipment-removed-within",
+     "op": "<=",
+     "val": 7,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "5.1 to 5.10",
+   "v": "Demolition, once started, must continue without interruption. Glass is removed first; the building is shored; walls come down storey by storey from the top; floors only after the walls and structure above are gone. Continuous barricades, danger signs and night warning lights are required. Dusty debris must be watered continually; debris may not be dropped from storey to storey but lowered or sent down closed chutes with stop flaps every 8 m. No burning of debris on site. Openings left in neighbours' walls must be filled with masonry and the walls cleaned and rendered. Afterwards the lot is cleared, excavations filled with rot-proof material and covered with at least 15 cm of topsoil finished in grass, or crushed stone for a parking lot.",
+   "q": "le tout recouvert par un minimum de 15 cm de terre arable",
+   "t": [
+    {
+     "p": "demolition.topsoil-thickness",
+     "op": ">=",
+     "val": 15,
+     "unit": "cm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "5.11; 6.5",
+   "v": "After a demolition, the excavation may stay open while a building permit for a new building on the site is valid or applied for, if surrounded by a solid fence at least 2 m high of plywood or equivalent. The cellars, excavations and foundations of a burned, demolished or moved building, or one whose construction is interrupted, must be surrounded within 24 hours by a fence 2 m high.",
+   "q": "doivent être entourées dans les 24 heures suivant",
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "excavation-fence.solid",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation left after a demolition"
+     }
+    },
+    {
+     "p": "excavation-fence.installed-within",
+     "op": "<=",
+     "val": 24,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "6.2",
+   "v": "Any building whose sloped roof can send snow or ice sliding toward a street or lane must have a snow guard solidly attached to the building. Owners, tenants and those in charge may not let snow or ice build up on a building where it can become a danger, and must warn pedestrians when removing it.",
+   "q": "doit être pourvu d’un garde-neige solidement rattaché au bâtiment",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sloped roof that can shed snow or ice toward a street or lane"
+     }
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "6.4",
+   "v": "Any chimney built less than 3.5 m from any other building must have a protective mesh.",
+   "q": "Toute cheminée construite à moins de 3,5 m de tout autre bâtiment doit être munie d'un",
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney less than 3.5 m from another building"
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "6.5",
+   "v": "Where a building is destroyed in whole or part by fire or otherwise and is a danger to public health or safety, the owner must demolish or repair it; the work must start within 90 days of the damage. If the owner does not act within 3 days of the inspector's notice, the municipality may do the protective work at the owner's cost. An unused foundation must be demolished or filled and the lot levelled within 30 days of a notice. Where a building has lost 50% or more of its assessed value, a Superior Court judge may make these orders at the municipality's request.",
+   "q": "Les travaux de réparation ou de démolition doivent commencer dans les",
+   "t": [
+    {
+     "p": "damaged-building.work-started-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "unused-foundation.removed-after",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "counted from the inspector's notice"
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "6.6",
+   "v": "Any construction unoccupied or unfinished for more than six continuous months must be closed or barricaded.",
+   "q": "Toute construction inoccupée ou inachevée depuis plus de six (6) mois continus doit être",
+   "t": [
+    {
+     "p": "vacant-building.closed-or-barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unoccupied or unfinished for more than 6 months"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "6.1; 6.3; 6.7",
+   "v": "Every building must be built so as not to compromise public safety. The inspector may visit places where flammable or toxic materials are kept and require measures against fire and contamination. Signs must be solidly built of new materials; the inspector may require an engineer's certificate for the wall, frame or foundation that carries one.",
+   "q": "Tout bâtiment doit être construit de manière à ne pas compromettre la sécurité publique"
+  }
+ ],
+ "notes": "Read in full from the municipality's 22-page copy, revised 24 October 2018 (text taken with pdftotext). The link on file was dead after the town moved its website; the same by-law was found on the town's new document store. The text does not name the regional county. The by-law has no rule on sump pumps, downspouts, carbon monoxide alarms, sprinklers, party walls, wood stoves, radon, insulation, ceiling height, guards, cladding, minimum house size or street numbers."
+}

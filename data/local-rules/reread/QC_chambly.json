@@ -1,0 +1,375 @@
+{
+ "key": "QC|chambly",
+ "doc": "Règlement de construction de la Ville de Chambly, numéro 2017-1356 (with amendments 01A of 2018, 02A of 2019 and 03A of 2022)",
+ "adopted": "6 June 2017; in force 14 March 2018; last amendment in force 13 July 2022",
+ "read_on": "2026-12-25",
+ "pages": 19,
+ "articles": 39,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "17",
+   "v": "The National Building Code 2010 with the Quebec modifications is part of the by-law and applies from 1 January 2019. Before that, to 31 December 2018, the 2005 edition applied. No clause brings in later amendments.",
+   "q": "publication et ces modifications s’appliquent à compter du 1",
+   "n": 2010,
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "NBC 2010 with Quebec modifications",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "17, 15",
+   "v": "The code is made part of the by-law with no limit by building type, so houses are covered. The city states that it does not undertake to inspect every site to attest that construction meets the by-law and the codes, and that the officer is not a consultant for plans or site supervision.",
+   "q": "La Ville de Chambly ne s’engage pas à assurer une surveillance par fonctionnaire désigné de",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "18",
+   "v": "A new residential main building, or an addition to a single-family house, may only be built on a foundation wall of concrete poured in place. Exceptions for a part of a new single-family house or an addition: in the front yard, up to 6 m² on a solid concrete footing and formwork; in side yards, on piles or piers up to 20% of the main building's footprint (attached garage included) and 20 m², ground floor and one storey only; in the rear yard, on piles or piers up to 45% of the footprint, one or two storeys. Piers and the space under the floor must be hidden by a screen. An engineer must sign the foundation plans when the rear part on piles exceeds 20% of the footprint or has a second storey. A mobile home in a mobile home park is exempt. A non-residential main building may use another foundation with plans signed by an engineer.",
+   "q": "ne peut se faire que sur un mur de fondation en béton coulé sur place",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "foundation wall of concrete poured in place"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new residential main building, or addition to a single-family house",
+      "new_only": true
+     },
+     "except": "mobile homes in a mobile home park; front part up to 6 m²; side parts on piles up to 20% and 20 m²; rear parts on piles up to 45%"
+    },
+    {
+     "p": "foundation-type.rear-part-on-piles-share",
+     "op": "<=",
+     "val": 45,
+     "unit": "% of footprint",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "rear yard"
+     }
+    },
+    {
+     "p": "foundation-type.side-part-on-piles-area",
+     "op": "<=",
+     "val": 20,
+     "unit": "m2",
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "side yard"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "18",
+   "v": "Not named, but ruled out for new homes: the foundation wall must be concrete poured in place.",
+   "q": "Tout nouveau bâtiment principal résidentiel ou tout agrandissement d’une habitation unifamiliale",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "new residential main building",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-exposed",
+   "art": "18",
+   "v": "The outside faces of any foundation wall above ground must be parged or given another suitable finish. Where the wall rises more than 100 cm above the ground it must be covered with the exterior cladding materials the zoning by-law allows for residential and commercial buildings.",
+   "q": "fondation excède de plus de cent (100) centimètres le niveau du sol, il doit être recouvert de",
+   "n": 100,
+   "t": [
+    {
+     "p": "foundation-exposed.uncladded",
+     "op": "<=",
+     "val": 1.0,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "19",
+   "v": "A building for raising fur animals must have mechanical ventilation that gathers stale air into a duct connected to a treatment process with a biological or plant filter.",
+   "q": "Tout bâtiment destiné à l'élevage des animaux à fourrure doit être muni d'un système de"
+  },
+  {
+   "s": "fortification",
+   "art": "20",
+   "v": "For any building it is forbidden to use or keep materials to armour or fortify it against gunfire, explosives or vehicle impact; to install steel protection plates, bulletproof shutters, or doors specially reinforced against gunfire; and to install metal grilles or bars at an entrance, doors or windows other than those of a basement or cellar. These do not apply to banks and banking (use 611) or to the 'preventive function and related activities' (use 672). A non-conforming construction had to be rebuilt or repaired within 6 months of the by-law's coming into force. In the scraped text the heading of the exemptions paragraph (2°) is missing, though its content is there.",
+   "q": "d'installer ou de maintenir des grillages ou des barreaux de métal, que ce soit à",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "banks (use 611); preventive function (use 672)"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "basement and cellar openings; uses 611 and 672"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "20 1° f)",
+   "v": "Under the fortification article, installing surveillance cameras or night-vision systems is forbidden 'for any building'. The exemptions are banks (use 611), the preventive function (use 672), and commercial or industrial establishments where goods or equipment are stored. Read literally, a home may not have a surveillance camera; the text sets no number, height or direction.",
+   "q": "d'installer des caméras de surveillance et/ou des systèmes de vision nocturne",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     },
+     "except": "banks; preventive function (use 672); commercial or industrial establishments storing goods or equipment"
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "20 1° g)",
+   "v": "A guardhouse, gate, carriage gate or other device to control or block vehicles at a property's driveway is forbidden unless the lot of the main building is larger than 10,000 m². The exemption for banks and use 672 covers sub-paragraphs a) to f) only, so it does not reach this one.",
+   "q": "moins que le terrain sur lequel est érigé le bâtiment principal soit d'une superficie de",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "lots larger than 10,000 m²"
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "21",
+   "v": "A building destroyed by decay, fire or any other cause must be properly barricaded to prevent accidents. No time limit to repair or demolish is given.",
+   "q": "être adéquatement barricadé afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "damaged-building.barricade",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "22",
+   "v": "Any unoccupied or unfinished building must be properly closed and barricaded. No waiting period is given.",
+   "q": "Tout bâtiment inoccupé ou inachevé doit être adéquatement clos et barricadé",
+   "t": [
+    {
+     "p": "vacant-building.closed",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "23",
+   "v": "No later than 5 days after demolition the lot must be cleared and left clean. Demolition materials must go to an approved site, and the applicant must supply a copy of the agreement with that site. Excavations may not be filled with household waste, wood, trees or branches, demolition materials other than stone, brick or concrete, or refuse.",
+   "q": "Au plus tard 5 jours après la fin des travaux de démolition d'un bâtiment ou d'une partie de",
+   "t": [
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 5,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "24, 26, 27, 28, 30",
+   "v": "No site fence is required. Anyone starting construction must put a container on the site from the start for debris, and replace it when it is 90% full. Temporary use of the street may not exceed one third of its width or the width of the lot, for at most 7 days in a row, with lights from sunset to sunrise and a temporary pedestrian passage; the street must be restored within 5 days of the end of work.",
+   "q": "un conteneur sur le site même afin d'entreposer les détritus",
+   "t": [
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site.street-use-days",
+     "op": "<=",
+     "val": 7,
+     "unit": "days in a row",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "31",
+   "v": "A backwater valve must be installed on horizontal branches that receive wastewater from all fixtures in basements and cellars, including floor drains, sump pits, interceptors, tanks and all other traps, and on branches that receive rainwater from outside surfaces lower than the surrounding ground and next to the building, such as garage ramps, outside entrances and foundation drains. No liability clause and no rule for existing buildings are stated.",
+   "q": "Une soupape de retenue doit être installée sur les branchements horizontaux recevant les eaux",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "branches serving basement fixtures and low outside surfaces"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "32",
+   "v": "Runoff from a development plan, a new main building, an addition or a change to a site's drainage may not exceed an authorized release rate: 11 litres per second for a site of 1,100 m² or less; 11 litres per second per hectare (or the pre-development rate calculated by an engineer) for a development plan; 12.9 litres per second per hectare for industrial buildings on three named streets; and a formula for larger sites, which the scraped text shows garbled. Above the rate, a flow control device must hold back on the private lot the excess from a 1-in-50-year rain, using the Saint-Hubert airport rainfall curves.",
+   "q": "Pour un emplacement plus petit ou égal à 1 100 mètres carrés",
+   "t": [
+    {
+     "p": "stormwater.release-rate",
+     "op": "<=",
+     "val": 11,
+     "unit": "L/s",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "site of 1,100 m² or less",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "33",
+   "v": "A sump pump is required for every new residential construction. Nothing is said about where it discharges.",
+   "q": "Une pompe d'assèchement est exigée pour toute nouvelle construction résidentielle",
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "35, 36",
+   "v": "Fines run from 100 $ to 1,000 $ for a person and 300 $ to 2,000 $ for a company on a first offence, rising for later ones. The officer may give written notice to comply within 5 days; after that each day is a separate offence.",
+   "q": "100 $ et d’au plus 1 000 $, lorsqu’il s’agit d’une personne physique"
+  }
+ ],
+ "notes": "The by-law has no rule of its own on foundation depth, downspouts, party walls, smoke alarms, sprinklers, wood stoves, excavation fences, mobile home installation, factory-built homes, toilets or minimum house size. The runoff formula for sites over 1,100 m² could not be read reliably from the scraped text and is not recorded as a test."
+}

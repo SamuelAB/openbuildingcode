@@ -1,0 +1,834 @@
+{
+ "key": "QC|saintpierrelesbecquets",
+ "doc": "Règlement de construction 2011-161 (as amended by by-law 2016-203)",
+ "adopted": "Adopted 4 June 2012, in force 28 June 2012; amendment 2016-203 in force 11 May 2017",
+ "read_on": "2026-12-25",
+ "pages": 26,
+ "articles": 62,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "4, 9, 18",
+   "v": "No building code is adopted. Work must follow this by-law 'including the provisions of any code annexed to it', and the only texts made part of it are the provincial regulations on wastewater from isolated dwellings and on groundwater catchment. The owner has full responsibility for doing the work according to the applicable laws and the construction codes in force, and a permit and the official's visits are not an attestation of conformity with them.",
+   "q": "interprétées comme constituant une attestation de la conformité de tel permis, approbation et",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "none adopted",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "the owner is made responsible for the construction codes in force"
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "18",
+   "v": "No building code is applied to houses by the municipality. Meeting the construction codes in force is left to the owner, who must also make sure the soil's bearing capacity is sufficient and have plans signed by a professional where the law requires.",
+   "q": "construction requis selon les exigences des lois et règlements applicables à ces travaux, ainsi",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "26",
+   "v": "Every new main building must be entirely erected on continuous, permanent foundations of stone, concrete, concrete blocks or other materials certified for that use by a body accredited by the Standards Council of Canada or the Bureau de normalisation du Québec, except: a gallery; a glass sunroom; a mobile home; a residence in a resort (villégiature) zone. An enlargement of a main building, or of a secondary building attached to it, must have a foundation equivalent to that of the existing part. Piles are not mentioned.",
+   "q": "Tout nouveau bâtiment principal doit être complètement érigé sur des fondations continues et",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "continuous stone",
+      "continuous concrete",
+      "continuous concrete block",
+      "certified materials"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main buildings",
+      "new_only": true
+     },
+     "except": "galleries, sunrooms, mobile homes, residences in a resort zone"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "26, 27",
+   "v": "Concrete block foundations are allowed for a new main building, by name. In a flood zone they are prohibited.",
+   "q": "permanentes de pierre, de béton, de blocs de béton ou d’autres matériaux certifiés pour cet usage",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main buildings outside flood zones"
+     }
+    },
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zones"
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "27",
+   "v": "Building or rebuilding in a flood zone: no opening (window, basement window, garage door and the like) below the 100-year flood level; where there is no concrete cellar or basement, no ground floor below that level; the outer vertical face of foundations below the flood level covered with a rubberized asphalt waterproofing membrane at least 1.6 mm thick, and the foundation floor built on a base slab covered with the same membrane; concrete of 20,000 kPa at 7 days and 27,000 kPa at 28 days for the whole foundation; concrete block foundations prohibited; reinforcement to resist the hydrostatic pressure of a 100-year flood; structure and foundation heavy enough to resist uplift; a check valve on the main drain; a pump of at least 151 litres per minute (for a residence of about 8 m by 13 m); structures below the 100-year level approved by a member of the Ordre des ingénieurs du Québec.",
+   "q": "5e le béton utilisé pour l’ensemble de la fondation doit avoir une résistance en compression de",
+   "n": 151,
+   "t": [
+    {
+     "p": "flood-zone.openings-below-flood-level",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.pump-capacity",
+     "op": ">=",
+     "val": 151,
+     "unit": "L/min",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.concrete-strength-28-days",
+     "op": ">=",
+     "val": 27000,
+     "unit": "kPa",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.membrane-thickness",
+     "op": ">=",
+     "val": 1.6,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zones"
+     }
+    },
+    {
+     "p": "flood-zone.engineer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "structures below the 100-year flood level",
+      "zone": "flood zones"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "27 (9)",
+   "v": "Required only in a flood zone: each construction must have a pump able to evacuate at least 151 litres per minute.",
+   "q": "9e chaque construction doit être équipée d’une pompe d’une capacité minimale d’évacuation de",
+   "n": 151,
+   "t": [
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "flood zones"
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "24, 25",
+   "v": "No list of permitted or banned cladding in this by-law. Exterior wood surfaces must be protected by paint, stain, varnish or another coating not prohibited by this by-law or the zoning by-law; exterior metal surfaces by paint or another such coating. Exterior surfaces must be kept uniform in appearance, not stripped of their covering or weather protection, and undamaged.",
+   "q": "Les surfaces extérieures en bois de construction doivent être protégées par de la peinture, de la",
+   "t": [
+    {
+     "p": "cladding.wood-and-metal-protected",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "28",
+   "v": "Forbidden for insulating a building: urea formaldehyde foam; sawdust; wood shavings; newspaper and other paper, except paper-fibre or cellulose materials certified as thermal insulation by a body accredited by the Standards Council of Canada or the Bureau de normalisation du Québec; polystyrene granules. No insulation value is set.",
+   "q": "Il est interdit d’utiliser les matériaux suivants pour l’isolation d’un bâtiment :",
+   "t": [
+    {
+     "p": "insulation.banned-materials",
+     "op": "in",
+     "val": [
+      "urea formaldehyde foam",
+      "sawdust",
+      "wood shavings",
+      "uncertified paper",
+      "polystyrene granules"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "31",
+   "v": "In serviced sectors: rain water from a building's roof carried by gutters and a downspout must be discharged on the surface at least 1.5 metres from the building, so that it does not seep into the foundation drain.",
+   "q": "d’un tuyau de descente doivent être déversées en surface à au moins 1,5 mètre du bâtiment, de",
+   "n": 1.5,
+   "t": [
+    {
+     "p": "downspouts.distance-from-foundation",
+     "op": ">=",
+     "val": 1.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sectors served by municipal services"
+     }
+    },
+    {
+     "p": "downspouts.discharge-to",
+     "op": "in",
+     "val": [
+      "ground surface"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sectors served by municipal services"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "32, 33",
+   "v": "In serviced sectors: a building's wastewater system, including water from floor drains, retention pits, interceptors, tanks and floor traps, must have a backwater valve on the secondary branch that ties the building to the main pipe. Plugging a floor drain with a threaded plug does not release the owner from the duty. Valves must be cleaned and kept working; on default the municipality is not liable for damage from sewer backup. Every new construction connected to a water system, municipal or private, must also have a backflow preventer against cross-connection.",
+   "q": "être muni d’un clapet anti-retour installé sur le branchement secondaire qui relie le bâtiment à la",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "sectors served by municipal sewer"
+     }
+    },
+    {
+     "p": "water-service.backflow-preventer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new constructions on a water system",
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "29, 30",
+   "v": "Building or altering a drinking water well must conform to the provincial regulation on groundwater catchment, and a septic installation to the provincial regulation on wastewater from isolated dwellings.",
+   "q": "La construction ou la modification d’une installation septique doit être conforme aux dispositions du"
+  },
+  {
+   "s": "damaged-building",
+   "art": "34, 36",
+   "v": "Any building destroyed in whole or part, any building that is a danger to people, and any building that has lost at least half its value on the standardized assessment roll, not counting foundations, must be demolished or rebuilt in conformity with this by-law and the zoning by-law. Even so, it may be rebuilt on its original foundation, whatever the loss of value, if the foundation is intact and an engineer's signed attestation confirms its structural integrity and capacity to carry the new building. A building without sufficient stability, or dangerous because of physical defects, is declared unfit and must be demolished or repaired. Damaged, dilapidated or partly destroyed buildings must be repaired or demolished and the site completely cleaned within six months.",
+   "q": "Les bâtiments endommagés, délabrés ou partiellement détruits devront être réparés ou démolis et le",
+   "n": 6,
+   "t": [
+    {
+     "p": "damaged-building.rebuilt-or-demolished-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "35",
+   "v": "The owner of a building destroyed in whole or part, or in such a state that it is a danger to people, must, within 48 hours of a notice from the municipality, bar access to it with a fence 1.2 metres high and, where needed, by closing the building's openings.",
+   "q": "pour les personnes doit, dans un délai de 48 heures d'un avis de la municipalité, interdire l’accès à ce",
+   "n": 48,
+   "t": [
+    {
+     "p": "damaged-building.secured-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "from the municipality's notice"
+     }
+    },
+    {
+     "p": "damaged-building.fence-height",
+     "op": "=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "21",
+   "v": "After a demolition or a building move: the lot cleared of all debris no later than 48 hours after the work ends; unused foundations and excavations filled and levelled within 90 days and barricaded meanwhile; existing foundations that will carry a new construction fenced at least 1.2 metres high for at most 6 months, after which they must be filled. No debris may be dropped or piled within 2 metres of an adjacent lot or on the public road; demolition materials may not be burned on site and must go to an authorized disposal site.",
+   "q": "doivent être entourées d'une clôture d'au moins 1,2 mètre de hauteur afin de prévenir tout",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations kept for a new construction after a demolition or move"
+     }
+    },
+    {
+     "p": "excavation-fence.foundation-kept",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "after a demolition or move"
+     }
+    },
+    {
+     "p": "excavation-fence.filled-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "unused foundations after a demolition or move"
+     }
+    },
+    {
+     "p": "demolition.site-cleared-within",
+     "op": "<=",
+     "val": 48,
+     "unit": "hours",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "mobile-homes",
+   "art": "37 to 40",
+   "v": "All visible transport, hitching or running gear must be removed within 30 days of the mobile home being set in place, unless it is permanent. Unless set on a foundation as for a main building, a mobile home must stand on a prepared area of asphalt or gravel at least as large as the home, resting on piers, steel posts or concrete blocks; on concrete blocks, a platform must be laid under the whole home to carry the greatest expected load in every season. The chassis must be fixed to the foundation or, on piers, tied to anchors solidly fixed in the ground, installed as the manufacturer indicates, so the home cannot move in the wind. The underside of the chassis may be at most 1.2 metres above finished ground. Within six months of installation a skirt must close the space around the home, with an access hatch to the water and sewer connections, painted, stained, varnished or clad in an authorized material.",
+   "q": "Dans les six (6) mois suivant l’installation de la maison mobile, une jupe doit être installée au",
+   "n": 6,
+   "t": [
+    {
+     "p": "mobile-homes.anchored",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.skirt-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.foundation-height",
+     "op": "<=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    },
+    {
+     "p": "mobile-homes.transport-gear-removed-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "mobile"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "4",
+   "v": "Not restricted. Installing a mobile home, a modular house or a prefabricated house is listed among the works that must follow the by-law, with no certification rule and no ban.",
+   "q": "d’une maison mobile, d’une maison modulaire ou d’une maison préfabriquée de même que",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "41, 42",
+   "v": "Using and assembling building materials to armour a building, in whole or part, against firearm projectiles and explosions is forbidden: laminated (H-6) or other bullet-proof glass in windows and doors; steel protection shutters, openwork or solid, inside or outside; armoured steel doors or doors specially reinforced; interior or exterior walls or an observation tower in reinforced or unreinforced concrete, armoured steel or specially reinforced. Authorized only: where the National Building Code or the Quebec Construction Code requires it as a safety measure; where justified by the nature of the activities in the building or the value of the heritage it holds; and for listed uses (correctional centres, government and public bodies, electrical substations, computer and telecommunication installations, makers, stores and sellers of dangerous, explosive or radioactive materials, financial institutions and exchange offices but not pawn or consignment businesses, jewellery and goldsmith industry). A protection against break-in may be installed in a window, door or other opening, using only steel bars of at most 10 mm diameter or a wrought or welded iron assembly; in a bedroom window it must be movable so the window can be fully cleared for escape, and unlock and open from inside without special knowledge. No deadline for existing buildings is stated.",
+   "q": "1e des barreaux d’acier d’un diamètre d’au plus 10 mm ;",
+   "n": 10,
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where a code requires it, where the activities or heritage justify it, and for the listed public, financial and hazardous-material uses"
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "steel bars of at most 10 mm or wrought iron only; openable from inside in a bedroom window"
+    },
+    {
+     "p": "fortification.window-bar-diameter",
+     "op": "<=",
+     "val": 10,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "41",
+   "v": "The by-law has no rule on surveillance cameras. Its fortification articles list glass, shutters, doors, walls, towers and window bars only.",
+   "q": "2e l’installation de volets de protection en acier ajourés ou opaques à l’intérieur ou à l’extérieur du",
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "43, 45",
+   "v": "Each dwelling of a multi-unit residence must be reached by a private main entrance leading directly outside or to a common passage or vestibule, without crossing another dwelling or suite. A dwelling in a building other than residential must have its own outside entrance, all the rooms and fittings needed to live in it, and a floor level with or above the floor of the non-residential part.",
+   "q": "Chaque logement d’une habitation collective doit être accessible par une entrée principale privée qui",
+   "t": [
+    {
+     "p": "dwelling.separate-entrance",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "44, 52",
+   "v": "For a separate dwelling laid out in the basement of a residential building: clear height between floor and ceiling of at least 2.4 metres, free of any obstruction, with at least one third of that height above the average level of the adjacent ground; its own outside entrance; all rooms and fittings needed. In a private seniors' residence: 2.4 metres in bedrooms, dining rooms and kitchens, and 2.13 metres in bathrooms, toilets, laundry areas, corridors, vestibules and other finished rooms. No ceiling height is set for other dwellings.",
+   "q": "3e la hauteur minimale dégagée de toute obstruction entre le plancher et le plafond doit être d'un",
+   "n": 2.4,
+   "t": [
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "a separate dwelling in a basement"
+     }
+    },
+    {
+     "p": "basement-dwelling.height-above-ground",
+     "op": ">=",
+     "val": 33.3,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "a separate dwelling in a basement"
+     },
+     "except": "at least one third of the clear height"
+    },
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private seniors' residence: bedrooms, dining rooms, kitchens"
+     }
+    },
+    {
+     "p": "ceiling-height",
+     "op": ">=",
+     "val": 2.13,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private seniors' residence: bathrooms, corridors and other finished rooms"
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "44, 46, 47, 53",
+   "v": "For a separate basement dwelling: at least one window per room (kitchen, living room and bedroom), with total window area at least 10% of the dwelling's floor area. In a rooming house or a tourist home (gîte), every rented room must have at least one window that opens. In a private seniors' residence, each bedroom must have glazing of 10% of the area served and at least one outside window opening from inside without tools or special knowledge, with a clear opening of at least 0.56 m² and no dimension under 800 mm; dining, living and kitchen areas need 15% and a clear opening of at least 1.5 m² with no dimension under 900 millimetres. No rule for bedrooms of ordinary houses.",
+   "q": "5e le nombre minimum de fenêtres est de une par pièce (cuisine, salon et chambre) et la",
+   "n": 10,
+   "t": [
+    {
+     "p": "bedroom-window",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each room of a separate basement dwelling"
+     }
+    },
+    {
+     "p": "bedroom-window.total-area-share",
+     "op": ">=",
+     "val": 10,
+     "unit": "%",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "a separate basement dwelling, share of its floor area"
+     }
+    },
+    {
+     "p": "bedroom-window.opening-area",
+     "op": ">=",
+     "val": 0.56,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "bedrooms of a private seniors' residence"
+     }
+    },
+    {
+     "p": "bedroom-window.opening-min-dimension",
+     "op": ">=",
+     "val": 800,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "bedrooms of a private seniors' residence"
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "46, 47",
+   "v": "Only for two uses: in a rooming house run as a secondary use of a residential building, every rented room must have a smoke detector and each storey a fire extinguisher; in a tourist home (gîte), every rented room must have a smoke detector and each storey a chemical extinguisher. Nothing is set for ordinary dwellings.",
+   "q": "1e toute chambre utilisée dans le cadre de cet usage doit être équipée d’un détecteur de fumée ;",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "each rented room of a rooming house or tourist home"
+     }
+    },
+    {
+     "p": "fire-extinguisher.per-storey",
+     "op": ">=",
+     "val": 1,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "rooming houses and tourist homes"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "46, 47",
+   "v": "A rooming house must have at least one bathroom, then one more for every four additional rooms, and at least one barrier-free toilet room. In a tourist home, no room is allowed in a basement or cellar or above the second storey unless the floor area has at least two exits.",
+   "q": "4e une maison de chambres doit être pourvue d’au moins une salle de bain, puis d’une salle de",
+   "t": [
+    {
+     "p": "tourist-home.exits-per-floor",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "commercial"
+      ],
+      "where": "tourist homes with rooms in a basement or above the second storey"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "56",
+   "v": "Only in a private seniors' residence: bedrooms may not be laid out in the basement unless the floor area has two direct exits to the outside or sprinklers are present in the basement. No sprinkler rule for houses.",
+   "q": "Il est interdit d’aménager des chambres au sous-sol, sauf si l’aire de plancher possède deux (2)",
+   "t": [
+    {
+     "p": "sprinklers",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "private seniors' residence with basement bedrooms"
+     },
+     "except": "two direct exits to the outside are accepted instead"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "47.1 to 58",
+   "v": "Private seniors' residences, in addition to the provincial Safety Code for such residences: at least one toilet room per 5 bedrooms, one of them barrier-free; at least one bathroom; at least a bedroom, dining room, kitchen and living area; minimum areas of 12 m² for a bedroom (not counting the wardrobe), 2.3 m² for a toilet room, 2.8 m² for a bathroom, 4.2 m² for a kitchen, and 1.7 m² per bedroom for the dining room (at least 6 m²) and for the living area (at least 10 m²); service rooms separated from the rest of the building by a fire separation of at least one hour; an exhaust fan of at least 25 L/s in the bathroom or toilet room; evacuation stairs and corridors kept clear, with no storage furniture; exit accesses that do not cross another dwelling, a service room or another resident's room; at least two exits per floor area.",
+   "q": "Les locaux techniques doivent être isolés du reste du bâtiment par une séparation coupe-feu d’au",
+   "t": [
+    {
+     "p": "seniors-residence.room-area",
+     "op": ">=",
+     "val": 12,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "institutional"
+      ],
+      "where": "bedrooms of a private seniors' residence"
+     }
+    },
+    {
+     "p": "seniors-residence.exits-per-floor",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "institutional"
+      ]
+     }
+    },
+    {
+     "p": "seniors-residence.bathroom-fan",
+     "op": ">=",
+     "val": 25,
+     "unit": "L/s",
+     "applies": {
+      "use": [
+       "institutional"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "19, 20, 22, 23",
+   "v": "Building sites: equipment and unused materials must be removed as soon as they are no longer needed; the owner and the person in charge must not tolerate any danger to health or safety on or near the site. Utilities must be told before a demolition or move, and connecting to or disconnecting from municipal sewer and water needs the municipality's authorization. The municipality may allow temporary storage of materials on the public road where there is no other possibility, with passage kept free, a fence with a posted notice, immediate cleaning and full liability on the owner and contractor.",
+   "q": "Ces équipements et les matériaux non utilisés doivent être enlevés du site dès qu'ils ne sont plus"
+  }
+ ],
+ "notes": "Read from the copy on the municipality's site, which shows the 2017 amendment. Infractions and fines, and the official's powers, are in the permits and certificates by-law 2011-162, and definitions in zoning by-law 2011-159, neither read here. Several area figures in article 51 lost their unit marks in the copy read; they are recorded as square metres where the table says so, and the 'minimum dimension of 2.9 metres' lines are not recorded because the copy does not show whether a length or an area is meant. The by-law has no rule of its own on carbon monoxide alarms, party walls, guards, wood stoves, pool fences, cameras, driveway gates, outdoor lighting, radon, street numbers, house size or a deadline to finish the exterior."
+}

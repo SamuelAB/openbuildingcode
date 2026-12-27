@@ -1,0 +1,409 @@
+{
+ "key": "QC|labrecque",
+ "doc": "Règlement de construction no 302-07, Municipalité de Labrecque",
+ "adopted": "No adoption or coming-into-force date on the copy read; the mover, seconder and certificate of conformity are left blank",
+ "read_on": "2026-12-25",
+ "pages": 17,
+ "articles": 40,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1",
+   "v": "Named but not enforced by the municipality. The by-law lists laws and codes that 'are applicable, by the authority provided within' them: the Quebec Construction Code, Chapter 1, Building, and amendments in force (no edition year); the National Fire Code of Canada 1995; the national farm building code; the Environment Quality Act; the public buildings safety Act; CSA standards; the plumbing and electrical codes in force; labour and occupational safety Acts; a July 1980 practical guide on the safe use and installation of wood-heating appliances; the petroleum products Act; and the building energy conservation Act. A building permit does not relieve the holder from meeting provincial and federal laws, for which the municipality gives itself neither the power nor the duty to have them applied.",
+   "q": "pour lesquels la Municipalité ne se donne ni le pouvoir, ni le devoir de les faire appliquer",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code, Chapter 1 – Building, with amendments in force (no year named); applicable by the authority in the code itself, not enforced by the municipality",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "2.1",
+   "v": "Named but not enforced. The Construction Code is listed as applicable 'by the authority provided within' it; the municipality says it has neither the power nor the duty to apply provincial laws and regulations. Nothing in the by-law makes the code apply to houses the provincial code exempts.",
+   "q": "sont applicables, par l’autorité prévue à l’intérieur de ces lois, règlements et codes"
+  },
+  {
+   "s": "wood-stoves",
+   "art": "2.1 11°",
+   "v": "No rule of its own. The list of applicable documents includes a practical guide on the safe use and installation of wood-heating appliances, dated July 1980, from the provincial fire prevention directorate.",
+   "q": "le guide pratique sur l’usage et l’installation en sécurité des appareils de chauffage au bois – juillet 1980"
+  },
+  {
+   "s": "must-connect",
+   "art": "1.9.1, 1.9.2, 3.4",
+   "v": "Buildings on lots inside the urban perimeter must be connected to the public sewer, except those on lots along listed streets (Route Labrecque at the south end of the perimeter, Rue Lemieux except its north end, Rang 9 ouest, Rue Industrielle, Rue des Forestiers, and the south end of Rue Principale), which must be connected to a conforming septic installation. Buildings outside the urban perimeter must be connected to a conforming septic installation.",
+   "q": "devront être raccordés au réseau public d’égout",
+   "t": [
+    {
+     "p": "must-connect.public-sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "inside the urban perimeter"
+     },
+     "except": "lots along the listed streets, which need a conforming septic installation"
+    },
+    {
+     "p": "must-connect.septic",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "outside the urban perimeter"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "1.14",
+   "v": "The building inspector and assistants may, on showing identification, enter construction sites and buildings at any time to check that municipal and provincial rules are respected; they may require corrections within set times or order all work suspended, have a building evacuated where its state endangers the life or health of residents, and, for dilapidated unoccupied buildings judged dangerous, start legal proceedings to make the building safe or obtain its demolition after an inspection notice.",
+   "q": "de pénétrer en tout temps sur les sites de construction, à l'intérieur de bâtiments et édifices afin de s'assurer que les réglementations municipales et provinciales en vigueur sont respectées"
+  },
+  {
+   "s": "building-shape",
+   "art": "2.2",
+   "v": "In every sector, arranging materials to make any building in the shape of an animal or a fruit, or tending by its shape to symbolize one, is forbidden.",
+   "q": "tout bâtiment de forme d'animal, de fruit, ou tendant par sa forme à symboliser un animal ou un fruit est interdit",
+   "t": [
+    {
+     "p": "building-shape",
+     "op": "not-in",
+     "val": [
+      "animal",
+      "fruit"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "2.2, 3.2",
+   "v": "Prohibited materials everywhere: paper and cardboard-board imitating stone, brick or other natural materials; tar or mineralized paper and similar; non-architectural sheet metal, on main buildings only; wood panels (plywood), painted or not; artificial stone imitating natural stone; painted imitations of stone or brick, except engraved boards or embossed sheet metal of old or traditional make; urethane foam. The article says 'the use' of these materials is prohibited without saying 'as exterior cladding'. In recreation-tourism and extensive-recreation sectors, buildings must be clad in a proportion of about 50% with one or more of: natural wood, pressure-treated wood, stucco or similar, brick, stone or granite, Canexel, fibre cement; farm buildings in the permanent agricultural zone and buildings tied to hydro-electric operations are exempt.",
+   "q": "les constructions de bâtiments ou édifices devront être revêtus d'un ou plusieurs des matériaux suivants et ce, dans une proportion d'environ 50%",
+   "n": 50,
+   "t": [
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "paper or cardboard imitating natural materials",
+      "tar or mineralized paper",
+      "non-architectural sheet metal (main buildings)",
+      "plywood panels",
+      "artificial stone imitating natural stone",
+      "painted imitation of stone or brick",
+      "urethane foam"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cladding.listed-materials-share",
+     "op": ">=",
+     "val": 50,
+     "unit": "% (approximately)",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "zone": "recreation-tourism and extensive-recreation sectors"
+     },
+     "except": "farm buildings in the permanent agricultural zone; hydro-electric buildings"
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "2.2.1",
+   "v": "The by-law does not prescribe a foundation type. It allows foundations on concrete columns on three conditions: the columns are founded below frost; their dimensions meet the building code; and, for buildings whose columns rise less than 1.80 m (6 ft) above the ground, the space between columns is filled with walls of brick or parged concrete block, starting from a concrete foundation.",
+   "q": "Les fondations réalisées avec colonnes de béton sont autorisées aux conditions suivantes",
+   "t": [
+    {
+     "p": "foundation-type.concrete-columns",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-type.columns-below-frost",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "foundations on concrete columns"
+     }
+    },
+    {
+     "p": "foundation-type.infill-between-columns",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "columns rising less than 1.80 m above the ground"
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "2.2.1",
+   "v": "Not prohibited. The by-law has no rule on block foundation walls; parged concrete block is named as an allowed infill between concrete columns.",
+   "q": "le remplissage entre lesdites colonnes soit réalisé à l'aide de murs de briques ou des blocs de béton crépis",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.2.2",
+   "v": "Fluorescent-coloured neon tubes on buildings are allowed only as an integral part of a single sign that conforms to the planning by-laws; phosphorescent-coloured neon tubes are prohibited in signage and on buildings.",
+   "q": "L’emploi de tubes de néons aux couleurs phosphorescentes est prohibé dans l’affichage et sur les bâtiments"
+  },
+  {
+   "s": "fortification",
+   "art": "2.3",
+   "v": "Using, assembling and keeping materials to armour or fortify a building against gunfire, explosives, vehicle impact or other assault is forbidden for buildings partly or wholly used as: bars and erotic establishments; recreation buildings; restaurants, taverns, cafés, hotels and motels; tourist or boarding houses; dwellings; professional groups; meeting halls and places of assembly; social clubs and aid organizations; offices, services and retail; utility workshops and industries; farm buildings. Specifically prohibited: bullet-resistant protective shutters or other blast- or impact-resistant material around openings; armoured or specially reinforced doors; metal grilles or bars at the entrance, doors or windows, except those of the basement or cellar. No exception for banks is written, and no deadline is given for existing buildings.",
+   "q": "l’installation et le maintien de grillage ou de barreaux de métal, que ce soit à l’entrée d’accès, aux portes ou aux fenêtres, à l’exception de celles du sous-sol ou de la cave",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     }
+    },
+    {
+     "p": "fortification.window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "basement or cellar windows"
+    }
+   ]
+  },
+  {
+   "s": "outdoor-lighting",
+   "art": "2.3",
+   "v": "On any lot used for residential purposes, lamp posts may be at most 2.5 m (8 ft 3 in) high. Adjustable fixtures projecting a beam of more than 150 watts are limited to two, installed on the facade or on the entrance side of a residential building.",
+   "q": "la hauteur maximale des lampadaires est fixée à 2,5 mètres",
+   "n": 2.5,
+   "t": [
+    {
+     "p": "outdoor-lighting.lamp-post-height",
+     "op": "<=",
+     "val": 2.5,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "lots used for residential purposes"
+     }
+    },
+    {
+     "p": "outdoor-lighting.floodlights-over-150w",
+     "op": "<=",
+     "val": 2,
+     "unit": "fixtures",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "2.3",
+   "v": "A guardhouse, gate, carriage gate or any other installation to control or prevent vehicle access at the driveway of a residential lot is prohibited, except where the lot is larger than 10,000 m² or the residential building is more than 30 m from the street right-of-way.",
+   "q": "sont prohibés, sauf lorsque le terrain a une superficie de plus de 10 000 mètres carrés",
+   "n": 10000,
+   "t": [
+    {
+     "p": "gates",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "driveway of a residential lot"
+     },
+     "except": "lots strictly over 10,000 m², or residential building strictly more than 30 m from the street right-of-way"
+    }
+   ]
+  },
+  {
+   "s": "cameras",
+   "art": "2.3",
+   "v": "Allowed with a limit. An image-capture device or night-vision system may be installed and used outside a building with a use other than commercial or industrial only to capture a scene at the front of the main building and on one other of its sides.",
+   "q": "sauf pour capter une scène en façade du bâtiment principal et sur un autre de ses côtés",
+   "n": 2,
+   "t": [
+    {
+     "p": "cameras",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "cameras.sides-covered",
+     "op": "<=",
+     "val": 2,
+     "unit": "sides (the front and one other)",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "institutional"
+      ],
+      "where": "outside buildings other than commercial or industrial"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3",
+   "v": "In intra-municipal forestry sectors, the operator or owner may put up a building serving as lodging or storage for forestry operations if it has no electricity or running water, is built without a permanent foundation, has a single storey and is no larger than 20 m².",
+   "q": "Que le bâtiment soit construit sans fondation permanente",
+   "t": [
+    {
+     "p": "forest-shelter.area",
+     "op": "<=",
+     "val": 20,
+     "unit": "m²",
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "zone": "intra-municipal forestry sectors"
+     }
+    },
+    {
+     "p": "forest-shelter.storeys",
+     "op": "<=",
+     "val": 1,
+     "unit": "storey",
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "zone": "intra-municipal forestry sectors"
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.5",
+   "v": "Every building inside the urban perimeter, including those built before the by-law, must have a safety valve or check valve on its private drain, kept in working order and easy to reach at all times.",
+   "q": "doit avoir sur son drain privé un clapet de sûreté  ou une soupape de retenue",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "inside the urban perimeter, existing buildings included"
+     }
+    }
+   ]
+  },
+  {
+   "s": "floor-above-sewer",
+   "art": "3.5",
+   "v": "Not a requirement but a condition of the municipality's liability: it cannot be held responsible for sewer-backup damage in a cellar or basement unless three things were observed: the top of the cellar or basement floor is at least 0.6 m (2 ft) higher than the top of the inside crown of the sewer pipe; check valves are installed, accessible at all times, on the horizontal branches receiving waste water from all plumbing fixtures in basements and cellars, including floor drains, sumps, oil separators and tanks; and the sewer connection was checked and accepted by the municipal inspector before backfilling.",
+   "q": "Le niveau du dessus du plancher de la cave ou du sous-sol devra être au moins à 0,6 mètre (2 pi) plus haut que le sommet de la couronne intérieure de la conduite d’égout",
+   "n": 0.6
+  },
+  {
+   "s": "other",
+   "art": "4.2",
+   "v": "Fines: first offence $500 to $1,000 for a person and $1,000 to $2,000 for a corporation; repeat offence $1,000 to $2,000 and $2,000 to $4,000. Each day of a continuing offence is a separate offence.",
+   "q": "Si l'infraction est continue, cette continuité constitue, jour par jour, une infraction séparée"
+  }
+ ],
+ "notes": "Read from the municipality's copy (17 pages). It is a template-looking copy: the mover and seconder are blank and a note says to insert the certificate of conformity, so no adoption date can be given; the by-law number (302-07) and the companion by-laws 300-07 to 307-07 are named. Whether later amendments exist is not shown. The by-law has no rule of its own on foundation depth in metres, sump pumps, downspouts, smoke or carbon monoxide alarms, sprinklers, party walls, guards, ceiling heights, chimneys, factory-built or mobile homes, street numbers, a deadline to finish the exterior, unfinished or damaged buildings, excavation fences, minimum house size or water fixtures."
+}

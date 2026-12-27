@@ -1,6 +1,6 @@
 # Our own validation software
 
-Plan and status, December 15, 2026. The goal: every goal on [Prove it](../prove.html) gets a check or a simulation that reads a building model, so a designer can show a design is at least as safe as the code's own design. We write our own where the method is simple and what exists is costly, old, or doesn't read a model.
+Plan and status, first written December 15, 2026, status updated December 24, 2026. The goal: every goal on [Prove it](../prove.html) gets a check or a simulation that reads a building model, so a designer can show a design is at least as safe as the code's own design. We write our own where the method is simple and what exists is costly, old, or doesn't read a model.
 
 ## How it fits together
 
@@ -24,7 +24,7 @@ Order = how simple the method is, how big the gap in the market, and how much ha
 | 4 | Wheelchair access and falls | Shortest paths on a walkable grid | Commercial checkers test widths one by one | Browser | Built, [walk.html](../walk.html) |
 | 5 | Travel distance to exits | Shortest paths on the same grid | Measured by hand, or full evacuation software | Browser | Built, [walk.html](../walk.html#travel) |
 | 6 | Smoke alarm timing | Published ceiling-jet correlations | Old free programs with no model input | Browser | Built, [walk.html](../walk.html#alarms) |
-| 7 | Smoke spread | CFAST zone model (NIST, public domain, validated) | CFAST is free, but has no model import | VIM plugin or server | Planned |
+| 7 | Smoke spread | CFAST zone model (NIST, public domain, validated) | CFAST is free, but has no model import | VIM plugin or server | Recorded runs of one sample house, [smoke.html](../smoke.html). Running it on a model you upload is planned |
 | 8 | Moisture in walls | The code's resistance ratio (Table 9.25.5.2.) and a steady-state dew point; year-long simulation next | Commercial (WUFI) | Browser; year-long simulation in a VIM plugin or server | Code check built, [moisture.html](../moisture.html) |
 
 Left out: energy (HOT2000, ASHRAE 140), structure (structural software) and sound between homes (soundPATHS), which existing tools already prove.
@@ -71,7 +71,7 @@ Both run on the walk-through's map of the model (`assets/walk3d.js`), in the bro
 
 **Smoke alarm timing** (`assets/smokealarm.js`). A t-squared fire (slow, medium, fast or ultra-fast) starts at the place in each room farthest from every alarm. The ceiling jet is computed with the correlations NIST's DETACT-T2 uses (Evans and Stroup, NBSIR 85-3167, 1985), and a smoke alarm sounds when the gas under the ceiling is 13 °C warmer than the room (the same report, section 4). The engine reproduces the report's worked example: 297.82 s against DETACT-T2's printed 297.88 s, and 1 038 kW. To get there, the plume arrival time has to be counted twice, as the scanned program listing does; the equations exactly as printed give 276.7 s. The report says the program matches the NFPA tables within 7.5 %, so either reading is within the method's stated accuracy. The page uses the printed equations, which give the earlier time.
 
-Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation (planned) gives the firm number. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.
+Limits, stated on the page: the method is for flaming fires under a ceiling. For alarms in another room, the ceiling jet is followed along the route through open doors, so the time is an early estimate, because door heads hold smoke back. The CFAST simulation gives the firm number; it is recorded for one sample house on [Smoke and escape](../smoke.html) and does not yet run on a model you upload. The placement rules of Sentence 9.10.19.3.(1) (every storey, every bedroom, the hallway outside the bedrooms) are checked from the model. Interconnection (9.10.19.5.) is assumed unless the model says otherwise.
 
 ## Moisture in walls (added December 15, 2026)
 

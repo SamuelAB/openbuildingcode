@@ -1,0 +1,485 @@
+{
+ "key": "QC|baiecomeau",
+ "doc": "Règlement de construction de la ville de Baie-Comeau, numéro 2003-646 (consolidated to 26 June 2025, with amendments up to 2025-1129)",
+ "adopted": "17 March 2003; last amendment 2025-1129 (2025)",
+ "read_on": "2026-12-25",
+ "pages": 16,
+ "articles": 62,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1",
+   "v": "The Quebec Construction Code, Chapter 1, Building, 'and the amendments in force' applies. No edition or year is named, so the by-law follows the province. The Quebec Safety Code (Chapter VIII, Building), the National Fire Code, the National Farm Building Code and CSA standards are also made part of the by-law.",
+   "q": "le Code de construction du Québec, chapitre 1, Bâtiments et les",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "Quebec Construction Code as amended (no year named)",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "3.1, 3.1.1",
+   "v": "The code applies to every building newly built, altered or repaired in the city, and to existing buildings that were built, altered or repaired in breach of the standards of their time. Subject to acquired rights, it also applies to a building that met the standards of its day and became non-conforming when stricter standards arrived. The owner bears full responsibility for having the work meet the laws and codes.",
+   "q": "est applicable à tout bâtiment nouvellement",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "guards",
+   "art": "3.1.2.1, 3.1.2.2",
+   "v": "The code's handrail articles (9.8.7.1 to 9.8.7.7) and guard articles (9.8.8.1 to 9.8.8.7) apply to all Part 9 buildings except handrails and guards inside a residence with a single dwelling, or a residence with an accessory dwelling. Inside those homes the by-law does not apply them.",
+   "q": "sauf pour les garde-corps situés à l’intérieur des résidences ne",
+   "t": [
+    {
+     "p": "guards.code-applies",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "inside a single-dwelling residence or one with an accessory dwelling"
+     }
+    },
+    {
+     "p": "handrails.code-applies",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "inside a single-dwelling residence or one with an accessory dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "bedroom-window",
+   "art": "3.1.2.3",
+   "v": "The code's article 9.9.10.1 on bedroom escape windows or doors applies to all Part 9 buildings except windows or doors inside a residence with a single dwelling, or a residence with an accessory dwelling. For those homes the by-law does not apply the escape-window rule.",
+   "q": "sauf pour les fenêtres ou portes situés à l’intérieur",
+   "t": [
+    {
+     "p": "bedroom-window.code-applies",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house"
+      ],
+      "where": "single-dwelling residence or one with an accessory dwelling"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2",
+   "v": "Using a disused bus or other vehicle, tramway, container, trailer or rail car as a building or part of a building is forbidden for any purpose.",
+   "q": "wagons ou de même nature est prohibé pour toutes fins, comme bâtiment ou partie de bâtiment",
+   "t": [
+    {
+     "p": "container-as-building",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "building-shape",
+   "art": "3.3",
+   "v": "Any building shaped like a fortress, a person, an animal, a fruit or vegetable or the like is forbidden. Any circular, semicircular or elliptical building is forbidden, except farm and institutional buildings.",
+   "q": "Tout bâtiment de forme circulaire, demicirculaire ou elliptique est interdit sauf dans le cas des bâtiments agricoles ou institutionnels",
+   "t": [
+    {
+     "p": "building-shape.round",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial",
+       "industrial"
+      ]
+     },
+     "except": "farm and institutional buildings"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.4.1, 3.4.2",
+   "v": "Forbidden as exterior cladding on any building: paper imitating stone, brick or other natural materials; tar paper and air-barrier membranes (except on roofs); non-architectural sheet metal (except farm uses and accessory buildings of heavy industry); bare concrete block, untextured and unpainted; non-architectural wood panels on a main building; insulation products; fibreglass panels; interior finishes such as gypsum board; canvas (with exceptions for greenhouses, temporary shelters and some industrial and wholesale accessory buildings); untreated or unpainted natural wood, except cedar and log construction; deteriorated, rotten or rusted materials; asphalt shingles other than on the roof; and door cores. The main street facade of a public or commercial building must be at least 50% in listed materials (40% and 20% for further street facades), and an industrial street facade at least 25%. Houses have no required material.",
+   "q": "le bloc de béton brut, non texturé et non peint",
+   "t": [
+    {
+     "p": "cladding.material",
+     "op": "not-in",
+     "val": [
+      "imitation paper",
+      "tar paper",
+      "non-architectural sheet metal",
+      "bare concrete block",
+      "insulation",
+      "fibreglass panels",
+      "untreated wood other than cedar",
+      "asphalt shingles on walls"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.4.1 9.",
+   "v": "There is no fortification article as such. Among forbidden cladding materials the by-law lists laminated glass and armoured steel for shutters, doors, walls or parts of walls, unless the building code specifically requires them, and except for banks, prisons, credit unions and similar institutions. Nothing is said about window bars, towers or cameras.",
+   "q": "le verre laminé et l'acier blindé pour volets, portes, murs ou parties de murs, sauf",
+   "t": [
+    {
+     "p": "fortification.laminated-glass-or-armoured-steel",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "where the code requires it; banks, prisons, credit unions"
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4.3",
+   "v": "A temporary shelter or garage may have a wood or metal frame covered in painted or stained wood, canvas or fibreglass, in good condition, of uniform colour and clean, and built so weather does not damage it.",
+   "q": "La structure d'un abri ou d’un garage temporaire peut être de bois ou de métal"
+  },
+  {
+   "s": "retaining-wall",
+   "art": "3.4.4",
+   "v": "A retaining wall must be built of one or more of: factory-treated wood (not railway ties or telephone poles); poured concrete; precast concrete blocks made for the purpose; stone or brick laid in mortar; gabions of prefabricated cages; or, for walls 2.43 m (8 ft) or higher, galvanized steel at least 90% covered with treated wood or composite. No height limit or engineering rule is given here.",
+   "q": "le bois traité à l'usine, excluant les traverses de chemin de fer et les poteaux de",
+   "t": [
+    {
+     "p": "retaining-wall.material",
+     "op": "in",
+     "val": [
+      "factory-treated wood",
+      "poured concrete",
+      "precast concrete blocks",
+      "mortared stone or brick",
+      "gabions",
+      "clad galvanized steel (walls of 2.43 m or more)"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "gates",
+   "art": "3.4.5, 3.15",
+   "v": "A barrier across a public or private road must not be a danger to users; using a rope or chain to bar a road is forbidden. No door or gate may obstruct the sidewalk or street when it opens. Driveway gates at homes are not otherwise regulated.",
+   "q": "L’utilisation de corde ou de chaîne servant à",
+   "t": [
+    {
+     "p": "gates.rope-or-chain-across-road",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "factory-built",
+   "art": "3.6",
+   "v": "Any prefabricated main building meant for housing must meet Canadian Standards Association standards and bear its seal of approval. No ban.",
+   "q": "Tout bâtiment principal préfabriqué et destiné à l'habitation doit satisfaire aux normes de",
+   "t": [
+    {
+     "p": "factory-built.csa-certified",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "prefabricated main building for housing"
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.7.1",
+   "v": "It is strictly forbidden to connect a foundation drain, a roof drain, a pool drain or the like to a private sanitary sewer pipe leading to the municipal sanitary network. A foundation drain may be connected to a storm or combined pipe; nothing else may be connected to that storm drain. All new buildings connected to the sewer must have separate sanitary and storm systems. No discharge distance from the foundation is given.",
+   "q": "Il est strictement interdit à toute personne de raccorder tout drain agricole (drain français), installé",
+   "t": [
+    {
+     "p": "downspouts.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "separate-sanitary-and-storm-systems",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.7.2",
+   "v": "Every main or accessory building connected to a sanitary sewer, existing or new, must have a safety valve meeting the Quebec plumbing code on that pipe, at the owner's or occupant's cost, to stop sewer backup and keep vermin out. The valve must be on the horizontal branches receiving wastewater from all fixtures in basements and cellars (floor drains, sump pits, interceptors, tanks, traps), be easy to reach and be kept working. Valves are also required on every water or sewer branch of any building; pits giving access to them must be watertight. A building without them had one year from the by-law's coming into force, failing which the municipality cannot be held liable for damage caused or made worse by their absence.",
+   "q": "Tout bâtiment raccordé à une conduite d'égout sanitaire, doit être muni sur ladite conduite, d'une",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building connected to a sanitary sewer, existing or new"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.7.2.3",
+   "v": "The owner or operator must make sure everything discharged meets the city's sewer discharge by-law, using a suitable separator installed to the building code, CSA and petroleum institute standards where needed.",
+   "q": "utiliser un séparateur approprié"
+  },
+  {
+   "s": "finish-deadline",
+   "art": "3.8",
+   "v": "The exterior finish of any building must be completed within 24 months of the building permit, or within 12 months of a certificate of authorization or approved declaration of work.",
+   "q": "La finition extérieure de tout bâtiment ou partie de bâtiment doit être complétée dans les 24 mois",
+   "n": 24,
+   "t": [
+    {
+     "p": "finish-deadline.exterior",
+     "op": "<=",
+     "val": 24,
+     "unit": "months from the building permit",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "3.10",
+   "v": "When a building is destroyed or damaged by a disaster, or an expert report finds it has lost 50% or more of its physical value (foundations excluded) through decay or another cause, the owner must demolish it. A residential building hit by a disaster may instead be renovated by the owner at the time, even if more than 50% destroyed, if setbacks and water and sewage rules are met. Repairs must start within 90 days of the disaster or of the inspector's notice; demolition must start within 30 days. Meanwhile the owner must keep the public out, with barricades if demolition lasts more than 24 hours. On demolition, utilities must be closed off, foundations destroyed to 50 cm below ground, the basement hole filled with earth or granular material (the last 30 cm granular), and the lot cleared and levelled within 30 days of the start.",
+   "q": "dans le cas où il est constaté, avec expertise à l'appui, la perte de 50% ou plus de la valeur",
+   "n": 50,
+   "t": [
+    {
+     "p": "damaged-building.repairs-start-within",
+     "op": "<=",
+     "val": 90,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "damaged-building.demolition-starts-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.11",
+   "v": "A semi-detached or row residential building must be separated from its neighbours by a firewall as defined and set out in the applicable construction code. The by-law adds no rating or material of its own.",
+   "q": "séparé du ou des bâtiment(s) qui lui est ou sont contigu (s) par un mur coupe-feu en conformité",
+   "t": [
+    {
+     "p": "party-wall.firewall-per-code",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.12, 3.13",
+   "v": "Dwellings are forbidden in cellars. Each dwelling must have the entrances the applicable construction code provides for.",
+   "q": "Les logements sont interdits dans les caves",
+   "t": [
+    {
+     "p": "dwelling-in-cellar",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.14",
+   "v": "Windows facing the front yard are forbidden in the foundation walls of a cellar. Where the foundation rises more than 50% above the adjacent ground, windows are allowed on the main facade if the cladding is carried down to ground level; on a through lot they are allowed on the facade opposite the main one.",
+   "q": "Les fenêtres donnant sur la cour avant d'un bâtiment sont prohibées dans les murs d'une",
+   "t": [
+    {
+     "p": "front-yard-cellar-windows",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "foundation more than 50% above ground, with cladding carried to ground level"
+    }
+   ]
+  },
+  {
+   "s": "spark-arrestor",
+   "art": "3.16",
+   "v": "Any chimney or fireplace within 4 m of a building or tree must have a spark arrestor.",
+   "q": "Toute cheminée et tout foyer implanté à moins de quatre (4) mètres de tout bâtiment ou arbre",
+   "n": 4,
+   "t": [
+    {
+     "p": "spark-arrestor",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "chimney or fireplace within 4 m of a building or tree"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.17",
+   "v": "Where a roof (a metal roof, for example) could shed snow or ice and threaten public safety, a device must control or hold the snow and ice, or access to the fall zone must be blocked, and a warning sign must be posted.",
+   "q": "place pour contrôler ou retenir la neige et la glace ou pour empêcher l'accès à la zone",
+   "t": [
+    {
+     "p": "snow-guards",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof that could shed snow or ice onto the public"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.18",
+   "v": "The Quebec Safety Code (Chapter VIII, Building) and the National Fire Code apply to every building. The owner of a non-conforming or risky building must correct it as soon as possible, and it may not stay non-conforming more than two years after the inspector's first notice. Where the fix would cost more than 10% of the assessed value or affect architectural heritage, the owner may propose permanent compensating measures to a committee, which reports to council within 90 days.",
+   "q": "Un tel bâtiment ne peut demeurer en situation dérogatoire pendant une période excédant deux"
+  },
+  {
+   "s": "must-connect",
+   "art": "3.19",
+   "v": "The owner of a lot served by a public network must connect to it when a new main building is built, when the main building's foundation is replaced, or when the existing septic system has to be replaced. Semi-detached and row buildings on separate lots need one sewer and water connection per lot; in an integrated project, one water connection per main building.",
+   "q": "Tout propriétaire de terrain desservi par un réseau public a l’obligation de se raccorder",
+   "t": [
+    {
+     "p": "must-connect",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "new main building, foundation replacement, or septic replacement on a served lot"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The by-law has no article on foundations (its article on foundation waterproofing was repealed in 2025), nor on sump pumps, smoke alarms, sprinklers, vacant buildings, excavation or site fences, mobile home installation or cameras. Its article on the treatment and upkeep of exterior surfaces was also repealed in 2025. The exemptions in 3.1.2 are what the by-law says for homes with one dwelling; whether the province's own rules still reach those homes is outside this by-law."
+}

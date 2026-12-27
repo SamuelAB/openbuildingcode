@@ -1,0 +1,768 @@
+{
+ "key": "QC|kirkland",
+ "doc": "Règlement no 90-60, Règlement de construction de la ville de Kirkland (administrative codification compiled 4 May 2022, with amendments 90-60-1 and 90-60-2)",
+ "adopted": "date of adoption not stated in the codification, which was compiled on 4 May 2022",
+ "read_on": "2026-12-25",
+ "pages": 20,
+ "articles": 38,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "2.1 to 2.3",
+   "v": "No building permit may be issued unless the project meets 'the most recent edition' of the National Building Code of Canada, which is made part of the by-law; no edition year is named. Future amendments to the code are part of the by-law, but each takes effect only on the date council sets by resolution. The same goes for the Quebec Plumbing Code and the National Fire Code of Canada. The by-law names the national code, not the Quebec Construction Code.",
+   "q": "la construction projetée ne soit conforme aux dispositions de la plus récente édition du Code",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "most recent edition of the National Building Code of Canada",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.5, 2.1",
+   "v": "Yes. The by-law and the code apply to the design, construction and use of any new building and to alterations, with no exemption for houses. When more than 50% of a building's floor area is altered, the whole building must be brought into conformity unless the altered part is fully independent. Accessory buildings of 10 m² or less are exempt if not a danger. Prefabricated and temporary buildings are covered, except site buildings.",
+   "q": "Le présent règlement s'applique à la conception, à la construction et à l'usage d'un nouveau",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "accessory"
+      ],
+      "where": "accessory building of 10 m² or less"
+     }
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "2.4, 2.9",
+   "v": "Site equipment must be removed within 30 days of the end of work. When work is within 2 m of the street right-of-way, or when the inspector sees fit, the site must be closed on the street side. The city may require protective cages around trees at the permit holder's cost. Materials and debris may not be put in ditches, and a culvert, where needed, must be at least 300 mm in diameter.",
+   "q": "exécutés à  moins de 2 mètres (6,6') de la limite d'emprise de la rue, ou lorsque l'Inspecteur en",
+   "n": 2,
+   "t": [
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "work within 2 m of the street right-of-way"
+     }
+    },
+    {
+     "p": "site.cleared-within",
+     "op": "<=",
+     "val": 30,
+     "unit": "days",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "2.4 b), 2.10 b)",
+   "v": "Any excavation more than 2 m deep must be surrounded by a fence at least 1.2 m high. Any excavation and any foundations not immediately used, of an unfinished, demolished, burned or moved construction, must be surrounded by a fence at least 1.2 m high.",
+   "q": "Toute excavation de plus de 2 mètres (6,6') de profondeur doit être entourée d'une clôture d'au",
+   "n": 1.2,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.2,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "excavation over 2 m deep; unused excavations and foundations"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.5 to 2.8",
+   "v": "Before work starts the owner must give the inspector written notice naming the contractor, the supervising engineer or architect and any inspection firm, and must notify the inspector at least twenty-four hours before starting, when a foundation wall is in place and before backfilling, when a fireplace's masonry can be measured, before work needing inspection is covered, and within ten days of completion. The permit must be posted where it can be seen from the street, and plans kept on site. The owner pays for any tests needed to prove conformity. A location certificate by a land surveyor is required right after the foundations are raised for a new building.",
+   "q": "-lorsqu'un mur de fondation a été mis en place et avant que l'excavation ne soit remblayée",
+   "t": [
+    {
+     "p": "inspection.notice-before-backfilling-foundation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "location-certificate-after-foundation",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "2.10 a)",
+   "v": "Any unoccupied, dangerous, unfinished, burned or unused construction must be properly closed, barricaded or demolished. If the owner does not comply within 48 hours of a notice, the city does the protective work at the owner's cost.",
+   "q": "convenablement close, barricadée ou démolie afin de prévenir tout accident",
+   "t": [
+    {
+     "p": "vacant-building.barricaded",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "2.10 c), 4.5",
+   "v": "A burned construction must be demolished, its foundations demolished or filled and the lot cleared within 3 months of the fire, unless the owner decides to restore it, in which case restoration must have started within 6 months of the fire. A non-conforming building that has lost more than 50% of its assessed value may be rebuilt only in conformity with the by-law.",
+   "q": "entièrement  déblayé, dans les trois (3) mois suivant l'incendie, à moins que le propriétaire n'ait",
+   "n": 3,
+   "t": [
+    {
+     "p": "damaged-building.demolish-within",
+     "op": "<=",
+     "val": 3,
+     "unit": "months after a fire",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "restoration started within 6 months"
+    },
+    {
+     "p": "damaged-building.restoration-start-within",
+     "op": "<=",
+     "val": 6,
+     "unit": "months after a fire",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "2.14",
+   "v": "In the sector of mixed fill shown on the zoning plan, any construction requires geotechnical surveys by a qualified person or firm for underground gas, settlement, sulphate attack and hazardous substances, the application of their recommendations, and written permission from the deputy minister of the Environment.",
+   "q": "-que des relevés géo-techniques soient effectués par une personne ou une firme qualifiée"
+  },
+  {
+   "s": "other",
+   "art": "3.1",
+   "v": "Climate data to use for design under the code: January design temperatures of -23 °C (2.5%) and -26 °C (1%); 4470 degree-days below 18 °C; maximum ground snow load 2.7 kN/m²; 76 mm maximum one-day rainfall; wind pressures for three return periods; seismic acceleration factor 0.04 (zone 2). These are fixed in the by-law itself.",
+   "q": "Les données climatologiques applicables à la conception des bâtiments pour les fins du Code",
+   "t": [
+    {
+     "p": "design.ground-snow-load",
+     "op": "=",
+     "val": 2.7,
+     "unit": "kN/m²",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "design.january-temperature-2.5pct",
+     "op": "=",
+     "val": -23,
+     "unit": "°C",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2 a)",
+   "v": "Despite the national code, concrete block foundation walls are prohibited, unless the building has no basement.",
+   "q": "Les murs de fondation en blocs de béton sont prohibés, sauf si le bâtiment n'a pas de sous-sol",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building with a basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.2 b)",
+   "v": "The by-law names no required foundation material beyond the ban on block walls with a basement. For buildings on a filled watercourse or lake, on soil containing gypsum or similar, on a swamp or marsh, or on any soil unlike conforming building soils, a recognized soil-study firm must describe the soil at the exact spot and the building method suited to its capacity.",
+   "q": "un document devra être fourni par une firme spécialisée et reconnue dans les études de sol, qui"
+  },
+  {
+   "s": "accessory-foundation",
+   "art": "3.2 c)",
+   "v": "Any accessory building over 10 m² (the text also gives 107.6 square feet) must be built or installed on a concrete slab or on permanent foundations below frost level.",
+   "q": "une dalle de béton ou sur des fondations permanentes sous le niveau du gel",
+   "n": 10,
+   "t": [
+    {
+     "p": "accessory-foundation.required-above",
+     "op": ">=",
+     "val": 10,
+     "unit": "m² (buildings larger than this)",
+     "applies": {
+      "use": [
+       "accessory",
+       "garage"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.2 d)",
+   "v": "Prefabricated chimneys or flues installed on the outside of a building are prohibited on the front facade, except the part that normally rises above the roof.",
+   "q": "Les cheminées ou conduits de fumée préfabriqués installés à l'extérieur d'un bâtiment sont prohibés",
+   "t": [
+    {
+     "p": "chimney.prefabricated-on-front-facade",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2 e)",
+   "v": "All semi-detached buildings must be built at the same time: the first of a pair may not be built without the second.",
+   "q": "Tous les bâtiments jumelés doivent être construits simultanément",
+   "t": [
+    {
+     "p": "semi-detached.both-halves-built-together",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.2 f)",
+   "v": "The buildings of a row of dwellings must be separated from one another by a firewall at least 20.0 cm thick, built of hollow concrete blocks (normal-weight aggregate), rising from the basement floor to at least 15 cm and at most 30 cm above the roof surface. The article speaks of a 'row' of dwellings; no fire rating in hours is given.",
+   "q": "coupe-feu d'au moins 20,0 cm, construit de blocs de béton creux (à granulat de poids normal),",
+   "n": 20,
+   "t": [
+    {
+     "p": "party-wall.material",
+     "op": "=",
+     "val": "hollow concrete block firewall",
+     "applies": {
+      "use": [
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.thickness",
+     "op": ">=",
+     "val": 200,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.height-above-roof-min",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "row"
+      ]
+     }
+    },
+    {
+     "p": "party-wall.height-above-roof-max",
+     "op": "<=",
+     "val": 300,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2 g)",
+   "v": "In any building with a residential use, roof sheathing plywood must be at least 1.27 cm (0.5 inch) thick.",
+   "q": "couverture doit être de 1,27 cm (0,5\")",
+   "t": [
+    {
+     "p": "roof-sheathing.plywood-thickness",
+     "op": ">=",
+     "val": 12.7,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.2 h)",
+   "v": "In any new building with a residential use, ionization-type smoke detectors, operating independently, audible inside every bedroom with the doors closed, must be installed on the ceiling between the bedrooms and the rest of the dwelling (for example in the corridors leading to the bedrooms). They must show visually that they are working and be approved by Underwriters Laboratories of Canada and by the 'Commission d'Énergie Atomique du Canada', as the text names it. The text requires the ionization type specifically, and does not require interconnection.",
+   "q": "Dans tout nouveau bâtiment comportant un usage résidentiel, des détecteurs de fumée de type",
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "between bedrooms and the rest of the dwelling",
+      "new_only": true
+     }
+    },
+    {
+     "p": "smoke-alarms.type",
+     "op": "=",
+     "val": "ionization",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "new_only": true
+     }
+    }
+   ]
+  },
+  {
+   "s": "insulation",
+   "art": "3.2 i)",
+   "v": "Stated as thickness, not as thermal resistance: insulation inside any exterior wall must be at least 7.6 cm (3 inches) thick, and inside any ceiling next to an attic at least 15.2 cm (6 inches) thick. The adopted code also applies.",
+   "q": "l'intérieur de tout mur extérieur est de 7,6 cm (3\") et l'épaisseur minimale de l'isolant thermique",
+   "n": 7.6,
+   "t": [
+    {
+     "p": "insulation.exterior-wall-thickness",
+     "op": ">=",
+     "val": 76,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "insulation.attic-ceiling-thickness",
+     "op": ">=",
+     "val": 152,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2 j)",
+   "v": "Every house and every dwelling or apartment must have at least two independent and separate exits. Neither may be or lead onto an outside stair, pass through an attached or built-in garage, or pass through a room or dwelling not under the direct control of the dwelling served.",
+   "q": "Toute maison et tout logement ou appartement doit comporter au moins deux (2) issues",
+   "t": [
+    {
+     "p": "exits.per-dwelling",
+     "op": ">=",
+     "val": 2,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "exit.through-attached-garage",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    },
+    {
+     "p": "exit.by-outside-stair",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "ceiling-height",
+   "art": "3.2 k)",
+   "v": "The minimum floor-to-ceiling height of the ground floor is 2.45 m (8.0 feet). The rule is stated for the ground floor only.",
+   "q": "La hauteur minimale plancher/plafond du rez-de-chaussée est de 2,45 mètres (8,0')",
+   "n": 2.45,
+   "t": [
+    {
+     "p": "ceiling-height.ground-floor",
+     "op": ">=",
+     "val": 2.45,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2 l), m)",
+   "v": "Aluminium wire is prohibited for electrical services and circuits. An elevator able to carry at least 1 person is required in any residential building of four storeys or more.",
+   "q": "L'utilisation de fils en aluminium pour les entrées et circuits électriques est prohibée",
+   "t": [
+    {
+     "p": "wiring.aluminium",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "elevator",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "residential building of 4 storeys or more"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.3",
+   "v": "Building, installing or using an incinerator of any type is prohibited throughout the city.",
+   "q": "La construction, l'installation, la transformation ou l'utilisation de tout incinérateur de quelque type",
+   "t": [
+    {
+     "p": "incinerator",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "solid-fuel-main",
+   "art": "3.4 a), b)",
+   "v": "No building may have a main heating system that uses solid fuel. Buildings with more than one dwelling must be heated by a central system using a fuel other than solid fuel, or by individual electric units in each dwelling.",
+   "q": "d'un système de chauffage principal utilisant un combustible solide",
+   "t": [
+    {
+     "p": "solid-fuel-main",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "3.4 a.1)",
+   "v": "A supplementary heating system using solid fuel is allowed, but the installation must be certified EPA or CAN/CSA B415.1.",
+   "q": "d’appoint utilisant un combustible solide, l’installation devra être certifiée EPA (Environment",
+   "t": [
+    {
+     "p": "wood-stoves.certification",
+     "op": "in",
+     "val": [
+      "EPA",
+      "CAN/CSA B415.1"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "wood-stoves",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "as supplementary heating"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.4 c)",
+   "v": "Where the national code requires mechanical ventilation, the system must run continuously or be switched on by the light switch of the same room.",
+   "q": "être en opération de façon continuelle ou être mis en marche à l'aide de l'interrupteur utilisé pour"
+  },
+  {
+   "s": "other",
+   "art": "3.5",
+   "v": "In buildings of any use more than two storeys high, the structural elements of the frame, such as floors, columns, beams, joists, trusses and arches, must be built of concrete. A three-storey house or apartment building therefore may not have a wood or steel structure.",
+   "q": "colonnes, poutres, solives, fermes, cintres doivent être construits en béton et respecter les",
+   "t": [
+    {
+     "p": "structure.material",
+     "op": "=",
+     "val": "concrete",
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building of more than 2 storeys"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sewer-connection",
+   "art": "3.6",
+   "v": "Every lot must be drained or sloped so water runs toward the public road. Private sanitary sewers must be connected to the public sanitary sewer, private storm sewers to the public storm sewer, and underground drains to a storm sewer. Effluent hotter than 76.7 °C must be cooled first. No garbage grinder may be connected to a system that drains to the public sewer. A foundation drain may be connected only to a storm drain, outside the building, and the storm drain must extend inside with a cleanout.",
+   "q": "Aucun broyeur à déchets ne peut être raccordé à un système d'égout se déversant dans l'égout",
+   "t": [
+    {
+     "p": "garbage-grinder",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain.to-storm-drain-only",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "must-connect",
+   "art": "3.6 b), 3.8 a)",
+   "v": "Any private sanitary sewer system must be connected to the public sanitary sewer, and any private water system to the public water main.",
+   "q": "Tout système d'égout sanitaire privé doit être relié au système d'égout sanitaire public",
+   "t": [
+    {
+     "p": "must-connect.sewer",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "must-connect.water",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.7",
+   "v": "Every connection to a municipal sanitary, storm or combined sewer must have a backwater valve under the Quebec Plumbing Code. This applies to existing buildings as much as new ones. The valve goes on the main horizontal branch between the last fixture and the sewer connection; failing that, on every horizontal branch receiving wastewater from fixtures below street level; for the storm sewer, between the retention pit and the sewer connection. The owner must keep it working.",
+   "q": "s'applique autant à un bâtiment existant qu'à un nouveau bâtiment",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "connected to a municipal sewer; new and existing buildings"
+     }
+    }
+   ]
+  },
+  {
+   "s": "snow-guards",
+   "art": "3.9",
+   "v": "Any fall of snow from a roof that could be a risk of public damage must be prevented, either by a snow retention system or by regularly removing snow from the roof, at the owner's cost.",
+   "q": "public doit être prévenue et évitée, soit à l'aide d'un système de rétention de la neige, soit par",
+   "t": [
+    {
+     "p": "snow-guards.or-regular-snow-removal",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "roof whose snow could cause public damage"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "3.10",
+   "v": "The by-law does not require sprinklers. Where a building has a fire protection system, two separate lines from the city main are required, one for water supply and one for the fire protection system.",
+   "q": "Deux conduites séparées, entre la conduite maîtresse de la Ville et le bâtiment, sont requises pour"
+  },
+  {
+   "s": "factory-built",
+   "art": "1.5 k)",
+   "v": "Not banned. The by-law applies to the construction of any prefabricated or temporary building, except site buildings. No certification rule is set.",
+   "q": "Le présent règlement s'applique à la construction de tout bâtiment préfabriqué ou temporaire à",
+   "t": [
+    {
+     "p": "factory-built",
+     "op": "banned",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "An older by-law: fines are $100 to $300, with up to two months' imprisonment in default of payment still written in. It has no rule of its own on foundation depth for main buildings, sump pumps, fortification, cameras, gates, mobile homes or flood zones."
+}

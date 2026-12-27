@@ -1,0 +1,596 @@
+{
+ "key": "QC|beaconsfield",
+ "doc": "Consolidated By-law No. BEAC-046, Construction By-law (English consolidation dated 2 February 2026, with BEAC-046-1 to BEAC-046-7; the French version prevails)",
+ "adopted": "15 June 2009; last amendment BEAC-046-7 dated 25 August 2025",
+ "read_on": "2026-12-25",
+ "pages": 20,
+ "articles": 64,
+ "rules": [
+  {
+   "s": "code-edition",
+   "art": "3.1",
+   "v": "The 'most recent edition' of four documents forms part of the by-law: the Quebec Building Code and its supplement, the National Building Code of Canada and its supplement, the National Fire Prevention Code of Canada, and the provincial act and regulation on energy conservation in new buildings. Later amendments apply automatically, without a new by-law. Where provisions conflict, the most restrictive applies. No edition year is named.",
+   "q": "The most recent edition of the Quebec building Code and its",
+   "t": [
+    {
+     "p": "code-edition",
+     "op": "=",
+     "val": "most recent edition of the Quebec and national building codes",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "code-houses",
+   "art": "1.3, 3.1",
+   "v": "Yes. The codes are made part of the by-law for any building or structure to be erected or used, with no exemption for houses.",
+   "q": "Any building, or portion thereof, to be erected or used",
+   "t": [
+    {
+     "p": "code-houses",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.1",
+   "v": "Any building 3 storeys or more high must be designed and built as noncombustible construction. A dwelling of three storeys or more may be of combustible construction if it is protected by sprinklers.",
+   "q": "of three (3) stories or more may be of combustible",
+   "t": [
+    {
+     "p": "noncombustible-construction",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "building of 3 storeys or more"
+     },
+     "except": "a dwelling protected by sprinklers"
+    }
+   ]
+  },
+  {
+   "s": "sprinklers",
+   "art": "3.2.1",
+   "v": "Not required for houses in general. Sprinklers are the condition for building a dwelling of three storeys or more in combustible (wood) construction.",
+   "q": "construction provided that it is protected by sprinklers",
+   "t": [
+    {
+     "p": "sprinklers",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "dwelling of 3 storeys or more built of combustible construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "party-wall",
+   "art": "3.2.2",
+   "v": "Any party wall must be designed and built as a firewall. No fire rating, material or thickness is given in the by-law; the firewall rules of the adopted code would govern.",
+   "q": "Any party wall shall be designed and built as a firewall",
+   "t": [
+    {
+     "p": "party-wall.firewall",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "semi",
+       "row",
+       "two-family",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-type",
+   "art": "3.2.3",
+   "v": "Footings and foundations of any main building, or extension of one, must be cast-in-place concrete resting on undisturbed soil or rock. They may rest on consolidated fill or unstable soil if designed by a member of the Quebec Order of Engineers. Exception: a solarium may sit on auger-installed steel piles if it is in the rear yard (or on a corner lot the side yard opposite the front), the space below is fully enclosed with siding, it does not extend past the side wall of the building, and an engineer approves the number and spacing of piles.",
+   "q": "extension thereof, shall be erected with cast-in-place",
+   "t": [
+    {
+     "p": "foundation-type",
+     "op": "in",
+     "val": [
+      "cast-in-place concrete"
+     ],
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "main buildings and their extensions"
+     },
+     "except": "a solarium on steel piles approved by an engineer"
+    }
+   ]
+  },
+  {
+   "s": "block-foundation",
+   "art": "3.2.3",
+   "v": "Not named, but excluded for main buildings and their extensions, since footings and foundations must be cast-in-place concrete. Accessory buildings are not covered by the article.",
+   "q": "concrete and shall rest on undisturbed soil or rock",
+   "t": [
+    {
+     "p": "block-foundation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi",
+       "commercial"
+      ],
+      "where": "main buildings and their extensions"
+     }
+    }
+   ]
+  },
+  {
+   "s": "foundation-depth",
+   "art": "3.2.3",
+   "v": "Except for foundations resting on rock, the minimum depth of foundations is 1.40 m below grade exposed to weather.",
+   "q": "minimum depth of foundations shall be 1.40 metre below",
+   "n": 1.4,
+   "t": [
+    {
+     "p": "foundation-depth",
+     "op": ">=",
+     "val": 1.4,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "foundations on rock"
+    }
+   ]
+  },
+  {
+   "s": "cladding",
+   "art": "3.2.4",
+   "v": "Any chimney projecting from an exterior wall or a roof must be covered with the same facing materials as the exterior walls of the main building.",
+   "q": "covered with the same facing materials as those of the",
+   "t": [
+    {
+     "p": "chimney.same-cladding-as-walls",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "wood-stoves",
+   "art": "3.2.5",
+   "v": "Installing or replacing, inside a building, any appliance or fireplace that permits the use of solid fuel is prohibited. 'Solid fuel' means any solid matter with which one can make fire. An existing solid fuel appliance or fireplace may be replaced only by one that meets the certification criteria of Section 3 of a separate by-law on solid fuel appliances (BEAC-170), which was not read. So a new house cannot have a wood stove or wood fireplace.",
+   "q": "appliance or fireplace that permits the use of solid fuel is",
+   "t": [
+    {
+     "p": "wood-stoves.new-installation",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "wood-stoves.replacement",
+     "op": "in",
+     "val": [
+      "appliance certified under by-law BEAC-170"
+     ],
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "solid-fuel-main",
+   "art": "3.2.5.1, 3.2.5.2",
+   "v": "The consolidation marks both sections 'will be repealed as of September 30, 2026', so they were due to lapse before this reading; that was not confirmed against a later text. Until then: a solid fuel appliance not EPA certified, or emitting more than 2.5 grams per hour, could be used no more than once every 48 hours for at most 6 hours; no solid fuel appliance could be used during a smog warning from Environment Canada; the limits stopped applying after a power failure of more than 3 hours.",
+   "q": "more than once every forty-eight (48) hours for a maximum"
+  },
+  {
+   "s": "smoke-alarms",
+   "art": "3.2.6",
+   "v": "A smoke detector must be installed, following the maker's instructions, between the living and sleeping areas of each dwelling unit, with at least one detector for every 130 m² of floor area on each storey of a dwelling unit. The by-law does not say whether it must be wired or interconnected; the adopted codes also apply.",
+   "q": "At least one (1) smoke detector shall be installed for every",
+   "n": 130,
+   "t": [
+    {
+     "p": "smoke-alarms",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "each storey; between living and sleeping areas"
+     }
+    },
+    {
+     "p": "smoke-alarms.floor-area-per-detector",
+     "op": "<=",
+     "val": 130,
+     "unit": "m² per detector, per storey",
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "backwater-valve",
+   "art": "3.2.7",
+   "v": "All basement and cellar floor drains, and all basement and cellar plumbing fixtures, must have backwater valves. The article is not limited to new buildings.",
+   "q": "All basement and cellar floor drains, as well as all basement",
+   "t": [
+    {
+     "p": "backwater-valve",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "basement and cellar floor drains and fixtures"
+     }
+    }
+   ]
+  },
+  {
+   "s": "sump-pump",
+   "art": "3.2.8",
+   "v": "All exterior foundation walls and slabs on the ground must be drained by pipes laid outside the walls or under the slab, covered on top and sides by at least 15 cm of crushed stone, draining into a covered sump pit with the water directed toward the street drainage ditch. Where gravity drainage is not possible, an automatic sump pump must be provided in the pit, draining toward the street to an open ditch or a storm sewer. Sump pits and pumps may not be connected to the sanitary sewer. A covered sump pit is therefore always required; a pump only where gravity will not work.",
+   "q": "Where gravity drainage is not possible, an automatic sump",
+   "t": [
+    {
+     "p": "sump-pit",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "sump-pump",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "where gravity drainage is not possible"
+     }
+    },
+    {
+     "p": "sump-pump.to-sanitary-sewer",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "foundation-drain.stone-cover",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "downspouts",
+   "art": "3.2.8",
+   "v": "Each lot must have adequate surface drainage, with surface water directed toward municipal ditches or the storm drainage system. The by-law has no rule on roof downspouts as such.",
+   "q": "surface water shall be directed towards municipal ditches or"
+  },
+  {
+   "s": "must-connect",
+   "art": "3.2.8.1, 3.2.9",
+   "v": "Any principal building for which a building permit is issued must be connected directly to the water, storm and sanitary sewer mains during the term of the permit. A building with a toilet on a lot not served by a sanitary sewer must have a septic installation that meets the Environment Quality Act.",
+   "q": "permit is issued shall be made directly to the water, storm",
+   "t": [
+    {
+     "p": "must-connect.water-storm-sanitary",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "principal building under a building permit"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.10",
+   "v": "Incinerators, tents and air-supported structures are prohibited.",
+   "q": "Incinerator, tent, or air supported structure are prohibited",
+   "t": [
+    {
+     "p": "air-supported-structure",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "tent",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "flood-zone",
+   "art": "3.2.11",
+   "v": "Authorized structures in a floodplain must be flood-proofed: no opening and no ground floor lower than the 100-year flood elevation; non-return valves on drains; a study for any structure below that level; fill limited to the immediate area with a slope of 1 vertical to 3 horizontal.",
+   "q": "No ground floor is allowed at a level that is lower than the",
+   "t": [
+    {
+     "p": "flood-zone.ground-floor-above-100-year-flood",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ],
+      "where": "floodplain"
+     }
+    }
+   ]
+  },
+  {
+   "s": "other",
+   "art": "3.2.12, 3.2.13.4",
+   "v": "Only for 'adaptable housing' where the zoning by-law requires it, not for every home. Building and unit entrance doors at least 850 mm wide with 800 mm clear, lever handles, thresholds no higher than 13 mm, a second peephole at most 1200 mm high, and a push-button automatic opener on the main entrance. Inside the unit: corridors at least 920 mm clear, doors at least 900 mm wide, hard floors with no level changes, windows at most 750 mm above the floor. Bathroom: toilet 300 mm from one side wall with 875 mm clear on the other, knee space under the sink, walls beside and behind the toilet and shower 'reinforced with gypsum board at least 19 mm thick' for grab bars, a floor sloped to a drain. Kitchen: 1500 mm clear in front of appliances and counters, extra outlets at 1050 mm.",
+   "q": "Doors must be at least 850 mm wide and have a clear",
+   "t": [
+    {
+     "p": "adaptable-housing.entrance-door-width",
+     "op": ">=",
+     "val": 850,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "adaptable housing required by the zoning by-law"
+     }
+    },
+    {
+     "p": "adaptable-housing.unit-corridor-width",
+     "op": ">=",
+     "val": 920,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "adaptable housing required by the zoning by-law"
+     }
+    },
+    {
+     "p": "adaptable-housing.unit-door-width",
+     "op": ">=",
+     "val": 900,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "multi"
+      ],
+      "where": "adaptable housing required by the zoning by-law"
+     }
+    }
+   ]
+  },
+  {
+   "s": "fortification",
+   "art": "3.3",
+   "v": "Building or altering a building with materials that make walls and roofs resistant to firearm projectiles, explosives, vehicle impact or assault is prohibited, as is a watch tower on a building or anywhere on the lot. Also prohibited: protective shields, laminated or bulletproof glass, bulletproof shutters, armoured doors, and grills and bars in an opening, except in cellar or basement openings; the bars rule does not apply to doors and windows of commercial buildings. Exempt: banks, financial institutions, jewellery stores, government and municipal buildings, consulates, penal institutions, and research centres needing protection by law. A non-complying building must be modified within 6 months of the notice of infraction. Cameras and gates are not mentioned.",
+   "q": "grills and bars installed in an opening, except those",
+   "t": [
+    {
+     "p": "fortification",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "banks, jewellers, government buildings, consulates, protected research centres"
+    },
+    {
+     "p": "window-bars",
+     "op": "banned",
+     "val": true,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row",
+       "multi"
+      ],
+      "where": "openings above the basement"
+     }
+    }
+   ]
+  },
+  {
+   "s": "excavation-fence",
+   "art": "4.2, 5.3, 6.10",
+   "v": "Except in the case of a residential building under construction, any open excavation or foundation must be surrounded by a fence at least 1.83 m high. An unused excavation or foundation may not stay uncovered more than 6 months without being demolished and filled, fully covered, or fenced at 1.83 m. After a demolition, the excavation may stay empty while a building permit or application for the lot is valid, if fenced at 1.83 m.",
+   "q": "open excavation or foundation shall be surrounded with a fence at",
+   "n": 1.83,
+   "t": [
+    {
+     "p": "excavation-fence.height",
+     "op": ">=",
+     "val": 1.83,
+     "unit": "m",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     },
+     "except": "a residential building under construction"
+    }
+   ]
+  },
+  {
+   "s": "site-fence",
+   "art": "4.1, 4.3",
+   "v": "No fence is required around a house under construction. The public street may not be used for work without authorization. Every building site must be cleaned daily and have a container; adjacent sites may share one.",
+   "q": "All building sites shall be cleaned on a daily basis and equipped with a",
+   "t": [
+    {
+     "p": "site.debris-container",
+     "op": "required",
+     "val": true,
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    },
+    {
+     "p": "site-fence",
+     "op": "required",
+     "val": false,
+     "applies": {
+      "use": [
+       "house",
+       "two-family",
+       "semi",
+       "row"
+      ],
+      "where": "residential building under construction"
+     }
+    }
+   ]
+  },
+  {
+   "s": "vacant-building",
+   "art": "5.3",
+   "v": "Where construction of a structure is stopped for more than 6 consecutive months, the structure must be closed and barricaded.",
+   "q": "Where the construction of any structure is stopped for more than six",
+   "n": 6,
+   "t": [
+    {
+     "p": "vacant-building.barricade-after-work-stopped",
+     "op": "<=",
+     "val": 6,
+     "unit": "months",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "s": "damaged-building",
+   "art": "5.1, 5.2",
+   "v": "No repair deadline is set. Where a structure is dangerous or has lost one-half of its value through decay, fire or explosion, the city can ask the Superior Court to order the work needed for public safety or, failing any other remedy, demolition at the owner's expense. For a new structure not built to the by-laws, the city may ask a court to order its demolition.",
+   "q": "persons or where it has lost one-half of its value through decay, fire or"
+  },
+  {
+   "s": "other",
+   "art": "6.1 to 6.9",
+   "v": "Demolition must proceed without interruption. Windows are removed first; walls come down floor by floor from the top; nothing may be dropped from floor to floor (cranes, cables or a closed chute with a cover and sprinkler); debris must be watered against dust; burning debris is prohibited; barricades must fully surround the site with warning signs and night lights. Afterwards the excavation is filled to grade with non-decaying material and covered with at least 15 cm of topsoil and sod, or crushed stone for a parking lot.",
+   "q": "Walls shall be demolished on a floor by floor basis, from the top floor",
+   "t": [
+    {
+     "p": "demolition.topsoil-cover",
+     "op": ">=",
+     "val": 150,
+     "unit": "mm",
+     "applies": {
+      "use": [
+       "all"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Read from the city's English consolidation; the by-law itself says the French version prevails. The scrape repeated some headings and left out the table of contents. Sections 3.2.5.1 and 3.2.5.2 are marked for repeal on 30 September 2026. The by-law has no rule of its own on ceiling height, guards, bedroom windows, cameras, gates, mobile or factory-built homes or minimum house size; those come from the adopted codes or other by-laws. Minimum fine for a person's first offence: $200."
+}

@@ -12,12 +12,10 @@
   let doc = null, wait = null, verdicts = {};
   const j = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   const load = () => wait || (wait = Promise.all([j('data/bylaw-houses.json'), j('data/local-rules/compare-lite.json')]).then(([d, v]) => { doc = d || { towns: {} }; verdicts = (v && v.towns) || {}; return doc; }));
-  // how the by-law stands against the model by-law (template.html): its good ideas, bad ideas and bugs
-  const VD = [['bad', 'Bad idea'], ['bug', 'Bug'], ['good', 'Good idea']];
+  // a link to every rule of the by-law in the local rules database (verdict labels are no longer shown: Sam, Dec 24 2026)
   function verdict(prov, town) {
-    const key = prov + '|' + norm(town), v = verdicts[key]; if (!v) return '';
-    const chips = VD.map(([k, l]) => (v[k] || []).map(t => `<span class="vd vd-${k}" title="${l}">${l}: ${esc(t)}</span>`).join('')).join('');
-    return `<p class="hs-lbl">Against the <a href="template.html">model by-law</a></p><p class="hs-vd">${chips || '<span class="muted">Nothing flagged.</span>'}</p><p class="fine"><a href="local-rules.html#town=${encodeURIComponent(key)}">Every rule of this by-law, compared</a></p>`;
+    const key = prov + '|' + norm(town); if (!verdicts[key]) return '';
+    return `<p class="fine"><a href="local-rules.html#town=${encodeURIComponent(key)}">Every rule of this by-law, with its article</a></p>`;
   }
   const get = (prov, town) => (doc && doc.towns[prov + '|' + norm(town)]) || null;
   const named = why => { const m = /Code named: ([^.]+(?:\.[^.]*edition\))?)/.exec(why || ''); return m ? m[1].trim() : ''; };

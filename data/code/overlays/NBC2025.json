@@ -1,0 +1,133 @@
+{
+ "format": "clear-code-overlay/1",
+ "place": "NBC2025",
+ "level": "edition",
+ "base": "clear-code/nbc2020-part9",
+ "code": "NBC 2025",
+ "title": "National Building Code of Canada 2025",
+ "source_url": "https://nrc-publications.canada.ca/eng/view/object/?id=adf1ad94-7ea8-4b08-a19f-653ebb7f45f6",
+ "read": "2026-12-24",
+ "method": "Each of the 13 Articles the house checker tests that differ between the 2020 and 2025 official PDFs was compared word by word; only what changes a tested value is encoded.",
+ "rules": [
+  {
+   "op": "replace",
+   "id": "ramp-slope",
+   "why": "The 2025 code allows 1 in 10 only for ramps that serve dwelling units. Every other ramp in a residential building is limited to 1 in 12, where the 2020 code allowed 1 in 10. The 1 500 mm rise limit for ramps steeper than 1 in 12 (Article 9.8.5.5.) is unchanged.",
+   "set": {
+    "plain": "Maximum ramp slope is 1 in 10 for ramps serving dwelling units, indoors or outdoors, 1 in 6 for indoor ramps and 1 in 10 for outdoor ramps in industrial occupancies, and 1 in 12 everywhere else. A ramp steeper than 1 in 12 may rise no more than 1 500 mm between floors or landings.",
+    "require": [
+     {
+      "fact": "ramp_slope",
+      "max": 0.1,
+      "unit": "rise over length",
+      "only_if": [
+       {
+        "any": [
+         {
+          "fact": "within_home",
+          "is": true
+         },
+         {
+          "fact": "serves_one_home",
+          "is": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "fact": "ramp_slope",
+      "max": 0.0834,
+      "unit": "rise over length",
+      "only_if": [
+       {
+        "not": {
+         "any": [
+          {
+           "fact": "within_home",
+           "is": true
+          },
+          {
+           "fact": "serves_one_home",
+           "is": true
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "fact": "ramp_rise",
+      "max": 1500,
+      "only_if": [
+       {
+        "fact": "ramp_slope",
+        "gt": 0.0834
+       }
+      ]
+     }
+    ],
+    "source": {
+     "article": "9.8.5.4.",
+     "sentences": [
+      "(1)"
+     ],
+     "also": [
+      "9.8.5.5."
+     ]
+    }
+   }
+  }
+ ],
+ "same": [
+  {
+   "article": "B:9.8.4.1.",
+   "why": "The riser Article reads the same in 2020 and 2025: 125 to 200 mm in private stairs, 125 to 180 mm in public stairs."
+  },
+  {
+   "article": "B:9.8.8.1.",
+   "why": "Only the lettering of the list of exceptions reads differently in our copy of the PDF. Guards are still required where the drop is more than 600 mm."
+  },
+  {
+   "article": "B:9.8.8.5.",
+   "why": "Reworded only: openings must still stop a 100 mm ball, the triangle under a stair guard a 150 mm ball, 535 mm in industrial buildings, and 100 or 200 mm for guards that are not required."
+  },
+  {
+   "article": "B:9.5.4.1.",
+   "why": "\"Unobstructed width\" became \"clear width\" and a note reference was added. The widths are still 860 mm and 710 mm."
+  },
+  {
+   "article": "B:9.10.17.10.",
+   "why": "The 2025 code adds one more accepted covering for thermosetting foam (a protective covering built into the assembly). Foam must still be covered, which is what is tested."
+  },
+  {
+   "article": "B:9.13.2.6.",
+   "why": "A cross-reference changed from Clause 9.13.2.2.(2)(a) to (2)(b). The dampproofing required under a slab is the same."
+  },
+  {
+   "article": "B:9.15.3.4.",
+   "why": "The footing table is the same (250, 350, 450 mm under outside walls; 200, 350, 500 mm under inside walls). The difference is our reading of the 2020 PDF, which lost the formula and the table."
+  },
+  {
+   "article": "B:9.15.3.8.",
+   "why": "Footing thickness is the same: at least 100 mm and at least the projection. Our reading of the 2020 PDF had put another Article's text under this number."
+  },
+  {
+   "article": "B:9.15.4.2.",
+   "why": "The sentences and every value of the foundation wall tables are the same. The PDF text of Table 9.15.4.2.-A comes out in a different order."
+  },
+  {
+   "article": "B:9.23.10.1.",
+   "why": "The stud table has the same sizes, spacings and heights. The PDF text of the table comes out in a different order."
+  },
+  {
+   "article": "B:9.23.16.1.",
+   "why": "The 2025 code changes when roof sheathing may be left out: it now names the reference hourly wind pressure and a seismic parameter Smax of 0.47 or less, where 2020 used Sa(0.2) of 0.70 or less. The checker tests the sheathing thickness, which is unchanged."
+  },
+  {
+   "article": "B:9.29.5.3.",
+   "why": "A clause reference for gypsum ceiling board changed from 9.29.5.2.(1)(b) to (1)(c). The spacings in the table are the same."
+  }
+ ],
+ "open": []
+}
