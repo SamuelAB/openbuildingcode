@@ -66,6 +66,32 @@ globalThis.fetch = async (u, init) => {
   const none = await (await zoning.onRequestGet(ctx('https://x.test/api/zoning?place=ZZ-nowhere&lat=45&lon=-75'))).json();
   ok(none.status === 'no-source', 'zoning: a town we have no map for says so');
 
+  // bug reports: a small stand-in for the D1 database, built on Node's own SQLite with the real table file
+  const { DatabaseSync } = require('node:sqlite'), sql = new DatabaseSync(':memory:');
+  sql.exec(fs.readFileSync(path.join(ROOT, 'tools/visitor-log/reports.sql'), 'utf8'));
+  const REPORTS = { prepare: q => { const st = sql.prepare(q); let v = []; const o = { bind: (...x) => { v = x; return o; }, first: async () => st.get(...v) ?? null, run: async () => st.run(...v), all: async () => ({ results: st.all(...v) }) }; return o; } };
+  const rep = await load('report'), good = { about: 'code', jurisdiction: 'Quebec', what: 'Sprinklers are required over a swimming pool.', email: 'a@b.ca' };
+  const post = (body, { origin = 'https://x.test', ip = '1.1.1.1', e = { REPORTS } } = {}) => rep.onRequestPost({ env: e, request: new Request('https://x.test/api/report', { method: 'POST', headers: { ...(origin && { origin }), 'cf-connecting-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body) }) });
+  const state = async e => (await rep.onRequestGet({ env: e })).json();
+  ok((await state({})).enabled === false && (await post(good, { e: {} })).status === 503, 'report: says it is off when there is no database');
+  ok((await post(good, { origin: 'https://evil.test' })).status === 403 && (await post(good, { origin: '' })).status === 403 && (await post(good, { origin: 'null' })).status === 403, 'report: a form on another site is refused');
+  ok((await post('{')).status === 400 && (await post('null')).status === 400, 'report: broken data is refused');
+  ok((await post({ ...good, what: 'too short' })).status === 400 && (await post({ ...good, jurisdiction: '' })).status === 400, 'report: missing boxes are refused');
+  ok((await post({ ...good, email: 'nope' })).status === 400, 'report: an incomplete email is refused');
+  ok((await post('x'.repeat(70000))).status === 413, 'report: an oversized report is refused');
+  ok((await post({ ...good, website: 'http://spam' })).status === 200 && sql.prepare('SELECT COUNT(*) c FROM reports').get().c === 0, 'report: a robot that fills the hidden box saves nothing');
+  const first = await (await post({ ...good, fix: "'); DROP TABLE reports;--", what: 'w'.repeat(9000) })).json();
+  const saved = sql.prepare('SELECT * FROM reports').get();
+  ok(first.ok && first.number === saved.id && saved.status === 'new' && saved.what.length === 4000 && saved.fix.includes('DROP TABLE') && saved.email === 'a@b.ca', 'report: a good report is saved as written, cut to length');
+  ok(!JSON.stringify(saved).includes('1.1.1.1'), 'report: the network address itself is not stored');
+  ok((await post({ about: 'site', what: 'The map shows the wrong town for me.' })).status === 200, 'report: a mistake on the site needs no province');
+  const pub = await state({ REPORTS });
+  ok(pub.enabled && pub.waiting === 2 && Object.keys(pub).length === 3, 'report: the public answer holds a count and nothing else');
+  for (let i = 0; i < 8; i++) await post(good);
+  ok((await post(good)).status === 429 && (await post(good, { ip: '2.2.2.2' })).status === 200, 'report: one sender is stopped after 10 a day, others are not');
+  const withCheck = { REPORTS, TURNSTILE_SITE_KEY: 'k', TURNSTILE_SECRET: 's' };
+  ok((await state(withCheck)).sitekey === 'k' && (await post(good, { e: withCheck, ip: '3.3.3.3' })).status === 403, 'report: with the human check on, a report that fails it is refused');
+
   if (bad.length) { console.error('FAILED:\n  ' + bad.join('\n  ')); process.exit(1); }
-  console.log(`test_functions: ${n} checks pass (fire, geocode and zoning server functions, with stand-in outside services)`);
+  console.log(`test_functions: ${n} checks pass (fire, geocode, zoning and report server functions, with stand-in outside services)`);
 })().catch(e => { console.error(e); process.exit(1); });
