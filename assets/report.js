@@ -36,7 +36,8 @@
     wantsCaptcha = true;
     const s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
-    s.onload = () => { if (window.turnstile) window.turnstile.ready(() => { window.turnstile.render('#r-captcha', { sitekey, theme: 'auto' }); captchaOn = true; }); };
+    // loaded with async, so its own ready() is not allowed; by the time onload runs it can draw
+    s.onload = () => { if (window.turnstile) { window.turnstile.render('#r-captcha', { sitekey, theme: 'auto' }); captchaOn = true; } };
     document.head.appendChild(s);
   }
   const off = () => { send.disabled = true; say('inf', 'This form cannot take reports right now. You can still press <b>Copy as text</b> to keep what you write, or <a href="#github">report on GitHub</a>.'); };
