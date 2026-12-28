@@ -69,5 +69,29 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   }
   const bad = await run(with_(ON.stair.map(e => [e, 'rise', 'Number', '250']))), i = bad.report.results.findIndex(r => r.rule === 'rise-private' && r.status === 'fail');
   assert.strictEqual(bad.advice.items[bad.advice.of[i][0]].text, 'Add risers, so that each one is lower. The value checked comes from: Revit: Actual Riser Height. If it is wrong, correct it there.'); n++;
+
+  // 4. a building past the size limit is under Part 3, and Quebec's way out of a small bedroom window is said in words
+  const texts = (kind, r) => { const a = OBCAdvice.advise({ elements: [{ id: 'x', kind }], results: [{ element: 'x', ...r }] }, { parts: { x: [0] } }, { elCat: [0], catName: ['Windows'] }, labels); return a.items; };
+  const storeys = rule => texts('home', { rule, status: 'fail', checks: [{ fact: 'storeys', test: 'max', required: 3, actual: 4, unit: 'storeys', ok: false }] })[0].text;
+  ok(/^Part 3 of the code applies to this building instead of Part 9, because it has more than 3 storeys\./.test(storeys('part9-scope')), 'too many storeys for Part 9: Part 3 applies');
+  ok(!/Part 3/.test(storeys('zoning-storeys')), 'but too many storeys for the zoning is something to change');
+  const small = texts('bedroom', { rule: 'bedroom-escape-size', status: 'missing-info', missing: ['floor_has_direct_exit'] })[0], unknown = texts('bedroom', { rule: 'bedroom-escape-size', status: 'missing-info', missing: ['window_opening_area', 'floor_has_direct_exit'] })[1];
+  ok(/^The window opening is too small\./.test(small.text) && small.hand && small.own, 'only the way out is missing: the window is too small');
+  ok(!/too small/.test(unknown.text) && unknown.own, 'with the window size missing too, it does not say so');
+
+  // 5. a closet door is not held to the 760 mm of a room door
+  // the sample's only door has no rooms beside it, so stand it between two of them and rename one
+  const door = cols.fiEl.findIndex(e => /^doors$/i.test(catOf(e)));
+  ok(door >= 0 && cols.roomEl.length > 1, 'the sample house has a door and rooms');
+  const between = nm => run({ ...cols, fiFrom: cols.fiFrom.map((v, i) => i === door ? 0 : v), fiTo: cols.fiTo.map((v, i) => i === door ? 1 : v),
+    elName: cols.elName.map((v, e) => e === cols.roomEl[0] ? 'Bedroom 9' : e === cols.roomEl[1] ? nm : v),
+    pVal: cols.pVal.map((v, i) => cols.dName[cols.pDesc[i]] !== 'Name' ? v : cols.pEl[i] === cols.roomEl[0] ? 'Bedroom 9|Bedroom 9' : cols.pEl[i] === cols.roomEl[1] ? `${nm}|${nm}` : v) });
+  const role = async nm => (await between(nm)).parsed.elements.find(e => e.kind === 'door').facts.door_role;
+  for (const [nm, want] of [['Study', 'room'], ['Linen', 'closet'], ['Garde-robe', 'closet'], ['Water closet', 'bathroom']]) assert.strictEqual(await role(nm), want, nm), n++;
+  const now = await between('Walk-in closet');
+  const closet = now.parsed.elements.filter(e => e.facts.door_role === 'closet');
+  ok(closet.length > 0, 'the door to a closet has its own role');
+  ok(now.report.results.filter(r => closet.some(e => e.id === r.element) && /^door-sizes-homes/.test(r.rule)).every(r => r.status === 'not-applicable'), 'and is not checked against the room door sizes');
+  ok(now.parsed.warnings.some(w => /closet doors? (was|were) not checked/.test(w)), 'which the notes say');
   console.log(`test_advice: ${n} checks pass, ${filled} parameters filled in as the advice says`);
 })().catch(e => { console.error(e); process.exit(1); });

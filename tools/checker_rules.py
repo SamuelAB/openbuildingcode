@@ -224,7 +224,7 @@ NEW = [
 
 # every value a list fact can take; code.html builds its drop-down lists from these, so a list fact with no values breaks the page
 ROOM_TYPES = ['bedroom', 'hallway', 'living', 'dining', 'kitchen', 'bathroom', 'entry', 'laundry', 'other']  # the room types assets/ifc.js checks
-DOOR_ROLES = ['room', 'outside', 'bathroom', 'garage']
+DOOR_ROLES = ['room', 'outside', 'bathroom', 'garage', 'closet']
 
 FACTS = {
  'dwelling_units': ('count', 'Homes in the building'), 'bedrooms': ('count', 'Bedrooms'), 'home_storeys': ('count', 'Floors one home has rooms on, basement included'),

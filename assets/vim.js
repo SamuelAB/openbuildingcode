@@ -338,15 +338,20 @@
       add('hallway', id, r.label, f, [r.e]);
     }
     const roomByRi = new Map(rooms.map(r => [r.ri, r]));
+    const BATH = /bath|salle de bain|wc|toilet|water closet/i, CLOSET = /closet|\bclo\b|\bw\.?i\.?c\b|garde-?robe|wardrobe|\blinen\b|\blingerie\b/i;
+    let closets = 0;
     for (let i = 0; i < n; i++) {
       if (!/^doors$/i.test(rcat(i)) || !typeEl.has(i)) continue;
       const sides = (sideRooms.get(i) || []).map(ri => roomByRi.get(ri)).filter(Boolean);
       const id = gid(i), f = { door: true };
       const shared = sides.find(r => sharedRoom(r) && (r.hall || STAIRUSE.test(txt(r.e, 'OB_Room_Use') + ' ' + r.label)));
-      const outside = sides.length === 1;
-      f.door_role = outside ? 'outside' : /bath|salle de bain|wc|toilet/i.test(sides.map(r => txt(r.e, 'OB_Room_Use') + ' ' + r.label).join(' ')) ? 'bathroom' : 'room';
-      note(id, 'door_role', 'derived', outside ? 'A door with a room on one side only: taken as an outside door' : 'A door between rooms');
-      f.exterior = outside; note(id, 'exterior', 'derived', outside ? 'Revit gives a room on one side only' : 'Rooms on both sides');
+      // a closet door is not a room door: the door table allows 610 mm for a "walk-in closet" and never defines it (bug CA-036), so its size is not checked, as in ifc.js
+      const uses = sides.map(r => txt(r.e, 'OB_Room_Use') + ' ' + r.label), bath = uses.some(u => BATH.test(u)), closet = !bath && uses.some(u => CLOSET.test(u));
+      const outside = sides.length === 1 && !closet;
+      if (closet) closets++;
+      f.door_role = outside ? 'outside' : bath ? 'bathroom' : closet ? 'closet' : 'room';
+      note(id, 'door_role', 'derived', outside ? 'A door with a room on one side only: taken as an outside door' : closet ? 'A door to a closet' : 'A door between rooms');
+      f.exterior = outside; note(id, 'exterior', 'derived', outside ? 'Revit gives a room on one side only' : closet ? 'A door to a closet' : 'Rooms on both sides');
       f.suite_exit = !base.is_house && !!shared && sides.some(r => unitOf.get(r.ri));
       note(id, 'suite_exit', 'derived', f.suite_exit ? `The door out of ${sides.map(r => unitOf.get(r.ri)).filter(Boolean)[0]} onto the shared ${shared.label}` : base.is_house ? 'Doors in a house are exempt from the exit door sizes' : 'Not a door from a home onto a shared corridor or stair');
       const w = mm(i, 'Width') ?? mm(i, 'Overall Width') ?? mm(i, 'Rough Width'), h = mm(i, 'Height') ?? mm(i, 'Overall Height') ?? mm(i, 'Rough Height'), cw = mm(i, 'OB_Door_WidthClear');
@@ -356,6 +361,7 @@
       f.drop = 0; note(id, 'drop', 'assumed', 'Assumed no drop beside the door');
       add('door', id, (name(i) && name(i) !== typeName(i) ? name(i) + ' (' + typeName(i) + ')' : typeName(i) || 'Door') + (sides.length ? ': ' + sides.map(r => r.label).join(' / ') : ''), f, [i]);
     }
+    if (closets) warnings.push(`${closets} closet door${closets > 1 ? 's were' : ' was'} not checked for size: the code allows 610 mm for "walk-in closets" but does not define them (bug CA-036).`);
     const RATE = v => { const s = String(v).toLowerCase().replace(',', '.'); const x = parseFloat(s); if (!isFinite(x)) return undefined; if (/min/.test(s)) return Math.round(x); if (/h|hr|heure/.test(s) || x <= 4) return Math.round(x * 60); return Math.round(x); };
     // OB_Wall_SeparatesSuites on a wall (OB_Floor_SeparatesSuites on a floor): what it stands between, "U201 / U202" or "U201 / Public corridor". It makes the wall a
     // separation between homes (or not, when no side is a home), and gives the storeys of the homes it actually bounds.

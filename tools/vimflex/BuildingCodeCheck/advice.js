@@ -5,6 +5,7 @@
      items: [{ fact, text, param, hand }]   each distinct piece of advice once.
               param: the parameter to fill in, or ''.
               hand: true when the reader (assets/vim.js) does not read the fact from a .vim file, so no parameter will decide it.
+              own: true on a hand item whose text says more than "check it by hand", so a screen should show the text itself.
      of:    one entry per report.results, in the same order: the indexes of its items ([] when there is nothing to do).
    labels: fact -> its words (data/code/facts.json).
 
@@ -59,6 +60,10 @@
   const NO_WINDOW = 'The check found no window in this bedroom. Place the window in one of its walls, and check that the room reaches that wall: Revit then gives the window this room as From Room or To Room.';
   const BY_HAND = 'The check does not read this from a .vim file yet, so no parameter will decide it. Check it by hand.';
 
+  // Quebec accepts a bedroom window that falls short when the floor has its own way out
+  const wayOut = (rule, sized) => (sized ? (rule === 'bedroom-escape-size' ? 'The window opening is too small' : 'The window does not meet this rule') + '. It is accepted only if this floor has an exit, or another way out that leads directly outside.'
+    : 'If this floor has an exit, or another way out that leads directly outside, this rule is met whatever the window.') + ' The check cannot read that from the model, so look at the plan.' + (sized ? ' If there is no such way out, change the window.' : '');
+
   /* A failed check -> what to change. min: the value is too small; max: too large. */
   const CHANGE = {
     alarm_count: `Place ${ALARM} in the home. If one is there, its type name may not say "smoke".`,
@@ -87,21 +92,26 @@
     fire_rating: { min: 'Use a wall or floor type with a higher fire-resistance rating.' },
   };
 
+  // Not something to change in the design: the building is outside this part of the code.
+  const SCOPE = { storeys: 'has more than', building_area: 'has a footprint of more than' };
+
   const pick = (x, k) => x == null || typeof x === 'string' ? x : x[k] !== undefined ? x[k] : x[''];
   const human = s => String(s || '').replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase());
   const say = (v, u) => v === true ? 'yes' : v === false ? 'no' : Array.isArray(v) ? v.join(' or ') : (typeof v === 'number' ? v.toLocaleString('en-CA') : String(v)) + (u && typeof v === 'number' ? ' ' + u : '');
 
-  function forMissing(fact, kind, noWindow) {
+  function forMissing(fact, kind, noWindow, r) {
     const f = FILL[fact];
+    if (fact === 'floor_has_direct_exit') return { fact, text: wayOut(r.rule, !r.missing.some(m => m !== fact)), param: '', hand: true, own: true };
     if (!f) return { fact, text: BY_HAND, param: '', hand: true };
     if (noWindow && /^window_/.test(fact)) return { fact, text: `${NO_WINDOW} Then fill in ${f.param} on the window.`, param: f.param, hand: false };
     return { fact, text: pick(f.text, kind), param: f.param, hand: false };
   }
 
-  function forFailed(c, kind, from, label) {
+  function forFailed(c, kind, from, label, rule) {
     const limit = c.test === 'min' || c.test === 'max', known = CHANGE[c.fact];
     // the texts about something absent only fit when it is absent
     let text = limit ? pick(known, c.test) : c.test !== 'condition' && c.actual === false ? pick(known, kind) : undefined;
+    if (rule === 'part9-scope' && SCOPE[c.fact]) text = `Part 3 of the code applies to this building instead of Part 9, because it ${SCOPE[c.fact]} ${say(c.required, c.unit)}.`;
     if (!text) text = c.test === 'condition' ? `Change the design so that this holds: ${c.required || label}.`
       : limit ? `Change the design: ${label}, ${c.test === 'min' ? 'at least' : 'at most'} ${say(c.required, c.unit)}.` : `Change the design. ${label}: it must be ${say(c.required, c.unit)}.`;
     text = text.replace(/\.\.$/, '.');
@@ -115,8 +125,8 @@
     const add = x => { const k = [x.fact, x.text].join('|'); if (!at.has(k)) { at.set(k, items.length); items.push(x); } return at.get(k); };
     const of = report.results.map(r => {
       const k = kind.get(r.element);
-      if (r.status === 'missing-info') { const none = k === 'bedroom' && !((parsed.parts || {})[r.element] || []).some(i => /window/i.test(cat(i))); return [...new Set((r.missing || []).map(f => add(forMissing(f, k, none))))]; }
-      if (r.status === 'fail') return [...new Set((r.checks || []).filter(c => c.ok === false).map(c => add(forFailed(c, k, ((prov[r.element] || {})[c.fact] || {}).note, labels[c.fact] || human(c.fact)))))];
+      if (r.status === 'missing-info') { const none = k === 'bedroom' && !((parsed.parts || {})[r.element] || []).some(i => /window/i.test(cat(i))); return [...new Set((r.missing || []).map(f => add(forMissing(f, k, none, r))))]; }
+      if (r.status === 'fail') return [...new Set((r.checks || []).filter(c => c.ok === false).map(c => add(forFailed(c, k, ((prov[r.element] || {})[c.fact] || {}).note, labels[c.fact] || human(c.fact), r.rule))))];
       return [];
     });
     return { items, of };
