@@ -30,10 +30,10 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   const b = fs.readFileSync(path.join(root, 'data/examples/sample-house-openbep.vim')), V = global.VimFormat;
   const doc = await V.VimDocument.createFromBfast(new V.BFast({ buffer: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) })), cols = {};
   for (const [k, t, c] of OBCVim.COLUMNS) cols[k] = (doc[t] && doc[t]['getAll' + c]) ? Array.from((await doc[t]['getAll' + c]()) || []) : [];
-  const keep = /^(OB_Room_Use|OB_Room_Sleeping|OB_RoomUse|OB_SleepingRoom)$/, EMPTY = /^(OB_|Fire Rating$|Nosing ?Length$|Actual (Run Width|Riser Height|Tread Depth)$|Railing Height$|Width$|Height$|Rough (Width|Height)$|Description$|OBC |[a-z]+(_[a-z]+)*$)/;
+  const keep = new Set(['OB_Room_Use', 'OB_Room_Sleeping'].flatMap(x => [x, ...(OBCVim.OLD_NAMES[x] || [])])), EMPTY = /^(OB_|Fire Rating$|Nosing ?Length$|Actual (Run Width|Riser Height|Tread Depth)$|Railing Height$|Width$|Height$|Rough (Width|Height)$|Description$|OBC |[a-z]+(_[a-z]+)*$)/;
   const catOf = i => String(cols.catName[cols.elCat[i]] || '');
   const run = c => OBCFlex.run(c, 'sample.vim', { OBCVim, OBCEngine, OBCPresence, OBCAdvice, data: D, labels, created: '2026-01-01T00:00:00.000Z' });
-  const with_ = (extra, base = cols) => { const c = { ...base, pEl: [...base.pEl], pVal: base.pVal.map((v, i) => { const nm = base.dName[base.pDesc[i]]; return EMPTY.test(nm) && !keep.test(nm) ? '' : v; }), pDesc: [...base.pDesc], dName: [...base.dName], dType: [...base.dType] };
+  const with_ = (extra, base = cols) => { const c = { ...base, pEl: [...base.pEl], pVal: base.pVal.map((v, i) => { const nm = base.dName[base.pDesc[i]]; return EMPTY.test(nm) && !keep.has(nm) ? '' : v; }), pDesc: [...base.pDesc], dName: [...base.dName], dType: [...base.dType] };
     for (const [e, name, type, raw] of extra) { c.dName.push(name); c.dType.push(type); c.pEl.push(e); c.pDesc.push(c.dName.length - 1); c.pVal.push(raw + '|' + raw); } return c; };
   const each = re => cols.elCat.map((_, i) => i).filter(i => re.test(catOf(i)) && (cols.fiEl.includes(i) || cols.roomEl.includes(i) || /project info/i.test(catOf(i))));
   const ON = { project: cols.elCat.map((_, i) => i).filter(i => /^project information$/i.test(catOf(i))).slice(0, 1), room: cols.roomEl.filter(e => e >= 0), window: each(/^windows$/i), door: each(/^doors$/i), guard: each(/^railings$/i), stair: cols.elCat.map((_, i) => i).filter(i => /^stairs$/i.test(catOf(i))),
