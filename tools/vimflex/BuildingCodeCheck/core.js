@@ -69,7 +69,8 @@
     return Object.values(places).find(x => plain(x.id) === p || plain(x.name) === p || (x.id === 'QC' && p === 'quebec')) || null;
   }
 
-  // cols -> { parsed, report, presence, quality, notes }. notes: what the place and the zoning mean for this check. Same engine call as assets/check.js: the place comes from the model's
+  // cols -> { parsed, report, presence, quality, notes, advice }. advice (advice.js, with deps.OBCAdvice and the words in deps.labels): what to do about each failed or undecided check.
+  // notes: what the place and the zoning mean for this check. Same engine call as assets/check.js: the place comes from the model's
   // OB_Site_Region and OB_Site_Municipality, and the articles that province changes are referred to a person.
   async function run(cols, fileName, deps) {
     const { OBCVim, OBCEngine, OBCPresence, data } = deps;
@@ -89,7 +90,8 @@
     const report = await OBCEngine.check({ place, rulesets, elements: parsed.elements, created: deps.created });
     const presence = OBCPresence.presence(cols, data.groups, data.categories, data.statuses, OBCVim.OLD_NAMES);
     const quality = deps.OBCQuality && data.reference ? deps.OBCQuality.quality(cols, data.reference, OBCVim.OLD_NAMES) : null;
-    return { parsed, report, presence, quality, notes };
+    const advice = deps.OBCAdvice ? deps.OBCAdvice.advise(report, parsed, cols, deps.labels) : null;
+    return { parsed, report, presence, quality, notes, advice };
   }
 
   const api = { SQL, readColumns, run, rulesetFor, zoningRuleset, placeFor };
