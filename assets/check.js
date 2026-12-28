@@ -211,7 +211,7 @@
     if (t === 'minutes') return `${num(v, 0)} min`;
     if (k === 'stair_class') return { private: 'private (serves one home)', public: 'shared by several homes', service: 'service' }[v] || v;
     if (k === 'group') return { C: 'residential (Group C)' }[v] || 'Group ' + v;
-    if (k === 'door_role') return { room: 'room door', outside: 'door to the outside', bathroom: 'bathroom door', garage: 'door to the garage' }[v] || v;
+    if (k === 'door_role') return { room: 'room door', outside: 'door to the outside', bathroom: 'bathroom door', garage: 'door to the garage', closet: 'closet door' }[v] || v;
     if (/_slope$/.test(k) && v > 0 && v < 1) return `1 in ${num(1 / v, 1)}`;
     if (unitOf(k) === 'enum') return String(v).replace(/-/g, ' ');
     return typeof v === 'number' ? num(v) : String(v);
