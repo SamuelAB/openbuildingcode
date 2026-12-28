@@ -30,6 +30,7 @@ KEEP = {'data/openbep/openbuildingcode-names.csv', 'data/openbep/rename-extra.cs
         'data/openbep/openbep-parameters.csv', 'data/openbep/openbep-families.csv', 'assets/openbep-legacy.js',
         'tools/vimflex/BuildingCodeCheck/openbep-legacy.js', 'data/openbep/legacy-names.json',
         'data/openbep/sync-allow.csv', 'data/openbep/openbep-parameters.json',
+        'data/dashboard/walkup.json', 'data/dashboard/triplex.json',  # what the 2027 test models hold, old names included
         'data/openbep-register.json'}  # generated from needs.json by build_openbep_register.py, which keeps its history names
 SKIP_EXT = ('.vim', '.png', '.jpg', '.jpeg', '.gif', '.pdf', '.zip', '.rfa', '.rvt', '.woff', '.woff2', '.ico', '.dll', '.exe', '.vxwf')
 # which subject a split name takes, by the spec section (test buildings) or needs.json element id

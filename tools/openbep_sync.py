@@ -40,7 +40,8 @@ DOWNLOADS = {  # file here: address on openbep.com (raw GitHub for files the sit
 KEEP = {'data/openbep/openbuildingcode-names.csv', 'data/openbep/rename-extra.csv', 'data/openbep/openbep-parameters.csv',
         'data/openbep/openbep-families.csv', 'data/openbep/openbep-parameters.json', 'data/openbep/legacy-names.json',
         'assets/openbep-legacy.js', 'tools/vimflex/BuildingCodeCheck/openbep-legacy.js',
-        'tools/openbep_rename.py', 'tools/openbep_sync.py', 'data/openbep/sync-allow.csv'}
+        'tools/openbep_rename.py', 'tools/openbep_sync.py', 'data/openbep/sync-allow.csv',
+        'data/dashboard/walkup.json', 'data/dashboard/triplex.json'}  # what the 2027 test models hold, old names included; written by build_dashboard.js
 SKIP_EXT = ('.vim', '.png', '.jpg', '.jpeg', '.gif', '.pdf', '.zip', '.rfa', '.rvt', '.woff', '.woff2', '.ico', '.dll',
             '.exe', '.vxwf', '.svg', '.webp')
 NAME = re.compile(r'(?<![A-Za-z0-9_])OB_[A-Za-z0-9_]*[A-Za-z0-9](?![A-Za-z0-9_])')

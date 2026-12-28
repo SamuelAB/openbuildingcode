@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building code dashboard | Open Building Code</title>
+<meta name="description" content="One building, one address, every dated version of its model: what falls short of the building code and the zoning, when it started, when it was fixed, and a code summary with the required value beside the value in the model.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Building Code">
+<meta property="og:title" content="Building code dashboard">
+<meta property="og:image" content="https://openbuildingcode.ca/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://openbuildingcode.ca/dashboard">
+<meta property="og:url" content="https://openbuildingcode.ca/dashboard">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=604da6d1">
+<link rel="stylesheet" href="assets/dash.css?v=300ee5b3">
+<link rel="stylesheet" href="assets/dashboard.css?v=498aa88c">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.2" fill="#B8400E"/><path d="M12 10.8v-1.6M9 12l-1.6-.8M15 12l1.6-.8M9 15.5l-1.6.8M15 15.5l1.6.8" stroke="#B8400E" stroke-width="1.4" stroke-linecap="round"/></svg>Open Building Code</a>
+    <form class="site-q" role="search" action="search.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-search"/></svg><input type="search" name="q" autocomplete="off" placeholder="Search rules, bugs, towns" aria-label="Search the whole site"></form>
+    <nav class="top-links" aria-label="Site pages">
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-g-read"/></svg>Read the code<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-chev"/></svg></summary><div class="mg-p">
+        <a href="search.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-search"/></svg>Search everything</a>
+        <a href="book.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-code"/></svg>Clear Code</a>
+        <a href="codemap.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-treemap"/></svg>Code map</a>
+        <a href="find.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-find"/></svg>Find your code</a>
+        <a href="diff.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-diff"/></svg>Compare codes</a>
+        <a href="tree.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-tree"/></svg>Code tree</a>
+      </div></details>
+      <details class="mg cur" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-g-check"/></svg>Check a design<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-chev"/></svg></summary><div class="mg-p">
+        <a href="project.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-zone"/></svg>Start a project</a>
+        <a href="check.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-permit"/></svg>Check a house</a>
+        <a href="dashboard.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-dash"/></svg>Building dashboard</a>
+        <a href="models.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-cube"/></svg>3D models</a>
+        <a href="scoreboard.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-score"/></svg>52 designs tested</a>
+        <a href="code.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-check"/></svg>Rules for your project</a>
+        <a href="prove.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-prove"/></svg>Prove it</a>
+        <a href="walk.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-walk"/></svg>Walk-through</a>
+        <a href="fire.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-flame"/></svg>Fire checks</a>
+        <a href="moisture.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-drop"/></svg>Moisture in walls</a>
+        <a href="smoke.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-smoke"/></svg>Smoke and escape</a>
+        <a href="escape.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-escape"/></svg>Escape calculator</a>
+        <a href="openbep.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-param"/></svg>What a model must say</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-g-local"/></svg>Local rules<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bylaws.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-bylaw"/></svg>Local by-laws</a>
+        <a href="local-rules.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-grid"/></svg>Local rules database</a>
+        <a href="template.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-model"/></svg>Model by-law</a>
+        <a href="docs/ZONING.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-zone"/></svg>Zoning at an address</a>
+        <a href="stories.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-story"/></svg>Stories</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-g-wrong"/></svg>What's wrong<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-chev"/></svg></summary><div class="mg-p">
+        <a href="bugs.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-bug"/></svg>Bugs</a>
+        <a href="changes.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-fix"/></svg>What needs to change</a>
+        <a href="standards.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-std"/></svg>Mandatory standards</a>
+        <a href="lobbying.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-lobby"/></svg>Who lobbies</a>
+      </div></details>
+      <details class="mg" name="mg"><summary><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-g-about"/></svg>About<svg class="mg-c" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-chev"/></svg></summary><div class="mg-p">
+        <a href="mission.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-mission"/></svg>Where we're going</a>
+        <a href="about.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-about"/></svg>About this site</a>
+        <a href="docs/AUDIT-FRAMEWORK.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-method"/></svg>Method</a>
+        <a href="docs/ROADMAP.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-roadmap"/></svg>Roadmap</a>
+        <a href="docs/VALIDATION-SOFTWARE.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-cube"/></svg>Our validation software</a>
+      </div></details>
+      <a class="cta" href="report.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=86da7cb5#i-flag"/></svg>Report a bug</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap ds" id="main">
+  <section class="hero bd-hero">
+    <div>
+      <h1>Building code dashboard</h1>
+      <p class="lede">One building at one address, followed from version to version: what falls short of the code and the zoning, since when, and what each new version fixed.</p>
+      <div class="bd-pick"><div class="seg-btns" id="bd-projects" role="group" aria-label="Project"></div><label class="btn ghost bd-own" for="bd-files">Use your own models<input type="file" id="bd-files" accept=".vim" multiple></label></div>
+      <p class="fine">Your own: choose several .vim exports of one building with the date in the file name, such as house_2027-04-23.vim. They are checked in your browser and never uploaded.</p>
+      <p id="bd-msg" role="status">Loading…</p>
+    </div>
+    <div data-art="dashboard"></div>
+  </section>
+  <div id="bd-body" hidden>
+    <div id="bd-title"></div>
+    <div id="bd-strip"></div>
+    <div id="bd-figs" class="ds-figs"></div>
+    <p class="fine" id="bd-story"></p>
+
+    <section id="now">
+      <h2 id="bd-h-now">What falls short</h2>
+      <div class="ds-two">
+        <div class="ds-card ds-planbox"><div class="ds-levels" id="bd-levels" role="group" aria-label="Level"></div><div id="bd-plan"></div><p class="ds-key" id="bd-key"></p></div>
+        <div class="ds-card"><div id="bd-change"></div><ul class="ds-list" id="bd-list"></ul></div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <h2>Code summary for this address</h2>
+      <p class="fine">The sheet a permit reviewer looks for first: the code in force, the zone, and each required value beside the one in the model.</p>
+      <div class="bd-top"><div class="ds-card" id="bd-card"></div><div class="ds-card" id="bd-siteplan"></div></div>
+      <details class="ds-card bd-prov" id="bd-prov"></details>
+      <div id="bd-table"></div>
+    </section>
+
+    <section id="time">
+      <h2>Compliance over time</h2>
+      <p class="fine">A cell gives the value furthest from the requirement in that version. Open a row for each stair, door or room.</p>
+      <div class="ds-bar"><div class="seg-btns" id="bd-filter" role="group" aria-label="Requirements to show"><button type="button" data-f="fail">Fell short at some point</button><button type="button" data-f="moved">Changed</button><button type="button" data-f="ask">Not decided</button><button type="button" data-f="all">All</button></div>
+      <p class="ds-key"><span><i class="c-bad"></i>Falls short</span><span><i class="c-ask"></i>Not decided</span><span><i class="c-ok"></i>Meets it</span></p></div>
+      <div id="bd-grid"></div>
+    </section>
+
+    <section id="missing">
+      <h2>What the model still has to say</h2>
+      <p class="fine">Each missing value, with the number of checks that wait for it.</p>
+      <div id="bd-miss"></div>
+    </section>
+  </div>
+  <p class="fine">A demonstration, not a permit and not legal advice. The two example buildings are fictional projects on real lots, modelled in Revit with mistakes left in on purpose. Only the 100 house rules the <a href="check.html">house checker</a> runs are checked, not the whole code. Readers for your own files: <a id="vim-lib" href="assets/vendor/vim-format.js?v=630ea89c">vim-format</a> (MIT licence), <a id="l-vim" href="assets/vim.js?v=fcf5b62d">vim.js</a>, <a id="l-engine" href="assets/engine.js?v=c6a4bfb1">engine.js</a>, <a id="l-floor" href="assets/floorplan.js?v=ff210b36">floorplan.js</a>, <a id="l-core" href="tools/vimflex/BuildingCodeCheck/core.js">core.js</a>, <a id="l-presence" href="tools/vimflex/BuildingCodeCheck/presence.js">presence.js</a>, <a id="l-advice" href="tools/vimflex/BuildingCodeCheck/advice.js">advice.js</a> and <a id="l-data" href="tools/vimflex/BuildingCodeCheck/data.js">data.js</a>.</p>
+</main>
+<footer class="wrap">
+  <p>Not legal advice. Rules: <a href="data/code/nbc2020-part9.json">nbc2020-part9.json</a>. What applies where: <a href="api/v1/applies/ON.json">api/v1/applies</a>. <a href="about.html">About this site</a>.</p>
+  <nav class="foot-links" aria-label="About this site"><a href="search.html">Search</a><a href="report.html">Report a bug</a><a href="docs/AUDIT-FRAMEWORK.html">Method</a><a href="about.html">About</a><a href="https://github.com/SamuelAB/openbuildingcode">Source and data on GitHub</a></nav>
+</footer>
+<script src="assets/art.js?v=e144bbef"></script>
+<script src="assets/menu.js?v=e1798ca7"></script>
+<script src="assets/dash.js?v=960c742c"></script>
+<script src="assets/history.js?v=1b5e6620"></script>
+<script src="assets/dashboard.js?v=64a417c1"></script>
+<script src="assets/search.js?v=01025ec9"></script>
+</body>
+</html>
