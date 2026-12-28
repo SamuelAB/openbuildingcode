@@ -144,7 +144,9 @@
     // building facts given as parameters on any element (models converted from IFC put them on the building)
     let bArea; for (const [e, ps] of params) if (ps.building_area || ps['OBC building_area']) { bArea = obc(e, 'building_area'); break; }
     const ppBA = pp('OB_Building_Area');
-    if (ppBA && Number(ppBA.v) > 0) setBase('building_area', Number(ppBA.v), 'obc', where(ppBA));
+    // Revit stores an Area parameter in square feet, whatever the project shows
+    const ppBAType = ppBA && ((params.get(ppBA.e) || {})[ppBA.key] || {}).type;
+    if (ppBA && Number(ppBA.v) > 0) setBase('building_area', /area/i.test(ppBAType || '') ? Math.round(Number(ppBA.v) * FT2 * 10) / 10 : Number(ppBA.v), 'obc', where(ppBA));
     else if (typeof bArea === 'number') setBase('building_area', bArea, 'obc', 'Parameter building_area'); else setBase('building_area', undefined);
     const levelOf = i => elLevel[i];
 
@@ -216,7 +218,11 @@
       if (rooms.length) {
         const beds = rs.filter(r => r.bedroom); f.storey_has_bedrooms = beds.length > 0;
         note(id, 'storey_has_bedrooms', 'derived', beds.length ? `Bedrooms (${beds.some(b => b.how === 'name') ? 'some guessed from the name' : 'OB_Room_Sleeping / OB_Room_Use'}): ${beds.map(b => b.label).join(', ')}` : 'No room on this level is a bedroom');
-        const halls = rs.filter(r => r.hall);
+        // a corridor shared by several homes is not the hallway that serves a home's bedrooms
+        const raw = (r, nm) => { const p = P(r.e, nm); return p && p.raw !== '' ? String(p.shown || p.raw) : ''; };
+        const suites = !base.is_house && rooms.some(r => raw(r, 'OB_Room_Suite'));
+        const isShared = r => !base.is_house && (/public corridor|corridor commun/i.test(raw(r, 'OB_Room_Use')) || (suites && !raw(r, 'OB_Room_Suite')));
+        const halls = rs.filter(r => r.hall && !isShared(r));
         if (beds.length && halls.length) { const inHall = here.filter(a => halls.some(h => h.ri === a.room)); f.alarm_between_bedrooms = inHall.length > 0; note(id, 'alarm_between_bedrooms', 'derived', inHall.length ? 'Alarm in the hallway' : `No alarm in the hallway (${halls.map(h => h.label).join(', ')})`); }
       }
       add('storey', id, st.name, f);

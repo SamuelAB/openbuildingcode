@@ -1808,6 +1808,11 @@
     G('pop', L(396, 86, 442, 86, 's') + P('M436 80l8 6l-8 6', 's'), { d: 1.3, t: 6 }) +
     G('pop', P('M470 132V78L530 44L590 78V132Z', 'as') + R(516, 96, 28, 36, 's', 2) + R(484, 60, 92, 22, 'f', 4) + T(530, 75, 'OB_ parameters', 'sm'), { d: 1.6, t: 6 }) + T(530, 150, 'in the model', 'sm tm')];
 
+  W.dashboard = ['Drawing: the same three-storey building on three dates. On the first, three parts are marked; on the second, two; on the third, one. A line under the buildings carries the dates.',
+    [0, 1, 2].map(i => { const x = 24 + i * 212, marks = [[[44, 0], [92, 1], [44, 2]], [[44, 0], [92, 1]], [[92, 1]]][i];
+      return G('pop', R(x, 26, 160, 102, 'f', 0) + [0, 1, 2].map(f => L(x, 60 + f * 34, x + 160, 60 + f * 34, 's') + [0, 1, 2].map(w => R(x + 16 + w * 48, 34 + f * 34, 28, 18, 's', 0)).join('')).join('') +
+        marks.map(([mx, f]) => R(x + mx + 20, 34 + f * 34, 28, 18, 'bf', 0)).join('') + P(`M${x - 8} 128H${x + 168}`, 's') + T(x + 80, 158, ['23 April', '21 May', '18 June'][i], 'sm tm'), { d: .2 + i * .6, t: 6 }) + C(x + 80, 142, 3, 'tk'); }).join('') + L(24, 142, 608, 142, 'm')];
+
   W.models = ['Drawing: three building models side by side, a house, a row of houses and an apartment block. Each has been checked: a tag under each says how many checks pass and how many fail.',
     R(10, 132, 620, 6, 'ns', 0) +
     G('pop', P('M40 132V78L100 44L160 78V132Z', 'f') + R(86, 96, 28, 36, 's', 2) + R(52, 92, 22, 20, 's', 2) + R(126, 92, 22, 20, 's', 2), { d: .2, t: 6 }) +

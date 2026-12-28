@@ -1,0 +1,18 @@
+/* The building code dashboard (dashboard.html). Shared parts are in dash.css. */
+.bd-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.bd-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+.bd-own{position:relative;padding:6px 16px;font-size:.9rem;cursor:pointer}.bd-own input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.bd-own:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#bd-msg:empty{display:none}#bd-title h2{margin:30px 0 2px;font-size:1.7rem}#bd-title p{margin:0}#bd-title .fine{display:block}
+#bd-story{margin:10px 2px 0}
+.bd-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-bottom:14px;align-items:stretch}.bd-top:has([hidden]){grid-template-columns:1fr}
+.bd-kv{display:grid;grid-template-columns:minmax(7rem,10rem) 1fr;margin:0}.bd-kv dt,.bd-kv dd{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:.95rem;overflow-wrap:anywhere}.bd-kv dt{color:var(--muted);padding-right:12px}.bd-kv dt:first-of-type,.bd-kv dd:first-of-type{border-top:0}.bd-kv dd>.fine{display:block;font-size:.88rem}
+.bd-site{display:block;width:100%;max-height:31rem}.bd-site path,.bd-site rect{fill:none;vector-effect:non-scaling-stroke}
+.bd-site .lot{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:14 3 3 3}.bd-site .yard{fill:color-mix(in srgb,var(--accent) 9%,transparent)}.bd-site .bl{fill:color-mix(in srgb,var(--ink) 7%,var(--surface));stroke:none}.bd-site .w{fill:var(--ink)}.bd-site .old{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3}
+.bd-site .ext{stroke:var(--muted);stroke-width:.6}.bd-site .dm path{stroke:var(--muted);stroke-width:.9}.bd-site text{font:500 .62px var(--f-body);fill:var(--muted)}.bd-site .dm text{font-weight:600;fill:var(--ink);font-size:.72px}.bd-site .dm.bad path{stroke:var(--bad);stroke-width:1.6}.bd-site .dm.bad text{fill:var(--bad)}.bd-site .walk{stroke:var(--line);stroke-width:1.2}.bd-site .st{font:600 1px var(--f-display);fill:var(--ink)}
+.bd-prov{margin-bottom:14px}.bd-prov summary{cursor:pointer;font-weight:600}.bd-prov li{margin:6px 0;font-size:.94rem}
+.bd-sheet th[scope=row],.bd-missing th[scope=row]{background:none;color:var(--ink);text-transform:none;letter-spacing:0;font:500 .95rem/1.35 var(--f-body);width:24%}.bd-sheet th small,.bd-missing th small{display:block;color:var(--muted);font-weight:400}
+.bd-sheet .gr th,.bd-missing .gr th{background:var(--sunk);color:var(--ink);text-transform:none;letter-spacing:0;font:600 .95rem var(--f-display)}
+.bd-sheet td{font-variant-numeric:tabular-nums}.bd-sheet td:nth-child(3){font-weight:600}.bd-sheet td:nth-child(3) .fine{font-weight:400}.bd-no{color:var(--bad)}.bd-as{color:var(--warn);font-weight:600}
+.bd-missing .num,.bd-n{font-variant-numeric:tabular-nums;white-space:nowrap}.bd-w{display:inline-block;width:90px;height:8px;margin-right:9px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,var(--warn) var(--a),color-mix(in srgb,var(--warn) 35%,var(--surface)) var(--a)) 0/var(--w) 100% no-repeat}
+@media (max-width:900px){.bd-hero,.bd-top{grid-template-columns:minmax(0,1fr)}.bd-missing{min-width:44rem}}
+@media (max-width:600px){.bd-sheet td:nth-child(4),.bd-sheet thead th:nth-child(4){display:none}.bd-sheet,.bd-sheet thead,.bd-sheet tbody{display:block;min-width:0}.bd-sheet tr{display:grid;grid-template-columns:36% minmax(0,1fr) minmax(0,1fr)}.bd-sheet tr.gr{display:block}.bd-sheet tr.gr th{display:block}.bd-sheet tr>th,.bd-sheet tr>th[scope=row],.bd-sheet tr>td{width:auto;min-width:0;white-space:normal;padding-left:8px;padding-right:6px}.bd-sheet thead th{font-size:.7rem;letter-spacing:0}.bd-kv{grid-template-columns:1fr}.bd-kv dt{padding-bottom:0}.bd-kv dd{border-top:0;padding-top:0}}

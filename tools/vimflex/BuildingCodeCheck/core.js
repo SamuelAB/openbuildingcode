@@ -75,6 +75,9 @@
   async function run(cols, fileName, deps) {
     const { OBCVim, OBCEngine, OBCPresence, data } = deps;
     const parsed = OBCVim.build(cols, fileName);
+    // facts the model cannot hold but the project sheet does (the lot, so the yards): given by the caller, on the whole building
+    const whole = parsed.elements.find(e => e.kind === 'home');
+    if (deps.facts && whole) for (const [k, v] of Object.entries(deps.facts)) if (whole.facts[k] === undefined) { whole.facts[k] = v.value; (parsed.provenance[whole.id] = parsed.provenance[whole.id] || {})[k] = { from: 'typed', note: v.note }; }
     const pl = placeFor(parsed.project, data.places);
     const town = parsed.project && parsed.project.municipality && !/^(tbd|n\/a|default)$/i.test(parsed.project.municipality) ? parsed.project.municipality : '';
     const place = pl

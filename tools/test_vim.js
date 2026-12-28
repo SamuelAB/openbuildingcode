@@ -98,6 +98,15 @@ const strip = r => { const o = { ...r }; delete o.ms; return JSON.stringify(o); 
   bw.pVal[4] = '1|Yes';
   const hm2 = OBCVim.build(bw, 'bedroom.vim', {}).elements.find(x => x.kind === 'home').facts;
   ok(hm2.alarms_interconnected === true, 'with OB_SmokeAlarm_Interconnected = Yes on both alarms they are interconnected');
+  // 6. a footprint typed as a Revit Area is stored in square feet, whatever the project shows
+  const ar = OBCVim.build({ ...syn, pVal: syn.pVal.map((x, i) => i === 4 ? '1754.5|163 m²' : x), dType: syn.dType.map((x, i) => i === 4 ? 'Area' : x) }, 'area.vim', {});
+  ok(ar.elements.find(x => x.kind === 'home').facts.building_area === 163, 'OB_Building_Area stored as 1754.5 square feet is 163 m2: ' + ar.elements.find(x => x.kind === 'home').facts.building_area);
+  // 7. a corridor shared by several homes is not the hallway that serves a home's bedrooms
+  const hallAlarm = use => { const names = ['Project Information', 'Level 1', 'Bedroom', 'Corridor', 'Smoke Alarm'];
+    const b7 = OBCVim.build({ catName: ['Project Information', 'Levels', 'Rooms', 'Fire Alarm Devices'], elCat: [0, 1, 2, 2, 3], elName: names, elId: [1, 2, 3, 4, 5], elLevel: [-1, -1, 0, 0, 0], elRoom: [-1, -1, -1, -1, 0], elUid: ['a', 'b', 'c', 'd', 'e'],
+      lvEl: [1], lvElev: [0], roomEl: [2, 3], fiEl: [4], fiType: [-1], pEl: [0, 2, 3], pDesc: [0, 1, 1], pVal: ['8', 'Bedroom', use], dName: ['OB_Building_DwellingUnits', 'OB_Room_Use'], dType: ['Integer', 'Text'] }, 'hall.vim', {});
+    return b7.elements.find(x => x.kind === 'storey').facts.alarm_between_bedrooms; };
+  ok(hallAlarm('Hallway') === false && hallAlarm('Public corridor') === undefined, 'no alarm in a home\'s own hallway counts against it, a public corridor does not: ' + hallAlarm('Hallway') + ', ' + hallAlarm('Public corridor'));
   // an empty model does not throw
   const e = OBCVim.build({}, 'empty.vim', {});
   ok(e.counts.entities === 0 && e.elements.every(x => x.kind === 'home'), 'an empty model gives only the building itself');

@@ -21,6 +21,7 @@ MENU = [
     ('Check a design', 'i-g-check', [
         ('project.html', 'i-zone', 'Start a project', 'Type the address and answer five questions: the code in force, the zone and the set of rules that applies.'),
         ('check.html', 'i-permit', 'Check a house', 'Drop in a house model and see its stairs, guards and smoke alarms pass or fail. A demonstration, not a permit.'),
+        ('dashboard.html', 'i-dash', 'Building dashboard', 'One building at one address, version by version: what falls short, since when, and its code summary.'),
         ('models.html', 'i-cube', '3D models', 'Seven buildings run through the checker. Turn each one around, coloured by what passed and what failed.'),
         ('scoreboard.html', 'i-score', '52 designs tested', 'Every design in the federal Housing Design Catalogue run through the house checker, with each failure looked up in the drawings.'),
         ('code.html', 'i-check', 'Rules for your project', 'Answer a few questions and see only the rules that apply to you.'),
